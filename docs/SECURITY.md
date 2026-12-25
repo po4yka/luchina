@@ -9,9 +9,10 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
 | Household | One versioned JSON snapshot including balances and the optional international contact number, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
+| Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
 
-[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences.
+[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences and the time since boot, which the shelter timer uses to measure elapsed time.
 
 ## Access and failure
 

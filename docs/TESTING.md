@@ -35,7 +35,8 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, background entry, light failure and tool registration |
-| [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools and light controls, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
+| [Shelter tests](../LuchinaTests/ShelterTests.swift) | Elapsed time after a relaunch, restart, clock change and time zone change, a future explosion time, period limits, generic reminders, a source for each step and a hidden card without an approval |
+| [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools, light controls and shelter timer, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 ## Simulator scenarios
 
@@ -83,11 +84,12 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 ## Tool checks
 
-[Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. The argument does nothing on a device or in a release build.
+[Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. Use `-showUnapprovedShelter` to open the shelter timer before its card is approved. These arguments do nothing on a device or in a release build.
 
 ## Physical device checks
 
 - In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Start the light while another app uses the camera and check the message.
+- After the owner approves the shelter card, open Now → Tools → Shelter timer in airplane mode with the plan locked and start it. Lock the iPhone for one hour, change the clock by several hours, then change the time zone. The elapsed time must stay correct. Set the clock back to automatic and restart the iPhone. The timer must continue and ask you to check the explosion time. Refuse notifications and check the explanation. With an explosion time 23 hours and 58 minutes ago, allow notifications and check the message on the lock screen. It must not contain household data or say that it is safe to go outside.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.

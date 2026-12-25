@@ -111,6 +111,7 @@ private struct MainTabs: View {
         .environment(session)
         .environment(network)
         .overlay { if phase != .active { PrivacyCover() } }
+        .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
             if next == .background { lock() }
         }
