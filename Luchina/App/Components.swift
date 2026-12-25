@@ -47,10 +47,14 @@ struct EntryField: View {
 
 struct UrgentButton: View {
     @Environment(\.appLocale) private var app
+    var onOpen: () -> Void = {}
     @State private var urgent = false
 
     var body: some View {
-        Button(app.text("Urgent")) { urgent = true }
+        Button(app.text("Urgent")) {
+            onOpen()
+            urgent = true
+        }
             .accessibilityIdentifier("public.urgent")
             .tint(.red)
             .accessibilityHint(app.text("Opens the guides and available emergency contacts"))

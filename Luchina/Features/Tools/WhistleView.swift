@@ -1,4 +1,3 @@
-import AVFoundation
 import SwiftUI
 
 extension Tool {
@@ -16,7 +15,6 @@ struct WhistleView: View {
     @AppStorage("whistleWarningAccepted") private var accepted = false
     @State var sound = SignalSound()
     @State private var warning = false
-    @State private var volume = AVAudioSession.sharedInstance().outputVolume
 
     var body: some View {
         Form {
@@ -35,9 +33,7 @@ struct WhistleView: View {
                 .accessibilityIdentifier("whistle.toggle")
             }
             Section {
-                if sound.isPlaying, volume < 0.8 {
-                    Label(app.text("The volume is low. Raise it with the side buttons.", table: "Whistle"), systemImage: "speaker.wave.1")
-                }
+                LowVolumeWarning(sound: sound)
             } footer: {
                 Text(app.text("Three blasts repeat until you stop them, also in silent mode. The sound stops when you leave this screen or the app. It does not send a message or call for help.", table: "Whistle"))
             }
@@ -48,9 +44,8 @@ struct WhistleView: View {
         }
         .navigationTitle(app.text("Whistle", table: "Whistle"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { sound.stop() } } }
         .managesSound(sound)
-        .onReceive(AVAudioSession.sharedInstance().publisher(for: \.outputVolume).receive(on: DispatchQueue.main)) { volume = $0 }
         .alert(app.text("The whistle is very loud", table: "Whistle"), isPresented: $warning) {
             Button(app.text("Start the whistle", table: "Whistle")) {
                 accepted = true

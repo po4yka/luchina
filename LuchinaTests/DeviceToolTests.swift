@@ -111,13 +111,54 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(!UIApplication.shared.isIdleTimerDisabled)
 }
 
-@Test @MainActor func `a light failure stops the Morse sound and stays visible`() async {
+@Test @MainActor func `Morse continues with the output that works`() async {
     let speaker = Speaker()
-    let signal = MorseSignal(setTorch: { if $0 { throw CocoaError(.featureUnsupported) } },
+    var torchFails = true
+    var light: [Bool] = []
+    let signal = MorseSignal(setTorch: { if $0, torchFails { throw CocoaError(.featureUnsupported) }; light.append($0) },
                              sound: SignalSound(play: speaker.play), sleep: { _ in await Task.yield() })
-    signal.start(morse(text: "E").pulses, usesLight: true, usesSound: true)
+    let pulses = morse(text: "E").pulses
+    signal.start(pulses, usesLight: true, usesSound: true)
+    while speaker.audible.count < 5 { await Task.yield() }
+    #expect(signal.isSending && signal.lightFailed && signal.sound.isPlaying)
+    // Without the sound, nothing is left to send.
+    signal.sound.interrupt(.interrupted)
+    signal.soundStopped()
+    #expect(!signal.isSending && signal.lightFailed)
+
+    signal.start(pulses, usesLight: true, usesSound: false)
     while signal.isSending { await Task.yield() }
-    #expect(signal.lightFailed && !signal.sound.isPlaying)
+    #expect(signal.lightFailed)
+
+    torchFails = false
+    light = []
+    speaker.error = .externalOutput
+    signal.start(pulses, usesLight: true, usesSound: true)
+    while light.count < 4 { await Task.yield() }
+    #expect(signal.isSending && !signal.lightFailed && signal.sound.problem == .externalOutput)
+    signal.stop()
+    #expect(!signal.isSending && light.last == false)
+}
+
+@Test @MainActor func `the Morse light holds off Auto-Lock after the sound stops, and stops when the screen closes`() async throws {
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+    let signal = MorseSignal(setTorch: { _ in }, sound: SignalSound(play: Speaker().play))
+    window.rootViewController = UIHostingController(rootView: MorseView(signal: signal).environment(Session()))
+    window.isHidden = false
+    window.layoutIfNeeded()
+    try await Task.sleep(for: .milliseconds(300))
+    signal.start(morse(text: "SOS").pulses, usesLight: true, usesSound: true)
+    try await Task.sleep(for: .milliseconds(200))
+    signal.sound.interrupt(.interrupted)
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(signal.isSending && UIApplication.shared.isIdleTimerDisabled)
+    window.rootViewController = UIViewController()
+    for _ in 0 ..< 50 where signal.isSending { try await Task.sleep(for: .milliseconds(20)) }
+    #expect(!signal.isSending)
+    try await Task.sleep(for: .milliseconds(100))
+    #expect(!UIApplication.shared.isIdleTimerDisabled)
 }
 
 @Test @MainActor func `Morse light and sound use the same pulses`() async {
@@ -134,7 +175,7 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(Array(speaker.audible.prefix(5)) == [false, true, false, true, false])
     signal.stop()
     #expect(!signal.isSending && !signal.sound.isPlaying)
-    #expect(light.last == false && speaker.audible.last == false)
+    #expect(light.last == false && speaker.stops == 1)
 }
 
 @Test @MainActor func `Morse uses only the selected outputs`() async {
@@ -155,7 +196,7 @@ private func samples(_ wave: Data) -> [Int16] {
     signal.start([], usesLight: true, usesSound: true)
     #expect(!signal.isSending)
     speaker.error = .failed
-    signal.start(pulses, usesLight: true, usesSound: true)
+    signal.start(pulses, usesLight: false, usesSound: true)
     #expect(!signal.isSending && signal.sound.problem == .failed)
 }
 
@@ -218,6 +259,7 @@ private func samples(_ wave: Data) -> [Int16] {
     let litres = try #require(convert(value: 1, from: .usGallon, to: .litre))
     #expect(UnitsView.format(litres, locale: german) == "3,78541")
     #expect(UnitsView.format(litres, locale: Locale(identifier: "en_US")) == "3.78541")
+    #expect(UnitsView.format(-0.0, locale: german) == "0")
     #expect("abc".number(in: german) == nil)
     // The keyboard can add a line break.
     #expect("1,5\n".number(in: german) == 1.5)

@@ -37,11 +37,13 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     private(set) var bearing: Bearing?
     private(set) var location: CLLocation?
     private(set) var isDenied = false
+    private(set) var isRunning = false
     @ObservationIgnored private var manager: CLLocationManager?
 
     static var isAvailable: Bool { SensorSimulation.mode != nil || CLLocationManager.headingAvailable() }
 
     func start() {
+        isRunning = true
         if let mode = SensorSimulation.mode {
             isDenied = mode == "denied"
             bearing = Bearing(trueHeading: isDenied ? -1 : 312, magneticHeading: 305, accuracy: isDenied ? 35 : 8)
@@ -67,6 +69,7 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
         manager?.delegate = nil
         manager = nil
         bearing = nil
+        isRunning = false
     }
 
     func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
@@ -148,7 +151,7 @@ struct CompassView: View {
                         if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
                     }
                 } else {
-                    Label(app.text("Looking for your position. Go outside or near a window.", table: "Compass"), systemImage: "location.magnifyingglass")
+                    Label(app.text("Looking for your position. This can take longer indoors. Do not leave a safe place for it.", table: "Compass"), systemImage: "location.magnifyingglass")
                 }
             } footer: {
                 Text(app.text("The app does not save or send the position. The position does not change your current country.", table: "Compass"))
@@ -158,7 +161,8 @@ struct CompassView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .runsWhileVisible(start: sensor.start, stop: sensor.stop)
-        .keepsAwake(while: sensor.bearing != nil)
+        // The search for a position continues without a direction.
+        .keepsAwake(while: sensor.isRunning)
     }
 
     private func direction(_ sector: Int) -> String {

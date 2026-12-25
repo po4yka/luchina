@@ -66,7 +66,8 @@ struct UnitsView: View {
     }
 
     static func format(_ value: Double, locale: Locale) -> String {
-        value.formatted(.number.precision(.significantDigits(1 ... 6)).locale(locale))
+        // Adding zero removes the sign of a negative zero.
+        (value + 0).formatted(.number.precision(.significantDigits(1 ... 6)).locale(locale))
     }
 
     private func title(_ quantity: Quantity) -> String {

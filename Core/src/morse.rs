@@ -148,6 +148,10 @@ mod tests {
     fn published_codes() {
         assert_eq!(morse("sos".into()).code, "... --- ...");
         assert_eq!(morse("0159".into()).code, "----- .---- ..... ----.");
+        assert_eq!(
+            morse("The quick brown fox jumps over the lazy dog".into()).code,
+            "- .... . / --.- ..- .. -.-. -.- / -... .-. --- .-- -. / ..-. --- -..- / .--- ..- -- .--. ... / --- ...- . .-. / - .... . / .-.. .- --.. -.-- / -.. --- --."
+        );
         assert_eq!(morse("é?@".into()).code, "..-.. ..--.. .--.-.");
         assert_eq!(morse("“a—b’".into()).code, morse("\"a-b'".into()).code);
     }

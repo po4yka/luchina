@@ -85,7 +85,7 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 [Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. The argument does nothing on a device or in a release build.
 
-[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. The core tests check the calculations with known values. Use the debug launch argument `-simulateSensors on` to show the compass, pressure and height tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. The argument does nothing on a device or in a release build.
+[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. The core tests check the calculations with known values. Use the debug launch argument `-simulateSensors on` to show the compass, pressure and height tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. Use `-simulateSound YES` to start a signal without sound. These arguments do nothing on a device or in a release build.
 
 ## Physical device checks
 

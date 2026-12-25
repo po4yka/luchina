@@ -130,6 +130,42 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    func testSoundStopsWithOneActionAndWhenTheUserLeaves() {
+        let app = openTools(arguments: ["-whistleWarningAccepted", "NO", "-simulateSound", "YES"])
+        open("whistle", in: app)
+        let whistle = app.buttons["whistle.toggle"]
+        reveal(whistle, in: app).tap()
+        app.alerts.buttons["Start the whistle"].tap()
+        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        whistle.tap()
+        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+
+        // The Urgent sheet covers the stop button.
+        whistle.tap()
+        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        app.buttons["public.urgent"].firstMatch.tap()
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+
+        whistle.tap()
+        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        app.tabBars.buttons.element(boundBy: 4).tap()
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        open("morse", in: app)
+        let text = app.descendants(matching: .any)["morse.text"].firstMatch
+        reveal(text, in: app).tap()
+        text.typeText("SOS")
+        let send = app.buttons["morse.send"]
+        reveal(send, in: app).tap()
+        XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 8))
+        app.buttons["public.urgent"].firstMatch.tap()
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["Send"].waitForExistence(timeout: 8))
+    }
+
     func testLockedSensorTools() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: ["-simulateSensors", "on"] + largeText)

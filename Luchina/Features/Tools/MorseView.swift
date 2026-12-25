@@ -18,11 +18,13 @@ final class MorseSignal {
 
     let sound: SignalSound
     private var light: SignalLight?
+    private var torchFailed = false
+    private var usesLight = false
     @ObservationIgnored private let setTorch: @MainActor (Bool) throws -> Void
     @ObservationIgnored private let sleep: @MainActor (Duration) async throws -> Void
 
     var isSending: Bool { light?.signal != nil }
-    var lightFailed: Bool { light?.failed == true }
+    var lightFailed: Bool { torchFailed || light?.failed == true }
 
     init(setTorch: @escaping @MainActor (Bool) throws -> Void = SignalLight.setTorch,
          sound: SignalSound = SignalSound(),
@@ -33,30 +35,39 @@ final class MorseSignal {
         self.sleep = sleep
     }
 
+    /// If one output fails, the other continues. A person can still see or hear the signal.
     func start(_ pulses: [MorsePulse], usesLight: Bool, usesSound: Bool) {
         stop()
         light = nil
+        torchFailed = false
+        self.usesLight = usesLight
         guard !pulses.isEmpty, usesLight || usesSound else { return }
-        if usesSound {
-            sound.start(SignalSound.tone, audible: false)
-            guard sound.isPlaying else { return }
-        }
-        let light = SignalLight(setLight: { [setTorch, sound] on in
-            do {
-                if usesLight { try setTorch(on) }
-                sound.setAudible(on)
-            } catch {
-                sound.stop()
-                throw error
-            }
-        }, sleep: sleep)
+        if usesSound { sound.start(SignalSound.tone, audible: false) }
+        guard usesLight || sound.isPlaying else { return }
+        let light = SignalLight(setLight: { [weak self] in try self?.set($0) }, sleep: sleep)
         self.light = light
         light.start(.repeating(pulses.map { .init(on: $0.on, duration: Self.unit * Int($0.units)) }))
     }
 
     func stop() {
-        light?.stop()
+        // Without the sound, the light reports a failure to turn off and can try again.
         sound.stop()
+        light?.stop()
+    }
+
+    /// The sound stops for a call, another audio device or the Urgent sheet.
+    func soundStopped() {
+        if !usesLight || torchFailed { stop() }
+    }
+
+    private func set(_ on: Bool) throws {
+        if usesLight, !(on && torchFailed) {
+            do { try setTorch(on) } catch {
+                guard sound.isPlaying else { throw error }
+                torchFailed = true
+            }
+        }
+        sound.setAudible(on)
     }
 }
 
@@ -79,11 +90,6 @@ struct MorseView: View {
         let code = morse(text: text.precomposedStringWithCanonicalMapping)
         let unsupported = code.unsupported.map(Self.visible).joined(separator: " ")
         Form {
-            SoundProblem(sound: signal.sound)
-            if signal.lightFailed {
-                Label(app.text("Could not control the light. Close other apps that use the camera, let the iPhone cool down and try again.", table: "Light"),
-                      systemImage: "exclamationmark.triangle")
-            }
             Section {
                 EntryField(title: app.text("Text", table: "Morse"), prompt: "SOS", text: $text, fieldID: "morse.text")
                     .focused($editing)
@@ -115,6 +121,12 @@ struct MorseView: View {
                     .accessibilityIdentifier("morse.sound")
             }.disabled(signal.isSending)
             Section {
+                // Next to the button, because the top of the form can be off the screen.
+                SoundProblem(sound: signal.sound)
+                if signal.lightFailed {
+                    Label(app.text("Could not control the light. Close other apps that use the camera, let the iPhone cool down and try again.", table: "Light"),
+                          systemImage: "exclamationmark.triangle")
+                }
                 Button {
                     editing = false
                     if signal.isSending { signal.stop() } else { signal.start(code.pulses, usesLight: usesLight, usesSound: usesSound) }
@@ -126,19 +138,18 @@ struct MorseView: View {
                 }
                 .disabled(!signal.isSending && (code.pulses.isEmpty || !(usesLight || usesSound)))
                 .accessibilityIdentifier("morse.send")
+                LowVolumeWarning(sound: signal.sound)
             } footer: {
                 Text(app.text("The text repeats until you stop it. The signal stops when you leave this screen or the app. It does not send a message or call for help.", table: "Morse"))
             }
         }
         .navigationTitle(app.text("Morse code", table: "Morse"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .managesSound(signal.sound)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { signal.sound.stop() } } }
+        .managesSound(signal.sound, keepsAwake: signal.isSending)
         .runsWhileVisible { signal.stop() }
-        .keepsAwake(while: signal.isSending)
-        // An interruption of the sound also stops the light. A second stop would hide a failure of the light.
         .onChange(of: signal.sound.isPlaying) {
-            if !signal.sound.isPlaying, usesSound, signal.isSending { signal.stop() }
+            if !signal.sound.isPlaying, signal.isSending { signal.soundStopped() }
         }
     }
 }

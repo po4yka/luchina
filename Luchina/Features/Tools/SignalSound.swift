@@ -55,6 +55,10 @@ final class SignalSound {
     }
 
     static func playOnSpeaker(_ sound: Data, audible: Bool) throws -> Playback {
+        #if DEBUG && targetEnvironment(simulator)
+        // A UI test uses this argument, because the simulator plays through the Mac.
+        if UserDefaults.standard.bool(forKey: "simulateSound") { return Playback(setAudible: { _ in }, stop: {}) }
+        #endif
         let session = AVAudioSession.sharedInstance()
         let release: @MainActor () -> Void = {
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
@@ -122,10 +126,11 @@ extension SignalSound {
 
 extension View {
     /// Stops the sound when the user leaves, a call interrupts it or another audio device connects.
-    func managesSound(_ sound: SignalSound) -> some View {
+    /// A tool that also uses another output supplies its own state for Auto-Lock.
+    func managesSound(_ sound: SignalSound, keepsAwake: Bool? = nil) -> some View {
         let center = NotificationCenter.default
         return runsWhileVisible { sound.stop() }
-            .keepsAwake(while: sound.isPlaying)
+            .keepsAwake(while: keepsAwake ?? sound.isPlaying)
             .onReceive(center.publisher(for: AVAudioSession.didBecomeInactiveNotification).receive(on: DispatchQueue.main)) { note in
                 // A late notification about stop() must not stop the next sound.
                 let context = note.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
@@ -147,6 +152,7 @@ struct SoundProblem: View {
     var body: some View {
         if let problem = sound.problem {
             Label(text(problem), systemImage: "exclamationmark.triangle")
+                .onAppear { AccessibilityNotification.Announcement(text(problem)).post() }
         }
     }
 
@@ -156,5 +162,21 @@ struct SoundProblem: View {
         case .interrupted: app.text("Another app or a call interrupted the sound. Start it again.", table: "Whistle")
         case .externalOutput: app.text("Disconnect headphones and other audio devices. The signal uses only the iPhone speaker.", table: "Whistle")
         }
+    }
+}
+
+/// The volume buttons can make a signal silent.
+struct LowVolumeWarning: View {
+    @Environment(\.appLocale) private var app
+    @State private var volume = AVAudioSession.sharedInstance().outputVolume
+    let sound: SignalSound
+
+    var body: some View {
+        Group {
+            if sound.isPlaying, volume < 0.8 {
+                Label(app.text("The volume is low. Raise it with the side buttons.", table: "Whistle"), systemImage: "speaker.wave.1")
+            }
+        }
+        .onReceive(AVAudioSession.sharedInstance().publisher(for: \.outputVolume).receive(on: DispatchQueue.main)) { volume = $0 }
     }
 }

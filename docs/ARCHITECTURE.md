@@ -139,7 +139,7 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 
 [CompassSensor](../Luchina/Features/Tools/CompassView.swift) shows true north if Core Location supplies it and magnetic north if not. The magnetic heading needs no permission. The screen asks for location access because coordinates and true north need it. It never changes the current country. [PressureLog](../Luchina/Features/Tools/PressureView.swift) keeps at most one reading for each 10 minutes of the last 24 hours in the app preferences. The altimeter needs motion access. The tilt sensor does not.
 
-A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock while a signal, a sensor or a storm timer runs. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet does not stop a signal.
+A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock while a signal, a sensor or a storm timer runs. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet covers the stop button, so it stops the sound. A light signal continues. If the light or the sound of Morse code fails, the other output continues and the screen shows the problem.
 
 ## Build boundaries
 
