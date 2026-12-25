@@ -104,6 +104,8 @@ struct MemberState: Equatable {
     /// The state to show now. Old good news becomes unknown.
     let kind: StatusKind
     let last: CheckIn?
+    /// A request for help that a later record of lost contact did not answer.
+    var help: CheckIn?
     var current: Bool { last != nil && last?.kind == kind }
 }
 
@@ -138,11 +140,15 @@ extension Household {
             return latest(myUpdates)?.id == report.id && state(report, at: date).current
         }
         let state = state(of: member, at: date)
-        return state.current && state.last?.id == report.id
+        return (state.current && state.last?.id == report.id) || state.help?.id == report.id
     }
 
     func state(of member: UUID, at date: Date) -> MemberState {
-        state(latest(of: member), missed: missedContact(member, at: date) != nil, at: date)
+        var state = state(latest(of: member), missed: missedContact(member, at: date) != nil, at: date)
+        if state.kind == .lost, let contact = latest(history.filter { $0.member == member && $0.kind.isContact }), contact.kind == .help {
+            state.help = contact
+        }
+        return state
     }
 
     func state(_ last: CheckIn?, missed: Bool = false, at date: Date) -> MemberState {
@@ -150,7 +156,8 @@ extension Household {
         // Never hide a request for help or a loss of contact because it is old.
         if last.kind == .help || last.kind == .lost { return MemberState(kind: last.kind, last: last) }
         let age = date.timeIntervalSince(last.time)
-        let fresh = age >= -300 && age < Double(freshHours * 3600) && !missed
+        let fresh = age >= -300 && age < Double(freshHours * 3600) && !missed &&
+            restoredDate.map { last.time > $0 } ?? true
         return MemberState(kind: fresh ? last.kind : .unknown, last: last)
     }
 

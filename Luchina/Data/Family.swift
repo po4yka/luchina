@@ -97,17 +97,15 @@ extension Household {
     }
 
     mutating func save(_ member: Member) {
-        let old = members.first { $0.id == member.id }?.name.trimmed
         if let index = members.firstIndex(where: { $0.id == member.id }) { members[index] = member }
         else { members.append(member) }
-        if old != member.name.trimmed { linkOwner(member.id) }
+        renameOwner(member.id)
     }
 
     mutating func save(_ pet: Pet) {
-        let old = pets.first { $0.id == pet.id }?.name.trimmed
         if let index = pets.firstIndex(where: { $0.id == pet.id }) { pets[index] = pet }
         else { pets.append(pet) }
-        if old != pet.name.trimmed { linkOwner(pet.id) }
+        renameOwner(pet.id)
     }
 
     private var names: [(id: UUID, name: String)] {
@@ -117,18 +115,11 @@ extension Household {
     /// The entered name. It is empty for a member who has only a number.
     func enteredName(of id: UUID) -> String { names.first { $0.id == id }?.name ?? "" }
 
-    /// Link a text label to a new name only if no other member or pet has that name.
-    private mutating func linkOwner(_ id: UUID) {
+    /// Only the user links a medicine. An equal name does not prove who the owner is.
+    private mutating func renameOwner(_ id: UUID) {
         let name = enteredName(of: id)
-        let certain = !name.isEmpty && names.count { $0.name.caseInsensitiveCompare(name) == .orderedSame } == 1
-        for index in medicines.indices {
-            if medicines[index].ownerID == id {
-                medicines[index].owner = name
-            } else if certain, medicines[index].ownerID == nil,
-                      medicines[index].owner.trimmed.caseInsensitiveCompare(name) == .orderedSame {
-                medicines[index].ownerID = id
-            }
-        }
+        guard !name.isEmpty else { return }
+        for index in medicines.indices where medicines[index].ownerID == id { medicines[index].owner = name }
     }
 
     mutating func removeMember(_ id: UUID) {
@@ -156,17 +147,22 @@ extension Household {
     }
 
     /// A backup can be older than events from its device. A restored plan never reuses that device ID.
-    func restored(over current: Household) -> Household {
+    func restored(over current: Household, at date: Date = .now) -> Household {
         var plan = self
+        plan.restoredDate = date
         var device = Device()
         var known: Set<UUID> = [current.thisDevice]
         while let earlier = current.devices.first(where: { !known.contains($0.id) && $0.successor.map(known.contains) == true }) {
             known.insert(earlier.id)
         }
+        // The backup can know a later record of this iPhone that the current plan does not have.
+        while let later = plan.devices.first(where: { known.contains($0.id) && $0.successor.map { !known.contains($0) } == true })?.successor {
+            known.insert(later)
+        }
         if let index = plan.devices.lastIndex(where: { known.contains($0.id) }) {
             device.name = plan.devices[index].name
             device.owner = plan.devices[index].owner
-            plan.devices[index].replaced = .now
+            plan.devices[index].replaced = date
             plan.devices[index].successor = device.id
         }
         if device.owner == nil, plan.members.count == 1 { device.owner = plan.members[0].id }
@@ -186,8 +182,18 @@ extension Household {
         func undated(_ points: [MeetingPoint]) -> [MeetingPoint] {
             points.map { point in var point = point; point.updated = .distantPast; return point }
         }
+        // Each iPhone sets these dates locally. They are not part of the agreement.
+        func undated(_ windows: [ContactWindow]) -> [ContactWindow] {
+            windows.map { window in
+                var window = window
+                window.agreed = .distantPast
+                window.joined = [:]
+                window.missed = [:]
+                return window
+            }
+        }
         return city == other.city && members == other.members && pets == other.pets && groups == other.groups &&
-            contacts == other.contacts && undated(points) == undated(other.points) && windows == other.windows &&
+            contacts == other.contacts && undated(points) == undated(other.points) && undated(windows) == undated(other.windows) &&
             windowNote == other.windowNote && rules == other.rules
     }
 

@@ -28,7 +28,11 @@ struct PlanBackup {
         let clear = try AES.GCM.open(box, using: SymmetricKey(data: bytes), authenticating: header)
         let snapshot = try JSONDecoder().decode(PlanSnapshot.self, from: clear)
         guard (3 ... PlanSnapshot.current).contains(snapshot.version) else { throw VaultError.corrupted }
-        return snapshot.plan
+        guard snapshot.version < 5 else { return snapshot.plan }
+        // The device record from the conversion stands for no known iPhone.
+        var plan = snapshot.plan
+        plan.devices[0].replaced = .now
+        return plan
     }
 
     @concurrent static func read(_ url: URL, code: String) async throws -> Household {

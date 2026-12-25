@@ -53,6 +53,14 @@ struct PaperView: View {
                     Toggle(app.text("Coordinates in degrees"), isOn: $selection.coordinates)
                 }
             }
+            if !plan.windowNote.trimmed.isEmpty {
+                Section {
+                    DetailLabel(title: app.text("Contact time from an earlier version", table: "Family"),
+                                detail: plan.windowNote, symbol: "clock.badge.exclamationmark", color: .orange)
+                } footer: {
+                    Text(app.text("The PDF does not contain this text. Add a contact time first.", table: "Family"))
+                }
+            }
             if !plan.windows.isEmpty {
                 Section(app.text("Contact times", table: "Family")) {
                     ForEach(plan.windows) { window in
@@ -132,16 +140,12 @@ private struct PaperPreview: View {
 }
 
 /// The system presents these panels outside the SwiftUI tree, so a lock does not remove them.
+/// The share sheet can open its own print panel or a message, so remove each presented panel, not only known types.
 @MainActor func closePaperPanels() {
     UIPrintInteractionController.shared.dismiss(animated: false)
     for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-        for window in scene.windows {
-            var top = window.rootViewController
-            while let next = top?.presentedViewController {
-                // This also removes each panel that the share sheet opened, for example a message.
-                if next is UIActivityViewController { top?.dismiss(animated: false); break }
-                top = next
-            }
+        for window in scene.windows where window.rootViewController?.presentedViewController != nil {
+            window.rootViewController?.dismiss(animated: false)
         }
     }
 }

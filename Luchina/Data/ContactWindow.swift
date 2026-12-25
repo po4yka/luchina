@@ -17,6 +17,8 @@ struct ContactWindow: Identifiable, Codable, Equatable {
     var agreed = Date.now
     /// When a person became part of this contact after the agreement.
     var joined: [UUID: Date] = [:]
+    /// Contacts that a person missed before the schedule changed. A later contact ends them.
+    var missed: [UUID: DateInterval] = [:]
 
     /// An unknown zone stays readable. A different iOS version can have other zone data.
     var valid: Bool {
@@ -41,12 +43,21 @@ struct ContactWindow: Identifiable, Codable, Equatable {
         for offset in 0 ... 8 {
             guard let day = calendar.date(byAdding: .day, value: offset, to: today),
                   weekdays.contains(calendar.component(.weekday, from: day)),
-                  let start = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day,
-                                            matchingPolicy: .nextTime, repeatedTimePolicy: .first),
-                  start > date else { continue }
+                  let start = start(on: day, calendar), start > date else { continue }
             return DateInterval(start: start, duration: length)
         }
         return nil
+    }
+
+    /// `date(bySettingHour:)` loses the day if the gap reaches midnight or lasts 30 minutes.
+    private func start(on day: Date, _ calendar: Calendar) -> Date? {
+        var parts = calendar.dateComponents([.year, .month, .day], from: day)
+        parts.hour = hour
+        parts.minute = minute
+        guard let start = calendar.date(from: parts) else { return nil }
+        let clock = calendar.dateComponents([.hour, .minute], from: start)
+        if clock.hour == hour, clock.minute == minute { return start }
+        return calendar.timeZone.nextDaylightSavingTimeTransition(after: start.addingTimeInterval(-6 * 3600)) ?? start
     }
 
     /// The open window or the next one.
@@ -96,7 +107,8 @@ struct MissedRule: Identifiable, Codable, Equatable {
 struct MissedContact: Equatable, Identifiable {
     let member: UUID
     let window: ContactWindow
-    let ended: Date
+    let time: DateInterval
+    var ended: Date { time.end }
     var id: UUID { member }
 }
 
@@ -111,12 +123,17 @@ extension Household {
             .min { $0.1.start < $1.1.start }
     }
 
-    /// A person who joins a contact is not late for its earlier times.
+    /// A person who joins a contact is not late for its earlier times. A new schedule does not clear a missed contact.
     mutating func updateExpectations(from old: Household, at date: Date = .now) {
         for index in windows.indices {
             guard let before = old.windows.first(where: { $0.id == windows[index].id }) else { continue }
             for member in members where expects(member.id, in: windows[index]) {
-                if old.members.contains(where: { $0.id == member.id }), old.expects(member.id, in: before) { continue }
+                if old.members.contains(where: { $0.id == member.id }), old.expects(member.id, in: before) {
+                    if !windows[index].hasSameSchedule(as: before) {
+                        windows[index].missed[member.id] = old.missedContact(member.id, in: before, at: date)?.time
+                    }
+                    continue
+                }
                 windows[index].joined[member.id] = date
             }
         }
@@ -124,14 +141,20 @@ extension Household {
 
     /// The first window that ended without a report since the last contact with this member.
     func missedContact(_ member: UUID, at date: Date) -> MissedContact? {
+        windows.compactMap { missedContact(member, in: $0, at: date) }.min { $0.ended < $1.ended }
+    }
+
+    private func missedContact(_ member: UUID, in window: ContactWindow, at date: Date) -> MissedContact? {
         // Without an owner of this iPhone, the missing person can be its user.
-        guard let me, member != me else { return nil }
-        let contact = history.filter { $0.member == member && $0.kind.isContact }.map(\.time).max()
-        return windows.filter { expects(member, in: $0) }.compactMap { window -> MissedContact? in
-            let since = [window.agreed, window.joined[member], contact].compactMap(\.self).max() ?? window.agreed
-            guard let time = window.next(startingAfter: since), time.end <= date else { return nil }
-            return MissedContact(member: member, window: window, ended: time.end)
-        }.min { $0.ended < $1.ended }
+        guard let me, member != me, expects(member, in: window) else { return nil }
+        // After a restore, this iPhone does not know the reports that came after the backup.
+        let known = [history.filter { $0.member == member && $0.kind.isContact }.map(\.time).max(), restoredDate].compactMap(\.self).max()
+        if let earlier = window.missed[member], known.map({ $0 < earlier.start }) ?? true {
+            return MissedContact(member: member, window: window, time: earlier)
+        }
+        let since = [window.agreed, window.joined[member], known].compactMap(\.self).max() ?? window.agreed
+        guard let time = window.next(startingAfter: since), time.end <= date else { return nil }
+        return MissedContact(member: member, window: window, time: time)
     }
 
     func dueRules(_ missed: MissedContact, at date: Date) -> [MissedRule] {

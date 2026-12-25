@@ -137,7 +137,8 @@ private struct MainTabs: View {
     }
 
     private func lock() {
-        closePaperPanels()
+        // Settings contains no private data and keeps its unsaved choice. No private panel can be above it.
+        if !showSettings { closePaperPanels() }
         session.lock()
         generation += 1
         tab = .now

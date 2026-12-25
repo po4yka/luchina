@@ -44,7 +44,13 @@ struct MemberStatusLabel: View {
     private func detail(_ state: MemberState) -> String {
         guard let last = state.last else { return app.text("No reports", table: "Family") }
         let details = last.textDetails(app, at: date)
+        if let help = state.help { return details + "\n" + earlier(help) }
         if state.current { return details }
+        return earlier(last)
+    }
+
+    private func earlier(_ last: CheckIn) -> String {
+        let details = last.textDetails(app, at: date)
         return app.text("Last report — \(last.kind.memberTitle(app))", table: "Family") + "\n" + details
     }
 }

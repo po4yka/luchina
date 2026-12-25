@@ -154,7 +154,8 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let current = Household()
         let restored = verified.restored(over: current)
         #expect(restored.valid && restored.thisDevice != verified.thisDevice && restored.thisDevice != current.thisDevice)
-        #expect(restored.me == nil && restored.devices.count == 2)
+        // The old backup does not name an iPhone, so only this iPhone is active.
+        #expect(restored.me == nil && restored.devices.filter { $0.replaced == nil }.map(\.id) == [restored.thisDevice])
     }
 
     @Test func `a second restore of one backup still knows this iPhone`() throws {
@@ -165,6 +166,37 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let again = saved.restored(over: saved.restored(over: first))
         #expect(again.valid && again.me == backup.me && again.devices.count { $0.replaced == nil } == 1)
         #expect(first.me == backup.me)
+    }
+
+    @Test func `a restore does not report missing people or old safety`() throws {
+        var backup = Household()
+        let ben = Member(name: "Ben")
+        backup.save(ben)
+        backup.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T00:00:00Z"))]
+        func report(_ kind: StatusKind, _ time: String) throws -> CheckIn {
+            try CheckIn(kind: kind, place: "", created: date(time), member: ben.id, source: .call, received: date(time))
+        }
+        backup.history = try [report(.safe, "2027-01-05T17:00:00Z")]
+        let restore = try date("2027-01-05T18:00:00Z")
+        let soon = backup.restored(over: backup, at: restore)
+        #expect(try backup.state(of: ben.id, at: date("2027-01-05T18:01:00Z")).kind == .safe)
+        #expect(try soon.state(of: ben.id, at: date("2027-01-05T18:01:00Z")).kind == .unknown)
+        var late = try backup.restored(over: backup, at: date("2027-01-09T12:00:00Z"))
+        #expect(try backup.missedContact(ben.id, at: date("2027-01-09T12:01:00Z")) != nil)
+        #expect(try late.missedContact(ben.id, at: date("2027-01-09T12:01:00Z")) == nil)
+        #expect(try late.missedContact(ben.id, at: date("2027-01-09T20:30:00Z"))?.ended == date("2027-01-09T20:30:00Z"))
+        try late.history.append(report(.safe, "2027-01-09T13:00:00Z"))
+        #expect(try late.state(of: ben.id, at: date("2027-01-09T13:01:00Z")).kind == .safe)
+        backup.history = try [report(.help, "2027-01-05T17:00:00Z")]
+        #expect(backup.restored(over: backup, at: restore).state(of: ben.id, at: restore).kind == .help)
+    }
+
+    @Test func `a restore after another branch leaves one active record of this iPhone`() {
+        let first = Household()
+        let second = first.restored(over: first)
+        // A return to the older backup forgets the second record. The newer backup still has it.
+        let again = second.restored(over: first.restored(over: second))
+        #expect(again.valid && again.me == first.me && again.devices.count { $0.replaced == nil } == 1)
     }
 
     @Test @MainActor func `restoring on the same iPhone keeps its owner and retires the old device ID`() async throws {
@@ -188,8 +220,8 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     @Test func `removal clears references and keeps labels`() {
         var plan = Household()
         var second = Member(name: "Ben")
-        plan.medicines = [Medicine(name: "Sample", owner: " ben "), Medicine(name: "Other", owner: "Guest")]
         plan.save(second)
+        plan.medicines = [Medicine(name: "Sample", owner: "Ben", ownerID: second.id), Medicine(name: "Other", owner: "Guest")]
         plan.pets = [Pet(name: "Rex", caregiver: second.id)]
         plan.groups = [FamilyGroup(name: "City", members: [second.id])]
         plan.windows = [ContactWindow(zone: "Europe/Berlin", group: plan.groups[0].id)]
@@ -205,19 +237,22 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(plan.medicines[0].ownerID == nil && plan.medicines[0].owner == "Benjamin")
     }
 
-    @Test func `two members with one name never receive a link`() {
+    @Test func `a corrected name never moves a medicine to another person`() {
         var plan = Household()
         plan.medicines = [Medicine(name: "Sample", owner: "Ann")]
-        plan.members = [Member(name: "Ann"), Member()]
-        var second = plan.members[1]
-        second.name = "ann"
-        plan.save(second)
-        #expect(plan.medicines[0].ownerID == nil)
-        // The label can belong to the removed person.
-        plan.removeMember(plan.members[0].id)
-        second.phone = "0555"
-        plan.save(second)
-        #expect(plan.medicines[0].ownerID == nil)
+        var first = plan.members[0]
+        first.name = "Ann"
+        plan.save(first)
+        first.name = "Bob"
+        plan.save(first)
+        plan.save(Member(name: "Ann"))
+        #expect(plan.medicines[0].ownerID == nil && plan.medicines[0].owner == "Ann")
+        // An empty name keeps the last label of a selected owner.
+        plan.medicines[0].ownerID = first.id
+        plan.save(first)
+        first.name = ""
+        plan.save(first)
+        #expect(plan.medicines[0].owner == "Bob")
     }
 
     @Test func `a link follows the member when the numbers change`() throws {
@@ -311,6 +346,19 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(try window.next(startingAfter: autumn)?.start == date("2027-11-01T01:30:00Z"))
     }
 
+    /// The gap can reach midnight or last 30 minutes.
+    @Test(arguments: [
+        ("America/Nuuk", 23, 30, "2027-03-27T12:00:00Z", "2027-03-28T01:00:00Z", "2027-03-29T00:30:00Z"),
+        ("Australia/Lord_Howe", 2, 0, "2027-10-02T12:00:00Z", "2027-10-02T15:30:00Z", "2027-10-03T15:00:00Z"),
+        ("Antarctica/Troll", 1, 30, "2027-03-27T12:00:00Z", "2027-03-28T01:00:00Z", "2027-03-28T23:30:00Z"),
+        ("America/Santiago", 0, 0, "2027-09-04T12:00:00Z", "2027-09-05T04:00:00Z", "2027-09-06T03:00:00Z"),
+    ]) func `a clock change never removes a contact`(_ zone: String, _ hour: Int, _ minute: Int, _ now: String, _ moved: String, _ after: String) throws {
+        let window = ContactWindow(hour: hour, minute: minute, zone: zone)
+        let start = try #require(window.next(startingAfter: date(now))?.start)
+        #expect(try start == date(moved))
+        #expect(try window.next(startingAfter: start)?.start == date(after))
+    }
+
     @Test func `weekdays belong to the agreed zone and an open window stays current`() throws {
         // Sunday 23:30 in Los Angeles is Monday in Tbilisi.
         let window = ContactWindow(hour: 23, minute: 30, zone: "America/Los_Angeles", weekdays: [1], minutes: 60)
@@ -374,6 +422,29 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
 }
 
 @Suite struct FamilyStateTests {
+    @Test func `a new schedule keeps a missed contact until there is news`() throws {
+        var old = Household()
+        let ben = Member(name: "Ben")
+        old.save(ben)
+        old.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T00:00:00Z"))]
+        old.history = try [report(.safe, "2027-01-01T17:00:00Z", ben.id)]
+        let now = try date("2027-01-01T20:40:00Z")
+        let missed = try #require(old.missedContact(ben.id, at: now))
+        var plan = old
+        plan.windows[0].minutes = 35
+        plan.windows[0].agreed = now
+        plan.updateExpectations(from: old, at: now)
+        #expect(plan.missedContact(ben.id, at: now)?.time == missed.time)
+        #expect(plan.state(of: ben.id, at: now).kind == .unknown)
+        // A second change keeps it too.
+        var again = plan
+        again.windows[0].hour = 21
+        again.updateExpectations(from: plan, at: now)
+        #expect(again.missedContact(ben.id, at: now)?.time == missed.time)
+        try again.history.append(report(.safe, "2027-01-01T20:45:00Z", ben.id))
+        #expect(try again.missedContact(ben.id, at: date("2027-01-01T20:50:00Z")) == nil)
+    }
+
     private func report(_ kind: StatusKind, _ created: String, _ member: UUID, received: String? = nil) throws -> CheckIn {
         try CheckIn(kind: kind, place: "", created: date(created), member: member, author: member, source: .call, received: received.map(date))
     }
@@ -401,6 +472,20 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(try plan.state(of: ben.id, at: date("2027-01-01T14:30:00Z")).kind == .unknown)
         plan.history = try [report(.help, "2027-01-01T12:00:00Z", ben.id)]
         #expect(try plan.state(of: ben.id, at: date("2027-01-05T00:00:00Z")).kind == .help)
+    }
+
+    @Test func `a loss of contact does not hide a request for help`() throws {
+        var plan = Household()
+        let ben = Member()
+        plan.save(ben)
+        plan.history = try [report(.help, "2027-01-01T12:00:00Z", ben.id),
+                            CheckIn(kind: .lost, place: "", created: date("2027-01-01T15:00:00Z"), member: ben.id)]
+        let now = try date("2027-01-03T00:00:00Z")
+        let state = plan.state(of: ben.id, at: now)
+        #expect(state.kind == .lost && state.help?.id == plan.history[0].id)
+        #expect(plan.isCurrent(plan.history[0], at: now) && plan.isCurrent(plan.history[1], at: now))
+        plan.history = try [plan.history[0], report(.safe, "2027-01-01T13:00:00Z", ben.id), plan.history[1]]
+        #expect(plan.state(of: ben.id, at: now).help == nil && !plan.isCurrent(plan.history[0], at: now))
     }
 
     @Test func `a late old report and a wrong clock do not hide newer news`() throws {

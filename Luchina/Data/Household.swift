@@ -131,6 +131,8 @@ struct Household: Codable, Equatable {
 
     var devices: [Device]
     var thisDevice: UUID
+    /// When a backup replaced the plan on this iPhone. Later reports can be missing.
+    var restoredDate: Date?
     var revision = PlanRevision()
     var confirmations: [PlanConfirmation] = []
 

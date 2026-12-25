@@ -121,18 +121,29 @@ final class FamilyFlowTests: XCTestCase {
     }
 
     func testLockClosesPrintAndSharePanels() {
-        for (id, panel) in [("paper.share", app.otherElements["ActivityListView"]), ("paper.print", app.navigationBars["Options"])] {
+        let share = app.otherElements["ActivityListView"]
+        let print = app.navigationBars["Options"]
+        // The share sheet can open another panel above it.
+        for (id, action, panel) in [("paper.share", nil, share), ("paper.print", nil, print), ("paper.share", "Print", print),
+                                    ("paper.share", "Save to Files", app.buttons["Save"])] as [(String, String?, XCUIElement)] {
             openFamily()
             tap(app.buttons["family.paper"])
             tap(app.buttons["paper.preview"])
             tap(app.buttons[id])
+            if let action {
+                XCTAssertTrue(share.waitForExistence(timeout: 15), app.debugDescription)
+                let row = app.cells[action].firstMatch
+                if !row.waitForExistence(timeout: 5) || !row.isHittable { share.swipeUp() }
+                row.tap()
+            }
             XCTAssertTrue(panel.waitForExistence(timeout: 15), app.debugDescription)
+            capture("before-lock-\(id)-\(action ?? "alone")")
             XCUIDevice.shared.press(.home)
             XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
             app.activate()
             XCTAssertTrue(app.tabBars.buttons["Family"].waitForExistence(timeout: 8))
-            XCTAssertFalse(panel.exists)
-            capture("after-lock-\(id)")
+            capture("after-lock-\(id)-\(action ?? "alone")")
+            XCTAssertFalse(panel.exists || share.exists)
             tap(app.tabBars.buttons["Family"])
             XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
         }

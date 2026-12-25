@@ -55,10 +55,10 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 - **FAM-01** — Keep members, pets, groups, trusted contacts and iPhones as records with stable IDs. Let each member have a role, language, time zone, phone and responsibilities. Leave unknown values empty. Keep the location choice off by default. Count only members who use the household supplies in the estimate.
 - **FAM-02** — Support a primary, an alternate and an out-of-town meeting point. Do not assign a purpose to an earlier point.
 - **FAM-03** — Repeat a contact time on selected weekdays in one agreed time zone. Two people who enter the same values must see the same moment, also across clock changes in either zone. Show the local time and its changes. Count missed contact rules from the end of the contact time. Never contact anyone automatically.
-- **FAM-04** — Distinguish safe, help, on the way, arrived, changed plan, loss of contact and unknown. Show author, creation, receipt, age, source and acknowledgement for each report. Change old good news to unknown after the selected time or a missed contact. Keep a request for help visible with its age. Never imply delivery.
+- **FAM-04** — Distinguish safe, help, on the way, arrived, changed plan, loss of contact and unknown. Show author, creation, receipt, age, source and acknowledgement for each report. Change old good news to unknown after the selected time or a missed contact. Keep a request for help visible with its age. A later record of lost contact does not hide it. Never imply delivery.
 - **FAM-05** — Record a confirmation of one plan version. A change of the agreed plan needs a new confirmation. State that the record is local.
 - **FAM-06** — Create an A4 plan and a wallet card. Let the user select contacts, meeting points, times and local numbers and see the document before export or printing. Exclude supplies, medicines and reports. Support a document language that differs from the interface.
-- **FAM-07** — Open every earlier plan without loss. Keep text that the app cannot convert visible. Link rates and medicine owners only with a certain match. See [the conversion](ARCHITECTURE.md#family-fields-in-version-5).
+- **FAM-07** — Open every earlier plan without loss. Keep text that the app cannot convert visible. Link rates only with a certain match. Let only the user link a medicine to a member or a pet. See [the conversion](ARCHITECTURE.md#family-fields-in-version-5).
 
 ## Seven core capabilities for 1.0
 
