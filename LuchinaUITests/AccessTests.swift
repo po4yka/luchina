@@ -54,6 +54,48 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    func testLockedShelterTimerSurvivesRelaunch() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let arguments = ["-showUnapprovedShelter", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+            var app = openTools(locale, arguments: arguments)
+            open("tool.shelter", in: app)
+            let stop = app.buttons["shelter.stop"]
+            if app.buttons["shelter.start"].waitForExistence(timeout: 8) {
+                attach(app, "Shelter-start-\(locale)")
+                open("shelter.start", in: app)
+            }
+            let elapsed = app.descendants(matching: .any)["shelter.elapsed"].firstMatch
+            XCTAssertTrue(elapsed.waitForExistence(timeout: 8))
+            attach(app, "Shelter-\(locale)")
+            if locale == "en-001" {
+                for warning in ["Follow local authorities and official broadcasts over this app.",
+                                "The end of a period does not mean that it is safe to go outside. Check official instructions."] {
+                    XCTAssertTrue(app.staticTexts[warning].exists, warning)
+                }
+            }
+            app.terminate()
+
+            app = openTools(locale, arguments: arguments)
+            open("tool.shelter", in: app)
+            XCTAssertTrue(elapsed.waitForExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["shelter.start"].exists)
+            for _ in 0 ..< 8 where !(stop.exists && stop.isHittable) { app.swipeUp(velocity: .slow) }
+            stop.tap()
+            let confirm = app.buttons["shelter.stop.confirm"].firstMatch
+            XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+            confirm.tap()
+            XCTAssertTrue(stop.waitForNonExistence(timeout: 8))
+            app.terminate()
+        }
+    }
+
+    private func open(_ identifier: String, in app: XCUIApplication) {
+        let button = app.buttons[identifier].firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 8))
+        for _ in 0 ..< 5 where !button.isHittable { app.swipeUp(velocity: .slow) }
+        button.tap()
+    }
+
     func testLockedLightControls() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: [
