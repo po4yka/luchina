@@ -1,0 +1,55 @@
+# Luchina interface design
+
+Luchina helps people use a household plan without internet access. On Now, the user can identify the current mode, find the next action and record a status. Keep these tasks usable in low light, with large text and with one hand.
+
+Follow the [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/), [accessibility guidance](https://developer.apple.com/design/human-interface-guidelines/accessibility) and [Liquid Glass guidance](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass) for iPhone on iOS 27.3.
+
+## Setup and settings
+
+Use the same native form for initial setup and later changes. Show the language in its own language. Show the region in the selected language. Let the user search by name or code and keep Worldwide easy to find. The preview shows the currency for new entries and the availability of regional information.
+
+During setup, keep Urgent and the manual network check available. On Now, show Settings even when the plan is locked. Preview changes inside the form. Apply them on Continue or Save. Cancel must preserve the previous selection. Follow the [language and region rules](docs/LOCALIZATION.md) for fallback behavior.
+
+## Navigation
+
+Use five stable tabs with one `NavigationStack` per tab inside the system `TabView`. Keep locked tabs visible. Use large titles for root screens and inline titles for forms and individual steps. Communication opens from Now or setup.
+
+| Screen | Information | Main action |
+| --- | --- | --- |
+| Now | Mode, next action, status, communication, supplies and family | Select a mode or record a status |
+| Family | Contact plan, meeting points and newest check-ins first | Edit the plan, add a point or prepare an SMS |
+| Supplies | Number of complete categories and the minimum days when available | Update a quantity or rate |
+| Map | Coordinate diagram and list of all landmarks | Add or edit a meeting point |
+| Guides | Regional information, search and offline steps | Open a guide and follow one step at a time |
+| Communication | Check state, time, site responses and the user's observation about calls | Start a check |
+
+Use `NavigationLink` for a detail view and system disclosure indicators. Change the selected tab for a cross-tab action. Present Urgent in a sheet so that the user can return to an unfinished form. Show an emergency number above the steps only when a regional source exists. Include the region in the visible and spoken labels.
+
+Use a sheet with Cancel and Save for an edit. Keep the system appearance of authentication and message composition.
+
+## Visual rules
+
+| Element | Rule |
+| --- | --- |
+| Surfaces | Use the backgrounds, margins and separators of `List`, `Form` and `Section`. |
+| Materials | Let iOS draw toolbars, tabs and sheets. For guide controls, use `safeAreaBar`, `GlassEffectContainer`, `.glass` and `.glassProminent`. Keep text on a stable surface. |
+| Typography | Use system Dynamic Type styles. Use large title for the main value, title 2 for a mode or step, body or headline for a label, subheadline for detail and footnote for sources and dates. Use monospaced digits for changing values. |
+| Color | Use primary and secondary text. Use system blue for actions, red for urgency or expiration, orange for attention and green for a confirmed site response. Repeat the meaning in text or a symbol. |
+| Symbols | Use SF Symbols consistently for the same status. The sun links normal mode to the app icon. |
+| Motion | Use system transitions. Respect Reduce Motion and Reduce Transparency. Avoid flashing, repeated pulses and automatic step changes. |
+
+## Shared controls and states
+
+Keep reusable controls in [Components.swift](Luchina/App/Components.swift).
+
+- `DetailLabel` groups its title and detail for VoiceOver. Use `LabeledContent` for a value and label. Let names, addresses and times wrap.
+- `EntryField` keeps a visible label after entry. Show units, limits and required fields where needed. A prompt supplies no value. `Editor` keeps the draft after a failed save and lets the user retry.
+- `UnlockView` explains which data will become available. Show progress and allow a retry. Hide names, addresses, quantities and status history while locked.
+- Use `ContentUnavailableView` for an empty diagram or search. Keep landmarks without coordinates in the list.
+- Supply progress counts complete categories. Distinguish a known zero from a missing estimate. Keep the date and units near the value.
+- Distinguish an idle check, a pending check, a response, no response and insufficient evidence. Show hosts and the IP disclosure before the request.
+- Distinguish a local check-in from an SMS draft. Never promise delivery or emergency assistance.
+
+## Interface review
+
+Check both appearances on a compact iPhone and a Pro Max. Test long translations and accessibility text sizes. Keep primary targets at least 44 × 44 points and keep the last row clear of the bottom bar. Use VoiceOver to check heading order, selected options, fields, coordinate labels and step changes. Hide decorative symbols from speech. Follow the [verification scenarios](docs/TESTING.md) for offline, locked and failure states.

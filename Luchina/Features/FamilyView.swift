@@ -1,7 +1,15 @@
 import MessageUI
 import SwiftUI
 
+extension CheckIn {
+    func textDetails(_ app: AppLocale) -> String {
+        [place, app.timestamp(created)]
+            .filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+}
+
 struct FamilyView: View {
+    @Environment(\.appLocale) private var app
     let plan: Household
     @State private var edit = false
     @State private var checkIn: StatusKind?
@@ -9,84 +17,108 @@ struct FamilyView: View {
 
     var body: some View {
         List {
-            Section("Грузия · \(plan.city.isEmpty ? "Город не задан" : plan.city)") {
-                LabeledContent("Люди", value: "\(plan.people)")
-                LabeledContent("Питомцы", value: "\(plan.pets)")
-                LabeledContent("Когда на связи", value: plan.window.isEmpty ? "Не задано" : plan.window)
-                LabeledContent("Контакт в другом регионе", value: plan.contact.isEmpty ? "Не задан" : plan.contact)
+            Section(app.text("Family plan")) {
+                DetailLabel(title: plan.city.isEmpty ? app.text("Household") : plan.city,
+                            detail: app.text("People — \(plan.people) · Pets — \(plan.pets)"), symbol: "person.2.fill", color: .purple)
+                DetailLabel(title: app.text("Check-in time"), detail: plan.window.isEmpty ? app.text("Not set") : plan.window,
+                            symbol: "clock.fill", color: .orange)
+                DetailLabel(title: app.text("Contact in another region"), detail: plan.contact.isEmpty ? app.text("No contact") : plan.contact,
+                            symbol: "person.crop.circle.fill")
                 if !plan.fallback.isEmpty {
-                    Text("Нет вестей \(plan.hours) ч. — \(plan.fallback)")
+                    DetailLabel(title: app.text("No news for \(plan.hours) h"), detail: plan.fallback, symbol: "bell.fill", color: .indigo)
                 }
-                Button("Изменить план", systemImage: "pencil") { edit = true }
+                Button(app.text("Edit plan"), systemImage: "pencil") { edit = true }
             }
-            Section("Встреча") {
-                PointList(plan: plan)
-            }
+            Section(app.text("Meeting points")) { PointList(plan: plan) }
             Section {
-                Menu("Добавить статус", systemImage: "plus.circle") {
+                Menu {
                     ForEach([StatusKind.safe, .help, .moving]) { kind in
-                        Button(kind.title) { checkIn = kind }
+                        Button(kind.title(app), systemImage: kind.symbol) { checkIn = kind }
                     }
+                } label: {
+                    Label(app.text("Add status"), systemImage: "plus.circle.fill")
                 }
                 ForEach(plan.history.reversed()) { event in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(event.text)
+                    VStack(alignment: .leading, spacing: 4) {
+                        DetailLabel(title: event.kind.title(app), detail: event.textDetails(app),
+                                    symbol: event.kind.symbol, color: event.kind.color)
                         if MFMessageComposeViewController.canSendText() {
-                            Button("Подготовить SMS", systemImage: "message") { message = event }
+                            Button(app.text("Prepare SMS"), systemImage: "message") { message = event }
+                                .buttonStyle(.bordered).accessibilityHint(event.text(app))
                         }
                     }
                 }
             } header: {
-                Text("Мои отметки на этом iPhone")
+                Text(app.text("My updates"))
             } footer: {
                 Text(MFMessageComposeViewController.canSendText()
-                    ? "SMS содержит статус, место и время открытым текстом. Получателя и отправку выбираете вы. Доставка не проверяется."
-                    : "На этом устройстве отправка SMS недоступна. Отметки видны только здесь.")
+                    ? app.text("The SMS includes your status, location and time in plain text. Choose the recipient and confirm before sending. The app cannot verify delivery.")
+                    : app.text("SMS is unavailable on this device. Only this iPhone shows these entries."))
             }
         }
         .sheet(isPresented: $edit) { PlanEditor(draft: plan) }
         .sheet(item: $checkIn) { CheckInEditor(kind: $0) }
-        .sheet(item: $message) { event in MessageComposer(text: event.text) }
+        .sheet(item: $message) { event in MessageComposer(text: event.text(app)) }
     }
 }
 
 private struct PlanEditor: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State var draft: Household
     var body: some View {
-        Editor(title: "Семейный план", save: { session.update { $0 = draft } }) {
-            Section("Грузия") {
-                TextField("Город", text: $draft.city)
-                Stepper("Люди: \(draft.people)", value: $draft.people, in: 1 ... 99)
-                Stepper("Питомцы: \(draft.pets)", value: $draft.pets, in: 0 ... 99)
+        Editor(title: app.text("Family plan"), save: { session.update { $0 = draft } }) {
+            Section(app.text("Household members")) {
+                EntryField(title: app.text("City"), prompt: app.text("City name"), text: $draft.city)
+                Stepper(app.text("People — \(draft.people)"), value: $draft.people, in: 1 ... 99)
+                Stepper(app.text("Pets — \(draft.pets)"), value: $draft.pets, in: 0 ... 99)
             }
-            Section("Связь") {
-                TextField("Время и часовой пояс", text: $draft.window)
-                TextField("Контакт в другом регионе", text: $draft.contact)
-                Stepper("Нет вестей, ч: \(draft.hours)", value: $draft.hours, in: 1 ... 168)
-                TextField("Что делать дальше", text: $draft.fallback, axis: .vertical)
+            Section(app.text("Communication")) {
+                EntryField(title: app.text("Check-in time"), prompt: app.text("Time and time zone"), text: $draft.window)
+                EntryField(title: app.text("Contact in another region"), prompt: app.text("Name and phone number"), text: $draft.contact)
+            }
+            Section(app.text("If there is no news")) {
+                Stepper(app.text("Wait \(draft.hours) h"), value: $draft.hours, in: 1 ... 168)
+                EntryField(title: app.text("What to do next"), prompt: app.text("Your plan"), text: $draft.fallback)
             }
         }
     }
 }
 
 struct CheckInEditor: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let kind: StatusKind
     @State private var place = ""
     var body: some View {
-        Editor(title: kind.title, valid: kind != .moving || !place.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+        Editor(title: app.text("My status"), valid: kind != .moving || !place.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
                save: {
                    session.update { $0.history.append(CheckIn(kind: kind, place: place, created: .now)) }
                }) {
             if kind == .help { EmergencyCall() }
             Section {
-                TextField(kind == .moving ? "Куда идёте" : "Где вы (необязательно)", text: $place)
-                ForEach(session.household?.points ?? []) { point in
-                    Button(point.name) { place = point.name }
+                Label { Text(kind.title(app)).font(.headline) } icon: {
+                    Image(systemName: kind.symbol).foregroundStyle(kind.color)
                 }
+                EntryField(title: kind == .moving ? app.text("Destination") : app.text("Your location"),
+                           prompt: kind == .moving ? app.text("Enter a meeting point") : app.text("Optional"), text: $place)
             } footer: {
-                Text("Запись останется на этом iPhone. Никто не получит уведомление. Для SMS откройте «Семья» после сохранения.")
+                Text(app.text("This entry stays on this iPhone. It does not notify anyone. You can send an SMS from Family."))
+            }
+            if let points = session.household?.points, !points.isEmpty {
+                Section(app.text("Meeting points")) {
+                    ForEach(points) { point in
+                        Button {
+                            place = point.name
+                        } label: {
+                            HStack {
+                                Text(point.name).foregroundStyle(.primary)
+                                Spacer()
+                                if place == point.name { Image(systemName: "checkmark") }
+                            }
+                        }.accessibilityAddTraits(place == point.name ? .isSelected : [])
+                    }
+                }
             }
         }
     }

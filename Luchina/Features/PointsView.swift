@@ -1,21 +1,27 @@
 import SwiftUI
 
 struct PointsView: View {
+    @Environment(\.appLocale) private var app
     let plan: Household
     var body: some View {
         List {
             Section {
                 let places = plan.points.filter { $0.latitude != nil && $0.longitude != nil }
                 if places.isEmpty {
-                    ContentUnavailableView("Схема мест встречи", systemImage: "mappin.and.ellipse",
-                                           description: Text("Добавьте точку с координатами. Текстовые ориентиры останутся в списке."))
+                    ContentUnavailableView {
+                        Label(app.text("No points on the diagram"), systemImage: "map")
+                    } description: {
+                        Text(app.text("Add coordinates to at least one meeting point. The list also shows places without coordinates."))
+                    }
                 } else {
-                    Diagram(points: places).frame(height: 245)
+                    Diagram(points: places)
+                        .aspectRatio(1.4, contentMode: .fit)
+                        .listRowInsets(EdgeInsets())
                 }
             } footer: {
-                Text("Офлайн-схема по введённым координатам. Север сверху. Дороги и маршруты не показаны.")
+                Text(app.text("Offline diagram of your coordinates. North is up. It does not show roads or routes."))
             }
-            Section("Точки сбора") { PointList(plan: plan) }
+            Section(app.text("Meeting points")) { PointList(plan: plan) }
         }
     }
 }
@@ -35,49 +41,77 @@ private struct Diagram: View {
             ZStack {
                 Canvas { context, size in
                     var grid = Path()
-                    for x in stride(from: 0.0, through: size.width, by: 24) {
+                    for x in stride(from: 0.0, through: size.width, by: 32) {
                         grid.move(to: CGPoint(x: x, y: 0))
                         grid.addLine(to: CGPoint(x: x, y: size.height))
                     }
-                    for y in stride(from: 0.0, through: size.height, by: 24) {
+                    for y in stride(from: 0.0, through: size.height, by: 32) {
                         grid.move(to: CGPoint(x: 0, y: y))
                         grid.addLine(to: CGPoint(x: size.width, y: y))
                     }
-                    context.stroke(grid, with: .color(.secondary.opacity(0.24)), lineWidth: 1)
+                    context.stroke(grid, with: .color(.secondary.opacity(0.16)), lineWidth: 1)
                 }
                 ForEach(Array(points.enumerated()), id: \.element.id) { i, point in
-                    Text("\(i + 1)").font(.headline).foregroundStyle(.white)
-                        .frame(width: 34, height: 34).background(Color.accentColor, in: .circle)
+                    Text("\(i + 1)").font(.headline).monospacedDigit()
+                        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+                        .foregroundStyle(.white)
+                        .frame(width: 38, height: 38)
+                        .background(.blue, in: .circle)
+                        .overlay { Circle().stroke(.background, lineWidth: 3) }
                         .position(x: geo.size.width / 2 + ((point.longitude ?? lon) - lon) * factor * scale,
                                   y: geo.size.height / 2 - ((point.latitude ?? lat) - lat) * scale)
                 }
             }
+            .background(Color(uiColor: .tertiarySystemGroupedBackground))
         }.accessibilityHidden(true)
     }
 }
 
 struct PointList: View {
+    @Environment(\.appLocale) private var app
     let plan: Household
     @State private var draft: MeetingPoint?
+
+    private var numbers: [UUID: Int] {
+        let located = plan.points.filter { $0.latitude != nil && $0.longitude != nil }
+        return Dictionary(uniqueKeysWithValues: located.enumerated().map { ($0.element.id, $0.offset + 1) })
+    }
+
     var body: some View {
+        let positions = numbers
         ForEach(plan.points) { point in
             Button { draft = point } label: {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(point.name).font(.headline)
-                    if let lat = point.latitude, let lon = point.longitude {
-                        let index = plan.points.filter { $0.latitude != nil }.firstIndex { $0.id == point.id } ?? 0
-                        Text("№ \(index + 1) · \(lat.formatted(.number.precision(.fractionLength(1 ... 6)))) / \(lon.formatted(.number.precision(.fractionLength(1 ... 6))))")
+                Label {
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(point.name).font(.headline)
+                        if let lat = point.latitude, let lon = point.longitude, let number = positions[point.id] {
+                            Text("№ \(number) · \(lat.formatted(.number.precision(.fractionLength(1 ... 6)).locale(app.locale)))° / \(lon.formatted(.number.precision(.fractionLength(1 ... 6)).locale(app.locale)))°")
+                                .font(.subheadline).monospacedDigit()
+                        } else {
+                            Text(app.text("No coordinates")).font(.subheadline)
+                        }
+                        Text(point.updated, format: .dateTime.day().month().year())
+                            .font(.footnote).foregroundStyle(.secondary)
                     }
-                    Text(point.updated, format: .dateTime.day().month().year()).font(.caption).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .multilineTextAlignment(.leading)
+                } icon: {
+                    Image(systemName: positions[point.id] == nil ? "flag.fill" : "mappin.circle.fill")
+                        .foregroundStyle(.blue)
                 }
+                .padding(.vertical, 4)
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
+            .accessibilityHint(app.text("Edit meeting point"))
         }
-        Button("Добавить точку", systemImage: "mappin.and.ellipse") { draft = MeetingPoint(name: "") }
+        Button(app.text("Add point"), systemImage: "plus.circle.fill") { draft = MeetingPoint(name: "") }
             .sheet(item: $draft) { PointEditor(point: $0) }
     }
 }
 
 private struct PointEditor: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @State var point: MeetingPoint
     @State private var latitude = ""
@@ -91,12 +125,16 @@ private struct PointEditor: View {
     }
 
     var body: some View {
-        Editor(title: "Точка сбора", valid: valid, save: save) {
-            TextField("Место и ориентир", text: $point.name)
-            Section("Координаты в градусах (необязательно)") {
-                TextField("Широта от −90 до 90", text: $latitude)
-                TextField("Долгота от −180 до 180", text: $longitude)
-            }.keyboardType(.numbersAndPunctuation)
+        Editor(title: app.text("Meeting point"), valid: valid, save: save) {
+            EntryField(title: app.text("Meeting place"), prompt: app.text("Name or landmark"), text: $point.name)
+            Section {
+                EntryField(title: app.text("Latitude"), prompt: app.text("From −90 to 90"), text: $latitude, keyboard: .numbersAndPunctuation)
+                EntryField(title: app.text("Longitude"), prompt: app.text("From −180 to 180"), text: $longitude, keyboard: .numbersAndPunctuation)
+            } header: {
+                Text(app.text("Coordinates in degrees"))
+            } footer: {
+                Text(app.text("The diagram needs both coordinates. You can leave both fields empty."))
+            }
         }.onAppear {
             latitude = point.latitude.map { String($0) } ?? ""
             longitude = point.longitude.map { String($0) } ?? ""

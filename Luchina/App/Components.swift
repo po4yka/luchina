@@ -1,0 +1,102 @@
+import SwiftUI
+
+/// A system list label with a persistent secondary line.
+struct DetailLabel: View {
+    let title: String
+    let detail: String
+    let symbol: String
+    var color: Color = .blue
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title).foregroundStyle(.primary)
+                Text(detail).font(.subheadline).foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            .fixedSize(horizontal: false, vertical: true)
+        } icon: {
+            Image(systemName: symbol).foregroundStyle(color)
+        }
+        .accessibilityElement(children: .combine)
+        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        .contentShape(.rect)
+    }
+}
+
+struct EntryField: View {
+    let title: String
+    let prompt: String
+    @Binding var text: String
+    var keyboard: UIKeyboardType = .default
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(title).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
+            TextField(title, text: $text, prompt: Text(prompt), axis: .vertical)
+                .keyboardType(keyboard)
+                .accessibilityLabel(title)
+        }.padding(.vertical, 3)
+    }
+}
+
+struct UrgentButton: View {
+    @Environment(\.appLocale) private var app
+    @State private var urgent = false
+
+    var body: some View {
+        Button(app.text("Urgent")) { urgent = true }
+            .tint(.red)
+            .accessibilityHint(app.text("Opens the guides and available emergency contacts"))
+            .sheet(isPresented: $urgent) {
+                NavigationStack {
+                    KnowledgeView()
+                        .navigationTitle(app.text("Urgent"))
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(app.text("Close"), systemImage: "xmark") { urgent = false }
+                            }
+                        }
+                }
+            }
+    }
+}
+
+struct Editor<Content: View>: View {
+    @Environment(\.appLocale) private var app
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var phase
+    @Environment(Session.self) private var session
+    let title: String
+    var valid = true
+    let save: () -> Bool
+    @ViewBuilder let content: () -> Content
+    @State private var failed = false
+
+    var body: some View {
+        NavigationStack {
+            Form { content() }
+                .scrollDismissesKeyboard(.interactively)
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(app.text("Cancel"), systemImage: "xmark") { dismiss() }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(app.text("Save"), systemImage: "checkmark") {
+                            if save() { dismiss() } else { failed = true }
+                        }.disabled(!valid)
+                    }
+                    ToolbarItem(placement: .bottomBar) { UrgentButton() }
+                }
+                .alert(app.text("Could not save"), isPresented: $failed) {
+                    Button(app.text("OK")) { session.error = nil }
+                } message: {
+                    Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
+                }
+        }
+        .overlay { if phase != .active { PrivacyCover() } }
+        .onDisappear { session.error = nil }
+    }
+}

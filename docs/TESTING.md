@@ -1,0 +1,49 @@
+# Verification
+
+Use synthetic data, a dedicated simulator and temporary test keys. Do not place emergency calls or send messages. This page defines checks to run. It does not certify a release.
+
+## Automated checks
+
+Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
+
+For Rust changes, run the core tests without a simulator.
+
+```sh
+cargo fmt --manifest-path Core/Cargo.toml --check
+cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
+```
+
+For Swift changes with current bindings and project files, select an available iOS 27.3 simulator. Set `UDID` to its identifier.
+
+```sh
+xcrun simctl list devices available
+export DESTINATION="platform=iOS Simulator,id=$UDID"
+xcodebuild -project Luchina.xcodeproj -scheme Luchina \
+  -destination "$DESTINATION" -derivedDataPath .build/DerivedData \
+  -parallel-testing-enabled NO -only-testing:LuchinaTests test
+```
+
+For a complete integration check, run [scripts/check.sh](../scripts/check.sh). It checks the skill catalog and verifier, runs Rust formatting, Clippy and tests, builds both slices, generates the project and runs the Swift tests. It uses `DESTINATION` if set. Review the generated project diff. Shut down only the simulator you started.
+
+| Suite | What it checks |
+| --- | --- |
+| [Core](../Core/src/lib.rs) | Daily rates, rounding, invalid and missing values, expiration caps and connectivity observations |
+| [App tests](../LuchinaTests/LuchinaTests.swift) | Household changes, calendar dates, local search, decimal separators, a temporary encrypted snapshot, wrong key and damaged data |
+| [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation and legacy cash units |
+
+## Simulator scenarios
+
+1. On a fresh installation, open Urgent before setup. Confirm that Worldwide has two guides and no call action. Open the network screen without starting a check. Confirm that the site names are visible.
+2. Select English and Russia. Check the preview, continue, then open Guides. Check the country, number and source without using the call link. Launch again with a different system language. The saved pair must remain active.
+3. From Now, open Settings while locked. Change both values, then cancel. Check that nothing changed. Save Russian with Georgia. Check Russian search, local guide and site names. Switch to a region with no local content. Verify that the old number, guide and probe results disappear.
+4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, an empty plan and canceled authentication. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
+5. With a synthetic plan, save a cash entry, change region and reopen the editor. The currency and amount must stay the same. Verify that check-in text changes language and user-entered names do not. Check zero, missing data, expired supplies and a newly added pet.
+
+## Physical device checks
+
+- Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
+- Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
+- Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
+- Use controlled network responses to check timeouts, redirects, cancellation, repeated checks and unknown results. Measure battery use on hardware.
+
+Record the build, device, OS, language, region, observations and untested cases. Keep private data out of reports and captures.

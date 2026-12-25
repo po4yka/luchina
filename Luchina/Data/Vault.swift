@@ -19,9 +19,9 @@ struct Vault {
     let context: ModelContext
     let key: SymmetricKey
 
-    static func open() async throws -> Vault {
+    static func open(_ app: AppLocale) async throws -> Vault {
         let auth = LAContext()
-        guard try await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: "Откройте семейный план и запасы") else {
+        guard try await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: app.text("Unlock your family plan and supplies")) else {
             throw VaultError.keyUnavailable
         }
         let dir = URL.applicationSupportDirectory.appending(path: "Private", directoryHint: .isDirectory)
@@ -100,23 +100,23 @@ final class Session {
     private var vault: Vault?
     private(set) var household: Household?
     private(set) var opening = false
-    var error: String?
+    var error: String.LocalizationValue?
     private var generation = 0
 
-    func unlock() async {
+    func unlock(_ app: AppLocale) async {
         guard !opening, household == nil else { return }
         error = nil
         opening = true
         defer { opening = false }
         let request = generation
         do {
-            let store = try await Vault.open()
+            let store = try await Vault.open(app)
             guard request == generation else { return }
             household = try store.read()
             vault = store
         } catch {
             guard request == generation else { return }
-            self.error = "Не удалось открыть данные. Проверьте код-пароль устройства и повторите попытку. Существующий план сохранён."
+            self.error = "Could not open your data. Check the device passcode and try again. The existing plan has not changed."
         }
     }
 
@@ -136,7 +136,7 @@ final class Session {
             household = next
             return true
         } catch {
-            self.error = "Изменения не сохранены. Проверьте свободное место и попробуйте снова."
+            self.error = "Changes were not saved. Check available storage and try again."
             return false
         }
     }

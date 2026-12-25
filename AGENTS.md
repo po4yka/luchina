@@ -1,8 +1,10 @@
 # Working on Luchina
 
-Luchina is an offline preparedness app for iPhone. Use Russian for the app interface
-and Simplified Technical English for documentation. Reply in Russian unless the user requests
-another language. See [README.md](README.md) for setup and current feature limits.
+Luchina is an offline preparedness app for iPhone. Use the language that the user
+selects for the interface. Keep the region independent of the language. Apply
+language and regional content checks in the project skills to all supported
+languages and applicable regions. Use Simplified Technical English for documentation.
+Reply in Russian unless the user requests another language. See [README.md](README.md) for setup and current feature limits.
 
 ## Scope and ownership
 
@@ -100,8 +102,9 @@ When `build-gate` is available, prefix the top-level build or test command with
   On macOS, `./scripts/check.sh` runs the Rust checks, builds the core, regenerates
   the project, and runs the app tests. Set `DESTINATION` to select another simulator.
   This script already includes the build and generation steps above.
-- **Interface** — Inspect the changed flow in the simulator with Russian text and
-  large Dynamic Type. Check applicable empty, locked, offline, and error states.
+- **Interface** — Inspect the changed flow in the simulator with each supported language
+  and large Dynamic Type. Test a language with several regions. Check applicable
+  empty, locked, offline, and error states.
   Shut down only simulators you started.
 
 Review the final diff. Report what changed, which checks passed or failed, and any

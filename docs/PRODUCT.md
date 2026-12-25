@@ -1,0 +1,27 @@
+# Product scope
+
+Luchina helps a household prepare for disruptions and use its plan when the internet is unavailable. One person keeps a copy on an iPhone. Each household decides where to meet, how often to check in and when to take the next action.
+
+## What people can do
+
+| Situation | Action | What the app can confirm |
+| --- | --- | --- |
+| First use or travel | Select a language and a region independently. Use Worldwide if the region is unknown. | The active settings and any local resources in the app bundle |
+| Before a disruption | Enter a family plan, landmarks, alternative meeting points and supplies. Give others a separate copy of the plan. | The data saved on this phone and the estimates from those data |
+| Weak or absent service | Choose a mode, read a guide or start a network check. | The selected mode, the last site observations and the user's report about calls |
+| Time to check in | Save a status, then prepare an SMS and choose a recipient if necessary. | The local record only. Ask the recipient for confirmation. |
+| An urgent situation | Open Urgent during setup or when the plan is locked. Check the country next to a call action. | The instructions supplied for the selected region. The phone cannot confirm that help will arrive. |
+
+## Rules for all regions
+
+- Startup, the family plan, supply estimates and built-in guides need no account or server. Access to private data requires device authentication.
+- The same tools are available in every region. A regional extension can add verified local content and select a site for a manual network check. It cannot restrict the general tools.
+- The user selects the mode. A network observation cannot change the mode or prove the cause of an outage.
+- A missing value stays unknown. An estimate uses the last quantities entered. The user updates them after use. Only the household can estimate its medicine supply.
+- The app shows a diagram of entered coordinates. It has no routing or live location service.
+
+## Prototype limits
+
+This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical instructions, package scanning, reminders, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
+
+See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.

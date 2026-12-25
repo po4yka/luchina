@@ -7,20 +7,27 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		265CB618BFBE7512BBDD550B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */; };
 		26E8E77DDDA85CA5A73684FB /* NowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79626CFC31932916AF6AF3 /* NowView.swift */; };
+		3569E8502EA5142C2EB02EA5 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C291C5433636CF93D0640F /* AppLocale.swift */; };
 		3C0A2DD0EF51BE3A077FF6B1 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58756BA3F978692867BE90F2 /* Vault.swift */; };
 		3E79CD000B22C22848C81EF4 /* LuchinaCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2D8DDC557859F51529FA669 /* LuchinaCore.xcframework */; };
 		4E4800215DB839D76CFF0E37 /* luchina_core.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C1DBE5423061844984C739 /* luchina_core.swift */; };
+		71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */; };
 		7D00A5EE6948B26F5D56FAEE /* PointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9728D6BD79272FA8172B95C8 /* PointsView.swift */; };
 		87695209E00A347C199017D2 /* Household.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9F4166F0C0EE86D10B743CE /* Household.swift */; };
 		9FA847D5E0503CB4CE6059D7 /* LuchinaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC8BF1C334DB11574F4180A /* LuchinaApp.swift */; };
 		A179C0AAB335ACA1A8468455 /* LuchinaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 082649FD8C8A76A16CCE438F /* LuchinaTests.swift */; };
+		A780551B9DBBF112C4DE7A25 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C11566E201C820E4536E1CA5 /* Localizable.xcstrings */; };
+		A7B6C1A209105896D5F022EB /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7E4A88B9F482ED4343FCBA0 /* SettingsView.swift */; };
+		ADA984FA4EEA0F5560DE00CB /* LocalizationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7BCB754797ACE32CDBA4FA1 /* LocalizationTests.swift */; };
 		AF231E1974ABD0DFA574A8EA /* AppIcon.icon in Resources */ = {isa = PBXBuildFile; fileRef = 7774B38AD68F39F20F93D716 /* AppIcon.icon */; };
 		B585C1C1B104FA5D91A26BED /* NetworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263852B89FA51BE77AEA7E41 /* NetworkView.swift */; };
 		B9022CC95E190293C090ABBB /* KnowledgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6ED94762A98BF330EFE8EB2 /* KnowledgeView.swift */; };
 		C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222300661CEAF47461BAB27B /* Assets.xcassets */; };
 		E32CF285008BB4CD6E1F70C5 /* StocksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DFC0BFAA8DAA05EAC3131E3 /* StocksView.swift */; };
 		E6DD68518E11A3534C51B76F /* FamilyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E24900F8BAF66551EE9F5247 /* FamilyView.swift */; };
+		E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -36,18 +43,25 @@
 /* Begin PBXFileReference section */
 		0082D992396180109306A266 /* LuchinaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LuchinaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		082649FD8C8A76A16CCE438F /* LuchinaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuchinaTests.swift; sourceTree = "<group>"; };
+		16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
 		1AC8BF1C334DB11574F4180A /* LuchinaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuchinaApp.swift; sourceTree = "<group>"; };
 		1DFC0BFAA8DAA05EAC3131E3 /* StocksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StocksView.swift; sourceTree = "<group>"; };
 		222300661CEAF47461BAB27B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		263852B89FA51BE77AEA7E41 /* NetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkView.swift; sourceTree = "<group>"; };
 		58756BA3F978692867BE90F2 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
 		7774B38AD68F39F20F93D716 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
+		833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		87C291C5433636CF93D0640F /* AppLocale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocale.swift; sourceTree = "<group>"; };
 		8F79626CFC31932916AF6AF3 /* NowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowView.swift; sourceTree = "<group>"; };
 		9728D6BD79272FA8172B95C8 /* PointsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointsView.swift; sourceTree = "<group>"; };
+		9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		A9F4166F0C0EE86D10B743CE /* Household.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Household.swift; sourceTree = "<group>"; };
+		C11566E201C820E4536E1CA5 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		C13FD921AA64E495A17B85D9 /* Luchina.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Luchina.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2D8DDC557859F51529FA669 /* LuchinaCore.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = LuchinaCore.xcframework; path = .build/LuchinaCore.xcframework; sourceTree = "<group>"; };
 		C6ED94762A98BF330EFE8EB2 /* KnowledgeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KnowledgeView.swift; sourceTree = "<group>"; };
+		C7BCB754797ACE32CDBA4FA1 /* LocalizationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalizationTests.swift; sourceTree = "<group>"; };
+		C7E4A88B9F482ED4343FCBA0 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		E24900F8BAF66551EE9F5247 /* FamilyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyView.swift; sourceTree = "<group>"; };
 		E2C1DBE5423061844984C739 /* luchina_core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = luchina_core.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -64,6 +78,16 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0480F437BC97D95CCBD06690 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */,
+				C11566E201C820E4536E1CA5 /* Localizable.xcstrings */,
+				833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 		0ED8860DD5EA9EF41027336B /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -92,6 +116,7 @@
 				263852B89FA51BE77AEA7E41 /* NetworkView.swift */,
 				8F79626CFC31932916AF6AF3 /* NowView.swift */,
 				9728D6BD79272FA8172B95C8 /* PointsView.swift */,
+				C7E4A88B9F482ED4343FCBA0 /* SettingsView.swift */,
 				1DFC0BFAA8DAA05EAC3131E3 /* StocksView.swift */,
 			);
 			path = Features;
@@ -113,6 +138,7 @@
 				CCCE2A84B1F82B997295DF89 /* App */,
 				EC9FBE7A24D16756E04DDC0C /* Data */,
 				7A7452F74A7922427BD9B4DF /* Features */,
+				0480F437BC97D95CCBD06690 /* Resources */,
 			);
 			path = Luchina;
 			sourceTree = "<group>";
@@ -120,6 +146,8 @@
 		CCCE2A84B1F82B997295DF89 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				87C291C5433636CF93D0640F /* AppLocale.swift */,
+				9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */,
 				1AC8BF1C334DB11574F4180A /* LuchinaApp.swift */,
 			);
 			path = App;
@@ -136,6 +164,7 @@
 		DBA9CA22A3B77511321AB7B9 /* LuchinaTests */ = {
 			isa = PBXGroup;
 			children = (
+				C7BCB754797ACE32CDBA4FA1 /* LocalizationTests.swift */,
 				082649FD8C8A76A16CCE438F /* LuchinaTests.swift */,
 			);
 			path = LuchinaTests;
@@ -202,10 +231,11 @@
 				};
 			};
 			buildConfigurationList = 44C9DA68ECE2975939D8FD6B /* Build configuration list for PBXProject "Luchina" */;
-			developmentRegion = ru;
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				en,
 				ru,
 			);
 			mainGroup = 2EBE6AF7A56907DD9B72478D;
@@ -228,6 +258,9 @@
 			files = (
 				AF231E1974ABD0DFA574A8EA /* AppIcon.icon in Resources */,
 				C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */,
+				E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */,
+				A780551B9DBBF112C4DE7A25 /* Localizable.xcstrings in Resources */,
+				71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -238,6 +271,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3569E8502EA5142C2EB02EA5 /* AppLocale.swift in Sources */,
+				265CB618BFBE7512BBDD550B /* Components.swift in Sources */,
 				E6DD68518E11A3534C51B76F /* FamilyView.swift in Sources */,
 				87695209E00A347C199017D2 /* Household.swift in Sources */,
 				B9022CC95E190293C090ABBB /* KnowledgeView.swift in Sources */,
@@ -245,6 +280,7 @@
 				B585C1C1B104FA5D91A26BED /* NetworkView.swift in Sources */,
 				26E8E77DDDA85CA5A73684FB /* NowView.swift in Sources */,
 				7D00A5EE6948B26F5D56FAEE /* PointsView.swift in Sources */,
+				A7B6C1A209105896D5F022EB /* SettingsView.swift in Sources */,
 				E32CF285008BB4CD6E1F70C5 /* StocksView.swift in Sources */,
 				3C0A2DD0EF51BE3A077FF6B1 /* Vault.swift in Sources */,
 				4E4800215DB839D76CFF0E37 /* luchina_core.swift in Sources */,
@@ -255,6 +291,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ADA984FA4EEA0F5560DE00CB /* LocalizationTests.swift in Sources */,
 				A179C0AAB335ACA1A8468455 /* LuchinaTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -362,8 +399,8 @@
 					"$(inherited)",
 					"\".build\"",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Лучина";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Откройте семейный план, места встреч и запасы.";
+				INFOPLIST_KEY_CFBundleDisplayName = Luchina;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -476,8 +513,8 @@
 					"$(inherited)",
 					"\".build\"",
 				);
-				INFOPLIST_KEY_CFBundleDisplayName = "Лучина";
-				INFOPLIST_KEY_NSFaceIDUsageDescription = "Откройте семейный план, места встреч и запасы.";
+				INFOPLIST_KEY_CFBundleDisplayName = Luchina;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Unlock your family plan, meeting points and supplies.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";

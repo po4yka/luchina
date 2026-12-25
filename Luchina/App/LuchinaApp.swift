@@ -7,8 +7,19 @@ struct LuchinaApp: App {
     }
 }
 
-enum SectionTab: String, CaseIterable, Identifiable {
-    case now = "Сейчас", family = "Семья", stocks = "Запасы", map = "Карта", knowledge = "Знания"
+enum SectionTab: Hashable, CaseIterable, Identifiable {
+    case now, family, stocks, map, knowledge
+
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .now: app.text("Now")
+        case .family: app.text("Family")
+        case .stocks: app.text("Supplies")
+        case .map: app.text("Map")
+        case .knowledge: app.text("Guides")
+        }
+    }
+
     var id: Self { self }
     var icon: String {
         switch self {
@@ -22,6 +33,23 @@ enum SectionTab: String, CaseIterable, Identifiable {
 }
 
 struct RootView: View {
+    @AppStorage("appLocale") private var identifier = ""
+
+    var body: some View {
+        if let app = AppLocale(identifier: identifier) {
+            MainTabs { identifier = $0.identifier }
+                .environment(\.appLocale, app)
+                .environment(\.locale, app.locale)
+        } else {
+            SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
+        }
+    }
+}
+
+private struct MainTabs: View {
+    @Environment(\.appLocale) private var app
+    let save: (AppLocale) -> Void
+    @State private var showSettings = false
     @Environment(\.scenePhase) private var phase
     @State private var session = Session()
     @State private var tab = SectionTab.now
@@ -32,17 +60,22 @@ struct RootView: View {
     var body: some View {
         TabView(selection: $tab) {
             ForEach(SectionTab.allCases) { item in
-                Tab(item.rawValue, systemImage: item.icon, value: item) {
+                Tab(item.title(app), systemImage: item.icon, value: item) {
                     NavigationStack {
                         content(item)
-                            .navigationTitle(item.rawValue)
+                            .navigationTitle(item.title(app))
                             .toolbar {
                                 ToolbarItem(placement: .topBarTrailing) {
                                     UrgentButton()
                                 }
+                                if item == .now {
+                                    ToolbarItem(placement: .topBarLeading) {
+                                        Button(app.text("Settings"), systemImage: "gearshape") { showSettings = true }
+                                    }
+                                }
                                 if session.household != nil {
                                     ToolbarItem(placement: .topBarLeading) {
-                                        Button("Заблокировать", systemImage: "lock.fill") { lock() }
+                                        Button(app.text("Lock"), systemImage: "lock.fill") { lock() }
                                     }
                                 }
                             }
@@ -51,9 +84,16 @@ struct RootView: View {
             }
         }
         .id(generation)
+        .sheet(isPresented: $showSettings) {
+            SettingsView(draft: app, firstRun: false, save: save)
+        }
+        .onChange(of: app) {
+            network = NetworkCheck()
+            session.error = nil
+            generation += 1
+        }
         .environment(session)
         .environment(network)
-        .tint(.accentColor)
         .overlay { if phase != .active { PrivacyCover() } }
         .onChange(of: phase) { _, next in
             if next == .background { lock() }
@@ -72,7 +112,7 @@ struct RootView: View {
                 default: PointsView(plan: household)
                 }
             } else {
-                UnlockView()
+                UnlockView(tab: item)
             }
         }
     }
@@ -85,74 +125,45 @@ struct RootView: View {
 }
 
 struct PrivacyCover: View {
+    @Environment(\.appLocale) private var app
     var body: some View {
         ZStack {
             Color(uiColor: .systemBackground).ignoresSafeArea()
-            Label("Лучина", systemImage: "flame.fill").font(.title.bold())
+            Image(systemName: "lock.fill").font(.largeTitle).foregroundStyle(.secondary).accessibilityLabel(app.text("Luchina is locked"))
         }
     }
 }
 
 struct UnlockView: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
+    let tab: SectionTab
+
+    private var detail: String {
+        switch tab {
+        case .stocks: app.text("Verify your identity to check your supplies and estimate how long they will last.")
+        case .map: app.text("Verify your identity to open your meeting points and diagram.")
+        default: app.text("Verify your identity to open your family plan, contacts and updates.")
+        }
+    }
+
     var body: some View {
         ContentUnavailableView {
-            Label("Личные данные", systemImage: "lock.shield")
+            Label {
+                Text(app.text("Locked"))
+            } icon: {
+                Image(systemName: "lock.shield.fill").symbolRenderingMode(.hierarchical).foregroundStyle(.blue)
+            }
         } description: {
-            Text(session.error ?? "Семейный план, точки и запасы хранятся на этом iPhone. Для доступа подтвердите свою личность.")
+            Text(session.error.map(app.text) ?? detail)
         } actions: {
-            Button("Открыть") { Task { await session.unlock() } }
-                .buttonStyle(.borderedProminent).controlSize(.large).disabled(session.opening)
-        }
-    }
-}
-
-struct Editor<Content: View>: View {
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.scenePhase) private var phase
-    @Environment(Session.self) private var session
-    let title: String
-    var valid = true
-    let save: () -> Bool
-    @ViewBuilder let content: () -> Content
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                if let error = session.error { Text(error).foregroundStyle(.red) }
-                content()
-            }
-            .navigationTitle(title)
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Отмена", systemImage: "xmark") { dismiss() }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Сохранить", systemImage: "checkmark") {
-                        if save() { dismiss() }
-                    }.disabled(!valid)
-                }
+            if session.opening {
+                ProgressView(app.text("Checking…"))
+            } else {
+                Button(session.error == nil ? app.text("Unlock") : app.text("Try again")) {
+                    Task { await session.unlock(app) }
+                }.buttonStyle(.borderedProminent).controlSize(.large)
             }
         }
-        .overlay { if phase != .active { PrivacyCover() } }
-        .onDisappear { session.error = nil }
-    }
-}
-
-struct UrgentButton: View {
-    @State private var urgent = false
-    var body: some View {
-        Button("Срочно") { urgent = true }
-            .tint(.red).bold()
-            .sheet(isPresented: $urgent) {
-                NavigationStack {
-                    KnowledgeView()
-                        .navigationTitle("Срочно")
-                        .toolbar {
-                            Button("Закрыть", systemImage: "xmark") { urgent = false }
-                        }
-                }
-            }
     }
 }

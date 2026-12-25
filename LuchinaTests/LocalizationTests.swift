@@ -1,0 +1,62 @@
+import Foundation
+@testable import Luchina
+import Testing
+
+@Test func `language and region round trip independently`() {
+    #expect(AppLanguage.suggested(from: ["fr-FR", "ru-KZ"]) == .russian)
+    #expect(AppLanguage.suggested(from: ["ka-GE"]) == .english)
+    for id in ["en-GE", "ru-US", "ru-RU", "en-001", "en-FR"] {
+        #expect(AppLocale(identifier: id)?.identifier == id)
+    }
+    for id in ["", "ru", "en-", "en-US-X", "xx-US", "ru-zz", "en-999"] {
+        #expect(AppLocale(identifier: id) == nil)
+    }
+}
+
+@Test func `language controls status and cards`() {
+    let english = AppLocale(language: .english, region: "RU")
+    let russian = AppLocale(language: .russian, region: "RU")
+    let event = CheckIn(kind: .help, place: "Central Park", created: .now)
+    #expect(event.text(english).hasPrefix("I need help · Central Park"))
+    #expect(event.text(russian).hasPrefix("Нужна помощь · Central Park"))
+    #expect(Guide.matching("fire", in: english).first?.source?.host == "16.mchs.gov.ru")
+    #expect(Guide.matching("пожар", in: russian).first?.source?.host == "16.mchs.gov.ru")
+    #expect(russian.text("Steps — \(Int(3))") == "Шагов — 3")
+    #expect(russian.text("Call \(String(112))") == "Позвонить 112")
+    #expect(english.language.voice != russian.language.voice)
+}
+
+@Test func `general regions do not inherit emergency contacts`() {
+    for language in AppLanguage.allCases {
+        for region in ["001", "DE", "US", "JP"] {
+            let app = AppLocale(language: language, region: region)
+            #expect(app.resources.emergencyNumber == nil)
+            #expect(Guide.catalog(app).count == 2)
+            #expect(Guide.matching("112", in: app).isEmpty)
+            #expect(app.resources.firstHost == "www.wikipedia.org")
+        }
+        let georgia = AppLocale(language: language, region: "GE")
+        #expect(georgia.resources.emergencyNumber == "112")
+        #expect(georgia.resources.firstHost == "www.tsu.ge")
+        #expect(Guide.catalog(georgia).first?.source?.host == "112.gov.ge")
+        #expect(Guide.catalog(georgia).first?.steps.first?.contains(language == .english ? "Georgia" : "Грузии") == true)
+        let russia = AppLocale(language: language, region: "RU")
+        #expect(Guide.catalog(russia).first?.steps.first?.contains(language == .english ? "Russia" : "России") == true)
+        #expect(russia.resources.emergencyNumber == "112")
+        #expect(russia.resources.firstHost == "www.msu.ru")
+    }
+}
+
+@Test func `cash keeps its unit across region changes`() throws {
+    let uk = AppLocale(language: .russian, region: "GB")
+    let georgia = AppLocale(language: .english, region: "GE")
+    let general = AppLocale(language: .english, region: AppLocale.worldwide)
+    #expect(Category.cash.unit(uk, existing: nil) == "GBP")
+    #expect(Category.cash.unit(georgia, existing: nil) == "GEL")
+    #expect(Category.cash.unit(general, existing: nil) == "currency units")
+    let old = try JSONDecoder().decode(Stock.self, from: Data(#"{"amount":10,"person":2,"updated":0}"#.utf8))
+    #expect(Category.cash.unit(uk, existing: old) == "GEL")
+    let new = Stock(amount: 10, person: 2, expires: nil, currency: "USD")
+    let saved = try JSONEncoder().encode(new)
+    #expect(try Category.cash.unit(georgia, existing: JSONDecoder().decode(Stock.self, from: saved)) == "USD")
+}

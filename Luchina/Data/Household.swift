@@ -14,24 +14,31 @@ enum Category: String, Codable, CaseIterable, Identifiable {
         }
     }
 
-    var title: String {
+    func title(_ app: AppLocale) -> String {
         switch self {
-        case .water: "Вода"
-        case .food: "Еда"
-        case .medicine: "Аптечка"
-        case .cash: "Наличные"
-        case .power: "Энергия"
+        case .water: app.text("Water")
+        case .food: app.text("Food")
+        case .medicine: app.text("Medicines")
+        case .cash: app.text("Cash")
+        case .power: app.text("Power")
         }
     }
 
-    var unit: String {
+    func unit(_ app: AppLocale, existing: Stock?) -> String {
         switch self {
-        case .water: "л"
-        case .food: "порций"
-        case .medicine: "дн."
-        case .cash: "₾"
-        case .power: "Вт·ч"
+        case .water: app.text("L")
+        case .food: app.text("servings")
+        case .medicine: app.text("d")
+        case .cash:
+            if Self.cashCode(app, existing: existing) == "XXX" { app.text("currency units") }
+            else { Self.cashCode(app, existing: existing) }
+        case .power: app.text("Wh")
         }
+    }
+
+    /// Snapshots from the first build used lari and did not store a currency code.
+    static func cashCode(_ app: AppLocale, existing: Stock?) -> String {
+        existing.map { $0.currency ?? "GEL" } ?? app.currency ?? "XXX"
     }
 
     var icon: String {
@@ -51,6 +58,7 @@ struct Stock: Codable, Equatable {
     var pet: Double?
     var expires: Date?
     var updated = Date.now
+    var currency: String?
 
     func input(_ kind: Category, at date: Date) -> Supply {
         let calendar = Calendar.current
@@ -74,11 +82,11 @@ struct MeetingPoint: Identifiable, Codable, Equatable {
 enum StatusKind: String, Codable {
     case safe, help, moving
 
-    var title: String {
+    func title(_ app: AppLocale) -> String {
         switch self {
-        case .safe: "Я в порядке"
-        case .help: "Нужна помощь"
-        case .moving: "Иду к точке сбора"
+        case .safe: app.text("I’m OK")
+        case .help: app.text("I need help")
+        case .moving: app.text("Going to a meeting point")
         }
     }
 }
@@ -89,8 +97,8 @@ struct CheckIn: Identifiable, Codable, Equatable {
     let place: String
     let created: Date
 
-    var text: String {
-        [kind.title, place, created.formatted(date: .abbreviated, time: .shortened)]
+    func text(_ app: AppLocale) -> String {
+        [kind.title(app), place, app.timestamp(created)]
             .filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }

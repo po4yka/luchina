@@ -1,6 +1,19 @@
 import SwiftUI
 
+extension Category {
+    var color: Color {
+        switch self {
+        case .water: .blue
+        case .food: .orange
+        case .medicine: .pink
+        case .cash: .indigo
+        case .power: .yellow
+        }
+    }
+}
+
 struct StocksView: View {
+    @Environment(\.appLocale) private var app
     let plan: Household
     @State private var selected: Category?
 
@@ -9,54 +22,71 @@ struct StocksView: View {
             let report = plan.report(at: time.date)
             List {
                 Section {
-                    VStack(alignment: .leading, spacing: 8) {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Label(app.text("Time on supplies"), systemImage: "shippingbox.fill")
+                            .font(.headline).foregroundStyle(.secondary)
                         if let days = report.minimum {
-                            Text("\(days) полн. дн.").font(.largeTitle.bold())
+                            Text(app.text("\(Int(days)) d")).font(.largeTitle.bold()).monospacedDigit()
+                                .accessibilityLabel(app.text("Full days of supplies — \(Int(days))"))
                         } else {
-                            Text("Не хватает данных").font(.title2.bold())
-                            Text("Заполнено \(report.known.count) из \(Category.allCases.count) категорий")
+                            Text(app.text("\(report.known.count) of \(Category.allCases.count) complete")).font(.title2.bold())
+                            ProgressView(value: Double(report.known.count), total: Double(Category.allCases.count))
+                                .accessibilityHidden(true)
+                            Text(app.text("Enter all five categories to see the estimate."))
+                                .font(.subheadline).foregroundStyle(.secondary)
                         }
                         if let lowest = report.known.first,
                            let kind = Category.allCases.first(where: { $0.resource == lowest.resource })
                         {
-                            Text("Минимум среди заполненных — \(kind.title.lowercased()), \(lowest.days) дн.")
+                            Text(app.text("Lowest supply — \(kind.title(app).lowercased()) for \(Int(lowest.days)) d"))
                         }
-                    }.padding(.vertical, 6)
+                    }
+                    .padding(.vertical, 8)
                 } footer: {
-                    Text("Люди: \(plan.people) · Питомцы: \(plan.pets). Состав меняется в разделе «Семья». Учитываются полные дни при указанном расходе.")
+                    Text(app.text("People — \(plan.people) · Pets — \(plan.pets). Change your household in Family."))
                 }
-                Section("Остатки") {
+                Section(app.text("Quantities")) {
                     ForEach(Category.allCases) { kind in
                         Button { selected = kind } label: {
-                            HStack {
-                                Label(kind.title, systemImage: kind.icon)
-                                Spacer()
-                                VStack(alignment: .trailing, spacing: 4) {
-                                    if let entry = plan.stocks[kind] {
-                                        if entry.input(kind, at: time.date).validDays == 0 {
-                                            Text("Срок истёк").foregroundStyle(.red)
-                                        } else if let value = report.known.first(where: { $0.resource == kind.resource }) {
-                                            Text("\(value.days) дн.").bold()
-                                        } else {
-                                            Text("Проверьте расход")
-                                        }
-                                        Text(entry.updated, format: .dateTime.day().month().year()).font(.caption)
-                                    } else {
-                                        Text("Указать").foregroundStyle(.secondary)
-                                    }
-                                }
-                                Image(systemName: "chevron.right").font(.caption)
-                            }.padding(.vertical, 6)
+                            stockLabel(kind, report: report, date: time.date)
                         }
+                        .buttonStyle(.plain)
+                        .accessibilityHint(app.text("Edit quantity"))
                     }
                 }
             }
         }
         .sheet(item: $selected) { StockEditor(kind: $0, plan: plan) }
     }
+
+    @ViewBuilder private func stockLabel(_ kind: Category, report: Readiness, date: Date) -> some View {
+        if let entry = plan.stocks[kind] {
+            let days = report.known.first { $0.resource == kind.resource }?.days
+            let expired = entry.input(kind, at: date).validDays == 0
+            let detail = app.text("Updated \(entry.updated.formatted(.dateTime.day().month().year().locale(app.locale)))")
+            LabeledContent {
+                if expired {
+                    Label(app.text("Expired"), systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                } else if let days {
+                    Text(app.text("\(Int(days)) d")).monospacedDigit().foregroundStyle(.primary)
+                } else {
+                    Text(app.text("Check daily use"))
+                }
+            } label: {
+                DetailLabel(title: kind.title(app), detail: detail, symbol: kind.icon, color: kind.color)
+            }.contentShape(.rect)
+        } else {
+            LabeledContent {
+                Text(app.text("Set")).foregroundStyle(.tint)
+            } label: {
+                Label { Text(kind.title(app)) } icon: { Image(systemName: kind.icon).foregroundStyle(kind.color) }
+            }.frame(minHeight: 44).contentShape(.rect)
+        }
+    }
 }
 
 private struct StockEditor: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let kind: Category
     let plan: Household
@@ -65,6 +95,8 @@ private struct StockEditor: View {
     @State private var pet = ""
     @State private var dated = false
     @State private var expiry = Date.now
+
+    private var unit: String { kind.unit(app, existing: plan.stocks[kind]) }
 
     private var entry: Stock? {
         guard let count = amount.number, (0 ... 1_000_000_000).contains(count) else { return nil }
@@ -75,39 +107,45 @@ private struct StockEditor: View {
         }
         guard let human = person.number, human > 0,
               let animal = plan.pets == 0 ? 0.0 : pet.number, animal >= 0 else { return nil }
-        let value = Stock(amount: count, person: human, pet: plan.pets == 0 ? nil : animal, expires: expires)
+        let value = Stock(amount: count, person: human, pet: plan.pets == 0 ? nil : animal, expires: expires, currency: kind == .cash ? Category.cashCode(app, existing: plan.stocks[kind]) : nil)
         let report = readiness(supplies: [value.input(kind, at: .now)], people: UInt32(plan.people), pets: UInt32(plan.pets))
         return report.known.isEmpty ? nil : value
     }
 
     var body: some View {
-        Editor(title: kind.title, valid: entry != nil, save: save) {
+        Editor(title: kind.title(app), valid: entry != nil, save: save) {
             if kind == .medicine {
                 Section {
-                    TextField("На сколько полных дней хватит", text: $amount).keyboardType(.numberPad)
+                    EntryField(title: app.text("Supply for the household"), prompt: app.text("Full days"), text: $amount, keyboard: .numberPad)
                 } footer: {
-                    Text("Укажите собственную оценку для всей семьи и питомцев. Приложение не рассчитывает дозы.")
+                    Text(app.text("Enter your own estimate for all people and pets. The app does not calculate doses."))
                 }
             } else {
-                Section("Остаток на семью, \(kind.unit)") {
-                    TextField("Количество", text: $amount)
-                }.keyboardType(.decimalPad)
-                Section("Расход в сутки, \(kind.unit)") {
-                    TextField("На человека", text: $person)
-                    if plan.pets > 0 { TextField("На питомца (можно 0)", text: $pet) }
-                }.keyboardType(.decimalPad)
+                Section(app.text("Household supply, \(unit)")) {
+                    EntryField(title: app.text("Quantity"), prompt: "0", text: $amount, keyboard: .decimalPad)
+                }
+                Section(app.text("Daily use, \(unit)")) {
+                    EntryField(title: app.text("Per person"), prompt: app.text("Greater than zero"), text: $person, keyboard: .decimalPad)
+                    if plan.pets > 0 { EntryField(title: app.text("Per pet"), prompt: app.text("Zero is allowed"), text: $pet, keyboard: .decimalPad) }
+                }
+            }
+            if !amount.isEmpty, entry == nil {
+                Section {
+                    Label(kind == .medicine ? app.text("Enter a whole number of days, zero or more.") : app.text("Check the quantity and daily use. Enter up to three decimal places."), systemImage: "exclamationmark.circle")
+                        .font(.callout)
+                }
             }
             Section {
-                Toggle("Есть срок годности", isOn: $dated)
-                if dated { DatePicker("Годен до", selection: $expiry, displayedComponents: .date) }
+                Toggle(app.text("Has an expiration date"), isOn: $dated)
+                if dated { DatePicker(app.text("Expiration date"), selection: $expiry, displayedComponents: .date) }
             } footer: {
-                Text("Расчёт ограничен сроком годности включительно. Вводите до трёх знаков после запятой. При расходовании обновите остаток вручную.")
+                Text(app.text("The estimate includes the expiration date. Enter up to three decimal places. Update quantities manually after use."))
             }
         }.onAppear {
             guard let old = plan.stocks[kind] else { return }
-            amount = String(old.amount)
-            person = String(old.person)
-            pet = old.pet.map { String($0) } ?? ""
+            amount = old.amount.formatted(.number.grouping(.never).locale(app.locale))
+            person = old.person.formatted(.number.grouping(.never).locale(app.locale))
+            pet = old.pet.map { $0.formatted(.number.grouping(.never).locale(app.locale)) } ?? ""
             dated = old.expires != nil
             expiry = old.expires ?? .now
         }

@@ -1,72 +1,98 @@
 import SwiftUI
 
-enum Mode: String, CaseIterable {
-    case normal = "Обычный", preparing = "Подготовка", offline = "Нет интернета"
-    case blackout = "Нет электричества", evacuating = "Эвакуация"
+enum Mode: Hashable, CaseIterable {
+    case normal, preparing, offline, blackout, evacuating
 
-    var next: (String, SectionTab) {
+    func title(_ app: AppLocale) -> String {
         switch self {
-        case .normal: ("Оцените запасы семьи", .stocks)
-        case .preparing: ("Сверьте план на ближайшие сутки", .family)
-        case .offline: ("Проверьте время следующего сеанса связи", .family)
-        case .blackout: ("Проверьте воду и запас энергии", .stocks)
-        case .evacuating: ("Уточните место встречи", .map)
+        case .normal: app.text("Normal mode")
+        case .preparing: app.text("Preparation")
+        case .offline: app.text("No internet")
+        case .blackout: app.text("Power outage")
+        case .evacuating: app.text("Evacuation")
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .normal: "sun.max.fill"
+        case .preparing: "checklist"
+        case .offline: "wifi.slash"
+        case .blackout: "bolt.slash.fill"
+        case .evacuating: "figure.walk.motion"
+        }
+    }
+
+    func next(_ app: AppLocale) -> (title: String, tab: SectionTab) {
+        switch self {
+        case .normal: (app.text("Check household supplies"), .stocks)
+        case .preparing: (app.text("Review the next 24 hours"), .family)
+        case .offline: (app.text("Check the next contact time"), .family)
+        case .blackout: (app.text("Check water and power"), .stocks)
+        case .evacuating: (app.text("Confirm the meeting point"), .map)
         }
     }
 }
 
 extension StatusKind: Identifiable {
     var id: Self { self }
+    var symbol: String {
+        switch self {
+        case .safe: "checkmark.circle.fill"
+        case .help: "hand.raised.fill"
+        case .moving: "figure.walk"
+        }
+    }
+
+    var color: Color { self == .help ? .red : .blue }
 }
 
 struct NowView: View {
+    @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Environment(NetworkCheck.self) private var network
-    @Environment(\.dynamicTypeSize) private var typeSize
     @Binding var tab: SectionTab
     @Binding var mode: Mode
     @State private var status: StatusKind?
     @State private var battery = UIDevice.current.batteryLevel
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 22) {
-                banner
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("Мой статус").font(.title3.bold())
-                    let layout = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout()) : AnyLayout(HStackLayout())
-                    layout {
-                        statusButton(.safe, "hand.thumbsup.fill", .accentColor)
-                        statusButton(.help, "hand.raised.fill", .red)
-                    }
-                    if let latest = session.household?.history.last {
-                        Text("На этом iPhone · \(latest.text)").font(.footnote)
-                    } else {
-                        Text(session.error ?? "Статус сохраняется на телефоне. Для отправки выберите SMS в разделе «Семья».")
-                            .font(.footnote).foregroundStyle(.secondary)
+        List {
+            Section {
+                modePicker
+            }
+
+            Section {
+                statusButton(.safe)
+                statusButton(.help)
+                if let latest = session.household?.history.last {
+                    DetailLabel(title: latest.kind.title(app), detail: latest.textDetails(app), symbol: "clock")
+                }
+            } header: {
+                Text(app.text("My status"))
+            } footer: {
+                Text(session.error.map(app.text) ?? app.text("Only this iPhone shows your status. You can send an SMS from Family."))
+            }
+
+            Section(app.text("Overview")) {
+                NavigationLink {
+                    NetworkView()
+                } label: {
+                    DetailLabel(title: app.text("Communication"), detail: networkDetail, symbol: "antenna.radiowaves.left.and.right", color: .indigo)
+                }
+                TimelineView(.everyMinute) { time in
+                    overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
+                }
+                overviewButton(.family, detail: familySummary, color: .purple)
+                if battery >= 0 {
+                    LabeledContent {
+                        Text(battery, format: .percent.precision(.fractionLength(0))).monospacedDigit()
+                    } label: {
+                        Label(app.text("iPhone battery"), systemImage: batteryIcon)
                     }
                 }
-                VStack(spacing: 0) {
-                    NavigationLink { NetworkView() } label: {
-                        row("Связь", network.checkedAt == nil ? "Проверить сеть" : network.summary,
-                            "antenna.radiowaves.left.and.right")
-                    }
-                    Divider().padding(.leading, 58)
-                    Button { tab = .stocks } label: {
-                        TimelineView(.everyMinute) { time in
-                            row("Запасы", summary(at: time.date), "shippingbox.fill")
-                        }
-                    }
-                    Divider().padding(.leading, 58)
-                    Button { tab = .family } label: {
-                        row("Семейный план", session.household?.points.first?.name ?? "Указать место встречи", "person.2.fill")
-                    }
-                }
-                .buttonStyle(.plain)
-                .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 24))
-            }.padding(.horizontal, 20).padding(.vertical, 12)
+            }
         }
-        .background(Color(uiColor: .systemGroupedBackground))
         .onAppear {
             UIDevice.current.isBatteryMonitoringEnabled = true
             battery = UIDevice.current.batteryLevel
@@ -78,91 +104,93 @@ struct NowView: View {
         .sheet(item: $status) { CheckInEditor(kind: $0) }
     }
 
-    private var banner: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack {
-                Label("Лучина", systemImage: "flame.fill").font(.headline)
-                Spacer()
-                Label(battery < 0 ? "Нет данных" : battery.formatted(.percent.precision(.fractionLength(0))),
-                      systemImage: "battery.75percent").font(.subheadline)
-            }
+    private var modePicker: some View {
+        VStack(spacing: 6) {
             Menu {
-                Picker("Режим", selection: $mode) {
-                    ForEach(Mode.allCases, id: \.self) { Text($0.rawValue).tag($0) }
+                Picker(app.text("Mode"), selection: $mode) {
+                    ForEach(Mode.allCases, id: \.self) { item in
+                        Label(item.title(app), systemImage: item.symbol).tag(item)
+                    }
                 }
             } label: {
-                HStack {
-                    Text(mode.rawValue).font(.title.bold()).multilineTextAlignment(.leading)
-                    Image(systemName: "chevron.up.chevron.down").font(.body.bold())
-                }.frame(minHeight: 44)
-            }.accessibilityLabel("Режим: \(mode.rawValue)")
-            Button { tab = mode.next.1 } label: {
-                HStack {
-                    Text(mode.next.0).multilineTextAlignment(.leading)
-                    Image(systemName: "arrow.right")
-                }.font(.subheadline.weight(.semibold)).frame(minHeight: 44)
+                VStack(spacing: 10) {
+                    Image(systemName: mode.symbol)
+                        .font(.largeTitle).imageScale(.large)
+                        .foregroundStyle(.orange.gradient)
+                    HStack(spacing: 6) {
+                        Text(mode.title(app)).font(.title2.bold()).foregroundStyle(.primary)
+                        Image(systemName: "chevron.up.chevron.down").font(.subheadline.bold()).foregroundStyle(.secondary)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+                .contentShape(.rect)
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(app.text("Mode"))
+            .accessibilityValue(mode.title(app))
+            Button { tab = mode.next(app).tab } label: {
+                Text(mode.next(app).title).frame(minHeight: 44)
+            }.buttonStyle(.borderless)
         }
-        .padding(22).foregroundStyle(.white)
-        .background { Ridge().clipShape(.rect(cornerRadius: 28)) }
+        .multilineTextAlignment(.center)
+        .padding(.top, 10)
     }
 
-    private func statusButton(_ kind: StatusKind, _ icon: String, _ tint: Color) -> some View {
+    private func statusButton(_ kind: StatusKind) -> some View {
         Button {
             Task {
-                if session.household == nil { await session.unlock() }
+                if session.household == nil { await session.unlock(app) }
                 if session.household != nil { status = kind }
             }
         } label: {
-            VStack(spacing: 10) {
-                Image(systemName: icon).font(.title2)
-                Text(kind.title).font(.headline).multilineTextAlignment(.center)
-            }.frame(maxWidth: .infinity, minHeight: 82).padding(8)
-                .foregroundStyle(tint).background(tint.opacity(0.11), in: .rect(cornerRadius: 22))
+            Label {
+                Text(kind.title(app)).font(.headline)
+            } icon: {
+                Image(systemName: kind.symbol).foregroundStyle(kind.color)
+            }
+            .foregroundStyle(kind.color)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(.rect)
         }
+        .disabled(session.opening)
+        .accessibilityHint(app.text("Opens a form. It does not send a message"))
     }
 
-    private func summary(at date: Date) -> String {
-        guard let report = session.household?.report(at: date) else { return "Открыть расчёт" }
-        if let days = report.minimum { return "На \(days) полн. дн." }
-        return "Заполнено \(report.known.count) из \(Category.allCases.count)"
+    private func overviewButton(_ item: SectionTab, detail: String, color: Color) -> some View {
+        Button { tab = item } label: {
+            HStack {
+                DetailLabel(title: item.title(app), detail: detail, symbol: item.icon, color: color)
+                Image(systemName: session.household == nil ? "lock.fill" : "arrow.up.forward")
+                    .font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
+            }
+            .contentShape(.rect)
+        }.buttonStyle(.plain)
     }
 
-    private func row(_ title: String, _ detail: String, _ icon: String) -> some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon).font(.title3).frame(width: 30).foregroundStyle(Color.accentColor)
-            VStack(alignment: .leading, spacing: 3) {
-                Text(title).font(.headline)
-                Text(detail).font(.subheadline).foregroundStyle(.secondary)
-            }
-            Spacer()
-            Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
-        }.multilineTextAlignment(.leading).padding(16).contentShape(Rectangle())
+    private var networkDetail: String {
+        if network.running { return app.text("Checking network…") }
+        guard let date = network.checkedAt else { return app.text("Check network") }
+        return network.summary(app) + " · " + app.timestamp(date)
     }
-}
 
-private struct Ridge: View {
-    var body: some View {
-        Canvas { context, size in
-            let w = size.width, h = size.height
-            let sun = CGPoint(x: w * 0.82, y: h * 0.51)
-            context.fill(Path(CGRect(origin: .zero, size: size)),
-                         with: .linearGradient(Gradient(colors: [Color(red: 0.06, green: 0.2, blue: 0.26),
-                                                                 Color(red: 0.15, green: 0.46, blue: 0.51)]),
-                                               startPoint: .zero, endPoint: CGPoint(x: w, y: h)))
-            for radius in [52.0, 38, 25] {
-                let circle = CGRect(x: sun.x - radius, y: sun.y - radius, width: 2 * radius, height: 2 * radius)
-                context.fill(Path(ellipseIn: circle), with: .color(.orange.opacity(radius == 25 ? 1 : 0.15)))
-            }
-            for (index, heights) in [[0.7, 0.58, 0.71, 0.51, 0.65, 0.45], [0.6, 0.7, 0.62, 0.76, 0.55, 0.71],
-                                     [0.8, 0.76, 0.82, 0.75, 0.8, 0.6]].enumerated()
-            {
-                var line = Path()
-                line.move(to: CGPoint(x: 0, y: h))
-                for (i, y) in heights.enumerated() { line.addLine(to: CGPoint(x: w * CGFloat(i) / 5, y: h * y)) }
-                line.addLine(to: CGPoint(x: w, y: h))
-                context.fill(line, with: .color(Color(red: 0.03, green: 0.16, blue: 0.21).opacity(0.38 + Double(index) * 0.22)))
-            }
-        }.accessibilityHidden(true)
+    private func stockSummary(at date: Date) -> String {
+        guard let report = session.household?.report(at: date) else { return app.text("Supply estimate") }
+        if let days = report.minimum { return app.text("Supplies for \(Int(days)) d") }
+        return app.text("\(report.known.count) of \(Category.allCases.count) complete")
+    }
+
+    private var familySummary: String {
+        guard let plan = session.household else { return app.text("Plan and meeting points") }
+        return plan.points.first?.name ?? app.text("Set a meeting point")
+    }
+
+    private var batteryIcon: String {
+        switch battery {
+        case ..<0.15: "battery.0percent"
+        case ..<0.4: "battery.25percent"
+        case ..<0.65: "battery.50percent"
+        case ..<0.9: "battery.75percent"
+        default: "battery.100percent"
+        }
     }
 }
