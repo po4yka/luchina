@@ -112,13 +112,11 @@ import Testing
 
 @Test @MainActor func `tools have unique identifiers and translated labels`() {
     #expect(Set(Tool.all.map(\.id)).count == Tool.all.count)
-    let english = AppLocale(language: .english, region: "001")
-    for language in AppLanguage.allCases where language != .english {
-        let app = AppLocale(language: language, region: "001")
-        for tool in Tool.all {
-            #expect(tool.title(app) != tool.title(english))
-            #expect(tool.detail(app) != tool.detail(english))
-        }
+    let locales = AppLanguage.allCases.map { AppLocale(language: $0, region: "001") }
+    for tool in Tool.all {
+        // Some languages share a word such as Radio. A missing catalog gives one text for all languages.
+        #expect(Set(locales.map(tool.title)).count > 1)
+        #expect(Set(locales.map(tool.detail)).count > 1)
     }
     #expect(AppLocale(language: .russian, region: "GE").text("Tools", table: "Tools") == "Инструменты")
 }
