@@ -2,8 +2,14 @@ import SwiftUI
 
 @main
 struct LuchinaApp: App {
-    // The last run can end before a lock.
-    init() { removeSharedFiles() }
+    init() {
+        // The last run can end before a lock.
+        removeSharedFiles()
+        #if DEBUG && targetEnvironment(simulator)
+        // The long inventory tests spend a third of their time on transitions. AccessTests keep the animations.
+        if Vault.usesTestStore { UIView.setAnimationsEnabled(false) }
+        #endif
+    }
 
     var body: some Scene {
         WindowGroup { RootView() }
