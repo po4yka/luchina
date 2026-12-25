@@ -101,9 +101,9 @@ final class AccessTests: XCTestCase {
 final class InventoryFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func openInventory(_ locale: String = "en-001", large: Bool = false) {
+    private func openInventory(_ locale: String = "en-001", large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         tap(app.tabBars.buttons.element(boundBy: 2))
@@ -265,6 +265,23 @@ final class InventoryFlowTests: XCTestCase {
         confirm.tap()
         XCTAssertTrue(record.waitForNonExistence(timeout: 8))
         XCTAssertTrue(app.buttons["cabinet.add"].waitForExistence(timeout: 8))
+    }
+
+    func testLightLocksTheOpenPlan() {
+        openInventory(arguments: ["-simulateLight"])
+        tap(app.buttons["cabinet.open"])
+        XCTAssertTrue(app.buttons["cabinet.add"].waitForExistence(timeout: 8))
+        tap(app.tabBars.buttons["Now"])
+        tap(app.buttons["now.tools"])
+        tap(app.buttons["tool.light"])
+        let light = app.switches["light.steady"].firstMatch
+        XCTAssertTrue(light.waitForExistence(timeout: 8))
+        light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        XCTAssertTrue(light.wait(for: \.isHittable, toEqual: true, timeout: 4))
+        XCTAssertEqual(light.value as? String, "1")
+        tap(app.tabBars.buttons["Supplies"])
+        XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["cabinet.add"].exists)
     }
 
     func testUnconfirmedGenericNameAndCancelledEdit() {

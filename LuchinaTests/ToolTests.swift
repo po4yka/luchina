@@ -1,5 +1,7 @@
+import CryptoKit
 import Foundation
 @testable import Luchina
+import SwiftData
 import SwiftUI
 import Testing
 
@@ -63,13 +65,33 @@ import Testing
     #expect(!UIApplication.shared.isIdleTimerDisabled)
 }
 
-@Test @MainActor func `the light turns off when the user leaves the app or screen`() async throws {
+@Test @MainActor func `a failed turn off is tried again`() {
+    let recorder = LightRecorder()
+    let light = SignalLight(setLight: { on in
+        if !on, let error = recorder.error { throw error }
+        recorder.states.append(on)
+    })
+    light.start(.steady)
+    recorder.error = CocoaError(.featureUnsupported)
+    light.stop()
+    #expect(light.failed && recorder.states == [true])
+    recorder.error = nil
+    light.stop()
+    #expect(!light.failed && recorder.states == [true, false])
+}
+
+@Test @MainActor func `the light locks the plan and turns off when the user leaves the app or screen`() async throws {
+    let session = Session()
+    let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+    await session.unlock(.suggested) { _ in vault }
+    #expect(session.household != nil)
     let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
     let window = UIWindow(windowScene: scene)
     defer { window.isHidden = true }
     let recorder = LightRecorder()
     let light = SignalLight(setLight: { recorder.states.append($0) })
-    window.rootViewController = UIHostingController(rootView: Text(verbatim: "").stopsOnExit(light))
+    window.rootViewController = UIHostingController(rootView: Text(verbatim: "").managesLight(light).environment(session))
     window.isHidden = false
     window.layoutIfNeeded()
     try await Task.sleep(for: .milliseconds(300))
@@ -77,6 +99,8 @@ import Testing
     light.start(.steady)
     #expect(recorder.states == [true])
     #expect(UIApplication.shared.isIdleTimerDisabled)
+    for _ in 0 ..< 50 where session.household != nil { try await Task.sleep(for: .milliseconds(20)) }
+    #expect(session.household == nil)
     NotificationCenter.default.post(name: UIApplication.didEnterBackgroundNotification, object: UIApplication.shared)
     #expect(recorder.states == [true, false])
 
