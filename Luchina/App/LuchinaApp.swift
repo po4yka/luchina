@@ -115,6 +115,8 @@ private struct MainTabs: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
+        // A tool can lock the plan without `lock()`.
+        .onChange(of: session.household == nil) { _, locked in if locked { removeSharedFiles() } }
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
