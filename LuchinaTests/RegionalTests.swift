@@ -18,13 +18,13 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     if country == "001" {
         #expect(profile.contacts.isEmpty)
         #expect(app.currency == nil)
-        #expect(cards.count == 2)
+        #expect(cards.count == GuideLibrary.bundled.guides.count)
         return
     }
     #expect(app.currency != nil)
-    #expect(cards.count == 3)
-    #expect(cards.first?.source == profile.emergencySource)
-    #expect(cards.first?.steps == profile.instructions?[app.guides.language.rawValue])
+    #expect(cards.count == GuideLibrary.bundled.guides.count + 1)
+    #expect(cards.first?.sources.first?.url == profile.emergencySource)
+    #expect(cards.first?.steps.map(\.text) == profile.instructions?[app.guides.language.rawValue])
     #expect(catalog.countries[country] == (eu.contains(country) ? "eu" : country))
     if eu.contains(country) {
         #expect(profile.emergencySource?.host == "digital-strategy.ec.europa.eu")
@@ -37,7 +37,7 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     default: #expect(numbers == ["112"])
     }
     for number in numbers {
-        #expect(Guide.matching(number, in: app).first?.source == profile.emergencySource)
+        #expect(Guide.matching(number, in: app).first?.sources.first?.url == profile.emergencySource)
     }
 }
 

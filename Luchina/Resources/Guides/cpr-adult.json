@@ -1,0 +1,208 @@
+{
+  "format": 1,
+  "id": "cpr-adult",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "heart.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "at least 5 cm"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "abls",
+      "quote": "not more than 6 cm"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "abls",
+      "quote": "30 chest compressions"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "abls",
+      "quote": "2 rescue breaths"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "120 min-1"
+    },
+    "rhythm": {
+      "amount": 110,
+      "unit": "per-minute",
+      "source": "abls",
+      "quote": "100–120 min-1",
+      "within": [
+        100,
+        120
+      ]
+    }
+  },
+  "title": {
+    "en": "CPR for an adult",
+    "ru": "СЛР взрослому"
+  },
+  "scope": {
+    "en": "For adults. For a child or an infant, use the card “CPR for a child or an infant”.",
+    "ru": "Для взрослых. Ребёнку или младенцу помогайте по карточке «СЛР ребёнку или младенцу»."
+  },
+  "terms": {
+    "en": "cpr resuscitation not breathing unconscious heart cardiac arrest compressions massage aed defibrillator rhythm metronome",
+    "ru": "слр реанимация не дышит без сознания остановка сердца непрямой массаж искусственное дыхание дефибриллятор анд ритм метроном"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure that the place is safe for you. Check whether the person responds.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Guidelines: 3 steps to save a life, Check"
+        },
+        {
+          "source": "abls",
+          "passage": "Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond, call the emergency number at once. Turn on the speaker. Check the breathing while you wait for an answer. If you are alone and have no phone or signal, shout for help and check the breathing. If you think that nobody will come, go and call as quickly as possible. When you return, start CPR if the person still does not respond and does not breathe normally.",
+        "ru": "Если человек не реагирует, сразу звоните в экстренную службу. Включите громкую связь. Пока ждёте ответа, проверьте дыхание. Если вы одни и нет телефона или связи, зовите на помощь и проверьте дыхание. Если думаете, что никто не придёт, как можно быстрее сходите вызвать помощь. Когда вернётесь, начинайте СЛР, если человек всё ещё не реагирует и не дышит нормально."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Start CPR if the person does not breathe or the breathing is not normal. Slow, laboured, gasping or panting breathing is not normal. If you are in doubt, start CPR. If the breathing is normal, turn the person onto the side, but not after an injury. Cardiac arrest can begin with something like a short seizure. When the seizure stops, check the breathing.",
+        "ru": "Начинайте СЛР, если человек не дышит или дышит ненормально. Медленное, затруднённое или очень частое дыхание и судорожные вздохи — это ненормально. Если сомневаетесь, начинайте СЛР. Если дыхание нормальное, поверните человека на бок, но не после травмы. Остановка сердца может начаться с чего-то похожего на короткие судороги. Когда они прекратятся, проверьте дыхание."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "aid",
+          "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put the heel of one hand on the centre of the chest, on the lower half of the breastbone. Move clothing if it hides this place. Put the heel of your other hand on top and interlock your fingers. Keep your arms straight and your shoulders directly above the chest. If the person is on a bed, do not move the person to the floor. Do CPR on the bed. A soft mattress sinks, so press deeper to move the chest itself.",
+        "ru": "Положите основание ладони на центр груди, на нижнюю половину грудины. Сдвиньте одежду, если она мешает найти это место. Основание другой ладони положите сверху и сцепите пальцы. Руки держите прямыми, плечи — прямо над грудью человека. Если человек лежит на кровати, не перекладывайте его на пол. Делайте СЛР на кровати. Мягкий матрас прогибается, поэтому нажимайте глубже, чтобы сама грудь опускалась на нужную глубину."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Press down at least {depth-min} cm, but not more than {depth-max} cm. Let the chest rise completely after each compression and do not lean on it. Press {rate-min} to {rate-max} times per minute, with as few pauses as possible. The rhythm on this screen plays {rhythm} beats per minute.",
+        "ru": "Надавливайте на глубину не менее {depth-min} см, но не более {depth-max} см. После каждого нажатия дайте груди полностью подняться и не опирайтесь на неё. Делайте {rate-min}–{rate-max} нажатий в минуту и как можно меньше пауз. Ритм на этом экране — {rhythm} ударов в минуту."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "High-quality chest compressions"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "If you are trained in rescue breaths, give {breaths} breaths after every {compressions} compressions. Blow in just enough air to make the chest start to rise. If you are not trained, continue compressions without pauses.",
+        "ru": "Если вы обучены искусственному дыханию, делайте {breaths} вдоха после каждых {compressions} нажатий. Вдувайте ровно столько воздуха, чтобы грудь начала подниматься. Если не обучены, продолжайте нажатия без пауз."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "Rescue breaths"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "Ask somebody to bring a defibrillator (AED). Use it as soon as it is available. You do not need training. Open it, turn it on if it does not start by itself, and follow its instructions. Attach the pads to the bare chest as the pictures show. Move or remove a bra if it prevents this. If you have a helper, continue compressions while the helper attaches the pads.",
+        "ru": "Попросите кого-то принести дефибриллятор (АНД). Используйте его, как только он появится. Обучение не нужно. Откройте прибор, включите его, если он не включился сам, и следуйте указаниям. Наклейте электроды на голую грудь, как показано на рисунках. Если бюстгальтер мешает, сдвиньте или снимите его. Если есть помощник, продолжайте нажатия, пока он клеит электроды."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "Do not let anybody touch the person while the AED checks the heart rhythm or gives a shock. If the AED tells you to press the shock button, press it. Restart compressions immediately after the shock, or if the AED advises no shock. Continue to follow the AED and the emergency operator. Do not stop CPR until professional help takes over or tells you to stop, the person speaks, opens the eyes, moves on purpose or breathes normally, or you are exhausted.",
+        "ru": "Никто не должен касаться человека, пока прибор проверяет ритм сердца или наносит разряд. Если прибор просит нажать кнопку разряда, нажмите её. Сразу после разряда или если разряд не нужен, снова начинайте нажатия. Дальше следуйте указаниям прибора и оператора экстренной службы. Не прекращайте СЛР, пока вас не сменят специалисты или не скажут остановиться, пока человек не заговорит, не откроет глаза, не начнёт осмысленно двигаться или нормально дышать либо пока у вас не кончатся силы."
+      },
+      "support": [
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Role of ambulance service 999 call handlers"
+        },
+        {
+          "source": "aid",
+          "passage": "Cardiac arrest"
+        }
+      ],
+      "rhythm": "rhythm"
+    }
+  ]
+}

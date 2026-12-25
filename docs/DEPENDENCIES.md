@@ -24,7 +24,7 @@ Use the system before a library for this work.
 
 | Purpose | Framework |
 | --- | --- |
-| Light, sound, compass, pressure and units | AVFoundation, Core Location, Core Motion and Foundation |
+| Light, sound, compass and pressure | AVFoundation, Core Location and Core Motion |
 | Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
 | Short messages nearby | Core Bluetooth. Keep the exchange in the foreground. |
 | Large files nearby | Wi-Fi Aware on iPhone 12 and later. Use the Network framework over local Wi-Fi on other phones. |

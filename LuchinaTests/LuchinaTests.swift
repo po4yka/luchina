@@ -24,7 +24,7 @@ import Testing
 
 @Test func `card search is local and does not invent instructions`() {
     let app = AppLocale(language: .russian, region: "GE")
-    #expect(Guide.matching("ПОЖАР!", in: app).first?.source?.host == "112.gov.ge")
+    #expect(Guide.matching("ПОЖАР!", in: app).first?.sources.first?.url.host == "112.gov.ge")
     #expect(Guide.matching("семья связь", in: app).count == 1)
     #expect(Guide.matching("дозировка", in: app).isEmpty)
     #expect(Guide.matching("", in: app).count == Guide.catalog(app).count)

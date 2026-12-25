@@ -15,6 +15,10 @@ flowchart TD
     Tabs --> Public
     Tabs --> Tools[Public tools]
     Tools --> Light[SignalLight]
+    Tools --> Sound[SignalSound]
+    Tools --> Sensors[Location and motion sensors]
+    Tools --> Shelter[ShelterTimer]
+    Shelter -->|Generic message| Local
     Public --> Catalog[Bundled regional catalog]
     Setup --> Catalog
     Tabs --> Session[Session]
@@ -61,11 +65,11 @@ flowchart TD
 
 ## Regional resolution
 
-The [country table](../Luchina/Resources/Regions.json) contains a schema version, a common review date, a country-to-profile map and a profile dictionary. Version 1 maps 27 explicit codes to a common EU profile, twelve to individual profiles and 001 to the general profile. A country outside the map resolves to general resources. A missing or invalid catalog falls back to the two general guides without call targets. The bundle is the only accepted distribution channel in 0.4.
+The [country table](../Luchina/Resources/Regions.json) contains a schema version, a common review date, a country-to-profile map and a profile dictionary. Version 1 maps 27 explicit codes to a common EU profile, twelve to individual profiles and 001 to the general profile. A country outside the map resolves to general resources. A missing or invalid catalog falls back to the general guides without call targets. The bundle is the only accepted distribution channel in 0.4.
 
 Each regional profile lists ordered service and number pairs, the source URL, steps per guide language and an optional first probe host. Store dial strings as text. Keep separate numbers for mobile and landline instructions. The view constructs call links only from validated mobile entries. The app has no automatic dialing path. See the [source register](COUNTRY_SUPPORT.md).
 
-The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share each string catalog. A feature can have its own catalog, as [Languages and regions](LOCALIZATION.md#string-catalogs) describes. Only English and Russian are eligible for guides. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
+The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share each string catalog. A feature can have its own catalog, as [Languages and regions](LOCALIZATION.md#string-catalogs) describes. Only English and Russian are eligible for guides. General and medical guides come from [one file per guide](GUIDES.md). `GuideLibrary` hides each guide whose exact content the owner has not approved. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
 
 ## Private data
 
@@ -165,7 +169,29 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 [SignalLight](../Luchina/Features/Tools/SignalLight.swift) owns the device light. It accepts a steady signal or a repeating list of timed pulses, so another tool can supply its own pulses. [LightView](../Luchina/Features/Tools/LightView.swift) only starts and stops a signal. The timing follows ITU-R M.1677-1: a dash lasts three dots, one dot separates flashes and seven dots separate repeats. SOS is one group without letter gaps. A dot lasts 250 ms, thus a cycle lasts 7.5 seconds and the light flashes at most twice per second.
 
+[ShelterTimer](../Luchina/Features/Tools/ShelterTimer.swift) holds the time since a nuclear explosion as elapsed time plus one reading of the device clocks. While the iPhone runs, only its monotonic clock adds time. Thus a change of the clock or the time zone has no effect. A new boot session resets that clock, so the timer then adds the difference of the wall clock and asks the user to check the explosion time. The app records a new reading each time it becomes active, enters the background or receives a clock change. If the clock changes after the last reading and the iPhone then restarts, the app cannot detect the error. The elapsed time never decreases. The value is in `UserDefaults`, outside the private plan. It contains no location or household data.
+
+[ShelterGuide](../Luchina/Features/Tools/ShelterGuide.swift) holds the card text in the two guide languages with a source for each step. The limits of 24 and 48 hours in `ShelterPeriod` come from these sources. The app does not calculate a dose. The end of a period only asks the user to check official instructions. Two optional local notifications use the same generic message. If notifications are not available, the timer and the card still work. [ShelterReview.json](../Luchina/Resources/ShelterReview.json) records the models, findings and decision for one exact content, identified by a digest. The digest covers the card, the sources, the period limits and the interface text in nine languages. The Tools screen hides the timer until the digest matches, two vendors have reviewed this same digest, `open` is null and `ownerApproved` contains a date. A review of an earlier draft keeps its record but does not count. Thus an approval changes only this file, and a change of the card hides it again. Complete the [content review](SPECIFICATION.md#medical-content-review) before you change the card.
+
 A screen that uses the light applies `managesLight`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. Therefore `managesLight` locks the private plan when the light starts. The private tabs then return to the locked screen, and the tool stays open. A device error stops the signal and shows a message. If Control Center or iOS turns off the steady light, the control also turns off. Light control needs no camera permission.
+
+The calculations of the other tools are in Rust, one module for each tool. Each function returns no value for input outside its limits. The screens show this as an error and not as zero.
+
+| Tool | Core module | Method and limits |
+| --- | --- | --- |
+| [Morse code](../Luchina/Features/Tools/MorseView.swift) | [morse](../Core/src/morse.rs) | Encodes the characters of ITU-R M.1677-1. An unsupported character blocks the signal and appears on the screen. A unit lasts 250 ms, the same as in SOS. Thus the speed is about five words per minute. |
+| [Pressure](../Luchina/Features/Tools/PressureView.swift) | [pressure](../Core/src/pressure.rs) | Compares the first and last recorded readings if at least 10 minutes separate them. A difference below 1 hPa is not a clear change. The altitude uses the International Standard Atmosphere. |
+| [Height and slope](../Luchina/Features/Tools/MeasureView.swift) | [measure](../Core/src/measure.rs) | Uses the horizontal distance and two angles up to 80°. The range combines an error of 5% in the distance and 1° in each angle. |
+| [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
+| [Unit converter](../Luchina/Features/Tools/UnitsView.swift) | [units](../Core/src/units.rs) | Uses the exact definitions. The factors in Foundation are rounded and change the sixth digit of some results. |
+
+[SignalSound](../Luchina/Features/Tools/SignalSound.swift) repeats a generated sound through the iPhone speaker for the [whistle](../Luchina/Features/Tools/WhistleView.swift) and Morse code. The playback audio category ignores silent mode. The sound does not start, or stops, when another audio output is connected, because a loud signal in headphones can damage hearing. An interruption stops the sound. Only the user can start it again. After the signal stops, the app restores the default audio category for guide speech. Morse code uses the pulses of `SignalLight` for the light and the volume of the sound, so both have the same timing.
+
+[CompassSensor](../Luchina/Features/Tools/CompassView.swift) shows true north if Core Location supplies it and magnetic north if not. The magnetic heading needs no permission. The screen asks for location access because coordinates and true north need it. It never changes the current country. [PressureLog](../Luchina/Features/Tools/PressureView.swift) keeps at most one reading for each 10 minutes of the last 24 hours in the app preferences. The altimeter needs motion access. The tilt sensor does not.
+
+A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock while a signal, a sensor or a storm timer runs. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet covers the stop button, so it stops the sound. A light signal continues. If the light or the sound of Morse code fails, the other output continues and the screen shows the problem.
+
+The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
 
 ## Build boundaries
 

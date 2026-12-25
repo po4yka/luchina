@@ -9,9 +9,10 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
 | Household | One versioned JSON snapshot including members, contacts, reports, device IDs and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
+| Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
 
-[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences.
+[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences and the time since boot, which the shelter timer uses to measure elapsed time.
 
 ## Access and failure
 
@@ -34,9 +35,13 @@ The app reads codes and text locally. It never opens a scanned URL or sends labe
 
 ## Family records
 
-A member record can contain the data of another person. Ask that person before you enter it. The choice to share a location is off by default. It is only a note for a later version. The app requests no location permission and stores no position of a member.
+A member record can contain the data of another person. Ask that person before you enter it. The choice to share a location is off by default. It is only a note for a later version. The app does not request a location for it and stores no position of a member.
 
 Member and device IDs are random. They contain no name, phone number or hardware identifier. They are not keys and give no access. All reports about other people come from the user of this iPhone. The app cannot verify them. An acknowledgement or a plan confirmation is also only a local record. It does not show delivery.
+
+## Location and motion
+
+Only the compass uses the location, and only while its screen is open. The app keeps the position in memory. It does not save or send it. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
 
 ## User-controlled backups and reminders
 

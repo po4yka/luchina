@@ -4,9 +4,9 @@ import XCTest
 final class FamilyFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func openFamily(_ locale: String = "en-001", large: Bool = false) {
+    private func openFamily(_ locale: String = "en-001", large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         tap(app.tabBars.buttons.element(boundBy: 1))
@@ -118,6 +118,40 @@ final class FamilyFlowTests: XCTestCase {
         tap(app.tabBars.buttons["Family"])
         XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["family.paper"].exists)
+    }
+
+    /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
+    func testRhythmLocksFamilyScreens() {
+        for start in ["member", "preview"] {
+            openFamily(arguments: ["-showHiddenGuides"])
+            let screen = start == "member" ? app.buttons["editor.cancel"] : app.buttons["paper.share"]
+            if start == "member" {
+                tap(app.buttons["family.members"])
+                tap(app.buttons["member.add"])
+            } else {
+                tap(app.buttons["family.paper"])
+                tap(app.buttons["paper.preview"])
+                // The share sheet leaves a copy of the PDF when it closes.
+                tap(screen)
+                let share = app.otherElements["ActivityListView"]
+                XCTAssertTrue(share.waitForExistence(timeout: 15))
+                tap(app.buttons["header.closeButton"])
+                XCTAssertTrue(share.waitForNonExistence(timeout: 8))
+            }
+            XCTAssertTrue(screen.waitForExistence(timeout: 8))
+            app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
+            tap(app.buttons["guide.cpr-adult"].firstMatch)
+            let rhythm = app.buttons["guide.rhythm"]
+            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            tap(rhythm)
+            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            capture("rhythm-over-\(start)")
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(screen.waitForNonExistence(timeout: 8))
+            tap(app.tabBars.buttons["Family"])
+            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            capture("after-rhythm-\(start)")
+        }
     }
 
     func testLockClosesPrintAndSharePanels() {
