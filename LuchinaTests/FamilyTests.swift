@@ -618,6 +618,18 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(PaperPlan(plan: plan, selection: selection, format: format, app: app).blocks.isEmpty)
     }
 
+    @Test func `a lock removes the copies of the share sheet`() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        for name in ["A", ".com.apple.ShareSheet.Activity"] {
+            let place = folder.appending(path: name, directoryHint: .isDirectory)
+            try FileManager.default.createDirectory(at: place, withIntermediateDirectories: true)
+            try Data("plan".utf8).write(to: place.appending(path: "Luchina.pdf"))
+        }
+        removeSharedFiles(in: folder)
+        #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path()).isEmpty)
+    }
+
     @Test func `points follow their purpose and a region without data shows no number`() throws {
         let plan = sample()
         let paper = PaperPlan(plan: plan, selection: PaperSelection(plan, app: english), format: .a4, app: english)

@@ -3,7 +3,7 @@ import PDFKit
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Holds the PDF in memory. The app writes no copy to disk.
+/// Holds the PDF in memory. The share sheet writes its own copy, see `removeSharedFiles`.
 private struct PaperFile: Transferable {
     let data: Data
 
@@ -148,6 +148,12 @@ private struct PaperPreview: View {
             window.rootViewController?.dismiss(animated: false)
         }
     }
+}
+
+/// The share sheet leaves an open copy of each shared file in the temporary folder of the app.
+func removeSharedFiles(in folder: URL = FileManager.default.temporaryDirectory) {
+    let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+    for file in files { try? FileManager.default.removeItem(at: file) }
 }
 
 private struct PDFPage: UIViewRepresentable {

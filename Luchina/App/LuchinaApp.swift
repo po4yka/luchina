@@ -2,6 +2,9 @@ import SwiftUI
 
 @main
 struct LuchinaApp: App {
+    // The last run can end before a lock.
+    init() { removeSharedFiles() }
+
     var body: some Scene {
         WindowGroup { RootView() }
     }
@@ -139,6 +142,7 @@ private struct MainTabs: View {
     private func lock() {
         // Settings contains no private data and keeps its unsaved choice. No private panel can be above it.
         if !showSettings { closePaperPanels() }
+        removeSharedFiles()
         session.lock()
         generation += 1
         tab = .now
