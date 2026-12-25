@@ -38,7 +38,8 @@ jobs:
       - name: Install the iOS 27.3 simulator
         run: |
           xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
-          xcrun simctl list devices 'iOS 27.3' | grep -q 'iPhone 18 Pro Max (' ||
-            xcrun simctl create 'iPhone 18 Pro Max' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3
+          # Xcode adds its default devices at an unknown time, so a device name can match two devices.
+          id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
+          echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
       - run: ./scripts/check.sh
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
