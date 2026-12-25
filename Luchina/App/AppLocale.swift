@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum AppLanguage: String, CaseIterable {
+enum AppLanguage: String, CaseIterable, Codable {
     case english = "en"
     case russian = "ru"
 
@@ -25,7 +25,7 @@ enum AppLanguage: String, CaseIterable {
 }
 
 /// The language selects strings. The region selects formats and optional local resources.
-struct AppLocale: Equatable {
+struct AppLocale: Equatable, Codable {
     static let worldwide = "001"
     static let regions = Locale.Region.isoRegions.map(\.identifier).filter {
         $0.count == 2 && $0.allSatisfy(\.isLetter)
@@ -36,73 +36,86 @@ struct AppLocale: Equatable {
     var language: AppLanguage
     var region: String
 
+    var homeRegion: String
+    var guideLanguage: AppLanguage?
+    var homeTimeZone: String?
+    var travelRegions: [String] = []
+    var formatRegion: String?
+
     init(language: AppLanguage, region: String) {
         self.language = language
         self.region = region
+        homeRegion = region
     }
 
     init?(identifier: String) {
+        if identifier.hasPrefix("v2:") {
+            guard let value = try? JSONDecoder().decode(Self.self, from: Data(identifier.dropFirst(3).utf8)),
+                  Self.valid(value.region), Self.valid(value.homeRegion),
+                  value.formatRegion.map(Self.valid) ?? true,
+                  value.homeTimeZone.map({ TimeZone(identifier: $0) != nil }) ?? true,
+                  value.travelRegions.allSatisfy({ Self.regions.contains($0) }),
+                  Set(value.travelRegions).count == value.travelRegions.count else { return nil }
+            self = value
+            return
+        }
+        // 0.1 saved one region. Preserve it for both home and current country.
         let parts = identifier.components(separatedBy: "-")
         guard parts.count == 2, let language = AppLanguage(rawValue: parts[0]),
-              parts[1] == Self.worldwide || Self.regions.contains(parts[1]) else { return nil }
+              Self.valid(parts[1]) else { return nil }
         self.init(language: language, region: parts[1])
     }
 
-    var identifier: String { "\(language.rawValue)-\(region)" }
-    var locale: Locale { Locale(identifier: identifier) }
-    var currency: String? { region == Self.worldwide ? nil : locale.currency?.identifier }
+    private static func valid(_ code: String) -> Bool {
+        code == worldwide || regions.contains(code)
+    }
+
+    var identifier: String {
+        if self == AppLocale(language: language, region: region) { return "\(language.rawValue)-\(region)" }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let data = try? encoder.encode(self) else { return "" }
+        return "v2:" + String(decoding: data, as: UTF8.self)
+    }
+
+    var currentLocale: Locale { Locale(identifier: "\(language.rawValue)-\(region)") }
+
+    var locale: Locale {
+        guard let formatRegion else { return currentLocale }
+        return Locale(identifier: Locale.Language(identifier: "und-\(formatRegion)").maximalIdentifier)
+    }
+
+    var guides: Self {
+        var value = self
+        value.language = guideLanguage ?? language
+        return value
+    }
+
+    var currency: String? { region == Self.worldwide ? nil : currentLocale.currency?.identifier }
 
     func regionName(_ code: String) -> String {
         if code == Self.worldwide { return text("Worldwide") }
-        return locale.localizedString(forRegionCode: code) ?? code
+        return currentLocale.localizedString(forRegionCode: code) ?? code
     }
 
     func text(_ value: String.LocalizationValue) -> String {
         let bundle = Bundle.main.url(forResource: language.rawValue, withExtension: "lproj")
             .flatMap(Bundle.init(url:)) ?? .main
-        return String(localized: value, bundle: bundle, locale: locale)
+        return String(localized: value, bundle: bundle, locale: currentLocale)
     }
 
     func timestamp(_ date: Date) -> String {
         date.formatted(.dateTime.day().month().year().hour().minute().locale(locale))
     }
 
-    var resources: RegionalResources {
-        switch region {
-        case "GE": .georgia
-        case "RU": .russia
-        default: .general
-        }
+    var resources: RegionalResources { RegionalCatalog.bundled?.resources(for: region) ?? .general }
+
+    func homeTimestamp(_ date: Date) -> String? {
+        guard let homeTimeZone, let zone = TimeZone(identifier: homeTimeZone) else { return nil }
+        var style = Date.FormatStyle.dateTime.day().month().hour().minute().locale(locale)
+        style.timeZone = zone
+        return date.formatted(style) + " · " + homeTimeZone
     }
-}
-
-enum RegionalResources {
-    case general, georgia, russia
-
-    var emergencyNumber: String? {
-        switch self {
-        case .general: nil
-        case .georgia, .russia: "112"
-        }
-    }
-
-    var emergencySource: URL? {
-        switch self {
-        case .general: nil
-        case .georgia: URL(string: "https://112.gov.ge/?lang=en&page_id=1715")
-        case .russia: URL(string: "https://16.mchs.gov.ru/deyatelnost/press-centr/vse-novosti/5544366")
-        }
-    }
-
-    var firstHost: String {
-        switch self {
-        case .general: "www.wikipedia.org"
-        case .georgia: "www.tsu.ge"
-        case .russia: "www.msu.ru"
-        }
-    }
-
-    var secondHost: String { "www.apple.com" }
 }
 
 extension EnvironmentValues {

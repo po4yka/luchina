@@ -6,8 +6,8 @@ The private plan can contain a city, contact details, meeting coordinates, check
 
 | Data | Storage and lifetime |
 | --- | --- |
-| Language and region | App preferences under `appLocale`. Available before authentication. The private directory's backup exclusion does not cover these preferences. |
-| Household | One JSON snapshot sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
+| Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
+| Household | One versioned JSON snapshot including balances and the optional international contact number, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
 
@@ -19,6 +19,8 @@ The private plan can contain a city, contact details, meeting coordinates, check
 - An empty store produces a new plan. Multiple rows, a missing key for an existing row, an authentication failure, damaged ciphertext or an incompatible payload prevent access. Never replace unreadable data with an empty plan.
 - A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
 - **Keep a separate copy of the plan.** There is no key recovery, remote copy or restore flow. Removing the passcode or losing the phone can make the plan inaccessible.
+
+See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1 plan does not rewrite it. A successful save changes the format.
 
 ## What can leave the phone
 

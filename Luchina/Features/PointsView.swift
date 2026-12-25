@@ -120,7 +120,7 @@ private struct PointEditor: View {
     private var valid: Bool {
         guard !point.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
         if latitude.isEmpty && longitude.isEmpty { return true }
-        guard let lat = latitude.number, let lon = longitude.number else { return false }
+        guard let lat = latitude.number(in: app.locale), let lon = longitude.number(in: app.locale) else { return false }
         return (-90 ... 90).contains(lat) && (-180 ... 180).contains(lon)
     }
 
@@ -136,14 +136,14 @@ private struct PointEditor: View {
                 Text(app.text("The diagram needs both coordinates. You can leave both fields empty."))
             }
         }.onAppear {
-            latitude = point.latitude.map { String($0) } ?? ""
-            longitude = point.longitude.map { String($0) } ?? ""
+            latitude = point.latitude.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0 ... 15)).locale(app.locale)) } ?? ""
+            longitude = point.longitude.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0 ... 15)).locale(app.locale)) } ?? ""
         }
     }
 
     private func save() -> Bool {
-        point.latitude = latitude.number
-        point.longitude = longitude.number
+        point.latitude = latitude.number(in: app.locale)
+        point.longitude = longitude.number(in: app.locale)
         point.updated = .now
         return session.update { plan in
             if let index = plan.points.firstIndex(where: { $0.id == point.id }) {
@@ -152,13 +152,5 @@ private struct PointEditor: View {
                 plan.points.append(point)
             }
         }
-    }
-}
-
-extension String {
-    var number: Double? {
-        guard let value = Double(trimmingCharacters(in: .whitespaces).replacingOccurrences(of: ",", with: ".")),
-              value.isFinite else { return nil }
-        return value
     }
 }

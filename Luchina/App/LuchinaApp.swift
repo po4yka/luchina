@@ -39,7 +39,7 @@ struct RootView: View {
         if let app = AppLocale(identifier: identifier) {
             MainTabs { identifier = $0.identifier }
                 .environment(\.appLocale, app)
-                .environment(\.locale, app.locale)
+                .environment(\.locale, app.currentLocale)
         } else {
             SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
         }

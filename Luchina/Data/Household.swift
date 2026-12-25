@@ -56,17 +56,12 @@ struct Stock: Codable, Equatable {
     var amount: Double
     var person: Double
     var pet: Double?
-    var expires: Date?
+    var expires: ExpirationDay?
     var updated = Date.now
     var currency: String?
 
     func input(_ kind: Category, at date: Date) -> Supply {
-        let calendar = Calendar.current
-        let validDays = expires.map { expiry in
-            let distance = calendar.dateComponents([.day], from: calendar.startOfDay(for: date),
-                                                   to: calendar.startOfDay(for: expiry)).day ?? -1
-            return UInt32(clamping: distance + 1)
-        }
+        let validDays = expires?.inclusiveDays(from: date)
         return Supply(resource: kind.resource, amount: amount, perPerson: person, perPet: pet ?? 0, validDays: validDays)
     }
 }
@@ -108,6 +103,7 @@ struct Household: Codable, Equatable {
     var people = 1
     var pets = 0
     var contact = ""
+    var internationalPhone: String?
     var window = ""
     var hours = 6
     var fallback = ""
@@ -115,9 +111,53 @@ struct Household: Codable, Equatable {
     var history: [CheckIn] = []
     var stocks: [Category: Stock] = [:]
 
+    /// Only the selected balance contributes to the cash estimate. No exchange rates.
+    var otherCash: [String: Stock]?
+
+    func cash(in code: String) -> Stock? {
+        if let active = stocks[.cash], (active.currency ?? "GEL") == code { return active }
+        return otherCash?[code]
+    }
+
+    mutating func selectCash(_ entry: Stock) {
+        guard let code = entry.currency else { return }
+        if let active = stocks[.cash], (active.currency ?? "GEL") != code {
+            if otherCash == nil { otherCash = [:] }
+            otherCash?[active.currency ?? "GEL"] = active
+        }
+        otherCash?[code] = nil
+        stocks[.cash] = entry
+    }
+
     func report(at date: Date) -> Readiness {
         let applicable = stocks.filter { pets == 0 || $0.value.pet != nil || $0.key == .medicine }
         return readiness(supplies: applicable.map { $0.value.input($0.key, at: date) },
                          people: UInt32(people), pets: UInt32(pets))
+    }
+}
+
+/// The envelope is inside the authenticated payload. A read never rewrites a plan.
+struct PlanSnapshot: Codable {
+    let version: Int
+    let plan: Household
+
+    init(plan: Household) {
+        version = 2
+        self.plan = plan
+    }
+
+    init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        if fields.contains(.version) || fields.contains(.plan) {
+            version = try fields.decode(Int.self, forKey: .version)
+            guard version == 2 else { throw CocoaError(.fileReadUnsupportedScheme) }
+            plan = try fields.decode(Household.self, forKey: .plan)
+        } else {
+            version = 1
+            plan = try Household(from: decoder)
+        }
+        guard (1 ... 99).contains(plan.people), (0 ... 99).contains(plan.pets) else {
+            throw CocoaError(.fileReadCorruptFile)
+        }
     }
 }

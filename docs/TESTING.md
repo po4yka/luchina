@@ -6,6 +6,8 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and guide consistency. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux and the integration script on an Xcode 27 runner.
+
 For Rust changes, run the core tests without a simulator.
 
 ```sh
@@ -30,6 +32,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Core](../Core/src/lib.rs) | Daily rates, rounding, invalid and missing values, expiration caps and connectivity observations |
 | [App tests](../LuchinaTests/LuchinaTests.swift) | Household changes, calendar dates, local search, decimal separators, a temporary encrypted snapshot, wrong key, damaged data, unlock cancellation, failure and retry |
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
+| [Regional tests](../LuchinaTests/RegionalTests.swift) | 80 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 
 ## Simulator scenarios
 
@@ -39,6 +42,14 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, and an empty plan. At Accessibility Extra Large, check that the full mode title is visible in both languages. Open the menu and change the mode. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
 5. In each language, open a locked tab and cancel the passcode prompt. Check that the Unlock action returns. Open another locked tab and Now. Neither screen should show a passcode error.
 6. With a synthetic plan, save a cash entry, change region and reopen the editor. The currency and amount must stay the same. Verify that check-in text changes language and user-entered names do not. Check zero, missing data, expired supplies and a newly added pet.
+
+## 0.2 travel and upgrade scenarios
+
+- Use a 0.1 plan with synthetic data and an old currency field. Install 0.2 over it. Check both countries, contacts, status history, dates and amounts before and after the first save. Never downgrade the only copy.
+- Select Georgia as home, Poland as current, Russian controls, English guides, German formats and a Tbilisi home time. Save a travel favorite. Cancel changes and relaunch. Check the country, guide text, speech language, currency and home time independently.
+- Switch to Turkmenistan. Check the three mobile numbers and the separate landline text. Return to Worldwide. Verify that no number or earlier site result remains. Never activate a call.
+- Enter amounts in two currencies and switch the active balance. Check the saved rates and remaining days. Test malformed grouping, decimal comma, a negative longitude, a time zone change and the last valid day.
+- Check voice availability on device. Compare the spoken words and leading zeros with the source register. Record review status per language and country.
 
 ## Physical device checks
 

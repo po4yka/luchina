@@ -6,7 +6,7 @@ Follow the [Apple Human Interface Guidelines](https://developer.apple.com/design
 
 ## Setup and settings
 
-Use the same native form for initial setup and later changes. Show the language in its own language. Show the region in the selected language. Let the user search by name or code and keep Worldwide easy to find. The preview shows the currency for new entries and the availability of regional information.
+Use the same native form for initial setup and later changes. Show the language in its own language. Show the current country and home country in the selected language. Keep formats, guide language, saved destinations and the home time zone independent. Let the user search by name or code and keep Worldwide easy to find. The preview shows the currency for new entries and the availability of regional information.
 
 During setup, keep Urgent and the manual network check available. On Now, show Settings even when the plan is locked. Preview changes inside the form. Apply them on Continue or Save. Cancel must preserve the previous selection. Follow the [language and region rules](docs/LOCALIZATION.md) for fallback behavior.
 
@@ -23,7 +23,7 @@ Use five stable tabs with one `NavigationStack` per tab inside the system `TabVi
 | Guides | Regional information, search and offline steps | Open a guide and follow one step at a time |
 | Communication | Check state, time, site responses and the user's observation about calls | Start a check |
 
-Use `NavigationLink` for a detail view and system disclosure indicators. Change the selected tab for a cross-tab action. Present Urgent in a sheet so that the user can return to an unfinished form. Show an emergency number above the steps only when a regional source exists. Include the region in the visible and spoken labels.
+Use `NavigationLink` for a detail view and system disclosure indicators. Change the selected tab for a cross-tab action. Present Urgent in a sheet so that the user can return to an unfinished form. Place sourced mobile actions above the steps. Label each service and preserve leading zeros. Keep landline instructions separate. Include the region in the visible and spoken labels.
 
 Use a sheet with Cancel and Save for an edit. Keep the system appearance of authentication and message composition.
 

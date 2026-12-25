@@ -1,0 +1,314 @@
+{
+  "version": 1,
+  "checked": "2026-12-25",
+  "countries": {
+    "001": "world",
+    "AM": "AM",
+    "AT": "eu",
+    "AZ": "AZ",
+    "BE": "eu",
+    "BG": "eu",
+    "BY": "BY",
+    "CY": "eu",
+    "CZ": "eu",
+    "DE": "eu",
+    "DK": "eu",
+    "EE": "eu",
+    "ES": "eu",
+    "FI": "eu",
+    "FR": "eu",
+    "GE": "GE",
+    "GR": "eu",
+    "HR": "eu",
+    "HU": "eu",
+    "IE": "eu",
+    "IT": "eu",
+    "KG": "KG",
+    "KZ": "KZ",
+    "LT": "eu",
+    "LU": "eu",
+    "LV": "eu",
+    "MD": "MD",
+    "MT": "eu",
+    "NL": "eu",
+    "PL": "eu",
+    "PT": "eu",
+    "RO": "eu",
+    "RU": "RU",
+    "SE": "eu",
+    "SI": "eu",
+    "SK": "eu",
+    "TJ": "TJ",
+    "TM": "TM",
+    "UA": "UA",
+    "UZ": "UZ"
+  },
+  "profiles": {
+    "world": {
+      "contacts": []
+    },
+    "eu": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "instructions": {
+        "en": [
+          "In the European Union, call 112 for an ambulance, the fire service or the police.",
+          "The call is free from mobile and landline phones. Use it only for emergencies."
+        ],
+        "ru": [
+          "В Европейском союзе звоните по номеру 112, если нужна скорая помощь, пожарная служба или полиция.",
+          "Звонок бесплатный с мобильного и стационарного телефона. Звоните только в экстренных случаях."
+        ]
+      }
+    },
+    "GE": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://112.gov.ge/?lang=en&page_id=1715",
+      "instructions": {
+        "en": [
+          "In Georgia, call 112 if you need urgent help from police, rescue or medical services. Mobile calls require network coverage.",
+          "Explain what happened. Speak clearly and answer the operator’s questions."
+        ],
+        "ru": [
+          "Если в Грузии срочно нужны спасатели, полиция или скорая помощь, позвоните 112. Для звонка с мобильного нужна зона покрытия оператора.",
+          "Объясните, что произошло. Говорите чётко и отвечайте на вопросы оператора."
+        ]
+      },
+      "probe": "www.tsu.ge"
+    },
+    "RU": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://16.mchs.gov.ru/deyatelnost/press-centr/novosti/5544366",
+      "instructions": {
+        "en": [
+          "In Russia, call 112 in an emergency.",
+          "Give your name. Describe what happened and where. Answer the operator’s questions."
+        ],
+        "ru": [
+          "В экстренной ситуации в России позвоните 112.",
+          "Представьтесь. Скажите, что произошло и где. Ответьте на вопросы оператора."
+        ]
+      },
+      "probe": "www.msu.ru"
+    },
+    "AM": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://mia.gov.am/en/emergency-call-management",
+      "instructions": {
+        "en": [
+          "In Armenia, call 112 to report an emergency to the Ministry of Internal Affairs."
+        ],
+        "ru": [
+          "В Армении позвоните 112, чтобы сообщить о чрезвычайной ситуации в МВД."
+        ]
+      }
+    },
+    "AZ": {
+      "contacts": [
+        {
+          "service": "rescue",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://fhn.gov.az/en/contacts/telephone-service-112",
+      "instructions": {
+        "en": [
+          "In Azerbaijan, call 112 for emergency rescue. The ministry lists Azercell, Bakcell and Nar Mobile for mobile calls.",
+          "For landlines, the ministry lists Baku, Sumgayit and the Absheron district."
+        ],
+        "ru": [
+          "В Азербайджане для вызова спасателей звоните 112. Для мобильных звонков МЧС указывает сети Azercell, Bakcell и Nar Mobile.",
+          "Для стационарных телефонов МЧС указывает Баку, Сумгаит и Апшеронский район."
+        ]
+      }
+    },
+    "KZ": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        },
+        {
+          "service": "fire",
+          "number": "101"
+        },
+        {
+          "service": "police",
+          "number": "102"
+        },
+        {
+          "service": "ambulance",
+          "number": "103"
+        }
+      ],
+      "emergencySource": "https://caa.gov.kz/ru/tiaca",
+      "instructions": {
+        "en": [
+          "In Kazakhstan, call 112 in an emergency.",
+          "For the fire service call 101, for police call 102 and for an ambulance call 103."
+        ],
+        "ru": [
+          "В Казахстане в экстренной ситуации звоните 112.",
+          "Пожарная служба — 101, полиция — 102, скорая помощь — 103."
+        ]
+      }
+    },
+    "KG": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://www.mchs.gov.kg/ky/news/112-kyzmaty-sizdi-zhana-zhakyndarynyzdy-saktait/img/",
+      "instructions": {
+        "en": [
+          "In Kyrgyzstan, call 112 for emergency services."
+        ],
+        "ru": [
+          "В Кыргызстане для вызова экстренных служб звоните 112."
+        ]
+      }
+    },
+    "TJ": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://www.khf.tj/node/6103",
+      "instructions": {
+        "en": [
+          "In Tajikistan, call 112 to report an emergency."
+        ],
+        "ru": [
+          "В Таджикистане при чрезвычайной ситуации звоните 112."
+        ]
+      }
+    },
+    "TM": {
+      "contacts": [
+        {
+          "service": "fire",
+          "number": "001"
+        },
+        {
+          "service": "police",
+          "number": "002"
+        },
+        {
+          "service": "ambulance",
+          "number": "003"
+        }
+      ],
+      "emergencySource": "https://saylav.gov.tm/en/books/47/read#page=29",
+      "instructions": {
+        "en": [
+          "In Turkmenistan, use these mobile numbers. Fire service — 001. Police — 002. Ambulance — 003.",
+          "From a landline, use 01 for the fire service, 02 for police and 03 for an ambulance."
+        ],
+        "ru": [
+          "В Туркменистане с мобильного телефона вызывайте пожарную службу по номеру 001, полицию — 002, скорую помощь — 003.",
+          "Со стационарного телефона звоните 01 в пожарную службу, 02 в полицию, 03 в скорую помощь."
+        ]
+      }
+    },
+    "UZ": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://gov.uz/ru/fvv/news/view/163002",
+      "instructions": {
+        "en": [
+          "In Uzbekistan, call 112 in an emergency."
+        ],
+        "ru": [
+          "В Узбекистане в чрезвычайной ситуации звоните 112."
+        ]
+      }
+    },
+    "UA": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://mvs.gov.ua/news/sluzba-112-mvs-ekstrenu-dopomogu-mozna-viklikati-navit-bez-mobilnogo-zviazku",
+      "instructions": {
+        "en": [
+          "In Ukraine, call 112 to reach emergency services."
+        ],
+        "ru": [
+          "В Украине для вызова экстренных служб звоните 112."
+        ]
+      }
+    },
+    "MD": {
+      "contacts": [
+        {
+          "service": "emergency",
+          "number": "112"
+        }
+      ],
+      "emergencySource": "https://papyrus.112.md/docs/Portal_ghidul_utilizatorului.pdf#page=3",
+      "instructions": {
+        "en": [
+          "In Moldova, call 112 for emergency services."
+        ],
+        "ru": [
+          "В Молдове для вызова экстренных служб звоните 112."
+        ]
+      }
+    },
+    "BY": {
+      "contacts": [
+        {
+          "service": "fire",
+          "number": "101"
+        },
+        {
+          "service": "police",
+          "number": "102"
+        },
+        {
+          "service": "ambulance",
+          "number": "103"
+        }
+      ],
+      "emergencySource": "https://www.gov.uk/foreign-travel-advice/belarus/getting-help",
+      "instructions": {
+        "en": [
+          "In Belarus, call 101 for the fire service, 102 for police or 103 for an ambulance."
+        ],
+        "ru": [
+          "В Беларуси вызывайте пожарную службу по номеру 101, милицию — 102, скорую помощь — 103."
+        ]
+      }
+    }
+  }
+}

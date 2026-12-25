@@ -1,41 +1,34 @@
 # Languages and regions
 
-Users can combine any supported language with any region in the picker. For example, a Russian speaker in the UK can use Russian guides and enter new cash amounts in GBP. Selecting Russian never enables the Russian emergency guide by itself.
+[AppLocale](../Luchina/App/AppLocale.swift) holds independent settings. A Russian speaker can live in Georgia, travel to Germany, read English guides and keep amounts in GEL. The current country sets the emergency profile. A change of language never selects a service or rewrites a household.
 
-## First use and later changes
+## Setup and settings
 
-[AppLocale](../Luchina/App/AppLocale.swift) suggests the first supported language in the iPhone language list. It falls back to English. The initial region is Worldwide. Setup does not use GPS, the SIM, the time zone or the phone region to infer a country.
+The first supported iPhone language is suggested. English is the fallback. Both country fields start at Worldwide. Choose the current and home countries and tap Continue. In Now → Settings, Save applies the entire draft and Cancel discards it. These controls work while the plan is locked.
 
-[Settings](../Luchina/Features/SettingsView.swift) shows each language in its own language. The region picker uses the two-letter entries in Foundation's ISO region list. Search accepts a localized name or an exact two-letter code. The draft changes the preview immediately. Continue or Save stores both values in one app preference. Cancel leaves the active selection unchanged.
+Search by localized name or exact two-letter code. Swipe a country to save it for travel or remove it from the saved list. Selecting a destination is a separate action. Check the country shown on Urgent after travel. No location permission is needed.
 
-| Selection | Controls | Does not change |
-| --- | --- | --- |
-| Language | Interface text, guide text, search terms, speech voice request, accessibility labels and the SMS template | Region, stored user text and numeric values |
-| Region | Locale for dates and numbers together with the language, default currency for new cash, local guide and first probe host | Language, time zone, saved currency and meeting points |
+| Setting | Behavior |
+| --- | --- |
+| Interface language | English or Russian for controls, status labels and the SMS draft. User text stays as entered. |
+| Current country | Emergency contacts and guide, proposed currency for new cash and the first manual probe host. |
+| Home country | A separate saved preference. It never overrides current emergency contacts. |
+| Guide language | Follow the interface or use English or Russian explicitly. Applies to guide titles, steps, search terms and the requested speech voice. |
+| Number and date formats | Use the interface language with the current country by default. A format override selects the typical locale for that region. |
+| Home time zone | Select a named zone to see home time alongside local information. A country can have several zones. |
+| Saved countries | Shortcuts in the country list. Saving a country does not download maps or change the active country. |
 
-The stored identifier combines a language and a region, for example `en-GE`, `ru-GB` or `en-001`. The code `001` means Worldwide. Missing or unsupported identifiers return to setup. Only the user can confirm a new selection.
+iOS selects the Home Screen name, permission strings, keyboard and system dialog language. Installed voices vary. The app cannot guarantee a particular offline voice.
 
-English and Russian are available. The app requests an English or Russian speech voice from iOS. Installed voices vary by device. The system selects the language of the Home Screen name, permission text, system keyboards and parts of system dialogs. The in-app selection does not change iOS settings.
+The 0.1 preference `ru-GE` still works. It sets both home and current country to Georgia. `001` means Worldwide. Extended selections use a versioned value. Invalid preferences return to setup. The [architecture](ARCHITECTURE.md) describes migration and currency handling.
 
-## Regional content
+## Regional data
 
-Every selection includes guides for meeting points and check-ins. The table lists the additional resources. The second site is always `www.apple.com`. The sites are prototype network targets. A response gives no evidence of the server's physical location.
-
-| Region | Emergency guide and authority | First site |
-| --- | --- | --- |
-| Worldwide and all regions without a specific entry | No number or call link. The app explains the limit. | `www.wikipedia.org` |
-| Georgia (`GE`) | [112 Georgia](https://112.gov.ge/?lang=en&page_id=1715) lists 112 for police, fire and rescue, and medical emergencies. A mobile call requires coverage. Describe the event and answer the operator's questions. | `www.tsu.ge` |
-| Russia (`RU`) | [EMERCOM of Russia, Tatarstan office](https://16.mchs.gov.ru/deyatelnost/press-centr/vse-novosti/5544366) gives instructions for 112. In an emergency, give your name, describe the event and location, and answer the operator's questions. | `www.msu.ru` |
-
-The source check date for both guides is 2026-12-25. The [guide steps](../Luchina/Features/KnowledgeView.swift) are bundled summaries. A source link needs a connection. The user must check the selected region after travel. The app does not verify physical presence or service availability.
-
-## Stored values
-
-Supply quantities keep their units. New cash entries store the currency code from Foundation or `XXX` for an unspecified unit. The original prototype used GEL and stored no code. [Household](../Luchina/Data/Household.swift) interprets an existing cash entry with no code as GEL. Editing it preserves GEL. Changing settings never converts the amount or daily use. The prototype has one cash entry and no currency exchange service.
+[Regions.json](../Luchina/Resources/Regions.json) maps countries to profiles. See [country support](COUNTRY_SUPPORT.md) for the list and evidence. The second manual probe is always `www.apple.com`. The first site is `www.tsu.ge` in Georgia, `www.msu.ru` in Russia and `www.wikipedia.org` elsewhere. Site responses do not establish server location.
 
 ## Extend support
 
-1. For a language, add an `AppLanguage` case and a speech language tag. Translate every entry in [Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) and [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Keep interpolation types and argument order correct. Include search terms, validation errors and accessibility text. The app uses manual keys with `AppLocale.text`. See [Apple's string catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
-2. For local information, check the responsible authority, jurisdiction, number, conditions and date. Record them in this table. Add an explicit region mapping in `AppLocale.resources`, the source and number in `RegionalResources`, and the steps in `Guide.catalog`. Supply each translation. Keep unverified regions on the general path. Medical content requires qualified review.
-3. Review any new site and its disclosure before a manual probe. Never send household fields to a probe site.
-4. Add crossed language and region cases to [LocalizationTests](../LuchinaTests/LocalizationTests.swift). Follow the [simulator and device checks](TESTING.md), including offline use and speech. Never place a test call.
+1. For a language, add an `AppLanguage` case and voice tag. Translate the manual keys in [Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) and [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Include search terms, errors and accessibility labels. Supply the corresponding guide steps. Update the language set in [the verifier](../scripts/verify-regions.py). See [Apple’s catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
+2. For a country, check jurisdiction, network, source, conditions, license and date. Record the decision in the coverage register. Add the mapping and reviewed profile, then update the independent expected sets in the verifier and [matrix tests](../LuchinaTests/RegionalTests.swift). Keep unverified regions on general resources.
+3. Check changes to probe hosts and the disclosure before any request. Keep family fields out of probes.
+4. Run `python3 scripts/verify-regions.py` and the [integration and device checks](TESTING.md). Verify every urgent translation with a human reviewer. Test numbers through data assertions only.

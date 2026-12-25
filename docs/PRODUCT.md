@@ -2,11 +2,13 @@
 
 Luchina helps a household prepare for disruptions and use its plan when the internet is unavailable. One person keeps a copy on an iPhone. Each household decides where to meet, how often to check in and when to take the next action.
 
+This page describes the 0.2 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
+
 ## What people can do
 
 | Situation | Action | What the app can confirm |
 | --- | --- | --- |
-| First use or travel | Select a language and a region independently. Use Worldwide if the region is unknown. | The active settings and any local resources in the app bundle |
+| First use or travel | Select the interface and guide language, current country and home country independently. Use Worldwide if a country is unknown. | The active settings and any local resources in the app bundle |
 | Before a disruption | Enter a family plan, landmarks, alternative meeting points and supplies. Give others a separate copy of the plan. | The data saved on this phone and the estimates from those data |
 | Weak or absent service | Choose a mode, read a guide or start a network check. | The selected mode, the last site observations and the user's report about calls |
 | Time to check in | Save a status, then prepare an SMS and choose a recipient if necessary. | The local record only. Ask the recipient for confirmation. |

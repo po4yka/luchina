@@ -1,0 +1,35 @@
+name: Luchina checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/verify-regions.py
+      - run: ./scripts/verify-skills.py
+      - run: python3 -B -m unittest discover -s scripts/tests
+      - run: cargo fmt --manifest-path Core/Cargo.toml --check
+      - run: cargo clippy --manifest-path Core/Cargo.toml --locked --all-targets -- -D warnings
+      - run: cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
+  ios:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Select Xcode and install build tools
+        run: |
+          xcode=$(find /Applications -maxdepth 1 -name 'Xcode_27.3*.app' | sort | head -1)
+          test -d "$xcode/Contents/Developer"
+          echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          brew install xcodegen
+          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      - run: ./scripts/check.sh
+      - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj

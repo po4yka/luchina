@@ -4,12 +4,15 @@ Luchina is an offline preparedness app for families who use an iPhone with iOS 2
 
 ## First use
 
-Select a language and a region, then tap **Continue**. The app offers English and Russian. You can select any region in the system list or keep **Worldwide**. The app does not detect your location. To change either setting, open **Now → Settings** and tap **Save**. You can do this while the family plan is locked.
+Select the interface language, current country and home country. Tap **Continue**. You can use English or Russian and choose any region in the system list or **Worldwide**. The app does not detect your location. Open **Now → Settings** to change these choices, save travel destinations, select a guide language or format region and show home time. Tap **Save** to apply the draft.
 
-All regions have the same planning tools and general guides. The selected region affects formats, the currency for new cash entries and optional local information. Russia and Georgia have an additional emergency guide. Other regions show no emergency number. When you travel, check the selected region before you use local information.
+All regions have the same planning tools and general guides. The current country determines the [local emergency profile](docs/COUNTRY_SUPPORT.md) and suggested currency for new cash. The development build bundles data for 39 countries. Other regions and Worldwide show no call target. Check the selected country after travel. Home and saved countries do not change emergency contacts.
 
 ## Documentation
 
+- [Product specification](docs/SPECIFICATION.md) defines the international requirements and release criteria.
+- [Development roadmap](docs/ROADMAP.md) sets the priorities from 0.2 through 2.0.
+- [Country support](docs/COUNTRY_SUPPORT.md) records the regional evidence and remaining checks.
 - [Product scope](docs/PRODUCT.md) describes the main tasks and prototype limits.
 - [Architecture](docs/ARCHITECTURE.md) describes component boundaries, state and data flow.
 - [Interface design](DESIGN.md) defines the native iPhone controls and accessibility rules.
@@ -42,9 +45,9 @@ You can test the Rust core on Linux or macOS without Xcode or an iPhone.
 cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
 ```
 
-Use Python 3.9 or later to check the [project skills](docs/skills.md) with `./scripts/verify-skills.py`. This check works offline.
+Use Python 3.9 or later to check the [project skills](docs/skills.md) with `./scripts/verify-skills.py`. This check works offline. Run `python3 scripts/verify-regions.py` to validate the region catalog and translations.
 
-On a Mac, run `./scripts/check.sh` or `build-gate -- ./scripts/check.sh` to check the core and the app. The script verifies the skills and tests the verifier first. It then checks Rust formatting, runs Clippy and the core tests, builds the device and simulator libraries, generates the Xcode project, and runs the app tests with Swift Testing.
+On a Mac, run `./scripts/check.sh` or `build-gate -- ./scripts/check.sh` to check the core and the app. The script checks skills, translations, regional data and verifier tests first. It then checks Rust formatting, runs Clippy and the core tests, builds the device and simulator libraries, generates the Xcode project, and runs the app tests with Swift Testing.
 
 The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the `DESTINATION` environment variable to select a different simulator.
 
@@ -52,7 +55,7 @@ The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the
 
 - **Now** — Select one of five modes to change the suggested next action. The app reads the battery level from the device and saves your status only after you confirm it.
 - **Family** — Record your city, household members and pets, meeting points, check-in times, and a contact in another region. Specify what to do if someone misses a check-in. The log contains only your own updates. The app opens the system SMS composer with no recipient selected. The message includes your status and location in plain text. The app does not verify delivery.
-- **Supplies** — Enter one estimate per category and your daily consumption rates. You can enter quantities with up to three decimal places. An expiration date limits the estimate to the number of calendar days through that date, inclusive. For medicines, enter the number of days the supply will last for the entire household. The app does not calculate doses. It shows the overall estimate once you complete all five categories. Review consumption rates and the medicine estimate when your household changes.
+- **Supplies** — Enter one active estimate per category and your daily consumption rates. You can keep several cash balances. Only the selected one contributes to the estimate. No currency conversion occurs. You can enter quantities with up to three decimal places. An expiration date limits the estimate to the number of calendar days through that date, inclusive. For medicines, enter the number of days the supply will last for the entire household. The app does not calculate doses. It shows the overall estimate once you complete all five categories. Review consumption rates and the medicine estimate when your household changes.
 - **Map** — View an offline diagram of the meeting points you entered and a list of landmarks. The diagram has no road map. Do not use it for navigation.
 - **Guides** — Search the built-in guides or have the device read them aloud. Speech needs a voice for the selected language. You can open **Urgent** during setup. Never make a test call to an emergency number.
 - **Network** — Start a check manually. If the network path permits, the app sends HTTPS `HEAD` requests to the [two sites for your region](docs/LOCALIZATION.md). The sites can see your IP address. The responses cannot establish the cause of a restriction or the physical location of a server. You report whether voice calls work.
@@ -61,8 +64,8 @@ The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the
 
 `Core/src/lib.rs` calculates how long supplies will last and interprets network checks. The app uses SwiftUI and Observation for the interface. Swift code handles storage and access to system APIs.
 
-The app stores the language and region in local preferences outside the protected plan. SwiftData stores one encrypted snapshot of the family plan and supplies in a local SQLite database. The app uses CryptoKit for AES-GCM encryption. The key stays in the device keychain and requires user presence. The app locks the private section when it enters the background. Cloud sync is off, and the app excludes the data directory from backups.
+Language, format, home and current countries, travel favorites and home zone are visible outside the protected plan. SwiftData stores one encrypted snapshot of the family plan and supplies in a local SQLite database. The app uses CryptoKit for AES-GCM encryption. The key stays in the device keychain and requires user presence. The app locks the private section when it enters the background. Cloud sync is off, and the app excludes the data directory from backups.
 
-**Keep a separate copy of your family plan.** The prototype cannot recover the encryption key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
+**Keep a separate copy of your family plan.** The first successful save in 0.2 writes a new snapshot format. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover the encryption key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
 The prototype does not yet support signed synchronization, QR or Bluetooth transfers, medicine package scanning, reminders, printing, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards require expert review and are not included. Storage and data exchange have not undergone an external audit.

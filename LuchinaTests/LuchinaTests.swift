@@ -16,7 +16,7 @@ import Testing
     #expect(plan.report(at: now).known.isEmpty)
     plan.stocks[.water]?.pet = 1
     #expect(plan.report(at: now).known.first?.days == 3)
-    plan.stocks[.water]?.expires = now
+    plan.stocks[.water]?.expires = ExpirationDay(now)
     #expect(plan.report(at: now).known.first?.days == 1)
     let tomorrow = try #require(Calendar.current.date(byAdding: .day, value: 1, to: now))
     #expect(plan.report(at: tomorrow).known.first?.days == 0)
@@ -31,11 +31,11 @@ import Testing
 }
 
 @Test func `localized numbers`() {
-    #expect("41,75".number == 41.75)
-    #expect("-0.25".number == -0.25)
-    #expect("nan".number == nil)
-    #expect("infinity".number == nil)
-    #expect("2,0.0".number == nil)
+    #expect("41,75".number(in: Locale(identifier: "de-DE")) == 41.75)
+    #expect("-0.25".number(in: Locale(identifier: "en-US")) == -0.25)
+    #expect("nan".number(in: Locale(identifier: "en-US")) == nil)
+    #expect("infinity".number(in: Locale(identifier: "en-US")) == nil)
+    #expect("2,0.0".number(in: Locale(identifier: "en-US")) == nil)
 }
 
 @Test @MainActor func `encrypted snapshot survives reopen and rejects damage`() throws {

@@ -72,7 +72,7 @@ struct Vault {
         guard let row = try row() else { return Household() }
         let box = try AES.GCM.SealedBox(combined: row.payload)
         let data = try AES.GCM.open(box, using: key)
-        return try JSONDecoder().decode(Household.self, from: data)
+        return try JSONDecoder().decode(PlanSnapshot.self, from: data).plan
     }
 
     private func row() throws -> EncryptedPlan? {
@@ -82,7 +82,7 @@ struct Vault {
     }
 
     func write(_ household: Household) throws {
-        let data = try JSONEncoder().encode(household)
+        let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
         if let existing = try row() {
             existing.payload = payload

@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Check the offline catalog and the two manually maintained string catalogs."""
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1] / "Luchina"
+RESOURCES = ROOT / "Resources"
+LANGUAGES = {"en", "ru"}
+EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
+OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate key {key}")
+        result[key] = value
+    return result
+
+
+def load(name):
+    return json.loads((RESOURCES / name).read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def check_regions(catalog):
+    require(catalog["version"] == 1, "Unknown regional data version")
+    date.fromisoformat(catalog["checked"])
+    expected = {"001": "world", **dict.fromkeys(EU, "eu"), **{c: c for c in OTHER}}
+    require(catalog["countries"] == expected, "Update the reviewed country mapping")
+    profiles = catalog["profiles"]
+    require(set(profiles) == set(expected.values()), "Missing or unused regional profile")
+    require(profiles["world"] == {"contacts": []}, "Worldwide must have no call target")
+    for code, profile in profiles.items():
+        if code == "world":
+            continue
+        source = urlsplit(profile["emergencySource"])
+        require(source.scheme == "https" and source.hostname, f"{code} needs an HTTPS source")
+        require(set(profile["instructions"]) == LANGUAGES, f"{code} has missing guide translations")
+        contacts = profile["contacts"]
+        # Keep the service association independent of the translated text.
+        expected_contacts = {
+            "AZ": {"rescue": "112"},
+            "BY": {"fire": "101", "police": "102", "ambulance": "103"},
+            "TM": {"fire": "001", "police": "002", "ambulance": "003"},
+            "KZ": {"emergency": "112", "fire": "101", "police": "102", "ambulance": "103"},
+        }.get(code, {"emergency": "112"})
+        require({item["service"]: item["number"] for item in contacts} == expected_contacts,
+                f"{code} has a service or number that needs review")
+        numbers = {contact["number"] for contact in contacts}
+        require(contacts and len(numbers) == len(contacts), f"{code} needs distinct contacts")
+        for contact in contacts:
+            require(re.fullmatch(r"[0-9]{2,6}", contact["number"]), f"{code} has unsafe digits")
+        for language, steps in profile["instructions"].items():
+            require(steps and all(step.strip() for step in steps), f"{code}/{language} has an empty step")
+            listed = set(re.findall(r"\b[0-9]+\b", " ".join(steps)))
+            require(numbers <= listed, f"{code}/{language} omits a call target")
+            if code == "TM":
+                listed -= {"01", "02", "03"}  # Landlines appear only in the instructions.
+            require(numbers == listed, f"{code}/{language} lists an unexpected number")
+
+
+def check_strings():
+    for name in ("Localizable.xcstrings", "InfoPlist.xcstrings"):
+        entries = load(name)["strings"]
+        for key, entry in entries.items():
+            values = entry["localizations"]
+            require(set(values) == LANGUAGES, f"{key} is missing a language")
+            for language, value in values.items():
+                unit = value["stringUnit"]
+                require(unit["state"] == "translated" and unit["value"].strip(),
+                        f"{key} is incomplete in {language}")
+                require(re.findall(r"%(?:lld|@|ld|d|f)", key) ==
+                        re.findall(r"%(?:lld|@|ld|d|f)", unit["value"]),
+                        f"Wrong placeholders for {key} in {language}")
+        print(f"{name}: {len(entries)} translated keys")
+    # AppLocale.text uses manual catalog entries. Check literal calls with Swift interpolations.
+    def normalize(value):
+        value = re.sub(r"\\\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", "%", value)
+        return re.sub(r"%(?:lld|@|ld|d|f)", "%", value)
+
+    keys = {normalize(key) for key in load("Localizable.xcstrings")["strings"]}
+    for path in ROOT.rglob("*.swift"):
+        code = path.read_text(encoding="utf-8")
+        for key in re.findall(r'\.text\("([^"]*)"', code):
+            require(normalize(key) in keys, f"{path.name} needs a translation for {key}")
+
+
+if __name__ == "__main__":
+    check_regions(load("Regions.json"))
+    check_strings()
+    print("Checked 39 countries and Worldwide.")

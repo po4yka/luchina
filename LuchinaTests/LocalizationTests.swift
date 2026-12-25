@@ -29,21 +29,21 @@ import Testing
 
 @Test func `general regions do not inherit emergency contacts`() {
     for language in AppLanguage.allCases {
-        for region in ["001", "DE", "US", "JP"] {
+        for region in ["001", "US", "JP"] {
             let app = AppLocale(language: language, region: region)
-            #expect(app.resources.emergencyNumber == nil)
+            #expect(app.resources.contacts.isEmpty)
             #expect(Guide.catalog(app).count == 2)
             #expect(Guide.matching("112", in: app).isEmpty)
             #expect(app.resources.firstHost == "www.wikipedia.org")
         }
         let georgia = AppLocale(language: language, region: "GE")
-        #expect(georgia.resources.emergencyNumber == "112")
+        #expect(georgia.resources.contacts.first?.number == "112")
         #expect(georgia.resources.firstHost == "www.tsu.ge")
         #expect(Guide.catalog(georgia).first?.source?.host == "112.gov.ge")
         #expect(Guide.catalog(georgia).first?.steps.first?.contains(language == .english ? "Georgia" : "Грузии") == true)
         let russia = AppLocale(language: language, region: "RU")
         #expect(Guide.catalog(russia).first?.steps.first?.contains(language == .english ? "Russia" : "России") == true)
-        #expect(russia.resources.emergencyNumber == "112")
+        #expect(russia.resources.contacts.first?.number == "112")
         #expect(russia.resources.firstHost == "www.msu.ru")
     }
 }

@@ -7,6 +7,14 @@ struct SettingsView: View {
     let firstRun: Bool
     let save: (AppLocale) -> Void
 
+    private func countryLink(_ title: String, selection: Binding<String>) -> some View {
+        NavigationLink {
+            RegionPicker(app: draft, title: title, selection: selection, favorites: $draft.travelRegions)
+        } label: {
+            LabeledContent(title, value: draft.regionName(selection.wrappedValue))
+        }
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -15,7 +23,7 @@ struct SettingsView: View {
                         VStack(spacing: 10) {
                             Image(systemName: "globe").font(.largeTitle).foregroundStyle(.tint)
                             Text(draft.text("Set up Luchina")).font(.title2.bold())
-                            Text(draft.text("Choose a language and a region. You can change either later in Settings."))
+                            Text(draft.text("Choose your language and countries. You can change them later in Settings."))
                                 .foregroundStyle(.secondary)
                         }
                         .frame(maxWidth: .infinity).multilineTextAlignment(.center).padding(.vertical, 12)
@@ -27,20 +35,19 @@ struct SettingsView: View {
                             Text(verbatim: language.nativeName).tag(language)
                         }
                     }
-                    NavigationLink {
-                        RegionPicker(draft: $draft)
-                    } label: {
-                        LabeledContent(draft.text("Region"), value: draft.regionName(draft.region))
-                    }
+                    countryLink(draft.text("Current country"), selection: $draft.region)
+                    countryLink(draft.text("Home country"), selection: $draft.homeRegion)
                 } footer: {
-                    Text(draft.text("The region sets number and date formats, the default currency and local resources. The app does not use your location."))
+                    Text(draft.text("The current country sets emergency contacts and the suggested currency. Change it when you travel. Luchina does not track your location."))
                 }
                 Section {
-                    if let number = draft.resources.emergencyNumber {
-                        LabeledContent(draft.text("Emergency number"), value: number)
-                    } else {
+                    let contacts = draft.resources.contacts
+                    if contacts.isEmpty {
                         Text(draft.text("No verified emergency number for this region. Only general guides are available."))
                             .foregroundStyle(.secondary)
+                    }
+                    ForEach(contacts) { contact in
+                        LabeledContent(contact.service.title(draft), value: contact.number)
                     }
                     LabeledContent(draft.text("Currency for new entries"), value: draft.currency ?? draft.text("Unspecified"))
                 } header: {
@@ -48,6 +55,32 @@ struct SettingsView: View {
                 } footer: {
                     if !firstRun {
                         Text(draft.text("Existing cash keeps its original currency. No conversion is performed."))
+                    }
+                }
+                if !firstRun {
+                    Section {
+                        Picker(draft.text("Guide language"), selection: $draft.guideLanguage) {
+                            Text(draft.text("Same as interface")).tag(nil as AppLanguage?)
+                            ForEach(AppLanguage.allCases, id: \.self) { language in
+                                Text(verbatim: language.nativeName).tag(Optional(language))
+                            }
+                        }
+                        NavigationLink {
+                            RegionPicker(app: draft, title: draft.text("Number and date formats"), selection: Binding(
+                                get: { draft.formatRegion ?? AppLocale.worldwide },
+                                set: { draft.formatRegion = $0 == AppLocale.worldwide ? nil : $0 },
+                            ), automatic: true)
+                        } label: {
+                            LabeledContent(draft.text("Number and date formats"), value: draft.formatRegion.map(draft.regionName) ?? draft.text("Automatic"))
+                        }
+                        NavigationLink {
+                            ZonePicker(app: draft, selection: $draft.homeTimeZone)
+                        } label: {
+                            LabeledContent(draft.text("Home time zone"), value: draft.homeTimeZone ?? draft.text("Not set"))
+                        }
+                        if let time = draft.homeTimestamp(.now) {
+                            LabeledContent(draft.text("Time at home"), value: time)
+                        }
                     }
                 }
                 if firstRun {
@@ -80,51 +113,106 @@ struct SettingsView: View {
         }
         .environment(network)
         .onChange(of: draft) { network = NetworkCheck() }
-        .environment(\.locale, draft.locale)
+        .environment(\.locale, draft.currentLocale)
         .environment(\.appLocale, draft)
     }
 }
 
 private struct RegionPicker: View {
-    @Binding var draft: AppLocale
+    let app: AppLocale
+    let title: String
+    @Binding var selection: String
+    var favorites: Binding<[String]>?
+    var automatic = false
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
 
     private var matches: [String] {
-        let names = AppLocale.regions.map { (code: $0, name: draft.regionName($0)) }
+        let names = AppLocale.regions.map { (code: $0, name: app.regionName($0)) }
         return names.filter {
             query.isEmpty || $0.code.caseInsensitiveCompare(query) == .orderedSame ||
                 $0.name.localizedStandardContains(query)
         }.sorted {
-            $0.name.compare($1.name, options: .caseInsensitive, locale: draft.locale) == .orderedAscending
+            $0.name.compare($1.name, options: .caseInsensitive, locale: app.currentLocale) == .orderedAscending
         }.map(\.code)
     }
 
     var body: some View {
         let results = matches
         List {
-            if query.isEmpty { Section { row(AppLocale.worldwide) } }
+            if query.isEmpty {
+                Section { row(AppLocale.worldwide) }
+                if let favorites, !favorites.wrappedValue.isEmpty {
+                    Section(app.text("Saved countries")) {
+                        ForEach(favorites.wrappedValue, id: \.self) { row($0) }
+                    }
+                }
+            }
             Section {
-                ForEach(results, id: \.self) { row($0) }
+                ForEach(results.filter { !query.isEmpty || favorites?.wrappedValue.contains($0) != true }, id: \.self) { code in
+                    row(code)
+                }
             }
         }
         .overlay {
             if results.isEmpty { ContentUnavailableView.search(text: query) }
         }
-        .navigationTitle(draft.text("Region"))
-        .searchable(text: $query, prompt: Text(draft.text("Country or region")))
+        .navigationTitle(title)
+        .safeAreaInset(edge: .bottom) {
+            if favorites != nil, query.isEmpty {
+                Text(app.text("Swipe a country to save or remove it from your travel list."))
+                    .font(.footnote).foregroundStyle(.secondary).padding().frame(maxWidth: .infinity).background(.bar)
+            }
+        }
+        .searchable(text: $query, prompt: Text(app.text("Country or region")))
     }
 
     private func row(_ code: String) -> some View {
         Button {
-            draft.region = code
+            selection = code
             dismiss()
         } label: {
             HStack {
-                Text(draft.regionName(code)).foregroundStyle(.primary)
+                Text(automatic && code == AppLocale.worldwide ? app.text("Automatic") : app.regionName(code)).foregroundStyle(.primary)
                 Spacer()
-                if draft.region == code { Image(systemName: "checkmark") }
+                if selection == code { Image(systemName: "checkmark") }
             }
-        }.accessibilityAddTraits(draft.region == code ? .isSelected : [])
+        }.accessibilityAddTraits(selection == code ? .isSelected : [])
+            .swipeActions {
+                if let favorites, code != AppLocale.worldwide {
+                    let saved = favorites.wrappedValue.contains(code)
+                    Button(saved ? app.text("Remove") : app.text("Save"), systemImage: saved ? "star.slash" : "star") {
+                        if saved { favorites.wrappedValue.removeAll { $0 == code } }
+                        else { favorites.wrappedValue.append(code) }
+                    }.tint(.orange)
+                }
+            }
+    }
+}
+
+private struct ZonePicker: View {
+    let app: AppLocale
+    @Binding var selection: String?
+    @Environment(\.dismiss) private var dismiss
+    @State private var query = ""
+
+    var body: some View {
+        List {
+            Button(app.text("Not set")) { selection = nil; dismiss() }
+            ForEach(TimeZone.knownTimeZoneIdentifiers.filter {
+                query.isEmpty || $0.localizedStandardContains(query)
+            }, id: \.self) { zone in
+                Button {
+                    selection = zone
+                    dismiss()
+                } label: {
+                    HStack {
+                        Text(zone)
+                        Spacer()
+                        if selection == zone { Image(systemName: "checkmark") }
+                    }
+                }
+            }
+        }.navigationTitle(app.text("Home time zone")).searchable(text: $query)
     }
 }

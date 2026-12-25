@@ -24,6 +24,12 @@ struct FamilyView: View {
                             symbol: "clock.fill", color: .orange)
                 DetailLabel(title: app.text("Contact in another region"), detail: plan.contact.isEmpty ? app.text("No contact") : plan.contact,
                             symbol: "person.crop.circle.fill")
+                if let phone = plan.internationalPhone { LabeledContent(app.text("Phone"), value: phone) }
+                if app.homeTimeZone != nil {
+                    TimelineView(.everyMinute) { tick in
+                        if let time = app.homeTimestamp(tick.date) { LabeledContent(app.text("Time at home"), value: time) }
+                    }
+                }
                 if !plan.fallback.isEmpty {
                     DetailLabel(title: app.text("No news for \(plan.hours) h"), detail: plan.fallback, symbol: "bell.fill", color: .indigo)
                 }
@@ -67,7 +73,10 @@ private struct PlanEditor: View {
     @Environment(Session.self) private var session
     @State var draft: Household
     var body: some View {
-        Editor(title: app.text("Family plan"), save: { session.update { $0 = draft } }) {
+        let phone = draft.internationalPhone ?? ""
+        Editor(title: app.text("Family plan"), valid: phone.isEmpty || phone.internationalPhone != nil, save: {
+            session.update { $0 = draft; $0.internationalPhone = phone.internationalPhone }
+        }) {
             Section(app.text("Household members")) {
                 EntryField(title: app.text("City"), prompt: app.text("City name"), text: $draft.city)
                 Stepper(app.text("People — \(draft.people)"), value: $draft.people, in: 1 ... 99)
@@ -76,6 +85,12 @@ private struct PlanEditor: View {
             Section(app.text("Communication")) {
                 EntryField(title: app.text("Check-in time"), prompt: app.text("Time and time zone"), text: $draft.window)
                 EntryField(title: app.text("Contact in another region"), prompt: app.text("Name and phone number"), text: $draft.contact)
+                EntryField(title: app.text("International phone (optional)"), prompt: app.text("Start with + and the country code"), text: Binding(
+                    get: { draft.internationalPhone ?? "" }, set: { draft.internationalPhone = $0 },
+                ), keyboard: .phonePad)
+                if !phone.isEmpty, phone.internationalPhone == nil {
+                    Text(app.text("Start with + and the country code")).foregroundStyle(.secondary)
+                }
             }
             Section(app.text("If there is no news")) {
                 Stepper(app.text("Wait \(draft.hours) h"), value: $draft.hours, in: 1 ... 168)

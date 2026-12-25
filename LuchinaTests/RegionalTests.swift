@@ -1,0 +1,149 @@
+import CryptoKit
+import Foundation
+@testable import Luchina
+import SwiftData
+import Testing
+
+private let eu = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".components(separatedBy: " ")
+private let others = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".components(separatedBy: " ")
+
+@Test(arguments: AppLanguage.allCases, eu + others + ["001"])
+func `regional coverage`(language: AppLanguage, country: String) throws {
+    let catalog = try #require(RegionalCatalog.bundled)
+    #expect(Set(catalog.countries.keys) == Set(eu + others + ["001"]))
+    let app = AppLocale(language: language, region: country)
+    #expect(AppLocale(identifier: app.identifier) == app)
+    let profile = app.resources
+    let cards = Guide.catalog(app)
+    if country == "001" {
+        #expect(profile.contacts.isEmpty)
+        #expect(app.currency == nil)
+        #expect(cards.count == 2)
+        return
+    }
+    #expect(app.currency != nil)
+    #expect(cards.count == 3)
+    #expect(cards.first?.source == profile.emergencySource)
+    #expect(cards.first?.steps == profile.instructions?[language.rawValue])
+    #expect(catalog.countries[country] == (eu.contains(country) ? "eu" : country))
+    if eu.contains(country) {
+        #expect(profile.emergencySource?.host == "digital-strategy.ec.europa.eu")
+    }
+    let numbers = profile.contacts.map(\.number)
+    switch country {
+    case "TM": #expect(numbers == ["001", "002", "003"])
+    case "BY": #expect(numbers == ["101", "102", "103"])
+    case "KZ": #expect(numbers == ["112", "101", "102", "103"])
+    default: #expect(numbers == ["112"])
+    }
+    for number in numbers {
+        #expect(Guide.matching(number, in: app).first?.source == profile.emergencySource)
+    }
+}
+
+@Test func `independent travel preferences`() throws {
+    var app = try #require(AppLocale(identifier: "ru-GE"))
+    #expect(app.homeRegion == "GE")
+    app.region = "PL"
+    app.guideLanguage = .english
+    app.formatRegion = "DE"
+    app.travelRegions = ["DE", "PL"]
+    app.homeTimeZone = "Asia/Tbilisi"
+    #expect(AppLocale(identifier: app.identifier) == app)
+    #expect(app.homeRegion == "GE")
+    #expect(app.currency == "PLN")
+    #expect(app.locale.decimalSeparator == ",")
+    #expect(app.homeTimestamp(.now)?.contains("Asia/Tbilisi") == true)
+    #expect(app.text("Settings") == "Настройки")
+    #expect(Guide.catalog(app).first?.title == "Emergency call · Poland")
+    app.region = "JP"
+    #expect(app.resources.contacts.isEmpty)
+    #expect(Guide.matching("112", in: app).isEmpty)
+    app.homeTimeZone = "Invalid/Location"
+    #expect(AppLocale(identifier: app.identifier) == nil)
+    #expect(AppLocale(identifier: "v2:{}") == nil)
+}
+
+@Test func `invalid catalog cannot provide call targets`() throws {
+    let url = try #require(Bundle.main.url(forResource: "Regions", withExtension: "json"))
+    let source = try String(contentsOf: url, encoding: .utf8)
+    for (old, new) in [("\"112\"", "\"112#\""), ("https://", "http://"), ("\"DE\": \"eu\"", "\"DE\": \"missing\"")] {
+        let invalid = source.replacingOccurrences(of: old, with: new)
+        #expect(throws: (any Error).self) { try RegionalCatalog.load(Data(invalid.utf8)) }
+    }
+}
+
+@Test func `international input`() {
+    let en = Locale(identifier: "en-US")
+    let de = Locale(identifier: "de-DE")
+    #expect("1,000".number(in: en) == nil)
+    #expect("1,000".number(in: de) == 1)
+    #expect("2.500".number(in: de) == nil)
+    #expect("0,125".number(in: de) == 0.125)
+    #expect("-8.45".number(in: en) == -8.45)
+    #expect("1,2.3".number(in: de) == nil)
+    #expect("1e3".number(in: en) == nil)
+    #expect("+44 (7700) 900-123".internationalPhone == "+447700900123")
+    for invalid in ["112", "+012", "+1234567890123456", "+123*4"] {
+        #expect(invalid.internationalPhone == nil)
+    }
+}
+
+@Test func `expiration keeps the printed date`() throws {
+    let east = try #require(TimeZone(identifier: "Asia/Tbilisi"))
+    let west = try #require(TimeZone(identifier: "America/Los_Angeles"))
+    let instant = try Date("2026-03-28T22:30:00Z", strategy: .iso8601)
+    let day = ExpirationDay(instant, zone: east)
+    #expect(day.day == 29)
+    #expect(day.inclusiveDays(from: instant, zone: east) == 1)
+    #expect(day.inclusiveDays(from: instant, zone: west) == 2)
+    let persisted = try JSONEncoder().encode(day)
+    let restored = try JSONDecoder().decode(ExpirationDay.self, from: persisted)
+    let local = try #require(restored.date(in: west))
+    #expect(ExpirationDay(local, zone: west) == day)
+    #expect(throws: (any Error).self) {
+        try JSONDecoder().decode(ExpirationDay.self, from: Data("[2026,2,30]".utf8))
+    }
+}
+
+@Test func `multiple cash balances remain separate`() throws {
+    var plan = Household()
+    let old = Stock(amount: 15, person: 3, expires: nil)
+    plan.stocks[.cash] = old
+    let euro = Stock(amount: 100, person: 10, expires: nil, currency: "EUR")
+    plan.selectCash(euro)
+    #expect(plan.report(at: .now).known.first?.days == 10)
+    #expect(plan.cash(in: "GEL") == old)
+    let saved = try JSONEncoder().encode(PlanSnapshot(plan: plan))
+    plan = try JSONDecoder().decode(PlanSnapshot.self, from: saved).plan
+    var gel = try #require(plan.cash(in: "GEL"))
+    gel.currency = "GEL"
+    plan.selectCash(gel)
+    #expect(plan.report(at: .now).known.first?.days == 5)
+    #expect(plan.cash(in: "EUR") == euro)
+}
+
+@Test @MainActor func `legacy encrypted snapshot migrates only on save`() throws {
+    let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    let container = try ModelContainer(for: EncryptedPlan.self, configurations: config)
+    let context = ModelContext(container)
+    let key = SymmetricKey(size: .bits256)
+    let store = Vault(context: context, key: key)
+    let legacy = Data(#"{"city":"Test","people":1,"pets":0,"contact":"","window":"","hours":6,"fallback":"","points":[],"history":[],"stocks":["cash",{"amount":7,"person":1,"expires":0,"updated":0}]}"#.utf8)
+    let payload = try #require(AES.GCM.seal(legacy, using: key).combined)
+    let row = EncryptedPlan(payload: payload)
+    context.insert(row)
+    try context.save()
+    let plan = try store.read()
+    #expect(row.payload == payload)
+    #expect(plan.cash(in: "GEL")?.expires == ExpirationDay(Date(timeIntervalSinceReferenceDate: 0)))
+    try store.write(plan)
+    let opened = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: key)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 2)
+    #expect(try store.read() == plan)
+    let unknown = try #require(AES.GCM.seal(Data(#"{"version":999}"#.utf8), using: key).combined)
+    row.payload = unknown
+    try context.save()
+    #expect(throws: (any Error).self) { try store.read() }
+    #expect(row.payload == unknown)
+}

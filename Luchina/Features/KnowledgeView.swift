@@ -9,7 +9,8 @@ struct Guide: Identifiable {
     var id: String { title }
     var source: URL?
 
-    static func catalog(_ app: AppLocale) -> [Guide] {
+    static func catalog(_ preferences: AppLocale) -> [Guide] {
+        let app = preferences.guides
         var cards: [Guide] = []
         if let emergency = emergencyGuide(app) { cards.append(emergency) }
         return cards + [
@@ -29,24 +30,13 @@ struct Guide: Identifiable {
     }
 
     private static func emergencyGuide(_ app: AppLocale) -> Guide? {
-        guard let source = app.resources.emergencySource, let number = app.resources.emergencyNumber else { return nil }
-        let steps: [String]
-        switch app.resources {
-        case .general: return nil
-        case .georgia:
-            steps = [
-                app.text("In Georgia, call 112 if you need urgent help from police, rescue or medical services. Mobile calls require network coverage."),
-                app.text("Explain what happened. Speak clearly and answer the operator’s questions."),
-            ]
-        case .russia:
-            steps = [
-                app.text("In Russia, call 112 in an emergency."),
-                app.text("Give your name. Describe what happened and where. Answer the operator’s questions."),
-            ]
-        }
+        let resources = app.resources
+        guard let source = resources.emergencySource,
+              let steps = resources.instructions?[app.language.rawValue] else { return nil }
+        let contacts = resources.contacts.map { "\($0.number) \($0.service.title(app))" }
+        let terms = app.text("fire accident police ambulance rescue help injury bleeding breathing gas")
         return Guide(title: app.text("Emergency call · \(app.regionName(app.region))"), icon: "phone.fill",
-                     keywords: number + " " + app.text("fire accident police ambulance rescue help injury bleeding breathing gas"),
-                     steps: steps, source: source)
+                     keywords: (contacts + [terms]).joined(separator: " "), steps: steps, source: source)
     }
 
     static func matching(_ text: String, in app: AppLocale) -> [Guide] {
@@ -64,7 +54,10 @@ struct KnowledgeView: View {
     var body: some View {
         List {
             EmergencyCall()
-            Section(app.text("Offline guides")) {
+            Section {
+                if app.guides.language != app.language {
+                    LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+                }
                 let cards = Guide.matching(query, in: app)
                 if cards.isEmpty {
                     ContentUnavailableView(app.text("No results"), systemImage: "magnifyingglass",
@@ -78,6 +71,8 @@ struct KnowledgeView: View {
                                     color: guide.source != nil ? .red : .blue)
                     }
                 }
+            } header: {
+                Text(app.text("Offline guides"))
             }
         }
         .searchable(text: $query, prompt: Text(app.text("Search guides")))
@@ -87,24 +82,29 @@ struct KnowledgeView: View {
 struct EmergencyCall: View {
     @Environment(\.appLocale) private var app
     var body: some View {
-        if let number = app.resources.emergencyNumber, let url = URL(string: "tel:\(number)") {
-            Link(destination: url) {
-                Label {
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(app.text("Call \(number)")).font(.headline).foregroundStyle(.red)
-                        Text(app.text("Emergency services · \(app.regionName(app.region))")).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
-                    }
-                } icon: {
-                    Image(systemName: "phone.fill").foregroundStyle(.red)
-                }
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .multilineTextAlignment(.leading)
-                .contentShape(.rect)
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(app.text("Call \(number) · \(app.regionName(app.region))"))
-        } else {
+        let contacts = app.resources.contacts
+        if contacts.isEmpty {
             DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary)
+        }
+        ForEach(contacts) { contact in
+            if let url = URL(string: "tel:\(contact.number)") {
+                Link(destination: url) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
+                        Image(systemName: "phone.fill").foregroundStyle(.red)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(app.text("Call \(contact.number)")).font(.headline).foregroundStyle(Color.primary)
+                            Text("\(contact.service.title(app)) · \(app.regionName(app.region))")
+                                .font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .multilineTextAlignment(.leading)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(app.text("Call \(contact.number) · \(contact.service.title(app)) · \(app.regionName(app.region))"))
+            }
         }
     }
 }
@@ -134,7 +134,7 @@ private struct GuideView: View {
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                     speaker.stopSpeaking(at: .immediate)
                     let speech = AVSpeechUtterance(string: guide.steps[step])
-                    speech.voice = AVSpeechSynthesisVoice(language: app.language.voice)
+                    speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
                     speaker.speak(speech)
                 }
             } footer: {
@@ -142,7 +142,9 @@ private struct GuideView: View {
                     VStack(alignment: .leading, spacing: 4) {
                         Link(app.text("Source · \(app.regionName(app.region)) (online)"), destination: source)
                             .frame(minHeight: 44)
-                        Text(app.text("Checked on 2026-12-25. Luchina summary · MIT."))
+                        if let date = RegionalCatalog.bundled?.checked {
+                            Text(app.text("Checked on \(date). Luchina summary · MIT."))
+                        }
                     }
                 } else {
                     Text(app.text("Luchina guide · MIT · 2026-12-25"))
