@@ -209,10 +209,7 @@ final class AccessTests: XCTestCase {
     }
 
     private func open(_ identifier: String, in app: XCUIApplication) {
-        let button = app.buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 8))
-        for _ in 0 ..< 5 where !button.isHittable { app.swipeUp(velocity: .slow) }
-        button.tap()
+        reveal(app.buttons[identifier].firstMatch, in: app).tap()
     }
 
     func testLockedLightControls() {
@@ -250,10 +247,6 @@ final class AccessTests: XCTestCase {
 
     private let largeText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
 
-    private func openTool(_ tool: String, in app: XCUIApplication) {
-        reveal(app.buttons["tool.\(tool)"], in: app).tap()
-    }
-
     @discardableResult
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
         for _ in 0 ..< 8 {
@@ -267,7 +260,7 @@ final class AccessTests: XCTestCase {
     func testLockedWhistleAndMorse() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: ["-whistleWarningAccepted", "NO"] + largeText)
-            openTool("whistle", in: app)
+            open("tool.whistle", in: app)
             let whistle = app.buttons["whistle.toggle"]
             let start = reveal(whistle, in: app).label
             attach(app, "Whistle-\(locale)")
@@ -280,7 +273,7 @@ final class AccessTests: XCTestCase {
             XCTAssertEqual(whistle.label, start)
             app.navigationBars.buttons.element(boundBy: 0).tap()
 
-            openTool("morse", in: app)
+            open("tool.morse", in: app)
             let text = app.descendants(matching: .any)["morse.text"].firstMatch
             reveal(text, in: app).tap()
             text.typeText("SOS!")
@@ -296,7 +289,7 @@ final class AccessTests: XCTestCase {
 
     func testSoundStopsWithOneActionAndWhenTheUserLeaves() {
         let app = openTools(arguments: ["-whistleWarningAccepted", "NO", "-simulateSound", "YES"])
-        openTool("whistle", in: app)
+        open("tool.whistle", in: app)
         let whistle = app.buttons["whistle.toggle"]
         reveal(whistle, in: app).tap()
         app.alerts.buttons["Start the whistle"].tap()
@@ -318,7 +311,7 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["Start the whistle"].appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        openTool("morse", in: app)
+        open("tool.morse", in: app)
         let text = app.descendants(matching: .any)["morse.text"].firstMatch
         reveal(text, in: app).tap()
         text.typeText("SOS")
@@ -336,8 +329,10 @@ final class AccessTests: XCTestCase {
         func runRhythm() {
             app.buttons["public.urgent"].firstMatch.tap()
             open(app.buttons["guide.cpr-adult"].firstMatch, in: app)
-            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
-            open(app.buttons["guide.rhythm"], in: app)
+            let rhythm = app.buttons["guide.rhythm"]
+            // A tap during the transition between steps can have no effect.
+            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            open(rhythm, in: app)
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears())
             // The tools update during this time.
             XCTAssertFalse(app.buttons["Start the rhythm"].waitForExistence(timeout: 3))
@@ -347,13 +342,13 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.buttons["public.close"].disappears())
         }
 
-        openTool("compass", in: app)
+        open("tool.compass", in: app)
         XCTAssertTrue(app.staticTexts["compass.bearing"].appears())
         runRhythm()
         XCTAssertTrue(app.staticTexts["compass.bearing"].appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        openTool("morse", in: app)
+        open("tool.morse", in: app)
         let text = app.descendants(matching: .any)["morse.text"].firstMatch
         reveal(text, in: app).tap()
         text.typeText("SOS")
@@ -370,7 +365,7 @@ final class AccessTests: XCTestCase {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: ["-simulateSensors", "on"] + largeText)
             for (tool, element) in [("compass", "compass.bearing"), ("pressure", "pressure.value"), ("measure", "measure.base")] {
-                openTool(tool, in: app)
+                open("tool.\(tool)", in: app)
                 reveal(app.descendants(matching: .any)[element].firstMatch, in: app)
                 attach(app, "\(tool)-\(locale)")
                 app.swipeUp()
@@ -383,18 +378,18 @@ final class AccessTests: XCTestCase {
 
     func testRefusedSensorsExplainWhatWorks() {
         let app = openTools(arguments: ["-simulateSensors", "denied"])
-        openTool("compass", in: app)
+        open("tool.compass", in: app)
         reveal(app.staticTexts["compass.denied"], in: app)
         XCTAssertTrue(app.staticTexts["From magnetic north"].exists)
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        openTool("pressure", in: app)
+        open("tool.pressure", in: app)
         reveal(app.staticTexts["pressure.denied"], in: app)
     }
 
     func testLockedStormAndUnits() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: largeText)
-            openTool("storm", in: app)
+            open("tool.storm", in: app)
             let button = app.buttons["storm.toggle"]
             reveal(button, in: app).tap()
             attach(app, "Storm-delay-\(locale)")
@@ -403,7 +398,7 @@ final class AccessTests: XCTestCase {
             attach(app, "Storm-\(locale)")
             reveal(app.descendants(matching: .any)["storm.warning"].firstMatch, in: app)
             app.navigationBars.buttons.element(boundBy: 0).tap()
-            openTool("units", in: app)
+            open("tool.units", in: app)
             let value = app.descendants(matching: .any)["units.value"].firstMatch
             reveal(value, in: app)
             attach(app, "Units-\(locale)")
