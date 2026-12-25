@@ -52,6 +52,39 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    /// A call sends the app to the background. The same step must open again, and the private plan must be locked.
+    func testGuideReturnsAfterACall() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-showHiddenGuides"]
+        app.launch()
+        let urgent = app.buttons["public.urgent"].firstMatch
+        XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+        urgent.tap()
+        open(app.buttons["guide.burns"], in: app)
+        let timer = app.buttons["guide.timer"]
+        open(timer, in: app)
+        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        app.buttons["guide.next"].tap()
+        for _ in 0 ..< 2 {
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 4))
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+            app.activate()
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 8))
+        }
+        app.buttons["Previous step"].tap()
+        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        // A closed guide does not come back.
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+        app.activate()
+        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["guide.next"].exists)
+    }
+
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
     private func open(_ button: XCUIElement, in app: XCUIApplication) {
         _ = button.waitForExistence(timeout: 4)

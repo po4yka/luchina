@@ -11,10 +11,26 @@ private func object(_ id: String) throws -> [String: Any] {
     return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
 }
 
-private func file(_ guide: [String: Any]) throws -> Data { try JSONSerialization.data(withJSONObject: guide) }
+private func check(_ vendor: String, content: String, resolution: Any = "Fixed") -> [String: Any] {
+    ["vendor": vendor, "content": content, "findings": [["text": "Test", "resolution": resolution]]]
+}
 
-private func check(_ vendor: String, version: Int, resolution: Any = "Fixed") -> [String: Any] {
-    ["vendor": vendor, "model": "test", "version": version, "findings": [["text": "Test", "resolution": resolution]]]
+private func approved(_ id: String) throws -> Bool {
+    let review = try JSONDecoder().decode(GuideReview.self, from: #require(GuideLibrary.bundledReviews[id]))
+    return try review.approves(GuideReview.content(#require(GuideLibrary.bundledFiles[id])))
+}
+
+/// `scripts/verify-guides.py` calculates the recorded code from the source files. The app must calculate the same code.
+@Test func `the app and the verifier use the same content code`() throws {
+    #expect(Set(GuideLibrary.bundledReviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
+    for (id, data) in GuideLibrary.bundledReviews {
+        let review = try JSONDecoder().decode(GuideReview.self, from: data)
+        #expect(try review.content == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
+    }
+    let text = String(decoding: GuideReview.interface, as: UTF8.self)
+    for language in AppLanguage.allCases {
+        #expect(text.contains(AppLocale(language: language, region: "001").text("Not reviewed by a medical professional.", table: "Guides")))
+    }
 }
 
 @Test func `every bundled guide is valid and has a supported symbol`() throws {
@@ -37,39 +53,55 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
-        #expect(shown.contains(id) == guide.approved, "\(id)")
+        #expect(try shown.contains(id) == approved(id), "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(Guide.matching(text, in: app).contains { $0.id == id } == guide.approved, "\(id)")
+            #expect(try Guide.matching(text, in: app).contains { $0.id == id } == approved(id), "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
 }
 
-@Test func `only a complete review and a decision for this version show a guide`() throws {
-    var guide = try object("cpr-adult")
-    let version = try #require(guide["version"] as? Int)
-    func visible(_ checks: [[String: Any]], _ decision: Any) throws -> Bool {
-        guide["review"] = ["checks": checks, "decision": decision]
-        let library = try GuideLibrary(files: ["cpr-adult": file(guide)], withdrawals: noWithdrawals)
+@Test func `only a complete review and a decision for this content show a guide`() throws {
+    let file = try #require(GuideLibrary.bundledFiles["cpr-adult"])
+    let code = GuideReview.content(file)
+    func visible(_ checks: [[String: Any]], _ decision: Any, file: Data = file) throws -> Bool {
+        let review = try JSONSerialization.data(withJSONObject: ["content": code, "checks": checks, "decision": decision])
+        let library = GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": review], withdrawals: noWithdrawals)
         let app = AppLocale(language: .english, region: "001")
         let found = !Guide.matching("chest compressions", in: app, library: library).isEmpty
         #expect(found == Guide.catalog(app, library: library).contains { $0.id == "cpr-adult" })
         return found
     }
-    let both = [check("A", version: version), check("B", version: version)]
-    let approval: [String: Any] = ["result": "approved", "version": version, "date": "2026-12-26"]
-    #expect(try visible(both, approval))
+    func decision(_ result: String = "approved", by: String = "owner", content: String? = nil) -> [String: Any] {
+        ["result": result, "by": by, "content": content ?? code]
+    }
+    let both = [check("Anthropic", content: code), check("OpenAI", content: code)]
+    #expect(try visible(both, decision()))
     #expect(try !visible(both, NSNull()))
-    #expect(try !visible([], approval))
-    #expect(try !visible([both[0], both[0]], approval))
-    #expect(try !visible([both[0], check("B", version: version + 1)], approval))
-    #expect(try !visible([both[0], check("B", version: version, resolution: NSNull())], approval))
-    #expect(try !visible(both, ["result": "approved", "version": version + 1, "date": "2026-12-26"]))
-    #expect(try !visible(both, ["result": "rejected", "version": version, "date": "2026-12-26"]))
-    // The app guides do not share their exemption.
+    #expect(try !visible([], decision()))
+    #expect(try !visible([both[0], both[0]], decision()))
+    // One vendor with two spellings.
+    #expect(try !visible([both[1], check("openai", content: code)], decision()))
+    #expect(try !visible([both[0], check("OpenAI", content: "an earlier text")], decision()))
+    #expect(try !visible([both[0], check("OpenAI", content: code, resolution: NSNull())], decision()))
+    #expect(try !visible(both + [check("Google", content: "an earlier text", resolution: " ")], decision()))
+    #expect(try !visible(both, decision(content: "an earlier text")))
+    #expect(try !visible(both, decision("rejected")))
+    #expect(try !visible(both, decision(by: "model")))
+    // The text changed after the approval.
+    var changed = String(decoding: file, as: UTF8.self)
+    changed.replace("not more than", with: "maybe more than")
+    #expect(Data(changed.utf8) != file)
+    #expect(try !visible(both, decision(), file: Data(changed.utf8)))
+    // Changed interface text gives another code. A missing or damaged record hides the guide.
+    #expect(GuideReview.content(file, interface: GuideReview.interface + Data("x".utf8)) != code)
+    #expect(GuideLibrary(files: ["cpr-adult": file], withdrawals: noWithdrawals).guides.isEmpty)
+    #expect(GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": Data("{".utf8)], withdrawals: noWithdrawals).guides.isEmpty)
+    // Other guides do not share the exemption of the app guides.
+    var guide = try object("cpr-adult")
     guide["medical"] = false
-    #expect(try !visible(both, NSNull()))
+    #expect(try !visible(both, NSNull(), file: JSONSerialization.data(withJSONObject: guide)))
 }
 
 @Test func `a withdrawn version is hidden and a later version is not`() throws {
@@ -115,7 +147,7 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
     ("burns", ["cooling": 20, "window": 3, "child": 5]),
-    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "strength-low": 6, "strength-high": 8.25, "volume": 1,
+    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 6, "strength-high": 8.25, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {

@@ -150,17 +150,29 @@ struct EmergencyCall: View {
     }
 }
 
+/// The place of the reader in a guide. A call sends the app to the background, which rebuilds all screens.
+struct OpenGuide: Identifiable, Equatable {
+    let id: String
+    var step = 0
+    var timers: [Int: Date] = [:]
+}
+
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     let guide: Guide
-    @State private var step = 0
+    @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
-    @State private var timers: [Int: Date] = [:]
     @AccessibilityFocusState private var reading: Bool
+    private var step: Int { place.step }
+
+    init(guide: Guide, place: OpenGuide? = nil) {
+        self.guide = guide
+        _place = State(initialValue: place ?? OpenGuide(id: guide.id))
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -178,9 +190,11 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
+        .onChange(of: place, initial: true) { session?.guide = place }
         .onDisappear {
             speaker.stopSpeaking(at: .immediate)
             rhythm.stop()
+            session?.guide = nil
             if session?.hidden == true { session?.lock() }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
@@ -208,7 +222,7 @@ struct GuideView: View {
                 .padding(.vertical, 8)
                 if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
                 if let length = guide.steps[step].timer {
-                    StepTimer(length: length, end: Binding { timers[step] } set: { timers[step] = $0 })
+                    StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                     speaker.stopSpeaking(at: .immediate)
@@ -243,13 +257,13 @@ struct GuideView: View {
         GlassEffectContainer {
             HStack {
                 if step > 0 {
-                    Button(app.text("Back"), systemImage: "chevron.backward") { step -= 1 }
+                    Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
                         .labelStyle(.iconOnly).buttonStyle(.glass)
                         .accessibilityLabel(app.text("Previous step"))
                 }
                 Spacer()
                 Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                    if step == guide.steps.count - 1 { dismiss() } else { step += 1 }
+                    if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
                 }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
             }
         }
@@ -258,7 +272,7 @@ struct GuideView: View {
     }
 }
 
-/// Counts down by the clock, so the time stays correct if the screen turns off.
+/// Counts down by the clock, so the time stays correct if the screen turns off or the user makes a call.
 private struct StepTimer: View {
     @Environment(\.appLocale) private var app
     let length: TimeInterval

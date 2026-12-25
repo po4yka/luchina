@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 
 /// One bundled guide file. `docs/GUIDES.md` describes each field.
@@ -43,29 +44,6 @@ struct GuideDocument: Decodable {
         let rhythm: String?
     }
 
-    struct Review: Decodable {
-        struct Check: Decodable {
-            struct Finding: Decodable {
-                let text: String
-                let resolution: String?
-            }
-
-            let vendor: String
-            let model: String
-            let version: Int
-            let findings: [Finding]
-        }
-
-        struct Decision: Decodable {
-            let result: String
-            let version: Int
-            let date: String
-        }
-
-        let checks: [Check]
-        let decision: Decision?
-    }
-
     let format: Int
     let id: String
     let version: Int
@@ -80,20 +58,11 @@ struct GuideDocument: Decodable {
     let scope: [String: String]?
     let terms: [String: String]
     let steps: [Step]
-    let review: Review
 
     static func load(_ data: Data, id: String) throws -> Self {
         let guide = try JSONDecoder().decode(Self.self, from: data)
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
         return guide
-    }
-
-    /// The owner's decision applies to one version. An open finding or a missing second vendor blocks the guide.
-    var approved: Bool {
-        guard let decision = review.decision, decision.result == "approved", decision.version == version else { return false }
-        let checks = review.checks.filter { $0.version == version }
-        return Set(checks.map(\.vendor)).count >= 2
-            && checks.allSatisfy { $0.findings.allSatisfy { $0.resolution?.isEmpty == false } }
     }
 
     private var valid: Bool {
@@ -142,9 +111,61 @@ struct GuideDocument: Decodable {
     }
 }
 
+/// The review record of one guide. It is a separate file, so the content code can cover the whole guide file.
+struct GuideReview: Decodable {
+    /// A fixed list. One vendor with two spellings must not count as two vendors.
+    enum Vendor: String, Decodable {
+        case anthropic = "Anthropic", google = "Google", meta = "Meta", mistral = "Mistral AI", openAI = "OpenAI", xAI
+    }
+
+    struct Check: Decodable {
+        struct Finding: Decodable {
+            let text: String
+            let resolution: String?
+        }
+
+        let vendor: Vendor
+        let content: String
+        let findings: [Finding]
+    }
+
+    struct Decision: Decodable {
+        let result: String
+        let by: String
+        let content: String
+    }
+
+    /// The content that the record describes. A test compares this code with the code that the app calculates.
+    let content: String
+    let checks: [Check]
+    let decision: Decision?
+
+    /// Checks and the owner's decision count only for the exact content. An open finding blocks the guide, also from an earlier check.
+    func approves(_ content: String) -> Bool {
+        guard let decision, decision.result == "approved", decision.by == "owner", decision.content == content else { return false }
+        return Set(checks.filter { $0.content == content }.map(\.vendor)).count >= 2
+            && checks.flatMap(\.findings).allSatisfy { $0.resolution?.contains { !$0.isWhitespace } == true }
+    }
+
+    /// Identifies the guide file and the interface text around the steps in all languages.
+    static func content(_ guide: Data, interface: Data = interface) -> String {
+        SHA256.hash(data: guide + interface).prefix(8).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// Reads the compiled catalog, so a changed warning or button also needs a new review.
+    static let interface: Data = {
+        let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
+            let strings = Bundle.main.url(forResource: "Guides", withExtension: "strings", subdirectory: nil, localization: language)
+                .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
+            return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
+        }
+        return Data(lines.joined(separator: "\n").utf8)
+    }()
+}
+
 /// Guides that the user can open. Lists, search and speech receive bundled guides only from here.
 struct GuideLibrary {
-    /// These two guides explain the app. They predate the review record and give no safety advice.
+    /// These two guides explain the app. They have no review record and give no safety advice.
     static let appGuides: Set = ["meeting-point", "share-status"]
 
     let guides: [GuideDocument]
@@ -155,11 +176,14 @@ struct GuideLibrary {
         #else
         let showHidden = false
         #endif
-        return GuideLibrary(files: bundledFiles, withdrawals: bundledWithdrawals, showHidden: showHidden)
+        return GuideLibrary(files: bundledFiles, reviews: bundledReviews, withdrawals: bundledWithdrawals, showHidden: showHidden)
     }()
 
-    static var bundledFiles: [String: Data] {
-        let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "Guides") ?? []
+    static var bundledFiles: [String: Data] { read("Guides") }
+    static var bundledReviews: [String: Data] { read("Guides/Reviews") }
+
+    private static func read(_ folder: String) -> [String: Data] {
+        let urls = Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: folder) ?? []
         return urls.reduce(into: [:]) { $0[$1.deletingPathExtension().lastPathComponent] = try? Data(contentsOf: $1) }
     }
 
@@ -168,14 +192,17 @@ struct GuideLibrary {
     }
 
     /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
-    init(files: [String: Data], withdrawals: Data, showHidden: Bool = false) {
+    init(files: [String: Data], reviews: [String: Data] = [:], withdrawals: Data, showHidden: Bool = false) {
         guard let list = try? JSONDecoder().decode(Withdrawals.self, from: withdrawals), list.format == 1 else {
             guides = []
             return
         }
-        guides = files.compactMap { try? GuideDocument.load($0.value, id: $0.key) }.filter { guide in
-            !list.withdrawn.contains { $0.id == guide.id && $0.versions.contains(guide.version) }
-                && (guide.approved || (!guide.medical && Self.appGuides.contains(guide.id)) || showHidden)
+        guides = files.compactMap { id, data in
+            guard let guide = try? GuideDocument.load(data, id: id),
+                  !list.withdrawn.contains(where: { $0.id == id && $0.versions.contains(guide.version) }) else { return nil }
+            let review = reviews[id].flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
+            let approved = review?.approves(GuideReview.content(data)) == true
+            return approved || (!guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
         }
     }
 

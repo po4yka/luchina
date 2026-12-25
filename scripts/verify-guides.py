@@ -11,10 +11,12 @@ from urllib.parse import urlsplit
 
 RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
 LANGUAGES = {"en", "ru"}
+INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
 UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
-          "values", "title", "scope", "terms", "steps", "review"}
+          "values", "title", "scope", "terms", "steps"}
 
 
 def require(condition, message):
@@ -34,11 +36,20 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
-def digest(guide):
-    """Identify the reviewed content. The review record itself is not part of it."""
-    content = {key: value for key, value in guide.items() if key != "review"}
-    data = json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
-    return hashlib.sha256(data.encode()).hexdigest()[:16]
+def interface(resources=RESOURCES):
+    """Return the text around the steps in the same order as GuideReview.interface in the app."""
+    strings = load(resources / "Guides.xcstrings")["strings"]
+    lines = []
+    for language in INTERFACE_LANGUAGES:
+        lines.append(language)
+        for key in sorted(strings):
+            lines += [key, strings[key]["localizations"][language]["stringUnit"]["value"]]
+    return "\n".join(lines).encode()
+
+
+def digest(data, around):
+    """Identify the guide file and the interface text around it."""
+    return hashlib.sha256(data + around).hexdigest()[:16]
 
 
 def check_text(guide, text, used):
@@ -62,6 +73,8 @@ def check_value(guide, key, value):
     require(value["source"] in guide["sources"], f"{name} has an unknown source")
     require(len(value["quote"].split()) < 15, f"{name} needs a shorter quote")
     quoted = {float(number.replace(",", "")) for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", value["quote"])}
+    words = value["quote"].lower().split()
+    quoted |= {float(number) for number, word in enumerate(("one", "two", "three", "four", "five"), 1) if word in words}
     if "within" in value:
         low, high = value["within"]
         require({low, high} <= quoted and low <= value["amount"] <= high, f"{name} is outside the quoted range")
@@ -69,11 +82,13 @@ def check_value(guide, key, value):
         require(value["amount"] in quoted, f"{name} is not in the quote from the source")
 
 
-def check_review(guide):
-    name, review = guide["id"], guide["review"]
-    require(set(review) == {"checks", "decision"}, f"{name} needs review checks and a decision or null")
+def check_review(review, guide, code):
+    name = guide["id"]
+    require(set(review) == {"content", "checks", "decision"}, f"{name} needs a content code, review checks and a decision or null")
+    require(review["content"] == code, f"{name} has a new content code. Repeat the review and set content to {code}")
     for check in review["checks"]:
         require(set(check) == {"vendor", "model", "version", "date", "content", "findings"}, f"{name} has an incomplete check")
+        require(check["vendor"] in VENDORS, f"{name} has an unknown vendor {check['vendor']}")
         date.fromisoformat(check["date"])
         for finding in check["findings"]:
             require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
@@ -85,12 +100,24 @@ def check_review(guide):
     date.fromisoformat(decision["date"])
     if decision["result"] == "rejected":
         return False
-    current = [check for check in review["checks"] if check["version"] == guide["version"] and check["content"] == digest(guide)]
-    require(decision["version"] == guide["version"] and decision["content"] == digest(guide),
-            f"{name} changed after the decision. Its content is now {digest(guide)}")
-    require(len({check["vendor"] for check in current}) >= 2, f"{name} needs checks of this content by models from two vendors")
-    require(all(finding["resolution"] for check in current for finding in check["findings"]), f"{name} has an open finding")
+    require(decision["version"] == guide["version"] and decision["content"] == code, f"{name} changed after the decision")
+    require(len({check["vendor"] for check in review["checks"] if check["content"] == code}) >= 2,
+            f"{name} needs checks of this content by models from two vendors")
+    require(all((finding["resolution"] or "").strip() for check in review["checks"] for finding in check["findings"]),
+            f"{name} has an open finding")
     return True
+
+
+def check_references(guides, approved):
+    """A card can send the reader to another card. That card must exist, and it must be approved first."""
+    for guide in guides.values():
+        for language, pattern in {"en": r"cards? “([^”]+)”", "ru": r"карточ\w+ «([^»]+)»"}.items():
+            titles = {other["title"][language]: name for name, other in guides.items()}
+            for text in [guide["scope"] or {}] + [step["text"] for step in guide["steps"]]:
+                for title in re.findall(pattern, text.get(language, "")):
+                    require(title in titles, f"{guide['id']}/{language} names an unknown card {title}")
+                    require(guide["id"] not in approved or titles[title] in approved,
+                            f"{guide['id']} is approved, but it sends the reader to the hidden card {titles[title]}")
 
 
 def check_guide(guide, stem, resources=RESOURCES):
@@ -135,7 +162,6 @@ def check_guide(guide, stem, resources=RESOURCES):
             require((resources / "Assets.xcassets" / f"{image['name']}.imageset").is_dir(), f"{name} has no image {image['name']}")
     require(used == set(guide["values"]), f"{name} has unused values: {set(guide['values']) - used}")
     require(cited == set(guide["sources"]), f"{name} has an unused source")
-    return check_review(guide)
 
 
 def check_withdrawals(data):
@@ -148,14 +174,25 @@ def check_withdrawals(data):
 
 def main():
     check_withdrawals(load(RESOURCES / "GuideWithdrawals.json"))
-    paths = sorted((RESOURCES / "Guides").iterdir())
-    require(APP_GUIDES <= {path.stem for path in paths}, "A guide about the app is missing")
-    for path in paths:
-        require(path.suffix == ".json", f"Unexpected file {path.name}")
+    folder, around = RESOURCES / "Guides", interface()
+    guides, approved = {}, set()
+    require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
+    for path in sorted(folder.glob("*.json")):
         guide = load(path)
-        approved = check_guide(guide, path.stem)
-        state = "about the app" if not guide["medical"] else "approved" if approved else "hidden, no approval by the owner"
-        print(f"{path.stem} version {guide['version']}, content {digest(guide)}: {state}")
+        check_guide(guide, path.stem)
+        guides[path.stem] = guide
+    require(APP_GUIDES <= set(guides), "A guide about the app is missing")
+    reviews = {path.stem for path in (folder / "Reviews").iterdir()}
+    require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
+    for name, guide in guides.items():
+        state = "about the app"
+        code = digest((folder / f"{name}.json").read_bytes(), around)
+        if name in reviews:
+            if check_review(load(folder / "Reviews" / f"{name}.json"), guide, code):
+                approved.add(name)
+            state = "approved" if name in approved else "hidden, no approval by the owner"
+        print(f"{name} version {guide['version']}, content {code}: {state}")
+    check_references(guides, approved)
 
 
 if __name__ == "__main__":

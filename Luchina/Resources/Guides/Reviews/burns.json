@@ -1,0 +1,140 @@
+{
+  "content": "7752546cd4524fae",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "938ac3b7606954ed",
+      "findings": [
+        {
+          "text": "Step 4, ru, medium: 'Не обматывайте плёнку вокруг' is ungrammatical or incomplete: 'вокруг' has no object. Use for example 'Не обматывайте плёнкой обожжённое место'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: 'Do not drive yourself' is unclear in a card addressed to a helper and omits the alternative: have someone else drive or call an ambulance.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, low: The source says to call 111 'if you need advice' for a child under 5; the card tells the reader to get advice for any child under 5, a stronger claim.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, low: The source heading is 'Urgent advice'; the card says only 'get medical advice', losing the urgency.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, low: 'Крем, масло или жир' does not clearly include butter as a home remedy and adds 'жир'; 'сливочное масло' would match.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "75973323fcca658c",
+      "findings": [
+        {
+          "text": "Step 3, both, low: 'Have somebody drive you' and 'Do not drive yourself' address the injured person, while the other steps address whoever gives care. A helper may be unsure who must not drive.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c9419699ff42f9f1",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The emergency criteria come after a 20-minute timed step. A reader who follows the steps in order can wait 20 minutes before learning that a large, deep, facial, chemical or electrical burn needs an emergency call. Uncertain: the NHS page has the same order, but marks this block 'Immediate action required'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope or title, both, low: The scope says to call the emergency number for a chemical or electrical burn. The source and step 3 also allow going to a hospital.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        },
+        {
+          "text": "Step 3, both, low: The scope limits the card to burns from heat, but step 3 gives instructions for chemical and electrical burns. The reader may not know if steps 1 and 2 apply to them.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The source says A&E. 'A hospital' / 'в больницу' does not say that the hospital must have an emergency department.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the advice to bring any medicines that the person takes.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 4, en, low: 'Cling film' (step 4) and 'plasters' (step 5) are British words. Readers in other countries may know 'plastic wrap' and 'adhesive bandages'. Uncertain: a wording judgement.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: 'Растительное или сливочное масло' limits 'oils' to vegetable oil. English and the source forbid any oil.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, low: 'Не прокалывайте волдыри' (do not pierce) is narrower than 'do not burst'. 'Не вскрывайте' covers other ways.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope or title, both, low: The card omits the healing advice: painkillers such as paracetamol or ibuprofen, an emollient for dry skin, and that small burns can often be treated at home. This can be a deliberate limit of scope.",
+          "resolution": "No change. A card must not give medicines or doses."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "873c0461d6b6653c",
+      "findings": [
+        {
+          "text": "Scope or title, both, medium: New, uncertain (L6, L16): 'For burns from heat... For a very large or deep burn, call the emergency number at once' can be read as 'this card is not for large or deep burns'. The reader can then call but not cool the burn. The source says to treat all burns straight away; add that cooling starts at once and continues while help is on the way.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope or title, both, low: New (L6, L16): the early warning omits burns on the face, genitals or buttocks, which the source puts in the same 'Immediate action required' list. The reader still learns about them only in step 3, after the 20-minute step.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, ru, low: New, uncertain (L19): in Russian, 'неотложная помощь' often means a service for less serious cases, so 'отделение неотложной помощи' can be misunderstood. 'Приёмное отделение больницы' may be clearer. This is a wording judgement without a passage.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "bc6dd2940857b725",
+      "findings": [
+        {
+          "text": "Scope or title, both, low: New, uncertain (L6, L16): the scope now says to cool a severe heat burn while waiting, but for a chemical or electrical burn it says only to call. The contrast can suggest that these burns must not be cooled. The passage says to treat all burns straight away, but it also refers to separate advice for acid and chemical burns, so it does not settle this. A medical reviewer should decide. The source does not settle this, so the owner decides.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "bc6dd2940857b725",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

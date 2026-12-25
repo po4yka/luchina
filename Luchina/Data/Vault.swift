@@ -128,6 +128,8 @@ final class Session {
     var reminderFailed = false
     /// Private screens stay covered until the session is locked.
     private(set) var hidden = false
+    /// The open public guide. It has no private data and stays after the lock.
+    var guide: OpenGuide?
     private var generation = 0
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {

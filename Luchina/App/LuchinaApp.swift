@@ -58,6 +58,8 @@ private struct MainTabs: View {
     @State private var mode = Mode.normal
     @State private var generation = 0
     @State private var network = NetworkCheck()
+    @State private var interrupted: OpenGuide?
+    @State private var resumed: OpenGuide?
 
     var body: some View {
         TabView(selection: $tab) {
@@ -108,6 +110,18 @@ private struct MainTabs: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
+        .sheet(item: $resumed) { place in
+            if let guide = Guide.catalog(app).first(where: { $0.id == place.id }) {
+                NavigationStack {
+                    GuideView(guide: guide, place: place)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
+                            }
+                        }
+                }
+            }
+        }
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
@@ -117,7 +131,15 @@ private struct MainTabs: View {
         .environment(network)
         .overlay { if phase != .active { PrivacyCover() } }
         .onChange(of: phase) { _, next in
-            if next == .background { lock() }
+            if next == .background {
+                // A guide can tell the user to call, so show the same step after the call.
+                interrupted = session.guide
+                resumed = nil
+                lock()
+            } else if next == .active, let place = interrupted {
+                interrupted = nil
+                resumed = place
+            }
         }
     }
 
