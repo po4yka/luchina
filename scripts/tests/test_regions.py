@@ -41,15 +41,15 @@ class RegionalDataTests(unittest.TestCase):
 
 
 class StringCatalogTests(unittest.TestCase):
-    def check(self, *, catalog=None, code=""):
+    def check(self, *, catalog=None, code="", key="Use %lld"):
         entry = {"localizations": {
-            language: {"stringUnit": {"state": "translated", "value": f"{language} %lld"}}
+            language: {"stringUnit": {"state": "translated", "value": f"{language} {key}"}}
             for language in verifier["LANGUAGES"]
         }}
-        feature = {"strings": {"Use %lld": entry}}
+        feature = {"strings": {key: entry}}
         if catalog:
             feature = copy.deepcopy(feature)
-            catalog(feature["strings"]["Use %lld"]["localizations"])
+            catalog(feature["strings"][key]["localizations"])
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             (root / "Resources").mkdir()
@@ -71,9 +71,23 @@ class StringCatalogTests(unittest.TestCase):
     def test_feature_catalog_needs_matching_placeholders(self):
         self.reject("Wrong placeholders", catalog=lambda values: values["ru"]["stringUnit"].update(value="ru"))
 
+    def test_every_placeholder_type_is_checked(self):
+        for key in ("%lf m", "%.1f m", "%llu m", "%@ m"):
+            self.reject("Wrong placeholders", key=key, catalog=lambda values: values["ru"]["stringUnit"].update(value="ru"))
+        self.reject("Wrong placeholders", catalog=lambda values: values["ru"]["stringUnit"].update(value="%lld %2$@"))
+
+    def test_translation_can_reorder_placeholders(self):
+        self.check(key="%@ of %lld", catalog=lambda values: values["ru"]["stringUnit"].update(value="%2$lld: %1$@"))
+        self.reject("Wrong placeholders", key="%@ of %lld",
+                    catalog=lambda values: values["ru"]["stringUnit"].update(value="%lld: %@"))
+
     def test_key_must_be_in_the_named_catalog(self):
         self.reject("in Localizable", code='app.text("Use \\(3)")')
         self.reject("in Feature", code='app.text("Other", table: "Feature")')
+
+    def test_conditional_key_is_rejected(self):
+        self.reject("one literal key", code='app.text(on ? "Stop" : "Start", table: "Feature")')
+        self.check(code='text(value, table: "Localizable")')
 
     def test_catalog_must_be_known(self):
         self.reject("unknown catalog", code='app.text("Use \\(3)", table: "Missing")')
