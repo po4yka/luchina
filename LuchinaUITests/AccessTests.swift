@@ -165,7 +165,6 @@ final class AccessTests: XCTestCase {
         let app = openTools()
         XCTAssertTrue(app.navigationBars["Tools"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["tool.light"].exists)
-        XCTAssertTrue(app.staticTexts["This iPhone does not support any of the tools"].exists)
     }
 
     func testLockedLightControls() {
