@@ -123,38 +123,43 @@ extension Household {
             .min { $0.1.start < $1.1.start }
     }
 
-    /// A person who joins a contact is not late for its earlier times. A new schedule does not clear a missed contact.
+    /// A person who joins a contact is not late for its earlier times. A new schedule or group does not clear a missed contact.
     mutating func updateExpectations(from old: Household, at date: Date = .now) {
         for index in windows.indices {
             guard let before = old.windows.first(where: { $0.id == windows[index].id }) else { continue }
-            for member in members where expects(member.id, in: windows[index]) {
-                if old.members.contains(where: { $0.id == member.id }), old.expects(member.id, in: before) {
-                    if !windows[index].hasSameSchedule(as: before) {
-                        windows[index].missed[member.id] = old.missedContact(member.id, in: before, at: date)?.time
-                    }
-                    continue
+            let changed = !windows[index].hasSameSchedule(as: before)
+            // An edit of the open window, for example of its duration, does not end it.
+            if changed, let open = before.next(at: date), open.start <= date, windows[index].next(at: date)?.start == open.start {
+                windows[index].agreed = min(windows[index].agreed, open.start.addingTimeInterval(-1))
+            }
+            for member in members {
+                let expected = expects(member.id, in: windows[index])
+                let known = old.members.contains { $0.id == member.id }
+                if known, changed || !expected {
+                    windows[index].missed[member.id] = old.missedTime(member.id, in: before, at: date)
                 }
-                windows[index].joined[member.id] = date
+                if expected, !known || !old.expects(member.id, in: before) { windows[index].joined[member.id] = date }
             }
         }
     }
 
     /// The first window that ended without a report since the last contact with this member.
     func missedContact(_ member: UUID, at date: Date) -> MissedContact? {
-        windows.compactMap { missedContact(member, in: $0, at: date) }.min { $0.ended < $1.ended }
+        // Without an owner of this iPhone, the missing person can be its user.
+        guard let me, member != me else { return nil }
+        return windows.compactMap { window in
+            missedTime(member, in: window, at: date).map { MissedContact(member: member, window: window, time: $0) }
+        }.min { $0.ended < $1.ended }
     }
 
-    private func missedContact(_ member: UUID, in window: ContactWindow, at date: Date) -> MissedContact? {
-        // Without an owner of this iPhone, the missing person can be its user.
-        guard let me, member != me, expects(member, in: window) else { return nil }
+    private func missedTime(_ member: UUID, in window: ContactWindow, at date: Date) -> DateInterval? {
         // After a restore, this iPhone does not know the reports that came after the backup.
         let known = [history.filter { $0.member == member && $0.kind.isContact }.map(\.time).max(), restoredDate].compactMap(\.self).max()
-        if let earlier = window.missed[member], known.map({ $0 < earlier.start }) ?? true {
-            return MissedContact(member: member, window: window, time: earlier)
-        }
+        if let earlier = window.missed[member], earlier.end <= date, known.map({ $0 < earlier.start }) ?? true { return earlier }
+        guard expects(member, in: window) else { return nil }
         let since = [window.agreed, window.joined[member], known].compactMap(\.self).max() ?? window.agreed
         guard let time = window.next(startingAfter: since), time.end <= date else { return nil }
-        return MissedContact(member: member, window: window, time: time)
+        return time
     }
 
     func dueRules(_ missed: MissedContact, at date: Date) -> [MissedRule] {

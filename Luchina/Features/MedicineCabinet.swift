@@ -168,8 +168,8 @@ private struct MedicineEditor: View {
                 }
             }
             .onChange(of: draft.ownerID) { _, id in
-                // An empty label keeps a removed link removed.
-                draft.owner = id.map(plan.enteredName(of:)) ?? ""
+                // Keep the last label if the link is removed or the person has no name.
+                if let name = id.map(plan.enteredName(of:)), !name.isEmpty { draft.owner = name }
             }
         }
     }

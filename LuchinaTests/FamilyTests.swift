@@ -422,6 +422,43 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
 }
 
 @Suite struct FamilyStateTests {
+    @Test func `a longer open window still counts today`() throws {
+        var old = Household()
+        let ben = Member(name: "Ben")
+        old.save(ben)
+        old.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T00:00:00Z"))]
+        old.history = try [report(.safe, "2027-01-01T17:00:00Z", ben.id)]
+        let now = try date("2027-01-01T20:15:00Z")
+        func edit(_ change: (inout ContactWindow) -> Void) -> Household {
+            var plan = old
+            change(&plan.windows[0])
+            plan.windows[0].agreed = now
+            plan.updateExpectations(from: old, at: now)
+            return plan
+        }
+        let longer = edit { $0.minutes = 45 }
+        #expect(try longer.missedContact(ben.id, at: date("2027-01-01T20:44:00Z")) == nil)
+        #expect(try longer.missedContact(ben.id, at: date("2027-01-01T20:45:00Z"))?.ended == date("2027-01-01T20:45:00Z"))
+        // The family moved the contact to a later time today.
+        let later = edit { $0.hour = 22 }
+        #expect(try later.missedContact(ben.id, at: date("2027-01-01T21:00:00Z")) == nil)
+        #expect(try later.missedContact(ben.id, at: date("2027-01-01T22:30:00Z")) != nil)
+    }
+
+    @Test func `dates that one iPhone sets do not change the agreement`() {
+        var old = Household()
+        old.windows = [ContactWindow(zone: "GMT")]
+        var plan = old
+        plan.windows[0].agreed = .distantPast
+        plan.windows[0].joined = [UUID(): .now]
+        plan.windows[0].missed = [UUID(): DateInterval(start: .now, duration: 60)]
+        plan.updateRevision(from: old)
+        #expect(plan.revision == old.revision)
+        plan.windows[0].minutes = 60
+        plan.updateRevision(from: old)
+        #expect(plan.revision.number == old.revision.number + 1)
+    }
+
     @Test func `a new schedule keeps a missed contact until there is news`() throws {
         var old = Household()
         let ben = Member(name: "Ben")
@@ -441,6 +478,23 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         again.windows[0].hour = 21
         again.updateExpectations(from: plan, at: now)
         #expect(again.missedContact(ben.id, at: now)?.time == missed.time)
+        // A group without the person keeps it. A report from before the window does not end it.
+        var moved = plan
+        moved.groups = [FamilyGroup(name: "Me", members: [plan.members[0].id])]
+        moved.windows[0].group = moved.groups[0].id
+        moved.updateExpectations(from: plan, at: now)
+        try moved.history.append(report(.safe, "2027-01-01T19:55:00Z", ben.id))
+        #expect(moved.missedContact(ben.id, at: now)?.time == missed.time && moved.state(of: ben.id, at: now).kind == .unknown)
+        // It is not lost while the owner of this iPhone is unknown.
+        var unknown = old
+        unknown.devices[0].owner = nil
+        var edited = unknown
+        edited.windows[0].hour = 9
+        edited.windows[0].agreed = now
+        edited.updateExpectations(from: unknown, at: now)
+        #expect(edited.missedContact(ben.id, at: now) == nil)
+        edited.setOwner(edited.members[0].id)
+        #expect(edited.missedContact(ben.id, at: now)?.time == missed.time)
         try again.history.append(report(.safe, "2027-01-01T20:45:00Z", ben.id))
         #expect(try again.missedContact(ben.id, at: date("2027-01-01T20:50:00Z")) == nil)
     }
