@@ -12,6 +12,7 @@ import SwiftUI
     /// Add one line here for each tool. Define the tool next to its screen.
     static let all: [Tool] = [
         .light,
+        .whistle,
     ]
 }
 
