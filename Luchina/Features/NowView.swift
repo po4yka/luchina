@@ -41,10 +41,21 @@ extension StatusKind: Identifiable {
         case .safe: "checkmark.circle.fill"
         case .help: "hand.raised.fill"
         case .moving: "figure.walk"
+        case .arrived: "flag.checkered"
+        case .changedPlan: "arrow.triangle.branch"
+        case .lost: "antenna.radiowaves.left.and.right.slash"
+        case .unknown: "questionmark.circle"
         }
     }
 
-    var color: Color { self == .help ? .red : .blue }
+    var color: Color {
+        switch self {
+        case .help: .red
+        case .lost: .orange
+        case .unknown: .secondary
+        default: .blue
+        }
+    }
 }
 
 struct ModeTitle: View {
@@ -83,8 +94,12 @@ struct NowView: View {
             Section {
                 statusButton(.safe)
                 statusButton(.help)
-                if let latest = session.household?.history.last {
-                    DetailLabel(title: latest.kind.title(app), detail: latest.textDetails(app), symbol: "clock")
+                if let plan = session.household, let latest = plan.latest(plan.myUpdates) {
+                    TimelineView(.everyMinute) { tick in
+                        let current = plan.state(latest, at: tick.date).kind != .unknown
+                        DetailLabel(title: current ? latest.kind.title(app) : app.text("Last report — \(latest.kind.title(app))", table: "Family"),
+                                    detail: latest.textDetails(app, at: tick.date), symbol: "clock")
+                    }
                 }
             } header: {
                 Text(app.text("My status"))
@@ -234,7 +249,7 @@ struct NowView: View {
 
     private var familySummary: String {
         guard let plan = session.household else { return app.text("Plan and meeting points") }
-        return plan.points.first?.name ?? app.text("Set a meeting point")
+        return (plan.points.first { $0.kind == .primary } ?? plan.points.first)?.name ?? app.text("Set a meeting point")
     }
 
     private var batteryIcon: String {

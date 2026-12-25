@@ -1,0 +1,280 @@
+import SwiftUI
+
+extension CheckIn {
+    func textDetails(_ app: AppLocale, at date: Date) -> String {
+        [place, app.timestamp(created), app.text("\(app.age(of: time, at: date)) ago", table: "Family")]
+            .filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    /// My own text is in the first person.
+    func title(in plan: Household, _ app: AppLocale) -> String {
+        member == nil || member == plan.me ? kind.title(app) : kind.memberTitle(app)
+    }
+}
+
+/// Never shows an old report as the state now.
+struct ReportLabel: View {
+    @Environment(\.appLocale) private var app
+    let plan: Household
+    let report: CheckIn
+
+    var body: some View {
+        TimelineView(.everyMinute) { tick in
+            let current = plan.isCurrent(report, at: tick.date)
+            let title = report.title(in: plan, app)
+            DetailLabel(title: current ? title : app.text("Earlier report — \(title)", table: "Family"),
+                        detail: report.textDetails(app, at: tick.date),
+                        symbol: current ? report.kind.symbol : "clock", color: current ? report.kind.color : .gray)
+        }
+    }
+}
+
+struct MemberStatusLabel: View {
+    @Environment(\.appLocale) private var app
+    let plan: Household
+    let member: UUID
+    let date: Date
+
+    var body: some View {
+        let state = plan.state(of: member, at: date)
+        DetailLabel(title: plan.name(of: member, app) + " — " + state.kind.memberTitle(app),
+                    detail: detail(state), symbol: state.kind.symbol, color: state.kind.color)
+    }
+
+    private func detail(_ state: MemberState) -> String {
+        guard let last = state.last else { return app.text("No reports", table: "Family") }
+        let details = last.textDetails(app, at: date)
+        if state.current { return details }
+        return app.text("Last report — \(last.kind.memberTitle(app))", table: "Family") + "\n" + details
+    }
+}
+
+struct MemberStatusView: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    let id: UUID
+    @State private var adding = false
+
+    var body: some View {
+        if let plan = session.household, let member = plan.members.first(where: { $0.id == id }) {
+            List {
+                Section {
+                    TimelineView(.everyMinute) { tick in MemberStatusLabel(plan: plan, member: id, date: tick.date) }
+                    Button(app.text("Enter a report", table: "Family"), systemImage: "square.and.pencil") { adding = true }
+                        .accessibilityIdentifier("status.report")
+                }
+                MemberTime(member: member)
+                Section(app.text("Reports", table: "Family")) {
+                    ForEach(plan.history.filter { $0.member == id }.sorted { $0.time > $1.time }) { event in
+                        NavigationLink { ReportView(id: event.id) } label: {
+                            ReportLabel(plan: plan, report: event)
+                        }.accessibilityIdentifier("status.entry")
+                    }
+                }
+            }
+            .navigationTitle(plan.name(of: id, app))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+            .sheet(isPresented: $adding) { ReportEditor(member: id, plan: plan) }
+        }
+    }
+}
+
+private struct MemberTime: View {
+    @Environment(\.appLocale) private var app
+    let member: Member
+
+    var body: some View {
+        if member.zone != nil || !member.phone.isEmpty || !member.duties.trimmed.isEmpty {
+            Section {
+                if !member.phone.isEmpty { LabeledContent(app.text("Phone"), value: member.phone) }
+                if let zone = member.zone.flatMap(TimeZone.init(identifier:)) {
+                    TimelineView(.everyMinute) { tick in
+                        LabeledContent(app.text("Local time", table: "Family"), value: app.time(tick.date, in: zone))
+                    }
+                }
+                if !member.duties.trimmed.isEmpty {
+                    LabeledContent(app.text("Responsibilities", table: "Family")) { Text(member.duties) }
+                }
+            }
+        }
+    }
+}
+
+struct ReportView: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    let id: UUID
+    @State private var failed = false
+
+    var body: some View {
+        if let plan = session.household, let report = plan.history.first(where: { $0.id == id }) {
+            List {
+                Section {
+                    ReportLabel(plan: plan, report: report)
+                    if let member = report.member { LabeledContent(app.text("Member", table: "Family"), value: plan.name(of: member, app)) }
+                    TimelineView(.everyMinute) { tick in
+                        LabeledContent(app.text("Age", table: "Family"), value: app.age(of: report.time, at: tick.date))
+                    }
+                    if !report.place.isEmpty { LabeledContent(app.text("Place", table: "Family"), value: report.place) }
+                    LabeledContent(app.text("Author", table: "Family"),
+                                   value: report.author == nil ? app.text("Not recorded", table: "Family") : plan.name(of: report.author, app))
+                    LabeledContent(app.text("Created", table: "Family"), value: app.timestamp(report.created))
+                    LabeledContent(app.text("Received", table: "Family"),
+                                   value: report.received.map(app.timestamp) ?? app.text("Not recorded", table: "Family"))
+                    LabeledContent(app.text("Source", table: "Family"), value: report.source.title(app))
+                }
+                Section {
+                    ForEach(report.acknowledgements, id: \.member) { item in
+                        LabeledContent(plan.name(of: item.member, app), value: app.timestamp(item.date))
+                    }
+                    if report.acknowledgements.isEmpty {
+                        Text(app.text("No acknowledgement", table: "Family")).foregroundStyle(.secondary)
+                    }
+                    let waiting = plan.members.filter { member in
+                        member.id != report.author && !report.acknowledgements.contains { $0.member == member.id }
+                    }
+                    if !waiting.isEmpty {
+                        Menu(app.text("Record an acknowledgement", table: "Family"), systemImage: "checkmark.message") {
+                            ForEach(waiting) { member in
+                                Button(plan.name(of: member.id, app)) { acknowledge(member.id) }
+                            }
+                        }.accessibilityIdentifier("report.acknowledge")
+                    }
+                } header: {
+                    Text(app.text("Acknowledgement", table: "Family"))
+                } footer: {
+                    Text(app.text("Record it only after the person confirms that they know this report. The app does not send or receive anything.", table: "Family"))
+                }
+            }
+            .navigationTitle(app.text("Report", table: "Family"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+            .navigationBarTitleDisplayMode(.inline)
+            .saveFailureAlert($failed)
+        }
+    }
+
+    private func acknowledge(_ member: UUID) {
+        failed = !session.update { plan in
+            guard let index = plan.history.firstIndex(where: { $0.id == id }) else { throw VaultError.corrupted }
+            plan.history[index].acknowledge(member)
+        }
+    }
+}
+
+/// A report that reached the user by phone, message or in person.
+private struct ReportEditor: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    let member: UUID
+    let plan: Household
+    @State private var kind: StatusKind?
+    @State private var place = ""
+    @State private var created = Date.now
+    @State private var source: ReportSource?
+    @State private var author: UUID?
+
+    var body: some View {
+        Editor(title: plan.name(of: member, app), valid: kind != nil && (kind == .lost || source != nil), save: save) {
+            Section {
+                Picker(app.text("Status", table: "Family"), selection: $kind) {
+                    ForEach(StatusKind.reported) { Text($0.memberTitle(app)).tag(StatusKind?.some($0)) }
+                }.pickerStyle(.inline).labelsHidden()
+            } header: {
+                Text(app.text("Status", table: "Family"))
+            }
+            if kind != .lost {
+                Section {
+                    Picker(app.text("Source", table: "Family"), selection: $source) {
+                        Text(app.text("Not set")).tag(ReportSource?.none)
+                        ForEach(ReportSource.external, id: \.self) { Text($0.title(app)).tag(ReportSource?.some($0)) }
+                    }.pickerStyle(.navigationLink).accessibilityIdentifier("report.source")
+                    Picker(app.text("Author", table: "Family"), selection: $author) {
+                        Text(app.text("Another person", table: "Family")).tag(UUID?.none)
+                        ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
+                    }.pickerStyle(.navigationLink)
+                    DatePicker(app.text("Time of the report", table: "Family"), selection: $created, in: ...Date.now)
+                    EntryField(title: app.text("Place", table: "Family"), prompt: app.text("Optional"), text: $place)
+                } footer: {
+                    Text(app.text("Enter the time when the person gave this status, not the time when you heard it.", table: "Family"))
+                }
+            }
+        }.onAppear { author = member }
+    }
+
+    private func save() -> Bool {
+        guard let kind else { return false }
+        return session.update { plan in
+            plan.history.append(kind == .lost
+                ? CheckIn(kind: kind, place: "", created: .now, member: member, author: plan.me, device: plan.thisDevice)
+                : CheckIn(kind: kind, place: place, created: created, member: member, author: author,
+                          device: plan.thisDevice, source: source ?? .other, received: .now))
+        }
+    }
+}
+
+struct CheckInEditor: View {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    let kind: StatusKind
+    @State private var place = ""
+    @State private var owner: UUID?
+
+    var body: some View {
+        Editor(title: app.text("My status"), valid: kind != .moving || !place.trimmed.isEmpty, save: {
+            session.update { plan in
+                if plan.me == nil, let owner { plan.setOwner(owner) }
+                plan.history.append(CheckIn(kind: kind, place: place, created: .now, member: plan.me, author: plan.me, device: plan.thisDevice))
+            }
+        }) {
+            if kind == .help { EmergencyCall() }
+            Section {
+                Label { Text(kind.title(app)).font(.headline) } icon: {
+                    Image(systemName: kind.symbol).foregroundStyle(kind.color)
+                }
+                EntryField(title: kind == .moving ? app.text("Destination") : app.text("Your location"),
+                           prompt: kind == .moving ? app.text("Enter a meeting point") : app.text("Optional"), text: $place)
+                if let plan = session.household, plan.me == nil {
+                    Picker(app.text("Who uses this iPhone?", table: "Family"), selection: $owner) {
+                        Text(app.text("Not set")).tag(UUID?.none)
+                        ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
+                    }
+                }
+            } footer: {
+                Text(app.text("This entry stays on this iPhone. It does not notify anyone. You can send an SMS from Family."))
+            }
+            if let points = session.household?.points, !points.isEmpty {
+                Section(app.text("Meeting points")) {
+                    ForEach(points) { point in
+                        Button {
+                            place = point.name
+                        } label: {
+                            HStack {
+                                Text(point.name).foregroundStyle(.primary)
+                                Spacer()
+                                if place == point.name { Image(systemName: "checkmark") }
+                            }
+                        }.accessibilityAddTraits(place == point.name ? .isSelected : [])
+                    }
+                }
+            }
+        }
+    }
+}
+
+private struct SaveFailureAlert: ViewModifier {
+    @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
+    @Binding var failed: Bool
+
+    func body(content: Content) -> some View {
+        content.alert(app.text("Could not save"), isPresented: $failed) {
+            Button(app.text("OK")) { session.error = nil }
+        } message: {
+            Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
+        }
+    }
+}
+
+extension View {
+    func saveFailureAlert(_ failed: Binding<Bool>) -> some View { modifier(SaveFailureAlert(failed: failed)) }
+}
