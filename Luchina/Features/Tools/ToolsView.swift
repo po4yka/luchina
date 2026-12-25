@@ -17,6 +17,7 @@ import SwiftUI
         .compass,
         .pressure,
         .measure,
+        .storm,
     ]
 }
 

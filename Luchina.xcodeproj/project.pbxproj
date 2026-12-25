@@ -14,6 +14,7 @@
 		2167D90254D69CD0D7D673A0 /* RegionalValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766C5AC50C1DE0204D37C9DD /* RegionalValues.swift */; };
 		265CB618BFBE7512BBDD550B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */; };
 		26E8E77DDDA85CA5A73684FB /* NowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F79626CFC31932916AF6AF3 /* NowView.swift */; };
+		2A26F075BC3CA4C77E4A15E5 /* StormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183E27967EAE259A541151E1 /* StormView.swift */; };
 		2E7A69B423DF0062DCD45A71 /* InventoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8CAB63AB79F6B4A6452F71 /* InventoryTests.swift */; };
 		2ECD35050DFC09BB04E475ED /* SignalSound.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40731DDF681BD7D6CFE72B91 /* SignalSound.swift */; };
 		3569E8502EA5142C2EB02EA5 /* AppLocale.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87C291C5433636CF93D0640F /* AppLocale.swift */; };
@@ -47,6 +48,7 @@
 		BA4FF52B9A463AEBBA5D5607 /* Compass.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 1B993787B0A1AC0BE0F5736D /* Compass.xcstrings */; };
 		BB61F30E5968CA6704160F14 /* Regions.json in Resources */ = {isa = PBXBuildFile; fileRef = 9D459F87CED8CEDAFBCA3CF5 /* Regions.json */; };
 		BC4ED39C3EA2E9979B1B7932 /* Whistle.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 224E10C5ECA16941B0FD5565 /* Whistle.xcstrings */; };
+		C0E1E771676FC5D971F8108D /* Storm.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 03CB2E9B15074E6F3A241ECF /* Storm.xcstrings */; };
 		C0F14A45ADC97F24CFAFA8ED /* Pressure.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4F5F47A0AC5CB5B985CDC45D /* Pressure.xcstrings */; };
 		C40BE876BDF65E1AEF52F332 /* Morse.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 29EE04E1F2307443D0385B27 /* Morse.xcstrings */; };
 		C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222300661CEAF47461BAB27B /* Assets.xcassets */; };
@@ -85,8 +87,10 @@
 
 /* Begin PBXFileReference section */
 		0082D992396180109306A266 /* LuchinaTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LuchinaTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		03CB2E9B15074E6F3A241ECF /* Storm.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Storm.xcstrings; sourceTree = "<group>"; };
 		082649FD8C8A76A16CCE438F /* LuchinaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuchinaTests.swift; sourceTree = "<group>"; };
 		16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		183E27967EAE259A541151E1 /* StormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StormView.swift; sourceTree = "<group>"; };
 		199980D954F3400A078BE1D5 /* LabelRecognition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelRecognition.swift; sourceTree = "<group>"; };
 		1AC8BF1C334DB11574F4180A /* LuchinaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LuchinaApp.swift; sourceTree = "<group>"; };
 		1B993787B0A1AC0BE0F5736D /* Compass.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Compass.xcstrings; sourceTree = "<group>"; };
@@ -170,6 +174,7 @@
 				4F5F47A0AC5CB5B985CDC45D /* Pressure.xcstrings */,
 				833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */,
 				9D459F87CED8CEDAFBCA3CF5 /* Regions.json */,
+				03CB2E9B15074E6F3A241ECF /* Storm.xcstrings */,
 				B86638E9F92693D9935EDCAE /* Tools.xcstrings */,
 				224E10C5ECA16941B0FD5565 /* Whistle.xcstrings */,
 			);
@@ -238,6 +243,7 @@
 				E05D0DD31C4C76EFD4EDD4C3 /* SensorSimulation.swift */,
 				9240ED4700AF0BF41CF17EEB /* SignalLight.swift */,
 				40731DDF681BD7D6CFE72B91 /* SignalSound.swift */,
+				183E27967EAE259A541151E1 /* StormView.swift */,
 				7CBD14861825D4EE6229E81A /* ToolSupport.swift */,
 				5595BD796EC6305AFF0E7644 /* ToolsView.swift */,
 				5211145BF3E04CDDAEF73495 /* WhistleView.swift */,
@@ -429,6 +435,7 @@
 				C0F14A45ADC97F24CFAFA8ED /* Pressure.xcstrings in Resources */,
 				71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */,
 				BB61F30E5968CA6704160F14 /* Regions.json in Resources */,
+				C0E1E771676FC5D971F8108D /* Storm.xcstrings in Resources */,
 				E01D4E300E7A2F4BB5FFD579 /* Tools.xcstrings in Resources */,
 				BC4ED39C3EA2E9979B1B7932 /* Whistle.xcstrings in Resources */,
 			);
@@ -472,6 +479,7 @@
 				EB98328E98099F29F891CB6C /* SignalLight.swift in Sources */,
 				2ECD35050DFC09BB04E475ED /* SignalSound.swift in Sources */,
 				E32CF285008BB4CD6E1F70C5 /* StocksView.swift in Sources */,
+				2A26F075BC3CA4C77E4A15E5 /* StormView.swift in Sources */,
 				B689E93ACDEF14C011CB9B56 /* ToolSupport.swift in Sources */,
 				096F3049DD83973ACFB4E285 /* ToolsView.swift in Sources */,
 				3C0A2DD0EF51BE3A077FF6B1 /* Vault.swift in Sources */,

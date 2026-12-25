@@ -1,6 +1,7 @@
 mod measure;
 mod morse;
 mod pressure;
+mod storm;
 
 uniffi::setup_scaffolding!();
 
