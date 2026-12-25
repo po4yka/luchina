@@ -13,6 +13,7 @@ import SwiftUI
     static let all: [Tool] = [
         .light,
         .whistle,
+        .morse,
     ]
 }
 

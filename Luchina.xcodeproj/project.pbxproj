@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		096F3049DD83973ACFB4E285 /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5595BD796EC6305AFF0E7644 /* ToolsView.swift */; };
 		09B97041ECE896B64486D2B6 /* RecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C103DC567992DEC35C9CF21E /* RecoveryView.swift */; };
+		11D3BC33C255DA7DD6C70110 /* MorseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73AF5E70D9280E7DD6C97D70 /* MorseView.swift */; };
 		1D90D8E99A6A63A2FADC233B /* MedicineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE69395A08C3411F467C1991 /* MedicineTests.swift */; };
 		2167D90254D69CD0D7D673A0 /* RegionalValues.swift in Sources */ = {isa = PBXBuildFile; fileRef = 766C5AC50C1DE0204D37C9DD /* RegionalValues.swift */; };
 		265CB618BFBE7512BBDD550B /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA3F4F47FB8F8DF4B8F0D84 /* Components.swift */; };
@@ -44,6 +45,7 @@
 		B9022CC95E190293C090ABBB /* KnowledgeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6ED94762A98BF330EFE8EB2 /* KnowledgeView.swift */; };
 		BB61F30E5968CA6704160F14 /* Regions.json in Resources */ = {isa = PBXBuildFile; fileRef = 9D459F87CED8CEDAFBCA3CF5 /* Regions.json */; };
 		BC4ED39C3EA2E9979B1B7932 /* Whistle.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 224E10C5ECA16941B0FD5565 /* Whistle.xcstrings */; };
+		C40BE876BDF65E1AEF52F332 /* Morse.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 29EE04E1F2307443D0385B27 /* Morse.xcstrings */; };
 		C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222300661CEAF47461BAB27B /* Assets.xcassets */; };
 		D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */; };
 		D3A9F8B0655FFB2507B6008D /* WhistleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5211145BF3E04CDDAEF73495 /* WhistleView.swift */; };
@@ -86,6 +88,7 @@
 		2268AF2E214F1EB9C2CD191C /* LuchinaUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LuchinaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		263852B89FA51BE77AEA7E41 /* NetworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkView.swift; sourceTree = "<group>"; };
 		283584FFE87CF6190AFF8F4D /* MedicineCabinet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicineCabinet.swift; sourceTree = "<group>"; };
+		29EE04E1F2307443D0385B27 /* Morse.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Morse.xcstrings; sourceTree = "<group>"; };
 		40731DDF681BD7D6CFE72B91 /* SignalSound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalSound.swift; sourceTree = "<group>"; };
 		44B37678818DABBCAFE7CC3C /* RegionalCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalCatalog.swift; sourceTree = "<group>"; };
 		4D1F197ACB337692C2B46611 /* ShoppingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingView.swift; sourceTree = "<group>"; };
@@ -95,6 +98,7 @@
 		5595BD796EC6305AFF0E7644 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		58756BA3F978692867BE90F2 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
 		5B7493F9BCE3E0A9CAFEB1CA /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		73AF5E70D9280E7DD6C97D70 /* MorseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorseView.swift; sourceTree = "<group>"; };
 		766C5AC50C1DE0204D37C9DD /* RegionalValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalValues.swift; sourceTree = "<group>"; };
 		7774B38AD68F39F20F93D716 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
 		7B743CB2600E64F94AAA1127 /* MedicineImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicineImport.swift; sourceTree = "<group>"; };
@@ -146,6 +150,7 @@
 				16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */,
 				D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */,
 				C11566E201C820E4536E1CA5 /* Localizable.xcstrings */,
+				29EE04E1F2307443D0385B27 /* Morse.xcstrings */,
 				833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */,
 				9D459F87CED8CEDAFBCA3CF5 /* Regions.json */,
 				B86638E9F92693D9935EDCAE /* Tools.xcstrings */,
@@ -209,6 +214,7 @@
 			isa = PBXGroup;
 			children = (
 				A5C1861911BD1D5D95102F56 /* LightView.swift */,
+				73AF5E70D9280E7DD6C97D70 /* MorseView.swift */,
 				9240ED4700AF0BF41CF17EEB /* SignalLight.swift */,
 				40731DDF681BD7D6CFE72B91 /* SignalSound.swift */,
 				7CBD14861825D4EE6229E81A /* ToolSupport.swift */,
@@ -396,6 +402,7 @@
 				E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */,
 				D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */,
 				A780551B9DBBF112C4DE7A25 /* Localizable.xcstrings in Resources */,
+				C40BE876BDF65E1AEF52F332 /* Morse.xcstrings in Resources */,
 				71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */,
 				BB61F30E5968CA6704160F14 /* Regions.json in Resources */,
 				E01D4E300E7A2F4BB5FFD579 /* Tools.xcstrings in Resources */,
@@ -423,6 +430,7 @@
 				5D3A861224D8EC0BF1075EA1 /* Medicine.swift in Sources */,
 				8C787B00D82FD8285B9A69A5 /* MedicineCabinet.swift in Sources */,
 				DAEC02C5AF152120C92655E1 /* MedicineImport.swift in Sources */,
+				11D3BC33C255DA7DD6C70110 /* MorseView.swift in Sources */,
 				B585C1C1B104FA5D91A26BED /* NetworkView.swift in Sources */,
 				26E8E77DDDA85CA5A73684FB /* NowView.swift in Sources */,
 				3DFF611BCAECD14DCBD7C0D7 /* PlanBackup.swift in Sources */,

@@ -1,3 +1,5 @@
+mod morse;
+
 uniffi::setup_scaffolding!();
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
