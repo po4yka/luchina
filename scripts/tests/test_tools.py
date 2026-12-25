@@ -6,6 +6,15 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[2] / "Luchina" / "Features" / "Tools"
 PRIVATE = re.compile(r"\b(household|Household|Vault|EncryptedPlan)\b")
+TEXT = re.compile(r'"[^"]*"')
+
+
+def code(source: str) -> str:
+    """Remove plain text. Keep lines whose strings can contain code or continue on another line."""
+    return "\n".join(
+        line if "\\" in line or '"""' in line else TEXT.sub('""', line)
+        for line in source.splitlines()
+    )
 
 
 class ToolBoundaryTests(unittest.TestCase):
@@ -13,4 +22,16 @@ class ToolBoundaryTests(unittest.TestCase):
         files = list(TOOLS.rglob("*.swift"))
         self.assertTrue(files)
         for path in files:
-            self.assertNotRegex(path.read_text(encoding="utf-8"), PRIVATE, path.name)
+            self.assertNotRegex(code(path.read_text(encoding="utf-8")), PRIVATE, path.name)
+
+    def test_only_plain_text_can_name_the_household(self):
+        self.assertNotRegex(code('english: "Use household wipes.",'), PRIVATE)
+        for line in (
+            'Text("Plan", session.household.name)',
+            'Text("\\(session.household.name)")',
+            'Text(#"\\#(session.household.name)"#)',
+            'let text = "a" + household.name + "b"',
+            'let text = """ + household.name + """',
+            'let plan: Household? = nil // "plan"',
+        ):
+            self.assertRegex(code(line), PRIVATE, line)
