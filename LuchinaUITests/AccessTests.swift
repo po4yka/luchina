@@ -220,14 +220,26 @@ final class InventoryFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["Replace plan"].exists)
     }
 
+    /// Do not read `isHittable` while a sheet or the keyboard moves. XCTest then fails, because the field has no valid point.
+    private func isSteady(_ element: XCUIElement) -> Bool {
+        var last = element.frame
+        for _ in 0 ..< 10 {
+            RunLoop.current.run(until: .now + 0.5)
+            guard element.exists else { return false }
+            let now = element.frame
+            if now == last, !now.isEmpty { return true }
+            last = now
+        }
+        return false
+    }
+
     private func enterMedicineField(_ value: String, in id: String) {
         let field = app.textFields[id].firstMatch
         // Scroll inside the form above the keyboard. A full swipe can skip a lazy row.
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.54))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
         for _ in 0 ..< 8 {
-            // The keyboard can still move and cover a field that is visible now.
-            if field.exists, field.isHittable, !field.wait(for: \.isHittable, toEqual: false, timeout: 1) { break }
+            if field.exists || field.waitForExistence(timeout: 1), isSteady(field), field.isHittable { break }
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
         XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
