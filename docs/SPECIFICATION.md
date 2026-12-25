@@ -48,6 +48,18 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 - **MED-04** — Show a reminder at zero or at a user-defined low quantity. Reuse the inclusive seven-day warning window. In Power outage mode, link to storage details for packages still present or of unknown quantity. Keep these checks usable without notification permission. Only send generic local alerts after opt-in.
 - **MED-05** — Keep records and images behind the plan lock. Include them in an explicitly exported encrypted backup. Accept older plans and version 3 backups. Reject damaged images and invalid records before replacement. Test offline operation, large text, cancellation and permission denial.
 
+## Family protocol in 0.5
+
+[The 0.5 work](ROADMAP.md#05--family-protocol) and LUC-016 apply. The exchange between phones starts in 0.6.
+
+- **FAM-01** — Keep members, pets, groups, trusted contacts and iPhones as records with stable IDs. Let each member have a role, language, time zone, phone and responsibilities. Leave unknown values empty. Keep the location choice off by default. Count only members who use the household supplies in the estimate.
+- **FAM-02** — Support a primary, an alternate and an out-of-town meeting point. Do not assign a purpose to an earlier point.
+- **FAM-03** — Repeat a contact time on selected weekdays in one agreed time zone. Two people who enter the same values must see the same moment, also across clock changes in either zone. Show the local time and its changes. Count missed contact rules from the end of the contact time. Never contact anyone automatically.
+- **FAM-04** — Distinguish safe, help, on the way, arrived, changed plan, loss of contact and unknown. Show author, creation, receipt, age, source and acknowledgement for each report. Change old good news to unknown after the selected time or a missed contact. Keep a request for help visible with its age. Never imply delivery.
+- **FAM-05** — Record a confirmation of one plan version. A change of the agreed plan needs a new confirmation. State that the record is local.
+- **FAM-06** — Create an A4 plan and a wallet card. Let the user select contacts, meeting points, times and local numbers and see the document before export or printing. Exclude supplies, medicines and reports. Support a document language that differs from the interface.
+- **FAM-07** — Open every earlier plan without loss. Keep text that the app cannot convert visible. Link rates and medicine owners only with a certain match. See [the conversion](ARCHITECTURE.md#family-fields-in-version-5).
+
 ## Seven core capabilities for 1.0
 
 | ID | Capability | Release behavior |

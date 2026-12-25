@@ -34,6 +34,6 @@ Use Review and reminders to enable local alerts. A balance at or below your thre
 
 ## Prototype limits
 
-This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical advice, a drug database, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
+This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical advice, a drug database, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
 
 See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.

@@ -2,7 +2,7 @@
 
 Luchina runs on one iPhone with iOS 27.3. SwiftUI owns the interface and navigation. Swift connects to iOS services and owns persistent state. Two pure Rust functions calculate supply coverage and interpret connectivity observations. The app has no server component.
 
-This document describes the 0.4 development build. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
+This document describes the 0.4 development build with the family protocol for 0.5. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
 
 ## Runtime boundaries
 
@@ -46,7 +46,9 @@ flowchart TD
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
 | [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the plan. |
-| [Household](../Luchina/Data/Household.swift) | Define the stored value types. Prepare input for the supply calculation. Format a saved check-in for display or an SMS. |
+| [Household](../Luchina/Data/Household.swift) | Define the stored value types and the current snapshot. Prepare input for the supply calculation. |
+| [Family](../Luchina/Data/Family.swift), [ContactWindow](../Luchina/Data/ContactWindow.swift) and [CheckIn](../Luchina/Data/CheckIn.swift) | Define members, devices, contact windows and reports. Derive the next contact, missed contacts and current states. |
+| [LegacyPlan](../Luchina/Data/LegacyPlan.swift) | Decode versions 1 to 4 and convert them. Do not change its fields. |
 | [Session and Vault](../Luchina/Data/Vault.swift) | Control access to the plan on the main actor. Authenticate, encrypt, load and save a snapshot. |
 | [Rust core](../Core/src/lib.rs) | Validate numeric inputs and return typed results. It receives no contact, location, message, user preference or encryption key. |
 
@@ -67,23 +69,40 @@ The interface locale controls labels. The optional format override changes displ
 
 ## Private data
 
-Only an unlocked session exposes the plan to Family, Supplies and Map. Now can show a private summary after unlock. The plan contains household fields, meeting points, local check-ins, private medicine records and the [inventory](../Luchina/Data/Inventory.swift). Stock records contain daily rates for physical resources, a household medicine estimate and an active cash balance. It can hold additional balances by currency and an optional international phone number. It stores stable status and category identifiers. Display strings are resolved when the user reads a record.
+Only an unlocked session exposes the plan to Family, Supplies and Map. Now can show a private summary after unlock. The plan contains members, pets, groups, trusted contacts, contact windows, meeting points, reports, device records, private medicine records and the [inventory](../Luchina/Data/Inventory.swift). Stock records contain daily rates for physical resources, a household medicine estimate and an active cash balance. It can hold additional balances by currency. It stores stable status and category identifiers. Display strings are resolved when the user reads a record.
 
 `Session.update` edits a copy. `Vault` encodes the full value as JSON, seals it with CryptoKit and writes one SwiftData row. The session publishes the copy only after the save succeeds. A failed save rolls the context back. A read error leaves the stored row intact. See [Security and privacy](SECURITY.md) for key access and recovery limits.
 
 ## Versioned local data
 
-The SwiftData row and Keychain identity remain unchanged. After authentication and decryption, the decoder accepts the flat 0.1 household or a version 2, 3 or 4 envelope with a plan. Convert each old physical stock into one batch in memory. Keep the expiry and review time. For versions 1 and 2 only, multiply each quantity and rate by 1000. Accept a distance of at most 0.00025 from the nearest integer, as in the old Rust input check. Divide that integer by 1000. This rule also applies to inactive cash balances. Reject values outside the original range. If a positive rate per person rounds to zero and the pet rate is positive, keep the balance and require a rate review before calculating coverage. New input and snapshots from version 3 onward must already use exact thousandths. Keep only the consumption rate in the category record. Versions 3 and 4 require inventory data. Version 4 also requires a medicine array. Earlier versions start with an empty cabinet. Reject unknown versions and malformed records. Do not change the original bytes on read. The next successful edit writes a version 4 envelope inside the sealed payload. Older builds cannot read the new format. Do not downgrade a device that holds the only copy.
+The SwiftData row and Keychain identity remain unchanged. After authentication and decryption, the decoder accepts the flat 0.1 household or a version 2 to 5 envelope with a plan. [LegacyHousehold](../Luchina/Data/LegacyPlan.swift) reads versions 1 to 4 with their original field names. Convert each old physical stock into one batch in memory. Keep the expiry and review time. For versions 1 and 2 only, multiply each quantity and rate by 1000. Accept a distance of at most 0.00025 from the nearest integer, as in the old Rust input check. Divide that integer by 1000. This rule also applies to inactive cash balances. Reject values outside the original range. If a positive rate per person rounds to zero and the pet rate is positive, keep the balance and require a rate review before calculating coverage. New input and snapshots from version 3 onward must already use exact thousandths. Keep only the consumption rate in the category record. Versions 3 and 4 require inventory data. Version 4 also requires a medicine array. Version 5 requires all family fields. Earlier versions start with an empty cabinet. Reject unknown versions and malformed records. Do not change the original bytes on read. The next successful edit writes a version 5 envelope inside the sealed payload. Older builds cannot read the new format. Do not downgrade a device that holds the only copy.
 
 - Old cash with no currency means GEL. New unspecified cash uses XXX. Selecting another balance moves the previous amount, rate and expiration into the other balances. Only the active balance enters the Rust calculation. No exchange rate is applied.
 - New expiration values store Gregorian year, month and day. Derive the local calendar day at evaluation and count the inclusive distance in calendar days. An old absolute timestamp has no original zone. Interpret it in the device zone at read until the next successful save. Ask users who moved time zones to check old labels.
-- A check-in remains an instant. Display home time in the chosen named zone. The contact window is still free text. The optional phone field accepts an explicit plus prefix, removes display separators and checks basic digit syntax. It cannot verify allocation or reachability.
+- A check-in remains an instant. Display home time in the chosen named zone. A phone number with a plus prefix must be a valid international number. A local number stays as typed. The international check accepts an explicit plus prefix, removes display separators and checks basic digit syntax. It cannot verify allocation or reachability.
+
+### Family fields in version 5
+
+Convert each earlier plan in memory. Do not guess a value.
+
+| Earlier field | Version 5 |
+| --- | --- |
+| Number of people and pets | One member or pet record without a name for each. All members use the household supplies. |
+| Contact and international phone | One trusted contact in another region with the original text as its name |
+| Contact window text | `windowNote`. Family shows the text until the user clears it. The app does not read a time from it. |
+| Wait time and next step | One missed contact rule. No rule if the step is empty and the wait is the old default of 6 hours. |
+| Meeting points | The same records. Their purpose is not set. |
+| Check-ins | Reports with the source `earlier`. The author, member and receipt stay empty. |
+| Individual rates | Rate *n* belongs to member *n* or pet *n* if both counts match and no review is pending. Otherwise `unlinked` keeps the old lists, the category needs a review and the rate form shows the old values. |
+| Medicine owner | The same text. The new members have no names, so the conversion creates no link. A link appears later only if exactly one member or pet has the same name. |
+
+The conversion creates random IDs. They become permanent with the first successful save. With one person, that member owns this iPhone. With more people the owner is not set, and the user selects it.
 
 ## Supply calculation
 
 Each batch stores a stable ID, an item with a group and unit, a storage place, an optional expiration day, a review time and an ordered movement history. The first movement is the receipt. Use and disposal cannot exceed the balance. The ledger uses integer thousandths to subtract quantities. Replenishment adds a batch. Review can update the label, place and date. A zero balance keeps its history.
 
-[Supplies](../Luchina/Features/StocksView.swift) collects a rate and a target. The Swift adapter maps water, food and energy to litres, servings and watt-hours. No batch means unknown. With pets, the common rate must specify a pet value, which may be zero. Individual rates use separate lists for people and pets until members have IDs in 0.5. A change in either count sets the optional `needsReview` flag on each saved set of individual rates. Persist this flag in the private snapshot. A missing flag in older version 3 records means no recorded change. Exclude the category if the flag is set or a count differs. Saving the rate form replaces that set of rates and clears its flag. Restoring an entire snapshot keeps its own flags. The adapter sends only numbers, resource types and inclusive remaining calendar days through UniFFI.
+[Supplies](../Luchina/Features/StocksView.swift) collects a rate and a target. The Swift adapter maps water, food and energy to litres, servings and watt-hours. No batch means unknown. With pets, the common rate must specify a pet value, which may be zero. Each individual rate refers to the ID of a member or a pet. Only members who use the household supplies count. A change in the set of these members or of the pets sets the optional `needsReview` flag on each saved set of individual rates. Persist this flag in the private snapshot. A missing flag in older version 3 records means no recorded change. Exclude the category if the flag is set or the IDs of the rates differ from the current people and pets. Saving the rate form replaces that set of rates and clears its flag. Restoring an entire snapshot keeps its own flags. The adapter sends only numbers, resource types and inclusive remaining calendar days through UniFFI.
 
 Rust accepts one estimate per base category. It calculates total daily use in thousandths. In order of earliest expiry, add each lot to the usable amount and cap the running sum at demand through that lot’s last day. Undated lots come last. Divide only the final amount to find whole days. The gap in thousandths is the positive difference between target demand and usable stock. Cash uses one balance. Medicine uses the household’s whole days. Other groups never change the minimum. Invalid or duplicate entries are unknown. The minimum requires all five valid estimates.
 
@@ -91,7 +110,7 @@ Rust accepts one estimate per base category. It calculates total daily use in th
 
 ## Medicine cabinet
 
-[Medicine](../Luchina/Data/Medicine.swift) stores a stable package ID, the original text, a separate confirmation for the generic name and optional label photos. The editor changes a draft. Only a successful session update publishes the record. A package code is opaque text. The owner is a label until the member model exists. A schedule is a user note. No cabinet field supplies a Rust input.
+[Medicine](../Luchina/Data/Medicine.swift) stores a stable package ID, the original text, a separate confirmation for the generic name and optional label photos. The editor changes a draft. Only a successful session update publishes the record. A package code is opaque text. The owner is a text label with an optional link to a member or a pet. The label follows the name of the linked record. It stays if the record is removed. A schedule is a user note. No cabinet field supplies a Rust input.
 
 [Label import](../Luchina/Features/MedicineImport.swift) accepts a camera image or one system picker selection. [Label recognition](../Luchina/Data/LabelRecognition.swift) normalizes the orientation, reduces the image and creates a new JPEG without copying source metadata. Vision reads codes and text locally. If it returns no code, Core Image also checks for a QR code. Each proposal needs an explicit destination and confirmation. Code proposals can populate only the code field. The user must opt in separately to retain the picture. Discard the other results on dismissal. Never query a product service.
 
@@ -99,7 +118,32 @@ Rust accepts one estimate per base category. It calculates total daily use in th
 
 A reminder for low stock repeats at 09:00 local time while any package is low. A power outage schedules a single check in one hour for packages with a positive or unknown balance. An existing pending check keeps its time. The next reconciliation after delivery can schedule another check if the mode still applies. Leaving outage mode cancels the check. The reminder body is the same generic review text for every category. This mechanism uses no background task. The schedule field never triggers a notification.
 
-The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer accepts up to 32 MiB of source data. The decoder checks the image format, dimensions and content. The plan and images share the encrypted snapshot. Before a write with cabinet records, check that the encoded snapshot plus backup framing fits in 16 MiB. The recovery reader accepts authenticated version 3 and 4 plans. Version 3 has an empty cabinet.
+The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer accepts up to 32 MiB of source data. The decoder checks the image format, dimensions and content. The plan and images share the encrypted snapshot. Before each write, check that the encoded snapshot plus backup framing fits in 16 MiB. The recovery reader accepts authenticated version 3 to 5 plans. Version 3 has an empty cabinet.
+
+## Family protocol
+
+[Family.swift](../Luchina/Data/Family.swift) holds the identities for the exchange in 0.6. No key, invitation or transport exists now. An ID identifies a record. It does not prove who made the record.
+
+| Record | Identity and ownership |
+| --- | --- |
+| Member | A random UUID. It never changes and a new person never receives it. The name, role, language, time zone, phone and responsibilities can change. `sharesLocation` is off by default and nothing reads it. |
+| Pet | A random UUID with an optional caregiver |
+| Group | A random UUID and a list of member IDs. A member can belong to several groups. |
+| Device | A random UUID for one installation and an optional owner. A member can own several devices. `thisDevice` selects the record of this iPhone. |
+| Report | A random UUID, the member it describes, its author, the recording device, the source, creation and receipt. A report never changes. The app only adds acknowledgements. |
+| Plan revision | A random UUID, a number and a date. A confirmation refers to this UUID. |
+
+Removing a member clears each link to that member. Reports keep the old ID, and Family lists them under a former member. A restored plan always gets a new device ID, because a backup can be older than events from its device. If the current iPhone is in the backup, the new record keeps its owner and the old record gets a `replaced` date and the ID of its successor. The successor lets a second restore of the same backup find this iPhone. Otherwise the user selects the owner. The exchange must use the device ID for its counters and must not reuse a replaced ID.
+
+A contact window stores a clock time, weekdays and one agreed IANA time zone. `next` uses the Gregorian calendar in that zone. The device zone and calendar do not change the result, so two phones with the same values get the same instant. A clock time that a clock change skips moves to the end of the gap. A repeated clock time uses its first occurrence. A list for each other member zone shows the local time and its changes for one year. The two phones must have the same time zone data. An unknown zone stays readable, but it gives no time.
+
+For each member, take the first window that starts after the last report from that member. The window is missed when it ends without a newer report. A report during the window counts. Rules count hours from the end of the first missed window. The app only shows the step. A change of the schedule starts a new count. The window records when a person joins it later, and that person is not late for earlier times. The app shows no missed contact until the user selects who uses this iPhone, because the missing person could be the user.
+
+A report is current for the selected number of hours, 6 by default, and only until a missed window. After that, the state is Unknown and the last report shows its age. A request for help and a loss of contact stay visible with their age. The app never sets a loss of contact itself. For order and age, use the earlier of the creation and the receipt. Thus a wrong clock cannot make a report newer than its receipt. A creation time more than 5 minutes in the future is not current. Reports without a receipt time keep the order in which this iPhone saved them. Lists and details mark each report that does not describe the current state as an earlier report.
+
+`Session.update` makes a new plan revision when members, pets, groups, contacts, points, windows, rules or the city change. Reports, supplies and device records do not change it. An earlier confirmation then shows its old version number.
+
+[PaperPlan](../Luchina/Features/Family/PaperPlan.swift) builds an A4 document or cards of 85.6 × 54 mm on an A4 sheet. Only the values that the user selected reach the text. Long content continues on more cards and pages. The PDF stays in memory. The preview shows the same bytes that the user prints or shares.
 
 ## Reminders and recovery
 
@@ -113,7 +157,7 @@ The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer
 
 The Rust arguments `local` and `foreign` refer to the first and second observations. The host names do not establish server location. Each observation can be true, false or unknown. `diagnose` uses the user's report about calls only when both probes fail. If any required evidence is missing, the result is inconclusive.
 
-[Family](../Luchina/Features/FamilyView.swift) prepares text from the local check-in and presents the system message composer. The user controls the recipient and sending. The app has no incoming message channel.
+[Family](../Luchina/Features/Family/FamilyView.swift) prepares text from my own report and presents the system message composer. The user controls the recipient and sending. The app has no incoming message channel.
 
 ## Tools
 
@@ -129,7 +173,7 @@ A screen that uses the light applies `managesLight`. It turns the light off when
 
 ## Planned boundaries
 
-These interfaces describe work after the 0.4 foundation. No remote package loader, family exchange or backup service exists in this build.
+These interfaces describe work after the 0.5 family protocol. No remote package loader, family exchange or backup service exists in this build.
 
 | Boundary | Design rule |
 | --- | --- |
@@ -140,6 +184,8 @@ These interfaces describe work after the 0.4 foundation. No remote package loade
 | Content packages | Require a signed manifest and supported schema before loading external content. Track IDs, region, language, license, review, size, dependencies and revocation. Download in verified chunks, stage changes, block unauthorized rollback and keep a known good copy until activation succeeds. |
 
 ### Family identity and events
+
+[Family protocol](#family-protocol) describes the records that exist now. The rules below apply to the exchange in 0.6.
 
 A member has a stable ID independent of a display name, contact or country. A member may own several enrolled devices. Group membership grants explicit access to selected records. A person controls location sharing. Revoke a device for future exchange and explain the limits for copies already received. Use reviewed platform and library mechanisms.
 
