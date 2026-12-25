@@ -1,6 +1,13 @@
 import SwiftUI
 
 extension Category {
+    func stockEntryHint(_ app: AppLocale) -> String {
+        if self == .medicine {
+            return app.text("The estimate includes the expiration date. Enter whole days. Update the estimate manually after use.")
+        }
+        return app.text("The estimate includes the expiration date. Enter up to three decimal places. Update quantities manually after use.")
+    }
+
     var color: Color {
         switch self {
         case .water: .blue
@@ -37,8 +44,11 @@ struct StocksView: View {
                             if let group = missingBatch(kind) { adding = group }
                             else { selected = kind }
                         } label: {
-                            DetailLabel(title: kind.title(app), detail: detail(kind, report, time.date),
-                                        symbol: kind.icon, color: kind.color)
+                            let warning = expiryWarning(kind, at: time.date)
+                            DetailLabel(title: [kind.title(app), warning].compactMap { $0 }.joined(separator: " · "),
+                                        detail: detail(kind, report, time.date),
+                                        symbol: warning == nil ? kind.icon : "exclamationmark.triangle.fill",
+                                        color: warning == nil ? kind.color : .red)
                         }
                         .buttonStyle(.plain)
                         .accessibilityHint(missingBatch(kind) == nil ? app.text("Edit quantity or daily use") : app.text("Add batch"))
@@ -76,13 +86,20 @@ struct StocksView: View {
         return StockGroup(rawValue: kind.rawValue)
     }
 
+    private func expiryWarning(_ kind: Category, at date: Date) -> String? {
+        if plan.stocks[kind]?.expires?.inclusiveDays(from: date) == 0 { return app.text("Expired") }
+        let count = plan.inventory.batches.count {
+            $0.item.group.category == kind && $0.amount > 0 && $0.expires?.inclusiveDays(from: date) == 0
+        }
+        return count > 0 ? app.text("Expired") + " · " + String(count) : nil
+    }
+
     private func detail(_ kind: Category, _ report: Readiness, _ date: Date) -> String {
         guard let entry = plan.stocks[kind] else { return app.text("Not set") }
         guard let value = report.known.first(where: { $0.resource == kind.resource }) else {
             return plan.hasBatches(kind) ? app.text("Check daily use") : app.text("Add batch")
         }
         var parts = [app.days(Int(value.days))]
-        if entry.expires?.inclusiveDays(from: date) == 0 { parts.append(app.text("Expired")) }
         if value.shortfallMilli > 0 {
             let gap = app.quantity(Double(value.shortfallMilli) / 1000)
             parts.append(app.text("Shortfall") + " " + gap + " " + kind.unit(app, existing: entry))
@@ -292,7 +309,7 @@ private struct StockEditor: View {
                 Toggle(app.text("Has an expiration date"), isOn: $dated)
                 if dated { DatePicker(app.text("Expiration date"), selection: $expiry, displayedComponents: .date) }
             } footer: {
-                Text(app.text("The estimate includes the expiration date. Enter up to three decimal places. Update quantities manually after use."))
+                Text(kind.stockEntryHint(app))
             }
         }.onAppear {
             if !loaded { load(plan.stocks[kind]); loaded = true }

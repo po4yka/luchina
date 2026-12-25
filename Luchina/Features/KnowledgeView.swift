@@ -109,7 +109,7 @@ struct EmergencyCall: View {
     }
 }
 
-private struct GuideView: View {
+struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     let guide: Guide
@@ -118,6 +118,22 @@ private struct GuideView: View {
     @AccessibilityFocusState private var reading: Bool
 
     var body: some View {
+        VStack(spacing: 0) {
+            instructions
+            stepControls
+        }
+        .id(step)
+        .background(Color(uiColor: .systemGroupedBackground))
+        .navigationTitle(app.text("Step \(step + 1) of \(guide.steps.count)"))
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: step) {
+            speaker.stopSpeaking(at: .immediate)
+            reading = true
+        }
+        .onDisappear { speaker.stopSpeaking(at: .immediate) }
+    }
+
+    private var instructions: some View {
         List {
             EmergencyCall()
             Section {
@@ -151,30 +167,23 @@ private struct GuideView: View {
                 }
             }
         }
-        .id(step)
-        .navigationTitle(app.text("Step \(step + 1) of \(guide.steps.count)"))
-        .navigationBarTitleDisplayMode(.inline)
-        .safeAreaBar(edge: .bottom) {
-            GlassEffectContainer {
-                HStack {
-                    if step > 0 {
-                        Button(app.text("Back"), systemImage: "chevron.backward") { step -= 1 }
-                            .labelStyle(.iconOnly).buttonStyle(.glass)
-                            .accessibilityLabel(app.text("Previous step"))
-                    }
-                    Spacer()
-                    Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                        if step == guide.steps.count - 1 { dismiss() } else { step += 1 }
-                    }.buttonStyle(.glassProminent)
+    }
+
+    private var stepControls: some View {
+        GlassEffectContainer {
+            HStack {
+                if step > 0 {
+                    Button(app.text("Back"), systemImage: "chevron.backward") { step -= 1 }
+                        .labelStyle(.iconOnly).buttonStyle(.glass)
+                        .accessibilityLabel(app.text("Previous step"))
                 }
+                Spacer()
+                Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
+                    if step == guide.steps.count - 1 { dismiss() } else { step += 1 }
+                }.buttonStyle(.glassProminent)
             }
-            .controlSize(.large)
-            .padding(.horizontal).padding(.vertical, 8)
         }
-        .onChange(of: step) {
-            speaker.stopSpeaking(at: .immediate)
-            reading = true
-        }
-        .onDisappear { speaker.stopSpeaking(at: .immediate) }
+        .controlSize(.large)
+        .padding(.horizontal).padding(.vertical, 8)
     }
 }
