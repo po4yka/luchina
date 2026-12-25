@@ -1,0 +1,161 @@
+import CoreTransferable
+import PDFKit
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// Holds the PDF in memory. The app writes no copy to disk.
+private struct PaperFile: Transferable {
+    let data: Data
+
+    static var transferRepresentation: some TransferRepresentation {
+        DataRepresentation(exportedContentType: .pdf) { $0.data }.suggestedFileName("Luchina.pdf")
+    }
+}
+
+struct PaperView: View {
+    @Environment(\.appLocale) private var app
+    let plan: Household
+    @State private var format = PaperFormat.a4
+    @State private var selection: PaperSelection
+    @State private var preview = false
+
+    init(plan: Household, app: AppLocale) {
+        self.plan = plan
+        _selection = State(initialValue: PaperSelection(plan, app: app))
+    }
+
+    var body: some View {
+        Form {
+            Section {
+                Picker(app.text("Format", table: "Family"), selection: $format) {
+                    ForEach(PaperFormat.allCases, id: \.self) { Text($0.title(app)).tag($0) }
+                }.accessibilityIdentifier("paper.format")
+                Picker(app.text("Language"), selection: $selection.language) {
+                    ForEach(AppLanguage.allCases, id: \.self) { Text($0.nativeName).tag($0) }
+                }
+            }
+            Section(app.text("Local numbers", table: "Family")) {
+                ForEach(Array(Set([app.region, app.homeRegion])).sorted(), id: \.self) { code in
+                    toggle(app.regionName(code), code, \.regions)
+                }
+            }
+            Section(app.text("Household members")) {
+                ForEach(plan.members) { toggle(plan.name(of: $0.id, app), $0.id, \.members) }
+            }
+            if !plan.contacts.isEmpty {
+                Section(app.text("Trusted contacts", table: "Family")) {
+                    ForEach(plan.contacts) { toggle($0.name.isEmpty ? $0.phone : $0.name, $0.id, \.contacts) }
+                }
+            }
+            if !plan.points.isEmpty {
+                Section(app.text("Meeting points")) {
+                    ForEach(plan.points) { toggle($0.name, $0.id, \.points) }
+                    Toggle(app.text("Coordinates in degrees"), isOn: $selection.coordinates)
+                }
+            }
+            if !plan.windows.isEmpty {
+                Section(app.text("Contact times", table: "Family")) {
+                    ForEach(plan.windows) { window in
+                        toggle([app.clock(window), window.name].filter { !$0.isEmpty }.joined(separator: " · "), window.id, \.windows)
+                    }
+                }
+            }
+            Section {
+                Toggle(app.text("If there is no news"), isOn: $selection.rules)
+                Toggle(app.text("Responsibilities", table: "Family"), isOn: $selection.duties)
+            } footer: {
+                Text(app.text("The PDF is not encrypted. Anyone who gets the file or the paper can read it.", table: "Family"))
+            }
+            Section {
+                Button(app.text("Preview", table: "Family"), systemImage: "doc.text.magnifyingglass") { preview = true }
+                    .accessibilityIdentifier("paper.preview")
+            }
+        }
+        .navigationTitle(app.text("Print or share PDF", table: "Family"))
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(isPresented: $preview) {
+            PaperPreview(data: PaperPlan(plan: plan, selection: selection, format: format, app: app).pdf())
+        }
+    }
+
+    private func toggle<ID: Hashable>(_ title: String, _ id: ID, _ path: WritableKeyPath<PaperSelection, Set<ID>>) -> some View {
+        Toggle(title, isOn: Binding(
+            get: { selection[keyPath: path].contains(id) },
+            set: { on in
+                if on { selection[keyPath: path].insert(id) } else { selection[keyPath: path].remove(id) }
+            }
+        ))
+    }
+}
+
+private struct PaperPreview: View {
+    @Environment(\.appLocale) private var app
+    @State var data: Data
+    @State private var failed = false
+
+    var body: some View {
+        PDFPage(data: data)
+            .ignoresSafeArea(edges: .bottom)
+            .navigationTitle(app.text("Preview", table: "Family"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
+                ToolbarItemGroup(placement: .bottomBar) {
+                    Button(app.text("Print", table: "Family"), systemImage: "printer") { printPaper() }
+                        .accessibilityIdentifier("paper.print")
+                    Spacer()
+                    ShareLink(item: PaperFile(data: data), preview: SharePreview(app.text("Family plan"))) {
+                        Label(app.text("Share", table: "Family"), systemImage: "square.and.arrow.up")
+                    }.accessibilityIdentifier("paper.share")
+                }
+            }
+            // The tab bar covers the bottom toolbar.
+            .toolbarVisibility(.hidden, for: .tabBar)
+            .alert(app.text("Printing is not available.", table: "Family"), isPresented: $failed) { Button(app.text("OK")) {} }
+    }
+
+    private func printPaper() {
+        guard UIPrintInteractionController.isPrintingAvailable, UIPrintInteractionController.canPrint(data) else {
+            failed = true
+            return
+        }
+        let controller = UIPrintInteractionController.shared
+        let info = UIPrintInfo.printInfo()
+        // The job name can appear on a shared printer.
+        info.jobName = "Luchina"
+        info.outputType = .general
+        controller.printInfo = info
+        controller.printingItem = data
+        controller.present(animated: true) { controller, _, _ in controller.printingItem = nil }
+    }
+}
+
+/// The system presents these panels outside the SwiftUI tree, so a lock does not remove them.
+@MainActor func closePaperPanels() {
+    UIPrintInteractionController.shared.dismiss(animated: false)
+    for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+        for window in scene.windows {
+            var top = window.rootViewController
+            while let next = top?.presentedViewController {
+                // This also removes each panel that the share sheet opened, for example a message.
+                if next is UIActivityViewController { top?.dismiss(animated: false); break }
+                top = next
+            }
+        }
+    }
+}
+
+private struct PDFPage: UIViewRepresentable {
+    let data: Data
+
+    func makeUIView(context _: Context) -> PDFView {
+        let view = PDFView()
+        view.autoScales = true
+        view.document = PDFDocument(data: data)
+        view.accessibilityIdentifier = "paper.page"
+        return view
+    }
+
+    func updateUIView(_: PDFView, context _: Context) {}
+}

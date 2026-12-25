@@ -137,6 +137,7 @@ private struct MainTabs: View {
     }
 
     private func lock() {
+        closePaperPanels()
         session.lock()
         generation += 1
         tab = .now
