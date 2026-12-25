@@ -18,7 +18,7 @@ All regions have the same planning tools and general guides. The current country
 - [Interface design](DESIGN.md) defines the native iPhone controls and accessibility rules.
 - [Languages and regions](docs/LOCALIZATION.md) lists the regional sources and the steps to add support.
 - [Security and privacy](docs/SECURITY.md) explains the storage and disclosure risks.
-- [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and the project license.
+- [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and explains the choice of license.
 - [Verification](docs/TESTING.md) separates automated checks from simulator and device checks.
 
 ## Build on a Mac with Apple silicon
@@ -71,3 +71,13 @@ Language, format, home and current countries, travel favorites and home zone are
 **Keep a separate copy of your family plan.** The first successful save in 0.4 writes a new snapshot format. To save a copy, open Supplies → Backup and restore. Keep the recovery key separate from the exported file. The encrypted file contains the cabinet and selected photos. It has a 16 MiB limit. Restore replaces the entire private plan after confirmation. A 0.3 backup has no cabinet. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover a lost key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
 The prototype does not yet support signed synchronization, QR or Bluetooth transfers, printing, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards are not included. Storage and data exchange have not undergone an external audit.
+
+## License
+
+Copyright (C) 2026 Nikita Pochaev
+
+Luchina is free software. You can redistribute it and modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License or, at your option, any later version. Luchina is distributed without any warranty, including the implied warranties of merchantability and fitness for a particular purpose. See the [full license](LICENSE).
+
+**Additional permission under section 7 of the GNU GPL version 3** — You may convey Luchina, or a work based on it, in object code form through the Apple App Store or TestFlight under the terms that Apple requires for that distribution, even if those terms conflict with the license. You must meet all other conditions of the license. In particular, make the complete Corresponding Source available to every recipient under the license without the Apple terms. This permission covers only the parts of Luchina whose copyright holders grant it. It does not cover third-party libraries or content.
+
+Libraries, imported project skills and content from other authors keep their own licenses. Revisions published before this change remain available under the MIT License.

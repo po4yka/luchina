@@ -9,7 +9,7 @@ This page selects libraries for the [roadmap](ROADMAP.md). The versions and lice
 | Map display | [MapLibre Native](https://github.com/maplibre/maplibre-native) 7.1.0 | BSD-2-Clause | LUC-067, 068 | Opens a local PMTiles file. Its own offline packs do not work with PMTiles, so LUC-066 must manage the files. |
 | Map style and data | [Protomaps basemaps](https://github.com/protomaps/basemaps), [PMTiles](https://github.com/protomaps/PMTiles) | Code BSD-3-Clause, OpenStreetMap data ODbL | LUC-067, 068 | Cut country and city packages on a Mac. Show the OpenStreetMap attribution. |
 | Routes | [valhalla-mobile](https://github.com/Rallista/valhalla-mobile) 0.6.6 | MIT, Valhalla MIT | LUC-069 | Calculates walking and driving routes from local tiles. The version is below 1.0, so expect interface changes. |
-| Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the Kiwix catalog files and the search index inside them. Requires the [license change](#project-license). |
+| Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the Kiwix catalog files and the search index inside them. Requires the [project license](#project-license) to be GPL-3.0-or-later. |
 | Books in EPUB format | [Readium](https://github.com/readium/swift-toolkit) 3.11.1 | BSD-3-Clause | LUC-073 | Add it only if the catalog contains EPUB books. |
 | Search in guides and places | [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 | MIT | LUC-068, 075 | Runs in the Rust core. See the [language gaps](#language-gaps). |
 | Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
@@ -61,13 +61,14 @@ The [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) 2.0 library 
 
 ## Project license
 
-The project will change from MIT to GPL-3.0-or-later with an additional permission for App Store distribution. Make this change before the first GPL library enters the app. All selected libraries can be combined with GPL-3.0.
+The project uses GPL-3.0-or-later with an [additional permission for App Store distribution](../README.md#license). It replaced MIT on 25 December 2026. All selected libraries can be combined with GPL-3.0.
 
-- **Reason** — CoreKiwix is the only selected library that needs this change. It gives access to the Kiwix catalog and its search without a separate server or index.
+- **Reason** — CoreKiwix is the only selected library that needs this license. It gives access to the Kiwix catalog and its search without a separate server or index.
 - **Effect** — Anyone who receives the app can get its source code, change it and distribute it under the same license. A closed version with these libraries is not possible. Selling the app is allowed.
 - **Earlier versions** — Published revisions remain available under MIT.
-- **Other authors** — Skills and libraries keep their own licenses. The additional permission covers only Luchina code.
+- **Other authors** — Imported skills and libraries keep their own licenses. The additional permission covers only Luchina code.
 - **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed.
+- **Before release** — Add a screen with the license, library notices and a link to the source code of the installed version. Ask a lawyer to check the wording of the additional permission.
 - **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use. The HYG 4.4 star catalog uses CC BY-SA 4.0 and needs attribution.
 
 ## Checks and gaps

@@ -1,7 +1,7 @@
 ---
 name: readiness-domain
 description: Use when changing supply units, people or pet consumption, expiry dates, medicine estimates, missing categories or the household minimum in Luchina.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Check days of supply

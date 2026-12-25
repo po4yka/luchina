@@ -1,7 +1,7 @@
 ---
 name: ios-build-test
 description: Use when building Luchina, selecting an iOS test destination, or diagnosing failed XcodeGen, UniFFI, simulator or Swift Testing runs.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Build and test Luchina

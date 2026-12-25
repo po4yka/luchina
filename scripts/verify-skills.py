@@ -52,7 +52,7 @@ def check_source(name, entry):
     if not isinstance(version, str) or not VERSION.fullmatch(version):
         raise ValueError("expected a major.minor.patch version")
     if source == {"type": "local", "author": "po4yka"}:
-        license_id = "MIT"
+        license_id = "GPL-3.0-or-later"
     else:
         repo = source["repository"]
         if (

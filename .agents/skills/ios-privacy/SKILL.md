@@ -1,7 +1,7 @@
 ---
 name: ios-privacy
 description: Use when reviewing what Luchina exposes in the app switcher, logs, permissions, network requests, speech, messages or screenshots. Use secure-local-storage for persistence and keys.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Review data that leaves the screen

@@ -222,7 +222,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 
 | Version | Work and decision |
 | --- | --- |
-| 1.1 | Add ZIM, PDF, EPUB, bookmarks, language-specific full-text indexes and source labels. Change the [project license](DEPENDENCIES.md#project-license) before adding the ZIM reader. |
+| 1.1 | Add ZIM, PDF, EPUB, bookmarks, language-specific full-text indexes and source labels. Use the readers in [Dependencies](DEPENDENCIES.md). |
 | 1.2 | Evaluate local speech, semantic search, reranking and grounded answers. Admit each language only after its own quality and hardware checks. |
 | 1.3 | Test a 5 GB Wi-Fi Aware transfer with interruption and resume. Add file and USB-C exchange, signed bulletins, temporary local sharing and an optional relay. |
 | 1.4 | Evaluate Apple Watch, nearby finding with consent, NFC equipment tags, camera features and sensor features outside LUC-045 through LUC-055. |

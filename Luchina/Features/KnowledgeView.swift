@@ -159,11 +159,11 @@ struct GuideView: View {
                         Link(app.text("Source · \(app.regionName(app.region)) (online)"), destination: source)
                             .frame(minHeight: 44)
                         if let date = RegionalCatalog.bundled?.checked {
-                            Text(app.text("Checked on \(date). Luchina summary · MIT."))
+                            Text(app.text("Checked on \(date). Luchina summary · GPL-3.0-or-later."))
                         }
                     }
                 } else {
-                    Text(app.text("Luchina guide · MIT · 2026-12-25"))
+                    Text(app.text("Luchina guide · GPL-3.0-or-later · 2026-12-25"))
                 }
             }
         }

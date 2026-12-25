@@ -25,15 +25,15 @@ These files support development. They do not belong in the application target.
 
 | Skill | Version | Source | Task |
 | --- | --- | --- | --- |
-| `ios-build-test` | 1.0.0 | Luchina | [Build the app and run selected tests](../.agents/skills/ios-build-test/SKILL.md) |
-| `ios-accessibility` | 1.0.0 | Luchina | [Check VoiceOver and accessible controls](../.agents/skills/ios-accessibility/SKILL.md) |
-| `ios-privacy` | 1.0.0 | Luchina | [Check what leaves the screen or device](../.agents/skills/ios-privacy/SKILL.md) |
-| `ios-ui-stress-test` | 1.0.0 | Luchina | [Stress layout, inputs and state transitions](../.agents/skills/ios-ui-stress-test/SKILL.md) |
-| `offline-first` | 1.0.0 | Luchina | [Check offline access and manual network probes](../.agents/skills/offline-first/SKILL.md) |
-| `emergency-ux` | 1.0.0 | Luchina | [Exercise the urgent path while locked](../.agents/skills/emergency-ux/SKILL.md) |
-| `safety-critical-content` | 1.1.0 | Luchina | [Verify the sources and wording of safety instructions](../.agents/skills/safety-critical-content/SKILL.md) |
-| `secure-local-storage` | 1.0.0 | Luchina | [Review encrypted storage and recovery](../.agents/skills/secure-local-storage/SKILL.md) |
-| `readiness-domain` | 1.0.0 | Luchina | [Check units, expiry and coverage calculations](../.agents/skills/readiness-domain/SKILL.md) |
+| `ios-build-test` | 1.0.1 | Luchina | [Build the app and run selected tests](../.agents/skills/ios-build-test/SKILL.md) |
+| `ios-accessibility` | 1.0.1 | Luchina | [Check VoiceOver and accessible controls](../.agents/skills/ios-accessibility/SKILL.md) |
+| `ios-privacy` | 1.0.1 | Luchina | [Check what leaves the screen or device](../.agents/skills/ios-privacy/SKILL.md) |
+| `ios-ui-stress-test` | 1.0.1 | Luchina | [Stress layout, inputs and state transitions](../.agents/skills/ios-ui-stress-test/SKILL.md) |
+| `offline-first` | 1.0.1 | Luchina | [Check offline access and manual network probes](../.agents/skills/offline-first/SKILL.md) |
+| `emergency-ux` | 1.0.1 | Luchina | [Exercise the urgent path while locked](../.agents/skills/emergency-ux/SKILL.md) |
+| `safety-critical-content` | 1.1.1 | Luchina | [Verify the sources and wording of safety instructions](../.agents/skills/safety-critical-content/SKILL.md) |
+| `secure-local-storage` | 1.0.1 | Luchina | [Review encrypted storage and recovery](../.agents/skills/secure-local-storage/SKILL.md) |
+| `readiness-domain` | 1.0.1 | Luchina | [Check units, expiry and coverage calculations](../.agents/skills/readiness-domain/SKILL.md) |
 
 ## Rust, Cargo and UniFFI
 
@@ -76,7 +76,7 @@ These files support development. They do not belong in the application target.
 
 ## Sources and local changes
 
-The nine Luchina workflows use the [project MIT license](../LICENSE).
+The nine Luchina workflows use the [project license](DEPENDENCIES.md#project-license), GPL-3.0-or-later.
 The Rust selection uses the [BSD-3-Clause license](../.agents/rust-skills.LICENSE).
 Keep the Rust selection on one upstream revision.
 

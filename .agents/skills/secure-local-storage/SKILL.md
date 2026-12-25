@@ -1,7 +1,7 @@
 ---
 name: secure-local-storage
 description: Use when changing Vault, encrypted SwiftData snapshots, Keychain access, session locking, migration or recovery from failed reads and writes. Use ios-privacy for data leaving the app.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Preserve the local plan

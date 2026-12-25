@@ -1,7 +1,7 @@
 ---
 name: offline-first
 description: Use when changing startup, offline cards, meeting points, manual connectivity checks or network diagnosis. Use readiness-domain for supply estimates.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Verify offline behavior

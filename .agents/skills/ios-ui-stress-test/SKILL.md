@@ -1,7 +1,7 @@
 ---
 name: ios-ui-stress-test
 description: Use when reproducing clipped Russian text, stale sheets, duplicate actions, keyboard problems or rapid lifecycle changes in Luchina. Use ios-accessibility for assistive technologies.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Exercise an iPhone flow under stress

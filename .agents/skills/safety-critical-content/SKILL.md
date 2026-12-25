@@ -1,7 +1,7 @@
 ---
 name: safety-critical-content
 description: Use when writing, translating or reviewing emergency cards, regional phone references, medical wording or connectivity warnings in Luchina.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Review an instruction before release

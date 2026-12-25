@@ -1,7 +1,7 @@
 ---
 name: emergency-ux
 description: Use when changing the urgent action, locked emergency flow, card navigation, speech controls or family check-in flow. Use safety-critical-content for factual instructions.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Check the urgent path

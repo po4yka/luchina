@@ -1,7 +1,7 @@
 ---
 name: ios-accessibility
 description: Use when checking VoiceOver, Dynamic Type, contrast, motion or accessible controls in a Luchina screen. Use ios-ui-stress-test for rapid interactions and state changes.
-license: MIT
+license: GPL-3.0-or-later
 ---
 
 # Check accessible use
