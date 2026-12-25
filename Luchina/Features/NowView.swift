@@ -92,6 +92,25 @@ struct NowView: View {
                 Text(session.error.map(app.text) ?? app.text("Only this iPhone shows your status. You can send an SMS from Family."))
             }
 
+            if let plan = session.household, mode == .normal {
+                Section {
+                    TimelineView(.everyMinute) { tick in
+                        let report = plan.report(at: tick.date)
+                        let review = plan.reviewCategories(at: tick.date).count + plan.inventory.batches.filter {
+                            $0.attention(at: tick.date, interval: plan.inventory.reviewDays, app: app) != nil
+                        }.count
+                        VStack(alignment: .leading, spacing: 10) {
+                            SupplySummary(report: report, target: plan.inventory.target)
+                            if review > 0 {
+                                Label(app.text("Needs attention") + " · " + String(review), systemImage: "exclamationmark.triangle")
+                            }
+                            if !plan.inventory.shopping(report).isEmpty {
+                                NavigationLink(app.text("Shopping list")) { ShoppingView() }
+                            }
+                        }
+                    }
+                }
+            }
             Section(app.text("Overview")) {
                 NavigationLink {
                     NetworkView()

@@ -4,8 +4,9 @@ import SwiftUI
 import Testing
 
 @Test func `language and region round trip independently`() {
-    #expect(AppLanguage.suggested(from: ["fr-FR", "ru-KZ"]) == .russian)
-    #expect(AppLanguage.suggested(from: ["ka-GE"]) == .english)
+    #expect(AppLanguage.suggested(from: ["fr-FR", "ru-KZ"]) == .french)
+    #expect(AppLanguage.suggested(from: ["ka-GE"]) == .georgian)
+    #expect(AppLanguage.suggested(from: ["ja-JP"]) == .english)
     for id in ["en-GE", "ru-US", "ru-RU", "en-001", "en-FR"] {
         #expect(AppLocale(identifier: id)?.identifier == id)
     }
@@ -40,9 +41,9 @@ import Testing
         #expect(georgia.resources.contacts.first?.number == "112")
         #expect(georgia.resources.firstHost == "www.tsu.ge")
         #expect(Guide.catalog(georgia).first?.source?.host == "112.gov.ge")
-        #expect(Guide.catalog(georgia).first?.steps.first?.contains(language == .english ? "Georgia" : "Грузии") == true)
+        #expect(Guide.catalog(georgia).first?.steps.first?.contains(georgia.guides.language == .english ? "Georgia" : "Грузии") == true)
         let russia = AppLocale(language: language, region: "RU")
-        #expect(Guide.catalog(russia).first?.steps.first?.contains(language == .english ? "Russia" : "России") == true)
+        #expect(Guide.catalog(russia).first?.steps.first?.contains(russia.guides.language == .english ? "Russia" : "России") == true)
         #expect(russia.resources.contacts.first?.number == "112")
         #expect(russia.resources.firstHost == "www.msu.ru")
     }

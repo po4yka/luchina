@@ -2,7 +2,7 @@
 
 Luchina runs on one iPhone with iOS 27.3. SwiftUI owns the interface and navigation. Swift connects to iOS services and owns persistent state. Two pure Rust functions calculate supply coverage and interpret connectivity observations. The app has no server component.
 
-This document describes the 0.2 development build. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
+This document describes the 0.3 development build. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
 
 ## Runtime boundaries
 
@@ -20,6 +20,11 @@ flowchart TD
     Vault --> Auth[LocalAuthentication and Keychain]
     Vault --> Store[(SwiftData encrypted payload)]
     Session --> Plan[Household]
+    Plan --> Inventory[Inventory and movement history]
+    Inventory -->|Generic message and time| Local[Local notifications]
+    Plan -->|Explicit export| Backup[PlanBackup]
+    Backup --> Files[Encrypted file]
+    Files -->|Verify then confirm| Session
     Plan -->|Supply values| Bridge[UniFFI]
     Public -->|Network observations| Bridge
     Bridge --> Core[Rust readiness and diagnose]
@@ -47,21 +52,21 @@ flowchart TD
 
 ## Regional resolution
 
-The [country table](../Luchina/Resources/Regions.json) contains a schema version, a common review date, a country-to-profile map and a profile dictionary. Version 1 maps 27 explicit codes to a common EU profile, twelve to individual profiles and 001 to the general profile. A country outside the map resolves to general resources. A missing or invalid catalog falls back to the two general guides without call targets. The bundle is the only accepted distribution channel in 0.2.
+The [country table](../Luchina/Resources/Regions.json) contains a schema version, a common review date, a country-to-profile map and a profile dictionary. Version 1 maps 27 explicit codes to a common EU profile, twelve to individual profiles and 001 to the general profile. A country outside the map resolves to general resources. A missing or invalid catalog falls back to the two general guides without call targets. The bundle is the only accepted distribution channel in 0.3.
 
 Each regional profile lists ordered service and number pairs, the source URL, steps per guide language and an optional first probe host. Store dial strings as text. Keep separate numbers for mobile and landline instructions. The view constructs call links only from validated mobile entries. The app has no automatic dialing path. See the [source register](COUNTRY_SUPPORT.md).
 
-The interface locale controls labels. The optional format override changes displayed dates and quantities. The guide override controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
+The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share one catalog. Only English and Russian are eligible for guides. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
 
 ## Private data
 
-Only an unlocked session exposes the plan to Family, Supplies and Map. Now can show a private summary after unlock. The plan contains household fields, meeting points, local check-ins and one active stock entry per category. It can hold additional balances by currency and an optional international phone number. It stores stable status and category identifiers. Display strings are resolved when the user reads a record.
+Only an unlocked session exposes the plan to Family, Supplies and Map. Now can show a private summary after unlock. The plan contains household fields, meeting points, local check-ins and the [inventory](../Luchina/Data/Inventory.swift). Stock records contain daily rates for physical resources, a household medicine estimate and an active cash balance. It can hold additional balances by currency and an optional international phone number. It stores stable status and category identifiers. Display strings are resolved when the user reads a record.
 
 `Session.update` edits a copy. `Vault` encodes the full value as JSON, seals it with CryptoKit and writes one SwiftData row. The session publishes the copy only after the save succeeds. A failed save rolls the context back. A read error leaves the stored row intact. See [Security and privacy](SECURITY.md) for key access and recovery limits.
 
 ## Versioned local data
 
-The SwiftData row and Keychain identity remain unchanged. After authentication and decryption, the decoder accepts the flat 0.1 household or a version 2 envelope with a plan. Reject unknown versions and malformed records. Do not change the original bytes on read. The next successful edit writes a version 2 envelope inside the sealed payload. Older builds cannot read the new format. Do not downgrade a device that holds the only copy.
+The SwiftData row and Keychain identity remain unchanged. After authentication and decryption, the decoder accepts the flat 0.1 household or a version 2 or 3 envelope with a plan. Convert each old physical stock into one batch in memory. Keep the expiry and review time. For versions 1 and 2 only, multiply each quantity and rate by 1000. Accept a distance of at most 0.00025 from the nearest integer, as in the old Rust input check. Divide that integer by 1000. This rule also applies to inactive cash balances. Reject values outside the original range. If a positive rate per person rounds to zero and the pet rate is positive, keep the balance and require a rate review before calculating coverage. New input and version 3 snapshots must already use exact thousandths. Keep only the consumption rate in the category record. Version 3 requires inventory data. Reject unknown versions and malformed records. Do not change the original bytes on read. The next successful edit writes a version 3 envelope inside the sealed payload. Older builds cannot read the new format. Do not downgrade a device that holds the only copy.
 
 - Old cash with no currency means GEL. New unspecified cash uses XXX. Selecting another balance moves the previous amount, rate and expiration into the other balances. Only the active balance enters the Rust calculation. No exchange rate is applied.
 - New expiration values store Gregorian year, month and day. Derive the local calendar day at evaluation and count the inclusive distance in calendar days. An old absolute timestamp has no original zone. Interpret it in the device zone at read until the next successful save. Ask users who moved time zones to check old labels.
@@ -69,11 +74,19 @@ The SwiftData row and Keychain identity remain unchanged. After authentication a
 
 ## Supply calculation
 
-[Supplies](../Luchina/Features/StocksView.swift) validates the editor input. Swift computes the number of calendar days through the expiration date, including that day. If the household has pets, an absent pet rate excludes that category, except for medicines.
+Each batch stores a stable ID, an item with a group and unit, a storage place, an optional expiration day, a review time and an ordered movement history. The first movement is the receipt. Use and disposal cannot exceed the balance. The ledger uses integer thousandths to subtract quantities. Replenishment adds a batch. Review can update the label, place and date. A zero balance keeps its history.
 
-`readiness` groups the inputs by category. The core converts quantities to thousandths and uses checked arithmetic. For water, food, cash and power it divides the quantity by total daily use for people and pets and keeps whole days. Medicines use the household's own estimate in whole days. The expiration limit caps each result.
+[Supplies](../Luchina/Features/StocksView.swift) collects a rate and a target. The Swift adapter maps water, food and energy to litres, servings and watt-hours. No batch means unknown. With pets, the common rate must specify a pet value, which may be zero. Individual rates use separate lists for people and pets until members have IDs in 0.5. A change in either count sets the optional `needsReview` flag on each saved set of individual rates. Persist this flag in the private snapshot. A missing flag in older version 3 records means no recorded change. Exclude the category if the flag is set or a count differs. Saving the rate form replaces that set of rates and clears its flag. Restoring an entire snapshot keeps its own flags. The adapter sends only numbers, resource types and inclusive remaining calendar days through UniFFI.
 
-A duplicate, invalid or absent category counts as missing. A valid zero remains zero. The result lists known categories in order of increasing coverage and gives an overall minimum only when all five categories are valid.
+Rust accepts one estimate per base category. It calculates total daily use in thousandths. In order of earliest expiry, add each lot to the usable amount and cap the running sum at demand through that lot’s last day. Undated lots come last. Divide only the final amount to find whole days. The gap in thousandths is the positive difference between target demand and usable stock. Cash uses one balance. Medicine uses the household’s whole days. Other groups never change the minimum. Invalid or duplicate entries are unknown. The minimum requires all five valid estimates.
+
+[Shopping](../Luchina/Features/ShoppingView.swift) derives suggestions from physical gaps. Editing or marking a suggestion saves a linked row with its own ID. Subtract all linked quantities in that resource from the current gap in thousandths. Stop at zero. Show the remainder as one new suggestion. Keep saved amounts, prices and purchase marks when the target changes. Manual rows stay separate. The preview includes all unpurchased rows, including the remainder. The receipt action consumes one marked row and adds its batch in the same session update. If a gap remains it appears again. Prices are line estimates grouped by currency. No exchange rate or deduction from cash is implied.
+
+## Reminders and recovery
+
+[Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.
+
+[PlanBackup](../Luchina/Data/PlanBackup.swift) creates an independent 256-bit random key for each export. The version header is authenticated as additional data with the AES-GCM box. Verify the sealed file in memory before export. The recovery code represents the key in Base64. Never include the code or device key in the file. The [recovery screen](../Luchina/Features/RecoveryView.swift) reads up to 16 MiB plus one byte from a regular file. Reject oversize files, invalid headers, failed authentication and invalid snapshots. Show a summary before replacement. A confirmed import uses the same session transaction and the destination device key. Replacement does not merge records or change country settings. Restore on an unlocked fresh installation if the original device is lost.
 
 ## Communication
 
@@ -89,14 +102,14 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 ## Planned boundaries
 
-These interfaces describe work after the 0.2 foundation. No remote package loader, family exchange or backup service exists in this build.
+These interfaces describe work after the 0.3 foundation. No remote package loader, family exchange or backup service exists in this build.
 
 | Boundary | Design rule |
 | --- | --- |
 | SwiftUI and iOS adapters | Keep authentication, protected storage, user permission, location, Bluetooth, messaging, speech, notifications and energy observations in Swift. Keep the five native tabs. |
 | Rust and UniFFI | Move independently testable domain rules into Rust as they appear. Split domain, readiness, family, events, sync, network, regions, content, search and FFI into workspace crates only as each gains real behavior. Keep the ABI small and typed. |
 | Protected data | Separate household records, event log and private attachments from public packages, maps, indexes, model files and preferences. Never put secrets in the package catalog. |
-| Device recovery | Export a separate encrypted, authenticated and versioned copy on request. Verify it in isolation before replacing any plan. Keep the last durable plan if authentication, validation or storage fails. Test recovery without the source device. |
+| Device recovery | Extend local file recovery to trusted family devices. Keep the last durable plan if authentication, validation or storage fails. Test recovery without the source device. |
 | Content packages | Require a signed manifest and supported schema before loading external content. Track IDs, region, language, license, review, size, dependencies and revocation. Download in verified chunks, stage changes, block unauthorized rollback and keep a known good copy until activation succeeds. |
 
 ### Family identity and events

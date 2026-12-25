@@ -44,6 +44,14 @@ struct ExpirationDay: Codable, Equatable {
         Self.calendar(in: zone).date(from: DateComponents(year: year, month: month, day: day, hour: 12))
     }
 
+    // The printed date is the last of seven local calendar days.
+    static let warningDays = 7
+
+    func warningDate(in zone: TimeZone = .current) -> Date? {
+        guard let expiry = date(in: zone) else { return nil }
+        return Self.calendar(in: zone).date(byAdding: .day, value: 1 - Self.warningDays, to: expiry)
+    }
+
     func inclusiveDays(from date: Date, zone: TimeZone = .current) -> UInt32 {
         let calendar = Self.calendar(in: .gmt)
         guard let start = ExpirationDay(date, zone: zone).date(in: .gmt),
@@ -57,8 +65,12 @@ extension String {
     /// The editor displays ungrouped values. Reject ambiguous pasted thousands.
     func number(in locale: Locale) -> Double? {
         let separator = locale.decimalSeparator ?? "."
-        let trimmed = trimmingCharacters(in: .whitespaces)
-            .replacingOccurrences(of: "−", with: "-")
+        let trimmed = String(trimmingCharacters(in: .whitespaces).map { character -> Character in
+            if character == "−" { return "-" }
+            guard character.unicodeScalars.count == 1, character.unicodeScalars.first?.properties.numericType == .decimal,
+                  let digit = character.wholeNumberValue else { return character }
+            return Character(String(digit))
+        })
         if separator != ",", trimmed.wholeMatch(of: /[+-]?[1-9][0-9]{0,2},[0-9]{3}/) != nil { return nil }
         let input = trimmed.replacingOccurrences(of: separator, with: ".").replacingOccurrences(of: ",", with: ".")
         guard input.wholeMatch(of: /[+-]?[0-9]+(\.[0-9]+)?/) != nil else { return nil }

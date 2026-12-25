@@ -3,6 +3,15 @@ import SwiftUI
 enum AppLanguage: String, CaseIterable, Codable {
     case english = "en"
     case russian = "ru"
+    case german = "de"
+    case french = "fr"
+    case spanish = "es"
+    case italian = "it"
+    case polish = "pl"
+    case ukrainian = "uk"
+    case georgian = "ka"
+
+    static let guideLanguages: [Self] = [.english, .russian]
 
     var nativeName: String {
         Locale(identifier: rawValue).localizedString(forLanguageCode: rawValue)?.capitalized ?? rawValue
@@ -12,6 +21,7 @@ enum AppLanguage: String, CaseIterable, Codable {
         switch self {
         case .english: "en-US"
         case .russian: "ru-RU"
+        default: rawValue
         }
     }
 
@@ -87,7 +97,8 @@ struct AppLocale: Equatable, Codable {
 
     var guides: Self {
         var value = self
-        value.language = guideLanguage ?? language
+        let requested = guideLanguage ?? language
+        value.language = AppLanguage.guideLanguages.contains(requested) ? requested : .english
         return value
     }
 

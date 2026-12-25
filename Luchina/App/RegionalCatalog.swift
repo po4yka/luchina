@@ -69,7 +69,7 @@ struct RegionalResources: Decodable {
               Set(contacts.map(\.number)).count == contacts.count,
               contacts.allSatisfy({ $0.number.wholeMatch(of: /[0-9]{2,6}/) != nil })
         else { return false }
-        return AppLanguage.allCases.allSatisfy { language in
+        return AppLanguage.guideLanguages.allSatisfy { language in
             guard let steps = instructions?[language.rawValue], !steps.isEmpty,
                   steps.allSatisfy({ !$0.isEmpty }) else { return false }
             return contacts.allSatisfy { contact in steps.contains { $0.contains(contact.number) } }

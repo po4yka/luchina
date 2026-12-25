@@ -19,7 +19,26 @@ struct Vault {
     let context: ModelContext
     let key: SymmetricKey
 
+    #if DEBUG && targetEnvironment(simulator)
+    // A UI test gets a separate process-local database. No disk store or Keychain access.
+    static let usesTestStore = ProcessInfo.processInfo.arguments.contains("-isolatedInventoryTests")
+    private static let testStore = Result {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        return try (ModelContainer(for: EncryptedPlan.self, configurations: config), SymmetricKey(size: .bits256))
+    }
+
+    private static func openTestStore() throws -> Vault {
+        let (container, key) = try testStore.get()
+        let context = ModelContext(container)
+        context.autosaveEnabled = false
+        return Vault(context: context, key: key)
+    }
+    #endif
+
     static func open(_ app: AppLocale) async throws -> Vault {
+        #if DEBUG && targetEnvironment(simulator)
+        if usesTestStore { return try openTestStore() }
+        #endif
         let auth = LAContext()
         guard try await auth.evaluatePolicy(.deviceOwnerAuthentication, localizedReason: app.text("Unlock your family plan and supplies")) else {
             throw VaultError.keyUnavailable
@@ -82,6 +101,7 @@ struct Vault {
     }
 
     func write(_ household: Household) throws {
+        guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
         if let existing = try row() {
@@ -104,6 +124,7 @@ final class Session {
     private(set) var household: Household?
     private(set) var opening = false
     var error: String.LocalizationValue?
+    var reminderFailed = false
     private var generation = 0
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {
@@ -135,10 +156,10 @@ final class Session {
     }
 
     @discardableResult
-    func update(_ edit: (inout Household) -> Void) -> Bool {
+    func update(_ edit: (inout Household) throws -> Void) -> Bool {
         guard var next = household, let vault else { return false }
-        edit(&next)
         do {
+            try edit(&next)
             try vault.write(next)
             household = next
             return true

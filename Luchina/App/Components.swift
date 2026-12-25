@@ -29,13 +29,18 @@ struct EntryField: View {
     let prompt: String
     @Binding var text: String
     var keyboard: UIKeyboardType = .default
+    var fieldID: String?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
-            Text(title).font(.subheadline).foregroundStyle(.secondary).accessibilityHidden(true)
+            Text(title).font(.subheadline).foregroundStyle(.secondary)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(true)
             TextField(title, text: $text, prompt: Text(prompt), axis: .vertical)
                 .keyboardType(keyboard)
                 .accessibilityLabel(title)
+                .accessibilityIdentifier(fieldID ?? title)
         }.padding(.vertical, 3)
     }
 }
@@ -46,6 +51,7 @@ struct UrgentButton: View {
 
     var body: some View {
         Button(app.text("Urgent")) { urgent = true }
+            .accessibilityIdentifier("public.urgent")
             .tint(.red)
             .accessibilityHint(app.text("Opens the guides and available emergency contacts"))
             .sheet(isPresented: $urgent) {
@@ -54,7 +60,7 @@ struct UrgentButton: View {
                         .navigationTitle(app.text("Urgent"))
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
-                                Button(app.text("Close"), systemImage: "xmark") { urgent = false }
+                                Button(app.text("Close"), systemImage: "xmark") { urgent = false }.accessibilityIdentifier("public.close")
                             }
                         }
                 }
@@ -86,7 +92,7 @@ struct Editor<Content: View>: View {
                     ToolbarItem(placement: .confirmationAction) {
                         Button(app.text("Save"), systemImage: "checkmark") {
                             if save() { dismiss() } else { failed = true }
-                        }.disabled(!valid)
+                        }.disabled(!valid).accessibilityIdentifier("editor.save")
                     }
                     ToolbarItem(placement: .bottomBar) { UrgentButton() }
                 }

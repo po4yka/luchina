@@ -11,7 +11,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     SUPPORTS_MACCATALYST: NO
     GENERATE_INFOPLIST_FILE: YES
-    MARKETING_VERSION: "0.2.0"
+    MARKETING_VERSION: "0.3.0"
     CURRENT_PROJECT_VERSION: 1
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 targets:
@@ -48,11 +48,23 @@ targets:
       base:
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.tests
+  LuchinaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [LuchinaUITests]
+    dependencies:
+      - target: Luchina
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.uitests
+        TEST_TARGET_NAME: Luchina
 schemes:
   Luchina:
     build:
       targets:
         Luchina: all
         LuchinaTests: [test]
+        LuchinaUITests: [test]
     test:
-      targets: [LuchinaTests]
+      targets: [LuchinaTests, LuchinaUITests]

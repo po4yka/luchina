@@ -36,6 +36,20 @@
                ReferencedContainer = "container:Luchina.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BE32D89C3E032BA3E6F5A2FC"
+               BuildableName = "LuchinaUITests.xctest"
+               BlueprintName = "LuchinaUITests"
+               ReferencedContainer = "container:Luchina.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
       </BuildActionEntries>
    </BuildAction>
    <TestAction
@@ -62,6 +76,17 @@
                BlueprintIdentifier = "4FCF5690CE1BF02B21F30A1D"
                BuildableName = "LuchinaTests.xctest"
                BlueprintName = "LuchinaTests"
+               ReferencedContainer = "container:Luchina.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "BE32D89C3E032BA3E6F5A2FC"
+               BuildableName = "LuchinaUITests.xctest"
+               BlueprintName = "LuchinaUITests"
                ReferencedContainer = "container:Luchina.xcodeproj">
             </BuildableReference>
          </TestableReference>

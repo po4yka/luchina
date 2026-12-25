@@ -1,6 +1,6 @@
 # Luchina development roadmap
 
-This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.2 is in development. A version number in the project does not indicate public release.
+This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.3 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
@@ -36,7 +36,7 @@ P0. Allow 2–3 engineering weeks. Cover the 27 EU states, twelve other countrie
 | LUC-008 | International values | Test decimal separators, ambiguous pasted input, invalid dates and day boundaries across zones. |
 | LUC-009 | Money and time | Keep separate cash balances. Use one for coverage. Show home time. Support explicit international contact numbers. |
 | LUC-010 | Migration | Read 0.1 preferences and encrypted snapshots. Preserve bytes on failure. Document the limit for old dates. |
-| LUC-011 | Recovery design | Define the export boundary and failure rules before changing private storage. Implement and test recovery by 0.10. |
+| LUC-011 | Recovery design | Define the export boundary and failure rules before changing private storage. Implement and test recovery in 0.3. |
 | LUC-012 | CI | Check Rust and regional data on Linux. Run the integration script on a compatible Apple silicon runner. Record hosted results separately. |
 | LUC-013 | Coverage tests | Run both languages across all 40 selections. Test unsupported regions and transitions between countries. |
 | LUC-014 | Translation checks | Verify language sets, placeholders, nonempty strings and guide steps. Expand language coverage in waves. |
@@ -47,11 +47,44 @@ P0. Allow 2–3 engineering weeks. Cover the 27 EU states, twelve other countrie
 
 Exit requires passing automation, an upgrade from a real 0.1 installation with synthetic data, an offline setup and travel exercise, and review of each published service and translation. A tested mapping alone cannot certify a telephone service. Never call emergency services to test the product.
 
+### 0.2.x follow-up
+
+Check hosted automation, migration from an installed 0.1 build, offline startup and travel, locking and authentication on an iPhone. Review regional evidence and accessibility. Allow 3–5 engineering days for the remaining checks, excluding external review. Continue the source, translation and withdrawal process for guides during 0.3. Complete the reviewed library in 0.8.
+
 ## 0.3 — Personal readiness
 
-P0. Allow 3–4 weeks. Add items, batches, storage locations, consumption, transactions, shopping lists and local reminders. Support individual rates for people and pets, approximate estimates in days and periodic review. Offer targets of 24 hours, 72 hours, 7, 14 and 30 days. Keep water, food, medicine, cash and energy as the baseline. Add optional fuel, hygiene, infant, pet and equipment lists.
+The original 3–4 weeks cover inventory and planning. Estimate recovery, language review and added automation separately. Ship only after the acceptance checks below. An ID records scope, not a test result.
 
-Exit when a person can identify the first shortage, outdated entries and the purchases needed to reach a target. Test zero, unknown, expiry, fractional quantities and changes to the household. Keep money in its original currency.
+| ID | Priority | Work and acceptance |
+| --- | --- | --- |
+| LUC-019 | P0 | Track items and multiple dated batches. Show each remaining quantity. |
+| LUC-020 | P0 | Assign a storage place to a batch. Find stock by place. |
+| LUC-021 | P0 | Use compatible units, local decimals and at most three fractional digits. |
+| LUC-022 | P0 | Record receipts, use and disposal. Preserve history and reject overdrafts. |
+| LUC-023 | P0 | Open 0.1 and 0.2 plans. Convert once in memory. Preserve original bytes until save. |
+| LUC-024 | P0 | Calculate whole days in Rust. Use earlier expiry first and allow individual consumption. |
+| LUC-025 | P0 | Select 24 h, 72 h, 7, 14, 30 or a custom number of days. |
+| LUC-026 | P0 | Show the first shortage and exact gaps. Exclude unknown inputs from estimates. |
+| LUC-027 | P0 | Combine automatic and manual purchases by category. Track cost by currency. Preview the list before sharing. Confirm receipt once. |
+| LUC-028 | P0 | Identify expired, expiring and stale stock. Recheck at a day boundary. |
+| LUC-029 | P0 | Schedule optional local review and expiry reminders. Show no private values on the lock screen. |
+| LUC-030 | P0 | Update Supplies with targets, stock, rates, history, purchases and reviews. |
+| LUC-031 | P0 | Show the unlocked summary and next action on Now. Hide them on lock. |
+| LUC-032 | P1 | Add fuel, hygiene, infant, pet, equipment and custom lists outside the five-category minimum. |
+| LUC-033 | P0 | Export an encrypted copy. Verify it separately. Confirm replacement and test loss of the source phone. |
+| LUC-034 | P1 | Add wave 1 interfaces. Check all 360 language and region pairs. Review urgent translations separately. |
+| LUC-035 | P0 | Run UI automation for setup, access boundaries and inventory flows. |
+| LUC-036 | P0 | Check large text, VoiceOver, appearance, date boundaries, travel and offline operation. |
+| LUC-037 | P0 | Keep the specification, architecture, migration and test instructions current. |
+
+### 0.3 regression checks
+
+- **LUC-021, 023** — Open both old formats with quantities near the rounding boundary. Check each balance. Reject excess precision in new input. Check a format region that uses different digits from the interface.
+- **LUC-024, 026, 027** — Change the household count and change it back. Require a rate review. Change a three-day target to seven days after saving a price. Check the remaining quantity in the share preview and after receipt.
+- **LUC-028–030** — Check the local day boundary and the alert date. Open Add batch from a category with a rate and no stock. Confirm its unit.
+- **LUC-033, 035, 036** — Verify a file, fail a write, reopen the previous store and restore to a new store. Test entry, purchase, withdrawal and lock in the simulator. Keep [physical device checks](TESTING.md#physical-device-checks) separate.
+
+Follow 019–023 with 024–026, then connect purchases, reminders and views. Test recovery with the new schema. Run language, accessibility and guide reviews throughout. Exit when a household can prepare offline, see what runs out first, fill a gap, reopen the saved plan and restore a separate copy. A missing amount must remain distinct from zero. Keep the original currency.
 
 ## 0.4 — Medicine cabinet
 
@@ -62,6 +95,8 @@ Exit when a person can maintain a cabinet offline without a barcode database. Ne
 ## 0.5 — Family protocol
 
 P0. Allow 3–4 weeks. Introduce members, roles, devices, multiple groups, trusted contacts, languages, time zones, optional location sharing, pets and individual responsibilities. Support primary, alternate and out-of-town meeting points. Add recurring contact windows, missed contact rules and plan acknowledgement. Distinguish safe, help, moving, arrived, changed plan, loss of contact and unknown.
+
+Provide an A4 plan and wallet PDF with a preview of selected contacts, meeting points, times and local numbers. Test it with a relative without the app.
 
 Exit when two people in different time zones agree on the next check-in across daylight saving changes. Display author, creation, receipt, age, source and acknowledgement. Never present an old update as current safety.
 
@@ -104,9 +139,9 @@ Exit when a traveler can prepare a country package, check it offline and find a 
 
 ## 0.10 — Recovery, documents and paper
 
-P0 for recovery and printing. P1 for advanced document handling. Allow 3–5 weeks. Implement encrypted export, verification before restore, transfer through Files or external storage, and recovery from a trusted family device. Test loss of the original phone. Evaluate irreversible deletion separately after recovery works.
+P0 for recovery and printing. P1 for advanced document handling. Re-estimate the original 3–5 weeks after moving file recovery to 0.3 and printable plans to 0.5. Extend recovery to a trusted family device. Test loss of the original phone. Evaluate irreversible deletion separately after recovery works.
 
-Support scans, PDF and photos, renewal dates and selective sharing. Cover identity, insurance, prescriptions, authorizations, children and pets. Provide an A4 plan and wallet card. Include selected contacts, meeting points, local times, emergency numbers and an optional QR. Preview all disclosed data before export or printing.
+Support scans, PDF and photos, renewal dates and selective sharing. Cover identity, insurance, prescriptions, authorizations, children and pets. Extend the A4 plan and wallet card from 0.5. Include selected contacts, meeting points, local times, emergency numbers and an optional QR. Preview all disclosed data before export or printing.
 
 ## 0.11 — Preparedness experience
 
@@ -116,7 +151,7 @@ Test widgets, Shortcuts, App Intents, the Action button, timers, notifications a
 
 ## 1.0 — Release decision
 
-Allow 4–6 weeks for stabilization. The 0.2–1.0 estimate totals 35–52 engineering weeks for one developer. This estimate excludes waiting for independent reviewers, content production and translations.
+Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52 engineering weeks for one developer. This estimate excludes waiting for independent reviewers, content production and translations.
 
 - Demonstrate the seven core tasks, all five modes, offline startup, recovery and a full day in airplane mode.
 - Run a cross-border family exercise, interrupted exchange on two phones, VoiceOver and large text, low battery, thermal and storage tests.
@@ -139,8 +174,8 @@ Country coverage and language readiness are separate. Track interface, guides, u
 
 | Wave | Languages |
 | --- | --- |
-| Current | English, Russian |
-| 1 | German, French, Spanish, Italian, Polish, Ukrainian, Georgian |
+| Baseline | English, Russian |
+| 1 (0.3 interface) | German, French, Spanish, Italian, Polish, Ukrainian, Georgian |
 | 2 | Portuguese, Dutch, Romanian, Czech, Greek, Bulgarian, Hungarian |
 | 3 | Kazakh, Armenian, Azerbaijani, Belarusian, Uzbek, Kyrgyz, Tajik, Turkmen |
 | 4 | Danish, Swedish, Finnish, Estonian, Latvian, Lithuanian, Croatian, Slovak, Slovenian, Irish, Maltese |

@@ -25,21 +25,23 @@ xcodebuild -project Luchina.xcodeproj -scheme Luchina \
   -parallel-testing-enabled NO -only-testing:LuchinaTests test
 ```
 
-For a complete integration check, run [scripts/check.sh](../scripts/check.sh). It checks the skill catalog and verifier, runs Rust formatting, Clippy and tests, builds both slices, generates the project and runs the Swift tests. It uses `DESTINATION` if set. Review the generated project diff. Shut down only the simulator you started.
+For a complete integration check, run [scripts/check.sh](../scripts/check.sh). It checks the skill catalog and verifier, runs Rust formatting, Clippy and tests, builds both slices, generates the project and runs Swift Testing and the UI tests. It uses `DESTINATION` if set. Review the generated project diff. Shut down only the simulator you started.
 
 | Suite | What it checks |
 | --- | --- |
 | [Core](../Core/src/lib.rs) | Daily rates, rounding, invalid and missing values, expiration caps and connectivity observations |
 | [App tests](../LuchinaTests/LuchinaTests.swift) | Household changes, calendar dates, local search, decimal separators, a temporary encrypted snapshot, wrong key, damaged data, unlock cancellation, failure and retry |
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
-| [Regional tests](../LuchinaTests/RegionalTests.swift) | 80 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
+| [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
+| [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
+| [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 ## Simulator scenarios
 
 1. On a fresh installation, open Urgent before setup. Confirm that Worldwide has two guides and no call action. Open the network screen without starting a check. Confirm that the site names are visible.
 2. Select English and Russia. Check the preview, continue, then open Guides. Check the country, number and source without using the call link. Launch again with a different system language. The saved pair must remain active.
 3. From Now, open Settings while locked. Change both values, then cancel. Check that nothing changed. Save Russian with Georgia. Check Russian search, local guide and site names. Switch to a region with no local content. Verify that the old number, guide and probe results disappear.
-4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, and an empty plan. At Accessibility Extra Large, check that the full mode title is visible in both languages. Open the menu and change the mode. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
+4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, and an empty plan. At Accessibility Extra Large, check that the full mode title is visible in all nine languages. Open the menu and change the mode. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
 5. In each language, open a locked tab and cancel the passcode prompt. Check that the Unlock action returns. Open another locked tab and Now. Neither screen should show a passcode error.
 6. With a synthetic plan, save a cash entry, change region and reopen the editor. The currency and amount must stay the same. Verify that check-in text changes language and user-entered names do not. Check zero, missing data, expired supplies and a newly added pet.
 
@@ -50,6 +52,23 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 - Switch to Turkmenistan. Check the three mobile numbers and the separate landline text. Return to Worldwide. Verify that no number or earlier site result remains. Never activate a call.
 - Enter amounts in two currencies and switch the active balance. Check the saved rates and remaining days. Test malformed grouping, decimal comma, a negative longitude, a time zone change and the last valid day.
 - Check voice availability on device. Compare the spoken words and leading zeros with the source register. Record review status per language and country.
+
+## Personal readiness checks for 0.3
+
+[Inventory tests](../LuchinaTests/InventoryTests.swift) use synthetic records and temporary keys. The file test writes an encrypted backup to a temporary directory. It reads the file, attempts replacement in a read-only SwiftData store and checks the original payload, session and reopened store. It then restores into an empty store with a separate device key.
+
+[AccessTests](../LuchinaUITests/AccessTests.swift) checks setup and locked access with the normal launch path. `InventoryFlowTests` uses the [isolated simulator store](SECURITY.md#simulator-test-isolation). It checks the selected unit, the purchase and share preview, receipt, lock, reopen, withdrawal and backup controls. It records a batch form at large text sizes in each interface language. Use an authenticated iPhone for the system file picker, device lock and transfer between phones.
+
+For the purchase regression, set water use to 2 L per day and record 0 L. Save a price for the 6 L suggestion. Select seven days. Expect 6 L plus 8 L in the preview. Receive the 6 L purchase once, lock and reopen. Expect 8 L missing. Use 1 L and expect 9 L missing.
+
+For the date regression, use 8 January as the printed date. Check the list before and after local midnight on 2 January. Expect the warning at midnight and the alert at noon. Repeat in another time zone.
+
+1. Open a 0.2 plan with two currency balances, a zero quantity, dated water and a meeting point. Check the old data before saving and after reopening. Unknown versions must leave the original row intact.
+2. Set a 3-day target and a daily water rate of 2 L. A rate alone must yield unknown coverage. Add 40 L expiring today and 0.5 L without an expiry. Expect 1 complete day and 3.5 L missing. Check the result again with the lots in another order.
+3. Mark the suggestion as bought. Check that stock did not change. Confirm receipt. Expect 3 days and no water suggestion. Record use and disposal. Reject an overdraft. Change the number of people with individual rates and check the missing state.
+4. Search by place and item. Check a stale entry, an expired batch and the next expiry. Deny notifications and verify that review still works. Enable notifications and check the lock screen for generic text only. Change the interval and turn reminders off. Check the pending requests.
+5. Export a test plan. Keep the recovery key separate. Check a wrong key, a changed byte, a truncated file, an invalid schema, a cancelled replacement and a failed write. Reopen the old plan. Restore on a different device with a fresh installation and compare the records. Check background lock during import.
+6. Repeat with all nine interfaces. Check English guide fallback, explicit Russian guides, comma input, a trip between countries, narrow windows, large text and VoiceOver. Confirm that no names, stock values or recovery keys remain visible after locking.
 
 ## Physical device checks
 

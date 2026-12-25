@@ -49,6 +49,7 @@ struct SettingsView: View {
                     ForEach(contacts) { contact in
                         LabeledContent(contact.service.title(draft), value: contact.number)
                     }
+                    if firstRun { LabeledContent(draft.text("Guide language"), value: draft.guides.language.nativeName) }
                     LabeledContent(draft.text("Currency for new entries"), value: draft.currency ?? draft.text("Unspecified"))
                 } header: {
                     Text(draft.text("Regional resources"))
@@ -60,8 +61,8 @@ struct SettingsView: View {
                 if !firstRun {
                     Section {
                         Picker(draft.text("Guide language"), selection: $draft.guideLanguage) {
-                            Text(draft.text("Same as interface")).tag(nil as AppLanguage?)
-                            ForEach(AppLanguage.allCases, id: \.self) { language in
+                            Text(AppLanguage.guideLanguages.contains(draft.language) ? draft.text("Same as interface") : draft.text("Automatic") + " · " + AppLanguage.english.nativeName).tag(nil as AppLanguage?)
+                            ForEach(AppLanguage.guideLanguages, id: \.self) { language in
                                 Text(verbatim: language.nativeName).tag(Optional(language))
                             }
                         }
@@ -88,7 +89,7 @@ struct SettingsView: View {
                         Button { save(draft) } label: {
                             Text(draft.text("Continue")).frame(maxWidth: .infinity)
                         }
-                        .buttonStyle(.borderedProminent).controlSize(.large).listRowBackground(Color.clear)
+                        .accessibilityIdentifier("setup.continue").buttonStyle(.borderedProminent).controlSize(.large).listRowBackground(Color.clear)
                         NavigationLink(draft.text("Check network")) { NetworkView() }
                     }
                 }

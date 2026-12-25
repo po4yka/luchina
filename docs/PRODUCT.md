@@ -2,7 +2,7 @@
 
 Luchina helps a household prepare for disruptions and use its plan when the internet is unavailable. One person keeps a copy on an iPhone. Each household decides where to meet, how often to check in and when to take the next action.
 
-This page describes the 0.2 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
+This page describes the 0.3 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
 
 ## What people can do
 
@@ -22,8 +22,12 @@ This page describes the 0.2 development build. See the [specification](SPECIFICA
 - A missing value stays unknown. An estimate uses the last quantities entered. The user updates them after use. Only the household can estimate its medicine supply.
 - The app shows a diagram of entered coordinates. It has no routing or live location service.
 
+## Personal readiness
+
+Set a target and daily use. Enter batches by place and expiration date. Record consumption and disposal. Check shopping suggestions and confirm a purchase before adding it to the inventory. Review the inventory in the app or enable local reminders. Save an encrypted copy and keep its key separately. The file contains one snapshot, with no automatic updates.
+
 ## Prototype limits
 
-This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical instructions, package scanning, reminders, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
+This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical instructions, package scanning, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
 
 See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.

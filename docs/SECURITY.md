@@ -18,13 +18,26 @@ The private plan can contain a city, contact details, meeting coordinates, check
 - The app requests device owner authentication before it opens the store. It can create a key only if the store is empty and the item is absent.
 - An empty store produces a new plan. Multiple rows, a missing key for an existing row, an authentication failure, damaged ciphertext or an incompatible payload prevent access. Never replace unreadable data with an empty plan.
 - A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
-- **Keep a separate copy of the plan.** There is no key recovery, remote copy or restore flow. Removing the passcode or losing the phone can make the plan inaccessible.
+- **Keep a separate copy of the plan.** There is no recovery of the device key. An exported file and its separate key can restore a saved plan on a new installation. Removing the passcode or losing the phone can make the plan inaccessible.
 
-See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1 plan does not rewrite it. A successful save changes the format.
+See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1 or 0.2 plan does not rewrite it. A successful save changes the format.
+
+### Simulator test isolation
+
+Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication.
+
+## User-controlled backups and reminders
+
+Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory and purchases. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. Files providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
+
+Review the summary before replacement. The file can contain older data. The app does not prove recency or who created a file. A confirmed restore replaces all current private records, including newer entries. Keep a separate copy first. Recovery cannot overwrite a store that failed to open. Test on a fresh destination. See [the format and limits](ARCHITECTURE.md#reminders-and-recovery).
+
+The local reminder preference is outside the plan. iOS can see the schedule and a generic message. Timing can reveal a review or expiry date. Names, places, quantities, balances and medicine data stay out of notification text.
 
 ## What can leave the phone
 
 - A user starts the [network check](../Luchina/Features/NetworkView.swift). The [selected sites](LOCALIZATION.md) can observe the IP address and request metadata. The app sends HTTPS `HEAD` requests without household values, uses ephemeral sessions, disables cookie acceptance and refuses redirects. The request timeout is five seconds and the resource timeout is seven seconds per site.
+- The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
 - The system message composer receives a plain text status, an optional place and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
 - Reading a guide aloud can reveal it to people nearby. The app does not read the private plan through this action.

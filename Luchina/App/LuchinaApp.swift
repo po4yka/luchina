@@ -49,6 +49,7 @@ struct RootView: View {
 private struct MainTabs: View {
     @Environment(\.appLocale) private var app
     let save: (AppLocale) -> Void
+    @AppStorage(InventoryReminders.preference) private var reminders = false
     @State private var showSettings = false
     @Environment(\.scenePhase) private var phase
     @State private var session = Session()
@@ -84,6 +85,18 @@ private struct MainTabs: View {
             }
         }
         .id(generation)
+        .task(id: ReminderSettings(plan: session.household, enabled: reminders, app: app)) {
+            #if DEBUG && targetEnvironment(simulator)
+            if Vault.usesTestStore { return }
+            #endif
+            guard let plan = session.household else { return }
+            do {
+                try await InventoryReminders.refresh(plan, app: app, enabled: reminders)
+                session.reminderFailed = false
+            } catch is CancellationError {
+                return
+            } catch { session.reminderFailed = true }
+        }
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
@@ -162,8 +175,14 @@ struct UnlockView: View {
             } else {
                 Button(session.error == nil ? app.text("Unlock") : app.text("Try again")) {
                     Task { await session.unlock(app) }
-                }.buttonStyle(.borderedProminent).controlSize(.large)
+                }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("private.unlock")
             }
         }
     }
+}
+
+private struct ReminderSettings: Equatable {
+    let plan: Household?
+    let enabled: Bool
+    let app: AppLocale
 }

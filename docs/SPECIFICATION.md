@@ -27,6 +27,17 @@ Help a person or household prepare for loss of service, power failure, evacuatio
 - **REG-08** — Treat a printed expiration date as a calendar day. Use the device's local day for remaining coverage. Treat a status time as an instant. Show home time when the user selects a time zone. Preserve contact notes. Normalize an optional international number only when the user supplies its country calling code.
 - **REG-09** — Support existing language and region pairs and authenticated 0.1 data. A read must not rewrite the stored payload. Reject an unknown snapshot format without modifying it. See [migration details](ARCHITECTURE.md#versioned-local-data).
 
+## Personal readiness in 0.3
+
+The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-037. Keep REG-01 through REG-09 in force.
+
+- **INV-01** — Group interchangeable batches by resource. Use litres, servings and watt-hours for the baseline. Each batch has an item, place, optional printed date and dated movements. Reject negative quantities, excess precision and withdrawals above the balance. A receipt adds stock. Use and disposal reduce it. Keep the history at zero. Open the correct category and unit from Add batch. Accept decimal digits from the selected number format.
+- **INV-02** — Support common rates per person and pet or separate rates by household position. Require a review after a change in either count, even if the previous count returns. Keep this requirement after a restart. Use the earliest expiring quantity first. Do not assume that the household consumed anything since the last update. Show whole days and a target gap in the original unit. A gap assumes a new supply that lasts through the target. Keep the medicine estimate in days and cash in one selected currency.
+- **INV-03** — Start with 72 hours. Support 1, 3, 7, 14, 30 and custom targets from 1 to 365 days. Generate purchases for physical shortages. Keep saved quantities and show any uncovered amount after a change in target, consumption or stock. Include that amount in the share preview. Show cash and medicine gaps for manual review. Allow manual items, estimated line costs and a purchase mark. Require confirmation to add a batch and remove its purchase in one save. Track additional categories separately.
+- **INV-04** — Show expired, soon to expire and overdue inventory. Count today and the printed date in the seven-day warning period. The scheduled alert and the review list must agree. Allow a local review interval. Ask for notification access only on request. Use a generic message. Denial must leave the inventory available. Keep private values off Now until unlock.
+- **INV-05** — Accept legacy plans with the previous numeric tolerance. Leave the original bytes intact until a successful save. Export only on request. Use an independent random recovery key. Reject a wrong key, damaged file, unknown version or invalid records before offering replacement. Confirm the replacement. Keep the current plan on cancellation or failure.
+- **INV-06** — Add German, French, Spanish, Italian, Polish, Ukrainian and Georgian interfaces. Keep the guide language visible and separate until each urgent translation has human review. Check every interface with all 40 selections, accessibility sizes and protected states. Keep release evidence separate from automated data checks.
+
 ## Seven core capabilities for 1.0
 
 | ID | Capability | Release behavior |

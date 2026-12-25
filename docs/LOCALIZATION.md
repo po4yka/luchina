@@ -10,15 +10,17 @@ Search by localized name or exact two-letter code. Swipe a country to save it fo
 
 | Setting | Behavior |
 | --- | --- |
-| Interface language | English or Russian for controls, status labels and the SMS draft. User text stays as entered. |
+| Interface language | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian or Georgian for controls, status labels and the SMS draft. User text stays as entered. |
 | Current country | Emergency contacts and guide, proposed currency for new cash and the first manual probe host. |
 | Home country | A separate saved preference. It never overrides current emergency contacts. |
-| Guide language | Follow the interface or use English or Russian explicitly. Applies to guide titles, steps, search terms and the requested speech voice. |
+| Guide language | Use English or Russian. Automatic follows these two interfaces and uses English for the other seven. Applies to guide titles, steps, search terms and the requested speech voice. |
 | Number and date formats | Use the interface language with the current country by default. A format override selects the typical locale for that region. |
 | Home time zone | Select a named zone to see home time alongside local information. A country can have several zones. |
 | Saved countries | Shortcuts in the country list. Saving a country does not download maps or change the active country. |
 
 iOS selects the Home Screen name, permission strings, keyboard and system dialog language. Installed voices vary. The app cannot guarantee a particular offline voice.
+
+Quantity fields accept Unicode decimal digits, including Arabic and Persian digits. Use the decimal separator for the selected format. Reject ambiguous grouping. A read-only amount in a batch or receipt comes from the saved number. The localized label cannot change its value.
 
 The 0.1 preference `ru-GE` still works. It sets both home and current country to Georgia. `001` means Worldwide. Extended selections use a versioned value. Invalid preferences return to setup. The [architecture](ARCHITECTURE.md) describes migration and currency handling.
 
@@ -28,7 +30,7 @@ The 0.1 preference `ru-GE` still works. It sets both home and current country to
 
 ## Extend support
 
-1. For a language, add an `AppLanguage` case and voice tag. Translate the manual keys in [Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) and [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Include search terms, errors and accessibility labels. Supply the corresponding guide steps. Update the language set in [the verifier](../scripts/verify-regions.py). See [Apple’s catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
+1. For a language, add an `AppLanguage` case and voice tag. Translate the manual keys in [Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) and [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Include search terms, errors and accessibility labels. Add a guide language only with reviewed steps and search terms. Keep the interface and guide sets separate. Update the language set in [the verifier](../scripts/verify-regions.py). See [Apple’s catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
 2. For a country, check jurisdiction, network, source, conditions, license and date. Record the decision in the coverage register. Add the mapping and reviewed profile, then update the independent expected sets in the verifier and [matrix tests](../LuchinaTests/RegionalTests.swift). Keep unverified regions on general resources.
 3. Check changes to probe hosts and the disclosure before any request. Keep family fields out of probes.
 4. Run `python3 scripts/verify-regions.py` and the [integration and device checks](TESTING.md). Verify every urgent translation with a human reviewer. Test numbers through data assertions only.

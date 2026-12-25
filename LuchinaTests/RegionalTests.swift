@@ -24,7 +24,7 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     #expect(app.currency != nil)
     #expect(cards.count == 3)
     #expect(cards.first?.source == profile.emergencySource)
-    #expect(cards.first?.steps == profile.instructions?[language.rawValue])
+    #expect(cards.first?.steps == profile.instructions?[app.guides.language.rawValue])
     #expect(catalog.countries[country] == (eu.contains(country) ? "eu" : country))
     if eu.contains(country) {
         #expect(profile.emergencySource?.host == "digital-strategy.ec.europa.eu")
@@ -139,7 +139,7 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     #expect(plan.cash(in: "GEL")?.expires == ExpirationDay(Date(timeIntervalSinceReferenceDate: 0)))
     try store.write(plan)
     let opened = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 2)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 3)
     #expect(try store.read() == plan)
     let unknown = try #require(AES.GCM.seal(Data(#"{"version":999}"#.utf8), using: key).combined)
     row.payload = unknown

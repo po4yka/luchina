@@ -18,7 +18,7 @@ Use five stable tabs with one `NavigationStack` per tab inside the system `TabVi
 | --- | --- | --- |
 | Now | Mode, next action, status, communication, supplies and family | Select a mode or record a status |
 | Family | Contact plan, meeting points and newest check-ins first | Edit the plan, add a point or prepare an SMS |
-| Supplies | Number of complete categories and the minimum days when available | Update a quantity or rate |
+| Supplies | Target, limiting resource, daily needs and inventory | Record a batch, review purchases or update rates |
 | Map | Coordinate diagram and list of all landmarks | Add or edit a meeting point |
 | Guides | Regional information, search and offline steps | Open a guide and follow one step at a time |
 | Communication | Check state, time, site responses and the user's observation about calls | Start a check |
@@ -46,9 +46,13 @@ Keep reusable controls in [Components.swift](Luchina/App/Components.swift).
 - `EntryField` keeps a visible label after entry. Show units, limits and required fields where needed. A prompt supplies no value. `Editor` keeps the draft after a failed save and lets the user retry.
 - `UnlockView` explains which data will become available. Show progress and allow a retry. Hide names, addresses, quantities and status history while locked.
 - Use `ContentUnavailableView` for an empty diagram or search. Keep landmarks without coordinates in the list.
-- Supply progress counts complete categories. Distinguish a known zero from a missing estimate. Keep the date and units near the value.
+- Before completion, show the number of known categories. After completion, show progress toward the target. Distinguish a known zero from a missing estimate. Keep the date and units near the value.
 - Distinguish an idle check, a pending check, a response, no response and insufficient evidence. Show hosts and the IP disclosure before the request.
 - Distinguish a local check-in from an SMS draft. Never promise delivery or emergency assistance.
+
+## Supply actions
+
+When a category has a daily rate and no batch, show Add batch. Open the batch form with that category and its unit. The accessibility hint must describe the same action. After a change in household size, show Check daily use until the user confirms the individual rates. Keep saved purchases and their prices visible. Mark the uncovered quantity as a separate shortfall. Show the same quantities in the share preview, except for purchases already marked as bought.
 
 ## Interface review
 

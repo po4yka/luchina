@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1] / "Luchina"
 RESOURCES = ROOT / "Resources"
-LANGUAGES = {"en", "ru"}
+GUIDES = {"en", "ru"}
+LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
 OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
 
@@ -44,7 +45,7 @@ def check_regions(catalog):
             continue
         source = urlsplit(profile["emergencySource"])
         require(source.scheme == "https" and source.hostname, f"{code} needs an HTTPS source")
-        require(set(profile["instructions"]) == LANGUAGES, f"{code} has missing guide translations")
+        require(set(profile["instructions"]) == GUIDES, f"{code} has missing guide translations")
         contacts = profile["contacts"]
         # Keep the service association independent of the translated text.
         expected_contacts = {
