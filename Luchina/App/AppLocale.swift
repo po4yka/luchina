@@ -110,9 +110,14 @@ struct AppLocale: Equatable, Codable {
     }
 
     func text(_ value: String.LocalizationValue) -> String {
+        text(value, table: "Localizable")
+    }
+
+    /// Reads a string catalog that belongs to one feature.
+    func text(_ value: String.LocalizationValue, table: String) -> String {
         let bundle = Bundle.main.url(forResource: language.rawValue, withExtension: "lproj")
             .flatMap(Bundle.init(url:)) ?? .main
-        return String(localized: value, bundle: bundle, locale: currentLocale)
+        return String(localized: value, table: table, bundle: bundle, locale: currentLocale)
     }
 
     func timestamp(_ date: Date) -> String {

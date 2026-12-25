@@ -1,6 +1,9 @@
 """Check that publication fails if the bundled emergency data drift."""
 
+import copy
+import json
 import runpy
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -35,3 +38,43 @@ class RegionalDataTests(unittest.TestCase):
     def test_duplicate_identifier(self):
         with self.assertRaisesRegex(ValueError, "Duplicate key"):
             verifier["unique"]([("DE", "eu"), ("DE", "world")])
+
+
+class StringCatalogTests(unittest.TestCase):
+    def check(self, *, catalog=None, code=""):
+        entry = {"localizations": {
+            language: {"stringUnit": {"state": "translated", "value": f"{language} %lld"}}
+            for language in verifier["LANGUAGES"]
+        }}
+        feature = {"strings": {"Use %lld": entry}}
+        if catalog:
+            feature = copy.deepcopy(feature)
+            catalog(feature["strings"]["Use %lld"]["localizations"])
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "Resources").mkdir()
+            for name, value in {"Localizable": {"strings": {}}, "InfoPlist": {"strings": {}}, "Feature": feature}.items():
+                (root / "Resources" / f"{name}.xcstrings").write_text(json.dumps(value), encoding="utf-8")
+            (root / "View.swift").write_text(code, encoding="utf-8")
+            verifier["check_strings"](root)
+
+    def reject(self, message, **values):
+        with self.assertRaisesRegex(ValueError, message):
+            self.check(**values)
+
+    def test_feature_catalog(self):
+        self.check(code='app.text("Use \\(Int(3))", table: "Feature")\napp.text(\n    "Use \\(count)",\n    table: "Feature"\n)')
+
+    def test_feature_catalog_needs_every_language(self):
+        self.reject("missing a language", catalog=lambda values: values.pop("ka"))
+
+    def test_feature_catalog_needs_matching_placeholders(self):
+        self.reject("Wrong placeholders", catalog=lambda values: values["ru"]["stringUnit"].update(value="ru"))
+
+    def test_key_must_be_in_the_named_catalog(self):
+        self.reject("in Localizable", code='app.text("Use \\(3)")')
+        self.reject("in Feature", code='app.text("Other", table: "Feature")')
+
+    def test_catalog_must_be_known(self):
+        self.reject("unknown catalog", code='app.text("Use \\(3)", table: "Missing")')
+        self.reject("literal table", code='app.text("Use \\(3)", table: name)')

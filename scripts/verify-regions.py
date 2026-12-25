@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check the offline catalog and the two manually maintained string catalogs."""
+"""Check the offline catalog and the manually maintained string catalogs."""
 
 import json
 import re
@@ -69,11 +69,18 @@ def check_regions(catalog):
             require(numbers == listed, f"{code}/{language} lists an unexpected number")
 
 
-def check_strings():
-    for name in ("Localizable.xcstrings", "InfoPlist.xcstrings"):
-        entries = load(name)["strings"]
+def check_strings(root=ROOT):
+    # AppLocale.text uses manual catalog entries. Check literal calls with Swift interpolations.
+    def normalize(value):
+        value = re.sub(r"\\\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", "%", value)
+        return re.sub(r"%(?:lld|@|ld|d|f)", "%", value)
+
+    tables = {}
+    for catalog in sorted((root / "Resources").glob("*.xcstrings")):
+        entries = load(catalog)["strings"]
+        tables[catalog.stem] = {normalize(key) for key in entries}
         for key, entry in entries.items():
-            values = entry["localizations"]
+            values = entry.get("localizations", {})
             require(set(values) == LANGUAGES, f"{key} is missing a language")
             for language, value in values.items():
                 unit = value["stringUnit"]
@@ -82,17 +89,16 @@ def check_strings():
                 require(re.findall(r"%(?:lld|@|ld|d|f)", key) ==
                         re.findall(r"%(?:lld|@|ld|d|f)", unit["value"]),
                         f"Wrong placeholders for {key} in {language}")
-        print(f"{name}: {len(entries)} translated keys")
-    # AppLocale.text uses manual catalog entries. Check literal calls with Swift interpolations.
-    def normalize(value):
-        value = re.sub(r"\\\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", "%", value)
-        return re.sub(r"%(?:lld|@|ld|d|f)", "%", value)
-
-    keys = {normalize(key) for key in load("Localizable.xcstrings")["strings"]}
-    for path in ROOT.rglob("*.swift"):
+        print(f"{catalog.name}: {len(entries)} translated keys")
+    require({"Localizable", "InfoPlist"} <= set(tables), "Missing base string catalog")
+    for path in root.rglob("*.swift"):
         code = path.read_text(encoding="utf-8")
-        for key in re.findall(r'\.text\("([^"]*)"', code):
-            require(normalize(key) in keys, f"{path.name} needs a translation for {key}")
+        for key, argument in re.findall(r'\.text\(\s*"([^"]*)"(?:\s*,\s*table:\s*([^,)]+))?', code):
+            literal = re.fullmatch(r'"(\w+)"', argument.strip() or '"Localizable"')
+            require(literal, f"{path.name} needs a literal table name for {key}")
+            table = literal[1]
+            require(table in tables, f"{path.name} uses the unknown catalog {table}")
+            require(normalize(key) in tables[table], f"{path.name} needs a translation for {key} in {table}")
 
 
 if __name__ == "__main__":
