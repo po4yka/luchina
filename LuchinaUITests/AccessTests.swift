@@ -66,13 +66,18 @@ final class AccessTests: XCTestCase {
         app.launch()
         let supplies = app.tabBars.buttons["Supplies"]
         let add = app.buttons["inventory.add"]
-        for fromEditor in [false, true] {
+        for start in ["guides", "batch", "status"] {
             XCTAssertTrue(supplies.waitForExistence(timeout: 12))
-            supplies.tap()
-            app.buttons["private.unlock"].tap()
-            XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
-            if fromEditor {
-                open(add, in: app)
+            if start == "status" {
+                app.tabBars.buttons["Now"].tap()
+            } else {
+                supplies.tap()
+                app.buttons["private.unlock"].tap()
+                XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
+            }
+            if start != "guides" {
+                // The status button also unlocks the plan.
+                open(start == "batch" ? add : app.buttons["now.safe"], in: app)
                 XCTAssertTrue(app.buttons["editor.cancel"].waitForExistence(timeout: 8))
                 app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
             } else {
@@ -85,12 +90,11 @@ final class AccessTests: XCTestCase {
             open(rhythm, in: app)
             // The card must stay open while the rhythm runs.
             XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
-            if fromEditor {
+            if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
                 XCTAssertTrue(app.buttons["editor.cancel"].waitForNonExistence(timeout: 8))
-            } else {
-                supplies.tap()
             }
+            supplies.tap()
             XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
             XCTAssertFalse(add.exists)
         }

@@ -119,7 +119,11 @@ struct Editor<Content: View>: View {
                 Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
             }
         }
-        .overlay { if phase != .active || session.hidden { PrivacyCover() } }
+        .overlay { if phase != .active || session.hidden || session.household == nil { PrivacyCover() } }
+        // A tool can lock the plan below its own screen. The Now tab does not reset, so the draft must close here.
+        .onChange(of: session.household == nil) { _, locked in
+            if locked { dismiss() }
+        }
         .onDisappear { session.error = nil }
     }
 }
