@@ -84,6 +84,8 @@ private struct MainTabs: View {
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
                     .id(item.isPrivate && session.household != nil)
+                    // Knowledge has no private data and can show the running rhythm.
+                    .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }
                 }
             }
         }

@@ -54,6 +54,46 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    func testRhythmLocksAnOpenPlan() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)", "-showHiddenGuides", "-isolatedInventoryTests"]
+        app.launch()
+        let supplies = app.tabBars.buttons["Supplies"]
+        let add = app.buttons["inventory.add"]
+        for fromEditor in [false, true] {
+            XCTAssertTrue(supplies.waitForExistence(timeout: 12))
+            supplies.tap()
+            app.buttons["private.unlock"].tap()
+            XCTAssertTrue(add.waitForExistence(timeout: 8))
+            if fromEditor {
+                add.tap()
+                XCTAssertTrue(app.buttons["editor.cancel"].waitForExistence(timeout: 8))
+                app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
+            } else {
+                app.tabBars.buttons["Guides"].tap()
+            }
+            let card = app.buttons["guide.cpr-adult"].firstMatch
+            XCTAssertTrue(card.waitForExistence(timeout: 8))
+            for _ in 0 ..< 6 where !card.isHittable { app.swipeUp(velocity: .slow) }
+            card.tap()
+            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
+            let rhythm = app.buttons["guide.rhythm"]
+            for _ in 0 ..< 4 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
+            rhythm.tap()
+            // The card must stay open while the rhythm runs.
+            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            if fromEditor {
+                app.navigationBars.buttons.firstMatch.tap()
+                XCTAssertTrue(app.buttons["editor.cancel"].waitForNonExistence(timeout: 8))
+            } else {
+                supplies.tap()
+            }
+            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            XCTAssertFalse(add.exists)
+        }
+    }
+
     func testLockedSuppliesAndUrgentAccess() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)"]

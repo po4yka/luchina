@@ -126,6 +126,8 @@ final class Session {
     private(set) var opening = false
     var error: String.LocalizationValue?
     var reminderFailed = false
+    /// Private screens stay covered until the session is locked.
+    private(set) var hidden = false
     private var generation = 0
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {
@@ -149,8 +151,12 @@ final class Session {
         }
     }
 
+    /// Covers the plan without closing the screens above it.
+    func hide() { hidden = true }
+
     func lock() {
         generation += 1
+        hidden = false
         household = nil
         vault = nil
         error = nil

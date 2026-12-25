@@ -43,8 +43,8 @@
     "ru": "Ожоги"
   },
   "scope": {
-    "en": "For burns from heat, hot liquid or steam. For a chemical or electrical burn, call the emergency number.",
-    "ru": "Для ожогов от огня, горячих предметов, жидкостей и пара. При химическом или электрическом ожоге звоните в экстренную службу."
+    "en": "For burns from heat, hot liquid or steam. If such a burn is very large or deep, or is on the face, genitals or buttocks, call the emergency number at once and cool the burn while you wait. For a chemical or electrical burn, call the emergency number at once.",
+    "ru": "Для ожогов от огня, горячих предметов, жидкостей и пара. Если такой ожог очень большой, глубокий или затронул лицо, половые органы или ягодицы, сразу звоните в экстренную службу и охлаждайте ожог, пока ждёте. При химическом или электрическом ожоге сразу звоните в экстренную службу."
   },
   "terms": {
     "en": "burn scald fire hot water steam skin blister cooling chemical electric",
@@ -78,8 +78,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number or get to a hospital if the burn is very large or deep, or is on the face, genitals or buttocks. Do the same if acid, another chemical or electricity caused it. The injured person must not drive: somebody else can drive, or call an ambulance.",
-        "ru": "Звоните в экстренную службу или отправляйтесь в больницу, если ожог очень большой или глубокий либо затронул лицо, половые органы или ягодицы. Сделайте то же самое, если ожог вызван кислотой, другим химическим веществом или электричеством. Пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую."
+        "en": "Call the emergency number or get to a hospital emergency department if the burn is very large or deep, or is on the face, genitals or buttocks. Do the same if acid, another chemical or electricity caused it. The injured person must not drive: somebody else can drive, or call an ambulance.",
+        "ru": "Звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, если ожог очень большой или глубокий либо затронул лицо, половые органы или ягодицы. Сделайте то же самое, если ожог вызван кислотой, другим химическим веществом или электричеством. Пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую."
       },
       "support": [
         {
@@ -103,7 +103,7 @@
     {
       "text": {
         "en": "Do not put cream, oil or butter on the burn. Do not use plasters or sticky dressings. Do not burst blisters.",
-        "ru": "Не наносите на ожог кремы, растительное или сливочное масло. Не заклеивайте его пластырем или липкой повязкой. Не прокалывайте волдыри."
+        "ru": "Не наносите на ожог кремы и любое масло, в том числе сливочное. Не заклеивайте его пластырем или липкой повязкой. Не вскрывайте волдыри."
       },
       "support": [
         {
@@ -166,6 +166,85 @@
           {
             "text": "Step 3, both, low: 'Have somebody drive you' and 'Do not drive yourself' address the injured person, while the other steps address whoever gives care. A helper may be unsure who must not drive.",
             "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "c9419699ff42f9f1",
+        "findings": [
+          {
+            "text": "Step 3, both, medium: The emergency criteria come after a 20-minute timed step. A reader who follows the steps in order can wait 20 minutes before learning that a large, deep, facial, chemical or electrical burn needs an emergency call. Uncertain: the NHS page has the same order, but marks this block 'Immediate action required'.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Scope or title, both, low: The scope says to call the emergency number for a chemical or electrical burn. The source and step 3 also allow going to a hospital.",
+            "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+          },
+          {
+            "text": "Step 3, both, low: The scope limits the card to burns from heat, but step 3 gives instructions for chemical and electrical burns. The reader may not know if steps 1 and 2 apply to them.",
+            "resolution": "No change. The wording is clear in its context and leads to the same action."
+          },
+          {
+            "text": "Step 3, both, low: The source says A&E. 'A hospital' / 'в больницу' does not say that the hospital must have an emergency department.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, both, low: The card omits the advice to bring any medicines that the person takes.",
+            "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+          },
+          {
+            "text": "Step 4, en, low: 'Cling film' (step 4) and 'plasters' (step 5) are British words. Readers in other countries may know 'plastic wrap' and 'adhesive bandages'. Uncertain: a wording judgement.",
+            "resolution": "No change. The wording is clear in its context and leads to the same action."
+          },
+          {
+            "text": "Step 5, ru, low: 'Растительное или сливочное масло' limits 'oils' to vegetable oil. English and the source forbid any oil.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 5, ru, low: 'Не прокалывайте волдыри' (do not pierce) is narrower than 'do not burst'. 'Не вскрывайте' covers other ways.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Scope or title, both, low: The card omits the healing advice: painkillers such as paracetamol or ibuprofen, an emollient for dry skin, and that small burns can often be treated at home. This can be a deliberate limit of scope.",
+            "resolution": "No change. A card must not give medicines or doses."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "873c0461d6b6653c",
+        "findings": [
+          {
+            "text": "Scope or title, both, medium: New, uncertain (L6, L16): 'For burns from heat... For a very large or deep burn, call the emergency number at once' can be read as 'this card is not for large or deep burns'. The reader can then call but not cool the burn. The source says to treat all burns straight away; add that cooling starts at once and continues while help is on the way.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Scope or title, both, low: New (L6, L16): the early warning omits burns on the face, genitals or buttocks, which the source puts in the same 'Immediate action required' list. The reader still learns about them only in step 3, after the 20-minute step.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, ru, low: New, uncertain (L19): in Russian, 'неотложная помощь' often means a service for less serious cases, so 'отделение неотложной помощи' can be misunderstood. 'Приёмное отделение больницы' may be clearer. This is a wording judgement without a passage.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "bc6dd2940857b725",
+        "findings": [
+          {
+            "text": "Scope or title, both, low: New, uncertain (L6, L16): the scope now says to cool a severe heat burn while waiting, but for a chemical or electrical burn it says only to call. The contrast can suggest that these burns must not be cooled. The passage says to treat all burns straight away, but it also refers to separate advice for acid and chemical burns, so it does not settle this. A medical reviewer should decide.",
+            "resolution": "Open for the owner: the source sends chemical burns to separate advice and does not say whether to cool them."
           }
         ]
       }

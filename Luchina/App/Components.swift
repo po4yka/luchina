@@ -45,6 +45,16 @@ struct EntryField: View {
     }
 }
 
+/// Turns off Auto-Lock while one or more tools need the screen.
+@MainActor enum KeepAwake {
+    private static var owners: Set<ObjectIdentifier> = []
+
+    static func set(_ on: Bool, for owner: AnyObject) {
+        if on { owners.insert(ObjectIdentifier(owner)) } else { owners.remove(ObjectIdentifier(owner)) }
+        UIApplication.shared.isIdleTimerDisabled = !owners.isEmpty
+    }
+}
+
 struct UrgentButton: View {
     @Environment(\.appLocale) private var app
     @State private var urgent = false
@@ -109,7 +119,7 @@ struct Editor<Content: View>: View {
                 Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
             }
         }
-        .overlay { if phase != .active { PrivacyCover() } }
+        .overlay { if phase != .active || session.hidden { PrivacyCover() } }
         .onDisappear { session.error = nil }
     }
 }

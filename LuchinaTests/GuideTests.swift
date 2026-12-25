@@ -237,6 +237,28 @@ private final class ClickRecorder: @unchecked Sendable {
     }
 }
 
+@Test @MainActor func `Auto-Lock returns only after the light and the rhythm stop`() {
+    let rhythm = Rhythm(play: { _, _ in }, silence: {})
+    let light = SignalLight(setLight: { _ in })
+    light.start(.steady)
+    rhythm.start(rate: 110)
+    light.stop()
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    light.start(.steady)
+    rhythm.stop()
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    light.stop()
+    #expect(!UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Test @MainActor func `the plan stays covered until the lock`() {
+    let session = Session()
+    session.hide()
+    #expect(session.hidden)
+    session.lock()
+    #expect(!session.hidden)
+}
+
 @Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() {
     var plays: [TimeInterval] = []
     var fails = false
@@ -250,7 +272,6 @@ private final class ClickRecorder: @unchecked Sendable {
     }
     interrupt(.ended)
     #expect(plays.isEmpty)
-    UIApplication.shared.isIdleTimerDisabled = false
     rhythm.start(rate: 110)
     let started = rhythm.started
     #expect(started != nil && rhythm.hasSound && UIApplication.shared.isIdleTimerDisabled)

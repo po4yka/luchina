@@ -78,7 +78,7 @@
     {
       "text": {
         "en": "Suspect choking if the person suddenly cannot speak or cough, particularly during a meal, or if a child cannot speak while eating or playing. Ask: “Are you choking?” If the person can cough, encourage the person to keep coughing.",
-        "ru": "Человек мог подавиться, если он внезапно не может говорить или кашлять, особенно во время еды. У детей так бывает и во время игры. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы продолжал кашлять."
+        "ru": "Считайте, что человек подавился, если он внезапно не может говорить или кашлять, особенно во время еды, или если ребёнок не может говорить, когда ест или играет. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы продолжал кашлять."
       },
       "support": [
         {
@@ -94,7 +94,7 @@
     {
       "text": {
         "en": "If the person cannot cough or coughing no longer helps, have somebody call the emergency number. If you are alone, call with the speaker on while you help.",
-        "ru": "Если человек не может кашлять или кашель не помогает, попросите кого-то позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
+        "ru": "Если человек не может кашлять или кашель перестал помогать, попросите кого-то позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
       },
       "support": [
         {
@@ -141,7 +141,7 @@
     },
     {
       "text": {
-        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with a single sweep.",
+        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with one movement.",
         "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков в живот, пока дыхательные пути не освободятся или человек не перестанет реагировать. Не ищите предмет во рту пальцем вслепую. Если во рту у ребёнка хорошо виден предмет, уберите его одним движением."
       },
       "support": [
@@ -243,6 +243,88 @@
             "resolution": "Corrected in the text from the cited passage."
           }
         ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "61a3452cc6330d8f",
+        "findings": [
+          {
+            "text": "Step 1, both, low: For smaller children the source also gives 'unable to cry aloud' as a sign. The card covers children from 1 year but gives only speech and cough, so a child who does not speak yet is not covered.",
+            "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+          },
+          {
+            "text": "Step 1, en, low: 'If a child cannot speak while eating or playing' makes eating or playing a condition. The source says 'especially during' these activities.",
+            "resolution": "No change. The wording is clear in its context and leads to the same action."
+          },
+          {
+            "text": "Step 1, both, low: English gives a separate sign for a child (cannot speak while eating or playing). Russian says only 'У детей так бывает и во время игры' (in children this also happens during play), so the texts differ. Both omit 'unsupervised'.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, ru, low: 'Человек мог подавиться' (may have choked) is weaker than the instruction 'Suspect choking' in English and in the source.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, both, low: The card does not tell the reader to keep watching a person who can cough until the obstruction clears. Step 2 covers this only indirectly.",
+            "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+          },
+          {
+            "text": "Step 2, both, low: The sources differ on when to call for an adult: the text says after five abdominal thrusts fail, the algorithm says as soon as the cough is not effective. The card uses the earlier time, which the algorithm supports.",
+            "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+          },
+          {
+            "text": "Step 3, both, low: Leaning the person forward for back blows is in the passages only for children and adolescents. The card applies it to adults too.",
+            "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+          },
+          {
+            "text": "Step 3, both, low: The signs of relief (cough, loud breathing, crying) come only from the paediatric passage. The card applies them to adults too.",
+            "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+          },
+          {
+            "text": "Step 4, both, low: The technique for abdominal thrusts is in the passages only for children and adolescents. The adult passages give no technique.",
+            "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+          },
+          {
+            "text": "Step 5, en, low: 'Remove it with a single sweep' is a technical phrase that an untrained reader may not understand. The Russian 'одним движением' is plain.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 7, both, low: 'Even if the person feels well' is not in the passage. It is a reasonable explanation of 'successfully treated'.",
+            "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+          },
+          {
+            "text": "Step 7, both, low: The source gives 'complications and injuries' as the reason. The card gives only injuries.",
+            "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "df928963e5117d02",
+        "findings": [
+          {
+            "text": "Step 1, ru, low: Difference in meaning (L18): 'Считайте, что человек подавился' (assume that the person has choked) is a little stronger than 'Suspect choking'. It leads to the same action.",
+            "resolution": "No change. The wording is clear in its context and leads to the same action."
+          },
+          {
+            "text": "Step 2, ru, low: Difference in meaning (L19): 'кашель не помогает' (does not help) loses the change over time in 'no longer helps'. 'Кашель перестал помогать' is exact.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "0f0027814a543dde",
+        "findings": []
       }
     ],
     "decision": null

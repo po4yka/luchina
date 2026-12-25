@@ -55,7 +55,6 @@ import SwiftUI
     private(set) var hasSound = false
     @ObservationIgnored private var rate = 0.0
     @ObservationIgnored private var origin: TimeInterval = 0
-    @ObservationIgnored private var keptAwake = false
     @ObservationIgnored private let play: @MainActor (Double, TimeInterval) throws -> Void
     @ObservationIgnored private let silence: @MainActor () -> Void
 
@@ -74,8 +73,7 @@ import SwiftUI
         self.rate = rate
         origin = CACurrentMediaTime() + 0.2
         started = Date(timeIntervalSinceNow: 0.2)
-        keptAwake = UIApplication.shared.isIdleTimerDisabled
-        UIApplication.shared.isIdleTimerDisabled = true
+        KeepAwake.set(true, for: self)
         resumeSound()
     }
 
@@ -84,8 +82,7 @@ import SwiftUI
         started = nil
         hasSound = false
         silence()
-        // The signal light can also keep the screen on.
-        UIApplication.shared.isIdleTimerDisabled = keptAwake
+        KeepAwake.set(false, for: self)
     }
 
     func resumeSound() {

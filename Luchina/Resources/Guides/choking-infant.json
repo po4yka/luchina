@@ -59,8 +59,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect choking if the infant cannot cry aloud, particularly while the infant eats or plays. Call the emergency number as soon as possible or have somebody call. Turn on the speaker.",
-        "ru": "Младенец мог подавиться, если он не может громко плакать, особенно во время еды или игры. Как можно скорее позвоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь."
+        "en": "Suspect choking if the infant cannot cry aloud, particularly during feeding, eating or play. Call the emergency number as soon as possible or have somebody call. Turn on the speaker and help the infant during the call.",
+        "ru": "Считайте, что младенец подавился, если он не может громко плакать, особенно во время кормления, еды или игры. Как можно скорее позвоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь и помогайте младенцу во время звонка."
       },
       "support": [
         {
@@ -75,8 +75,8 @@
     },
     {
       "text": {
-        "en": "While the infant coughs effectively, do not give blows. If the infant cannot cough or coughing no longer helps, put the infant face down on your forearm. Rest your forearm on your leg. Support the head with your hand and keep it lower than the chest.",
-        "ru": "Пока младенец хорошо откашливается, не бейте его по спине. Если он не может кашлять или кашель не помогает, положите его лицом вниз на своё предплечье. Предплечьем обопритесь на ногу. Поддерживайте голову рукой и держите её ниже груди."
+        "en": "While the infant coughs effectively, do not give back blows. If the infant cannot cough or coughing no longer helps, put the infant face down on your forearm. Rest your forearm on your leg. Support the head with your hand and keep it lower than the chest.",
+        "ru": "Пока младенец хорошо откашливается, не бейте его по спине. Если он не может кашлять или кашель перестал помогать, положите его лицом вниз на своё предплечье. Предплечьем обопритесь на ногу. Поддерживайте голову рукой и держите её ниже груди."
       },
       "support": [
         {
@@ -99,8 +99,8 @@
     },
     {
       "text": {
-        "en": "If the blows do not help, turn the infant onto the back on your knees. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} chest thrusts. Press more sharply than for CPR. Stop immediately if the infant coughs effectively, cries or breathes loudly.",
-        "ru": "Если удары не помогли, поверните младенца на спину у себя на коленях. Обхватите грудную клетку младенца руками, большие пальцы поставьте на нижнюю половину грудины. Сделайте до {thrusts} толчков. Нажимайте резче, чем при СЛР. Сразу остановитесь, если младенец начал хорошо откашливаться, заплакал или шумно задышал."
+        "en": "If the blows do not help, turn the infant face up and lay the infant on your knees. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} chest thrusts. Press more sharply than for CPR. Stop immediately if the infant coughs effectively, cries or breathes loudly.",
+        "ru": "Если удары не помогли, поверните младенца на спину у себя на коленях. Обхватите грудную клетку младенца руками, большие пальцы поставьте на нижнюю половину грудины. Сделайте до {thrusts} толчков в грудь. Нажимайте резче, чем при СЛР. Сразу остановитесь, если младенец начал хорошо откашливаться, заплакал или шумно задышал."
       },
       "support": [
         {
@@ -115,7 +115,7 @@
     },
     {
       "text": {
-        "en": "While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the obstruction clears. For an infant, use chest thrusts, not abdominal thrusts. If you clearly see the object in the mouth, remove it with a single sweep.",
+        "en": "While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the obstruction clears. For an infant, use chest thrusts, not abdominal thrusts. If you clearly see the object in the mouth, remove it with one movement.",
         "ru": "Пока младенец в сознании, чередуйте до {blows} ударов по спине и до {thrusts} толчков в грудь, пока дыхательные пути не освободятся. Младенцу делайте толчки в грудь, а не в живот. Если предмет во рту хорошо виден, уберите его одним движением."
       },
       "support": [
@@ -177,6 +177,76 @@
             "resolution": "Corrected in the text from the cited passage."
           }
         ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "454287ef9f7f9794",
+        "findings": [
+          {
+            "text": "Step 1, both, medium: The call comes first, but the card does not say to help the infant during the call. A lone rescuer can delay the back blows until the call ends. The choking card for adults and children has 'while you help'. Uncertain: the call-first order agrees with the source list.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, both, low: The source names feeding, eating and unsupervised play. The card says only 'eats or plays' and omits feeding, which is important for infants.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, ru, low: 'Младенец мог подавиться' (may have choked) is weaker than 'Suspect choking' in English and in the source.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 2, both, low: 'While the infant coughs effectively, do not give blows' is not stated in the passage. It is a reasonable conclusion from 'if coughing is not possible or becoming ineffective'.",
+            "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+          },
+          {
+            "text": "Step 2, en, low: 'Do not give blows' comes before the card explains what the blows are. Russian says 'не бейте его по спине' (on the back), which is clearer.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 4, en, low: 'Turn the infant onto the back on your knees' is hard to read under stress. The source has two actions: turn the infant onto their back, and lay them on your knees.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 4, both, low: 'Press more sharply than for CPR' does not help a reader who does not know CPR. The source refers to the compression technique, but the card gives no depth (at least one third of the chest).",
+            "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+          },
+          {
+            "text": "Step 4, ru, low: Russian says 'до 5 толчков' without 'в грудь', while English says 'chest thrusts'. The context makes it clear, and step 5 names the chest.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 5, en, low: 'Single sweep' is a technical phrase. The Russian 'одним движением' is plain.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "d2f324f5d0b8b704",
+        "findings": [
+          {
+            "text": "Step 1, ru, low: Difference in meaning (L17): 'Считайте, что младенец подавился' is a little stronger than 'Suspect choking'. It leads to the same action.",
+            "resolution": "No change. The wording is clear in its context and leads to the same action."
+          },
+          {
+            "text": "Step 2, ru, low: Difference in meaning (L18): 'кашель не помогает' loses the change over time in 'no longer helps'.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "255fe3b6bdf5b13b",
+        "findings": []
       }
     ],
     "decision": null

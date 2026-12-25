@@ -159,7 +159,6 @@ struct GuideView: View {
     @State private var step = 0
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
-    @State private var usedRhythm = false
     @State private var timers: [Int: Date] = [:]
     @AccessibilityFocusState private var reading: Bool
 
@@ -177,12 +176,12 @@ struct GuideView: View {
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
         }
-        .onChange(of: rhythm.started) { if rhythm.started != nil { usedRhythm = true } }
+        // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
+        .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
         .onDisappear {
             speaker.stopSpeaking(at: .immediate)
             rhythm.stop()
-            // The rhythm turned off Auto-Lock. An earlier lock could close this screen during CPR.
-            if usedRhythm { session?.lock() }
+            if session?.hidden == true { session?.lock() }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
     }
