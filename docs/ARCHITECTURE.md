@@ -123,6 +123,8 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 A screen that uses the light applies `managesLight`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. Therefore `managesLight` locks the private plan when the light starts. The private tabs then return to the locked screen, and the tool stays open. A device error stops the signal and shows a message. If Control Center or iOS turns off the steady light, the control also turns off. Light control needs no camera permission.
 
+The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. `KeepAwake` keeps Auto-Lock off until the light and the rhythm both stop.
+
 ## Build boundaries
 
 [project.yml](../project.yml) defines the app and test targets. [build-core.sh](../scripts/build-core.sh) produces Swift bindings and a static XCFramework with ARM64 device and simulator slices. Keep both outputs together under `.build/`. Regenerate them after a Rust change. Regenerate the tracked Xcode project with XcodeGen after a file list or settings change. See [Verification](TESTING.md).
