@@ -76,3 +76,37 @@ import Testing
         #expect(narrow.height > wide.height, "Expected a second line for \(title)")
     }
 }
+
+@Test @MainActor func guideControlsStayBelowInstructions() throws {
+    func scrollView(in view: UIView) -> UIScrollView? {
+        if let scroll = view as? UIScrollView { return scroll }
+        for child in view.subviews {
+            if let scroll = scrollView(in: child) { return scroll }
+        }
+        return nil
+    }
+
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "GE")
+        let guide = try #require(Guide.catalog(app).first)
+        let screen = GuideView(guide: guide)
+            .environment(\.appLocale, app)
+            .environment(\.locale, app.currentLocale)
+            .dynamicTypeSize(.accessibility3)
+        let host = UIHostingController(rootView: screen)
+        window.rootViewController = host
+        window.isHidden = false
+        window.layoutIfNeeded()
+        host.view.layoutIfNeeded()
+
+        let list = try #require(scrollView(in: host.view))
+        let viewport = list.convert(list.bounds, to: host.view)
+        #expect(viewport.height > 0)
+        // The entire 44-point tap target must be outside the scrolling text.
+        #expect(viewport.maxY <= host.view.bounds.maxY - 44, "Guide controls overlap the list in \(language)")
+    }
+}

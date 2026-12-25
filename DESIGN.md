@@ -32,7 +32,7 @@ Use a sheet with Cancel and Save for an edit. Keep the system appearance of auth
 | Element | Rule |
 | --- | --- |
 | Surfaces | Use the backgrounds, margins and separators of `List`, `Form` and `Section`. |
-| Materials | Let iOS draw toolbars, tabs and sheets. For guide controls, use `safeAreaBar`, `GlassEffectContainer`, `.glass` and `.glassProminent`. Keep text on a stable surface. |
+| Materials | Let iOS draw toolbars, tabs and sheets. Keep guide controls below the scrolling list so they cannot cover the instructions. Use `GlassEffectContainer`, `.glass` and `.glassProminent`. |
 | Typography | Use system Dynamic Type styles. Use large title for the main value, title 2 for a mode or step, body or headline for a label, subheadline for detail and footnote for sources and dates. Use monospaced digits for changing values. |
 | Color | Use primary and secondary text. Use system blue for actions, red for urgency or expiration, orange for attention and green for a confirmed site response. Repeat the meaning in text or a symbol. |
 | Symbols | Use SF Symbols consistently for the same status. The sun links normal mode to the app icon. |
