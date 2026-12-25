@@ -125,14 +125,32 @@ private func relaunched(_ timer: ShelterTimer) throws -> ShelterTimer {
     #expect(review.content == ShelterGuide.digest, "The card changed. Repeat the review, clear the approval and record \(ShelterGuide.digest)")
     #expect(Tool.shelter.isAvailable() == review.isApproved)
 
-    let models = review.reviews
-    let other = ShelterReview.Entry(vendor: "Other", model: "Model", date: "2026-12-27", findings: "None")
-    let make = { (content: String, reviews: [ShelterReview.Entry], approved: String?) in
-        ShelterReview(content: content, checked: review.checked, reviews: reviews, ownerApproved: approved).isApproved
+    let entry = { (vendor: String, content: String?) in
+        ShelterReview.Entry(vendor: vendor, model: "Model", date: "2026-12-27", findings: "None", content: content)
     }
-    let anthropic = models.filter { $0.vendor == "Anthropic" }
-    #expect(!make(ShelterGuide.digest, anthropic + [other], nil), "The owner did not decide")
-    #expect(!make(ShelterGuide.digest, anthropic, "2026-12-27"), "Only one vendor")
-    #expect(!make("old", anthropic + [other], "2026-12-27"), "The text changed after the approval")
-    #expect(make(ShelterGuide.digest, anthropic + [other], "2026-12-27"))
+    let make = { (content: String, reviews: [ShelterReview.Entry], open: String?, approved: String?) in
+        ShelterReview(content: content, checked: review.checked, reviews: reviews, open: open, ownerApproved: approved).isApproved
+    }
+    let current = ShelterGuide.digest
+    let both = [entry("One", current), entry("Two", current)]
+    #expect(make(current, both, nil, "2026-12-27"))
+    #expect(!make(current, both, nil, nil), "The owner did not decide")
+    #expect(!make(current, both, nil, ""), "An empty decision is not a date")
+    #expect(!make(current, both, "A finding", "2026-12-27"), "A finding is open")
+    #expect(!make("old", both, nil, "2026-12-27"), "The content changed after the approval")
+    #expect(!make(current, [entry("One", current), entry("one", current)], nil, "2026-12-27"), "Only one vendor")
+    for draft in [nil, "old"] {
+        #expect(!make(current, [entry("One", current), entry("Two", draft)], nil, "2026-12-27"), "A review of a draft does not count")
+    }
+}
+
+@Test func `the review digest covers the interface text in each language`() throws {
+    let warning = "The end of a period does not mean that it is safe to go outside. Check official instructions."
+    for language in AppLanguage.allCases {
+        let text = ShelterGuide.interface(language)
+        let app = AppLocale(language: language, region: "001")
+        let index = try #require(text.firstIndex(of: warning))
+        #expect(text[index + 1] == app.text("The end of a period does not mean that it is safe to go outside. Check official instructions.", table: "Shelter"))
+        #expect(text.count == ShelterGuide.interface(.english).count && text.count > 40)
+    }
 }

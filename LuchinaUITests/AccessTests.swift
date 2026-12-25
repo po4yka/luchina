@@ -64,6 +64,12 @@ final class AccessTests: XCTestCase {
             let elapsed = app.descendants(matching: .any)["shelter.elapsed"].firstMatch
             XCTAssertTrue(elapsed.waitForExistence(timeout: 8))
             attach(app, "Shelter-\(locale)")
+            if locale == "en-001" {
+                for warning in ["Follow local authorities and official broadcasts over this app.",
+                                "The end of a period does not mean that it is safe to go outside. Check official instructions."] {
+                    XCTAssertTrue(app.staticTexts[warning].exists, warning)
+                }
+            }
             app.terminate()
 
             app = openTools(locale, arguments: arguments)
