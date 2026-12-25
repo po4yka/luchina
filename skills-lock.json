@@ -1,0 +1,895 @@
+{
+  "metadata_sha256": {
+    ".agents/rust-skills.LICENSE": "04f7cebeefa702c91d9b372e11c860fe1beda1ceb1b47987ce4329894c4bee80",
+    "LICENSE": "bdb2dab2617693ff98089ed2c6f5a7be13683fec9a5472ab21055e9632aca47e"
+  },
+  "schema_version": 1,
+  "skills": {
+    "axe": {
+      "files_sha256": {
+        "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "SKILL.md": "336c8b806125f77744cc26fd7392ff5425f1bc576d2f5555b5e5f4c19f8952e1",
+        "references/agent-reference.md": "ee86ac7c87ff4269585444329a55545f6953685d3495590c19eaf0c2d6fa10ac",
+        "references/batch-reference.md": "db8b339c2f19cdf8fa085bfbb8ad796f44d3695a50e64ed72eb958a7324c58da",
+        "references/cli-quick-reference.md": "504b2b638f2da3caf24e19fee41888b54b070a5748f109c251017242282b2dc3",
+        "references/clipboard-reference.md": "35cccb97edb8df05ec0b1daf3c59505baedbb62180a2b7698696b9f9fe1d275d",
+        "references/device-reference.md": "82ff8a3daf05ff9c145cdd523cb8e7933918c859cbaee38f3bff6706639e371e",
+        "references/mirror-reference.md": "4b262f0c115e82efab72a4921569ab0a2dd5fa99fbd8bc2eaab639141c408892",
+        "references/physical-device-reference.md": "73b7c6fec77ccc709bd9eab0b0dbcf28f281f8443192809bbc23e4dccbe07b10",
+        "references/recording-reference.md": "db63344f6b5ef49bae7bce89dbc46fae3501336519c64aab88c05a0994518f7c",
+        "references/settings-reference.md": "c0c537c1087775deb3087ab292770f5c95957394f312ae7f31be30cfd10effe3",
+        "references/slider-reference.md": "66b89b5a64138a72fde1606fe0a8b473bca6125c742f65b5ea864e82f0125072"
+      },
+      "license": "GPL-3.0",
+      "source": {
+        "path": "agent-plugin/skills/axe",
+        "repository": "https://github.com/cameroncooke/AXe",
+        "revision": "581c5b78960cd3f088f4f99a4e9fe12d4fb960fb",
+        "type": "github"
+      },
+      "tree_sha256": "5ad803effe2c40c2ff53fed7159eb7f6ac86b299ee5d3aa647252de75c1d3b29",
+      "version": "2.2.0"
+    },
+    "cargo-workflows": {
+      "files_sha256": {
+        "SKILL.md": "bb43e181fece30dcc790a96e04aeafc3595b44306c032644868f41724d9e570a",
+        "references/ci-and-nextest.md": "40cc5a479267bf106152d2919b6568a545ec500bf9119a5c7b32608fade887e3",
+        "references/cross-compilation.md": "dcd8c9f1862caa4b60802f6413d40997588544114c2e0952d90d4bc3786d59a3",
+        "references/edition-migration.md": "8cb971ab43b52f4cfa3a2f5fed0e16d08f87d02b65c9bf5bb659d67a7df0e2a1",
+        "references/feature-resolution.md": "ed97325ca8ba3b63ccccf4de426b8f6625530eaaa31d5bbc9fc862b11de1d22e",
+        "references/native-artifacts.md": "9c3d8d7ea1a9145aa039a672192bacdde44189006f2704135044f3c4054713d7",
+        "references/rust-1.100-upgrade.md": "f01fe4284ce485db4e6e1fa850731a6936544adf33c4eebe7f5380d3a993eff0",
+        "references/workspace-patterns.md": "4e647b5edde31d3a133f60e010d48316b59023dada7b9ca401bbec2ecec28768"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/cargo-workflows",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "ace4784dab631f36b6c68debce9cb7abf19ad9da53b135f6dc22830964730565",
+      "version": "0.7.0"
+    },
+    "emergency-ux": {
+      "files_sha256": {
+        "SKILL.md": "669365dcab34f9431170c2736abe0c4b17f161a09417dcbf5bf6ea26aa057d00"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "624d6922d6db3728c328134055e5f70450c38d348ee3a4122070e84847a3a053",
+      "version": "1.0.0"
+    },
+    "ffi-error-progress-cancel": {
+      "files_sha256": {
+        "SKILL.md": "22f7361fb5a5830121213ca9ded56ad46dd263a3c3f4567619c2517255d697e9",
+        "references/error-taxonomy.md": "fb474bf0f45686e8cdde6530e8bfa7376c3133dafd305dfcdd297fd76bfbe1b3",
+        "references/mobile-lifecycle.md": "8e80a4849df7ddb64446f988633aaec59940eefba55635a5ba69d313a57dd662",
+        "references/platform-bridges.md": "a896286d4f81254d85ecaf5e779922cc8cf80df354d20b526192c4c18ed4b344",
+        "references/review-checklist.md": "323086294b01e431b5c0949abe554beafdd3964838f54c5e61fecdfbe49372e3"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/ffi-error-progress-cancel",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "b0d052ba8b907032b63c27684619713188b7f982b5ab2bfcc5fe9c3d3498bedd",
+      "version": "0.7.0"
+    },
+    "fitness-functions": {
+      "files_sha256": {
+        "LICENSE": "7c90586a6b5c334e403c5fd11397926d85b1f063d68f6d1199b005cd61b148b3",
+        "SKILL.md": "849ff12f8f124a8743bdd80fb757b84e99160faf0ba7164da46c810989f022d3",
+        "templates/ContractPinTests.swift": "de22a8ada63d5eb8fcd0b9587d761198a6fdcb79919b9f89ef403057a0ed26fb",
+        "templates/ImportBoundaryTests.swift": "37c52872c53e055719858acd801da5d891d7eebb89bbda2b5d9d03fcd9de40e4",
+        "templates/NetworkSentinelTests.swift": "96b83984a82a8a4c454d1b53c99799e59d365f41f6bd710c2c6e2c95dcc13a5c"
+      },
+      "license": "MIT",
+      "source": {
+        "path": "skills/testing/fitness-functions",
+        "repository": "https://github.com/rshankras/claude-code-apple-skills",
+        "revision": "9ffb83138209057875698dd11c1720c657c47a92",
+        "type": "github"
+      },
+      "tree_sha256": "d8f8a6b01892e31b757de090b44a6b18ac004c64493d9c453cdf6a7ddc4dc54d",
+      "version": "1.0.0"
+    },
+    "ios-accessibility": {
+      "files_sha256": {
+        "SKILL.md": "69abdabe67ca69a339143c9ed8444a56fffc36bcef05f70d586eac180c593fc6"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "d48cfd902304e68b4a1128b58c2c2e330d7562a8892276c46e07053ec81bfa06",
+      "version": "1.0.0"
+    },
+    "ios-build-test": {
+      "files_sha256": {
+        "SKILL.md": "6ea03a7a2d3b93d9e99e9dcbd3d24cf8274e79294112ba41b0a5eb2536ee606a"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "2cdaf7f04de81c77aef0e96811a4dccf1171b1c520b427b46b7035e742489f57",
+      "version": "1.0.0"
+    },
+    "ios-privacy": {
+      "files_sha256": {
+        "SKILL.md": "f4a82edcc3a13b022eb0e4d1c3c4270c82519802a29e505e50793a5794cd262c"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "a7e012328fc4c8a8fd9358cbba1d2db8dce73b7dae2e7dedc2fd1651eb46d90c",
+      "version": "1.0.0"
+    },
+    "ios-ui-stress-test": {
+      "files_sha256": {
+        "SKILL.md": "58bd14c60e85f469b35056e0df80ae486df11e907c98bbf7b305551f7d51fbe6"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "0a8a8db358f7b3a0d93dc52352938730f1d10d9068acbd57f6a8b48454e08f56",
+      "version": "1.0.0"
+    },
+    "memory-model": {
+      "files_sha256": {
+        "SKILL.md": "83f22a26c719a429851872690afc9e3a596c5c83ef0cf30251e7cbc10ebc8794",
+        "references/global-state.md": "68f653ef88ce2cf1e2a1440afe6ffef2e67b1f3fb9f0c956c5169218dcaf0b2e",
+        "references/ordering-patterns.md": "77e11bbe060a252f8e05f3838ee447d97405d3427e9f6ed0502b6234a363eb3b",
+        "references/platform-memory-models.md": "8cc95d09b82ea509b6d5c306f102dd54e9c94d927682a611bac332e9dd862159"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/memory-model",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "25550a6638056e36937089494da7c351caf21391dbc8ebe1a55f544f217529e0",
+      "version": "0.7.0"
+    },
+    "offline-first": {
+      "files_sha256": {
+        "SKILL.md": "c6397ccfa6262d4fd2509fe9fa92586e6b07215c72afb94b8768c36e7494c1d4"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "8aa61e7699d2b0fc4f2c124d60f92df5d986c3f71139f167e87bd417780cd3c5",
+      "version": "1.0.0"
+    },
+    "readiness-domain": {
+      "files_sha256": {
+        "SKILL.md": "81da189ef8a2fc55e40956d225883350a3e9a8439cd3787b1f7bfc4aca46b5d4"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "c3e795fc620e2ade4200247ee72a1f69fecd71bfe461d964dbf1dc8c7761bc5a",
+      "version": "1.0.0"
+    },
+    "rust-allocators": {
+      "files_sha256": {
+        "SKILL.md": "c678f14100a7a6a7b5bce43c53e325818babfc79236eb80485e075b89bf5dd2a",
+        "references/contract-probe.md": "db0e77e3fabc2c261e56ae5afdd100396af7faf6866dae434bb91f5adf187284",
+        "references/ffi-ownership.md": "9cedef6756f6f93e129e25f1159655057767133aa17161310f0023f37a858231"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-allocators",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "c0193abb9c2de674f87f12be0176270e2f1d2df69287057d0d064cd58185ea8c",
+      "version": "0.7.0"
+    },
+    "rust-async-internals": {
+      "files_sha256": {
+        "SKILL.md": "ec869a042bcd3d1d5f0fcb1421295c8395f6261085ba4223feefeaafbaf05df9",
+        "references/async-bounds.md": "a92c564a1fd2b4545a7f12a74d7ec7418ba20eb28388232c93817915eaaf51b9",
+        "references/cancellation-and-shutdown.md": "0a208208d2b6cc636fb04ddc517a00623792f98da73772f2c12c557e8892237c",
+        "references/drop-guard-rollback.md": "4ab741b1e3e6dd1231190ba975fcdabdd5cb8e7849fcaec9f4c2f1bf7c9e45fa",
+        "references/manual-poll-bridge.md": "95199b64bdde4d663cb30584416090c3abf7806c5bc95675056e4b5f962716df",
+        "references/runtime-and-foreign-threads.md": "d4a558635a2d443a51b1961feb8a1b344ab5e69dad8793719bbdbfcd093deb0c"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-async-internals",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "9b6eca2561ec76908948f94beb505e1d5d011912f604d66567dafcbbe2b7fcaf",
+      "version": "0.7.0"
+    },
+    "rust-borrow-semantics": {
+      "files_sha256": {
+        "SKILL.md": "4e7eba340fc6b9ed5f544a85d94739826be074b607e25fe4f2fdd7826f77d674"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-borrow-semantics",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "fb8aded1457adfbab8917f97f6db40e93fe395e0e754a9c100ae6701df3c9004",
+      "version": "0.7.0"
+    },
+    "rust-callback-bounds": {
+      "files_sha256": {
+        "SKILL.md": "b0c8ff03a41187cb346b68c73291a15bb2eda59b77f4c731b896a4847ec69c91",
+        "references/closure-capture-semantics.md": "763d9049878ee39765161168fd9b23bf5424da09e6dcf9ba52f6568967329f54",
+        "references/hrtb-diagnostics.md": "6b2dc19cff0686a136bed8237f20f36f982da15244b9e226dfcfeae9c94f6bfd",
+        "references/key-projections.md": "bb6b02aea6c41db2488c1eba7a1f00983faa3ab9ebf19a87e54849f90494e094",
+        "references/storing-callables.md": "4f02dcda112316c9859446ea6ed94e52192a2c7c1cbd28d479fbaeeb1d234691"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-callback-bounds",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "cb45fed9e8c71b23b64cbbfb57cbffba61f24e715b96de338db8c095b7675f47",
+      "version": "0.7.0"
+    },
+    "rust-code-style": {
+      "files_sha256": {
+        "SKILL.md": "dc31cda06eeb9f219dd148680538065d6cf0207312c9fccfb0449aa4ac502472",
+        "references/iterator-style.md": "84fbb8f3ad6072e920a12befac112f5ac2ec80c865aadc51ec6222a5d29a9fbc",
+        "references/module-layout.md": "8ef0291de75243c19968b695cbf644bfaceb9bbc1621d2521316dfd00b735c20",
+        "references/rustdoc.md": "fb04a76165df54e8308d1e835c1fa1de4eb63436575561f1532ec8452eac7b07"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-code-style",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "9d23093e9c503bdcab8d5708f58ea59a9b55f2228531db0aefe77dcf5227931b",
+      "version": "0.7.0"
+    },
+    "rust-compiler-errors": {
+      "files_sha256": {
+        "SKILL.md": "898a13ff3e110d7bc032b715ffd231a8a63b4b38e0101bc46a748c58c15643d4",
+        "references/borrow-checker-fixes.md": "f7e908464beff96b8953f9aeed18ea53093388ebcebcd27b05636e6989d53862",
+        "references/dyn-compatibility.md": "4a5f78ed880b0eb8f820c6f29964eee9fa1aad08fe630c1ff852d9bff41d0773",
+        "references/more-codes.md": "e3249bfac4e62e8707fa8cd1d63e4fb3d8b7680c3780cf864f3ca45887e158f6",
+        "references/unresolved-imports.md": "f259b0c79ef08cd2a78a29f98188018d487a1e22164c9b9cd28406edfa2b563e"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-compiler-errors",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "944487fd7440b461444b1f2b1dd4426ea701ff2a72406b64d2b1632ad171fe33",
+      "version": "0.7.0"
+    },
+    "rust-crate-architecture": {
+      "files_sha256": {
+        "SKILL.md": "dd38853ec78ca3a8f16ed9c98d1746f50d5a17be5a817c3c5a9bc71168db63a7",
+        "references/dependency-direction.md": "7b44b83fe21d09e179a0525bcd32349541f09319bc6fdcabdc7200f2f6371ef2",
+        "references/direction-rules.md": "50280ced840161be1d998ba12d33342fab235ff70d1b6c33ca8b3e115ca85182",
+        "references/naming.md": "aa57be58155e91eadf88abfd02b19caa8d09d18a9d8b2922ed6211733aec27c6",
+        "references/new-crate.md": "eae7ac8bf1d493d8c65c1a4945b8c37059f85b545e2f8a6d5f4e75a6e60cc434"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-crate-architecture",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "4b6020edea4b0d1763a4d4203be564735531878406f99cad71d7e11d8b867fc1",
+      "version": "0.7.0"
+    },
+    "rust-discipline": {
+      "files_sha256": {
+        "SKILL.md": "6f8a600aeeb9cec98a67f4f44db9266274f4c4df20b7469f32983ff84dc1bcae",
+        "references/api-conventions.md": "e4737a0f060cea2dd28886df287276661b37ce057d6e85b30b531b6c957ff246",
+        "references/argument-shapes.md": "dc52978b0c36468d55115c5ae7ca0de93d82a9ef546fa6628825ba1121a05f5a",
+        "references/data-shape-traps.md": "c5d05a12231cb8ab043963e378fad9d303a6e0ce3e2a255af014c5234fa0dd64",
+        "references/drop-and-raii.md": "b69c0a363c7cb73f24ad776770893a615273ba98985ac5901b4377dfe6e72ded",
+        "references/ownership-and-concurrency-traps.md": "115a70a292b7a7a0941704fcbe6ed9a5d86eddebb4266b70daee143cbfdaf570",
+        "references/review-checklist.md": "ab28ea455e1e7c9ee94aa8d3fc5463d3b3e66b7f85fdedce2e1e50192a1f2639",
+        "references/topic-owners.md": "527a6a81e917a096078567a974b5abbae18f7fe676b42d171c56e4680bd815b4",
+        "references/trait-resolution.md": "f5aa4fb54680c0e55c2c0136118ae09747d6b57afe7979c93ceae35752119553",
+        "references/type-and-trait-traps.md": "be8d66d3e1dd20c47e54d4d26cbe5b59b1829a304f5d3e63dafc6775f6d82bea",
+        "references/type-level-api.md": "d5ba047921f359df8f77599001a630df03ad46ed29b093b05f891e0b2b64735f"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-discipline",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "e2c5df5b972e4a88b5132103dccd287e6d1a46025dd15181ccab847f9a44e24a",
+      "version": "0.7.0"
+    },
+    "rust-error-handling": {
+      "files_sha256": {
+        "SKILL.md": "4f5fff131419fb329bd29b6cbabd260418e0183b59d822a5d087d2d04b1fb9a6",
+        "references/library-errors.md": "2bfbd44641febe6d69f2a59a011219036cd0360120ae3c7ebb4b64f1fb8afb65",
+        "references/main-and-logs.md": "bbf4e67de497390ac9900a735303591887fecdf4f334489031cdec39b2b45a28"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-error-handling",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "351b22b8e9b81c59d89c28a5ce671b8bb63acebfe7f264c7e43aeee28fc4529c",
+      "version": "0.7.0"
+    },
+    "rust-event-loop-state": {
+      "files_sha256": {
+        "SKILL.md": "9db9d64a550db3f51dafa68041b4d048e7d938876f2c80eddbae60e67b671271",
+        "references/coroutines-and-generators.md": "e83e20513bbec61748c839cae7c8f4c49388fe370240c2d72f2b71a6ec38e5dc",
+        "references/review-checklist.md": "d0d97de8cce914d122da5820fc51cd7c81108cb3feff48990742023d141632a5",
+        "references/state-partitioning.md": "98f3d74f3fcfa6c75287804591b9687f758c7f04f507e8ce211084492c445a5d",
+        "references/suspendable-routines.md": "6a5b5f29ce58ea11e0c7c1fcb63d4f0eec20006654b009c96359e225619894a0"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-event-loop-state",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "76cfa5ba57821b92a46a66cd3aa3c7732e3fe137bc328bc70b56dd80610fd023",
+      "version": "0.7.0"
+    },
+    "rust-ios-build": {
+      "files_sha256": {
+        "SKILL.md": "1f45692e836a478d905866c9a1a3e2520b2d15e090a02cec65e3e148f6cff2e5",
+        "references/packaging.md": "50cf49fee5ce294f951452d6ec1520b864bcac5a6765c0d4dfd59b7b5d5de0ed",
+        "references/release.md": "05b9a56e7f5779867fce89c230f2ce6cae5ef4b03de26d0386203de3cea86a3f",
+        "references/swift-smoke.md": "413df8f030ec3d945d54236f0be1bad7cdde585a3cbc9891814113c112bd3f8d"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-ios-build",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "d354d845167ff86472175b8b4a37a29b82b0cc56a0a40fab0c94fe049a03a2d9",
+      "version": "0.7.0"
+    },
+    "rust-iterator-impl": {
+      "files_sha256": {
+        "SKILL.md": "3c80e772b458ed0c0c37ac3e52ceb06f6c57ea111998d8e178c16e8e1af3cd99",
+        "references/adapters-and-generators.md": "ab8acde16ed8752bef517b050c1082589b4881e72eed52549006f53f45d6cb27",
+        "references/diagnostics.md": "0fb4b2aa95108fe9179ea9c3ce8d33cb506896865a29c34f5fccc138e0e5d80f",
+        "references/impl-examples.md": "c7866940fdeb5a78a22f59c94c80285409a124a3a22c0528f346afd9a688ddd7",
+        "references/lending-iterators.md": "3e3a85962098642dc6186b85ab7ad43e4f6e4dc05d779e010ece1384225b0aa9"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-iterator-impl",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "e2e472521fa8c72359d44c3bfea35060988bd899c26d30d43f36326cc1ab44b9",
+      "version": "0.7.0"
+    },
+    "rust-lints": {
+      "files_sha256": {
+        "SKILL.md": "ba504eeac4d182f26c30c86d3b3bd795bd718c91f547a0bd72f9bdf8bf550bc5",
+        "references/gate-details.md": "f223e8078fb38366fd34cd8e08a212d0bc4a0142c6cf408e7697f1edb6df7aa6",
+        "references/lint-catalog.md": "85824e8564ef93d5cb66f5198365f465fb0f7a0c520826deeccddd8880c467bd",
+        "references/triage.md": "cd25de7b4e84b655ee831198f74e68708e8f457975b7f77c9960512948f884be",
+        "references/workspace-lints.md": "5c6941cfa1cb6be2c007c595221280421db49fbed15ad576dc5462a3298e3b23"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-lints",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "dd4f521aaee4f7e733ec22d0af021b0fca61d4f14b231f3229f6ab1e71cb6fc4",
+      "version": "0.7.0"
+    },
+    "rust-macros": {
+      "files_sha256": {
+        "SKILL.md": "141b21e0fc4b0c94af28e7d06d66791517832d6455177b2deed68e5bed37052c",
+        "references/declarative-macros.md": "e0b853d38b77e5877f7a0750658644c591216595008ddc6079a80762010474ba",
+        "references/derive-macro-crates.md": "e513c4c6c04cfc661fb1d8bec0dd01587997e5ecb40cd3169f60d409caacad14",
+        "references/review-checklist.md": "f5eae61edb1fa8cd6efea9c26955904c192d7211fac7ca7459bb19c09e83251f",
+        "references/syn-3.md": "adc6b18511baf1985921daf0ba51914be363987bcd4a807ebba45ebbfa023af5"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-macros",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "a2201751961c5d1e904f72ee0031bcb91a26eb0ff53eade97c8b423776415611",
+      "version": "0.7.0"
+    },
+    "rust-native-linking": {
+      "files_sha256": {
+        "SKILL.md": "276b807190b20941792175503a7f86b8158f9c8a61c18ebf8d4c25cadce0ea42",
+        "references/artifact-inspection.md": "6f4c71b7dcf3e956b3f28079f6421bd5678b200a96c6c75b001c22b6b9fba14e",
+        "references/build-helpers.md": "49e4d19d5c8b9f143e0c5682ce3f03ef63399bb5e760cbe5b390c6b864128267",
+        "references/link-order.md": "8dbf90907a05bbd4f363699501ef6de47184d44c3db9b0462b49571c942b9e64",
+        "references/runtime-loading.md": "27500a6c2bf2afbf55bcbf4f7bddf445706e7d62e7e48ec27b27c7233989605e",
+        "references/sys-crate.md": "cedfa87cde8db495042caf614608b99c4374e1df3c3a8073638a3d3a767621be",
+        "references/windows.md": "bcea552ee2f5b0b79801a64433cb8d7c6b391318d730d4f17883c538742e9e35"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-native-linking",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "feac29f1f2f2767c60f733ffe93c33bf9104ec53a0137cd8f590d29a83ee1257",
+      "version": "0.7.0"
+    },
+    "rust-panic-safety": {
+      "files_sha256": {
+        "SKILL.md": "440c97f9fae330a433f21b9df0440e8641363340e71c49623435497eb25f7c2b",
+        "references/boundary-patterns.md": "94bab308f6c442a706ca15705b2dd4df5ae0a561ea5ba2f1c16df31fbb418c1d",
+        "references/drop-guard.md": "21d362efa83392b62d0553167a4a5b153506bafb53f05a591146db83170ecc8c",
+        "references/jni-boundary.md": "d175f8720e0e09824f24f2b516c5fe13c970b5fec7a345ff80baaf101ab565a3",
+        "references/panic-hook.md": "c9c7d41bd63a9d125309abcf3093722f5ea985b0045c6d8ef3cdb84ca2121214",
+        "references/panic-strategy.md": "9f469dcd37a661184b5b6639fb7642d621a77a645db838b5a55b112cc5a8027b",
+        "references/unwind-state.md": "c45bab6acfaef81e5a8af6edba731ed255a51ae8f4565f716920aa27193ee7bf",
+        "references/unwrap-audit.md": "6b19119a6f5db7632242dd6933a069c4bc0b252dfde32ff716b270c958cf8f53"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-panic-safety",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "9071e0682e8ef0f6a992316f2141bd66a20b58ed65b525f2110da7e78e38983f",
+      "version": "0.7.0"
+    },
+    "rust-pattern-semantics": {
+      "files_sha256": {
+        "SKILL.md": "2c5508780e2786742d88f1f785d2b5bd0baafa2124f4bfe80556633250fb5ffa",
+        "references/edition-2024-patterns.md": "c08e2d69000e0f62d5194d6f342c92892465ae99ce7251e45ac2e0d28f61b144",
+        "references/guard-probes.md": "abb46390e233815440e83246e08ec6657f9935db123a6a0c64ced1d1ba278c9e"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-pattern-semantics",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "761bf5ec0d5c02a9afd195ba452f87bac9be73b852dea25824166d38082d8962",
+      "version": "0.7.0"
+    },
+    "rust-pin-projection": {
+      "files_sha256": {
+        "SKILL.md": "230974ba9e601c320205eaa0e9f38450522ee730c85d5bec372e8c739fb15d11",
+        "references/pin-projection-macros.md": "c0947d8882d3247ecd3f3cd8b03a004e3518a830a98019cea839f943b0aa0996",
+        "references/structural-pinning.md": "9f395e37fc5b70734cc5d800f49d843e9164c53df1d16190cd989d95a4be2780"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-pin-projection",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "c69e2370bc4812c3b5a8cf05d106c0b7e4c2a147537fe7d89650d6d161267c3b",
+      "version": "0.7.0"
+    },
+    "rust-review": {
+      "files_sha256": {
+        "SKILL.md": "d7f8a987428dd08ea45662f3051d321e84bdb43afc0b08c63fbe153f52ed21a3"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-review",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "7bd6acb34935fa8fe11517b5d39fb68f28e36e126f0e1b2303b45cb747637b67",
+      "version": "0.7.0"
+    },
+    "rust-sanitizers-miri": {
+      "files_sha256": {
+        "SKILL.md": "cf3d25a7c2d59a67856858134b5f16f732427d61ad061b610b87e4504e939e4d",
+        "references/ffi-stubs.md": "47e9a84e5c8e8a98e35e9eec5508d7d07c4e4a06260cc499481b74cf63f47ed7",
+        "references/host-sanitizers.md": "9db5e8115c19cac177eac89dd25ba8bf0348758cca024db364c4cce8cb401b69",
+        "references/miri-flags-and-ci.md": "9d7942ccddbac91b15a8b035a0d294453a99fd797341668ecc994889ad242f3d",
+        "references/miri-ub-patterns.md": "657b68d33dbb953b628c5b64ff052247a44ff894c11417f06b35278ef89c3715",
+        "references/platform-sanitizers.md": "18031455a29380f681a73e623f200dcd498445eb85932b68a857e51d554853a6"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-sanitizers-miri",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "9b63038d80d595e9589550bd152c76a028e6948e834e3d39d544d3b0f0a19989",
+      "version": "0.7.0"
+    },
+    "rust-security": {
+      "files_sha256": {
+        "SKILL.md": "63d525299d10410086dafae6d524e3963124512b22da4b82a3afc3cec36c8a8b",
+        "references/deny-policy.md": "f2832bbd082bcbbbf5d76036f8ce4453853d7277994e9ae7bf5e0e7ba7ae4012",
+        "references/dependency-cooldowns.md": "c9fe9347d163232a50bfabe7abacb4baeff1c04aa447f03e39e41254d0e02dbd",
+        "references/incidents.md": "b99922448669db6c0a81616067b8f3e44247f42b7fe609d1dc2c3eb11296fa7f",
+        "references/malicious-advisory.md": "057d532a65186b2e8342c38abbc06c55ac8936dbb3a3e237878511cf647f168a",
+        "references/untrusted-input.md": "9b0eba370d479141bb49060af4e43b66cf18240c73bf6a70e7d60024d94f67ff",
+        "references/vetting.md": "89723fc08cb12802c82fe674f855b2071b41d39398b74fd2541089e378c74178"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-security",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "c7b0fcf5b6db16f6a2bd75968f96ee210c14a43d99a6d14597287f01d04b81b4",
+      "version": "0.7.0"
+    },
+    "rust-send-sync": {
+      "files_sha256": {
+        "SKILL.md": "10b403a815f29b462abbcaa1aef97b3092c143f8ec94bd45f459c46fb3cfc18e",
+        "references/auto-trait-proofs.md": "d9ad1373ad86be174673dc680760d50f28cd2d4b2dfaee9e5abb2af690756fc5",
+        "references/phantomdata-markers.md": "dcb70a56c6ad6c7f2a55cd5920cdf231e75d1a260297bd11d16493b9f69e9a46",
+        "references/rustc-transcripts.md": "10f1fcc1d921048a6f42546e4cb6ede9ddd16095ef9b98cd5c7a6c94d8142acf"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-send-sync",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "00a5807e5f484e57467c813a447f9e38bcf75d62d084a2f43f3946cc88e947b4",
+      "version": "0.7.0"
+    },
+    "rust-serde": {
+      "files_sha256": {
+        "SKILL.md": "0baf7f9739738d23e93234b02310f190efe4201d3527797b42d5cb1d90514c6f",
+        "references/data-model-and-lifetimes.md": "abf11c0a1020a5ee3bdf6ecc9f5b0469cc993866708036e60e7e1e9ee1fafa63",
+        "references/enum-representations.md": "caecbe0936d80862445d271d13b6eadc78090daaa7a2ecc208250524316fdf97",
+        "references/format-crates.md": "bf2ea73c954b3b354c95887ad3ea8bb26a370004a31afd309ad2f0e3286ab7a8",
+        "references/schema-evolution.md": "faf687390ee9c748993b762f7ee6fbcd1479d9e4de14fe3fcc4f8ed85fad8c5d",
+        "references/wire-tests.md": "7e4193f1c346aa113c32f183c3208626c15ab23952398fa7f4b4dbb696160bb7"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-serde",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "7638df51db8d060f51b4c17fb32408ba33b3701a5b7ea8c05a0d0a9f72645ecb",
+      "version": "0.7.0"
+    },
+    "rust-swift-ffi": {
+      "files_sha256": {
+        "SKILL.md": "a881f98631327d3727d438ef2f0b18835e9cd61856038290a1aa2aee4c6c0247",
+        "references/async-stream-bridge.md": "0b3fa4c80c53414af5978b592fc360a22c209be4f5dfb56cd302d5564b8da1a5",
+        "references/c-header-contract.md": "a7476b3e33f230cef12919a09752a04bffb70ae684afb8766a6d657cbc41ae91",
+        "references/callbacks-and-cancellation.md": "0c1518ef1a43cb1f3e42a6597624ca8317b39cca30d9857b62a3ed8762c62f30",
+        "references/consumer-test.md": "2b04677e43f7bddc7d46d5dfbdae657e37c4586c83178e1fe9f7e52605225e00",
+        "references/handle-ownership.md": "5f9e75d8cc9d9d47b83c0c6728d0a9515e402183a0aa26990df9e8efd7c9ea53",
+        "references/rust-buffer-exports.md": "376b1a06f4c2c1247c49883802a7d3d8e591a93de3402f88a79f9db00d6d7c0a",
+        "references/swift-isolation.md": "f4e29376851d741e168bb430649c142252f22058b2bb97b107cc3add11ff70cf"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-swift-ffi",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "3720f206b480e10a5fc4eec8950335e5de5e7a127374ccf57852905458e66dc2",
+      "version": "0.7.0"
+    },
+    "rust-tdd": {
+      "files_sha256": {
+        "SKILL.md": "a12918d9e2483569e9e718b1bc5c501ba3cc655b9747f1860b14d9d94dc0440c",
+        "references/async-tests.md": "e3acd2d7279d38b66aa10ce30f2b7bf15a2c6cae7e6e829187debe0ec559ef5d",
+        "references/fault-injection.md": "5f1b08a292730303d326dcb28110bcb5b86144029e65127f7b1e4c02ccf79712",
+        "references/running-tests.md": "964148a62bbe309051424392ec9c3d416f29527b0e3ca56517f57f73812f790f",
+        "references/test-placement.md": "8f6920116c90e0bb24444493311b7fa9666caa1780c0a732fad88a0f53befcfb",
+        "references/testing-anti-patterns.md": "0a961c9456e8f1c558f5ed7037b5632a5d2212257a7352531bb443038deb3ce0"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-tdd",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "f5d028f44f53a86e1df4b6e1c418f808f825fee3d8b2ac6ffe906ff287611b9f",
+      "version": "0.7.0"
+    },
+    "rust-test-tools": {
+      "files_sha256": {
+        "SKILL.md": "8bee1d80522b051efbc00c712f9b89b9ac14487b63ef95beac1b6575946340b7",
+        "references/cargo-careful.md": "72f940459644d18d83e3fad0e327b975e2414c92fb5d230ed1264c9b4cff81c9",
+        "references/fuzzing.md": "9caec1d9564b60ce3fcdadbdfc33d451a6ccc928cc093c3a826fd25cef90769d",
+        "references/golden-files.md": "fbbfc0f1b74168510043b406b45789a006dfa93a0d86dafec742f367af3397cc",
+        "references/loom.md": "516b0c81ca64b391631f928527fda629d0a4b95c70804c5f0a12381fd3606b65",
+        "references/mutation-testing.md": "a8cebdd40c69160a8e65e59cee2a4f27ede65a0f3d05bc166724f21a14436238",
+        "references/proptest.md": "27af013d0cd627dd2bd1478c88d33199e0780ab877035b5f45520c7257f6e4a5"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-test-tools",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "25b34a48a5b82a7ea3d20e635c6f439747282d646dd1bcae2997a4dd9fa2f9b8",
+      "version": "0.7.0"
+    },
+    "rust-type-erasure": {
+      "files_sha256": {
+        "SKILL.md": "124ff448cc90f82e6bb886d226970eb38f95a5df6113c9c43e73212344c546d6",
+        "references/any-probes.md": "7ff6cc353dbdbad257b6936d8520af1a2006a29b1fc2a83f71d437991bad6aac",
+        "references/gat-anymap.md": "59afb2b840acd2e1c74c72bb87f6576a627109e9acd34c6b5050ed2d7a933aab",
+        "references/ladder-examples.md": "bd81c1c029bdf809953b888b86fe6798775758bfd594352d5d0667e4c038e847"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-type-erasure",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "de44ef4aafa1facb06622d11c8c9297e93ad48dfb4ef88903e2f96fdb5d10692",
+      "version": "0.7.0"
+    },
+    "rust-unsafe": {
+      "files_sha256": {
+        "SKILL.md": "df2d079997d92e08a26ffce89d9ea8359ed157cc16965bcd3b76588a27410dfc",
+        "references/allocator-and-zst.md": "99e7e914a25a70d4bbdc4972caa9b63e1d1178a8db41da4104876c6cfbdb60e2",
+        "references/audit-checklist.md": "f9e3765b17c72fc6e50a5e5b0863a48e0866638d9449ff4a066dc6fd17530650",
+        "references/ffi-layout-rules.md": "67a0c036ebd529f2e6bdd7e3e72ee2fb8ea7d0269cbbfe1c636670f4cb1c2c58",
+        "references/forbid-unsafe-code.md": "d96df4bdd88e8e89e53639c674ec76b6ee7b6e40563b65e98683db19eaa2ffa6",
+        "references/miri-and-aliasing.md": "4255142edbdcf6e5727fa7fd3c8f24ab12e2b491b7941eb0e7e9d6e339599bfa",
+        "references/unsafe-patterns.md": "b9df1007dc5e3207e970ed4f277fddbe3ed30254d769280a9c1a3482743e5abe",
+        "references/validity-and-provenance.md": "c2b93f265e86c5d3ba110babc26060d3d532ab3d35b7575814754c797c1e0909"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-unsafe",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "b684abc9501ed42c60f1b1ad819c3055f7bedc5f5a13ec1e1260c4001950b692",
+      "version": "0.7.0"
+    },
+    "rust-variance": {
+      "files_sha256": {
+        "SKILL.md": "0d44d682448f40077808d9ddefad1d00ff09ae3fbb2c3aad5dbd49a47b065aa0",
+        "references/variance-tables.md": "90f6ce574c2f7812f2c6540270e6a4953c2291759e22547c6429691e176270b1",
+        "references/worked-examples.md": "102059454b8c97619e0482026b7715d7c80d42931c7a3fa801d9f0c7a8c644b4"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/rust-variance",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "3d63335b2416761557c47e2e4345213040cb9f495bb8d79c5c201ce7ec9bcc81",
+      "version": "0.7.0"
+    },
+    "safety-critical-content": {
+      "files_sha256": {
+        "SKILL.md": "de8ec9c1c92238633a56eecc6a24abf2cd721dcc3eef4e4ea8c26a9103e2dcf7"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "22e7925d5ada03f25ff7051f3c988c308d06a0bf060d940f7359e13d2e415dac",
+      "version": "1.0.0"
+    },
+    "secure-local-storage": {
+      "files_sha256": {
+        "SKILL.md": "93e97f503ee5e906dc66bd2e1b235a9e6745dbce2fb3d212e02ba785cbebbbb6"
+      },
+      "license": "MIT",
+      "source": {
+        "author": "po4yka",
+        "type": "local"
+      },
+      "tree_sha256": "8454f6bc45a7ad2c03930f83abd81c1b1c3abb4a36471e84eedfc59fb1ab5f77",
+      "version": "1.0.0"
+    },
+    "swiftdata-pro": {
+      "files_sha256": {
+        "LICENSE": "b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc",
+        "SKILL.md": "3c3f9de6ae58214576f0f203e0f3742e6a3b376bd4f8ecce2d922da69016e6b0",
+        "agents/openai.yaml": "4e3f0864eb26ddb89b1af1f5b69de6c2250006e1e14da2608a76500fc53bacbc",
+        "assets/swiftdata-pro-icon.png": "6be448484728cd09655bd877e7b450fff8b12839e7fd281f1edc406748ebc51d",
+        "assets/swiftdata-pro-icon.svg": "876f9b502c4565f51a9ef1e57c15fb0821e3272d28da32d2d42e13ecd9992425",
+        "references/class-inheritance.md": "05b22c87e9864a47517ba095c9a870dc320f0e6f4cd85ff9f0b54c5ca356a41d",
+        "references/cloudkit.md": "52a549b1713d55be183b79af595d37729426af0abea36ed05f932b718d8ee11f",
+        "references/core-rules.md": "8bf45a2af28bfb0648303bb520d3d317d2794b56fcfabe599c4785ccdf02f80a",
+        "references/indexing.md": "909167e538461bf517f8fc6b00bfe70d1c8ea19b12a4749088823c275de52a82",
+        "references/predicates.md": "623c3195fccdec0ec95c0291223ced7491025b04e59c0b4f4fe5ffd23eb1019b"
+      },
+      "license": "MIT",
+      "source": {
+        "path": "swiftdata-pro",
+        "repository": "https://github.com/twostraws/SwiftData-Agent-Skill",
+        "revision": "922d989473a9914210b41529a1ac5636aff4b8c1",
+        "type": "github"
+      },
+      "tree_sha256": "aa1f99180e7ef8a7dbca26842bfe4f549f0d1731d2be68d6ed31dd36cca01e11",
+      "version": "1.0.0"
+    },
+    "swiftui-expert-skill": {
+      "files_sha256": {
+        "LICENSE": "8f5fd8e5cddb015b5627e45e68b256356586144288a4a0a3db87e38bcb0c9155",
+        "SKILL.md": "3c46373c4c7fed41d6d2e5182b59db716f55d33267cfe4a19b51a741193be090",
+        "agents/openai.yaml": "48dc200e480dac5598a4b7d3e3635fd5431e21d9dfef77e08b724fbb9871ced0",
+        "assets/logo-small.png": "befad5069b4c95bbb3612e41e2b7fde601de7e022d8cc0d07570f0c7ec234d11",
+        "assets/logo.png": "ab58235e3739a6c83ea8e29f5847ddc65895a6aa3772e17e901dacee101258a6",
+        "assets/logo.svg": "d51b96d6df3ba250f7a47e7d74f9491ab891363e130cdd3f4e35b3fe132178d4",
+        "references/accessibility-patterns.md": "bb942dd3b31fa24aa051943a6b7754a2de45a263dda0da3ac9dc2c7ce43b14d2",
+        "references/animation-advanced.md": "ed395dcc1d26730dd45b166e98442cac008ab4714de70b32f41b23b7a995e8e5",
+        "references/animation-basics.md": "5c6e8911c4011d772db061d3438ec07491bf1c467ab87af4d56e21720a189c9f",
+        "references/animation-transitions.md": "20e5685f50588a48816d2f8d475db82109c528bf603c4a54f4a545f1b914f896",
+        "references/charts-accessibility.md": "772d1c1099a5cc7eef172a206ae60c9269da5d8b6c6a1f885854a1b04f6f619b",
+        "references/charts.md": "32dd76aae9ccfafa817bb5d6862e509ee3966d40653ab28d715348b3859c3158",
+        "references/document-apps.md": "fc392cf67384f3b4ac9be81c49560b7454d0455adef08d75da11779618d3fb1c",
+        "references/environment-patterns.md": "0425978dc6aceb1c009ff35ebd789caca6aae1315b39f3aacbd748f5b4a5a2e6",
+        "references/focus-patterns.md": "35e411675ba93ce92b9b652c804d8349b7f693a9928017b201ae802077e73ab6",
+        "references/image-optimization.md": "9ddcf2e22bc6a645d11374cfeddc66bd35486c1b635a1b04f653b84ac61f793c",
+        "references/iphone-duo.md": "f1129c5806860b0d66c9855ab10e964f75c24a98fd8702c1510f64ba4ec2c19f",
+        "references/latest-apis.md": "19ba6a56dd5bf7f13c7c3032756a75a5ec04a56ca956a48c2ed4e6af530026b2",
+        "references/layout-best-practices.md": "e15e2426285362d4c5271462eba8ca603f0cbb902eb1ded0bda90598523db103",
+        "references/liquid-glass.md": "a96ff9cbd81c37ab268cdba9971b80e7ca7c2e75a141582c60ee78fa334ae89e",
+        "references/list-patterns.md": "2002b89b5c869e54b69f4ab3e61f9a3d715fd6b56a1d5284fe900dc2353f0537",
+        "references/localization.md": "f6adcf85da40bd011e9aa585cd45cca96223f2d8f9ec4f55b5bda87c2538d574",
+        "references/macos-scenes.md": "ac464e1f81b97638d799b1482196b553e85a27d7599fe5d571f8e9dad37d1fdf",
+        "references/macos-views.md": "a82101901fadee2f6cf7b1400fedaea73bab0a07f5aafef38631cdaeee6af63d",
+        "references/macos-window-styling.md": "0c9fc677599d5488e9c58a05d6a5a4a61001d439db4cf7626c222601493437bf",
+        "references/modifier-patterns.md": "24d08e954398da0787e8dbac764bb20c53447e33260cf890c025fc915c2037cc",
+        "references/performance-patterns.md": "b9852a61cd090d08527f9f0ed72cb0d5aed856754c6613510373875f4085b482",
+        "references/previews.md": "fdf50f169607ddb7e9c03218957df2b2d733e211f591ac86c99816ca058ede01",
+        "references/scroll-patterns.md": "0b9219fbda2ddf10b966b6d7a6239c26ecee363bf194e99c2facdff586c199e0",
+        "references/sheet-navigation-patterns.md": "de2daedcfac6433dc1b458a399d6288eed5b8ff4e4096a37ad804aa0e8bfaa66",
+        "references/soft-deprecation.md": "ac907d3729e75747c6b19e9cc6a911337c05b8ff1c25695495ce7cda9d2f5548",
+        "references/state-management.md": "b0f9055bd5561df5c512dd39b375571dda2f074f626e9636305f0e659c751a39",
+        "references/styled-text-editing.md": "f8dc9bb560107ff8f9e286e3876929f0285c2548195e0c7dda0daa6de70e58fd",
+        "references/text-patterns.md": "26b960e9c8c7f5e15e9b2e297b6bd36eb872ec4ab8a0a84f61aa9c64d50191b8",
+        "references/toolbar-patterns.md": "e57a64be79177888325ece20a4f7cf74d0b2d8d7793b7a2cf8f20ed347bfb1a1",
+        "references/trace-analysis.md": "e5c2c8e6a846b77f9ee26023e966f067d798a62ef5eb008c5302df1cd3fc9c59",
+        "references/trace-recording.md": "866f1a1ab9bc916b5a81f113c0d508f0c8cd8239c252192ab3a983c78d8e07e5",
+        "references/view-structure.md": "31a5f67c2f171df684b2feebd5683674d573315bdfcb0098fbc0981b7a5b8322",
+        "references/webkit-integration.md": "73a893af77b52c05b3ea8e3e378c82bb9066cb887a2ab7485ec128bb95ba9541",
+        "scripts/analyze_trace.py": "f40d49cfd4b5afcea717560787c34dcef1574f831a55a7d846303910df539636",
+        "scripts/instruments_parser/__init__.py": "fdf7c99bed236e0fb71524b155be864a00a71af4997d6848c6c33f49fce62861",
+        "scripts/instruments_parser/causes.py": "cf6e067e5f47130562522ed27ca4f2551d0b2de669b5063db950e220e19cbd1f",
+        "scripts/instruments_parser/correlate.py": "c4bd0c6d14cc96e03cf058ae134c661ace6de5d9b95d417e742278a9c86d064b",
+        "scripts/instruments_parser/events.py": "e389fed14c398732aadb04bddeed399d4856eca24741396e3c845d4a4a95be57",
+        "scripts/instruments_parser/hangs.py": "af779727b7342186606021acad8f38dfb88778ee068a95d0a9b119f415bc5162",
+        "scripts/instruments_parser/hitches.py": "39c4a6d96fa4447709eeff98f033a2a6cac1a70b205fd543b7711e1d4759dd2f",
+        "scripts/instruments_parser/summary.py": "dc856a29008aa2218cf30fc82db133f75efc1f67580b27fb3077f17ccc365296",
+        "scripts/instruments_parser/swiftui.py": "f499b222b24c2129208284ccc61d6d0ac27bfe67831a5f7db51848f83d20fdd5",
+        "scripts/instruments_parser/time_profiler.py": "dd3ab3f6e8e41b8ad00bbbd38ac96ada12a945bd82e51c923ac912fc46bff9b6",
+        "scripts/instruments_parser/xctrace.py": "b680bddb80d7f63ff97b7ba69b1c9ddda57d4080d601e9a1a47f09e81c2870ce",
+        "scripts/instruments_parser/xml_utils.py": "f0f4476f0f1f0ce9ad5779509b59c2c77b0f7438a57d358aa76e715e7a23b4d6",
+        "scripts/record_trace.py": "7d9c33de1146a274f6ca45790a25f4421ea697893e18a0a6b2ccfb401e245891"
+      },
+      "license": "MIT",
+      "source": {
+        "path": "skills/swiftui-expert-skill",
+        "repository": "https://github.com/AvdLee/SwiftUI-Agent-Skill",
+        "revision": "9897311e3e42cc77e87603226e74bea711092fbd",
+        "type": "github"
+      },
+      "tree_sha256": "b9959efec05d2cdd794b20349aa268919ca0eb51e1df9d94c4d404393ab43108",
+      "version": "5.2.1"
+    },
+    "swiftui-pro": {
+      "files_sha256": {
+        "LICENSE": "b9b479e6df9f27cbc8e7abe91f771b396f3f0fa114d070c7c0b02c820c6b74dc",
+        "SKILL.md": "f4144d7667449154fc49db49d17113f8893714439d9f4f146a40bcd677bf2521",
+        "agents/openai.yaml": "4876337a660572a905a377dc4061805c05bbc617c9569a831eb23058965645cb",
+        "assets/swiftui-pro-icon.png": "51a28a5834e6d251def3c562712db1e2124e6d67b62be89fe4c1ca628e37a70a",
+        "assets/swiftui-pro-icon.svg": "a15c0a3030f08ffcc442aed9b7f2f19840877e43f980ad4dfdef515e9aeb44b3",
+        "references/accessibility.md": "46f865d3e5cf63f4394e8d55628e06897bf9eec7409d69331931225eac69a198",
+        "references/api.md": "a12fb9dcc02093b560dd82e2882556d7cd2d6652edc0006eb24ebc14bc669448",
+        "references/data.md": "291a81fb0fc1befebcafe576d9e35cc8d47bb4d63baef50f6f2292300be797dd",
+        "references/design.md": "8f2d05504e4d51dc2a0d91d2b0a580457cd98d0145826e4c0bc35dc67f006793",
+        "references/hygiene.md": "18c945717a842912180c218c10e7e76b496c11a87a77c1be65a504c70850877c",
+        "references/localization.md": "54f1d15bd8f726409a72622964005d2732148da614dc022bf7729f68ab246571",
+        "references/navigation.md": "24b95bbaa01970ff0a6625a7a201d81191ab1746dbe317bd7583d1f3f7ce53a3",
+        "references/performance-plus.md": "b7c77ac07548f9f8b6440daab607b0fa22796fc498ca644e3fa9890ee7912068",
+        "references/performance.md": "82ee00cc74109dd7e6296dc872d410742a8584ad6d0bc4ae902fad0220392e38",
+        "references/resizability.md": "2e1a88a675fe2eaf326fb1a50fafae4123725e6b4278c311c875335651a60226",
+        "references/swift.md": "c21c2f906d902444ad41179cf4481fb1484679f8b2c61c87122e35648aee8cd9",
+        "references/views.md": "293e2ce342d28b10b00d0d053da8355378ad6701c85066c90e4da48bf553dac5"
+      },
+      "license": "MIT",
+      "source": {
+        "path": "swiftui-pro",
+        "repository": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+        "revision": "f9800713b24580bc444931949aad4519128605e8",
+        "type": "github"
+      },
+      "tree_sha256": "4f47b252284fd8405bdad2d43fb7724415c55a4358f82789631046b2aa23d98d",
+      "version": "2.0.0"
+    },
+    "uniffi-boundary": {
+      "files_sha256": {
+        "SKILL.md": "55bb507aded5c3b4bd36b342480a0bd4a787f5e814123712dc14cbf97a1429dd",
+        "references/interface-patterns.md": "b7a34cbbfe56eea4ae5afa01c3a8240404bbe8d4304b42d86e71d8115b06ed5e",
+        "references/panic-free-exports.md": "c1d0a5e11e4193e479743ede458b12d7c8fcb76715129c9c495596347de9f98b",
+        "references/review-checklist.md": "a32a46e9cef986e6f761adf3c87eb7f515dfee6c9887f02f4a30c8cf4fcfa616",
+        "references/type-mapping.md": "94785f5d6b3ed3cfcaa2b415a87fa0fcc683fcd5d7f98ec520424baa3f107663",
+        "references/versions-and-sources.md": "76f02776b807c6621f6a42b5fe5c38bc16724f161f5b019c19fb01efdc2143d7"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/uniffi-boundary",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "59cf0cf205f337958b7d7d273db574b4c53da3b9c48cb5525179c53b94cc240b",
+      "version": "0.7.0"
+    },
+    "uniffi-packaging-versioning": {
+      "files_sha256": {
+        "SKILL.md": "0a9f30eee22731059d30b14399fa3ac45bafbda90805a5a0e128870c4e56ed46",
+        "references/binding-compat.md": "524d7910767bc7c064682b769777675386fc70605e1cbbd126497eb74704c4bc",
+        "references/platform-artifacts.md": "139399b065c831d94a14b1a4ffaf846da22c2cb6acea39d4a278db229eb58db7",
+        "references/release-proof.md": "7c10d10fdc3c5cea74c3520b6de62f1c890cd637f7e904ddeccab581f5cba6ae"
+      },
+      "license": "BSD-3-Clause",
+      "source": {
+        "path": "skills/uniffi-packaging-versioning",
+        "repository": "https://github.com/po4yka/rust-skills",
+        "revision": "3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0",
+        "type": "github"
+      },
+      "tree_sha256": "2864fdb8ecfee0a48384d8a6ebe6a3f9184398c00d2f9f67ff5de9b40d4bf337",
+      "version": "0.7.0"
+    }
+  }
+}

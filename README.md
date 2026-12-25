@@ -27,7 +27,9 @@ You can test the Rust core on Linux or macOS without Xcode or an iPhone.
 cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
 ```
 
-On a Mac, run `./scripts/check.sh` or `build-gate -- ./scripts/check.sh` to check the core and the app. The script checks Rust formatting, runs Clippy and the core tests, builds the device and simulator libraries, generates the Xcode project, and runs the app tests with Swift Testing.
+Use Python 3.9 or later to check the [project skills](docs/skills.md) with `./scripts/verify-skills.py`. This check works offline.
+
+On a Mac, run `./scripts/check.sh` or `build-gate -- ./scripts/check.sh` to check the core and the app. The script verifies the skills and tests the verifier first. It then checks Rust formatting, runs Clippy and the core tests, builds the device and simulator libraries, generates the Xcode project, and runs the app tests with Swift Testing.
 
 The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the `DESTINATION` environment variable to select a different simulator.
 

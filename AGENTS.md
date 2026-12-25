@@ -29,11 +29,26 @@ another language. See [README.md](README.md) for setup and current feature limit
   you generate or build the Xcode project. It creates the Swift bindings and the
   static XCFramework in `.build/`. Keep generated bindings and binaries out of Git.
 
-## Rust skills
+## Project skills
 
 Use the most specific skill for the task. If its description is missing from the
 client's list, read `.agents/skills/<name>/SKILL.md` directly. Open references only
 as needed. Claude Code uses relative links to the same files in `.claude/skills/`.
+See [the catalog](docs/skills.md) for versions, sources and update steps.
+Run `./scripts/verify-skills.py` after a skill change. Keep project constraints
+in effect when an upstream example uses different settings.
+
+| Task | Skills |
+| --- | --- |
+| Write SwiftUI screens or review existing ones | `swiftui-expert-skill` for implementation, `swiftui-pro` for review |
+| Build, test, or operate a dedicated simulator | `ios-build-test`, `axe` |
+| Check assistive technologies or reproduce layout and lifecycle failures | `ios-accessibility`, `ios-ui-stress-test` |
+| Review SwiftData, key access and recovery, or visible data exposure | `swiftdata-pro`, `secure-local-storage`, `ios-privacy` |
+| Check offline behavior, manual probes and supply estimates | `offline-first`, `readiness-domain` |
+| Review urgent navigation and verify card content | `emergency-ux`, `safety-critical-content` |
+| Turn an architecture rule into a regression test | `fitness-functions` |
+
+### Rust skills
 
 | Task | Skills |
 | --- | --- |
