@@ -1,0 +1,69 @@
+# Working on Luchina
+
+Luchina is an offline preparedness app for iPhone. Use Russian for the app interface
+and Simplified Technical English for documentation. Reply in Russian unless the user requests
+another language. See [README.md](README.md) for setup and current feature limits.
+
+## Scope and ownership
+
+- For a review, diagnosis, or plan, report findings without editing files unless the user requests changes.
+- Before editing, check `pwd`, `git status --short --branch`, and the relevant diff.
+  Other sessions may have work in this checkout. Preserve staged, unstaged, and untracked changes.
+- For an implementation request, identify how to verify the result. Make the smallest
+  complete change and test it. Reuse nearby code and keep unrelated cleanup out of the diff.
+- Ask before adding a production dependency or changing the requested outcome.
+  Commit, push, open a pull request, or publish only when the user authorizes that action.
+  When asked to commit, stage only the intended changes and inspect the staged diff.
+  Keep `codex` out of Git metadata and pull request titles and descriptions.
+
+## Where to make changes
+
+- Keep supply calculations and network diagnosis rules in [Core/src/lib.rs](Core/src/lib.rs).
+  Rust must remain testable without Xcode. Swift collects device observations and passes them through UniFFI.
+- Put navigation and session wiring in `Luchina/App/`, screens in `Luchina/Features/`,
+  and household data and storage in `Luchina/Data/`. Follow the existing SwiftUI and Observation patterns.
+- Edit [project.yml](project.yml) for Xcode settings. After changing settings or adding,
+  moving, or removing source files, run `xcodegen generate` and review the tracked project diff.
+  Check for unrelated project edits before regenerating.
+- On a fresh checkout or after Rust changes, run `./scripts/build-core.sh` before
+  you generate or build the Xcode project. It creates the Swift bindings and the
+  static XCFramework in `.build/`. Keep generated bindings and binaries out of Git.
+
+## Product constraints
+
+- Keep startup, action cards, and local calculations available offline. A locked
+  session must still allow access to emergency cards and the manual network check.
+- Keep missing supplies distinct from zero. Only show the overall minimum when all
+  five categories have valid estimates. Use the household's estimate for medicines.
+  Never calculate doses. Medical instructions require expert review before inclusion.
+- Run network probes only on user request. Distinguish an inconclusive check from
+  a failed connection. Two site checks cannot establish why connectivity is limited.
+- A saved check-in is local. Let the user choose the SMS recipient and confirm sending.
+  Never imply delivery. Do not call emergency services or send real messages in tests.
+- Preserve the protections in [Vault.swift](Luchina/Data/Vault.swift). Keep the encrypted
+  snapshot local and out of backups. Require user presence for key access and lock
+  the session in the background. A read failure must never overwrite the existing plan.
+  Use synthetic household data and temporary keys in tests. Keep real personal data
+  and keys out of logs, screenshots, and fixtures.
+
+## Verification
+
+Use the smallest check that covers the change. Run one heavy job at a time.
+When `build-gate` is available, prefix the top-level build or test command with
+`build-gate --` once. Reuse the checkout's build cache.
+
+- **Documentation** — Check paths, links, and commands against the repository.
+  Run `git diff --check` and inspect new files separately. No app build is needed.
+- **Rust** — Add regression tests next to the affected logic. Run
+  `cargo fmt --manifest-path Core/Cargo.toml --check`, then
+  `cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast`.
+- **Swift or UniFFI** — Cover behavior in `LuchinaTests/` with Swift Testing.
+  On macOS, `./scripts/check.sh` runs the Rust checks, builds the core, regenerates
+  the project, and runs the app tests. Set `DESTINATION` to select another simulator.
+  This script already includes the build and generation steps above.
+- **Interface** — Inspect the changed flow in the simulator with Russian text and
+  large Dynamic Type. Check applicable empty, locked, offline, and error states.
+  Shut down only simulators you started.
+
+Review the final diff. Report what changed, which checks passed or failed, and any
+remaining gaps. Distinguish simulator results from physical iPhone verification.
