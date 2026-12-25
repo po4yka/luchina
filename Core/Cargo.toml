@@ -1,0 +1,19 @@
+[package]
+name = "luchina-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "bindings"
+required-features = ["bindings"]
+
+[features]
+bindings = ["uniffi/cli", "uniffi/cargo-metadata"]
+
+[dependencies]
+uniffi = { version = "0.33.0", default-features = false, features = ["macro-scaffolding"] }
