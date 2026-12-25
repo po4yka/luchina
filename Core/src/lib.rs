@@ -1,4 +1,5 @@
 mod morse;
+mod pressure;
 
 uniffi::setup_scaffolding!();
 
