@@ -47,8 +47,11 @@ final class AccessTests: XCTestCase {
     func testToolsHideMissingHardware() {
         let app = openTools()
         XCTAssertTrue(app.navigationBars["Tools"].waitForExistence(timeout: 8))
-        XCTAssertFalse(app.buttons["tool.light"].exists)
-        XCTAssertTrue(app.staticTexts["This iPhone does not support any of the tools"].exists)
+        // The simulator has a speaker and no light, compass, barometer or motion sensor.
+        XCTAssertTrue(app.buttons["tool.whistle"].exists)
+        for tool in ["light", "compass", "pressure", "measure"] {
+            XCTAssertFalse(app.buttons["tool.\(tool)"].exists, tool)
+        }
     }
 
     func testLockedLightControls() {
@@ -80,6 +83,97 @@ final class AccessTests: XCTestCase {
             XCTAssertEqual(sos.value as? String, "0")
             app.swipeDown()
             XCTAssertEqual(steady.value as? String, "0")
+            app.terminate()
+        }
+    }
+
+    private let largeText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+
+    private func open(_ tool: String, in app: XCUIApplication) {
+        reveal(app.buttons["tool.\(tool)"], in: app).tap()
+    }
+
+    @discardableResult
+    private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
+        for _ in 0 ..< 8 where !(element.waitForExistence(timeout: 1) && element.isHittable) { app.swipeUp(velocity: .slow) }
+        XCTAssertTrue(element.exists, element.description)
+        return element
+    }
+
+    func testLockedWhistleAndMorse() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: ["-whistleWarningAccepted", "NO"] + largeText)
+            open("whistle", in: app)
+            let whistle = app.buttons["whistle.toggle"]
+            let start = reveal(whistle, in: app).label
+            attach(app, "Whistle-\(locale)")
+            whistle.tap()
+            // The warning comes before the first sound. The second button cancels.
+            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 8))
+            attach(app, "Whistle-warning-\(locale)")
+            app.alerts.buttons.element(boundBy: 1).tap()
+            XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 8))
+            XCTAssertEqual(whistle.label, start)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+
+            open("morse", in: app)
+            let text = app.descendants(matching: .any)["morse.text"].firstMatch
+            reveal(text, in: app).tap()
+            text.typeText("SOS!")
+            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.waitForExistence(timeout: 8))
+            attach(app, "Morse-unsupported-\(locale)")
+            text.typeText(XCUIKeyboardKey.delete.rawValue)
+            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.waitForNonExistence(timeout: 8))
+            XCTAssertTrue(reveal(app.buttons["morse.send"], in: app).isEnabled)
+            attach(app, "Morse-\(locale)")
+            app.terminate()
+        }
+    }
+
+    func testLockedSensorTools() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: ["-simulateSensors", "on"] + largeText)
+            for (tool, element) in [("compass", "compass.bearing"), ("pressure", "pressure.value"), ("measure", "measure.base")] {
+                open(tool, in: app)
+                reveal(app.descendants(matching: .any)[element].firstMatch, in: app)
+                attach(app, "\(tool)-\(locale)")
+                app.swipeUp()
+                attach(app, "\(tool)-2-\(locale)")
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+            }
+            app.terminate()
+        }
+    }
+
+    func testRefusedSensorsExplainWhatWorks() {
+        let app = openTools(arguments: ["-simulateSensors", "denied"])
+        open("compass", in: app)
+        reveal(app.staticTexts["compass.denied"], in: app)
+        XCTAssertTrue(app.staticTexts["From magnetic north"].exists)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        open("pressure", in: app)
+        reveal(app.staticTexts["pressure.denied"], in: app)
+    }
+
+    func testLockedStormAndUnits() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: largeText)
+            open("storm", in: app)
+            let button = app.buttons["storm.toggle"]
+            reveal(button, in: app).tap()
+            attach(app, "Storm-delay-\(locale)")
+            button.tap()
+            XCTAssertTrue(app.descendants(matching: .any)["storm.distance"].firstMatch.waitForExistence(timeout: 8))
+            attach(app, "Storm-\(locale)")
+            reveal(app.descendants(matching: .any)["storm.warning"].firstMatch, in: app)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+            open("units", in: app)
+            let value = app.descendants(matching: .any)["units.value"].firstMatch
+            reveal(value, in: app)
+            attach(app, "Units-\(locale)")
+            value.tap()
+            value.typeText("x")
+            reveal(app.descendants(matching: .any)["units.invalid"].firstMatch, in: app)
             app.terminate()
         }
     }
