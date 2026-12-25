@@ -11,6 +11,7 @@ concurrency:
 jobs:
   core:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,6 +24,8 @@ jobs:
       - run: cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
   ios:
     runs-on: xcode-27
+    # A slow run takes about 36 minutes. The limit frees the runner if the job hangs.
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,6 +43,8 @@ jobs:
           xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
           # Xcode adds its default devices at an unknown time, so a device name can match two devices.
           id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
+          # The first start takes minutes. Let it finish during the build, not during the first UI test.
+          xcrun simctl boot "$id"
           echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
-      - run: ./scripts/check.sh
+      - run: ./scripts/check-app.sh
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj

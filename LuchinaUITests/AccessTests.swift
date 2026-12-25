@@ -111,7 +111,10 @@ final class InventoryFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !element.waitForExistence(timeout: 6) || !element.isHittable {
+        // waitForExistence takes a second even if the element is on the screen.
+        if !(element.exists && element.isHittable),
+           !(element.waitForExistence(timeout: 6) && element.wait(for: \.isHittable, toEqual: true, timeout: 1))
+        {
             for _ in 0 ..< 3 {
                 app.swipeUp()
                 if element.exists && element.isHittable { break }
