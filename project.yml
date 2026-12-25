@@ -19,7 +19,12 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Luchina
+      - path: Luchina
+        excludes: [Resources/Guides]
+      # A folder reference: a new guide file needs no project change.
+      - path: Luchina/Resources/Guides
+        type: folder
+        buildPhase: resources
       - path: .build/luchina_core.swift
     dependencies:
       - framework: .build/LuchinaCore.xcframework

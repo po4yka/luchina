@@ -1,0 +1,179 @@
+{
+  "content": "978d5764a7507362",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "2ec6b0302d70dc3f",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: In the no-phone branch the reader is told to shout and then leave, but never to check breathing first; the only breathing check in step 2 is tied to waiting for a call answer. The source says to shout for help and then continue to assess breathing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: The warning that a short seizure-like episode can occur at the onset of cardiac arrest, and that breathing must be assessed once it stops, is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: The source applies the shout-or-leave advice to a rescuer who is alone. The card omits 'alone', so two people without a phone get no clear instruction to send one and keep one with the casualty.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: 'If nobody will come' asks the reader to know the outcome; the source says 'If you think no one will come'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, ru, low: 'Судорожное дыхание' for gasping can be read as breathing during convulsions and may not be recognised as occasional agonal gasps.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say to do CPR where the person is on a soft surface (do not move them from a bed; press deeper if needed), or preferably on a firm surface.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The advice to move or remove clothing when it hides where to place the hands is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: AED details are missing: open the case and press the power button if it does not start itself, and move a bra if it prevents correct pad placement on bare skin.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, low: The card does not say that a semi-automatic AED needs the rescuer to press the shock button; it relies only on 'follow its instructions'.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "9a2a6bcb5ca33c39",
+      "findings": [
+        {
+          "text": "Step 3, both, low: 'If the breathing is normal, turn the person onto the side' follows the seizure sentence, so it can be read as applying only after a seizure, not to any unresponsive person who breathes normally.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "ee59917a0c861e8b",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The card tells a lone rescuer without a phone to go, call and return, but not what to do on return. The source says to start CPR immediately if the person is still unresponsive and not breathing normally.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, en, low: 'Cardiac arrest can begin with a short seizure: check the breathing when it stops' is ambiguous: 'it' can be read as the breathing. The Russian text is clear ('когда они прекратятся' refers to the seizure).",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: The source says 'seizure-like activity'. The card says 'seizure' / 'судорог', which is a little more definite.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, ru, low: English 'panting' became 'очень частое дыхание' (very fast breathing), which is not exactly the same sign. 'Отдельные хватающие вздохи' is also an unusual phrase that a lay reader may not recognise as gasping. Uncertain.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say that CPR works best on a firm surface, or state directly that CPR must start on the bed. It gives only the ban on moving the person and the advice to press deeper.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: 'Press deeper if the mattress is soft' comes just before the limit 'not more than 6 cm' in step 5. A stressed reader can see a contradiction, because the card does not say that the extra depth compensates for the mattress.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The source says to put the heel of the other hand on top. The card says only 'your other hand' / 'другую ладонь'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The explicit warning not to lean on the chest between compressions is missing. Only the full rise of the chest is stated.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The 110 beats per minute rhythm is an app feature and is not in the passages. It is inside the 100-120 range.",
+          "resolution": "No change. The rhythm is a fixed value in the range of the source."
+        },
+        {
+          "text": "Step 6, both, low: The card omits what to do if the breaths do not go in: after two failed attempts, consider an obstruction by a foreign body.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say that anyone can use an AED without training. Step 6 separates trained and untrained readers, so an untrained reader can think that the AED is not for them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: The card does not tell the reader to send a bystander for the nearest AED or to ask the operator where it is. It covers only the case when an AED is already available.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: 'Open it, turn it on' does not say that some AEDs turn on automatically when opened. A reader can lose time looking for a button.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, en, low: 'Nobody may touch the person' can be misread as a possibility. 'Do not let anybody touch the person' is clearer. The Russian 'Никто не должен касаться' is clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: The card asks only about the safety of the rescuer. The source also names the person in cardiac arrest and bystanders.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the reassurance that lay people should start CPR without concern about harm to a person who is not in cardiac arrest. This could support 'If you are in doubt, start CPR'.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Scope or title, ru, low: 'СЛР' is never expanded on the card. An untrained reader may not know the abbreviation. Uncertain: a wording judgement, not a source conflict.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "767908c16b36e9fa",
+      "findings": [
+        {
+          "text": "Step 3, ru, low: Difference in meaning (L21): 'gasping' is now 'редкие судорожные вздохи' (infrequent gasps), and English and the source do not say 'infrequent'. 'Panting' is still 'очень частое дыхание' (very fast breathing).",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, low: New, uncertain (L22): 'чтобы продавить саму грудь' can sound like 'to crush the chest'. 'Чтобы сама грудь опускалась на нужную глубину' is safer.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "a4c874922edd5393",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "a4c874922edd5393",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

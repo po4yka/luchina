@@ -1,17 +1,20 @@
 import SwiftUI
 
 private struct KeepsAwake: ViewModifier {
+    private final class Owner {}
+
     @Environment(Session.self) private var session
+    @State private var owner = Owner()
     let active: Bool
 
     func body(content: Content) -> some View {
         content
             .onChange(of: active) {
-                UIApplication.shared.isIdleTimerDisabled = active
+                KeepAwake.set(active, for: owner)
                 // Without Auto-Lock, an open plan would stay open on an unattended iPhone.
                 if active { session.lock() }
             }
-            .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+            .onDisappear { KeepAwake.set(false, for: owner) }
     }
 }
 

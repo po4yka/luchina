@@ -19,6 +19,7 @@ All regions have the same planning tools and general guides. The current country
 - [Languages and regions](docs/LOCALIZATION.md) lists the regional sources and the steps to add support.
 - [Security and privacy](docs/SECURITY.md) explains the storage and disclosure risks.
 - [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and explains the choice of license.
+- [Guides](docs/GUIDES.md) explains the guide format, the content review and withdrawal.
 - [Verification](docs/TESTING.md) separates automated checks from simulator and device checks.
 
 ## Build on a Mac with Apple silicon

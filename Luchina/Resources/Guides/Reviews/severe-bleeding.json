@@ -1,0 +1,64 @@
+{
+  "content": "30de055e5d298bcb",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "a69586c9ff8028e1",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The source says pressure 'may require' packing at some sites; the card says you 'must' push material into the wound, without saying where, which invites packing of unsuitable wounds.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: The open chest wound warning comes after the instructions to apply a dressing and pack (and step 1 to press), so a reader may already have covered the wound.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: The card says not to cover or pack an open chest wound but omits that bleeding there can be controlled with direct pressure if necessary, leaving the reader unsure whether to press.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: 'In some places' / 'В некоторых местах' can be read as geographic places rather than some parts of the body.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: The preference for a haemostatic dressing, if available, is omitted.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, low: The Russian text omits that the tourniquet goes around the limb ('Put it around the limb'); it only says to place it 5-7 cm above the wound.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: 'Write down the time' does not say that it is the time the tourniquet was applied.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c9430ef3a4c35ddc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c9430ef3a4c35ddc",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

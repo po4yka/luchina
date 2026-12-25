@@ -1,0 +1,231 @@
+{
+  "format": 1,
+  "id": "safer-water",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "waterbottle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "epa": {
+      "title": "Emergency Disinfection of Drinking Water",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+      "region": "US",
+      "published": "2026-02-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nps": {
+      "title": "Two Ways to Purify Water",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/2wayspurifywater.htm",
+      "region": "US",
+      "published": "2022-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "storage": {
+      "amount": 1,
+      "unit": "year",
+      "source": "epa",
+      "quote": "stored at room temperatures for less than one year"
+    },
+    "boil": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "nps",
+      "quote": "rolling boil for 1 minute"
+    },
+    "altitude": {
+      "amount": 1000,
+      "unit": "metre",
+      "source": "epa",
+      "quote": "(1,000 meters)"
+    },
+    "strength-low": {
+      "amount": 6,
+      "unit": "percent",
+      "source": "epa",
+      "quote": "6 or 8.25% of sodium hypochlorite"
+    },
+    "strength-high": {
+      "amount": 8.25,
+      "unit": "percent",
+      "source": "epa",
+      "quote": "6 or 8.25% of sodium hypochlorite"
+    },
+    "volume": {
+      "amount": 1,
+      "unit": "litre",
+      "source": "epa",
+      "quote": "1 quart/liter"
+    },
+    "drops": {
+      "amount": 2,
+      "unit": "drop",
+      "source": "epa",
+      "quote": "2 drops"
+    },
+    "stand": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "epa",
+      "quote": "let stand for 30 minutes"
+    },
+    "stand-again": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "epa",
+      "quote": "another 15 minutes before use"
+    },
+    "boil-high": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "nps",
+      "quote": "rolling boil for 3 minutes"
+    }
+  },
+  "title": {
+    "en": "Make water safer",
+    "ru": "Как сделать воду безопаснее"
+  },
+  "scope": {
+    "en": "For water that can contain germs. These methods do not remove heavy metals, salts and most other chemicals.",
+    "ru": "Для воды, в которой могут быть микробы. Эти способы не удаляют тяжёлые металлы, соли и большинство других химических веществ."
+  },
+  "terms": {
+    "en": "water drink boil boiling bleach chlorine disinfect filter tablets germs",
+    "ru": "вода пить питьевая кипятить кипячение хлор отбеливатель белизна обеззараживание фильтр таблетки микробы"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use bottled water if you have it. Use only safe water to drink, cook, wash dishes and brush your teeth. Treat water from a river, lake or stream even if it looks clean. Choose flowing water, not still water. Do not use water that is dark, has a suspicious smell or has material that floats in it. If the water can contain chemicals, use a different source.",
+        "ru": "Если есть вода в бутылках, используйте её. Для питья, готовки, мытья посуды и чистки зубов используйте только безопасную воду. Воду из реки, озера или ручья обрабатывайте, даже если она выглядит чистой. Берите проточную воду, а не стоячую. Не берите тёмную воду, воду с подозрительным запахом или с плавающим мусором. Если в воде могут быть химические вещества, найдите другой источник."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Introduction: boiling or disinfection will not destroy other contaminants"
+        },
+        {
+          "source": "epa",
+          "passage": "Only use water that has been properly disinfected"
+        },
+        {
+          "source": "epa",
+          "passage": "Additional Water Guidance"
+        },
+        {
+          "source": "nps",
+          "passage": "Introduction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the water is cloudy, let it settle. Then pour it through a clean cloth, a paper towel or a coffee filter. After that, boil or disinfect it.",
+        "ru": "Если вода мутная, дайте ей отстояться. Затем процедите через чистую ткань, бумажное полотенце или кофейный фильтр. После этого прокипятите её или обеззаразьте."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Boil water, if you do not have bottled water"
+        },
+        {
+          "source": "nps",
+          "passage": "Step 2: Filter the water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Boiling is the best method. Bring the water to a rolling boil for at least {boil} minute. If you are more than {altitude} m above sea level, boil it for {boil-high} minutes. Let it cool naturally. Keep it in a clean container with a cover.",
+        "ru": "Лучший способ — кипячение. Доведите воду до бурного кипения и кипятите не меньше {boil} минуты. Если вы выше {altitude} м над уровнем моря, кипятите {boil-high} минуты. Дайте воде остыть самой. Храните её в чистой посуде с крышкой."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Boil water, if you do not have bottled water"
+        },
+        {
+          "source": "nps",
+          "passage": "Step 3: Boiling"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot boil water, use liquid household chlorine bleach. It must be fresh, or stored at room temperature for less than {storage} year. Read the label. The bleach must be suitable for disinfection and contain {strength-low}% or {strength-high}% sodium hypochlorite. Do not use bleach with scent, colour protection or added cleaners. If the strength is different or unknown, do not use the quantity on this card. Use tablets for drinking water instead. Ask a doctor before you use any disinfection product.",
+        "ru": "Если вскипятить воду невозможно, используйте жидкий бытовой хлорный отбеливатель. Он должен быть свежим или храниться при комнатной температуре меньше {storage} года. Прочтите этикетку. Средство должно подходить для дезинфекции и содержать {strength-low}% или {strength-high}% гипохлорита натрия. Не берите отбеливатель с отдушкой, защитой цвета или моющими добавками. Если концентрация другая или неизвестна, не используйте количество из этой карточки. Вместо отбеливателя возьмите таблетки для питьевой воды. Перед применением любого средства для обеззараживания посоветуйтесь с врачом."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a clean dropper. Add {drops} drops of this bleach to {volume} litre of clear water. If the water is cloudy, coloured or very cold, use double the quantity of bleach.",
+        "ru": "Возьмите чистую пипетку. Добавьте {drops} капли такого отбеливателя на {volume} литр прозрачной воды. Если вода мутная, окрашенная или очень холодная, добавьте вдвое больше отбеливателя."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Table of bleach quantities"
+        },
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stir the water and let it stand for {stand} minutes. It should smell slightly of chlorine. If it does not, add the same quantity again and wait {stand-again} more minutes.",
+        "ru": "Размешайте воду и оставьте на {stand} минут. Она должна слегка пахнуть хлором. Если запаха нет, добавьте столько же ещё раз и подождите ещё {stand-again} минут."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Disinfect water using household bleach"
+        }
+      ],
+      "timer": "stand"
+    },
+    {
+      "text": {
+        "en": "You can also use tablets for drinking water. Follow the label, because the strength and the waiting time differ. Do not use pool-cleaning tablets. Ask a doctor before you use a disinfection product, especially iodine. Iodine may not be safe during pregnancy, with thyroid problems, with an iodine allergy or for a long time.",
+        "ru": "Можно использовать таблетки для питьевой воды. Следуйте инструкции на упаковке: концентрация и время ожидания бывают разными. Не берите таблетки для чистки бассейнов. Прежде чем использовать любое средство для обеззараживания, особенно йод, посоветуйтесь с врачом. Йод может быть небезопасен при беременности, болезнях щитовидной железы, аллергии на йод или долгом применении."
+      },
+      "support": [
+        {
+          "source": "epa",
+          "passage": "Water disinfection tablets"
+        },
+        {
+          "source": "nps",
+          "passage": "Chemical Disinfection"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A filter alone does not make water safe. Most filters can remove protozoa and some bacteria, but not viruses. Boil or disinfect the water after you filter it. Follow the instructions of the manufacturer.",
+        "ru": "Фильтр сам по себе не делает воду безопасной. Большинство фильтров может задерживать простейших и часть бактерий, но не вирусы. После фильтра прокипятите или обеззаразьте воду. Следуйте инструкции производителя."
+      },
+      "support": [
+        {
+          "source": "nps",
+          "passage": "Step 2: Filter the water"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "content": "49ef1cfca62402af",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "90cb39a2afab02c6",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The alternation is limited only by 'while the infant is conscious' and steps 4-5 give no stop condition. The instruction to stop back blows or chest thrusts immediately at any sign of relief appears only for the first back blows (step 3).",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, low: The blind-sweep warning comes after all the blows and thrusts, so a reader may search the mouth before reaching it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, low: 'Обхватите грудь руками' does not say whose chest; 'грудь младенца' is clearer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: The card gives no instruction for an infant who is still coughing effectively (do not give blows; keep watching); it only implies this through the condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "527ef109127fdd4c",
+      "findings": [
+        {
+          "text": "Step 3, both, low: Steps 3 and 4 say to stop if the infant 'coughs' ('закашлял'), but a weak, ineffective cough is the reason to treat. The reader may stop too early; say 'coughs effectively'.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "454287ef9f7f9794",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The call comes first, but the card does not say to help the infant during the call. A lone rescuer can delay the back blows until the call ends. The choking card for adults and children has 'while you help'. Uncertain: the call-first order agrees with the source list.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: The source names feeding, eating and unsupervised play. The card says only 'eats or plays' and omits feeding, which is important for infants.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, ru, low: 'Младенец мог подавиться' (may have choked) is weaker than 'Suspect choking' in English and in the source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: 'While the infant coughs effectively, do not give blows' is not stated in the passage. It is a reasonable conclusion from 'if coughing is not possible or becoming ineffective'.",
+          "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+        },
+        {
+          "text": "Step 2, en, low: 'Do not give blows' comes before the card explains what the blows are. Russian says 'не бейте его по спине' (on the back), which is clearer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, en, low: 'Turn the infant onto the back on your knees' is hard to read under stress. The source has two actions: turn the infant onto their back, and lay them on your knees.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: 'Press more sharply than for CPR' does not help a reader who does not know CPR. The source refers to the compression technique, but the card gives no depth (at least one third of the chest).",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 4, ru, low: Russian says 'до 5 толчков' without 'в грудь', while English says 'chest thrusts'. The context makes it clear, and step 5 names the chest.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, en, low: 'Single sweep' is a technical phrase. The Russian 'одним движением' is plain.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "d2f324f5d0b8b704",
+      "findings": [
+        {
+          "text": "Step 1, ru, low: Difference in meaning (L17): 'Считайте, что младенец подавился' is a little stronger than 'Suspect choking'. It leads to the same action.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: Difference in meaning (L18): 'кашель не помогает' loses the change over time in 'no longer helps'.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "255fe3b6bdf5b13b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "255fe3b6bdf5b13b",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

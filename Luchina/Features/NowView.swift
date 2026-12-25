@@ -206,6 +206,7 @@ struct NowView: View {
             .contentShape(.rect)
         }
         .disabled(session.opening)
+        .accessibilityIdentifier("now.\(kind)")
         .accessibilityHint(app.text("Opens a form. It does not send a message"))
     }
 

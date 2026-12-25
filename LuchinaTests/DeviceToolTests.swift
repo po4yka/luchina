@@ -272,3 +272,41 @@ private func samples(_ wave: Data) -> [Int16] {
         for unit in quantity.units { #expect(convert(value: 300, from: unit, to: quantity.units[0]) != nil) }
     }
 }
+
+private struct ActivityHost: View {
+    let active: Bool
+    var body: some View { Text(verbatim: "").keepsAwake(while: active) }
+}
+
+@Test @MainActor func `a tool and the CPR rhythm hold off Auto-Lock independently`() async throws {
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+    let session = Session()
+    let host = UIHostingController(rootView: AnyView(ActivityHost(active: false).environment(session)))
+    func show(_ active: Bool) async throws {
+        host.rootView = AnyView(ActivityHost(active: active).environment(session))
+        try await Task.sleep(for: .milliseconds(200))
+    }
+    window.rootViewController = host
+    window.isHidden = false
+    try await show(false)
+    let rhythm = Rhythm(play: { _, _ in }, silence: {})
+    defer { rhythm.stop() }
+    try await show(true)
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    rhythm.start(rate: 110)
+    rhythm.stop()
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+
+    // The tool stops, and later its screen closes. The rhythm continues.
+    rhythm.start(rate: 110)
+    try await show(false)
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    try await show(true)
+    window.rootViewController = UIViewController()
+    try await Task.sleep(for: .milliseconds(200))
+    #expect(rhythm.started != nil && UIApplication.shared.isIdleTimerDisabled)
+    rhythm.stop()
+    #expect(!UIApplication.shared.isIdleTimerDisabled)
+}

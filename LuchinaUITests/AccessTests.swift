@@ -16,6 +16,125 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.continue"].waitForExistence(timeout: 8))
     }
 
+    /// Opens the hidden cards in setup and with a locked plan. It never uses the call link.
+    func testUrgentGuides() {
+        continueAfterFailure = false
+        for (locale, language, running) in [("setup", "en", "Stop the rhythm"), ("en-GE", "en", "Stop the rhythm"), ("ru-GE", "ru", "Выключить ритм"), ("ka-GE", "ka", "რიტმის გამორთვა")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(\(language))", "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+            urgent.tap()
+            XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+            attach(app, "Urgent-\(locale)")
+            let card = app.buttons["guide.cpr-adult"]
+            open(card, in: app)
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 8))
+            if locale != "setup" {
+                let call = app.links.firstMatch
+                XCTAssertTrue(call.exists && call.label.contains("112"))
+            }
+            attach(app, "CPR-\(locale)")
+            for _ in 0 ..< 4 { next.tap() }
+            let rhythm = app.buttons["guide.rhythm"]
+            XCTAssertTrue(rhythm.waitForExistence(timeout: 4))
+            // The button must be on the first screen, also with large text.
+            XCTAssertTrue(rhythm.isHittable && rhythm.frame.maxY < next.frame.minY, "\(locale) \(rhythm.frame)")
+            rhythm.tap()
+            XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
+            attach(app, "Rhythm-\(locale)")
+            let disclaimer = app.staticTexts["guide.disclaimer"]
+            for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(disclaimer.isHittable)
+            attach(app, "Source-\(locale)")
+            app.terminate()
+        }
+    }
+
+    /// A call sends the app to the background. The same step must open again, and the private plan must be locked.
+    func testGuideReturnsAfterACall() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-showHiddenGuides"]
+        app.launch()
+        let urgent = app.buttons["public.urgent"].firstMatch
+        XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+        urgent.tap()
+        open(app.buttons["guide.burns"], in: app)
+        let timer = app.buttons["guide.timer"]
+        open(timer, in: app)
+        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        app.buttons["guide.next"].tap()
+        for _ in 0 ..< 2 {
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 4))
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+            app.activate()
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 8))
+        }
+        app.buttons["Previous step"].tap()
+        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        // A closed guide does not come back.
+        XCUIDevice.shared.press(.home)
+        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+        app.activate()
+        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["guide.next"].exists)
+    }
+
+    /// The search field, the tab bar and the step buttons cover the bottom of a list.
+    private func open(_ button: XCUIElement, in app: XCUIApplication) {
+        _ = button.waitForExistence(timeout: 4)
+        for _ in 0 ..< 8 where !(button.exists && button.frame.midY < app.frame.height * 0.75) { app.swipeUp(velocity: .slow) }
+        button.tap()
+    }
+
+    func testRhythmLocksAnOpenPlan() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)", "-showHiddenGuides", "-isolatedInventoryTests"]
+        app.launch()
+        let supplies = app.tabBars.buttons["Supplies"]
+        let add = app.buttons["inventory.add"]
+        for start in ["guides", "batch", "status"] {
+            XCTAssertTrue(supplies.waitForExistence(timeout: 12))
+            if start == "status" {
+                app.tabBars.buttons["Now"].tap()
+            } else {
+                supplies.tap()
+                app.buttons["private.unlock"].tap()
+                XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
+            }
+            if start != "guides" {
+                // The status button also unlocks the plan.
+                open(start == "batch" ? add : app.buttons["now.safe"], in: app)
+                XCTAssertTrue(app.buttons["editor.cancel"].waitForExistence(timeout: 8))
+                app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
+            } else {
+                app.tabBars.buttons["Guides"].tap()
+            }
+            let card = app.buttons["guide.cpr-adult"].firstMatch
+            open(card, in: app)
+            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
+            let rhythm = app.buttons["guide.rhythm"]
+            open(rhythm, in: app)
+            // The card must stay open while the rhythm runs.
+            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            if start != "guides" {
+                app.navigationBars.buttons.firstMatch.tap()
+                XCTAssertTrue(app.buttons["editor.cancel"].waitForNonExistence(timeout: 8))
+            }
+            supplies.tap()
+            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            XCTAssertFalse(add.exists)
+        }
+    }
+
     func testLockedSuppliesAndUrgentAccess() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)"]
@@ -131,7 +250,7 @@ final class AccessTests: XCTestCase {
 
     private let largeText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
 
-    private func open(_ tool: String, in app: XCUIApplication) {
+    private func openTool(_ tool: String, in app: XCUIApplication) {
         reveal(app.buttons["tool.\(tool)"], in: app).tap()
     }
 
@@ -148,7 +267,7 @@ final class AccessTests: XCTestCase {
     func testLockedWhistleAndMorse() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: ["-whistleWarningAccepted", "NO"] + largeText)
-            open("whistle", in: app)
+            openTool("whistle", in: app)
             let whistle = app.buttons["whistle.toggle"]
             let start = reveal(whistle, in: app).label
             attach(app, "Whistle-\(locale)")
@@ -161,7 +280,7 @@ final class AccessTests: XCTestCase {
             XCTAssertEqual(whistle.label, start)
             app.navigationBars.buttons.element(boundBy: 0).tap()
 
-            open("morse", in: app)
+            openTool("morse", in: app)
             let text = app.descendants(matching: .any)["morse.text"].firstMatch
             reveal(text, in: app).tap()
             text.typeText("SOS!")
@@ -177,7 +296,7 @@ final class AccessTests: XCTestCase {
 
     func testSoundStopsWithOneActionAndWhenTheUserLeaves() {
         let app = openTools(arguments: ["-whistleWarningAccepted", "NO", "-simulateSound", "YES"])
-        open("whistle", in: app)
+        openTool("whistle", in: app)
         let whistle = app.buttons["whistle.toggle"]
         reveal(whistle, in: app).tap()
         app.alerts.buttons["Start the whistle"].tap()
@@ -199,7 +318,7 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["Start the whistle"].appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
-        open("morse", in: app)
+        openTool("morse", in: app)
         let text = app.descendants(matching: .any)["morse.text"].firstMatch
         reveal(text, in: app).tap()
         text.typeText("SOS")
@@ -211,11 +330,47 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["Send"].appears())
     }
 
+    /// The rhythm in the Urgent sheet and the tool below it must not stop each other.
+    func testRhythmRunsOverATool() {
+        let app = openTools(arguments: ["-showHiddenGuides", "-simulateLight", "-simulateSound", "YES", "-simulateSensors", "on"])
+        func runRhythm() {
+            app.buttons["public.urgent"].firstMatch.tap()
+            open(app.buttons["guide.cpr-adult"].firstMatch, in: app)
+            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
+            open(app.buttons["guide.rhythm"], in: app)
+            XCTAssertTrue(app.buttons["Stop the rhythm"].appears())
+            // The tools update during this time.
+            XCTAssertFalse(app.buttons["Start the rhythm"].waitForExistence(timeout: 3))
+            XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+            for _ in 0 ..< 3 where !app.buttons["public.close"].exists { app.navigationBars.buttons.firstMatch.tap() }
+            app.buttons["public.close"].tap()
+            XCTAssertTrue(app.buttons["public.close"].disappears())
+        }
+
+        openTool("compass", in: app)
+        XCTAssertTrue(app.staticTexts["compass.bearing"].appears())
+        runRhythm()
+        XCTAssertTrue(app.staticTexts["compass.bearing"].appears())
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        openTool("morse", in: app)
+        let text = app.descendants(matching: .any)["morse.text"].firstMatch
+        reveal(text, in: app).tap()
+        text.typeText("SOS")
+        reveal(app.buttons["morse.send"], in: app).tap()
+        XCTAssertTrue(app.buttons["Stop"].appears())
+        runRhythm()
+        // Urgent stops only the sound. The light continues.
+        XCTAssertTrue(app.buttons["Stop"].appears())
+        app.buttons["morse.send"].tap()
+        XCTAssertTrue(app.buttons["Send"].appears())
+    }
+
     func testLockedSensorTools() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: ["-simulateSensors", "on"] + largeText)
             for (tool, element) in [("compass", "compass.bearing"), ("pressure", "pressure.value"), ("measure", "measure.base")] {
-                open(tool, in: app)
+                openTool(tool, in: app)
                 reveal(app.descendants(matching: .any)[element].firstMatch, in: app)
                 attach(app, "\(tool)-\(locale)")
                 app.swipeUp()
@@ -228,18 +383,18 @@ final class AccessTests: XCTestCase {
 
     func testRefusedSensorsExplainWhatWorks() {
         let app = openTools(arguments: ["-simulateSensors", "denied"])
-        open("compass", in: app)
+        openTool("compass", in: app)
         reveal(app.staticTexts["compass.denied"], in: app)
         XCTAssertTrue(app.staticTexts["From magnetic north"].exists)
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        open("pressure", in: app)
+        openTool("pressure", in: app)
         reveal(app.staticTexts["pressure.denied"], in: app)
     }
 
     func testLockedStormAndUnits() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             let app = openTools(locale, arguments: largeText)
-            open("storm", in: app)
+            openTool("storm", in: app)
             let button = app.buttons["storm.toggle"]
             reveal(button, in: app).tap()
             attach(app, "Storm-delay-\(locale)")
@@ -248,7 +403,7 @@ final class AccessTests: XCTestCase {
             attach(app, "Storm-\(locale)")
             reveal(app.descendants(matching: .any)["storm.warning"].firstMatch, in: app)
             app.navigationBars.buttons.element(boundBy: 0).tap()
-            open("units", in: app)
+            openTool("units", in: app)
             let value = app.descendants(matching: .any)["units.value"].firstMatch
             reveal(value, in: app)
             attach(app, "Units-\(locale)")
