@@ -1,6 +1,6 @@
 # Security and privacy
 
-The private plan can contain a city, contact details, meeting coordinates, check-in history and supplies. The design limits exposure on a locked phone and protects the saved payload against disclosure or modification. It depends on iOS and the device passcode.
+The private plan can contain package photos, medicine names, schedules, a city, contact details, meeting coordinates, check-in history and supplies. The design limits exposure on a locked phone and protects the saved payload against disclosure or modification. It depends on iOS and the device passcode.
 
 ## What stays on the phone
 
@@ -20,15 +20,21 @@ The private plan can contain a city, contact details, meeting coordinates, check
 - A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
 - **Keep a separate copy of the plan.** There is no recovery of the device key. An exported file and its separate key can restore a saved plan on a new installation. Removing the passcode or losing the phone can make the plan inaccessible.
 
-See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1 or 0.2 plan does not rewrite it. A successful save changes the format.
+See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1, 0.2 or 0.3 plan does not rewrite it. A successful save changes the format.
 
 ### Simulator test isolation
 
 Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication.
 
+## Medicine labels
+
+The camera permission prompt follows a scan request. The system photo picker supplies only the selected image. The app does not save a camera capture to Photos. A selected original stays in the user’s library. An image that is available only in cloud storage may be unavailable offline. Use a local image, the camera or manual entry.
+
+The app reads codes and text locally. It never opens a scanned URL or sends label content to a product service. Vision can make errors. Confirm each value against the source. Only explicitly retained, resized images enter the encrypted plan. Visible details in a photo can still identify a person. Images and personal notes are excluded from shopping lists, messages and notification text.
+
 ## User-controlled backups and reminders
 
-Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory and purchases. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. Files providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
+Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory, purchases, cabinet records and saved label photos. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. File providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
 
 Review the summary before replacement. The file can contain older data. The app does not prove recency or who created a file. A confirmed restore replaces all current private records, including newer entries. Keep a separate copy first. Recovery cannot overwrite a store that failed to open. Test on a fresh destination. See [the format and limits](ARCHITECTURE.md#reminders-and-recovery).
 

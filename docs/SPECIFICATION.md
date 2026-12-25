@@ -38,6 +38,16 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 - **INV-05** — Accept legacy plans with the previous numeric tolerance. Leave the original bytes intact until a successful save. Export only on request. Use an independent random recovery key. Reject a wrong key, damaged file, unknown version or invalid records before offering replacement. Confirm the replacement. Keep the current plan on cancellation or failure.
 - **INV-06** — Add German, French, Spanish, Italian, Polish, Ukrainian and Georgian interfaces. Keep the guide language visible and separate until each urgent translation has human review. Check every interface with all 40 selections, accessibility sizes and protected states. Keep release evidence separate from automated data checks.
 
+## Medicine cabinet in 0.4
+
+[Tasks LUC-038 through LUC-044](ROADMAP.md#04--medicine-cabinet) apply in every region, including Worldwide.
+
+- **MED-01** — Allow offline creation, search, editing and confirmed removal. Keep one record per package or lot. Require a trade name. Preserve the original spelling, leading zeros in codes and user-entered units. Require explicit confirmation of a generic name. Leave unknown values empty.
+- **MED-02** — Allow a manufacturer, package description, owner, printed instructions, local expiration day, remaining quantity, storage place, conditions and a personal schedule. Keep the schedule as the user wrote it. Never infer a dose, treatment, prescription, substitution or remaining days. Only the separate household estimate contributes to readiness.
+- **MED-03** — Make photo capture and selection optional. Read label text and codes locally. Show the source and let the user choose each value and destination. Confirm each copy and each saved image separately. Never open a detected link. Require manual entry of quantities, dates, schedules and thresholds. A cancelled edit must leave the saved record intact.
+- **MED-04** — Show a reminder at zero or at a user-defined low quantity. Reuse the inclusive seven-day warning window. In Power outage mode, link to storage details for packages still present or of unknown quantity. Keep these checks usable without notification permission. Only send generic local alerts after opt-in.
+- **MED-05** — Keep records and images behind the plan lock. Include them in an explicitly exported encrypted backup. Accept older plans and version 3 backups. Reject damaged images and invalid records before replacement. Test offline operation, large text, cancellation and permission denial.
+
 ## Seven core capabilities for 1.0
 
 | ID | Capability | Release behavior |

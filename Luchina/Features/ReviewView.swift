@@ -5,10 +5,37 @@ enum InventoryReminders {
     static let preference = "inventoryReminders"
     static let reviewID = "inventory.review"
     static let expiryID = "inventory.expiry"
+    static let refillID = "inventory.refill"
+    static let storageID = "inventory.storage"
+
+    static func endOutage() {
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [storageID])
+    }
+
+    private static func reviewContent(_ app: AppLocale) -> UNNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.body = app.text("Time to review your plan.")
+        return content
+    }
+
+    static func medicineRequests(_ plan: Household, outage: Bool, app: AppLocale) -> [UNNotificationRequest] {
+        let content = reviewContent(app)
+        var requests: [UNNotificationRequest] = []
+        if plan.medicines.contains(where: \.needsRefill) {
+            let trigger = UNCalendarNotificationTrigger(dateMatching: DateComponents(hour: 9, minute: 0), repeats: true)
+            requests.append(UNNotificationRequest(identifier: refillID, content: content, trigger: trigger))
+        }
+        if outage && plan.medicines.contains(where: \.hasStock) {
+            let trigger = UNTimeIntervalNotificationTrigger(timeInterval: 3600, repeats: false)
+            requests.append(UNNotificationRequest(identifier: storageID, content: content, trigger: trigger))
+        }
+        return requests
+    }
 
     static func nextExpiry(_ plan: Household, after now: Date, zone: TimeZone = .current) -> Date? {
         let dates = plan.inventory.batches.filter { $0.amount > 0 }.compactMap(\.expires) +
-            plan.stocks.values.compactMap(\.expires)
+            plan.stocks.values.compactMap(\.expires) +
+            plan.medicines.filter(\.hasStock).compactMap(\.expires)
         return dates.compactMap { day -> Date? in
             guard let date = day.date(in: zone), date > now, let early = day.warningDate(in: zone) else { return nil }
             return early > now ? early : date
@@ -19,16 +46,26 @@ enum InventoryReminders {
         await UNUserNotificationCenter.current().notificationSettings().authorizationStatus == .denied
     }
 
-    @concurrent static func refresh(_ plan: Household, app: AppLocale, enabled: Bool) async throws {
+    @concurrent static func refresh(_ plan: Household, app: AppLocale, enabled: Bool, outage: Bool) async throws {
         let center = UNUserNotificationCenter.current()
         guard enabled else {
-            center.removePendingNotificationRequests(withIdentifiers: [reviewID, expiryID])
+            center.removePendingNotificationRequests(withIdentifiers: [reviewID, expiryID, refillID, storageID])
             return
         }
         let pending = await center.pendingNotificationRequests()
         try Task.checkCancellation()
-        let content = UNMutableNotificationContent()
-        content.body = app.text("Time to review your plan.")
+        let content = reviewContent(app)
+        let requests = medicineRequests(plan, outage: outage, app: app)
+        for id in [refillID, storageID] {
+            try Task.checkCancellation()
+            guard let request = requests.first(where: { $0.identifier == id }) else {
+                center.removePendingNotificationRequests(withIdentifiers: [id])
+                continue
+            }
+            if pending.contains(where: { $0.identifier == id && $0.content.body == content.body }) { continue }
+            try await center.add(request)
+        }
+        try Task.checkCancellation()
         let review = UNTimeIntervalNotificationTrigger(timeInterval: Double(plan.inventory.reviewDays) * 86400, repeats: true)
         let existing = pending.first { $0.identifier == reviewID }
         // Opening the app or recording a status must not postpone periodic reviews.
@@ -78,6 +115,7 @@ struct ReviewView: View {
                         Text(app.text("Review interval"))
                     } footer: {
                         Text(app.text("Reminders show no item names or quantities."))
+                        Text(app.text("Low stock triggers a daily reminder at 09:00. Power outage mode adds a storage check after one hour."))
                     }
                     Section(app.text("Needs attention")) {
                         let rows = inventory.batches.filter { $0.attention(at: tick.date, interval: inventory.reviewDays, app: app) != nil }
@@ -90,7 +128,9 @@ struct ReviewView: View {
                         ForEach(due) { kind in
                             Label(kind.title(app), systemImage: kind.icon)
                         }
-                        if rows.isEmpty, due.isEmpty { Text(app.text("No items")) }
+                        let medicines = plan.medicines.filter { !$0.warnings(at: tick.date, app: app).isEmpty }
+                        ForEach(medicines) { item in MedicineLink(item: item, date: tick.date) }
+                        if rows.isEmpty, due.isEmpty, medicines.isEmpty { Text(app.text("No items")) }
                     }
                 }
             }.navigationTitle(app.text("Review and reminders"))

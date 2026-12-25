@@ -2,7 +2,7 @@
 
 Luchina helps a household prepare for disruptions and use its plan when the internet is unavailable. One person keeps a copy on an iPhone. Each household decides where to meet, how often to check in and when to take the next action.
 
-This page describes the 0.3 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
+This page describes the 0.4 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
 
 ## What people can do
 
@@ -26,8 +26,14 @@ This page describes the 0.3 development build. See the [specification](SPECIFICA
 
 Set a target and daily use. Enter batches by place and expiration date. Record consumption and disposal. Check shopping suggestions and confirm a purchase before adding it to the inventory. Review the inventory in the app or enable local reminders. Save an encrypted copy and keep its key separately. The file contains one snapshot, with no automatic updates.
 
+## Medicine cabinet
+
+Use one entry per package. Type the label or confirm individual values from a photo. Keep the original packaging for reference. You can save photos of the label and instructions, search by owner or code and correct the balance manually. Enter the printed date and your schedule yourself. The schedule is a note. It does not trigger dose reminders. The app cannot verify medicines or give treatment advice.
+
+Use Review and reminders to enable local alerts. A balance at or below your threshold, or zero without a threshold, produces a replenishment reminder. Open Now → Power outage to check storage notes while the plan is unlocked. No permission is necessary for manual entry or in-app checks.
+
 ## Prototype limits
 
-This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical instructions, package scanning, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
+This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical advice, a drug database, printing, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
 
 See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.

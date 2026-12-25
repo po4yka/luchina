@@ -34,6 +34,9 @@ struct StocksView: View {
                 Section {
                     SupplySummary(report: report, target: plan.inventory.target)
                     Button(app.text("Set target"), systemImage: "target") { goal = true }
+                    NavigationLink { MedicineCabinet() } label: {
+                        Label(app.text("Medicine cabinet"), systemImage: "pills")
+                    }.accessibilityIdentifier("cabinet.open")
                     NavigationLink { ShoppingView() } label: {
                         Label(app.text("Shopping list"), systemImage: "cart")
                     }

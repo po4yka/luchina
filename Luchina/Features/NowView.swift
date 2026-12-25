@@ -92,6 +92,13 @@ struct NowView: View {
                 Text(session.error.map(app.text) ?? app.text("Only this iPhone shows your status. You can send an SMS from Family."))
             }
 
+            if mode == .blackout, let plan = session.household, plan.medicines.contains(where: \.hasStock) {
+                Section {
+                    NavigationLink { MedicineCabinet(outage: true) } label: {
+                        Label(app.text("Check medicine storage"), systemImage: "pills")
+                    }.accessibilityIdentifier("cabinet.outage")
+                }
+            }
             if let plan = session.household, mode == .normal {
                 Section {
                     TimelineView(.everyMinute) { tick in
@@ -99,10 +106,16 @@ struct NowView: View {
                         let review = plan.reviewCategories(at: tick.date).count + plan.inventory.batches.filter {
                             $0.attention(at: tick.date, interval: plan.inventory.reviewDays, app: app) != nil
                         }.count
+                        let medicines = plan.medicines.filter { !$0.warnings(at: tick.date, app: app).isEmpty }
                         VStack(alignment: .leading, spacing: 10) {
                             SupplySummary(report: report, target: plan.inventory.target)
                             if review > 0 {
                                 Label(app.text("Needs attention") + " · " + String(review), systemImage: "exclamationmark.triangle")
+                            }
+                            if !medicines.isEmpty {
+                                NavigationLink { MedicineCabinet() } label: {
+                                    Label(app.text("Medicine cabinet") + " · " + String(medicines.count), systemImage: "exclamationmark.triangle")
+                                }
                             }
                             if !plan.inventory.shopping(report).isEmpty {
                                 NavigationLink(app.text("Shopping list")) { ShoppingView() }
@@ -160,6 +173,7 @@ struct NowView: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("now.mode")
             .accessibilityLabel(app.text("Mode"))
             .accessibilityValue(mode.title(app))
             Button { tab = mode.next(app).tab } label: {

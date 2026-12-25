@@ -81,26 +81,33 @@ struct Editor<Content: View>: View {
 
     var body: some View {
         NavigationStack {
-            Form { content() }
-                .scrollDismissesKeyboard(.interactively)
-                .navigationTitle(title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(app.text("Cancel"), systemImage: "xmark") { dismiss() }
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button(app.text("Save"), systemImage: "checkmark") {
-                            if save() { dismiss() } else { failed = true }
-                        }.disabled(!valid).accessibilityIdentifier("editor.save")
-                    }
-                    ToolbarItem(placement: .bottomBar) { UrgentButton() }
+            VStack(spacing: 0) {
+                Form { content() }
+                    .scrollDismissesKeyboard(.interactively)
+                UrgentButton()
+                    .buttonStyle(.glass)
+                    .frame(minHeight: 44)
+                    .padding(.vertical, 4)
+            }
+            .background(Color(uiColor: .systemGroupedBackground))
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(app.text("Cancel"), systemImage: "xmark") { dismiss() }
+                        .accessibilityIdentifier("editor.cancel")
                 }
-                .alert(app.text("Could not save"), isPresented: $failed) {
-                    Button(app.text("OK")) { session.error = nil }
-                } message: {
-                    Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(app.text("Save"), systemImage: "checkmark") {
+                        if save() { dismiss() } else { failed = true }
+                    }.disabled(!valid).accessibilityIdentifier("editor.save")
                 }
+            }
+            .alert(app.text("Could not save"), isPresented: $failed) {
+                Button(app.text("OK")) { session.error = nil }
+            } message: {
+                Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
+            }
         }
         .overlay { if phase != .active { PrivacyCover() } }
         .onDisappear { session.error = nil }

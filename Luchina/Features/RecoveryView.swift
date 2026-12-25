@@ -61,6 +61,7 @@ struct RecoveryView: View {
             if let candidate {
                 Section {
                     Text(app.text("People — \(candidate.people) · Pets — \(candidate.pets)"))
+                    LabeledContent(app.text("Medicine cabinet"), value: String(candidate.medicines.count))
                     LabeledContent(app.text("Inventory"), value: String(candidate.inventory.batches.count))
                     Button(app.text("Replace plan"), role: .destructive) { confirming = true }
                     Button(app.text("Cancel")) { self.candidate = nil }

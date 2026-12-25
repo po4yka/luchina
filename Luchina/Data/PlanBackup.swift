@@ -4,6 +4,9 @@ import Foundation
 struct PlanBackup {
     private static let header = Data("Luchina.backup.1\n".utf8)
     static let limit = 16 * 1024 * 1024
+    // Combined AES-GCM stores the 12-byte nonce and the 16-byte tag with the ciphertext.
+    static func fits(_ snapshot: Data) -> Bool { snapshot.count <= limit - header.count - 28 }
+
     let file: Data
     let recoveryCode: String
 
@@ -24,7 +27,7 @@ struct PlanBackup {
         let box = try AES.GCM.SealedBox(combined: data.dropFirst(header.count))
         let clear = try AES.GCM.open(box, using: SymmetricKey(data: bytes), authenticating: header)
         let snapshot = try JSONDecoder().decode(PlanSnapshot.self, from: clear)
-        guard snapshot.version == 3 else { throw VaultError.corrupted }
+        guard snapshot.version == 3 || snapshot.version == 4 else { throw VaultError.corrupted }
         return snapshot.plan
     }
 

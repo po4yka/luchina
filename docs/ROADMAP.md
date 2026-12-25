@@ -1,6 +1,6 @@
 # Luchina development roadmap
 
-This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.3 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
+This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.4 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
@@ -89,6 +89,16 @@ Follow 019–023 with 024–026, then connect purchases, reminders and views. Te
 ## 0.4 — Medicine cabinet
 
 P0. Allow 2–3 weeks. Support manual records, package codes, photos, local text recognition and confirmation of every imported value. Record trade and confirmed generic names, manufacturer, package, owner, instructions, expiry, quantity, storage conditions and a user-entered schedule. Remind users to replenish stock and check storage during an outage.
+
+| ID | P0 work and acceptance |
+| --- | --- |
+| LUC-038 | Create, find, edit and remove private records. Keep the printed name, confirmed generic name, manufacturer, package, code, owner, instructions, expiry, quantity, unit, place, storage conditions and personal schedule. |
+| LUC-039 | Accept typed package codes, camera captures and selected photos. Keep manual entry available without permission. |
+| LUC-040 | Read text and barcodes on the device. Require a separate confirmation for each value and photo. Keep the source available for comparison. |
+| LUC-041 | Show low, empty, expiring and expired stock. Support a personal replenishment threshold and optional local alerts. |
+| LUC-042 | Show storage instructions during a power outage. Remind the household to check its cabinet. |
+| LUC-043 | Migrate earlier plans on save. Protect photos and records in local storage and encrypted recovery files. |
+| LUC-044 | Verify privacy, data entry, recognition, recovery, reminders and all nine interface languages. Keep hardware checks separate. |
 
 Exit when a person can maintain a cabinet offline without a barcode database. Never infer a dose, treatment, substitution or prescription.
 

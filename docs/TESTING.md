@@ -70,6 +70,16 @@ For the date regression, use 8 January as the printed date. Check the list befor
 5. Export a test plan. Keep the recovery key separate. Check a wrong key, a changed byte, a truncated file, an invalid schema, a cancelled replacement and a failed write. Reopen the old plan. Restore on a different device with a fresh installation and compare the records. Check background lock during import.
 6. Repeat with all nine interfaces. Check English guide fallback, explicit Russian guides, comma input, a trip between countries, narrow windows, large text and VoiceOver. Confirm that no names, stock values or recovery keys remain visible after locking.
 
+## Medicine cabinet checks for 0.4
+
+[Medicine tests](../LuchinaTests/MedicineTests.swift) cover manual values, isolated confirmations, expiry, threshold boundaries, outage state, photo limits, encrypted recovery and version 3 migration. The image test generates a synthetic printed label and a QR code. The notification test checks the triggers and the generic content in all nine languages. It does not deliver alerts. [InventoryFlowTests](../LuchinaUITests/AccessTests.swift) checks the protected cabinet, generic name confirmation, cancelled edits, removal, storage checks and entry at large text sizes. [Layout tests](../LuchinaTests/LocalizationTests.swift) check that the Urgent button stays outside the form in every language.
+
+1. With the network off and no camera permission, create a record manually. Keep a leading zero in its code. Enter or change a generic name. Confirm that Save requires a new verification. Cancel changes and reopen the previous record.
+2. On an iPhone, deny camera access. Check manual entry and the picker. Then capture a synthetic package. Compare the code and text with the photo. Choose only one value and leave Keep photo off. Verify that the other fields stay empty. Try blurred text and an unsupported script. Repeat with multiple photos and check zoom, removal and background lock.
+3. Check an unknown quantity, zero, the precise threshold and a quantity above it. Inspect the list before and after local midnight. Enable reminders on a dedicated device. Check the generic 09:00 alert, switch to Power outage and check the one-hour reminder. Exit the mode and check cancellation. Disable reminders and verify that no requests remain.
+4. Upgrade an encrypted 0.3 plan. Compare its bytes before the first edit. Export a 0.4 plan with photos and restore it on a clean installation. Check an oversized edit and an invalid image. Neither failure may replace the previous plan.
+5. Verify locked views, VoiceOver and the app switcher on a physical iPhone. Check the manual household estimate before and after a cabinet edit. It must stay the same.
+
 ## Physical device checks
 
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.

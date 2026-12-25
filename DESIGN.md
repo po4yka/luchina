@@ -54,6 +54,10 @@ Keep reusable controls in [Components.swift](Luchina/App/Components.swift).
 
 When a category has a daily rate and no batch, show Add batch. Open the batch form with that category and its unit. The accessibility hint must describe the same action. After a change in household size, show Check daily use until the user confirms the individual rates. Keep saved purchases and their prices visible. Mark the uncovered quantity as a separate shortfall. Show the same quantities in the share preview, except for purchases already marked as bought.
 
+## Medicine cabinet
+
+Keep the household estimate in Daily needs. Open the private package list separately from Supplies. Use a searchable list, native forms and a destructive confirmation for removal. Show the source image with the proposed lines. Keep picture retention off until the user selects it. Show both values before replacement. The outage list puts the storage place and conditions next to the package name. Use text and symbols for warnings. Keep Urgent below the scrolling form in editors. It must not cover any field.
+
 ## Interface review
 
 Check both appearances on a compact iPhone and a Pro Max. Test long translations and accessibility text sizes. Keep primary targets at least 44 × 44 points and keep the last row clear of the bottom bar. Use VoiceOver to check heading order, selected options, fields, coordinate labels and step changes. Hide decorative symbols from speech. Follow the [verification scenarios](docs/TESTING.md) for offline, locked and failure states.

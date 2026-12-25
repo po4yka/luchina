@@ -143,6 +143,12 @@ struct Household: Codable, Equatable {
 
     /// Only the selected balance contributes to the cash estimate. No exchange rates.
     var otherCash: [String: Stock]?
+    private var cabinetData: [Medicine]? = []
+    var medicines: [Medicine] {
+        get { cabinetData ?? [] }
+        set { cabinetData = newValue }
+    }
+
     private var inventoryData: Inventory? = Inventory()
     var inventory: Inventory {
         get { inventoryData ?? Inventory() }
@@ -177,6 +183,8 @@ struct Household: Codable, Equatable {
 
     var valid: Bool {
         guard (1 ... 99).contains(people), (0 ... 99).contains(pets), (1 ... 168).contains(hours),
+              let cabinetData, cabinetData.allSatisfy(\.valid),
+              Set(cabinetData.map(\.id)).count == cabinetData.count,
               let inventoryData, inventoryData.valid,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
@@ -235,7 +243,7 @@ struct PlanSnapshot: Codable {
     let plan: Household
 
     init(plan: Household) {
-        version = 3
+        version = 4
         self.plan = plan
     }
 
@@ -244,13 +252,17 @@ struct PlanSnapshot: Codable {
         var decoded: Household
         if fields.contains(.version) || fields.contains(.plan) {
             version = try fields.decode(Int.self, forKey: .version)
-            guard version == 2 || version == 3 else { throw CocoaError(.fileReadUnsupportedScheme) }
+            guard (2 ... 4).contains(version) else { throw CocoaError(.fileReadUnsupportedScheme) }
             decoded = try fields.decode(Household.self, forKey: .plan)
         } else {
             version = 1
             decoded = try Household(from: decoder)
         }
         if version < 3 { try decoded.migrateStock() }
+        if version < 4 {
+            guard decoded.medicines.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
+            decoded.medicines = []
+        }
         plan = decoded
         guard plan.valid else {
             throw CocoaError(.fileReadCorruptFile)

@@ -112,6 +112,31 @@ import Testing
     }
 }
 
+@Test @MainActor func editorKeepsUrgentAccessOutsideTheForm() throws {
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "001")
+        let screen = Editor(title: app.text("Add medicine"), save: { true }) {
+            EntryField(title: app.text("Trade name"), prompt: app.text("Required"), text: .constant(""))
+        }
+        .environment(Session())
+        .environment(\.appLocale, app)
+        .environment(\.locale, app.currentLocale)
+        .dynamicTypeSize(.accessibility3)
+        let host = UIHostingController(rootView: screen)
+        window.rootViewController = host
+        window.isHidden = false
+        window.layoutIfNeeded()
+        host.view.layoutIfNeeded()
+        let list = try #require(scrollView(in: host.view))
+        let viewport = list.convert(list.bounds, to: host.view)
+        #expect(viewport.height > 0)
+        #expect(viewport.maxY <= host.view.safeAreaLayoutGuide.layoutFrame.maxY - 44, "Editor overlaps urgent access in \(language)")
+    }
+}
+
 @Test @MainActor func expiredStockDoesNotLeaveAnEmptyRow() throws {
     let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
     let window = UIWindow(windowScene: scene)

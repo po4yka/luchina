@@ -11,6 +11,7 @@ final class AccessTests: XCTestCase {
         urgent.tap()
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
+        XCTAssertFalse(app.buttons["cabinet.open"].exists)
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["setup.continue"].waitForExistence(timeout: 8))
     }
@@ -24,9 +25,11 @@ final class AccessTests: XCTestCase {
         supplies.tap()
         XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
+        XCTAssertFalse(app.buttons["cabinet.open"].exists)
         app.buttons["public.urgent"].firstMatch.tap()
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
+        XCTAssertFalse(app.buttons["cabinet.open"].exists)
     }
 }
 
@@ -149,6 +152,110 @@ final class InventoryFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["Create backup"].waitForExistence(timeout: 8))
         XCTAssertFalse(export.exists)
         XCTAssertFalse(app.buttons["Replace plan"].exists)
+    }
+
+    private func enterMedicineField(_ value: String, in id: String) {
+        let field = app.textFields[id].firstMatch
+        // Scroll inside the form above the keyboard. A full swipe can skip a lazy row.
+        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.54))
+        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
+        for _ in 0 ..< 8 {
+            if field.exists && field.isHittable { break }
+            start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
+        field.tap()
+        field.typeText(value)
+    }
+
+    func testMedicineCabinetSurvivesLockAndSupportsRemoval() {
+        openInventory()
+        tap(app.buttons["cabinet.open"])
+        tap(app.buttons["cabinet.add"])
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        enter("Sample", in: "medicine.name")
+        enter("00123", in: "medicine.code")
+        save()
+        let record = app.buttons["cabinet.record"].firstMatch
+        tap(record)
+        XCTAssertTrue(app.staticTexts["00123"].waitForExistence(timeout: 8))
+        tap(app.buttons["cabinet.edit"])
+        enterMedicineField("0", in: "medicine.quantity")
+        save()
+        XCTAssertTrue(app.staticTexts["Replenish stock"].waitForExistence(timeout: 8))
+        back()
+        back()
+        tap(app.buttons["Lock"])
+        XCTAssertFalse(app.staticTexts["Sample"].exists)
+        tap(app.tabBars.buttons["Supplies"])
+        XCTAssertFalse(app.buttons["cabinet.open"].exists)
+        tap(app.buttons["private.unlock"])
+        tap(app.buttons["cabinet.open"])
+        XCTAssertTrue(record.waitForExistence(timeout: 8))
+        XCTAssertTrue(record.label.contains("Sample"))
+        XCTAssertTrue(record.label.contains("Replenish stock"))
+        tap(record)
+        tap(app.buttons["cabinet.remove"])
+        let confirm = app.sheets.buttons["cabinet.confirmRemove"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        confirm.tap()
+        XCTAssertTrue(record.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["cabinet.add"].waitForExistence(timeout: 8))
+    }
+
+    func testUnconfirmedGenericNameAndCancelledEdit() {
+        openInventory("en-DE")
+        tap(app.buttons["cabinet.open"])
+        tap(app.buttons["cabinet.add"])
+        enter("Sample", in: "medicine.name")
+        enterMedicineField("Label", in: "medicine.generic")
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        let toggle = app.switches["medicine.confirmGeneric"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        save()
+        tap(app.buttons["cabinet.record"].firstMatch)
+        tap(app.buttons["cabinet.edit"])
+        enterMedicineField("X", in: "medicine.generic")
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        tap(app.buttons["editor.cancel"])
+        XCTAssertTrue(app.buttons["editor.save"].waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Label"].waitForExistence(timeout: 8))
+    }
+
+    func testOutageShowsOnlySavedStorageNotes() {
+        openInventory()
+        tap(app.buttons["cabinet.open"])
+        tap(app.buttons["cabinet.add"])
+        enter("Example", in: "medicine.name")
+        enterMedicineField("Test shelf", in: "medicine.storage")
+        save()
+        tap(app.tabBars.buttons["Now"])
+        tap(app.buttons["now.mode"])
+        tap(app.buttons["Power outage"])
+        tap(app.buttons["cabinet.outage"])
+        let row = app.buttons["cabinet.record"].firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        XCTAssertTrue(row.label.contains("Test shelf"))
+    }
+
+    func testMedicineEntryAcrossLanguages() {
+        for locale in ["en-001", "ru-GE", "fr-FR", "es-ES", "it-IT", "de-AT", "pl-PL", "uk-UA", "ka-GE"] {
+            openInventory(locale, large: true)
+            tap(app.buttons["cabinet.open"])
+            tap(app.buttons["cabinet.add"])
+            let name = app.descendants(matching: .any)["medicine.name"].firstMatch
+            XCTAssertTrue(name.waitForExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = "Medicine-\(locale)"
+            shot.lifetime = .keepAlways
+            add(shot)
+            enter("Sample", in: "medicine.name")
+            save()
+            XCTAssertTrue(app.buttons["cabinet.record"].firstMatch.waitForExistence(timeout: 8))
+            app.terminate()
+        }
     }
 
     func testLargeTextBatchEntryAcrossLanguages() {

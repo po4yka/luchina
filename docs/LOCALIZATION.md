@@ -24,6 +24,10 @@ Quantity fields accept Unicode decimal digits, including Arabic and Persian digi
 
 The 0.1 preference `ru-GE` still works. It sets both home and current country to Georgia. `001` means Worldwide. Extended selections use a versioned value. Invalid preferences return to setup. The [architecture](ARCHITECTURE.md) describes migration and currency handling.
 
+## Package labels
+
+The interface and camera permission text have nine localizations. Keep package codes, names, instructions and schedules in the original language. Do not translate recognized text. Recognition depends on the scripts and models available on the device. It is independent of the country catalog. Manual entry must always work.
+
 ## Regional data
 
 [Regions.json](../Luchina/Resources/Regions.json) maps countries to profiles. See [country support](COUNTRY_SUPPORT.md) for the list and evidence. The second manual probe is always `www.apple.com`. The first site is `www.tsu.ge` in Georgia, `www.msu.ru` in Russia and `www.wikipedia.org` elsewhere. Site responses do not establish server location.

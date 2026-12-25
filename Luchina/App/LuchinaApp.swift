@@ -85,13 +85,16 @@ private struct MainTabs: View {
             }
         }
         .id(generation)
-        .task(id: ReminderSettings(plan: session.household, enabled: reminders, app: app)) {
+        .task(id: ReminderSettings(plan: session.household, enabled: reminders, app: app, outage: mode == .blackout)) {
             #if DEBUG && targetEnvironment(simulator)
             if Vault.usesTestStore { return }
             #endif
-            guard let plan = session.household else { return }
+            guard let plan = session.household else {
+                if mode != .blackout { InventoryReminders.endOutage() }
+                return
+            }
             do {
-                try await InventoryReminders.refresh(plan, app: app, enabled: reminders)
+                try await InventoryReminders.refresh(plan, app: app, enabled: reminders, outage: mode == .blackout)
                 session.reminderFailed = false
             } catch is CancellationError {
                 return
@@ -185,4 +188,5 @@ private struct ReminderSettings: Equatable {
     let plan: Household?
     let enabled: Bool
     let app: AppLocale
+    let outage: Bool
 }

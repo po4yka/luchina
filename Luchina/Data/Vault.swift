@@ -11,7 +11,7 @@ final class EncryptedPlan {
 }
 
 enum VaultError: Error {
-    case keyUnavailable, corrupted
+    case keyUnavailable, corrupted, tooLarge
 }
 
 @MainActor
@@ -103,6 +103,7 @@ struct Vault {
     func write(_ household: Household) throws {
         guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
+        guard household.medicines.isEmpty || PlanBackup.fits(data) else { throw VaultError.tooLarge }
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
         if let existing = try row() {
             existing.payload = payload
@@ -163,6 +164,9 @@ final class Session {
             try vault.write(next)
             household = next
             return true
+        } catch VaultError.tooLarge {
+            self.error = "The plan exceeds the backup limit. Remove a photo or shorten the text."
+            return false
         } catch {
             self.error = "Changes were not saved. Check available storage and try again."
             return false
