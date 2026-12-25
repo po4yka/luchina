@@ -51,6 +51,7 @@ struct Vault {
         query[kSecReturnData as String] = true
         var result: CFTypeRef?
         let status = SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecUserCanceled { throw CancellationError() }
         if status == errSecSuccess, let data = result as? Data, data.count == 32 {
             return SymmetricKey(data: data)
         }
@@ -61,7 +62,9 @@ struct Vault {
         let key = SymmetricKey(size: .bits256)
         item[kSecAttrAccessControl as String] = access
         item[kSecValueData as String] = key.withUnsafeBytes { Data($0) }
-        guard SecItemAdd(item as CFDictionary, nil) == errSecSuccess else { throw VaultError.keyUnavailable }
+        let addStatus = SecItemAdd(item as CFDictionary, nil)
+        if addStatus == errSecUserCanceled { throw CancellationError() }
+        guard addStatus == errSecSuccess else { throw VaultError.keyUnavailable }
         return key
     }
 
@@ -103,17 +106,21 @@ final class Session {
     var error: String.LocalizationValue?
     private var generation = 0
 
-    func unlock(_ app: AppLocale) async {
+    func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {
         guard !opening, household == nil else { return }
         error = nil
         opening = true
         defer { opening = false }
         let request = generation
         do {
-            let store = try await Vault.open(app)
+            let store = try await open(app)
             guard request == generation else { return }
             household = try store.read()
             vault = store
+        } catch let error as LAError where [.userCancel, .systemCancel, .appCancel].contains(error.code) {
+            return
+        } catch is CancellationError {
+            return
         } catch {
             guard request == generation else { return }
             self.error = "Could not open your data. Check the device passcode and try again. The existing plan has not changed."

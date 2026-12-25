@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import LocalAuthentication
 @testable import Luchina
 import SwiftData
 import Testing
@@ -58,4 +59,38 @@ import Testing
     #expect(throws: (any Error).self) { try wrongKey.read() }
     row.payload[0] ^= 1
     #expect(throws: (any Error).self) { try fresh.read() }
+}
+
+@Test @MainActor func `canceling unlock leaves the session locked without a shared error`() async {
+    let app = AppLocale(language: .russian, region: "GE")
+    let session = Session()
+    for code in [LAError.Code.userCancel, .systemCancel, .appCancel] {
+        await session.unlock(app) { _ in throw LAError(code) }
+        #expect(session.household == nil)
+        #expect(!session.opening)
+        #expect(session.error == nil)
+    }
+}
+
+@Test @MainActor func `a canceled retry clears the prior failure and permits another unlock`() async throws {
+    let app = AppLocale(language: .english, region: "AU")
+    let session = Session()
+    await session.unlock(app) { _ in throw LAError(.authenticationFailed) }
+    #expect(session.error != nil)
+    #expect(session.household == nil)
+
+    await session.unlock(app) { _ in throw CancellationError() }
+    #expect(session.error == nil)
+    #expect(!session.opening)
+    #expect(session.household == nil)
+
+    let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+    let container = try ModelContainer(for: EncryptedPlan.self, configurations: config)
+    let store = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+    var plan = Household()
+    plan.city = "Sydney"
+    try store.write(plan)
+    await session.unlock(app) { _ in store }
+    #expect(session.household == plan)
+    #expect(session.error == nil)
 }

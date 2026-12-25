@@ -28,16 +28,17 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | Suite | What it checks |
 | --- | --- |
 | [Core](../Core/src/lib.rs) | Daily rates, rounding, invalid and missing values, expiration caps and connectivity observations |
-| [App tests](../LuchinaTests/LuchinaTests.swift) | Household changes, calendar dates, local search, decimal separators, a temporary encrypted snapshot, wrong key and damaged data |
-| [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation and legacy cash units |
+| [App tests](../LuchinaTests/LuchinaTests.swift) | Household changes, calendar dates, local search, decimal separators, a temporary encrypted snapshot, wrong key, damaged data, unlock cancellation, failure and retry |
+| [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 
 ## Simulator scenarios
 
 1. On a fresh installation, open Urgent before setup. Confirm that Worldwide has two guides and no call action. Open the network screen without starting a check. Confirm that the site names are visible.
 2. Select English and Russia. Check the preview, continue, then open Guides. Check the country, number and source without using the call link. Launch again with a different system language. The saved pair must remain active.
 3. From Now, open Settings while locked. Change both values, then cancel. Check that nothing changed. Save Russian with Georgia. Check Russian search, local guide and site names. Switch to a region with no local content. Verify that the old number, guide and probe results disappear.
-4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, an empty plan and canceled authentication. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
-5. With a synthetic plan, save a cash entry, change region and reopen the editor. The currency and amount must stay the same. Verify that check-in text changes language and user-entered names do not. Check zero, missing data, expired supplies and a newly added pet.
+4. Check both appearances, accessibility text sizes, a long region name, a search with no matches, and an empty plan. At Accessibility Extra Large, check that the full mode title is visible in both languages. Open the menu and change the mode. All actions must remain reachable and values must wrap. Check that VoiceOver announces the selected region, guide steps and status.
+5. In each language, open a locked tab and cancel the passcode prompt. Check that the Unlock action returns. Open another locked tab and Now. Neither screen should show a passcode error.
+6. With a synthetic plan, save a cash entry, change region and reopen the editor. The currency and amount must stay the same. Verify that check-in text changes language and user-entered names do not. Check zero, missing data, expired supplies and a newly added pet.
 
 ## Physical device checks
 

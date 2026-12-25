@@ -1,5 +1,6 @@
 import Foundation
 @testable import Luchina
+import SwiftUI
 import Testing
 
 @Test func `language and region round trip independently`() {
@@ -59,4 +60,19 @@ import Testing
     let new = Stock(amount: 10, person: 2, expires: nil, currency: "USD")
     let saved = try JSONEncoder().encode(new)
     #expect(try Category.cash.unit(georgia, existing: JSONDecoder().decode(Stock.self, from: saved)) == "USD")
+}
+
+@Test @MainActor func `mode title wraps under a single line menu at accessibility sizes`() {
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "AU")
+        let title = Mode.normal.title(app)
+        let label = ModeTitle(title: title)
+            .lineLimit(1)
+            .dynamicTypeSize(.accessibility3)
+        let host = UIHostingController(rootView: label)
+        let wide = host.sizeThatFits(in: CGSize(width: 800, height: 600))
+        let narrow = host.sizeThatFits(in: CGSize(width: 220, height: 600))
+        #expect(narrow.width <= 220)
+        #expect(narrow.height > wide.height, "Expected a second line for \(title)")
+    }
 }

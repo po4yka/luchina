@@ -47,6 +47,24 @@ extension StatusKind: Identifiable {
     var color: Color { self == .help ? .red : .blue }
 }
 
+struct ModeTitle: View {
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 6) {
+            Text(title)
+                .font(.title2.bold())
+                .foregroundStyle(.primary)
+                .lineLimit(nil)
+                .fixedSize(horizontal: false, vertical: true)
+            Image(systemName: "chevron.up.chevron.down")
+                .font(.subheadline.bold())
+                .foregroundStyle(.secondary)
+                .fixedSize()
+        }
+    }
+}
+
 struct NowView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
@@ -117,10 +135,7 @@ struct NowView: View {
                     Image(systemName: mode.symbol)
                         .font(.largeTitle).imageScale(.large)
                         .foregroundStyle(.orange.gradient)
-                    HStack(spacing: 6) {
-                        Text(mode.title(app)).font(.title2.bold()).foregroundStyle(.primary)
-                        Image(systemName: "chevron.up.chevron.down").font(.subheadline.bold()).foregroundStyle(.secondary)
-                    }
+                    ModeTitle(title: mode.title(app))
                 }
                 .frame(maxWidth: .infinity)
                 .contentShape(.rect)
