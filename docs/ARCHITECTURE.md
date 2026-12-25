@@ -47,7 +47,7 @@ flowchart TD
 | [RegionalCatalog](../Luchina/App/RegionalCatalog.swift) | Decode the offline contact profiles. Reject incomplete or unsafe data. No network access. |
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
-| [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the session or the plan. |
+| [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the plan. |
 | [Household](../Luchina/Data/Household.swift) | Define the stored value types. Prepare input for the supply calculation. Format a saved check-in for display or an SMS. |
 | [Session and Vault](../Luchina/Data/Vault.swift) | Control access to the plan on the main actor. Authenticate, encrypt, load and save a snapshot. |
 | [Rust core](../Core/src/lib.rs) | Validate numeric inputs and return typed results. It receives no contact, location, message, user preference or encryption key. |
@@ -127,7 +127,7 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 [ShelterGuide](../Luchina/Features/Tools/ShelterGuide.swift) holds the card text in the two guide languages with a source for each step. The limits of 24 and 48 hours in `ShelterPeriod` come from these sources. The app does not calculate a dose. The end of a period only asks the user to check official instructions. Two optional local notifications use the same generic message. If notifications are not available, the timer and the card still work. [ShelterReview.json](../Luchina/Resources/ShelterReview.json) records the models, findings and decision for one exact content, identified by a digest. The digest covers the card, the sources, the period limits and the interface text in nine languages. The Tools screen hides the timer until the digest matches, two vendors have reviewed this same digest, `open` is null and `ownerApproved` contains a date. A review of an earlier draft keeps its record but does not count. Thus an approval changes only this file, and a change of the card hides it again. Complete the [content review](SPECIFICATION.md#medical-content-review) before you change the card.
 
-A screen that uses the light applies `stopsOnExit`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. A device error stops the signal and shows a message. Light control needs no camera permission.
+A screen that uses the light applies `managesLight`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. Therefore `managesLight` locks the private plan when the light starts. The private tabs then return to the locked screen, and the tool stays open. A device error stops the signal and shows a message. If Control Center or iOS turns off the steady light, the control also turns off. Light control needs no camera permission.
 
 ## Build boundaries
 

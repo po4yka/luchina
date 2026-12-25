@@ -28,6 +28,7 @@ final class SignalLight {
     private(set) var signal: Signal?
     private(set) var failed = false
     @ObservationIgnored private var task: Task<Void, Never>?
+    @ObservationIgnored private var observation: NSKeyValueObservation?
     @ObservationIgnored private let setLight: @MainActor (Bool) throws -> Void
     @ObservationIgnored private let sleep: @MainActor (Duration) async throws -> Void
 
@@ -46,7 +47,10 @@ final class SignalLight {
         UIApplication.shared.isIdleTimerDisabled = true
         switch next {
         case .steady:
-            do { try setLight(true) } catch { fail() }
+            do {
+                try setLight(true)
+                stopWhenTurnedOffElsewhere()
+            } catch { fail() }
         case .repeating(let pulses):
             task = Task {
                 do {
@@ -66,12 +70,29 @@ final class SignalLight {
     }
 
     func stop() {
-        guard signal != nil else { return }
+        // After a failed attempt, the light can still be on. Try again.
+        guard signal != nil || failed else { return }
+        observation = nil
         task?.cancel()
         task = nil
         signal = nil
         UIApplication.shared.isIdleTimerDisabled = false
-        do { try setLight(false) } catch { failed = true }
+        do {
+            try setLight(false)
+            failed = false
+        } catch { failed = true }
+    }
+
+    /// Control Center or a hot iPhone can turn off the light. The next pulse finds this in a repeating signal.
+    private func stopWhenTurnedOffElsewhere() {
+        observation = AVCaptureDevice.default(for: .video)?.observe(\.isTorchActive, options: [.old, .new]) { [weak self] _, change in
+            guard change.oldValue == true, change.newValue == false else { return }
+            Task { @MainActor in
+                guard let self, self.signal == .steady,
+                      AVCaptureDevice.default(for: .video)?.isTorchActive == false else { return }
+                self.stop()
+            }
+        }
     }
 
     private func fail() {
@@ -106,12 +127,26 @@ final class SignalLight {
     }
 }
 
-extension View {
-    /// Turns the light off when the user leaves the screen or the app.
-    func stopsOnExit(_ light: SignalLight) -> some View {
-        onDisappear { light.stop() }
+private struct LightLifetime: ViewModifier {
+    @Environment(Session.self) private var session
+    let light: SignalLight
+
+    func body(content: Content) -> some View {
+        content
+            // The light holds off Auto-Lock, so an open plan would stay open on an unattended iPhone.
+            .onChange(of: light.signal) { _, signal in
+                if signal != nil { session.lock() }
+            }
+            .onDisappear { light.stop() }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
                 light.stop()
             }
+    }
+}
+
+extension View {
+    /// Locks the plan when the light starts. Turns the light off when the user leaves the screen or the app.
+    func managesLight(_ light: SignalLight) -> some View {
+        modifier(LightLifetime(light: light))
     }
 }
