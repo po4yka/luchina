@@ -241,7 +241,6 @@ final class InventoryFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        // waitForExistence takes a second even if the element is on the screen.
         if !(element.exists && element.isHittable),
            !(element.waitForExistence(timeout: 6) && element.wait(for: \.isHittable, toEqual: true, timeout: 1))
         {
@@ -264,7 +263,7 @@ final class InventoryFlowTests: XCTestCase {
     private func save() {
         let button = app.buttons["editor.save"]
         tap(button)
-        XCTAssertTrue(button.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(button.disappears())
     }
 
     private func back() {
@@ -291,30 +290,30 @@ final class InventoryFlowTests: XCTestCase {
         tap(app.buttons["target.7"])
         save()
         tap(app.buttons["Shopping list"])
-        XCTAssertTrue(suggestion.waitForExistence(timeout: 8))
+        XCTAssertTrue(suggestion.appears())
         XCTAssertTrue(suggestion.label.contains("8 L"))
         XCTAssertTrue(app.buttons["purchase.saved"].label.contains("6 L"))
         tap(app.buttons["Share list"])
-        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '6 L' AND label CONTAINS '8 L'")).firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS '6 L' AND label CONTAINS '8 L'")).firstMatch.appears())
         back()
         tap(app.buttons["Mark as bought"].firstMatch)
         tap(app.buttons["Add to inventory"])
         save()
-        XCTAssertTrue(suggestion.waitForExistence(timeout: 8))
+        XCTAssertTrue(suggestion.appears())
         XCTAssertTrue(suggestion.label.contains("8 L"))
         back()
         tap(app.buttons["Lock"])
         tap(app.tabBars.buttons["Supplies"])
         XCTAssertFalse(water.exists)
         tap(app.buttons["private.unlock"])
-        XCTAssertTrue(water.waitForExistence(timeout: 8))
+        XCTAssertTrue(water.appears())
         XCTAssertTrue(water.label.contains("8 L"))
         tap(app.buttons["Items and history"])
         tap(app.buttons.matching(NSPredicate(format: "label CONTAINS '6 L'")).firstMatch)
         tap(app.buttons["Use or discard"])
         enter("1", in: "withdraw.quantity")
         save()
-        XCTAssertTrue(app.descendants(matching: .any)["movement.use"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertTrue(app.descendants(matching: .any)["movement.use"].firstMatch.appears())
         back()
         back()
         XCTAssertTrue(water.label.contains("9 L"))
@@ -327,7 +326,7 @@ final class InventoryFlowTests: XCTestCase {
         enter("3", in: "rate.person.0")
         save()
         tap(food)
-        XCTAssertTrue(app.navigationBars["Add batch"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.navigationBars["Add batch"].appears())
         let field = app.descendants(matching: .any)["batch.quantity"].firstMatch
         XCTAssertTrue(field.label.contains("servings"))
         enter("4", in: "batch.quantity")
@@ -339,14 +338,14 @@ final class InventoryFlowTests: XCTestCase {
         openInventory()
         tap(app.buttons["Backup and restore"])
         let verify = app.buttons["Choose and verify file"]
-        XCTAssertTrue(verify.waitForExistence(timeout: 8))
+        XCTAssertTrue(verify.appears())
         XCTAssertFalse(verify.isEnabled)
         tap(app.buttons["Create backup"])
         let export = app.buttons["Save encrypted file"]
-        XCTAssertTrue(export.waitForExistence(timeout: 8))
+        XCTAssertTrue(export.appears())
         XCTAssertFalse(export.isEnabled)
         tap(app.buttons["Cancel"])
-        XCTAssertTrue(app.buttons["Create backup"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Create backup"].appears())
         XCTAssertFalse(export.exists)
         XCTAssertFalse(app.buttons["Replace plan"].exists)
     }
@@ -356,9 +355,11 @@ final class InventoryFlowTests: XCTestCase {
         // Scroll inside the form above the keyboard. A full swipe can skip a lazy row.
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.54))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
+        // The keyboard can appear seconds after the previous entry and cover a field that is visible now.
+        let keyboard = app.keyboards.firstMatch
+        if !keyboard.exists { _ = keyboard.waitForExistence(timeout: 3) }
         for _ in 0 ..< 8 {
-            // The keyboard can still move and cover a field that is visible now.
-            if field.exists, field.isHittable, !field.wait(for: \.isHittable, toEqual: false, timeout: 1) { break }
+            if field.exists && field.isHittable { break }
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
         XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
@@ -376,11 +377,11 @@ final class InventoryFlowTests: XCTestCase {
         save()
         let record = app.buttons["cabinet.record"].firstMatch
         tap(record)
-        XCTAssertTrue(app.staticTexts["00123"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["00123"].appears())
         tap(app.buttons["cabinet.edit"])
         enterMedicineField("0", in: "medicine.quantity")
         save()
-        XCTAssertTrue(app.staticTexts["Replenish stock"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Replenish stock"].appears())
         back()
         back()
         tap(app.buttons["Lock"])
@@ -389,32 +390,32 @@ final class InventoryFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
         tap(app.buttons["private.unlock"])
         tap(app.buttons["cabinet.open"])
-        XCTAssertTrue(record.waitForExistence(timeout: 8))
+        XCTAssertTrue(record.appears())
         XCTAssertTrue(record.label.contains("Sample"))
         XCTAssertTrue(record.label.contains("Replenish stock"))
         tap(record)
         tap(app.buttons["cabinet.remove"])
         let confirm = app.sheets.buttons["cabinet.confirmRemove"].firstMatch
-        XCTAssertTrue(confirm.waitForExistence(timeout: 8))
+        XCTAssertTrue(confirm.appears())
         confirm.tap()
-        XCTAssertTrue(record.waitForNonExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["cabinet.add"].waitForExistence(timeout: 8))
+        XCTAssertTrue(record.disappears())
+        XCTAssertTrue(app.buttons["cabinet.add"].appears())
     }
 
     func testLightLocksTheOpenPlan() {
         openInventory(arguments: ["-simulateLight"])
         tap(app.buttons["cabinet.open"])
-        XCTAssertTrue(app.buttons["cabinet.add"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["cabinet.add"].appears())
         tap(app.tabBars.buttons["Now"])
         tap(app.buttons["now.tools"])
         tap(app.buttons["tool.light"])
         let light = app.switches["light.steady"].firstMatch
-        XCTAssertTrue(light.waitForExistence(timeout: 8))
+        XCTAssertTrue(light.appears())
         light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertTrue(light.wait(for: \.isHittable, toEqual: true, timeout: 4))
         XCTAssertEqual(light.value as? String, "1")
         tap(app.tabBars.buttons["Supplies"])
-        XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
         XCTAssertFalse(app.buttons["cabinet.add"].exists)
     }
 
@@ -426,7 +427,7 @@ final class InventoryFlowTests: XCTestCase {
         enterMedicineField("Label", in: "medicine.generic")
         XCTAssertFalse(app.buttons["editor.save"].isEnabled)
         let toggle = app.switches["medicine.confirmGeneric"].firstMatch
-        XCTAssertTrue(toggle.waitForExistence(timeout: 8))
+        XCTAssertTrue(toggle.appears())
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         save()
         tap(app.buttons["cabinet.record"].firstMatch)
@@ -434,8 +435,8 @@ final class InventoryFlowTests: XCTestCase {
         enterMedicineField("X", in: "medicine.generic")
         XCTAssertFalse(app.buttons["editor.save"].isEnabled)
         tap(app.buttons["editor.cancel"])
-        XCTAssertTrue(app.buttons["editor.save"].waitForNonExistence(timeout: 8))
-        XCTAssertTrue(app.staticTexts["Label"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["editor.save"].disappears())
+        XCTAssertTrue(app.staticTexts["Label"].appears())
     }
 
     func testOutageShowsOnlySavedStorageNotes() {
@@ -450,34 +451,27 @@ final class InventoryFlowTests: XCTestCase {
         tap(app.buttons["Power outage"])
         tap(app.buttons["cabinet.outage"])
         let row = app.buttons["cabinet.record"].firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 8))
+        XCTAssertTrue(row.appears())
         XCTAssertTrue(row.label.contains("Test shelf"))
     }
 
-    func testMedicineEntryAcrossLanguages() {
-        for locale in ["en-001", "ru-GE", "fr-FR", "es-ES", "it-IT", "de-AT", "pl-PL", "uk-UA", "ka-GE"] {
-            openInventory(locale, large: true)
-            tap(app.buttons["cabinet.open"])
-            tap(app.buttons["cabinet.add"])
-            let name = app.descendants(matching: .any)["medicine.name"].firstMatch
-            XCTAssertTrue(name.waitForExistence(timeout: 8))
-            XCTAssertFalse(app.buttons["editor.save"].isEnabled)
-            let shot = XCTAttachment(screenshot: app.screenshot())
-            shot.name = "Medicine-\(locale)"
-            shot.lifetime = .keepAlways
-            add(shot)
-            enter("Sample", in: "medicine.name")
-            save()
-            XCTAssertTrue(app.buttons["cabinet.record"].firstMatch.waitForExistence(timeout: 8))
-            app.terminate()
-        }
-    }
-
-    func testLargeTextBatchEntryAcrossLanguages() {
+    // One launch for each language covers both large text forms. A launch is the slowest step on the CI runner.
+    func testLargeTextEntryAcrossLanguages() {
         for locale in ["ru-GE", "en-DE", "fr-FR", "es-ES", "it-IT", "de-AT", "pl-PL", "uk-UA", "ka-GE"] {
             openInventory(locale, large: true)
+            XCTAssertTrue(app.buttons["private.unlock"].disappears())
+            tap(app.buttons["cabinet.open"])
+            tap(app.buttons["cabinet.add"])
+            XCTAssertTrue(app.descendants(matching: .any)["medicine.name"].firstMatch.appears())
+            XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+            attach("Medicine-\(locale)")
+            enter("Sample", in: "medicine.name")
+            save()
+            XCTAssertTrue(app.buttons["cabinet.record"].firstMatch.appears())
+            back()
+
             let water = app.buttons["inventory.category.water"]
-            XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["cabinet.open"].appears())
             if !water.exists || water.frame.midY > app.frame.height * 0.75 {
                 app.swipeUp(velocity: .slow)
             }
@@ -485,17 +479,25 @@ final class InventoryFlowTests: XCTestCase {
             enter("1", in: "rate.person.0")
             save()
             tap(water)
-            let field = app.descendants(matching: .any)["batch.quantity"].firstMatch
-            XCTAssertTrue(field.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.descendants(matching: .any)["batch.quantity"].firstMatch.appears())
             XCTAssertFalse(app.buttons["editor.save"].isEnabled)
-            let shot = XCTAttachment(screenshot: app.screenshot())
-            shot.name = "Batch-\(locale)"
-            shot.lifetime = .keepAlways
-            add(shot)
+            attach("Batch-\(locale)")
             enter("1", in: "batch.quantity")
             save()
-            XCTAssertTrue(water.waitForExistence(timeout: 8))
-            app.terminate()
+            XCTAssertTrue(water.appears())
         }
     }
+
+    private func attach(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+}
+
+private extension XCUIElement {
+    // The wait methods take a second even if the condition is already true.
+    func appears() -> Bool { exists || waitForExistence(timeout: 8) }
+    func disappears() -> Bool { !exists || waitForNonExistence(timeout: 8) }
 }

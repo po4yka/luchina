@@ -12,39 +12,72 @@ jobs:
   core:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      app: ${{ steps.changes.outputs.app }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2
+      # The first parent of the merge commit is the base branch. A push to main always runs the app tests.
+      - name: Check if a pull request changes more than documentation
+        id: changes
+        run: |
+          app=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            files=$(git diff --name-only HEAD^1 HEAD)
+            grep -qvE '\.md$|^LICENSE$' <<< "$files" || app=false
+          fi
+          echo "app=$app" >> "$GITHUB_OUTPUT"
       - run: python3 scripts/verify-regions.py
       - run: ./scripts/verify-skills.py
       - run: python3 -B -m unittest discover -s scripts/tests
       - run: cargo fmt --manifest-path Core/Cargo.toml --check
       - run: cargo clippy --manifest-path Core/Cargo.toml --locked --all-targets -- -D warnings
       - run: cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
+  # A skipped job shows as skipped, not as passed. Only a documentation change skips it.
   ios:
+    needs: core
+    if: needs.core.outputs.app == 'true'
     runs-on: xcode-27
-    # A slow run takes about 36 minutes. The limit frees the runner if the job hangs.
-    timeout-minutes: 60
+    # The limit frees the runner if the job hangs.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Restore the Rust core
+        id: core
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            .build/LuchinaCore.xcframework
+            .build/luchina_core.swift
+          key: core-xcode-27.3-${{ hashFiles('Core/**', 'rust-toolchain.toml', 'scripts/build-core.sh') }}
       - name: Select Xcode and install build tools
+        env:
+          CORE_IS_CACHED: ${{ steps.core.outputs.cache-hit == 'true' && '1' || '' }}
         run: |
           xcode=$(find /Applications -maxdepth 1 -name 'Xcode_27.3*.app' | sort | head -1)
           test -d "$xcode/Contents/Developer"
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
+          echo "CORE_IS_CACHED=$CORE_IS_CACHED" >> "$GITHUB_ENV"
           brew install xcodegen
-          rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+          [ -n "$CORE_IS_CACHED" ] || rustup target add aarch64-apple-ios aarch64-apple-ios-sim
       # The runner image does not include the simulator runtime for the deployment target.
-      - name: Install the iOS 27.3 simulator
+      # The build does not need it. The download mostly waits for the network, so do both at the same time.
+      - name: Build while the iOS 27.3 simulator downloads
         run: |
-          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
+          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64 > "$RUNNER_TEMP/simulator.log" 2>&1 &
+          download=$!
+          ./scripts/check-app.sh build
+          wait "$download" || { tail -20 "$RUNNER_TEMP/simulator.log"; exit 1; }
+      - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
+      # Do not start the simulator during the build. The first start uses all processor cores for minutes.
+      - name: Start the simulator
+        run: |
           # Xcode adds its default devices at an unknown time, so a device name can match two devices.
           id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
-          # The first start takes minutes. Let it finish during the build, not during the first UI test.
-          xcrun simctl boot "$id"
           echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
-      - run: ./scripts/check-app.sh
-      - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
+          xcrun simctl bootstatus "$id" -b
+      - run: ./scripts/check-app.sh test
