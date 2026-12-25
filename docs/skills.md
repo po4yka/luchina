@@ -19,7 +19,7 @@ These files support development. They do not belong in the application target.
 | `swiftui-pro` | 2.0.0 | [SwiftUI-Agent-Skill](https://github.com/twostraws/SwiftUI-Agent-Skill/tree/f9800713b24580bc444931949aad4519128605e8/swiftui-pro) | [Review SwiftUI changes](../.agents/skills/swiftui-pro/SKILL.md) |
 | `swiftdata-pro` | 1.0.0 | [SwiftData-Agent-Skill](https://github.com/twostraws/SwiftData-Agent-Skill/tree/922d989473a9914210b41529a1ac5636aff4b8c1/swiftdata-pro) | [Review SwiftData changes](../.agents/skills/swiftdata-pro/SKILL.md) |
 | `fitness-functions` | 1.0.0 | [claude-code-apple-skills](https://github.com/rshankras/claude-code-apple-skills/tree/9ffb83138209057875698dd11c1720c657c47a92/skills/testing/fitness-functions) | [Test architecture rules](../.agents/skills/fitness-functions/SKILL.md) |
-| `axe` | 2.2.0 | [AXe](https://github.com/cameroncooke/AXe/tree/581c5b78960cd3f088f4f99a4e9fe12d4fb960fb/agent-plugin/skills/axe) | [Inspect a dedicated simulator](../.agents/skills/axe/SKILL.md) |
+| `axe` | 2.2.1 | [AXe](https://github.com/cameroncooke/AXe/tree/581c5b78960cd3f088f4f99a4e9fe12d4fb960fb/agent-plugin/skills/axe) | [Inspect a simulator and type Cyrillic text](../.agents/skills/axe/SKILL.md) |
 
 ## Luchina workflows
 
@@ -82,7 +82,10 @@ Keep the Rust selection on one upstream revision.
 
 The five iOS imports include their license files. The SwiftUI, SwiftData and
 fitness test skills use MIT. The [AXe skill](../.agents/skills/axe/LICENSE) uses
-GPL-3.0. This catalog does not install the AXe executable or start a service.
+GPL-3.0. The skill version is independent of the AXe CLI version.
+[mise.toml](../mise.toml) pins the CLI to 2.2.0. To install it, run
+`mise install github:cameroncooke/AXe` from the repository root.
+Check the result with `mise exec -- axe --version`.
 
 The imports have shorter descriptions and project instructions. We normalized
 whitespace, removed the nested plugin copy and manifest from `swiftui-pro`,

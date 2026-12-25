@@ -1,6 +1,6 @@
 ---
 name: axe
-description: Use when inspecting or operating Luchina in a dedicated iOS Simulator with AXe. Use ios-accessibility to interpret accessibility results.
+description: Use when inspecting or operating Luchina in a dedicated iOS Simulator with AXe, including Cyrillic input and Russian search. Use ios-accessibility to interpret accessibility results.
 ---
 
 ## Luchina
@@ -17,7 +17,11 @@ Use agent mode (`--agent`) for every app read and input. An agent call checks th
 
 ## Step 1: Ensure AXe exists
 
+Run from the repository root. Check that the CLI version matches `mise.toml`.
+If the shell does not use mise shims, prefix each AXe command with `mise exec --`.
+
 ```bash
+axe --version
 axe describe-ui --help | grep -- --agent
 ```
 
@@ -48,7 +52,8 @@ axe tap --agent --view navigation --udid <UDID> --snapshot-id <SNAPSHOT_ID> --re
 
 ## Step 4: Batch same-screen actions
 
-Every call costs a turn, so batch. When you have decided two or more taps or types on controls in the current capture and need not look between them (form fields, several switches, options in a settings sheet, several list items), send one batch:
+Use a batch for actions that need no intermediate checks. For Cyrillic input, use
+a separate `axe type` command as shown in Step 5. Batch steps do not accept `--layout`.
 
 ```bash
 axe batch --agent --view navigation --udid <UDID> --steps-json '{"snapshotID":"<SNAPSHOT_ID>","steps":[{"action":"type","ref":"e7","text":"Ada","focus":true},{"action":"type","ref":"e9","text":"Lovelace","focus":true},{"action":"tap","ref":"e12"}]}'
@@ -69,9 +74,30 @@ axe type 'London' --agent --view navigation --focus --udid <UDID> --snapshot-id 
 
 - `--focus` taps the field, checks it took focus and types. Without it, the field must already be focused. Several fields on one screen: one batch of focus steps.
 - Typing does not clear existing text. At most 256 UTF-8 bytes per call.
-- AXe picks the keys from the simulator's own keyboard layout (German, French, British and so on), so pass the text as it should read. A character that keyboard has no key for fails before anything is typed. If text arrives as other characters, the app was already typing when the simulator's keyboard changed: relaunch the app, or name the layout with `--layout <name>` on a non-agent `type`. `--layout us` sends US key positions.
+- AXe uses the simulator's hardware keyboard layout by default. Use `--layout` to select the key positions explicitly. The layout must match the active keyboard in the app.
 - Return, Backspace and shortcuts on a focused field: `key 40`, `key 42`, `key-sequence --keycodes ...` or `key-combo`, with `--agent --snapshot-id <SNAPSHOT_ID> --ref <FIELD_REF>`. Codes: [cli-quick-reference.md](references/cli-quick-reference.md#common-keycodes).
 - Fill every field the task needs before Save or Done. Never tap Done just to hide the keyboard: it can commit the form.
+
+### Cyrillic input in Luchina
+
+1. For this example, select Russian in Luchina and keep the current region.
+   Select the Russian keyboard separately on the dedicated simulator.
+   If you changed the keyboard settings, relaunch Luchina and take a fresh capture.
+2. Open «Срочно». Find the empty «Поиск по карточкам» field in the returned
+   capture. Set `SNAPSHOT_ID` and `FIELD_REF` from that capture. For a field
+   that advertises `tap`, run the following command.
+
+   ```bash
+   axe type 'встрече' --agent --view reading --focus --layout Russian \
+     --udid "$UDID" --snapshot-id "$SNAPSHOT_ID" --ref "$FIELD_REF"
+   ```
+
+3. Check the returned field value and the result list. The value must be
+   «встрече». Only «Как договориться о встрече» should remain in the card list.
+4. If AXe reports that the US layout has no key for a character, it rejected
+   the text before typing. Check the keyboard and the explicit layout. Take a
+   fresh capture before retrying. If the field already contains text, clear it
+   first. Omit `--focus` if the field already advertises `typeText`.
 
 ## Step 6: Scroll, page and read exact text
 
