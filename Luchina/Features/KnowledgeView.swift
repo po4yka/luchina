@@ -1,49 +1,87 @@
 import AVFoundation
 import SwiftUI
 
+/// A guide in one language, ready to show, search and read aloud.
 struct Guide: Identifiable {
+    struct Step {
+        let text: String
+        var speech: String?
+        var illustration: (name: String, label: String)?
+        var timer: TimeInterval?
+        var rhythm: Double?
+    }
+
+    struct Source: Identifiable {
+        let title: String
+        let publisher: String
+        let region: String
+        let checked: String
+        let url: URL
+        var id: URL { url }
+    }
+
+    let id: String
     let title: String
     let icon: String
     let keywords: String
-    let steps: [String]
-    var id: String { title }
-    var source: URL?
+    let steps: [Step]
+    var scope: String?
+    var urgency = GuideDocument.Urgency.immediate
+    var medical = false
+    var sources: [Source] = []
+    var license = "GPL-3.0-or-later"
+    var updated: String?
 
-    static func catalog(_ preferences: AppLocale) -> [Guide] {
+    static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
-        var cards: [Guide] = []
-        if let emergency = emergencyGuide(app) { cards.append(emergency) }
-        return cards + [
-            Guide(title: app.text("Agree on a meeting point"), icon: "mappin.and.ellipse", keywords: app.text("family contact offline no internet"),
-                  steps: [
-                      app.text("In Family, add a meeting point and a landmark. Agree on a second meeting point."),
-                      app.text("Write down your check-in time. Include the time zone and a contact in another region."),
-                      app.text("Decide how long to wait and what to do if someone misses a check-in. Give everyone a copy of the plan."),
-                  ]),
-            Guide(title: app.text("Share your status"), icon: "message.fill", keywords: app.text("sms message family check-in text"),
-                  steps: [
-                      app.text("In Now, choose your status. Add a location if you want and save the entry. Only you can see it."),
-                      app.text("In Family, tap Prepare SMS. Check the text, select a recipient and confirm."),
-                      app.text("Wait for a reply to confirm receipt. The app cannot verify delivery."),
-                  ]),
-        ]
+        let guides = library.guides.map { Guide($0, app.language) }
+        let sorted = GuideDocument.Urgency.allCases.flatMap { urgency in
+            guides.filter { $0.urgency == urgency }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+        }
+        return [emergencyGuide(app)].compactMap(\.self) + sorted
     }
 
+    /// The regional catalog keeps this text next to the numbers that it contains.
     private static func emergencyGuide(_ app: AppLocale) -> Guide? {
         let resources = app.resources
-        guard let source = resources.emergencySource,
+        guard let source = resources.emergencySource, let checked = RegionalCatalog.bundled?.checked,
               let steps = resources.instructions?[app.language.rawValue] else { return nil }
         let contacts = resources.contacts.map { "\($0.number) \($0.service.title(app))" }
         let terms = app.text("fire accident police ambulance rescue help injury bleeding breathing gas")
-        return Guide(title: app.text("Emergency call · \(app.regionName(app.region))"), icon: "phone.fill",
-                     keywords: (contacts + [terms]).joined(separator: " "), steps: steps, source: source)
+        return Guide(id: "emergency-call", title: app.text("Emergency call · \(app.regionName(app.region))"), icon: "phone.fill",
+                     keywords: (contacts + [terms]).joined(separator: " "), steps: steps.map { Step(text: $0) },
+                     sources: [Source(title: source.host ?? "", publisher: "", region: app.region, checked: checked, url: source)])
     }
 
-    static func matching(_ text: String, in app: AppLocale) -> [Guide] {
+    static func matching(_ text: String, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let terms = text.lowercased().split { !$0.isLetter && !$0.isNumber }
-        return catalog(app).filter { card in
-            let content = ([card.title, card.keywords] + card.steps).joined(separator: " ").lowercased()
+        return catalog(app, library: library).filter { card in
+            let content = ([card.title, card.keywords, card.scope ?? ""] + card.steps.map(\.text)).joined(separator: " ").lowercased()
             return terms.allSatisfy { content.contains($0) }
+        }
+    }
+}
+
+extension Guide {
+    init(_ guide: GuideDocument, _ language: AppLanguage) {
+        id = guide.id
+        title = guide.render(guide.title, language)
+        icon = guide.symbol
+        keywords = guide.render(guide.terms, language)
+        scope = guide.scope.map { guide.render($0, language) }
+        urgency = guide.urgency
+        medical = guide.medical
+        license = guide.license
+        updated = guide.updated
+        sources = guide.sources.values.sorted { $0.title < $1.title }.map {
+            Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
+        }
+        steps = guide.steps.map { step in
+            Step(text: guide.render(step.text, language),
+                 speech: step.speech.map { guide.render($0, language) },
+                 illustration: step.illustration.map { ($0.name, guide.render($0.label, language)) },
+                 timer: step.timer.flatMap(guide.seconds),
+                 rhythm: step.rhythm.flatMap { guide.values[$0]?.amount })
         }
     }
 }
@@ -61,15 +99,18 @@ struct KnowledgeView: View {
                 let cards = Guide.matching(query, in: app)
                 if cards.isEmpty {
                     ContentUnavailableView(app.text("No results"), systemImage: "magnifyingglass",
-                                           description: Text(app.text("Try another word. This set has no medical instructions.")))
+                                           description: Text(Guide.catalog(app).contains(where: \.medical)
+                                               ? app.text("Try another word.", table: "Guides")
+                                               : app.text("Try another word. This set has no medical instructions.")))
                 }
                 ForEach(cards) { guide in
                     NavigationLink {
                         GuideView(guide: guide)
                     } label: {
                         DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
-                                    color: guide.source != nil ? .red : .blue)
+                                    color: guide.urgency == .immediate ? .red : .blue)
                     }
+                    .accessibilityIdentifier("guide.\(guide.id)")
                 }
             } header: {
                 Text(app.text("Offline guides"))
@@ -112,9 +153,14 @@ struct EmergencyCall: View {
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
     let guide: Guide
     @State private var step = 0
     @State private var speaker = AVSpeechSynthesizer()
+    @State private var rhythm = Rhythm()
+    @State private var usedRhythm = false
+    @State private var timers: [Int: Date] = [:]
     @AccessibilityFocusState private var reading: Bool
 
     var body: some View {
@@ -128,9 +174,17 @@ struct GuideView: View {
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: step) {
             speaker.stopSpeaking(at: .immediate)
+            if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
         }
-        .onDisappear { speaker.stopSpeaking(at: .immediate) }
+        .onChange(of: rhythm.started) { if rhythm.started != nil { usedRhythm = true } }
+        .onDisappear {
+            speaker.stopSpeaking(at: .immediate)
+            rhythm.stop()
+            // The rhythm turned off Auto-Lock. An earlier lock could close this screen during CPR.
+            if usedRhythm { session?.lock() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
     }
 
     private var instructions: some View {
@@ -139,31 +193,48 @@ struct GuideView: View {
             Section {
                 VStack(alignment: .leading, spacing: 16) {
                     Text(guide.title).font(.headline).foregroundStyle(.secondary)
+                    if let scope = guide.scope {
+                        Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                    }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
-                    Text(guide.steps[step]).font(.title2.weight(.medium))
+                    Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step])"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
                         .accessibilityFocused($reading)
+                    if let image = guide.steps[step].illustration {
+                        Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
+                    }
                 }
                 .padding(.vertical, 8)
+                if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
+                if let length = guide.steps[step].timer {
+                    StepTimer(length: length, end: Binding { timers[step] } set: { timers[step] = $0 })
+                }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
                     speaker.stopSpeaking(at: .immediate)
-                    let speech = AVSpeechUtterance(string: guide.steps[step])
+                    let speech = AVSpeechUtterance(string: guide.steps[step].speech ?? guide.steps[step].text)
                     speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
                     speaker.speak(speech)
                 }
             } footer: {
-                if let source = guide.source {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Link(app.text("Source · \(app.regionName(app.region)) (online)"), destination: source)
-                            .frame(minHeight: 44)
-                        if let date = RegionalCatalog.bundled?.checked {
-                            Text(app.text("Checked on \(date). Luchina summary · GPL-3.0-or-later."))
+                VStack(alignment: .leading, spacing: 4) {
+                    if guide.medical {
+                        Text(app.text("Not reviewed by a medical professional.", table: "Guides")).font(.subheadline.bold())
+                            .accessibilityIdentifier("guide.disclaimer")
+                    }
+                    ForEach(guide.sources) { source in
+                        if source.publisher.isEmpty {
+                            Link(app.text("Source · \(app.regionName(source.region)) (online)"), destination: source.url).frame(minHeight: 44)
+                            Text(app.text("Checked on \(source.checked). Luchina summary · GPL-3.0-or-later."))
+                        } else {
+                            Link("\(source.publisher) · \(source.title)", destination: source.url).frame(minHeight: 44)
+                            Text(app.text("\(app.regionName(source.region)) · Checked on \(source.checked)", table: "Guides"))
                         }
                     }
-                } else {
-                    Text(app.text("Luchina guide · GPL-3.0-or-later · 2026-12-25"))
+                    if let updated = guide.updated {
+                        Text(app.text("Luchina guide · \(guide.license) · \(updated)", table: "Guides"))
+                    }
                 }
             }
         }
@@ -180,10 +251,42 @@ struct GuideView: View {
                 Spacer()
                 Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
                     if step == guide.steps.count - 1 { dismiss() } else { step += 1 }
-                }.buttonStyle(.glassProminent)
+                }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
             }
         }
         .controlSize(.large)
         .padding(.horizontal).padding(.vertical, 8)
+    }
+}
+
+/// Counts down by the clock, so the time stays correct if the screen turns off.
+private struct StepTimer: View {
+    @Environment(\.appLocale) private var app
+    let length: TimeInterval
+    @Binding var end: Date?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            if let end {
+                TimelineView(.explicit([.now, end])) { tick in
+                    if tick.date < end {
+                        Text(timerInterval: end.addingTimeInterval(-length) ... end).font(.largeTitle).monospacedDigit()
+                    } else {
+                        Label(app.text("Time is up", table: "Guides"), systemImage: "bell.fill").font(.title2.bold())
+                            .onAppear { AccessibilityNotification.Announcement(app.text("Time is up", table: "Guides")).post() }
+                    }
+                }
+                Text(app.text("The timer has no sound.", table: "Guides")).font(.subheadline).foregroundStyle(.secondary)
+            }
+            Button {
+                end = end == nil ? Date(timeIntervalSinceNow: length) : nil
+            } label: {
+                Label(end == nil ? app.text("Start the timer · \(Duration.seconds(length).formatted(.time(pattern: .minuteSecond)))", table: "Guides")
+                    : app.text("Stop the timer", table: "Guides"), systemImage: end == nil ? "timer" : "stop.fill")
+                    .frame(maxWidth: .infinity, minHeight: 44)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("guide.timer")
+        }
     }
 }

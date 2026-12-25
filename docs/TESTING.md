@@ -6,7 +6,7 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and guide consistency. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests.
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -34,8 +34,11 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
+| [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools and light controls, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
+
+The live rhythm test needs two minutes and an audio output. Run it on request with `TEST_RUNNER_MEASURE_RHYTHM=1` before the `xcodebuild` test command.
 
 ## Simulator scenarios
 

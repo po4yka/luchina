@@ -16,6 +16,44 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.continue"].waitForExistence(timeout: 8))
     }
 
+    /// Opens the hidden cards in setup and with a locked plan. It never uses the call link.
+    func testUrgentGuides() {
+        continueAfterFailure = false
+        for (locale, language) in [("setup", "en"), ("en-GE", "en"), ("ru-GE", "ru"), ("ka-GE", "ka")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(\(language))", "-showHiddenGuides",
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+            urgent.tap()
+            XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+            attach(app, "Urgent-\(locale)")
+            let card = app.buttons["guide.cpr-adult"]
+            for _ in 0 ..< 8 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
+            card.tap()
+            let next = app.buttons["guide.next"]
+            XCTAssertTrue(next.waitForExistence(timeout: 8))
+            if locale != "setup" {
+                let call = app.links.firstMatch
+                XCTAssertTrue(call.exists && call.label.contains("112"))
+            }
+            attach(app, "CPR-\(locale)")
+            for _ in 0 ..< 4 { next.tap() }
+            let rhythm = app.buttons["guide.rhythm"]
+            for _ in 0 ..< 6 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
+            let label = rhythm.label
+            rhythm.tap()
+            XCTAssertTrue(rhythm.wait(for: \.label, toNotEqual: label, timeout: 4))
+            attach(app, "Rhythm-\(locale)")
+            let disclaimer = app.staticTexts["guide.disclaimer"]
+            for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(disclaimer.isHittable)
+            attach(app, "Source-\(locale)")
+            app.terminate()
+        }
+    }
+
     func testLockedSuppliesAndUrgentAccess() {
         let app = XCUIApplication()
         app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)"]

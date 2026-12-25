@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "choking",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "lungs.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "choke": {
+      "title": "Adult choking algorithm 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/sites/default/files/2025-10/Adult%20choking%20algorithm%202025%20.pdf",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "pls",
+      "quote": "children older than 1 year"
+    },
+    "blows": {
+      "amount": 5,
+      "unit": "count",
+      "source": "choke",
+      "quote": "5 back blows"
+    },
+    "thrusts": {
+      "amount": 5,
+      "unit": "count",
+      "source": "choke",
+      "quote": "5 abdominal thrusts"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    }
+  },
+  "title": {
+    "en": "Choking: adult or child",
+    "ru": "Подавился взрослый или ребёнок"
+  },
+  "scope": {
+    "en": "For adults and for children over {infant} year. For an infant, use the card “Choking: infant”.",
+    "ru": "Для взрослых и детей старше {infant} года. Младенцу помогайте по карточке «Подавился младенец»."
+  },
+  "terms": {
+    "en": "choke airway food stuck object cough cannot breathe heimlich abdominal thrusts back blows",
+    "ru": "подавился подавилась поперхнулся задыхается не может дышать кашель застряло горло еда геймлих толчки в живот удары по спине"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Suspect choking if the person suddenly cannot speak or cough, particularly during a meal, or if a child cannot speak while eating or playing. Ask: “Are you choking?” If the person can cough, encourage the person to keep coughing.",
+        "ru": "Человек мог подавиться, если он внезапно не может говорить или кашлять, особенно во время еды. У детей так бывает и во время игры. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы продолжал кашлять."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person cannot cough or coughing no longer helps, have somebody call the emergency number. If you are alone, call with the speaker on while you help.",
+        "ru": "Если человек не может кашлять или кашель не помогает, попросите кого-то позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
+      },
+      "support": [
+        {
+          "source": "choke",
+          "passage": "Severe airway obstruction: call ambulance service, speaker function"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Lean the person forward. Give up to {blows} blows between the shoulder blades. Stop at once if the obstruction clears: the person coughs effectively, breathes loudly or cries.",
+        "ru": "Наклоните человека вперёд. Сделайте до {blows} ударов между лопатками. Сразу остановитесь, если дыхательные пути освободились: человек хорошо откашливается, шумно дышит или плачет."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the blows do not help, give up to {thrusts} abdominal thrusts. Stand behind the person and put your arms around the upper abdomen. Lean the person forward. Put your fist between the navel and the lower end of the breastbone. Hold it with your other hand and pull sharply inwards and upwards. Stop at once if the obstruction clears.",
+        "ru": "Если удары не помогли, сделайте до {thrusts} толчков в живот. Встаньте сзади и обхватите верхнюю часть живота. Наклоните человека вперёд. Поставьте кулак между пупком и нижним краем грудины. Обхватите его другой рукой и резко тяните на себя и вверх. Сразу остановитесь, если дыхательные пути освободились."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with a single sweep.",
+        "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков в живот, пока дыхательные пути не освободятся или человек не перестанет реагировать. Не ищите предмет во рту пальцем вслепую. Если во рту у ребёнка хорошо виден предмет, уберите его одним движением."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person becomes unresponsive, start CPR and make sure that somebody has called the emergency number. For an adult, use the card “CPR for an adult”. For a child, start with {first-breaths} rescue breaths and use the card “CPR for a child or an infant”.",
+        "ru": "Если человек перестал реагировать, начинайте СЛР и убедитесь, что экстренную службу вызвали. Взрослому помогайте по карточке «СЛР взрослому». Ребёнку сначала сделайте {first-breaths} искусственных вдохов и откройте карточку «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After abdominal thrusts or chest compressions, a healthcare professional must examine the person, even if the person feels well. Injuries are possible.",
+        "ru": "После толчков в живот или нажатий на грудь человека должен осмотреть медицинский работник, даже если он чувствует себя хорошо. Возможны травмы."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        }
+      ]
+    }
+  ],
+  "review": {
+    "checks": [
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "1d191b1b22b5eef2",
+        "findings": [
+          {
+            "text": "Step 5, both, medium: Alternation continues 'until the object comes out or the person becomes unresponsive'. It omits stopping when the person can breathe or cough again, so thrusts may continue on someone whose airway has cleared without a visible object.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 4, both, medium: Step 4 has no instruction to stop abdominal thrusts as soon as the obstruction is relieved, so a reader may complete all five.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, both, low: 'Can breathe or cough' as a stop sign may include the weak, ineffective cough or partial breathing that started the treatment.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 5, both, low: 'Up to 5' becomes a fixed '5' back blows and 5 thrusts when alternating, which differs from the paediatric instruction.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 5, both, low: The card forbids blind sweeps but omits removing a clearly visible object with a single sweep, which the paediatric source gives.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, ru, low: 'Пусть продолжает' does not say continue what (the meal or coughing) and drops the idea of encouraging the cough.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, en, low: 'Encourage the person to continue' does not name coughing and can be misread.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 1, both, low: The card covers children but omits that choking is also likely during play, not only during meals.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 2, both, low: The source condition is an 'ineffective' cough; 'weak' / 'слабеет' is not the same test.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "2d75e6b4c07994ca",
+        "findings": [
+          {
+            "text": "Step 1, ru, low: 'Скажите ему кашлять дальше' is unnatural Russian. Use for example 'скажите ему, чтобы продолжал кашлять'.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      }
+    ],
+    "decision": null
+  }
+}

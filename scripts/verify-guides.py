@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Check the bundled guides, their value tables and review records. See docs/GUIDES.md."""
+
+import hashlib
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlsplit
+
+RESOURCES = Path(__file__).resolve().parents[1] / "Luchina" / "Resources"
+LANGUAGES = {"en", "ru"}
+APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
+UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count"}
+FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
+          "values", "title", "scope", "terms", "steps", "review"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate key {key}")
+        result[key] = value
+    return result
+
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+
+
+def digest(guide):
+    """Identify the reviewed content. The review record itself is not part of it."""
+    content = {key: value for key, value in guide.items() if key != "review"}
+    data = json.dumps(content, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+    return hashlib.sha256(data.encode()).hexdigest()[:16]
+
+
+def check_text(guide, text, used):
+    name = guide["id"]
+    require(isinstance(text, dict) and set(text) == LANGUAGES, f"{name} has a missing or unknown language")
+    names = {}
+    for language, value in text.items():
+        require(value.strip(), f"{name}/{language} has an empty text")
+        names[language] = set(re.findall(r"\{([a-z-]+)\}", value))
+        require(names[language] <= set(guide["values"]), f"{name}/{language} uses an unknown value")
+        rest = re.sub(r"\{[a-z-]+\}", "", value)
+        require(not re.search(r"[\d{}]", rest), f"{name}/{language} has a number outside the value table: {value}")
+    require(names["en"] == names["ru"], f"{name} uses different values in the languages: {text['en']}")
+    used |= names["en"]
+
+
+def check_value(guide, key, value):
+    name = f"{guide['id']}/{key}"
+    require(set(value) - {"within"} == {"amount", "unit", "source", "quote"}, f"{name} has missing or unknown fields")
+    require(value["unit"] in UNITS and value["amount"] > 0, f"{name} has an unknown unit or amount")
+    require(value["source"] in guide["sources"], f"{name} has an unknown source")
+    require(len(value["quote"].split()) < 15, f"{name} needs a shorter quote")
+    quoted = {float(number.replace(",", "")) for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", value["quote"])}
+    if "within" in value:
+        low, high = value["within"]
+        require({low, high} <= quoted and low <= value["amount"] <= high, f"{name} is outside the quoted range")
+    else:
+        require(value["amount"] in quoted, f"{name} is not in the quote from the source")
+
+
+def check_review(guide):
+    name, review = guide["id"], guide["review"]
+    require(set(review) == {"checks", "decision"}, f"{name} needs review checks and a decision or null")
+    for check in review["checks"]:
+        require(set(check) == {"vendor", "model", "version", "date", "content", "findings"}, f"{name} has an incomplete check")
+        date.fromisoformat(check["date"])
+        for finding in check["findings"]:
+            require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
+    decision = review["decision"]
+    if decision is None:
+        return False
+    require(set(decision) == {"result", "by", "date", "version", "content"} and decision["by"] == "owner"
+            and decision["result"] in {"approved", "rejected"}, f"{name} has an invalid decision")
+    date.fromisoformat(decision["date"])
+    if decision["result"] == "rejected":
+        return False
+    current = [check for check in review["checks"] if check["version"] == guide["version"] and check["content"] == digest(guide)]
+    require(decision["version"] == guide["version"] and decision["content"] == digest(guide),
+            f"{name} changed after the decision. Its content is now {digest(guide)}")
+    require(len({check["vendor"] for check in current}) >= 2, f"{name} needs checks of this content by models from two vendors")
+    require(all(finding["resolution"] for check in current for finding in check["findings"]), f"{name} has an open finding")
+    return True
+
+
+def check_guide(guide, stem, resources=RESOURCES):
+    name = guide.get("id")
+    require(set(guide) == FIELDS, f"{stem} has missing or unknown fields: {set(guide) ^ FIELDS}")
+    require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
+    require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
+    require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")
+    require(guide["medical"] is (name not in APP_GUIDES), f"{name} must use the reviewed format")
+    require(guide["symbol"] and guide["license"], f"{name} needs a symbol and a license")
+    date.fromisoformat(guide["updated"])
+    for key, source in guide["sources"].items():
+        require(set(source) == {"title", "publisher", "url", "region", "published", "checked", "license"}
+                and all(source.values()), f"{name}/{key} is an incomplete source")
+        url = urlsplit(source["url"])
+        require(url.scheme == "https" and url.hostname, f"{name}/{key} needs an HTTPS source")
+        require(re.fullmatch(r"[A-Z]{2}|001", source["region"]), f"{name}/{key} needs a region code")
+        require(date.fromisoformat(source["published"]) <= date.fromisoformat(source["checked"]), f"{name}/{key} has wrong dates")
+    for key, value in guide["values"].items():
+        check_value(guide, key, value)
+    used, cited = set(), {value["source"] for value in guide["values"].values()}
+    texts = [guide["title"], guide["terms"]] + ([guide["scope"]] if guide["medical"] or guide["scope"] else [])
+    for text in texts:
+        check_text(guide, text, used)
+    require(guide["steps"], f"{name} has no steps")
+    for step in guide["steps"]:
+        require({"text"} <= set(step) <= {"text", "speech", "support", "illustration", "timer", "rhythm"}, f"{name} has an unknown step field")
+        check_text(guide, step["text"], used)
+        if "speech" in step:
+            check_text(guide, step["speech"], used)
+        support = step.get("support", [])
+        require(support or not guide["medical"], f"{name} has a step without a source passage")
+        for item in support:
+            require(set(item) == {"source", "passage"} and item["passage"].strip() and item["source"] in guide["sources"],
+                    f"{name} has a wrong source passage")
+            cited.add(item["source"])
+        for field, units in {"timer": {"second", "minute"}, "rhythm": {"per-minute"}}.items():
+            if field in step:
+                require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
+        if image := step.get("illustration"):
+            check_text(guide, image["label"], used)
+            require((resources / "Assets.xcassets" / f"{image['name']}.imageset").is_dir(), f"{name} has no image {image['name']}")
+    require(used == set(guide["values"]), f"{name} has unused values: {set(guide['values']) - used}")
+    require(cited == set(guide["sources"]), f"{name} has an unused source")
+    return check_review(guide)
+
+
+def check_withdrawals(data):
+    require(set(data) == {"format", "withdrawn"} and data["format"] == 1, "Unknown withdrawal list")
+    for entry in data["withdrawn"]:
+        require(set(entry) == {"id", "versions", "date", "reason"} and entry["versions"] and entry["reason"].strip()
+                and all(isinstance(version, int) for version in entry["versions"]), "Incomplete withdrawal")
+        date.fromisoformat(entry["date"])
+
+
+def main():
+    check_withdrawals(load(RESOURCES / "GuideWithdrawals.json"))
+    paths = sorted((RESOURCES / "Guides").iterdir())
+    require(APP_GUIDES <= {path.stem for path in paths}, "A guide about the app is missing")
+    for path in paths:
+        require(path.suffix == ".json", f"Unexpected file {path.name}")
+        guide = load(path)
+        approved = check_guide(guide, path.stem)
+        state = "about the app" if not guide["medical"] else "approved" if approved else "hidden, no approval by the owner"
+        print(f"{path.stem} version {guide['version']}, content {digest(guide)}: {state}")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError) as error:
+        sys.exit(f"Guide check failed: {error}")

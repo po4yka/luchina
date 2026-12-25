@@ -1,0 +1,440 @@
+{
+  "format": 1,
+  "id": "cpr-child",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "pls",
+      "quote": "children older than 1 year"
+    },
+    "alone": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "pls",
+      "quote": "CPR for 1 min"
+    },
+    "check": {
+      "amount": 10,
+      "unit": "second",
+      "source": "pls",
+      "quote": "no longer than 10 s"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    },
+    "breath": {
+      "amount": 1,
+      "unit": "second",
+      "source": "pls",
+      "quote": "for about 1 s"
+    },
+    "depth-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "pls",
+      "quote": "5-6 cm in adolescents"
+    },
+    "depth-max": {
+      "amount": 6,
+      "unit": "cm",
+      "source": "pls",
+      "quote": "depth of 6 cm at any age"
+    },
+    "compressions": {
+      "amount": 30,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "breaths": {
+      "amount": 2,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 30:2"
+    },
+    "trained-compressions": {
+      "amount": 15,
+      "unit": "count",
+      "source": "pls",
+      "quote": "ratio of 15:2"
+    },
+    "weight": {
+      "amount": 25,
+      "unit": "kilogram",
+      "source": "pls",
+      "quote": "less than 25 kg"
+    },
+    "age": {
+      "amount": 8,
+      "unit": "year",
+      "source": "pls",
+      "quote": "approximately 8 years"
+    },
+    "rate-min": {
+      "amount": 100,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "rate of 100"
+    },
+    "rate-max": {
+      "amount": 120,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "120 min-1"
+    },
+    "rhythm": {
+      "amount": 110,
+      "unit": "per-minute",
+      "source": "pls",
+      "quote": "100-120 min-1",
+      "within": [
+        100,
+        120
+      ]
+    }
+  },
+  "title": {
+    "en": "CPR for a child or an infant",
+    "ru": "СЛР ребёнку или младенцу"
+  },
+  "scope": {
+    "en": "For children and for infants under {infant} year.",
+    "ru": "Для детей, в том числе младенцев до {infant} года."
+  },
+  "terms": {
+    "en": "cpr resuscitation child baby infant not breathing unconscious rescue breaths compressions aed",
+    "ru": "слр реанимация ребёнок ребенок младенец грудничок не дышит без сознания искусственное дыхание массаж сердца дефибриллятор"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure that the place is safe. Speak to the child and touch the child to check for a response. Do not cause pain.",
+        "ru": "Убедитесь, что вокруг безопасно. Проверьте, реагирует ли ребёнок: позовите его и прикоснитесь к нему. Не причиняйте боль."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child does not respond, call the emergency number at once or have somebody call. Turn on the speaker and follow the operator’s advice. If you are alone without a phone, first follow the next steps and do CPR for {alone} minute. Then go for help.",
+        "ru": "Если ребёнок не реагирует, сразу звоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь и следуйте советам оператора. Если вы одни и без телефона, сначала выполните следующие шаги и проводите СЛР {alone} минуту. Потом идите за помощью."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Additional considerations for PBLS and IHCA: single rescuer without a mobile phone"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tilt the head back and lift the chin. For an infant, tilt the head only slightly, to the neutral position. Look, listen and feel for breathing for no longer than {check} seconds. If the child does not breathe, the breathing is not normal or you are in doubt, start CPR. Slow, laboured, gasping or panting breathing is not normal.",
+        "ru": "Запрокиньте голову ребёнка и приподнимите подбородок. Младенцу голову наклоняйте совсем немного, до нейтрального положения. Не дольше {check} секунд смотрите, слушайте и ощущайте, есть ли дыхание. Если ребёнок не дышит, дышит ненормально или вы сомневаетесь, начинайте СЛР. Медленное, затруднённое или очень частое дыхание и отдельные хватающие вздохи — это ненормально."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Airway and assessment of breathing"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child clearly breathes normally, do not start CPR. Keep the head tilted and the chin lifted, or turn the child onto the side. Do not use the side position after an injury. Check the breathing at least every minute. Make sure that somebody calls the emergency number.",
+        "ru": "Если ребёнок явно дышит нормально, СЛР не нужна. Удерживайте голову запрокинутой, а подбородок приподнятым или поверните ребёнка на бок. После травмы на бок не поворачивайте. Проверяйте дыхание не реже чем раз в минуту. Убедитесь, что экстренную службу вызвали."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For CPR, give {first-breaths} rescue breaths first. Blow steadily into the mouth for about {breath} second, until you see the chest rise. For an infant, cover the mouth and the nose with your mouth. Let the chest fall before the next breath.",
+        "ru": "СЛР начните с {first-breaths} искусственных вдохов. Плавно вдувайте воздух в рот около {breath} секунды, пока грудь заметно не поднимется. Младенцу охватите своим ртом рот и нос. Перед следующим вдохом дайте груди опуститься."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Rescue breaths without equipment"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the chest does not rise, remove an object from the mouth only if you see it and can take it out easily. Do not search blindly with a finger. Then adjust the tilt of the head or lift the chin further.",
+        "ru": "Если грудь не поднимается, уберите предмет изо рта, только если видите его и можете легко достать. Не ищите пальцем вслепую. Затем поправьте наклон головы или выше приподнимите подбородок."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "PBLS: Rescue breaths, If the chest does not rise"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After the {first-breaths} breaths, start compressions immediately. Use a firm surface if there is one nearby. Press on the lower half of the breastbone. For an infant, put your hands around the infant’s chest and press with both thumbs. For a child over {infant} year, or if your thumbs are not strong enough, use one hand or two hands.",
+        "ru": "После {first-breaths} вдохов сразу начинайте нажатия. Если рядом есть твёрдая поверхность, используйте её. Нажимайте на нижнюю половину грудины. Младенцу обхватите грудную клетку руками и нажимайте двумя большими пальцами. Ребёнку старше {infant} года, а также если не хватает силы пальцев, нажимайте одной или двумя руками."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Chest compressions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Press the chest down by at least one third of its depth, but never more than {depth-max} cm. For an adolescent, press {depth-min} to {depth-max} cm. Let the chest rise completely each time. Press {rate-min} to {rate-max} times per minute, with as few pauses as possible. The rhythm on this screen plays {rhythm} beats per minute.",
+        "ru": "Продавливайте грудь не менее чем на треть её толщины, но никогда не глубже {depth-max} см. Подростку нажимайте на {depth-min}–{depth-max} см. Каждый раз дайте груди полностью подняться. Делайте {rate-min}–{rate-max} нажатий в минуту и как можно меньше пауз. Ритм на этом экране — {rhythm} ударов в минуту."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "PBLS: Chest compressions, high-quality chest compressions"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "If you are not trained in CPR for children, give {breaths} breaths after every {compressions} compressions. If you are trained, give {breaths} breaths after every {trained-compressions} compressions. If you cannot give breaths, continue compressions without them.",
+        "ru": "Если вы не обучены детской СЛР, делайте {breaths} вдоха после каждых {compressions} нажатий. Если обучены, делайте {breaths} вдоха после каждых {trained-compressions} нажатий. Если не можете делать вдохи, продолжайте только нажатия."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "Role of ambulance service call handlers: compression-only CPR"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "If you have a helper, the helper must bring a defibrillator (AED) as soon as possible. If you are alone, continue CPR and do not go to look for one. Follow the instructions of the AED and press the shock button if it tells you to. For a child under {weight} kg (about {age} years), use the child mode. If the AED has no child mode, use the standard mode.",
+        "ru": "Если есть помощник, пусть как можно скорее принесёт дефибриллятор (АНД). Если вы одни, продолжайте СЛР и не уходите искать прибор. Следуйте указаниям прибора и нажмите кнопку разряда, если он просит. Для ребёнка легче {weight} кг (примерно до {age} лет) включите детский режим. Если его нет, используйте обычный."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Using an Automated External Defibrillator"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "Continue compressions while the helper attaches the pads. For a child under {weight} kg, put one pad on the middle of the chest, immediately next to the breastbone on the child’s left side. Put the other pad on the back, between the shoulder blades. For a larger child, follow the pictures on the pads.",
+        "ru": "Продолжайте нажатия, пока помощник клеит электроды. Ребёнку легче {weight} кг наклейте один электрод на середину груди, вплотную к грудине с левой стороны ребёнка. Другой наклейте на спину, между лопатками. Более крупному ребёнку клейте по рисункам на электродах."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "PBLS: Using an Automated External Defibrillator, pad position"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "Nobody may touch the child while the AED checks the heart rhythm or gives a shock. Restart compressions immediately after a shock, or if the AED advises no shock. Pause CPR only when the AED tells you to. End CPR only if the child shows clear signs of life.",
+        "ru": "Никто не должен касаться ребёнка, пока прибор проверяет ритм сердца или наносит разряд. Сразу после разряда или если разряд не нужен, снова начинайте нажатия. Делайте паузу в СЛР, только когда об этом говорит прибор. Прекращайте СЛР, только если появились явные признаки жизни."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Using an Automated External Defibrillator"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        }
+      ],
+      "rhythm": "rhythm"
+    }
+  ],
+  "review": {
+    "checks": [
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "ca674ff026eb17b6",
+        "findings": [
+          {
+            "text": "Step 3, both, high: There is no instruction for an unresponsive child who is breathing effectively: keep the airway open or use a recovery position (not in trauma) and recheck breathing at least every minute. The reader has no next action, or may continue to rescue breaths.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 2, both, medium: 'Do CPR for 1 minute before you go for help' comes before the airway, breathing-check and 5-breath steps. A stressed reader may start compressions at once and skip them.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, both, medium: CPR is triggered only by 'If you doubt that the breathing is normal'. The card never states plainly to start CPR if the child is not breathing or is breathing abnormally.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 5, both, medium: The card never says to proceed immediately to chest compressions after the 5 breaths, including when the chest still does not rise. A reader may keep repeating breaths and airway adjustments.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 9, both, medium: The card does not say to have a helper bring and attach the AED as soon as possible, nor to continue CPR while the pads are applied with minimal interruption.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 9, both, medium: Pad placement for children is missing: front-and-back placement under 25 kg with adult-size pads.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 9, both, medium: The card does not say to use standard adult mode when the AED has no child mode or child instructions, or for children over 25 kg. A reader may think the AED cannot be used.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 10, both, medium: The source says not to interrupt CPR unless there are clear signs of life or the AED instructs it; the card says not to 'stop' unless the AED tells you to stop. An AED pause for analysis can be read as the end of CPR, and the reader is not told to resume.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 10, both, medium: Nobody touching the child is stated only for rhythm analysis, not for shock delivery. This matches the paediatric passage literally, but a reader may think touching during the shock is allowed.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 7, both, medium: The adolescent depth of 5-6 cm is omitted; only one third of the chest depth with a 6 cm maximum remains.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 7, both, low: The instruction to keep pauses in compressions to a minimum is missing.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, both, low: Airway technique detail is missing: two fingers on the chin bone without pressing soft tissue, more head tilt for older children and full extension for adolescents.",
+            "resolution": "No change. The card keeps the head positions for infants and children. The finger position and the full extension for adolescents are left out to keep the step short."
+          },
+          {
+            "text": "Step 3, both, low: The warning that chest movement without airflow means the airway is not open is missing.",
+            "resolution": "No change. The next steps tell the reader to adjust the head and the chin if the chest does not rise."
+          },
+          {
+            "text": "Step 6, both, low: The card omits doing compressions on a firm surface if one is immediately available, and removing clothes only if they hinder compressions.",
+            "resolution": "Added the firm surface. Clothing is left out because the source only asks to remove it if it hinders compressions."
+          },
+          {
+            "text": "Step 6, both, low: The fallback of one or two hands for an infant when good two-thumb compressions are not possible is missing.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 8, both, low: The 30:2 instruction is given flatly before the trained 15:2 exception, so the two sentences look contradictory under stress.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 10, ru, low: 'Прибор не попросит остановиться' is odd wording for a device and does not distinguish a temporary pause from ending CPR.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      },
+      {
+        "vendor": "Anthropic",
+        "model": "claude-opus-5-6",
+        "version": 1,
+        "date": "2026-12-26",
+        "content": "dde59393ece14b0a",
+        "findings": [
+          {
+            "text": "Step 12, both, medium: The card says to restart compressions only after a shock. It omits restarting immediately when the AED advises no shock, so a reader may stay paused.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 3, both, medium: The card does not say that slow, laboured, gasping or panting breathing is not normal. An untrained reader may take gasps for breathing and go to step 4. The support comes from the adult guideline included with this card.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 10, both, low: The card does not say to press the shock button if a semi-automatic AED asks, and relies only on 'follow the instructions'. The adult card states this.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 11, both, low: 'Immediately left of the breastbone' does not say whose left. A rescuer facing the child may use their own left.",
+            "resolution": "Corrected in the text from the cited passage."
+          },
+          {
+            "text": "Step 2, both, low: A rescuer who is alone without a phone is told to go for help only after 1 minute of CPR. If the child breathes normally (step 4, no CPR), there is no instruction to get help.",
+            "resolution": "Corrected in the text from the cited passage."
+          }
+        ]
+      }
+    ],
+    "decision": null
+  }
+}
