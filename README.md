@@ -1,10 +1,12 @@
-# Лучина
+# Luchina
 
-Основа офлайн-приложения для iPhone на iOS 27.3. Интерфейс на русском. Первый регион — Грузия. Учётная запись, сервер и загрузка контента для запуска не нужны.
+Luchina is an offline preparedness app for families who use an iPhone with iOS 27.3. The prototype has a Russian interface and supports Georgia as its first region. You can start the app without an account, a server, or a content download.
 
-## Сборка на Mac с Apple Silicon
+## Build on a Mac with Apple silicon
 
-Нужны Xcode 27.3 с iOS SDK и симулятором 27.3, XcodeGen 2.49.1 и rustup. Версия Rust задана в `rust-toolchain.toml`, версия UniFFI и транзитивные зависимости закреплены в `Core/Cargo.lock`. Первый запуск Cargo требует сети или заполненного кеша.
+Install Xcode 27.3 with the iOS 27.3 SDK and simulator runtime, XcodeGen 2.49.1, and rustup. `rust-toolchain.toml` specifies the Rust version. `Core/Cargo.lock` pins UniFFI and its transitive dependencies. Cargo needs network access on the first run unless its cache contains all required dependencies.
+
+Run these commands from the repository root. If your Mac has `build-gate`, use `build-gate -- ./scripts/build-core.sh` for the second command.
 
 ```sh
 rustup target add aarch64-apple-ios aarch64-apple-ios-sim
@@ -13,33 +15,37 @@ xcodegen generate
 open Luchina.xcodeproj
 ```
 
-На компьютере с `build-gate` запускайте сборку ядра через `build-gate -- ./scripts/build-core.sh`. Выберите схему Luchina. Для физического устройства задайте свою команду подписи в Xcode. Для доступа к личным данным нужен код-пароль устройства. Если системная аутентификация недоступна, карточки и проверка сети остаются доступны.
+Select the **Luchina** scheme in Xcode. To run the app on a physical iPhone, select your signing team. The device must have a passcode to protect personal data. If system authentication is unavailable, you can still read the action cards and check the network.
 
-После изменения Rust повторите сборку ядра. Она создаёт статический XCFramework для iPhone и симулятора ARM64 и Swift-интерфейс в `.build/`. После изменения состава файлов или настроек повторите `xcodegen generate`. Исходные настройки проекта хранятся в `project.yml`.
+Rebuild the core after you change the Rust code. The build script writes the Swift bindings and a static XCFramework for the iPhone and the ARM64 simulator to `.build/`. Run `xcodegen generate` again after you add, remove, or move files or change the project settings in `project.yml`.
 
-## Проверки
+## Run checks
 
-Ядро можно проверить без Xcode и iPhone, в том числе на Linux.
+You can test the Rust core on Linux or macOS without Xcode or an iPhone.
 
 ```sh
 cargo test --manifest-path Core/Cargo.toml --locked --no-fail-fast
 ```
 
-Для проверки всего приложения на Mac выполните `./scripts/check.sh` или `build-gate -- ./scripts/check.sh`. Скрипт проверяет форматирование Rust, запускает Clippy и тесты ядра, собирает обе библиотеки, создаёт проект и запускает Swift Testing. По умолчанию используется симулятор iPhone 18 Pro Max с iOS 27.3. Другой симулятор можно задать переменной `DESTINATION`.
+On a Mac, run `./scripts/check.sh` or `build-gate -- ./scripts/check.sh` to check the core and the app. The script checks Rust formatting, runs Clippy and the core tests, builds the device and simulator libraries, generates the Xcode project, and runs the app tests with Swift Testing.
 
-## Что работает
+The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the `DESTINATION` environment variable to select a different simulator.
 
-- **Сейчас.** Ручной выбор одного из пяти режимов меняет следующее действие. Заряд считывается с устройства. Статус сохраняется после подтверждения.
-- **Семья.** Город, состав семьи, точки сбора, время связи, контакт и правило на случай отсутствия вестей. Журнал содержит только собственные отметки. SMS открывается в системном редакторе без выбранного адресата. Статус и место попадут в сообщение открытым текстом. Приложение не проверяет доставку.
-- **Запасы.** Одна оценка на категорию, до трёх знаков после запятой. Расход задаёт владелец. Срок годности ограничивает оценку в календарных днях, включая день окончания. Для аптечки вводится готовая оценка на всю семью без расчёта доз. Итог появляется после заполнения всех пяти категорий. При изменении состава семьи проверьте расходы и оценку аптечки заново.
-- **Карта.** Локальная схема введённых точек и ориентиров без дорожной подложки. Для навигации она не предназначена.
-- **Знания.** Три встроенные карточки с поиском и системной озвучкой. Для речи нужен доступный русский голос. Номер 112 и сведения о вызове относятся к [Грузии](https://112.gov.ge/?lang=en&page_id=1715). При проверке приложения не звоните в экстренные службы.
-- **Связь.** Только по нажатию проверяется сетевой путь и выполняются два последовательных запроса HTTPS HEAD к www.tsu.ge и www.apple.com. Адреса выбраны для прототипа. Серверы увидят IP-адрес. По двум ответам нельзя установить причину ограничений или фактическое расположение сервера. Данные о звонках вводятся вручную.
+## Current features
 
-## Границы данных
+- **Now** — Select one of five modes to change the suggested next action. The app reads the battery level from the device and saves your status only after you confirm it.
+- **Family** — Record your city, household members and pets, meeting points, check-in times, and a contact in another region. Specify what to do if someone misses a check-in. The log contains only your own updates. The app opens the system SMS composer with no recipient selected. The message includes your status and location in plain text. The app does not verify delivery.
+- **Supplies** — Enter one estimate per category and your daily consumption rates. You can enter quantities with up to three decimal places. An expiration date limits the estimate to the number of calendar days through that date, inclusive. For medicines, enter the number of days the supply will last for the entire household. The app does not calculate doses. It shows the overall estimate once you complete all five categories. Review consumption rates and the medicine estimate when your household changes.
+- **Map** — View an offline diagram of the meeting points you entered and a list of landmarks. The diagram has no road map. Do not use it for navigation.
+- **Knowledge** — Search three built-in action cards or have the device read them aloud. Speech requires a Russian voice on the device. The emergency number 112 and the call instructions apply to [Georgia](https://112.gov.ge/?lang=en&page_id=1715). Do not call emergency services when you test the app.
+- **Network** — Start a check manually. The app checks the network path first. If the connection permits, it sends an HTTPS `HEAD` request to `www.tsu.ge`, then to `www.apple.com`. These prototype endpoints can see your IP address. The two responses cannot establish the cause of a restriction or the physical location of a server. You report whether voice calls work.
 
-`Core/src/lib.rs` содержит расчёт автономности и правила для результатов проверки сети. SwiftUI и Observation отвечают за экраны, Swift — за системные API и хранение. SwiftData сохраняет в локальной SQLite один зашифрованный снимок плана и запасов. CryptoKit использует AES-GCM. Ключ хранится в Keychain с ограничениями доступа на этом устройстве и проверкой присутствия владельца. При переходе в фон приложение закрывает личный раздел. Облачная синхронизация выключена, каталог с данными исключён из резервного копирования.
+## Data storage and limitations
 
-**Не используйте прототип как единственную копию плана.** Восстановления ключа нет. При удалении кода-пароля устройства доступ к данным можно потерять. Тесты хранилища проверяют шифрование на временной базе. Проверка Keychain, блокировки, SMS, работы без связи и энергопотребления на физическом iPhone остаётся отдельным этапом.
+`Core/src/lib.rs` calculates how long supplies will last and interprets network checks. The app uses SwiftUI and Observation for the interface. Swift code handles storage and access to system APIs.
 
-В эту основу не входят подписанная синхронизация и обмен по QR/Bluetooth, сканирование аптечки, напоминания, печать, пакеты карт, независимые тесты DNS и портала входа, библиотека и модели. Медицинских карточек нет. Для них требуется экспертная проверка. Внешний аудит хранения и обмена не проводился.
+SwiftData stores one encrypted snapshot of the family plan and supplies in a local SQLite database. The app uses CryptoKit for AES-GCM encryption. The key stays in the device keychain and requires user presence. The app locks the private section when it enters the background. Cloud sync is off, and the app excludes the data directory from backups.
+
+**Keep a separate copy of your family plan.** The prototype cannot recover the encryption key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
+
+The prototype does not yet support signed synchronization, QR or Bluetooth transfers, medicine package scanning, reminders, printing, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards require expert review and are not included. Storage and data exchange have not undergone an external audit.
