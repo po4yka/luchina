@@ -14,8 +14,10 @@ Reply in Russian unless the user requests another language. See [README.md](READ
 - For an implementation request, identify how to verify the result. Make the smallest
   complete change and test it. Reuse nearby code and keep unrelated cleanup out of the diff.
 - Ask before adding a production dependency or changing the requested outcome.
-  Commit, push, open a pull request, or publish only when the user authorizes that action.
-  When asked to commit, stage only the intended changes and inspect the staged diff.
+- For an implementation request, you have standing authorization to commit, push,
+  publish branches, open pull requests, and merge them after the checks pass.
+  Force-push only task branches, with `--force-with-lease`. Never force-push `main`.
+  When you commit, stage only the intended changes and inspect the staged diff.
   Keep `codex` out of Git metadata and pull request titles and descriptions.
 
 ## Where to make changes
