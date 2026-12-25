@@ -29,6 +29,30 @@ another language. See [README.md](README.md) for setup and current feature limit
   you generate or build the Xcode project. It creates the Swift bindings and the
   static XCFramework in `.build/`. Keep generated bindings and binaries out of Git.
 
+## Rust skills
+
+Use the most specific skill for the task. If its description is missing from the
+client's list, read `.agents/skills/<name>/SKILL.md` directly. Open references only
+as needed. Claude Code uses relative links to the same files in `.claude/skills/`.
+
+| Task | Skills |
+| --- | --- |
+| UniFFI exports, binding versions, errors and cancellation | `uniffi-boundary`, `uniffi-packaging-versioning`, `ffi-error-progress-cancel` |
+| iPhone and simulator slices, XCFramework, linker failures | `rust-ios-build`, `rust-native-linking` |
+| Handwritten Swift and C ABI only | `rust-swift-ffi` |
+| Cargo features and lockfiles, dependency safety, serialization | `cargo-workflows`, `rust-security`, `rust-serde` |
+| Regression tests, test tools, review | `rust-tdd`, `rust-test-tools`, `rust-review` |
+| Panics, unsafe code, Miri and sanitizers | `rust-panic-safety`, `rust-unsafe`, `rust-sanitizers-miri` |
+| Compiler diagnostics, borrowing, pattern matching | `rust-compiler-errors`, `rust-borrow-semantics`, `rust-pattern-semantics` |
+| Variance, callbacks, iterators, type erasure, macros | `rust-variance`, `rust-callback-bounds`, `rust-iterator-impl`, `rust-type-erasure`, `rust-macros` |
+| API design, crate layout, errors, style and lints | `rust-discipline`, `rust-crate-architecture`, `rust-error-handling`, `rust-code-style`, `rust-lints` |
+| Thread safety, async tasks, pinning and event loops | `rust-send-sync`, `rust-async-internals`, `rust-pin-projection`, `rust-event-loop-state` |
+| Atomic ordering and allocation | `memory-model`, `rust-allocators` |
+
+The skills come from [po4yka/rust-skills v0.7.0](https://github.com/po4yka/rust-skills/tree/3c5d19079456a3ef89098bb4ba8cc4a0cb6e67e0)
+under the [BSD-3-Clause license](.agents/rust-skills.LICENSE).
+Keep the selected skills and their references on the same revision.
+
 ## Product constraints
 
 - Keep startup, action cards, and local calculations available offline. A locked
