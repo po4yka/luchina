@@ -130,6 +130,11 @@ struct NowView: View {
                 } label: {
                     DetailLabel(title: app.text("Communication"), detail: networkDetail, symbol: "antenna.radiowaves.left.and.right", color: .indigo)
                 }
+                NavigationLink { ToolsView() } label: {
+                    DetailLabel(title: app.text("Tools", table: "Tools"),
+                                detail: app.text("Work offline and without the family plan", table: "Tools"),
+                                symbol: "wrench.and.screwdriver.fill", color: .teal)
+                }.accessibilityIdentifier("now.tools")
                 TimelineView(.everyMinute) { time in
                     overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
                 }
