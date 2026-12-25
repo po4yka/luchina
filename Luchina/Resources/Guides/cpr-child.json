@@ -25,6 +25,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to resuscitate a child",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "region": "GB",
+      "published": "2026-05-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -198,8 +207,8 @@
     },
     {
       "text": {
-        "en": "For CPR, give {first-breaths} rescue breaths first. Keep the airway open, as you did for the breathing check. Blow steadily into the mouth for about {breath} second, until you see the chest rise. For an infant, cover the mouth and the nose with your mouth. Let the chest fall before the next breath.",
-        "ru": "СЛР начните с {first-breaths} искусственных вдохов. Удерживайте дыхательные пути открытыми, как при проверке дыхания. Плавно вдувайте воздух в рот около {breath} секунды, пока грудь заметно не поднимется. Если это младенец, охватите своим ртом его рот и нос. Перед следующим вдохом дайте груди опуститься."
+        "en": "For CPR, give {first-breaths} rescue breaths first. Keep the airway open, as you did for the breathing check. For a child over {infant} year, close the soft part of the nose with your finger and thumb and seal your lips around the mouth. Blow steadily into the mouth for about {breath} second, until you see the chest rise. For an infant, cover the mouth and the nose with your mouth. Let the chest fall before the next breath.",
+        "ru": "СЛР начните с {first-breaths} искусственных вдохов. Удерживайте дыхательные пути открытыми, как при проверке дыхания. Ребёнку старше {infant} года зажмите мягкую часть носа большим и указательным пальцами и плотно обхватите губами рот. Плавно вдувайте воздух в рот около {breath} секунды, пока грудь заметно не поднимется. Если это младенец, охватите своим ртом его рот и нос. Перед следующим вдохом дайте груди опуститься."
       },
       "support": [
         {
@@ -209,6 +218,10 @@
         {
           "source": "pls",
           "passage": "PBLS: Rescue breaths without equipment"
+        },
+        {
+          "source": "nhs",
+          "passage": "Rescue breaths for a child over 1 year"
         }
       ]
     },

@@ -40,7 +40,9 @@ final class AccessTests: XCTestCase {
             attach(app, "CPR-\(locale)")
             for _ in 0 ..< 4 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
-            for _ in 0 ..< 6 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
+            XCTAssertTrue(rhythm.waitForExistence(timeout: 4))
+            // The button must be on the first screen, also with large text.
+            XCTAssertTrue(rhythm.isHittable && rhythm.frame.maxY < next.frame.minY, "\(locale) \(rhythm.frame)")
             rhythm.tap()
             XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
             attach(app, "Rhythm-\(locale)")

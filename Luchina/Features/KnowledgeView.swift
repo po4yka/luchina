@@ -204,11 +204,12 @@ struct GuideView: View {
         List {
             EmergencyCall()
             Section {
+                // Large text must not push the rhythm off the first screen.
+                if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
                 VStack(alignment: .leading, spacing: 16) {
                     Text(guide.title).font(.headline).foregroundStyle(.secondary)
-                    if let scope = guide.scope {
-                        Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true)
-                    }
+                    // The first step shows who the card is for. Later the action comes first.
+                    if step == 0 { scope }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
@@ -218,9 +219,9 @@ struct GuideView: View {
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
+                    if step > 0 { scope }
                 }
                 .padding(.vertical, 8)
-                if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
@@ -251,6 +252,10 @@ struct GuideView: View {
                 }
             }
         }
+    }
+
+    @ViewBuilder private var scope: some View {
+        if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
     }
 
     private var stepControls: some View {

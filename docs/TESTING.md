@@ -34,7 +34,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
-| [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
+| [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, the content code, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools and light controls, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
