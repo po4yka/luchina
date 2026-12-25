@@ -18,6 +18,7 @@ All regions have the same planning tools and general guides. The current country
 - [Interface design](DESIGN.md) defines the native iPhone controls and accessibility rules.
 - [Languages and regions](docs/LOCALIZATION.md) lists the regional sources and the steps to add support.
 - [Security and privacy](docs/SECURITY.md) explains the storage and disclosure risks.
+- [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and the project license.
 - [Verification](docs/TESTING.md) separates automated checks from simulator and device checks.
 
 ## Build on a Mac with Apple silicon
@@ -69,4 +70,4 @@ Language, format, home and current countries, travel favorites and home zone are
 
 **Keep a separate copy of your family plan.** The first successful save in 0.4 writes a new snapshot format. To save a copy, open Supplies → Backup and restore. Keep the recovery key separate from the exported file. The encrypted file contains the cabinet and selected photos. It has a 16 MiB limit. Restore replaces the entire private plan after confirmation. A 0.3 backup has no cabinet. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover a lost key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
-The prototype does not yet support signed synchronization, QR or Bluetooth transfers, printing, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards require expert review and are not included. Storage and data exchange have not undergone an external audit.
+The prototype does not yet support signed synchronization, QR or Bluetooth transfers, printing, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards are not included. Storage and data exchange have not undergone an external audit.

@@ -16,10 +16,11 @@ Find the exact Russian text, its presentation and its spoken form. Check
 2. Compare the proposed wording with the source. Preserve limits, order, negation,
    units and conditions. Avoid unsupported certainty about connectivity or rescue.
    If sources conflict or are unavailable, flag the specific gap and withhold the change.
-3. Require qualified expert review before adding medical instructions.
+3. Complete the medical content review in `docs/SPECIFICATION.md` before adding medical instructions.
+   The owner makes the final decision. Never describe the result as a professional review.
    Never derive medication doses from stock or household size.
 4. Check offline reading, search, expanded text and speech. Listen for ambiguous
    numbers and abbreviations. Make the key instruction usable without opening a link.
 
 Return a short claim-to-source table and identify any pending review.
-A copy edit, test run or translation does not establish expert approval.
+A copy edit, test run, translation or model answer does not complete the medical content review.

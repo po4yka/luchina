@@ -78,7 +78,8 @@ Keep the selected skills and their references on the same revision.
   session must still allow access to emergency cards and the manual network check.
 - Keep missing supplies distinct from zero. Only show the overall minimum when all
   five categories have valid estimates. Use the household's estimate for medicines.
-  Never calculate doses. Medical instructions require expert review before inclusion.
+  Never calculate doses. Complete the [medical content review](docs/SPECIFICATION.md#medical-content-review)
+  before adding medical instructions.
 - Run network probes only on user request. Distinguish an inconclusive check from
   a failed connection. Two site checks cannot establish why connectivity is limited.
 - A saved check-in is local. Let the user choose the SMS recipient and confirm sending.

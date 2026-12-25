@@ -76,13 +76,13 @@ Only the selected mode and a suggested next action exist in 0.2. The complete mo
 
 ## Privacy and resilience
 
-Keep personal data encrypted on device. Require user presence for access. Lock in the background and hide personal content in the app switcher. Keep diagnostics voluntary and preview them before sharing. Keep private data out of public packages, probes and lock screen controls. Offer a separate encrypted backup and a tested recovery procedure before release. Document what a former member can still read after revocation. See [Security and privacy](SECURITY.md).
+Keep personal data encrypted on device. Require user presence for access. Lock in the background and hide personal content in the app switcher. Keep diagnostics voluntary and preview them before sharing. Keep private data out of public packages, probes and lock screen controls. The optional medical card is the only exception. The user enters it and turns on access without authentication. Offer a separate encrypted backup and a tested recovery procedure before release. Document what a former member can still read after revocation. See [Security and privacy](SECURITY.md).
 
 Keep critical guides, family status and diagnostics free of payment checks. Do not promise background exchange, satellite delivery, a live location, a functioning facility or automatic rescue. Exclude diagnosis, dose calculation, claims of medical measurement by phone sensors, food safety classification from images and a public messaging feed.
 
 ## Content and storage targets
 
-Every distributed package needs an ID, type, version, applicable languages and regions, provenance, publication and review dates, license, size before and after installation, dependencies and compatibility. Require authenticated updates, integrity checks, resume, revocation and a known good installation until verification succeeds. Restrict urgent medical content to qualified review. Label reference material separately. Never use an unreviewed article or machine translation as an urgent instruction.
+Every distributed package needs an ID, type, version, applicable languages and regions, provenance, publication and review dates, license, size before and after installation, dependencies and compatibility. Require authenticated updates, integrity checks, resume, revocation and a known good installation until verification succeeds. Require the [medical content review](#medical-content-review) for urgent medical content. Label reference material separately. Never use an unreviewed article or machine translation as an urgent instruction.
 
 | Optional installation level | Planning budget | Contents |
 | --- | ---: | --- |
@@ -93,6 +93,17 @@ Every distributed package needs an ID, type, version, applicable languages and r
 | Expedition | 100–150 GB or more | Large archives and additional maps |
 
 Measure actual package sizes. Always show required space before download and let the user remove optional content. Support compatible iPhones with smaller storage. The 1 TB reference device does not set a minimum.
+
+## Medical content review
+
+The project has no medical specialist. The owner checks medical content with the help of several language models. This is not a professional review, and the app must not present it as one.
+
+1. Write each step from a current official source. Record the source, date, region and supporting passage for each step, number and warning. Use your own wording if the source license does not permit copying.
+2. Ask at least two models from different vendors to compare the card with those passages. Do not show one model the answer of another. Ask for missing steps, changed order, changed limits and claims without support.
+3. The owner compares the card with the source and decides. Agreement between models does not replace a source. Withhold the card while a finding or a conflict between sources is open.
+4. Take each time, rate and water treatment quantity from a table with a source and an automated test. Never let a model calculate it. Never calculate medicine doses.
+5. Show the source, the date checked and this statement on the card: "Not reviewed by a medical professional."
+6. Keep the models, their versions, findings and the decision in the review record. Withdraw a card when an error is reported and repeat the review.
 
 ## Optional search and AI after 1.0
 

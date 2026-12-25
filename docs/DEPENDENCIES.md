@@ -1,0 +1,77 @@
+# Dependencies and project license
+
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. No library from this page is in the app yet. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
+
+## Selected libraries
+
+| Purpose | Library | License | Tasks | Notes |
+| --- | --- | --- | --- | --- |
+| Map display | [MapLibre Native](https://github.com/maplibre/maplibre-native) 7.1.0 | BSD-2-Clause | LUC-067, 068 | Opens a local PMTiles file. Its own offline packs do not work with PMTiles, so LUC-066 must manage the files. |
+| Map style and data | [Protomaps basemaps](https://github.com/protomaps/basemaps), [PMTiles](https://github.com/protomaps/PMTiles) | Code BSD-3-Clause, OpenStreetMap data ODbL | LUC-067, 068 | Cut country and city packages on a Mac. Show the OpenStreetMap attribution. |
+| Routes | [valhalla-mobile](https://github.com/Rallista/valhalla-mobile) 0.6.6 | MIT, Valhalla MIT | LUC-069 | Calculates walking and driving routes from local tiles. The version is below 1.0, so expect interface changes. |
+| Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the Kiwix catalog files and the search index inside them. Requires the [license change](#project-license). |
+| Books in EPUB format | [Readium](https://github.com/readium/swift-toolkit) 3.11.1 | BSD-3-Clause | LUC-073 | Add it only if the catalog contains EPUB books. |
+| Search in guides and places | [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 | MIT | LUC-068, 075 | Runs in the Rust core. See the [language gaps](#language-gaps). |
+| Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
+| Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
+| Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | Restores the data when the camera misses some frames. |
+| Sun, moon and planets | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | MIT | LUC-050, 055 | One C file. The last release was in 2023. The Rust bindings need a compiler setting for the simulator. |
+| Page for a phone without the app | [FlyingFox](https://github.com/swhitty/FlyingFox) 0.29.0 | MIT | LUC-080 | Serves a local web page over Wi-Fi. |
+
+## System frameworks
+
+Use the system before a library for this work.
+
+| Purpose | Framework |
+| --- | --- |
+| Light, sound, compass, pressure and units | AVFoundation, Core Location, Core Motion and Foundation |
+| Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
+| Short messages nearby | Core Bluetooth. Keep the exchange in the foreground. |
+| Large files nearby | Wi-Fi Aware on iPhone 12 and later. Use the Network framework over local Wi-Fi on other phones. |
+| Messages for an absent device | Sign with Ed25519 and encrypt for each device with HPKE (RFC 9180). CryptoKit provides both. |
+| Translation | Translation framework |
+| Speech recognition | Speech framework. Compare it with GigaAM before adding a separate speech model. |
+| PDF and printing | PDFKit and UIKit |
+
+Do not use Multipeer Connectivity. Apple deprecated it in 2026 and recommends the Network framework in [TN3151](https://developer.apple.com/documentation/technotes/tn3151-choosing-the-right-networking-api).
+
+## Language gaps
+
+The table shows the nine interface languages. System results come from macOS 27.3. Repeat the check on an iPhone.
+
+| Function | Works | Does not work |
+| --- | --- | --- |
+| System translation from Russian | English, German, French, Spanish, Italian, Polish, Ukrainian | Georgian |
+| System dictation (`DictationTranscriber`) | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian | Georgian |
+| Apple language model | English, German, French, Spanish, Italian | Russian, Polish, Ukrainian, Georgian |
+| Word forms in Tantivy | English, Russian, German, French, Spanish, Italian | Polish, Ukrainian, Georgian |
+
+The [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) 2.0 library (MIT or BSD-3-Clause) adds Polish and Ukrainian. Georgian needs search by parts of words. Use the checked phrasebook instead of machine translation for Georgian.
+
+## Not selected
+
+| Library | Reason |
+| --- | --- |
+| [zim](https://github.com/dignifiedquire/zim) for Rust | Reads ZIM files under MIT or Apache-2.0, but does not search the index inside them. It uses an old `memmap` library. Keep it as the replacement if the app must remove GPL code. |
+| [bitchat](https://github.com/permissionlesstech/bitchat) | Use its public domain Bluetooth code as a reference. Its fixed device ID lets a nearby radio recognize a phone. Do not copy that part. |
+| [OpenMLS](https://github.com/openmls/openmls) | Encrypts large groups. A family needs only a separate key for each device. |
+| [Ferrostar](https://github.com/stadiamaps/ferrostar) | Adds turn-by-turn navigation, which is not in the roadmap. |
+| MapLibre SwiftUI DSL | A small wrapper around the map view is enough. |
+| Meshtastic | GPL-3.0 code for external radios. Decide in 2.0. |
+
+## Project license
+
+The project will change from MIT to GPL-3.0-or-later with an additional permission for App Store distribution. Make this change before the first GPL library enters the app. All selected libraries can be combined with GPL-3.0.
+
+- **Reason** — CoreKiwix is the only selected library that needs this change. It gives access to the Kiwix catalog and its search without a separate server or index.
+- **Effect** — Anyone who receives the app can get its source code, change it and distribute it under the same license. A closed version with these libraries is not possible. Selling the app is allowed.
+- **Earlier versions** — Published revisions remain available under MIT.
+- **Other authors** — Skills and libraries keep their own licenses. The additional permission covers only Luchina code.
+- **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed.
+- **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use. The HYG 4.4 star catalog uses CC BY-SA 4.0 and needs attribution.
+
+## Checks and gaps
+
+A separate test project compiled Tantivy, snow, ur, zim and Astronomy Engine for iPhone and the ARM64 simulator. On a Mac, it found a Russian sentence by other word forms, completed an encrypted exchange and restored 3,000 bytes after the loss of every second QR frame.
+
+These checks do not cover a physical iPhone, app size, memory use, a build with all libraries together or Kiwix search in Russian and Georgian. Do each check before the related feature is accepted.
