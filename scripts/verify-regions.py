@@ -69,11 +69,20 @@ def check_regions(catalog):
             require(numbers == listed, f"{code}/{language} lists an unexpected number")
 
 
+PLACEHOLDER = re.compile(r"%(?:(\d+)\$)?((?:\.\d+)?(?:ll|l)?[@dufF])")
+
+
+def placeholders(value):
+    # A translation can use positions such as %2$@ to change the word order.
+    return {int(position or index): kind for index, (position, kind) in
+            enumerate(PLACEHOLDER.findall(value.replace("%%", "")), 1)}
+
+
 def check_strings(root=ROOT):
     # AppLocale.text uses manual catalog entries. Check literal calls with Swift interpolations.
     def normalize(value):
         value = re.sub(r"\\\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)", "%", value)
-        return re.sub(r"%(?:lld|@|ld|d|f)", "%", value)
+        return PLACEHOLDER.sub("%", value)
 
     tables = {}
     for catalog in sorted((root / "Resources").glob("*.xcstrings")):
@@ -86,13 +95,14 @@ def check_strings(root=ROOT):
                 unit = value["stringUnit"]
                 require(unit["state"] == "translated" and unit["value"].strip(),
                         f"{key} is incomplete in {language}")
-                require(re.findall(r"%(?:lld|@|ld|d|f)", key) ==
-                        re.findall(r"%(?:lld|@|ld|d|f)", unit["value"]),
+                require(placeholders(key) == placeholders(unit["value"]),
                         f"Wrong placeholders for {key} in {language}")
         print(f"{catalog.name}: {len(entries)} translated keys")
     require({"Localizable", "InfoPlist"} <= set(tables), "Missing base string catalog")
     for path in root.rglob("*.swift"):
         code = path.read_text(encoding="utf-8")
+        require(not re.search(r'\btext\(\s*[^\s"(),][^"(),]*"', code),
+                f"{path.name} needs one literal key in each text call")
         for key, argument in re.findall(r'\btext\(\s*"([^"]*)"(?:\s*,\s*table:\s*([^,)]+))?', code):
             literal = re.fullmatch(r'"(\w+)"', argument.strip() or '"Localizable"')
             require(literal, f"{path.name} needs a literal table name for {key}")

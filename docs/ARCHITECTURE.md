@@ -161,7 +161,7 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 ## Tools
 
-[ToolsView](../Luchina/Features/Tools/ToolsView.swift) opens from Now while the plan is locked. `Tool.all` is the registry. Define a tool as a static `Tool` value in the file of its screen, then add one line to the registry. The value supplies the labels, the hardware check and the screen. The list hides a tool if its hardware check fails.
+[ToolsView](../Luchina/Features/Tools/ToolsView.swift) opens from Now while the plan is locked. `Tool.all` is the registry. Define a tool as a static `Tool` value in the file of its screen, then add one line to the registry. The value supplies the labels, the hardware check and the screen. The list hides a tool if its hardware check fails. A tool must not read the private plan. A [boundary test](../scripts/tests/test_tools.py) checks the source files in `Tools/`. When the app enters the background, Now returns to its first screen. Keep the state that must continue, such as a running timer, outside the screen of the tool.
 
 [SignalLight](../Luchina/Features/Tools/SignalLight.swift) owns the device light. It accepts a steady signal or a repeating list of timed pulses, so another tool can supply its own pulses. [LightView](../Luchina/Features/Tools/LightView.swift) only starts and stops a signal. The timing follows ITU-R M.1677-1: a dash lasts three dots, one dot separates flashes and seven dots separate repeats. SOS is one group without letter gaps. A dot lasts 250 ms, thus a cycle lasts 7.5 seconds and the light flashes at most twice per second.
 
