@@ -18,6 +18,7 @@ import SwiftUI
         .pressure,
         .measure,
         .storm,
+        .units,
     ]
 }
 
