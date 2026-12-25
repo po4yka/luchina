@@ -1,6 +1,13 @@
 import SwiftUI
 
 extension Category {
+    func stockEntryHint(_ app: AppLocale) -> String {
+        if self == .medicine {
+            return app.text("The estimate includes the expiration date. Enter whole days. Update the estimate manually after use.")
+        }
+        return app.text("The estimate includes the expiration date. Enter up to three decimal places. Update quantities manually after use.")
+    }
+
     var color: Color {
         switch self {
         case .water: .blue
@@ -176,7 +183,7 @@ private struct StockEditor: View {
                 Toggle(app.text("Has an expiration date"), isOn: $dated)
                 if dated { DatePicker(app.text("Expiration date"), selection: $expiry, displayedComponents: .date) }
             } footer: {
-                Text(app.text("The estimate includes the expiration date. Enter up to three decimal places. Update quantities manually after use."))
+                Text(kind.stockEntryHint(app))
             }
         }.onAppear {
             if !loaded { load(plan.stocks[kind]); loaded = true }

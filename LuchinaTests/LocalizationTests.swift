@@ -144,3 +144,16 @@ import Testing
         #expect(expired < regular + 44, "Excess space below expired food in \(language)")
     }
 }
+
+@Test func stockEntryHintsMatchAllowedPrecision() {
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "GE")
+        let wholeDays = language == .english ? "whole days" : "целых днях"
+        let decimals = language == .english ? "decimal places" : "знаков после запятой"
+        for kind in Category.allCases {
+            let hint = kind.stockEntryHint(app)
+            #expect(hint.contains(wholeDays) == (kind == .medicine))
+            #expect(hint.contains(decimals) == (kind != .medicine))
+        }
+    }
+}
