@@ -50,7 +50,9 @@
 		C0F14A45ADC97F24CFAFA8ED /* Pressure.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4F5F47A0AC5CB5B985CDC45D /* Pressure.xcstrings */; };
 		C40BE876BDF65E1AEF52F332 /* Morse.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 29EE04E1F2307443D0385B27 /* Morse.xcstrings */; };
 		C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222300661CEAF47461BAB27B /* Assets.xcassets */; };
+		C7ECD72A5CB528038D3EF2D5 /* MeasureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77BD2BDA30E694EEDA5DD6B /* MeasureView.swift */; };
 		D019618AADA080053422E08B /* CompassView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89746A15972CABAC996ED724 /* CompassView.swift */; };
+		D1F7D290864D78B0F3AA9688 /* Measure.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 6DC30BD1A71D90388D03482C /* Measure.xcstrings */; };
 		D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */; };
 		D3A9F8B0655FFB2507B6008D /* WhistleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5211145BF3E04CDDAEF73495 /* WhistleView.swift */; };
 		DAEC02C5AF152120C92655E1 /* MedicineImport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B743CB2600E64F94AAA1127 /* MedicineImport.swift */; };
@@ -106,6 +108,7 @@
 		5595BD796EC6305AFF0E7644 /* ToolsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolsView.swift; sourceTree = "<group>"; };
 		58756BA3F978692867BE90F2 /* Vault.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Vault.swift; sourceTree = "<group>"; };
 		5B7493F9BCE3E0A9CAFEB1CA /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		6DC30BD1A71D90388D03482C /* Measure.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Measure.xcstrings; sourceTree = "<group>"; };
 		73AF5E70D9280E7DD6C97D70 /* MorseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorseView.swift; sourceTree = "<group>"; };
 		766C5AC50C1DE0204D37C9DD /* RegionalValues.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RegionalValues.swift; sourceTree = "<group>"; };
 		7774B38AD68F39F20F93D716 /* AppIcon.icon */ = {isa = PBXFileReference; lastKnownFileType = wrapper.icon; path = AppIcon.icon; sourceTree = "<group>"; };
@@ -123,6 +126,7 @@
 		A5C1861911BD1D5D95102F56 /* LightView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LightView.swift; sourceTree = "<group>"; };
 		A9F4166F0C0EE86D10B743CE /* Household.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Household.swift; sourceTree = "<group>"; };
 		AC8654B1EA8F7E49A71A8F8C /* ToolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTests.swift; sourceTree = "<group>"; };
+		B77BD2BDA30E694EEDA5DD6B /* MeasureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasureView.swift; sourceTree = "<group>"; };
 		B86638E9F92693D9935EDCAE /* Tools.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Tools.xcstrings; sourceTree = "<group>"; };
 		BD440C50C6D7F453BCD4AFAB /* Inventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inventory.swift; sourceTree = "<group>"; };
 		C103DC567992DEC35C9CF21E /* RecoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryView.swift; sourceTree = "<group>"; };
@@ -161,6 +165,7 @@
 				16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */,
 				D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */,
 				C11566E201C820E4536E1CA5 /* Localizable.xcstrings */,
+				6DC30BD1A71D90388D03482C /* Measure.xcstrings */,
 				29EE04E1F2307443D0385B27 /* Morse.xcstrings */,
 				4F5F47A0AC5CB5B985CDC45D /* Pressure.xcstrings */,
 				833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */,
@@ -227,6 +232,7 @@
 			children = (
 				89746A15972CABAC996ED724 /* CompassView.swift */,
 				A5C1861911BD1D5D95102F56 /* LightView.swift */,
+				B77BD2BDA30E694EEDA5DD6B /* MeasureView.swift */,
 				73AF5E70D9280E7DD6C97D70 /* MorseView.swift */,
 				322E4B354B67A158B0BB9D3F /* PressureView.swift */,
 				E05D0DD31C4C76EFD4EDD4C3 /* SensorSimulation.swift */,
@@ -418,6 +424,7 @@
 				E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */,
 				D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */,
 				A780551B9DBBF112C4DE7A25 /* Localizable.xcstrings in Resources */,
+				D1F7D290864D78B0F3AA9688 /* Measure.xcstrings in Resources */,
 				C40BE876BDF65E1AEF52F332 /* Morse.xcstrings in Resources */,
 				C0F14A45ADC97F24CFAFA8ED /* Pressure.xcstrings in Resources */,
 				71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */,
@@ -445,6 +452,7 @@
 				57E2F2A3D1F257BC6289EAE0 /* LabelRecognition.swift in Sources */,
 				52BAA0151E1E28A7EF730233 /* LightView.swift in Sources */,
 				9FA847D5E0503CB4CE6059D7 /* LuchinaApp.swift in Sources */,
+				C7ECD72A5CB528038D3EF2D5 /* MeasureView.swift in Sources */,
 				5D3A861224D8EC0BF1075EA1 /* Medicine.swift in Sources */,
 				8C787B00D82FD8285B9A69A5 /* MedicineCabinet.swift in Sources */,
 				DAEC02C5AF152120C92655E1 /* MedicineImport.swift in Sources */,
