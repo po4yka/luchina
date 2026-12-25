@@ -2,6 +2,13 @@ import SwiftUI
 
 @main
 struct LuchinaApp: App {
+    init() {
+        #if DEBUG && targetEnvironment(simulator)
+        // The long inventory tests spend a third of their time on transitions. AccessTests keep the animations.
+        if Vault.usesTestStore { UIView.setAnimationsEnabled(false) }
+        #endif
+    }
+
     var body: some Scene {
         WindowGroup { RootView() }
     }
