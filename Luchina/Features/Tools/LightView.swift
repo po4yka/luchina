@@ -13,14 +13,11 @@ extension Tool {
 
 struct LightView: View {
     @Environment(\.appLocale) private var app
-    @State var light = SignalLight()
+    @State private var light = SignalLight()
+    @State private var showError = false
 
     var body: some View {
         Form {
-            if light.failed {
-                Label(app.text("Could not control the light. Close other apps that use the camera, let the iPhone cool down and try again.", table: "Light"),
-                      systemImage: "exclamationmark.triangle")
-            }
             Section {
                 toggle(app.text("Steady light", table: "Light"), symbol: "flashlight.on.fill", signal: .steady)
                     .accessibilityIdentifier("light.steady")
@@ -36,7 +33,15 @@ struct LightView: View {
         }
         .navigationTitle(app.text("Flashlight", table: "Light"))
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .stopsOnExit(light)
+        .managesLight(light)
+        .onChange(of: light.failed) { _, failed in
+            if failed { showError = true }
+        }
+        .alert(app.text("Flashlight", table: "Light"), isPresented: $showError) {
+            Button(app.text("OK")) {}
+        } message: {
+            Text(app.text("Could not control the light. Close other apps that use the camera, let the iPhone cool down and try again.", table: "Light"))
+        }
     }
 
     private func toggle(_ title: String, symbol: String, signal: SignalLight.Signal) -> some View {
@@ -44,6 +49,8 @@ struct LightView: View {
             light.signal == signal
         } set: { on in
             if on { light.start(signal) } else { light.stop() }
+            // A second failure in a row does not change the observed value.
+            showError = light.failed
         }) {
             Label(title, systemImage: symbol)
         }

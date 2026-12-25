@@ -21,6 +21,7 @@ enum SectionTab: Hashable, CaseIterable, Identifiable {
     }
 
     var id: Self { self }
+    var isPrivate: Bool { self == .family || self == .stocks || self == .map }
     var icon: String {
         switch self {
         case .now: "sun.horizon.fill"
@@ -81,6 +82,8 @@ private struct MainTabs: View {
                                 }
                             }
                     }
+                    // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
+                    .id(item.isPrivate && session.household != nil)
                 }
             }
         }

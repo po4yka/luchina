@@ -93,7 +93,7 @@ def check_strings(root=ROOT):
     require({"Localizable", "InfoPlist"} <= set(tables), "Missing base string catalog")
     for path in root.rglob("*.swift"):
         code = path.read_text(encoding="utf-8")
-        for key, argument in re.findall(r'\.text\(\s*"([^"]*)"(?:\s*,\s*table:\s*([^,)]+))?', code):
+        for key, argument in re.findall(r'\btext\(\s*"([^"]*)"(?:\s*,\s*table:\s*([^,)]+))?', code):
             literal = re.fullmatch(r'"(\w+)"', argument.strip() or '"Localizable"')
             require(literal, f"{path.name} needs a literal table name for {key}")
             table = literal[1]

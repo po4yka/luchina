@@ -45,7 +45,7 @@ flowchart TD
 | [RegionalCatalog](../Luchina/App/RegionalCatalog.swift) | Decode the offline contact profiles. Reject incomplete or unsafe data. No network access. |
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
-| [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the session or the plan. |
+| [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the plan. |
 | [Household](../Luchina/Data/Household.swift) | Define the stored value types. Prepare input for the supply calculation. Format a saved check-in for display or an SMS. |
 | [Session and Vault](../Luchina/Data/Vault.swift) | Control access to the plan on the main actor. Authenticate, encrypt, load and save a snapshot. |
 | [Rust core](../Core/src/lib.rs) | Validate numeric inputs and return typed results. It receives no contact, location, message, user preference or encryption key. |
@@ -121,7 +121,7 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 
 [SignalLight](../Luchina/Features/Tools/SignalLight.swift) owns the device light. It accepts a steady signal or a repeating list of timed pulses, so another tool can supply its own pulses. [LightView](../Luchina/Features/Tools/LightView.swift) only starts and stops a signal. The timing follows ITU-R M.1677-1: a dash lasts three dots, one dot separates flashes and seven dots separate repeats. SOS is one group without letter gaps. A dot lasts 250 ms, thus a cycle lasts 7.5 seconds and the light flashes at most twice per second.
 
-A screen that uses the light applies `stopsOnExit`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. A device error stops the signal and shows a message. Light control needs no camera permission.
+A screen that uses the light applies `managesLight`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. Therefore `managesLight` locks the private plan when the light starts. The private tabs then return to the locked screen, and the tool stays open. A device error stops the signal and shows a message. If Control Center or iOS turns off the steady light, the control also turns off. Light control needs no camera permission.
 
 ## Build boundaries
 

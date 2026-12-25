@@ -38,7 +38,7 @@ The interface and camera permission text have nine localizations. Keep package c
 
 - Read a feature string with `app.text("Steady light", table: "Light")`. The table is the catalog file name without the extension. Write it as a string literal. Without a table, `app.text` reads `Localizable.xcstrings`.
 - Use shared keys such as Close from `Localizable.xcstrings`. Do not move existing keys.
-- Add all nine languages with manual entries and the same placeholders. The [verifier](../scripts/verify-regions.py) checks every catalog and each literal key.
+- Add all nine languages with manual entries and the same placeholders. The [verifier](../scripts/verify-regions.py) checks every catalog and each key that is a literal in a `text` call. It cannot check a key in a variable or the type of an interpolated value. Test those lookups in Swift.
 
 ## Extend support
 

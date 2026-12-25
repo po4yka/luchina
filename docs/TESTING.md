@@ -6,7 +6,7 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and guide consistency. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux and the integration script on an Xcode 27 runner.
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and guide consistency. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -34,7 +34,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
-| [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, background entry, light failure and tool registration |
+| [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools and light controls, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 ## Simulator scenarios
@@ -87,7 +87,7 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 ## Physical device checks
 
-- In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Start the light while another app uses the camera and check the message.
+- In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Turn off the steady light in Control Center and check that its control turns off. Start the light while another app uses the camera and check the message.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.
