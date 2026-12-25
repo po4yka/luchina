@@ -30,8 +30,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
             attach(app, "Urgent-\(locale)")
             let card = app.buttons["guide.cpr-adult"]
-            for _ in 0 ..< 8 where !(card.exists && card.isHittable) { app.swipeUp(velocity: .slow) }
-            card.tap()
+            open(card, in: app)
             let next = app.buttons["guide.next"]
             XCTAssertTrue(next.waitForExistence(timeout: 8))
             if locale != "setup" {
@@ -53,6 +52,13 @@ final class AccessTests: XCTestCase {
         }
     }
 
+    /// The search field, the tab bar and the step buttons cover the bottom of a list.
+    private func open(_ button: XCUIElement, in app: XCUIApplication) {
+        _ = button.waitForExistence(timeout: 4)
+        for _ in 0 ..< 8 where !(button.exists && button.frame.midY < app.frame.height * 0.75) { app.swipeUp(velocity: .slow) }
+        button.tap()
+    }
+
     func testRhythmLocksAnOpenPlan() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -64,22 +70,19 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(supplies.waitForExistence(timeout: 12))
             supplies.tap()
             app.buttons["private.unlock"].tap()
-            XCTAssertTrue(add.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
             if fromEditor {
-                add.tap()
+                open(add, in: app)
                 XCTAssertTrue(app.buttons["editor.cancel"].waitForExistence(timeout: 8))
                 app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
             } else {
                 app.tabBars.buttons["Guides"].tap()
             }
             let card = app.buttons["guide.cpr-adult"].firstMatch
-            XCTAssertTrue(card.waitForExistence(timeout: 8))
-            for _ in 0 ..< 6 where !card.isHittable { app.swipeUp(velocity: .slow) }
-            card.tap()
+            open(card, in: app)
             for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
             let rhythm = app.buttons["guide.rhythm"]
-            for _ in 0 ..< 4 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
-            rhythm.tap()
+            open(rhythm, in: app)
             // The card must stay open while the rhythm runs.
             XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
             if fromEditor {

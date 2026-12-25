@@ -125,9 +125,13 @@ struct RhythmControl: View {
             Button {
                 if rhythm.started == nil { rhythm.start(rate: rate) } else { rhythm.stop() }
             } label: {
-                Label(rhythm.started == nil ? app.text("Start the rhythm", table: "Guides") : app.text("Stop the rhythm", table: "Guides"),
-                      systemImage: rhythm.started == nil ? "metronome.fill" : "stop.fill")
-                    .frame(maxWidth: .infinity, minHeight: 44)
+                // A list clips a label with large text.
+                HStack {
+                    Image(systemName: rhythm.started == nil ? "metronome.fill" : "stop.fill").accessibilityHidden(true)
+                    Text(rhythm.started == nil ? app.text("Start the rhythm", table: "Guides") : app.text("Stop the rhythm", table: "Guides"))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.bordered)
             .accessibilityIdentifier("guide.rhythm")
