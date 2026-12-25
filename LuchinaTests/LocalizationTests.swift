@@ -77,15 +77,15 @@ import Testing
     }
 }
 
-@Test @MainActor func guideControlsStayBelowInstructions() throws {
-    func scrollView(in view: UIView) -> UIScrollView? {
-        if let scroll = view as? UIScrollView { return scroll }
-        for child in view.subviews {
-            if let scroll = scrollView(in: child) { return scroll }
-        }
-        return nil
+@MainActor private func scrollView(in view: UIView) -> UIScrollView? {
+    if let scroll = view as? UIScrollView { return scroll }
+    for child in view.subviews {
+        if let scroll = scrollView(in: child) { return scroll }
     }
+    return nil
+}
 
+@Test @MainActor func guideControlsStayBelowInstructions() throws {
     let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
     let window = UIWindow(windowScene: scene)
     defer { window.isHidden = true }
@@ -108,5 +108,39 @@ import Testing
         #expect(viewport.height > 0)
         // The entire 44-point tap target must be outside the scrolling text.
         #expect(viewport.maxY <= host.view.bounds.maxY - 44, "Guide controls overlap the list in \(language)")
+    }
+}
+
+@Test @MainActor func expiredStockDoesNotLeaveAnEmptyRow() throws {
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+
+    func listHeight(_ plan: Household, _ app: AppLocale) throws -> CGFloat {
+        let screen = StocksView(plan: plan)
+            .environment(\.appLocale, app)
+            .environment(\.locale, app.currentLocale)
+            .dynamicTypeSize(.large)
+            .frame(width: 390, height: 844)
+        let host = UIHostingController(rootView: screen)
+        window.rootViewController = host
+        window.isHidden = false
+        window.layoutIfNeeded()
+        host.view.layoutIfNeeded()
+        let list = try #require(scrollView(in: host.view))
+        return list.contentSize.height
+    }
+
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "GE")
+        var plan = Household()
+        plan.stocks[.food] = Stock(amount: 23, person: 3)
+        let regular = try listHeight(plan, app)
+        plan.stocks[.food]?.expires = ExpirationDay(Date(timeIntervalSince1970: 0))
+        let expired = try listHeight(plan, app)
+        // The date can wrap, but the warning must not add a full extra row.
+        #expect(regular > 0)
+        #expect(expired > 0)
+        #expect(expired < regular + 44, "Excess space below expired food in \(language)")
     }
 }

@@ -66,7 +66,12 @@ struct StocksView: View {
             let detail = app.text("Updated \(entry.updated.formatted(.dateTime.day().month().year().locale(app.locale)))")
             LabeledContent {
                 if expired {
-                    Label(app.text("Expired"), systemImage: "exclamationmark.triangle.fill").foregroundStyle(.red)
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Image(systemName: "exclamationmark.triangle.fill").accessibilityHidden(true)
+                        Text(app.text("Expired"))
+                    }
+                    .foregroundStyle(.red)
+                    .fixedSize(horizontal: false, vertical: true)
                 } else if let days {
                     Text(app.text("\(Int(days)) d")).monospacedDigit().foregroundStyle(.primary)
                 } else {
