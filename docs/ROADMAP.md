@@ -1,6 +1,6 @@
 # Luchina development roadmap
 
-This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.4 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
+This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.5 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
@@ -92,6 +92,8 @@ Follow 019–023 with 024–026, then connect purchases, reminders and views. Te
 
 These items do not block the 0.3 exit. Start with LUC-045 through LUC-049. Every tool must work in airplane mode without a download. Ask for a permission only when the user opens a tool that needs it. Explain what still works after a refusal. Check sensors, light and sound on a physical iPhone.
 
+Status on 26 December 2026: LUC-045 through LUC-049 and LUC-051 through LUC-054 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. LUC-050 is not started.
+
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
 | LUC-045 | P0 | Add a Tools screen that opens from Now. Keep the five tabs. Open it while the private plan is locked. Show no private data. Hide a tool if the device lacks the hardware. |
@@ -132,6 +134,8 @@ Provide an A4 plan and wallet PDF with a preview of selected contacts, meeting p
 
 Exit when two people in different time zones agree on the next check-in across daylight saving changes. Display author, creation, receipt, age, source and acknowledgement. Never present an old update as current safety.
 
+Status on 26 December 2026: the protocol is implemented with plan format 5 and passes the simulator checks, including clock changes. Location sharing is a stored choice, and nothing reads a location yet. The test with a relative without the app, printing and SMS on a physical iPhone and the review of the translations by speakers are open.
+
 ## 0.6 — Offline family exchange
 
 P0. Allow 5–8 weeks. Implement authenticated events, in-person invitations, device trust, QR status and plan transfer, multi-frame resume and foreground Bluetooth LE exchange. Add an optional location field, recipient language and concise readable SMS templates. Keep recipient selection and sending under user control.
@@ -152,6 +156,8 @@ Measure charge history, remaining time with uncertainty, external batteries and 
 ## 0.8 — Emergency guides
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
+
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The cards and the rhythm of LUC-061 through LUC-063 and the timer of LUC-064 are in the project, but the app hides them. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
 | Topics | Target |
 | --- | ---: |

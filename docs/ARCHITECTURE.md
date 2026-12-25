@@ -2,7 +2,7 @@
 
 Luchina runs on one iPhone with iOS 27.3. SwiftUI owns the interface and navigation. Swift connects to iOS services and owns persistent state. Two pure Rust functions calculate supply coverage and interpret connectivity observations. The app has no server component.
 
-This document describes the 0.4 development build with the family protocol for 0.5. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
+This document describes the 0.5 development build. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
 
 ## Runtime boundaries
 
