@@ -224,7 +224,8 @@ final class InventoryFlowTests: XCTestCase {
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.54))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
         for _ in 0 ..< 8 {
-            if field.exists && field.isHittable { break }
+            // The keyboard can still move and cover a field that is visible now.
+            if field.exists, field.isHittable, !field.wait(for: \.isHittable, toEqual: false, timeout: 1) { break }
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
         XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
