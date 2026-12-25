@@ -267,18 +267,15 @@ private final class ClickRecorder: @unchecked Sendable {
         if fails { throw CocoaError(.featureUnsupported) }
         plays.append(start)
     }, silence: { silenced += 1 })
-    func interrupt(_ type: AVAudioSession.InterruptionType) {
-        rhythm.interrupted(Notification(name: AVAudioSession.interruptionNotification, userInfo: [AVAudioSessionInterruptionTypeKey: type.rawValue]))
-    }
-    interrupt(.ended)
+    rhythm.resumeSound()
     #expect(plays.isEmpty)
     rhythm.start(rate: 110)
     let started = rhythm.started
     #expect(started != nil && rhythm.hasSound && UIApplication.shared.isIdleTimerDisabled)
-    interrupt(.began)
+    rhythm.loseSound()
     #expect(!rhythm.hasSound && rhythm.started == started)
     fails = true
-    interrupt(.ended)
+    rhythm.resumeSound()
     #expect(!rhythm.hasSound && rhythm.started == started)
     fails = false
     rhythm.resumeSound()

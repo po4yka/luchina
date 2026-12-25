@@ -53,7 +53,7 @@ Resolve each finding from the source, not by a vote. If a resolution changes the
 }
 ```
 
-Use `null` as the resolution of an open finding.
+Use `null` as the resolution of an open finding. If a model is not available, add its entry with one open finding that gives the reason. The guide stays hidden until you replace this entry with the result.
 
 The owner reads the card, the sources and the findings, then decides. Only record a decision that the owner made. This is a change of data only:
 

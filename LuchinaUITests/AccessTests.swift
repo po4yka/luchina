@@ -19,7 +19,7 @@ final class AccessTests: XCTestCase {
     /// Opens the hidden cards in setup and with a locked plan. It never uses the call link.
     func testUrgentGuides() {
         continueAfterFailure = false
-        for (locale, language) in [("setup", "en"), ("en-GE", "en"), ("ru-GE", "ru"), ("ka-GE", "ka")] {
+        for (locale, language, running) in [("setup", "en", "Stop the rhythm"), ("en-GE", "en", "Stop the rhythm"), ("ru-GE", "ru", "Выключить ритм"), ("ka-GE", "ka", "რიტმის გამორთვა")] {
             let app = XCUIApplication()
             app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(\(language))", "-showHiddenGuides",
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
@@ -42,9 +42,8 @@ final class AccessTests: XCTestCase {
             for _ in 0 ..< 4 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
             for _ in 0 ..< 6 where !(rhythm.exists && rhythm.isHittable) { app.swipeUp(velocity: .slow) }
-            let label = rhythm.label
             rhythm.tap()
-            XCTAssertTrue(rhythm.wait(for: \.label, toNotEqual: label, timeout: 4))
+            XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
             attach(app, "Rhythm-\(locale)")
             let disclaimer = app.staticTexts["guide.disclaimer"]
             for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }

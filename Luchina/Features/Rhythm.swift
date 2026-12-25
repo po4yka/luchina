@@ -32,14 +32,14 @@ import SwiftUI
         engine.stop()
         guard let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1),
               let beat = Self.beat(rate: rate, format: format) else { throw CocoaError(.featureUnsupported) }
-        engine.connect(player, to: engine.mainMixerNode, format: format)
+        try engine.connectNode(player, to: engine.mainMixerNode, format: format)
         try engine.start()
         player.scheduleBuffer(beat, at: nil, options: .loops)
         // Join the visible beat, also after an interruption.
         let period = 60 / rate
         let earliest = CACurrentMediaTime() + 0.05
         let next = start + max(0, ((earliest - start) / period).rounded(.up)) * period
-        player.play(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: next)))
+        try player.playAudio(at: AVAudioTime(hostTime: AVAudioTime.hostTime(forSeconds: next)))
     }
 
     func stop() {
@@ -93,14 +93,8 @@ import SwiftUI
         } catch { hasSound = false }
     }
 
-    func interrupted(_ note: Notification) {
-        guard started != nil, let raw = note.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return }
-        switch AVAudioSession.InterruptionType(rawValue: raw) {
-        case .began: hasSound = false
-        case .ended: resumeSound()
-        default: break
-        }
-    }
+    /// The system stopped the sound, for example for a call.
+    func loseSound() { hasSound = false }
 
     /// The heart is bright in the first half of each beat.
     nonisolated static func isBeat(_ date: Date, from start: Date, rate: Double) -> Bool {
@@ -139,8 +133,13 @@ struct RhythmControl: View {
             .accessibilityIdentifier("guide.rhythm")
         }
         .buttonStyle(.borderless)
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) {
-            rhythm.interrupted($0)
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.didBecomeInactiveNotification).receive(on: RunLoop.main)) {
+            // The app also stops its own session.
+            let context = $0.userInfo?[AVAudioSession.deactivationContextKey] as? AVAudioSession.DeactivationContext
+            if context?.source == .system { rhythm.loseSound() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.resumptionRecommendationNotification).receive(on: RunLoop.main)) { _ in
+            rhythm.resumeSound()
         }
         // The engine stops when headphones connect or disconnect.
         .onReceive(NotificationCenter.default.publisher(for: .AVAudioEngineConfigurationChange).receive(on: RunLoop.main)) { _ in
