@@ -1,6 +1,6 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. No library from this page is in the app yet. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. No library from this page was in the app on that date. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
 
 ## Selected libraries
 

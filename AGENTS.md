@@ -13,7 +13,7 @@ Reply in Russian unless the user requests another language. See [README.md](READ
   Other sessions may have work in this checkout. Preserve staged, unstaged, and untracked changes.
 - For an implementation request, identify how to verify the result. Make the smallest
   complete change and test it. Reuse nearby code and keep unrelated cleanup out of the diff.
-- Ask before adding a production dependency or changing the requested outcome.
+- Ask before adding a production dependency that [Dependencies](docs/DEPENDENCIES.md) does not select, or changing the requested outcome.
 - For an implementation request, you have standing authorization to commit, push,
   publish branches, open pull requests, and merge them after the checks pass.
   Force-push only task branches, with `--force-with-lease`. Never force-push `main`.

@@ -4,7 +4,7 @@ This plan adapts the 24 December 2026 brief for international households. The [s
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
-LUC-045 through LUC-080 come from a comparison with the Hardtack app on 25 December 2026. The source was its store description and setup screens. One tool has no visible name there and has no ID here. The release estimates below do not include these items. Priorities are proposals until the household interviews are complete. An item marked **Decide first** needs a product decision before implementation. [Dependencies](DEPENDENCIES.md) selects the libraries and the project license. Ask for approval before adding a production dependency.
+LUC-045 through LUC-080 come from a comparison with the Hardtack app on 25 December 2026. The source was its store description and setup screens. One tool has no visible name there and has no ID here. The release estimates below do not include these items. Priorities are proposals until the household interviews are complete. [Dependencies](DEPENDENCIES.md) selects the libraries and the project license. Those libraries are approved. Ask before adding any other production dependency.
 
 ## Work before release engineering
 
@@ -174,7 +174,7 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-061 | P0 | Add CPR, severe bleeding, choking and burns to Urgent. Complete the [medical content review](SPECIFICATION.md#medical-content-review) before inclusion. Open each card during setup and while the plan is locked. Keep the local call action above the steps. |
 | LUC-062 | P0 | Play a CPR rhythm of 110 beats per minute with sound and a visible beat. Include the rate in the medical content review of LUC-061. Measure the rate for two minutes. Check silent mode and an audio interruption. |
 | LUC-063 | P0 | Explain how to make water safer by boiling, disinfection and filtration. State when a method does not work, such as with chemical contamination. Show the source for each time and quantity. Complete the medical content review. |
-| LUC-064 | P2 | **Decide first** whether to include a timer for sheltering after a nuclear explosion. If included, use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
+| LUC-064 | P2 | Add a timer for sheltering after a nuclear explosion. Use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
 | LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require human review of urgent phrases. Track these languages separately from the interface. |
 
 ## 0.9 — Maps and travel
@@ -191,7 +191,7 @@ Complete LUC-066 first. Maps, books and models all depend on it.
 | LUC-067 | P0 | Let the user select and save an area with streets and paths. Open, move and zoom the map in airplane mode. Show the data date and attribution. |
 | LUC-068 | P0 | Show and search hospitals, pharmacies, water and other places in a saved area. Show the distance and data date. Do not claim that a place is open or that water is safe to drink. |
 | LUC-069 | P0 | Find a route offline to a listed place, a meeting point or any point on the map. Support walking and driving. Report when no route exists or the saved area is too small. Compare sample routes with known roads. |
-| LUC-070 | P2 | **Decide first** on satellite images after reviewing the source, license, resolution and size. If included, offer them as a separate download with a capture date. |
+| LUC-070 | P2 | Offer satellite images as a separate download with a capture date. Review the source, license, resolution and size before adding them. |
 
 ## 0.10 — Recovery, documents and paper
 
@@ -232,12 +232,12 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | --- | --- | --- | --- |
 | LUC-072 | 1.1 | P1 | Suggest a set of books for the storage limit that the user selects. Show the total size, free space and each item before download. Let the user change the set and select the book language separately from the interface language. |
 | LUC-073 | 1.1 | P1 | Add a catalog and an offline reader. Evaluate Wikipedia, WikiMed, MedlinePlus, Wikivoyage and iFixit first. Show the source, date, language and license. Label books as reference material. Keep them out of Urgent and never use them to calculate doses. |
-| LUC-074 | 1.1 | P2 | **Decide first** whether to offer software manuals such as Python, Git and Linux. The proposal is to leave them out because they do not support a household task. |
+| LUC-074 | 1.1 | P2 | Offer software manuals such as Python, Git and Linux in the book catalog. Show the source, date, language and license of each one. |
 | LUC-075 | 1.1 | P1 | Search guides, books and saved map places from one field without internet. Put a reviewed urgent card first for urgent terms. Include private records only while the plan is unlocked. Label the source of each result. |
 | LUC-076 | 1.2 | P1 | Answer a question from guides and installed books with a link to each supporting passage. Without a model, show the best matching passages. Decline when evidence is insufficient. Meet the thresholds in the [specification](SPECIFICATION.md#optional-search-and-ai-after-10). |
 | LUC-077 | 1.2 | P2 | Offer a local model as an optional download. Show its size, license and supported devices. Let the user remove it. Keep urgent cards and search available without it. Select the model from the [technical experiments](#technical-experiments-and-documentation). |
 | LUC-078 | 1.2 | P2 | Translate entered text offline after the language download. Show it in large text or speak it. Label it as a machine translation. Never use it for urgent instructions. List the supported language pairs from device tests. |
-| LUC-079 | 1.3 | P2 | **Decide first** whether other phones may relay family messages. If approved, encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
+| LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
 
 ## Language rollout
