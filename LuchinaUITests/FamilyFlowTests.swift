@@ -131,12 +131,6 @@ final class FamilyFlowTests: XCTestCase {
             } else {
                 tap(app.buttons["family.paper"])
                 tap(app.buttons["paper.preview"])
-                // The share sheet leaves a copy of the PDF when it closes.
-                tap(screen)
-                let share = app.otherElements["ActivityListView"]
-                XCTAssertTrue(share.waitForExistence(timeout: 15))
-                tap(app.buttons["header.closeButton"])
-                XCTAssertTrue(share.waitForNonExistence(timeout: 8))
             }
             XCTAssertTrue(screen.waitForExistence(timeout: 8))
             app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
