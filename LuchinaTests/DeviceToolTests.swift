@@ -219,6 +219,10 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(UnitsView.format(litres, locale: german) == "3,78541")
     #expect(UnitsView.format(litres, locale: Locale(identifier: "en_US")) == "3.78541")
     #expect("abc".number(in: german) == nil)
+    // The keyboard can add a line break.
+    #expect("1,5\n".number(in: german) == 1.5)
+    #expect(AppLocale(language: .english, region: "US").decimal(-0.04, fraction: 1 ... 1) == "0.0")
+    #expect(MorseView.visible("\u{200B}") == "U+200B" && MorseView.visible("!") == "!")
 }
 
 @Test @MainActor func `every unit has a translated group`() {

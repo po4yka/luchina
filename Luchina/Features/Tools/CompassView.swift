@@ -91,7 +91,9 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
-        // Core Location continues to look for a position. The screen shows that it waits.
+        // Core Location continues to look for a position, and the screen shows that it waits.
+        // After a magnetic failure, the last direction is not valid.
+        if (error as? CLError)?.code == .headingFailure { bearing = nil }
     }
 
     func locationManagerShouldDisplayHeadingCalibration(_ manager: CLLocationManager) -> Bool { true }
@@ -156,6 +158,7 @@ struct CompassView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .runsWhileVisible(start: sensor.start, stop: sensor.stop)
+        .keepsAwake(while: sensor.bearing != nil)
     }
 
     private func direction(_ sector: Int) -> String {

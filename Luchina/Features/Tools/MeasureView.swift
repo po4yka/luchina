@@ -30,7 +30,11 @@ final class TiltSensor {
         manager.deviceMotionUpdateInterval = 0.1
         manager.startDeviceMotionUpdates(to: .main) { [weak self] motion, _ in
             let angle = motion.map { Self.degrees(gravityY: $0.gravity.y) }
-            MainActor.assumeIsolated { self?.degrees = angle }
+            MainActor.assumeIsolated {
+                // An update can arrive after stop().
+                guard let self, self.manager.isDeviceMotionActive else { return }
+                self.degrees = angle
+            }
         }
     }
 
@@ -62,6 +66,7 @@ struct MeasureView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .runsWhileVisible(start: sensor.start, stop: sensor.stop)
+        .keepsAwake(while: sensor.degrees != nil)
     }
 
     private func angle(_ degrees: Double?) -> String {
@@ -72,8 +77,10 @@ struct MeasureView: View {
         Section {
             Text(angle(sensor.degrees.map(abs))).font(.largeTitle.bold().monospacedDigit())
                 .accessibilityIdentifier("measure.slope")
-            if let percent = sensor.degrees.flatMap({ slopePercent(degrees: $0) }) {
-                LabeledContent(app.text("Rise per horizontal distance", table: "Measure"), value: app.decimal(percent) + " %")
+            if let degrees = sensor.degrees {
+                // The core gives no value above 80°, which is 567 %.
+                LabeledContent(app.text("Rise per horizontal distance", table: "Measure"),
+                               value: slopePercent(degrees: degrees).map { app.decimal($0) + " %" } ?? "> 567 %")
             }
             LabeledContent(app.text("Possible error", table: "Measure"), value: "±1°")
         } footer: {

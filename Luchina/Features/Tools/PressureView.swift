@@ -64,6 +64,7 @@ final class PressureSensor {
         }
         guard altimeter == nil else { return }
         problem = nil
+        if [.denied, .restricted].contains(CMAltimeter.authorizationStatus()) { problem = .denied; return }
         let altimeter = CMAltimeter()
         self.altimeter = altimeter
         altimeter.startRelativeAltitudeUpdates(to: .main) { [weak self] data, _ in
@@ -137,7 +138,7 @@ struct PressureView: View {
                     Text(app.text("No change recorded yet. Keep this screen open for 10 minutes or open it again later.", table: "Pressure"))
                 }
             } footer: {
-                Text(app.text("The app records the pressure only while this screen is open. It keeps the readings on this iPhone for 24 hours. The pressure also changes when you go up or down.", table: "Pressure"))
+                Text(app.text("The app records the pressure only while this screen is open. It compares the readings of the last 24 hours and keeps them on this iPhone. The pressure also changes when you go up or down.", table: "Pressure"))
             }
             Section {
                 EntryField(title: app.text("Pressure at sea level, hPa", table: "Pressure"), prompt: app.decimal(1013.25, fraction: 0 ... 2),
@@ -158,6 +159,7 @@ struct PressureView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .runsWhileVisible(start: sensor.start, stop: sensor.stop)
+        .keepsAwake(while: sensor.hpa != nil)
     }
 
     private func meaning(_ trend: PressureTrend) -> String {

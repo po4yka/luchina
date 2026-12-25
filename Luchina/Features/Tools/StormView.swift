@@ -24,7 +24,9 @@ struct StormView: View {
             Section {
                 Button {
                     if let flash {
-                        delay = (ContinuousClock.now - flash) / .seconds(1)
+                        let elapsed = (ContinuousClock.now - flash) / .seconds(1)
+                        delay = elapsed
+                        timedOut = stormDistance(seconds: elapsed) == nil
                         self.flash = nil
                     } else {
                         delay = nil

@@ -65,7 +65,7 @@ extension String {
     /// The editor displays ungrouped values. Reject ambiguous pasted thousands.
     func number(in locale: Locale) -> Double? {
         let separator = locale.decimalSeparator ?? "."
-        let trimmed = String(trimmingCharacters(in: .whitespaces).map { character -> Character in
+        let trimmed = String(trimmingCharacters(in: .whitespacesAndNewlines).map { character -> Character in
             if character == "−" { return "-" }
             guard character.unicodeScalars.count == 1, character.unicodeScalars.first?.properties.numericType == .decimal,
                   let digit = character.wholeNumberValue else { return character }

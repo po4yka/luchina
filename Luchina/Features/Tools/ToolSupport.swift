@@ -48,6 +48,8 @@ struct LargeActionLabel: View {
 
 extension AppLocale {
     func decimal(_ value: Double, fraction: ClosedRange<Int> = 0 ... 0) -> String {
-        value.formatted(.number.grouping(.never).precision(.fractionLength(fraction)).locale(locale))
+        // Adding zero removes the sign of a value that rounds to zero.
+        let scale = pow(10, Double(fraction.upperBound))
+        return ((value * scale).rounded() / scale + 0).formatted(.number.grouping(.never).precision(.fractionLength(fraction)).locale(locale))
     }
 }

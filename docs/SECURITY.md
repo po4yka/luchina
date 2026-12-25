@@ -34,7 +34,7 @@ The app reads codes and text locally. It never opens a scanned URL or sends labe
 
 ## Location and motion
 
-Only the compass uses the location, and only while its screen is open. The app keeps the position in memory. It does not save or send it. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences for 24 hours. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
+Only the compass uses the location, and only while its screen is open. The app keeps the position in memory. It does not save or send it. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
 
 ## User-controlled backups and reminders
 

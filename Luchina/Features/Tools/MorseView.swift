@@ -68,10 +68,16 @@ struct MorseView: View {
     @State private var usesSound = true
     @FocusState private var editing: Bool
 
+    /// Shows the code point of a character that has no visible form.
+    static func visible(_ character: String) -> String {
+        guard let scalar = character.unicodeScalars.first, scalar.properties.isDefaultIgnorableCodePoint else { return character }
+        return "U+" + String(scalar.value, radix: 16, uppercase: true)
+    }
+
     var body: some View {
         // A keyboard can enter an accent as a separate character.
         let code = morse(text: text.precomposedStringWithCanonicalMapping)
-        let unsupported = code.unsupported.joined(separator: " ")
+        let unsupported = code.unsupported.map(Self.visible).joined(separator: " ")
         Form {
             SoundProblem(sound: signal.sound)
             if signal.lightFailed {
