@@ -31,5 +31,11 @@ jobs:
           echo "DEVELOPER_DIR=$xcode/Contents/Developer" >> "$GITHUB_ENV"
           brew install xcodegen
           rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+      # The runner image does not include the simulator runtime for the deployment target.
+      - name: Install the iOS 27.3 simulator
+        run: |
+          xcodebuild -downloadPlatform iOS -buildVersion 27.3 -architectureVariant arm64
+          xcrun simctl list devices 'iOS 27.3' | grep -q 'iPhone 18 Pro Max (' ||
+            xcrun simctl create 'iPhone 18 Pro Max' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3
       - run: ./scripts/check.sh
       - run: git diff --exit-code -- Luchina.xcodeproj/project.pbxproj
