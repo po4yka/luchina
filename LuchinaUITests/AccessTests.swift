@@ -95,7 +95,10 @@ final class AccessTests: XCTestCase {
 
     @discardableResult
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
-        for _ in 0 ..< 8 where !(element.waitForExistence(timeout: 1) && element.isHittable) { app.swipeUp(velocity: .slow) }
+        for _ in 0 ..< 8 {
+            if element.exists || element.waitForExistence(timeout: 1), element.isHittable { break }
+            app.swipeUp(velocity: .slow)
+        }
         XCTAssertTrue(element.exists, element.description)
         return element
     }
@@ -109,10 +112,10 @@ final class AccessTests: XCTestCase {
             attach(app, "Whistle-\(locale)")
             whistle.tap()
             // The warning comes before the first sound. The second button cancels.
-            XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.alerts.firstMatch.appears())
             attach(app, "Whistle-warning-\(locale)")
             app.alerts.buttons.element(boundBy: 1).tap()
-            XCTAssertTrue(app.alerts.firstMatch.waitForNonExistence(timeout: 8))
+            XCTAssertTrue(app.alerts.firstMatch.disappears())
             XCTAssertEqual(whistle.label, start)
             app.navigationBars.buttons.element(boundBy: 0).tap()
 
@@ -120,10 +123,10 @@ final class AccessTests: XCTestCase {
             let text = app.descendants(matching: .any)["morse.text"].firstMatch
             reveal(text, in: app).tap()
             text.typeText("SOS!")
-            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.appears())
             attach(app, "Morse-unsupported-\(locale)")
             text.typeText(XCUIKeyboardKey.delete.rawValue)
-            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.waitForNonExistence(timeout: 8))
+            XCTAssertTrue(app.descendants(matching: .any)["morse.unsupported"].firstMatch.disappears())
             XCTAssertTrue(reveal(app.buttons["morse.send"], in: app).isEnabled)
             attach(app, "Morse-\(locale)")
             app.terminate()
@@ -136,22 +139,22 @@ final class AccessTests: XCTestCase {
         let whistle = app.buttons["whistle.toggle"]
         reveal(whistle, in: app).tap()
         app.alerts.buttons["Start the whistle"].tap()
-        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Stop the whistle"].appears())
         whistle.tap()
-        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Start the whistle"].appears())
 
         // The Urgent sheet covers the stop button.
         whistle.tap()
-        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Stop the whistle"].appears())
         app.buttons["public.urgent"].firstMatch.tap()
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Start the whistle"].appears())
 
         whistle.tap()
-        XCTAssertTrue(app.buttons["Stop the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Stop the whistle"].appears())
         app.tabBars.buttons.element(boundBy: 4).tap()
         app.tabBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["Start the whistle"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Start the whistle"].appears())
         app.navigationBars.buttons.element(boundBy: 0).tap()
 
         open("morse", in: app)
@@ -160,10 +163,10 @@ final class AccessTests: XCTestCase {
         text.typeText("SOS")
         let send = app.buttons["morse.send"]
         reveal(send, in: app).tap()
-        XCTAssertTrue(app.buttons["Stop"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Stop"].appears())
         app.buttons["public.urgent"].firstMatch.tap()
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.buttons["Send"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["Send"].appears())
     }
 
     func testLockedSensorTools() {
@@ -199,7 +202,7 @@ final class AccessTests: XCTestCase {
             reveal(button, in: app).tap()
             attach(app, "Storm-delay-\(locale)")
             button.tap()
-            XCTAssertTrue(app.descendants(matching: .any)["storm.distance"].firstMatch.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.descendants(matching: .any)["storm.distance"].firstMatch.appears())
             attach(app, "Storm-\(locale)")
             reveal(app.descendants(matching: .any)["storm.warning"].firstMatch, in: app)
             app.navigationBars.buttons.element(boundBy: 0).tap()
