@@ -11,6 +11,8 @@ struct Medicine: Codable, Equatable, Identifiable {
     var package = ""
     var code = ""
     var owner = ""
+    /// A confirmed link to a member or a pet. The label stays readable without it.
+    var ownerID: UUID?
     var instructions = ""
     var schedule = ""
     var place = ""

@@ -46,6 +46,7 @@ struct MedicineCabinet: View {
 
 struct MedicineLink: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     let item: Medicine
     let date: Date
     var outage = false
@@ -53,8 +54,9 @@ struct MedicineLink: View {
     var body: some View {
         let warnings = item.warnings(at: date, app: app)
         let amount = item.quantity.map { app.quantity($0) + " " + item.unit } ?? app.text("Unknown")
-        let details = outage ? [item.owner, item.place, item.storage.trimmed.isEmpty ? app.text("Not set") : item.storage] :
-            [item.owner, amount.trimmed, item.place]
+        let owner = session.household?.ownerLabel(item, app) ?? item.owner
+        let details = outage ? [owner, item.place, item.storage.trimmed.isEmpty ? app.text("Not set") : item.storage] :
+            [owner, amount.trimmed, item.place]
         NavigationLink { MedicineDetail(id: item.id) } label: {
             DetailLabel(title: item.name, detail: (details + warnings).filter { !$0.isEmpty }.joined(separator: " · "),
                         symbol: warnings.isEmpty ? "pills" : "exclamationmark.triangle",
@@ -84,7 +86,7 @@ private struct MedicineDetail: View {
                             Label(warning, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                         }
                     }
-                    field(app.text("Owner"), item.owner)
+                    field(app.text("Owner"), session.household?.ownerLabel(item, app) ?? item.owner)
                     field(app.text("Quantity"), item.quantity.map { app.quantity($0) + " " + item.unit } ?? app.text("Unknown"))
                     if let threshold = item.threshold {
                         field(app.text("Replenish at or below"), app.quantity(threshold) + " " + item.unit)
@@ -157,12 +159,30 @@ private struct MedicineEditor: View {
         return value
     }
 
+    @ViewBuilder private var ownerPicker: some View {
+        if let plan = session.household {
+            Picker(app.text("Member or pet", table: "Family"), selection: $draft.ownerID) {
+                Text(app.text("Not set")).tag(UUID?.none)
+                ForEach(plan.members.map(\.id) + plan.pets.map(\.id), id: \.self) { id in
+                    Text(plan.name(of: id, app)).tag(UUID?.some(id))
+                }
+            }
+            .onChange(of: draft.ownerID) { _, id in
+                // An empty label keeps a removed link removed.
+                draft.owner = id.map(plan.enteredName(of:)) ?? ""
+            }
+        }
+    }
+
     var body: some View {
         Editor(title: existing == nil ? app.text("Add medicine") : app.text("Edit and review"),
                valid: candidate != nil, save: save) {
             Section {
                 EntryField(title: app.text("Trade name"), prompt: app.text("Required"), text: $draft.name, fieldID: "medicine.name")
-                EntryField(title: app.text("Owner"), prompt: app.text("Optional"), text: $draft.owner, fieldID: "medicine.owner")
+                ownerPicker
+                if draft.ownerID == nil {
+                    EntryField(title: app.text("Owner"), prompt: app.text("Optional"), text: $draft.owner, fieldID: "medicine.owner")
+                }
                 EntryField(title: app.text("Package code"), prompt: app.text("Optional"), text: $draft.code, fieldID: "medicine.code")
                     .textInputAutocapitalization(.never).autocorrectionDisabled()
             }

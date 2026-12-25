@@ -103,7 +103,7 @@ struct Vault {
     func write(_ household: Household) throws {
         guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
-        guard household.medicines.isEmpty || PlanBackup.fits(data) else { throw VaultError.tooLarge }
+        guard PlanBackup.fits(data) else { throw VaultError.tooLarge }
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
         if let existing = try row() {
             existing.payload = payload
@@ -158,11 +158,14 @@ final class Session {
 
     @discardableResult
     func update(_ edit: (inout Household) throws -> Void) -> Bool {
-        guard var next = household, let vault else { return false }
+        guard let household, let vault else { return false }
+        var next = household
         do {
             try edit(&next)
+            next.updateExpectations(from: household)
+            next.updateRevision(from: household)
             try vault.write(next)
-            household = next
+            self.household = next
             return true
         } catch VaultError.tooLarge {
             self.error = "The plan exceeds the backup limit. Remove a photo or shorten the text."

@@ -167,14 +167,34 @@ struct Purchase: Identifiable, Codable, Equatable {
     }
 }
 
-struct IndividualUse: Codable, Equatable {
-    var people: [Double]
-    var pets: [Double]
+struct ConsumerRate: Codable, Equatable, Identifiable {
+    /// The ID of a member or a pet.
+    let id: UUID
+    let value: Double
+}
+
+/// Rates by position from versions 3 and 4. A position does not identify a person.
+struct PositionalUse: Codable, Equatable {
+    let people: [Double]
+    let pets: [Double]
     var needsReview: Bool?
 
     var valid: Bool {
         (1 ... 99).contains(people.count) && pets.count <= 99 &&
             (people + pets).allSatisfy(\.isStockNumber) && (people + pets).contains { $0 > 0 }
+    }
+}
+
+struct IndividualUse: Codable, Equatable {
+    var rates: [ConsumerRate]
+    var needsReview: Bool?
+    /// Old rates without a certain match. The rate form shows them until the next save.
+    var unlinked: PositionalUse?
+
+    var valid: Bool {
+        if let unlinked { return rates.isEmpty && needsReview == true && unlinked.valid }
+        return (1 ... 198).contains(rates.count) && Set(rates.map(\.id)).count == rates.count &&
+            rates.allSatisfy(\.value.isStockNumber) && rates.contains { $0.value > 0 }
     }
 }
 

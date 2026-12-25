@@ -27,7 +27,7 @@ struct PlanBackup {
         let box = try AES.GCM.SealedBox(combined: data.dropFirst(header.count))
         let clear = try AES.GCM.open(box, using: SymmetricKey(data: bytes), authenticating: header)
         let snapshot = try JSONDecoder().decode(PlanSnapshot.self, from: clear)
-        guard snapshot.version == 3 || snapshot.version == 4 else { throw VaultError.corrupted }
+        guard (3 ... PlanSnapshot.current).contains(snapshot.version) else { throw VaultError.corrupted }
         return snapshot.plan
     }
 

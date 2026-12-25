@@ -60,7 +60,7 @@ struct StocksView: View {
                 } header: {
                     Text(app.text("Daily needs"))
                 } footer: {
-                    Text(app.text("People — \(plan.people) · Pets — \(plan.pets). Change your household in Family."))
+                    Text(app.text("People — \(plan.people) · Pets — \(plan.pets.count). Change your household in Family."))
                 }
                 Section(app.text("Inventory")) {
                     Button(app.text("Add batch"), systemImage: "plus.circle") { adding = .water }.accessibilityIdentifier("inventory.add")
@@ -175,6 +175,8 @@ private struct RateEditor: View {
     let kind: Category
     let plan: Household
     let app: AppLocale
+    private let people: [UUID]
+    private let pets: [UUID]
     @State private var separate: Bool
     @State private var humans: [String]
     @State private var animals: [String]
@@ -185,42 +187,58 @@ private struct RateEditor: View {
         self.app = app
         let old = plan.inventory.individual[kind]
         _separate = State(initialValue: old != nil)
-        func rates(_ saved: [Double]?, _ fallback: Double?, _ count: Int) -> [String] {
-            (0 ..< count).map { index in
-                if let saved { return saved.indices.contains(index) ? app.quantity(saved[index]) : "" }
+        func rates(_ ids: [UUID], _ fallback: Double?) -> [String] {
+            ids.map { id in
+                if let old { return old.rates.first { $0.id == id }.map { app.quantity($0.value) } ?? "" }
                 return fallback.map(app.quantity) ?? ""
             }
         }
-        _humans = State(initialValue: rates(old?.people, plan.stocks[kind]?.person, plan.people))
-        _animals = State(initialValue: rates(old?.pets, plan.stocks[kind]?.pet, plan.pets))
+        people = plan.members.filter(\.sharesSupplies).map(\.id)
+        pets = plan.pets.map(\.id)
+        _humans = State(initialValue: rates(people, plan.stocks[kind]?.person))
+        _animals = State(initialValue: rates(pets, plan.stocks[kind]?.pet))
     }
 
-    private var rates: IndividualUse? {
-        let people = humans.prefix(separate ? plan.people : 1).compactMap { $0.stockNumber(app) }
-        let pets = animals.prefix(separate ? plan.pets : 1).compactMap { $0.stockNumber(app) }
-        let values = IndividualUse(people: people, pets: pets)
-        guard values.valid, people.count == (separate ? plan.people : 1),
-              pets.count == (separate ? plan.pets : min(plan.pets, 1)), separate || people[0] > 0 else { return nil }
-        return values
+    /// Values in the order of the people, then of the pets. One common value each if the rates are not separate.
+    private var values: (people: [Double], pets: [Double])? {
+        let first = humans.prefix(separate ? people.count : 1).map { $0.stockNumber(app) }
+        let second = animals.prefix(separate ? pets.count : 1).map { $0.stockNumber(app) }
+        let result = (people: first.compactMap(\.self), pets: second.compactMap(\.self))
+        guard result.people.count == first.count, result.pets.count == second.count,
+              separate ? (result.people + result.pets).contains(where: { $0 > 0 }) : result.people[0] > 0 else { return nil }
+        return result
     }
 
     var body: some View {
-        Editor(title: kind.title(app), valid: rates != nil, save: {
-            guard let rates else { return false }
+        Editor(title: kind.title(app), valid: values != nil, save: {
+            guard let values else { return false }
             return session.update {
-                $0.inventory.individual[kind] = separate ? rates : nil
-                $0.stocks[kind] = Stock(amount: 0, person: rates.people[0], pet: rates.pets.first, expires: nil)
+                let rates = zip(people + pets, values.people + values.pets).map { ConsumerRate(id: $0, value: $1) }
+                $0.inventory.individual[kind] = separate ? IndividualUse(rates: rates) : nil
+                $0.stocks[kind] = Stock(amount: 0, person: values.people[0], pet: values.pets.first, expires: nil)
             }
         }) {
+            if let old = plan.inventory.individual[kind]?.unlinked {
+                Section {
+                    LabeledContent(app.text("Per person"), value: old.people.map(app.quantity).joined(separator: " · "))
+                    if !old.pets.isEmpty {
+                        LabeledContent(app.text("Per pet"), value: old.pets.map(app.quantity).joined(separator: " · "))
+                    }
+                } header: {
+                    Text(app.text("Earlier rates", table: "Family"))
+                } footer: {
+                    Text(app.text("The app cannot match these rates to people. Enter each rate again. Saving removes this list.", table: "Family"))
+                }
+            }
             Section(app.text("Daily use, \(kind.unit(app, existing: nil))")) {
                 Toggle(app.text("Individual rates"), isOn: $separate)
-                ForEach(0 ..< (separate ? plan.people : 1), id: \.self) { i in
-                    EntryField(title: app.text("Per person") + (separate ? " · \(i + 1)" : ""), prompt: "0", text: $humans[i], keyboard: .decimalPad, fieldID: "rate.person.\(i)")
+                ForEach(0 ..< (separate ? people.count : 1), id: \.self) { i in
+                    EntryField(title: app.text("Per person") + (separate ? " · " + plan.name(of: people[i], app) : ""), prompt: "0", text: $humans[i], keyboard: .decimalPad, fieldID: "rate.person.\(i)")
                 }
-                ForEach(0 ..< (separate ? plan.pets : min(plan.pets, 1)), id: \.self) { i in
-                    EntryField(title: app.text("Per pet") + (separate ? " · \(i + 1)" : ""), prompt: "0", text: $animals[i], keyboard: .decimalPad)
+                ForEach(0 ..< (separate ? pets.count : min(pets.count, 1)), id: \.self) { i in
+                    EntryField(title: app.text("Per pet") + (separate ? " · " + plan.name(of: pets[i], app) : ""), prompt: "0", text: $animals[i], keyboard: .decimalPad)
                 }
-                if rates == nil { Text(app.text("Check the quantity and daily use. Enter up to three decimal places.")) }
+                if values == nil { Text(app.text("Check the quantity and daily use. Enter up to three decimal places.")) }
             }
         }
     }
@@ -265,9 +283,9 @@ private struct StockEditor: View {
             return Stock(amount: count, person: 0, pet: 0, expires: expires)
         }
         guard let human = person.stockNumber(app), human > 0,
-              let animal = plan.pets == 0 ? 0.0 : pet.stockNumber(app) else { return nil }
-        let value = Stock(amount: count, person: human, pet: plan.pets == 0 ? nil : animal, expires: expires, currency: kind == .cash ? currency : nil)
-        let report = readiness(supplies: [value.input(kind, at: .now)], people: UInt32(plan.people), pets: UInt32(plan.pets), targetDays: UInt32(plan.inventory.target))
+              let animal = plan.pets.isEmpty ? 0.0 : pet.stockNumber(app) else { return nil }
+        let value = Stock(amount: count, person: human, pet: plan.pets.isEmpty ? nil : animal, expires: expires, currency: kind == .cash ? currency : nil)
+        let report = readiness(supplies: [value.input(kind, at: .now)], people: UInt32(plan.people), pets: UInt32(plan.pets.count), targetDays: UInt32(plan.inventory.target))
         return report.known.isEmpty ? nil : value
     }
 
@@ -299,7 +317,7 @@ private struct StockEditor: View {
                 }
                 Section(app.text("Daily use, \(unit)")) {
                     EntryField(title: app.text("Per person"), prompt: app.text("Greater than zero"), text: $person, keyboard: .decimalPad)
-                    if plan.pets > 0 { EntryField(title: app.text("Per pet"), prompt: app.text("Zero is allowed"), text: $pet, keyboard: .decimalPad) }
+                    if !plan.pets.isEmpty { EntryField(title: app.text("Per pet"), prompt: app.text("Zero is allowed"), text: $pet, keyboard: .decimalPad) }
                 }
             }
             if !amount.isEmpty, entry == nil {

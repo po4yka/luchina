@@ -8,6 +8,13 @@ import Testing
 private let water = StockItem(name: "Spring", group: .water, unit: .litre)
 private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
+extension Household {
+    /// Rates for the members, then the pets.
+    func rates(_ values: [Double]) -> IndividualUse {
+        IndividualUse(rates: zip(members.map(\.id) + pets.map(\.id), values).map { ConsumerRate(id: $0, value: $1) })
+    }
+}
+
 @Test func `inventory transactions`() throws {
     var batch = Batch(item: water, place: "Shelf", expires: nil, amount: 0.3, date: now)
     try batch.withdraw(.use, amount: 0.1)
@@ -48,13 +55,13 @@ private let now = Date(timeIntervalSince1970: 1_800_000_000)
     #expect(plan.report(at: now).known.first?.days == 3)
     plan.inventory.target = 7
     #expect(plan.inventory.shopping(plan.report(at: now)).first?.amount == 8)
-    plan.people = 2
-    plan.pets = 1
+    plan.members.append(Member())
+    plan.pets = [Pet()]
     #expect(plan.report(at: now).known.isEmpty)
-    plan.inventory.individual[.water] = IndividualUse(people: [1, 1.5], pets: [0.5])
+    plan.inventory.individual[.water] = plan.rates([1, 1.5, 0.5])
     #expect(plan.report(at: now).known.first?.days == 2)
-    plan.pets = 0
-    plan.people = 3
+    plan.pets = []
+    plan.members.append(Member())
     #expect(plan.report(at: now).known.isEmpty)
 }
 
@@ -199,23 +206,23 @@ private let now = Date(timeIntervalSince1970: 1_800_000_000)
 
 @Test func `rate review survives reverting counts and reopening`() throws {
     var plan = Household()
-    plan.people = 2
-    plan.pets = 1
+    plan.members.append(Member())
+    plan.pets = [Pet()]
     plan.inventory.batches = [Batch(item: water, place: "", expires: nil, amount: 10)]
     plan.stocks[.water] = Stock(amount: 0, person: 1, expires: nil)
-    let confirmed = IndividualUse(people: [1, 3], pets: [1])
+    let confirmed = plan.rates([1, 3, 1])
     plan.inventory.individual[.water] = confirmed
     #expect(plan.report(at: now).known.first?.days == 2)
-    plan.people = 1
-    plan.people = 2
+    let second = plan.members.removeLast()
+    plan.members.append(second)
     let bytes = try JSONEncoder().encode(PlanSnapshot(plan: plan))
     plan = try JSONDecoder().decode(PlanSnapshot.self, from: bytes).plan
     #expect(plan.report(at: now).known.isEmpty)
-    #expect(plan.inventory.individual[.water]?.people == confirmed.people)
+    #expect(plan.inventory.individual[.water]?.rates == confirmed.rates)
     plan.inventory.individual[.water] = confirmed
     #expect(plan.report(at: now).known.first?.days == 2)
-    plan.pets = 0
-    plan.pets = 1
+    let pet = plan.pets.removeLast()
+    plan.pets.append(pet)
     #expect(plan.report(at: now).known.isEmpty)
 }
 
@@ -317,7 +324,7 @@ func `warning date includes expiry across local midnight`(_ identifier: String) 
     session.lock()
     #expect(try open("old.store").read() == previous)
     await session.unlock(app) { _ in try open("new.store") }
-    #expect(session.household == Household())
+    #expect(session.household?.members.count == 1 && session.household?.city.isEmpty == true)
     #expect(session.update { $0 = verified })
     session.lock()
     #expect(try open("new.store").read() == original)

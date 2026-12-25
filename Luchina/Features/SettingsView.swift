@@ -191,8 +191,9 @@ private struct RegionPicker: View {
     }
 }
 
-private struct ZonePicker: View {
+struct ZonePicker: View {
     let app: AppLocale
+    var title: String?
     @Binding var selection: String?
     @Environment(\.dismiss) private var dismiss
     @State private var query = ""
@@ -214,6 +215,6 @@ private struct ZonePicker: View {
                     }
                 }
             }
-        }.navigationTitle(app.text("Home time zone")).searchable(text: $query)
+        }.navigationTitle(title ?? app.text("Home time zone")).searchable(text: $query)
     }
 }

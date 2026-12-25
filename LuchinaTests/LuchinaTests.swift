@@ -11,8 +11,8 @@ import Testing
     plan.stocks[.water] = Stock(amount: 18, person: 2, pet: nil, expires: nil)
     #expect(plan.report(at: now).minimum == nil)
     #expect(plan.report(at: now).known.first?.days == 9)
-    plan.people = 2
-    plan.pets = 1
+    plan.members.append(Member())
+    plan.pets = [Pet()]
     #expect(plan.report(at: now).known.isEmpty)
     plan.stocks[.water]?.pet = 1
     #expect(plan.report(at: now).known.first?.days == 3)
