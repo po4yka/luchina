@@ -31,6 +31,70 @@ final class AccessTests: XCTestCase {
         XCTAssertFalse(app.buttons["inventory.add"].exists)
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
     }
+
+    private func openTools(_ locale: String = "en-001", arguments: [String] = []) -> XCUIApplication {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)"] + arguments
+        app.launch()
+        let tools = app.buttons["now.tools"]
+        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 12))
+        for _ in 0 ..< 5 where !(tools.exists && tools.isHittable) { app.swipeUp() }
+        tools.tap()
+        return app
+    }
+
+    func testToolsHideMissingHardware() {
+        let app = openTools()
+        XCTAssertTrue(app.navigationBars["Tools"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["tool.light"].exists)
+        XCTAssertTrue(app.staticTexts["This iPhone does not support any of the tools"].exists)
+    }
+
+    func testLockedLightControls() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            let app = openTools(locale, arguments: [
+                "-simulateLight", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL",
+            ])
+            XCTAssertEqual(app.tabBars.buttons.count, 5)
+            let tool = app.buttons["tool.light"]
+            XCTAssertTrue(tool.waitForExistence(timeout: 8))
+            attach(app, "Tools-\(locale)")
+            tool.tap()
+            let steady = app.switches["light.steady"].firstMatch
+            let sos = app.switches["light.sos"].firstMatch
+            XCTAssertTrue(steady.waitForExistence(timeout: 8))
+            flip(steady, in: app)
+            XCTAssertEqual(steady.value as? String, "1")
+            attach(app, "Light-\(locale)")
+            flip(sos, in: app)
+            XCTAssertEqual(sos.value as? String, "1")
+            attach(app, "SOS-\(locale)")
+            // The urgent sheet covers the tool and does not stop the signal.
+            app.buttons["public.urgent"].firstMatch.tap()
+            XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+            app.buttons["public.close"].tap()
+            XCTAssertTrue(app.buttons["public.close"].waitForNonExistence(timeout: 8))
+            XCTAssertEqual(sos.value as? String, "1")
+            flip(sos, in: app)
+            XCTAssertEqual(sos.value as? String, "0")
+            app.swipeDown()
+            XCTAssertEqual(steady.value as? String, "0")
+            app.terminate()
+        }
+    }
+
+    private func flip(_ toggle: XCUIElement, in app: XCUIApplication) {
+        for _ in 0 ..< 5 where !(toggle.exists && toggle.isHittable) { app.swipeUp(velocity: .slow) }
+        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+    }
+
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
 }
 
 @MainActor

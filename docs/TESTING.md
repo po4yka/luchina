@@ -34,7 +34,8 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
-| [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
+| [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, background entry, light failure and tool registration |
+| [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools and light controls, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
 ## Simulator scenarios
 
@@ -80,8 +81,13 @@ For the date regression, use 8 January as the printed date. Check the list befor
 4. Upgrade an encrypted 0.3 plan. Compare its bytes before the first edit. Export a 0.4 plan with photos and restore it on a clean installation. Check an oversized edit and an invalid image. Neither failure may replace the previous plan.
 5. Verify locked views, VoiceOver and the app switcher on a physical iPhone. Check the manual household estimate before and after a cabinet edit. It must stay the same.
 
+## Tool checks
+
+[Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. The argument does nothing on a device or in a release build.
+
 ## Physical device checks
 
+- In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Start the light while another app uses the camera and check the message.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.
 - Check the SMS preview and cancel it. Test unavailable messaging. Never infer delivery from the composer.

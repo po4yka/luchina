@@ -32,9 +32,17 @@ The interface and camera permission text have nine localizations. Keep package c
 
 [Regions.json](../Luchina/Resources/Regions.json) maps countries to profiles. See [country support](COUNTRY_SUPPORT.md) for the list and evidence. The second manual probe is always `www.apple.com`. The first site is `www.tsu.ge` in Georgia, `www.msu.ru` in Russia and `www.wikipedia.org` elsewhere. Site responses do not establish server location.
 
+## String catalogs
+
+[Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) holds the shared interface text. Put the text of a new feature in its own catalog in `Luchina/Resources/`, for example [Light.xcstrings](../Luchina/Resources/Light.xcstrings). Thus parallel changes do not edit the same file.
+
+- Read a feature string with `app.text("Steady light", table: "Light")`. The table is the catalog file name without the extension. Write it as a string literal. Without a table, `app.text` reads `Localizable.xcstrings`.
+- Use shared keys such as Close from `Localizable.xcstrings`. Do not move existing keys.
+- Add all nine languages with manual entries and the same placeholders. The [verifier](../scripts/verify-regions.py) checks every catalog and each literal key.
+
 ## Extend support
 
-1. For a language, add an `AppLanguage` case and voice tag. Translate the manual keys in [Localizable.xcstrings](../Luchina/Resources/Localizable.xcstrings) and [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Include search terms, errors and accessibility labels. Add a guide language only with reviewed steps and search terms. Keep the interface and guide sets separate. Update the language set in [the verifier](../scripts/verify-regions.py). See [Apple’s catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
+1. For a language, add an `AppLanguage` case and voice tag. Translate the manual keys in every catalog in `Luchina/Resources/`, including [InfoPlist.xcstrings](../Luchina/Resources/InfoPlist.xcstrings). Include search terms, errors and accessibility labels. Add a guide language only with reviewed steps and search terms. Keep the interface and guide sets separate. Update the language set in [the verifier](../scripts/verify-regions.py). See [Apple’s catalog guide](https://developer.apple.com/documentation/Xcode/localizing-and-varying-text-with-a-string-catalog).
 2. For a country, check jurisdiction, network, source, conditions, license and date. Record the decision in the coverage register. Add the mapping and reviewed profile, then update the independent expected sets in the verifier and [matrix tests](../LuchinaTests/RegionalTests.swift). Keep unverified regions on general resources.
 3. Check changes to probe hosts and the disclosure before any request. Keep family fields out of probes.
 4. Run `python3 scripts/verify-regions.py` and the [integration and device checks](TESTING.md). Verify every urgent translation with a human reviewer. Test numbers through data assertions only.

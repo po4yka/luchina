@@ -13,6 +13,8 @@ flowchart TD
     Root --> Tabs[MainTabs]
     Setup --> Public[Guides and network check]
     Tabs --> Public
+    Tabs --> Tools[Public tools]
+    Tools --> Light[SignalLight]
     Public --> Catalog[Bundled regional catalog]
     Setup --> Catalog
     Tabs --> Session[Session]
@@ -43,6 +45,7 @@ flowchart TD
 | [RegionalCatalog](../Luchina/App/RegionalCatalog.swift) | Decode the offline contact profiles. Reject incomplete or unsafe data. No network access. |
 | [RegionalValues](../Luchina/Data/RegionalValues.swift) | Read and write calendar days. Parse ungrouped input and explicit international numbers. |
 | [Features](../Luchina/Features/) | Present state, collect input, show validation errors and call platform services when requested. Editors hold drafts until save. |
+| [Tools](../Luchina/Features/Tools/) | Present the public offline tools that open from Now. A tool does not read the session or the plan. |
 | [Household](../Luchina/Data/Household.swift) | Define the stored value types. Prepare input for the supply calculation. Format a saved check-in for display or an SMS. |
 | [Session and Vault](../Luchina/Data/Vault.swift) | Control access to the plan on the main actor. Authenticate, encrypt, load and save a snapshot. |
 | [Rust core](../Core/src/lib.rs) | Validate numeric inputs and return typed results. It receives no contact, location, message, user preference or encryption key. |
@@ -60,7 +63,7 @@ The [country table](../Luchina/Resources/Regions.json) contains a schema version
 
 Each regional profile lists ordered service and number pairs, the source URL, steps per guide language and an optional first probe host. Store dial strings as text. Keep separate numbers for mobile and landline instructions. The view constructs call links only from validated mobile entries. The app has no automatic dialing path. See the [source register](COUNTRY_SUPPORT.md).
 
-The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share one catalog. Only English and Russian are eligible for guides. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
+The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share each string catalog. A feature can have its own catalog, as [Languages and regions](LOCALIZATION.md#string-catalogs) describes. Only English and Russian are eligible for guides. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
 
 ## Private data
 
@@ -111,6 +114,14 @@ The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer
 The Rust arguments `local` and `foreign` refer to the first and second observations. The host names do not establish server location. Each observation can be true, false or unknown. `diagnose` uses the user's report about calls only when both probes fail. If any required evidence is missing, the result is inconclusive.
 
 [Family](../Luchina/Features/FamilyView.swift) prepares text from the local check-in and presents the system message composer. The user controls the recipient and sending. The app has no incoming message channel.
+
+## Tools
+
+[ToolsView](../Luchina/Features/Tools/ToolsView.swift) opens from Now while the plan is locked. `Tool.all` is the registry. Define a tool as a static `Tool` value in the file of its screen, then add one line to the registry. The value supplies the labels, the hardware check and the screen. The list hides a tool if its hardware check fails.
+
+[SignalLight](../Luchina/Features/Tools/SignalLight.swift) owns the device light. It accepts a steady signal or a repeating list of timed pulses, so another tool can supply its own pulses. [LightView](../Luchina/Features/Tools/LightView.swift) only starts and stops a signal. The timing follows ITU-R M.1677-1: a dash lasts three dots, one dot separates flashes and seven dots separate repeats. SOS is one group without letter gaps. A dot lasts 250 ms, thus a cycle lasts 7.5 seconds and the light flashes at most twice per second.
+
+A screen that uses the light applies `stopsOnExit`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. A device error stops the signal and shows a message. Light control needs no camera permission.
 
 ## Build boundaries
 
