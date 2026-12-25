@@ -85,8 +85,16 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 [Tool tests](../LuchinaTests/ToolTests.swift) replace the light and the waits, so they check the SOS timing without hardware. A simulator has no light. The Tools screen hides the flashlight there. Use the debug launch argument `-simulateLight` to show its controls. The argument does nothing on a device or in a release build.
 
+[Device tool tests](../LuchinaTests/DeviceToolTests.swift) replace the speaker and the light. They check the whistle and Morse timing, interruptions and the lock of the plan. The core tests check the calculations with known values. Use the debug launch argument `-simulateSensors on` to show the compass, pressure and height tools with fixed readings in a simulator. Use `-simulateSensors denied` to show a refused permission. The argument does nothing on a device or in a release build.
+
 ## Physical device checks
 
+- In airplane mode with the plan locked, open each tool in Now → Tools. Refuse each permission and check the explanation. Then allow it in the iPhone settings and check the tool again.
+- Start the whistle with silent mode on. Check the warning before the first use, the loudness and the stop button. Receive a call, start music in another app, connect headphones, go back and press the side button. The sound must stop each time and must not start again. Repeat with Morse code, light and sound. Compare the light and the sound, and decode the signal with an independent decoder.
+- Compare the compass with a reference compass in portrait and landscape, near metal and after the figure eight. Compare the coordinates with a known point. Check the time of the position outdoors and indoors.
+- Compare the pressure with a nearby weather station and the altitude with a known height. Keep the screen open for more than 10 minutes, then come back an hour later. The change must show only the recorded period.
+- Measure an object of known height and a surface of known angle. The known height must be inside the range. Check the angle with and without a case.
+- Time a recorded flash and its sound with a delay of 10 seconds. The result must be about 3.4 km.
 - In airplane mode with the plan locked, open Now → Tools → Flashlight. Check the steady light and time several SOS cycles of 7.5 seconds. Leave the iPhone untouched for longer than its Auto-Lock time. The signal must continue. Stop it, then repeat and go back, open another app and press the side button. The light must turn off each time. Check that no camera permission appears. Turn off the steady light in Control Center and check that its control turns off. Start the light while another app uses the camera and check the message.
 - Start offline with no cached content. Use setup, guides, local search, installed speech voices, private saves and the meeting point diagram. Verify network activity separately with a controlled trace. Opening a screen must not start a probe.
 - Check passcode and biometric authentication, cancellation, manual lock, background lock, the app switcher and return from a system dialog. Use a dedicated device for destructive recovery tests with separate authorization.

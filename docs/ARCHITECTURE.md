@@ -15,6 +15,8 @@ flowchart TD
     Tabs --> Public
     Tabs --> Tools[Public tools]
     Tools --> Light[SignalLight]
+    Tools --> Sound[SignalSound]
+    Tools --> Sensors[Location and motion sensors]
     Public --> Catalog[Bundled regional catalog]
     Setup --> Catalog
     Tabs --> Session[Session]
@@ -122,6 +124,22 @@ The Rust arguments `local` and `foreign` refer to the first and second observati
 [SignalLight](../Luchina/Features/Tools/SignalLight.swift) owns the device light. It accepts a steady signal or a repeating list of timed pulses, so another tool can supply its own pulses. [LightView](../Luchina/Features/Tools/LightView.swift) only starts and stops a signal. The timing follows ITU-R M.1677-1: a dash lasts three dots, one dot separates flashes and seven dots separate repeats. SOS is one group without letter gaps. A dot lasts 250 ms, thus a cycle lasts 7.5 seconds and the light flashes at most twice per second.
 
 A screen that uses the light applies `managesLight`. It turns the light off when the user leaves the screen or the app enters the background. The Urgent sheet does not stop it. Auto-Lock is off while the light is on, because a locked iPhone would stop the signal. Therefore `managesLight` locks the private plan when the light starts. The private tabs then return to the locked screen, and the tool stays open. A device error stops the signal and shows a message. If Control Center or iOS turns off the steady light, the control also turns off. Light control needs no camera permission.
+
+The calculations of the other tools are in Rust, one module for each tool. Each function returns no value for input outside its limits. The screens show this as an error and not as zero.
+
+| Tool | Core module | Method and limits |
+| --- | --- | --- |
+| [Morse code](../Luchina/Features/Tools/MorseView.swift) | [morse](../Core/src/morse.rs) | Encodes the characters of ITU-R M.1677-1. An unsupported character blocks the signal and appears on the screen. A unit lasts 250 ms, the same as in SOS. Thus the speed is about five words per minute. |
+| [Pressure](../Luchina/Features/Tools/PressureView.swift) | [pressure](../Core/src/pressure.rs) | Compares the first and last recorded readings if at least 10 minutes separate them. A difference below 1 hPa is not a clear change. The altitude uses the International Standard Atmosphere. |
+| [Height and slope](../Luchina/Features/Tools/MeasureView.swift) | [measure](../Core/src/measure.rs) | Uses the horizontal distance and two angles up to 80°. The range combines an error of 5% in the distance and 1° in each angle. |
+| [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
+| [Unit converter](../Luchina/Features/Tools/UnitsView.swift) | [units](../Core/src/units.rs) | Uses the exact definitions. The factors in Foundation are rounded and change the sixth digit of some results. |
+
+[SignalSound](../Luchina/Features/Tools/SignalSound.swift) repeats a generated sound through the iPhone speaker for the [whistle](../Luchina/Features/Tools/WhistleView.swift) and Morse code. The playback audio category ignores silent mode. The sound does not start, or stops, when another audio output is connected, because a loud signal in headphones can damage hearing. An interruption stops the sound. Only the user can start it again. After the signal stops, the app restores the default audio category for guide speech. Morse code uses the pulses of `SignalLight` for the light and the volume of the sound, so both have the same timing.
+
+[CompassSensor](../Luchina/Features/Tools/CompassView.swift) shows true north if Core Location supplies it and magnetic north if not. The magnetic heading needs no permission. The screen asks for location access because coordinates and true north need it. It never changes the current country. [PressureLog](../Luchina/Features/Tools/PressureView.swift) keeps at most one reading for each 10 minutes of the last 24 hours in the app preferences. The altimeter needs motion access. The tilt sensor does not.
+
+A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet does not stop a signal.
 
 ## Build boundaries
 
