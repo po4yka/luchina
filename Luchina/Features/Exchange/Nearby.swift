@@ -50,8 +50,8 @@ final class Nearby {
     @ObservationIgnored private var connections: [Connection] = []
     @ObservationIgnored private var found: [String: NearbyDevice] = [:]
     @ObservationIgnored private var calling: Set<String> = []
-    /// Links whose first message did not arrive.
-    @ObservationIgnored private var greeting = 0
+    /// Incoming links without a readable packet, oldest first.
+    @ObservationIgnored private var unproven: [any PacketLink] = []
     @ObservationIgnored private var tasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var limit: Task<Void, Never>?
 
@@ -184,15 +184,14 @@ final class Nearby {
         }
     }
 
-    /// A stranger can open connections. More of them wait for the next attempt of the caller.
+    /// A stranger can open connections. The oldest one closes, so that silent connections do not keep a trusted iPhone out.
     private static let unprovenLimit = 8
 
     private func answer(_ link: any PacketLink) async {
-        guard greeting + connections.count(where: { !$0.confirmed }) < Self.unprovenLimit else { return link.close() }
-        greeting += 1
-        let connection = await greet(link)
-        greeting -= 1
-        guard let (connection, packets, limit) = connection else { return link.close() }
+        if unproven.count >= Self.unprovenLimit { unproven.removeFirst().close() }
+        unproven.append(link)
+        defer { unproven.removeAll { $0 === link } }
+        guard let (connection, packets, limit) = await greet(link) else { return link.close() }
         await exchangeEvents(connection, packets, limit, caller: false)
     }
 
@@ -225,6 +224,7 @@ final class Nearby {
             do {
                 let first = !connection.confirmed
                 connection.confirmed = true
+                unproven.removeAll { $0 === connection.link }
                 limit.cancel()
                 peers[connection.peer] = .connected
                 if try session.ingest(packet, from: connection.peer) || first && !caller { await sendReceipt(connection) }

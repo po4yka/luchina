@@ -293,7 +293,8 @@ private extension Household {
         let links = (0 ..< 20).map { _ in SilentLink() }
         links.forEach { carrier.onAccept($0) }
         try await Task.sleep(for: .milliseconds(200))
-        #expect(links.count { !$0.closed } == 8)
+        // The newest ones stay, so silent connections do not keep a trusted iPhone out.
+        #expect(links.map { $0.closed } == Array(repeating: true, count: 12) + Array(repeating: false, count: 8))
         nearby.stop()
         try await Task.sleep(for: .milliseconds(200))
         #expect(links.allSatisfy { $0.closed })
