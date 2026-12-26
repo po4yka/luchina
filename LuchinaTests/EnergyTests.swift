@@ -37,9 +37,9 @@ import Testing
         var record = EnergyRecord()
         record.add(reading(0, 90))
         #expect(record.estimate(at: start) == nil)
-        record.add(reading(8, 50))
-        let estimate = try #require(record.estimate(at: start.addingTimeInterval(8 * 3600)))
-        #expect(estimate.shortestMinutes < 600 && 600 < estimate.longestMinutes)
+        record.add(reading(4, 50))
+        let estimate = try #require(record.estimate(at: start.addingTimeInterval(4 * 3600)))
+        #expect(estimate.shortestMinutes < 300 && 300 < estimate.longestMinutes)
         #expect(record.estimate(at: start.addingTimeInterval(20 * 3600)) == nil)
     }
 
@@ -63,6 +63,9 @@ import Testing
         #expect(second.record.days == 5)
         #expect(second.record.readings.map(\.percent) == [90, 80])
         #expect(second.record.readings.map(\.resumed) == [true, true])
+        // The start time of the system is the same for both.
+        let starts = second.record.readings.map(\.started)
+        #expect(starts[0] > 0 && abs(starts[0] - starts[1]) <= 1)
         #expect(try folder.resourceValues(forKeys: [.isExcludedFromBackupKey]).isExcludedFromBackup == true)
         #expect(second.delete())
         #expect(!FileManager.default.fileExists(atPath: folder.path(percentEncoded: false)))

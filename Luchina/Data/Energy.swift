@@ -28,6 +28,8 @@ struct EnergyRecord: Codable, Equatable {
         let time: Date
         let percent: Int
         let onBattery: Bool
+        /// The start of the system in seconds since 1970. A restart or a clock change gives another value.
+        var started: Int64 = 0
         /// The app did not run before this reading, so the level before it is unknown.
         var resumed = false
     }
@@ -48,7 +50,7 @@ struct EnergyRecord: Codable, Equatable {
 
     func estimate(at date: Date) -> BatteryEstimate? {
         batteryEstimate(readings: readings.map {
-            BatteryReading(time: Int64($0.time.timeIntervalSince1970), percent: UInt8(clamping: $0.percent), onBattery: $0.onBattery)
+            BatteryReading(time: Int64($0.time.timeIntervalSince1970), started: $0.started, percent: UInt8(clamping: $0.percent), onBattery: $0.onBattery)
         }, now: Int64(date.timeIntervalSince1970))
     }
 
@@ -126,6 +128,11 @@ final class EnergyStore {
         return Level(percent: Int((device.batteryLevel * 100).rounded()), onBattery: device.batteryState == .unplugged)
     }
 
+    /// The raw clock also counts the time in sleep and does not follow changes of the date.
+    private static var systemStart: Int64 {
+        Int64(Date.now.timeIntervalSince1970) - Int64(clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1_000_000_000)
+    }
+
     private func load() {
         do {
             record = try file.read() ?? EnergyRecord()
@@ -155,7 +162,7 @@ final class EnergyStore {
         let last = record.readings.last
         // The same level again adds nothing, except at the limits of a time without a record.
         if !resumed, let last, last.percent == level.percent, last.onBattery == level.onBattery, date.timeIntervalSince(last.time) < 60 { return }
-        if update({ $0.add(.init(time: date, percent: level.percent, onBattery: level.onBattery, resumed: resumed)) }) { resumed = false }
+        if update({ $0.add(.init(time: date, percent: level.percent, onBattery: level.onBattery, started: Self.systemStart, resumed: resumed)) }) { resumed = false }
     }
 
     func checkPower() {

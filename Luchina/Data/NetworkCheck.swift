@@ -218,7 +218,6 @@ final class ServiceReports {
 
     init(file: LocalFile<[ReportedService: Report]> = LocalFile("ServiceReports")) {
         self.file = file
-        // A damaged file loses only reports that become old in two hours, so the next report can replace it.
         reports = (try? file.read()) ?? [:]
     }
 
@@ -230,7 +229,8 @@ final class ServiceReports {
     func works(_ service: ReportedService, at date: Date) -> Bool? { isCurrent(service, at: date) ? reports[service]?.works : nil }
 
     func set(_ service: ReportedService, works: Bool?, at date: Date = .now) -> Bool {
-        var next = reports
+        // Another read keeps the reports of a file that was not readable before. A damaged file loses only reports that become old in two hours.
+        var next = (try? file.read()) ?? reports
         next[service] = works.map { Report(works: $0, time: date) }
         do {
             try file.write(next)

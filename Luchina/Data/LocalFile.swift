@@ -3,21 +3,24 @@ import Foundation
 /// One value in a protected file on this iPhone. It is outside the encrypted plan and outside backups.
 struct LocalFile<Value: Codable> {
     let folder: URL
-    private var file: URL { folder.appending(path: "Data.json", directoryHint: .notDirectory) }
+    private let file: URL
 
-    @MainActor init(_ name: String) {
+    @MainActor init(_ name: String, file: String = "Data.json") {
         #if DEBUG && targetEnvironment(simulator)
         if Vault.usesTestStore {
             // Each interface test starts without data and does not change the data of this simulator.
-            folder = URL.cachesDirectory.appending(path: "Test" + name, directoryHint: .isDirectory)
-            try? FileManager.default.removeItem(at: folder)
+            self.init(folder: .cachesDirectory.appending(path: "Test" + name, directoryHint: .isDirectory), file: file)
+            try? delete()
             return
         }
         #endif
-        folder = URL.applicationSupportDirectory.appending(path: name, directoryHint: .isDirectory)
+        self.init(folder: .applicationSupportDirectory.appending(path: name, directoryHint: .isDirectory), file: file)
     }
 
-    init(folder: URL) { self.folder = folder }
+    init(folder: URL, file: String = "Data.json") {
+        self.folder = folder
+        self.file = folder.appending(path: file, directoryHint: .notDirectory)
+    }
 
     /// No value if there is no file. Throws if the file exists and is not readable.
     func read() throws -> Value? {

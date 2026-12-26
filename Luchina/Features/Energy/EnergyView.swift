@@ -161,7 +161,7 @@ struct EnergyView: View {
             LabeledContent(app.text("Low power mode", table: "Energy"), value: store.lowPower ? app.text("On", table: "Energy") : app.text("Off", table: "Energy"))
                 .accessibilityIdentifier("energy.lowPower")
             if !store.lowPower { Text(app.text("You can turn on this mode in the iOS settings under Battery.", table: "Energy")) }
-            Text(app.text("When this mode turns on while the app is open, the app pauses running package downloads. In this mode the compass keeps the first accurate position.", table: "Energy"))
+            Text(app.text("When this mode turns on while the app is open, the app pauses running package downloads. In this mode the compass measures the position less accurately after the first good position.", table: "Energy"))
             Text(contact(at: date)).accessibilityIdentifier("energy.contact")
         } header: {
             Text(app.text("Save energy", table: "Energy"))

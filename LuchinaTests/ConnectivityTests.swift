@@ -118,6 +118,19 @@ private let page = Data("<HTML><HEAD><TITLE>Success</TITLE></HEAD><BODY>Success<
         }
     }
 
+    @Test func `reports of a file that was not readable for a short time remain`() throws {
+        let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        #expect(ServiceReports(file: LocalFile(folder: folder)).set(.calls, works: true))
+        let file = folder.appending(path: "Data.json").path()
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file)
+        let reports = ServiceReports(file: LocalFile(folder: folder))
+        #expect(reports.reports.isEmpty)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file)
+        #expect(reports.set(.sms, works: false))
+        #expect(reports.reports.mapValues(\.works) == [.calls: true, .sms: false])
+    }
+
     @Test func `a user report becomes old and stays on this iPhone`() throws {
         let folder = URL.temporaryDirectory.appending(path: UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: folder) }

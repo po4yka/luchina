@@ -8,7 +8,7 @@ extension Connectivity {
         case .noneRespond: app.text("No site answered", table: "Connectivity")
         case .noPath: app.text("No network connection", table: "Connectivity")
         case .signInPossible: app.text("A sign-in page is possible", table: "Connectivity")
-        case .namesFail: app.text("DNS does not answer", table: "Connectivity")
+        case .namesFail: app.text("Site names were not found", table: "Connectivity")
         case .securityFails: app.text("Secure connections fail", table: "Connectivity")
         case .inconclusive: app.text("The result is not clear", table: "Connectivity")
         }

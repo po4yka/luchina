@@ -6,8 +6,10 @@ const MIN_DROP: u8 = 10;
 const MIN_SECONDS: i64 = 30 * 60;
 /// An estimate for a day needs a longer measurement.
 const DAY_SECONDS: i64 = 6 * 3600;
-/// In a longer gap an unseen charge is too probable.
-const MAX_GAP: i64 = 12 * 3600;
+/// In a longer gap an unseen charge is too probable, for example during the night.
+const MAX_GAP: i64 = 6 * 3600;
+/// Small corrections of the clock change the calculated start time.
+const MAX_CLOCK_CHANGE: u64 = 60;
 const WINDOW: i64 = 24 * 3600;
 /// The newest reading must describe the current state.
 const MAX_AGE: i64 = 3600;
@@ -20,6 +22,8 @@ const CELL_VOLTS: f64 = 3.7;
 pub struct BatteryReading {
     /// Seconds since 1970.
     pub time: i64,
+    /// The start of the system on the same clock. It changes after a restart and with the clock.
+    pub started: i64,
     pub percent: u8,
     pub on_battery: bool,
 }
@@ -52,11 +56,12 @@ pub fn battery_estimate(readings: Vec<BatteryReading>, now: i64) -> Option<Batte
     let mut fastest = 0f64;
     let mut whole = None;
     for reading in readings.iter().rev().skip(1) {
-        // A charge, a higher level later, a changed clock or a long gap ends the measurement.
+        // A charge, a higher level later, a changed clock, a restart or a long gap ends the measurement.
         let gap = later.time.checked_sub(reading.time)?;
         if !reading.on_battery
             || reading.percent > 100
             || reading.percent < later.percent
+            || reading.started.abs_diff(last.started) > MAX_CLOCK_CHANGE
             || !(0..=MAX_GAP).contains(&gap)
             || last.time - reading.time > WINDOW
         {
@@ -165,6 +170,7 @@ mod tests {
             .iter()
             .map(|(hour, percent)| BatteryReading {
                 time: hour * HOUR,
+                started: 0,
                 percent: *percent,
                 on_battery: true,
             })
@@ -186,8 +192,8 @@ mod tests {
 
     #[test]
     fn recent_heavy_use_shortens_only_the_lower_limit() {
-        let steady = battery_estimate(readings(&[(0, 100), (9, 70), (10, 60)]), 10 * HOUR).unwrap();
-        let heavy = battery_estimate(readings(&[(0, 100), (9, 80), (10, 60)]), 10 * HOUR).unwrap();
+        let steady = battery_estimate(readings(&[(0, 100), (5, 70), (6, 60)]), 6 * HOUR).unwrap();
+        let heavy = battery_estimate(readings(&[(0, 100), (5, 80), (6, 60)]), 6 * HOUR).unwrap();
         assert!(heavy.shortest_minutes < steady.shortest_minutes);
         assert_eq!(heavy.longest_minutes, steady.longest_minutes);
     }
@@ -203,7 +209,7 @@ mod tests {
             // The level increased, so a charge occurred in a time without a record.
             vec![(0, 90), (1, 60), (2, 80)],
             // Too long without a record.
-            vec![(0, 90), (13, 60)],
+            vec![(0, 90), (7, 60)],
             // The clock moved back.
             vec![(9, 90), (8, 60)],
         ] {
@@ -229,6 +235,17 @@ mod tests {
         assert_eq!(battery_estimate(values.clone(), 7 * HOUR), None);
         values[3].on_battery = false;
         assert_eq!(battery_estimate(values, 8 * HOUR), None);
+    }
+
+    #[test]
+    fn a_restart_or_a_changed_clock_ends_the_estimate() {
+        let mut values = readings(&[(0, 100), (3, 80), (6, 60)]);
+        // The network corrected the clock by some seconds.
+        values[0].started = -20;
+        assert!(battery_estimate(values.clone(), 6 * HOUR).is_some());
+        // The clock moved 3 hours forward, so the time between the readings is not real.
+        values[2].started = 3 * HOUR;
+        assert_eq!(battery_estimate(values, 6 * HOUR), None);
     }
 
     #[test]

@@ -48,7 +48,7 @@ The first applicable row gives the conclusion.
 | A sign-in page is possible | The known page came back with other content | Look for a sign-in request in the Wi-Fi settings. |
 | Only some sites answered without an error | At least one site gave an answer without an error | Use the services that answer. |
 | No network connection | iOS reports for each site that there is no connection | The same as in the first row. |
-| DNS does not answer | iOS found no name, and the known page gave no answer | Try another network. |
+| Site names were not found | iOS found no name, and the known page gave no answer | Try another network. |
 | Secure connections fail | TLS failed for each site | Check the date and time. Do not ignore certificate warnings. |
 | No site answered | Each site failed, and the known page gave no answer | Calls or SMS if the user reported that they work. If both do not work, only the family plan. Without a report, try a call or an SMS. |
 | Not clear | All other combinations | Check again in a few minutes. |
@@ -95,6 +95,16 @@ These sites were not selected:
 
 Tajikistan, Turkmenistan and Uzbekistan have one site each, because no second site gave a stable answer.
 
+### Remaining risks of the hosts
+
+A review on 27 December 2026 looked at 15 of the hosts. It found no legal ban on a visit to one of these home pages, but it is not a legal opinion. These risks remain:
+
+- Turkmenistan [blocked Wikipedia in 2019](https://www.accessnow.org/turkmenistan-internet-shutdowns/), and its current state is not known. A request to `www.wikipedia.org` can show an attempt to open a blocked site.
+- In the occupied territories of Ukraine, [people report phone checks and a filter for Ukrainian services](https://kyivindependent.com/russias-digital-crackdown-in-occupied-ukraine-is-further-cutting-families-off-from-each-other/). A request to `kpi.ua` or `www.nbuv.gov.ua` can show an interest in Ukraine. The app makes no history of the requests, but the network can see the names.
+- `iliauni.edu.ge` belongs to a university in a [public dispute about the state reform](https://www.timeshighereducation.com/node/742173). Its address can change, and its name is less neutral than the name of a library.
+
+For these reasons, the screen names each host before the user taps, and no request starts without a tap.
+
 ## Energy
 
 ### Charge history
@@ -109,7 +119,8 @@ The estimate uses the readings since the last known charge, from the last 24 hou
 
 - The iPhone is not connected to power, and the newest reading is at most one hour old.
 - The level fell by at least 10 percent in at least 30 minutes.
-- No gap between two readings is longer than 12 hours, and the level did not rise.
+- No gap between two readings is longer than 6 hours, and the level did not rise. A charge during the night is not visible, so a night without a reading ends the measurement.
+- The iPhone did not restart, and its clock did not change by more than one minute. Each reading contains the calculated start time of the system to find such a change.
 
 The result is a range. Each difference of two levels can be incorrect by 5 percent. The fastest use in the period gives the lower limit. The use in the full period gives the upper limit. If the user charged the iPhone while the app was closed and the level is still lower than before, the app cannot see this charge.
 
@@ -125,7 +136,7 @@ External batteries are not the same data as the power category in Supplies. The 
 
 ### Low power mode
 
-When the low power mode of iOS turns on while the app is open, the app pauses running package downloads. The user can continue a download or start a new one. If the mode was on before, downloads continue. The compass stops position updates after a position that is at most 15 seconds old and has an accuracy of 50 metres or better. In all modes, the energy screen suggests a connection only at the contact times of the family plan. It shows the next time only with an open plan. The app does no work and contacts nobody in the background.
+When the low power mode of iOS turns on while the app is open, the app pauses running package downloads. The user can continue a download or start a new one. If the mode was on before, downloads continue. The package screen shows this reason next to a paused download. After a position that is at most 15 seconds old and has an accuracy of 50 metres or better, the compass asks iOS only for an accuracy of 100 metres. The updates do not stop, because the screen must not show an old position as the present one, and true north needs them. In all modes, the energy screen suggests a connection only at the contact times of the family plan. It shows the next time only with an open plan. The app does no work and contacts nobody in the background.
 
 ## Storage
 
@@ -136,7 +147,7 @@ The history, the external batteries, the budget and the user reports are in `App
 - An old charge level has no use after a restore.
 - A new plan format adds a migration risk without a benefit for this data.
 
-Each person with access to the unlocked iPhone can see these values. The history shows when the app was open. The user can delete the energy data on the energy screen. The app does not replace a damaged energy file until the user deletes it. A damaged report file has only values that become old in two hours, so the next report replaces it.
+Each person with access to the unlocked iPhone can see these values. The history shows when the app was open. The user can delete the energy data on the energy screen. The app does not replace a damaged energy file until the user deletes it. A damaged report file has only values that become old in two hours, so the next report replaces it. Before this, the app reads the file again to keep the reports of a file that was not readable for a short time. To delete a report, the user selects Unknown.
 
 ## Tests
 
