@@ -1,3 +1,4 @@
+import CoreImage.CIFilterBuiltins
 import UIKit
 
 enum PaperFormat: CaseIterable {
@@ -17,7 +18,9 @@ struct PaperSelection: Equatable {
     var members: Set<UUID>
     var contacts: Set<UUID>
     var points: Set<UUID>
-    var coordinates = true
+    /// The exact position is sensitive on paper.
+    var coordinates = false
+    var code = false
     var windows: Set<UUID>
     var rules = true
     var duties = false
@@ -106,6 +109,32 @@ struct PaperPlan {
         return blocks
     }
 
+    /// The text of the QR code: the selected contacts and meeting points, also readable without the app.
+    /// A longer text makes a code that a camera cannot read on a wallet card, so the last lines stay out.
+    var codeText: String? { codeLines.text }
+    var codeIsComplete: Bool { codeLines.complete }
+    static let codeLimit = 600
+
+    private var codeLines: (text: String?, complete: Bool) {
+        guard selection.code else { return (nil, true) }
+        let titles = [app.text("Contacts", table: "Family"), app.text("Meeting points")]
+        var result = ""
+        for line in blocks.filter({ titles.contains($0.title) }).flatMap(\.lines) {
+            guard (result + line).utf8.count < Self.codeLimit else { return (result.isEmpty ? nil : result, false) }
+            result += (result.isEmpty ? "" : "\n") + line
+        }
+        return (result.isEmpty ? nil : result, true)
+    }
+
+    private var codeImage: UIImage? {
+        guard let codeText else { return nil }
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(codeText.utf8)
+        filter.correctionLevel = "M"
+        guard let output = filter.outputImage, let image = CIContext().createCGImage(output, from: output.extent) else { return nil }
+        return UIImage(cgImage: image)
+    }
+
     private func order(_ point: MeetingPoint) -> Int {
         point.kind.flatMap { MeetingPoint.Kind.allCases.firstIndex(of: $0) } ?? MeetingPoint.Kind.allCases.count
     }
@@ -186,10 +215,31 @@ struct PaperPlan {
                     }
                     layout.drawGlyphs(forGlyphRange: range, at: area.origin)
                     drawn = NSMaxRange(range)
-                    if drawn >= layout.numberOfGlyphs { return }
+                    guard drawn >= layout.numberOfGlyphs else { continue }
+                    if let codeImage { draw(codeImage, after: layout.usedRect(for: container).height, in: box, context) }
+                    return
                 }
             } while drawn < layout.numberOfGlyphs
         } }
+    }
+
+    /// The next empty place: below the text on A4, and the next card in the wallet format.
+    private func draw(_ code: UIImage, after height: CGFloat, in box: CGRect, _ context: UIGraphicsPDFRendererContext) {
+        let side: CGFloat = 130
+        var place = CGRect(x: box.minX, y: box.minY + height + 16, width: side, height: side)
+        if format == .wallet {
+            let index = (boxes.firstIndex(of: box) ?? 0) + 1
+            if index == boxes.count { context.beginPage() }
+            let next = boxes[index % boxes.count]
+            UIColor.gray.setStroke()
+            UIBezierPath(rect: next).stroke()
+            place = CGRect(x: next.midX - side / 2, y: next.midY - side / 2, width: side, height: side)
+        } else if place.maxY > box.maxY {
+            context.beginPage()
+            place.origin.y = box.minY
+        }
+        context.cgContext.interpolationQuality = .none
+        code.draw(in: place)
     }
 
     private func drawCardNote() {

@@ -203,6 +203,7 @@ private struct MainTabs: View {
             } else if next == .active {
                 // A start before the first unlock of the iPhone cannot read the packages.
                 PackageStore.shared.refresh()
+                MedicalCardStore.shared.load()
                 if let place = interrupted {
                     interrupted = nil
                     resumed = place
@@ -229,7 +230,7 @@ private struct MainTabs: View {
     }
 
     private func lock() {
-        // Settings contains no private data and keeps its unsaved choice. No private panel can be above it.
+        // Settings contains no data of the plan and keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
         if !showSettings { closePaperPanels() }
         removeSharedFiles()
         nearby.stop()

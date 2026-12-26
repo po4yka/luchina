@@ -8,6 +8,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | --- | --- |
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
 | Household | One versioned JSON snapshot including members, contacts, reports, messages, device IDs, trusted iPhones, the private keys of the exchange and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
+| Documents, family copies and the medical card | See [Recovery, documents and the medical card](RECOVERY.md). |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Packages | Public files in `Application Support/Packages`, outside backups. They are readable after the first unlock of the iPhone, also with a locked plan. The IDs can reveal a selected country or book. The signed description of a removed package stays, so an older version cannot replace it. The permission for mobile data is in the app preferences. |
@@ -42,7 +43,7 @@ Member and device IDs are random. They contain no name, phone number or hardware
 
 ## Family exchange
 
-The [protocol](ARCHITECTURE.md#family-exchange) has no server. The app sends data only to an iPhone that the user trusted in person, and only after the user sends a status, a message or the plan.
+The [protocol](ARCHITECTURE.md#family-exchange) has no server. The app sends data only to an iPhone that the user trusted in person, and only after the user sends a status, a message, the plan or a [recovery copy](RECOVERY.md).
 
 | Threat | Protection | What remains |
 | --- | --- | --- |

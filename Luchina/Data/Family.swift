@@ -155,6 +155,9 @@ extension Household {
         plan.restoredDate = date
         // The new device ID gets new keys and counters. Trust starts again in person.
         plan.exchange = nil
+        // The copies that this iPhone keeps for others are not part of the replaced plan.
+        plan.recovery = current.recovery
+        plan.recovery?.accepts = []
         var device = Device()
         var known: Set<UUID> = [current.thisDevice]
         while let earlier = current.devices.first(where: { !known.contains($0.id) && $0.successor.map(known.contains) == true }) {

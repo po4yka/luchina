@@ -8,6 +8,8 @@ Follow [Build on a Mac](../README.md) for the toolchain and first build. Run com
 
 Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests. Two jobs run the tests at the same time: `TEST_PART=access` runs `AccessTests`, and `TEST_PART=flows` runs all other tests. Without `TEST_PART` the script runs everything.
 
+[Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
+
 For Rust changes, run the core tests without a simulator.
 
 ```sh
