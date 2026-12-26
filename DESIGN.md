@@ -35,7 +35,8 @@ Use a sheet with Cancel and Save for an edit. Keep the system appearance of auth
 | Materials | Let iOS draw toolbars, tabs and sheets. Keep guide controls below the scrolling list so they cannot cover the instructions. Use `GlassEffectContainer`, `.glass` and `.glassProminent`. |
 | Typography | Use system Dynamic Type styles. Use large title for the main value, title 2 for a mode or step, body or headline for a label, subheadline for detail and footnote for sources and dates. Use monospaced digits for changing values. |
 | Color | Use primary and secondary text. Use system blue for actions, red for urgency or expiration, orange for attention and green for a confirmed site response. Repeat the meaning in text or a symbol. |
-| Symbols | Use SF Symbols consistently for the same status. The sun links normal mode to the app icon. |
+| Symbols | Use SF Symbols consistently for the same status. The sun shows normal mode. Do not use the flame from the app icon as a status symbol. |
+| App icon | A thin vertical splinter (*luchina*) with one flame shows light that needs no electricity. Use a white background, an orange flame with a yellow core and a graphite splinter. In the dark appearance, use a near-black background and a light splinter. Keep the slanted cut on the splinter and the gap below the flame. The core must be the brightest part of the flame in all appearances. Edit `Luchina/AppIcon.icon` in Icon Composer and let the system draw highlights and shadows. |
 | Motion | Use system transitions. Respect Reduce Motion and Reduce Transparency. Avoid flashing, repeated pulses and automatic step changes. |
 
 ## Shared controls and states
