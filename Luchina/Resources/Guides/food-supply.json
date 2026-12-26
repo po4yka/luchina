@@ -1,0 +1,180 @@
+{
+  "format": 1,
+  "id": "food-supply",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "basket.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kit": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "powercut",
+      "quote": "at least 3 days’ worth of bottled water"
+    },
+    "water": {
+      "amount": 3,
+      "unit": "litre",
+      "source": "powercut",
+      "quote": "3 litres per person per day"
+    }
+  },
+  "title": {
+    "en": "Emergency food supply",
+    "ru": "Запас еды на случай ЧС"
+  },
+  "scope": {
+    "en": "To prepare food for several days without shops, power or tap water.",
+    "ru": "Как подготовить еду на несколько дней без магазинов, электричества и воды из крана."
+  },
+  "terms": {
+    "en": "food supply stock emergency kit canned water storage",
+    "ru": "запас еды продукты консервы вода тревожный чемоданчик чс крупа хранение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep food for at least {days} days that needs no fridge and no cooking.",
+        "ru": "Держите запас еды не меньше чем на {days} дня: такой, которую не нужно готовить и хранить в холодильнике."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Suggested Emergency Food Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose food that your family eats: canned meat, fruit and vegetables, dried fruit, dry cereal, protein or fruit bars, peanut butter.",
+        "ru": "Выбирайте то, что ест ваша семья: мясные, овощные и фруктовые консервы, сухофрукты, сухие завтраки, протеиновые и фруктовые батончики, арахисовую пасту."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Suggested Emergency Food Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep a can opener that works by hand with the food.",
+        "ru": "Держите рядом с едой ручной консервный нож."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Suggested Emergency Food Supplies"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep at least {water} litres of bottled water for each person for each day, for at least {days} days.",
+        "ru": "Держите не меньше {water} литров бутилированной воды на человека в день, минимум на {days} дня."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Add food for special diets, ready-made infant formula and pet food. Use the card “Feed an infant without safe water” and the card “Pets in an emergency”.",
+        "ru": "Добавьте продукты для тех, кому нужна особая диета, готовую детскую смесь и корм для животных. Помогут карточка «Как кормить младенца без безопасной воды» и карточка «Домашние животные в чрезвычайной ситуации»."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Suggested Emergency Food Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep cans in a cool, dry place. If floods are possible, keep food on high shelves.",
+        "ru": "Храните консервы в прохладном сухом месте. Если возможно наводнение, держите еду на верхних полках."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "Maintaining Your Kit"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Prepare Yourself Before Power Emergencies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the dates and replace old food. Do not eat from swollen, dented or rusty cans: use the card “Unsafe canned food and botulism”.",
+        "ru": "Проверяйте сроки годности и заменяйте старые продукты. Не ешьте из вздутых, помятых или ржавых банок: действуйте по карточке «Опасные консервы и ботулизм»."
+      },
+      "support": [
+        {
+          "source": "kit",
+          "passage": "Maintaining Your Kit"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        }
+      ]
+    }
+  ]
+}

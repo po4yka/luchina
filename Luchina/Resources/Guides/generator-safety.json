@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "generator-safety",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "engine.combustion.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cobasics": {
+      "title": "Carbon Monoxide Poisoning Basics",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "region": "US",
+      "published": "2026-10-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    }
+  },
+  "title": {
+    "en": "Use a generator safely",
+    "ru": "Как безопасно пользоваться генератором"
+  },
+  "scope": {
+    "en": "For a portable generator that burns fuel. If an alarm sounds or someone feels ill, use the card “Carbon monoxide”.",
+    "ru": "Для переносного генератора на топливе. Если сработал датчик или кому-то плохо, действуйте по карточке «Угарный газ»."
+  },
+  "terms": {
+    "en": "generator petrol diesel fuel power backup exhaust",
+    "ru": "генератор бензин дизель топливо электростанция резервное питание выхлоп"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use a generator only outdoors. Never use it in a home, a cellar, a garage or a shed, even with open doors and windows.",
+        "ru": "Включайте генератор только на улице. Никогда не включайте его в доме, подвале, гараже или сарае, даже с открытыми дверями и окнами."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put it at least {away} metres ({away-feet} feet) from buildings. Point the exhaust away from windows and doors. Close the windows and doors that are nearest or downwind.",
+        "ru": "Ставьте его не ближе {away} метров ({away-feet} футов) от зданий. Направьте выхлоп в сторону от окон и дверей. Закройте ближайшие окна и двери и те, куда дует ветер от генератора."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Generator safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a carbon monoxide alarm with a battery in the home.",
+        "ru": "Держите в доме датчик угарного газа на батарейке."
+      },
+      "support": [
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the generator dry. Do not touch a wet generator or a device that is connected to it.",
+        "ru": "Держите генератор сухим. Не прикасайтесь к мокрому генератору и к приборам, которые к нему подключены."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Let the generator cool before you add fuel: fuel can catch fire on hot parts. Handle fuel only outdoors.",
+        "ru": "Дайте генератору остыть, прежде чем доливать топливо: на горячих деталях оно может вспыхнуть. Работайте с топливом только на улице."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Connect appliances to the generator with heavy-duty extension cords.",
+        "ru": "Подключайте приборы к генератору удлинителями, рассчитанными на большую нагрузку."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not connect a generator to the wiring of the home without an approved device that separates it from the grid. If not, it can start a fire or hurt the people who repair the lines.",
+        "ru": "Не подключайте генератор к домашней проводке без одобренного устройства, которое отделяет его от сети. Иначе он может вызвать пожар или травмировать ремонтников на линии."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep people and animals away from it. Follow the instructions of the manufacturer.",
+        "ru": "Не подпускайте к нему людей и животных. Следуйте инструкции производителя."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Generator safety"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        }
+      ]
+    }
+  ]
+}

@@ -25,6 +25,8 @@ xcodebuild -project Luchina.xcodeproj -scheme Luchina \
   -parallel-testing-enabled NO -only-testing:LuchinaTests test
 ```
 
+The scheme runs one unit test at a time, because all tests share one app process with its screen lock and notifications. `-parallel-testing-enabled NO` does not change this for Swift Testing.
+
 For a complete integration check, run [scripts/check.sh](../scripts/check.sh). It checks the skill catalog and verifier, runs Rust formatting, Clippy and tests, builds both slices, generates the project and runs Swift Testing and the UI tests. It uses `DESTINATION` if set. Review the generated project diff. Shut down only the simulator you started.
 
 | Suite | What it checks |

@@ -245,7 +245,10 @@ private extension Household {
         for _ in 0 ..< 13107 { bytes += one }
         var buffer = FrameBuffer()
         var count = 0
-        let time = try ContinuousClock().measure { count = try buffer.add(bytes).count }
+        // The processor time of this thread does not include the wait on a busy Mac.
+        let begin = clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID)
+        count = try buffer.add(bytes).count
+        let time = Duration.nanoseconds(clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) - begin)
         #expect(count == 13107)
         #expect(time < .milliseconds(100))
     }

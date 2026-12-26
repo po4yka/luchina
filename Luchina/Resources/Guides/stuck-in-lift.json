@@ -1,0 +1,121 @@
+{
+  "format": 1,
+  "id": "stuck-in-lift",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "arrow.up.arrow.down.square.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "lift": {
+      "title": "Stuck in an Elevator? 3 Things You Must Know",
+      "publisher": "Technical Safety BC",
+      "url": "https://blog.technicalsafetybc.ca/stuck-elevator-3-things-you-must-know",
+      "region": "CA",
+      "published": "2019-08-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Stuck in a lift",
+    "ru": "Застряли в лифте"
+  },
+  "scope": {
+    "en": "For when the lift stops between floors or the doors do not open.",
+    "ru": "Когда лифт остановился между этажами или двери не открываются."
+  },
+  "terms": {
+    "en": "lift elevator stuck trapped doors power cut",
+    "ru": "лифт застрял застряли двери не открываются кабина остановился диспетчер"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Press the alarm button or the call button and wait for an answer.",
+        "ru": "Нажмите кнопку вызова диспетчера и дождитесь ответа."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If nobody answers, call the emergency number.",
+        "ru": "Если никто не отвечает, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have no phone or no signal, shout so that people in the building hear you. Do not bang on the doors.",
+        "ru": "Если нет телефона или связи, кричите, чтобы вас услышали в здании. Не стучите и не бейте по дверям."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Press the Call Button"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not force the doors open and do not climb out, also not through the hatch in the ceiling. The lift can start to move at any time.",
+        "ru": "Не раздвигайте двери силой и не вылезайте из кабины, в том числе через люк в потолке. Лифт может поехать в любой момент."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Do Not Try to Escape on Your Own"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in the lift. It has ventilation. Take slow, deep breaths.",
+        "ru": "Оставайтесь в кабине. В ней есть вентиляция. Дышите медленно и глубоко."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Do Not Try to Escape on Your Own"
+        },
+        {
+          "source": "lift",
+          "passage": "Take a Deep Breath"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a fire, never use a lift. Use the stairs.",
+        "ru": "При пожаре никогда не пользуйтесь лифтом. Идите по лестнице."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette"
+        }
+      ]
+    }
+  ]
+}
