@@ -79,5 +79,3 @@ schemes:
         LuchinaUITests: [test]
     test:
       targets: [LuchinaTests, LuchinaUITests]
-      # The default records a video of each UI test. That uses much processor time on the CI runner.
-      preferredScreenCaptureFormat: screenshots
