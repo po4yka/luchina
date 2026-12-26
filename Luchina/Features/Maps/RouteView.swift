@@ -65,7 +65,8 @@ struct RouteView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .overlay { if isLocked { PrivacyCover() } }
         // The list of places can also open this screen, so it closes itself after a lock.
-        .onChange(of: isLocked, initial: true) { _, locked in
+        // A hidden plan only needs the cover: the guide for CPR can be open above this screen.
+        .onChange(of: destination.isPrivate && session.household == nil, initial: true) { _, locked in
             if locked { close() } else { model.go(to: destination) }
         }
     }

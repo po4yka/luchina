@@ -166,6 +166,10 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         defer { windows.forEach { $0.isHidden = true } }
         try await Task.sleep(for: .milliseconds(300))
         #expect(closed.isEmpty)
+        // The rhythm for CPR hides the plan, and its guide must stay open above the route.
+        session.hide()
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(closed.isEmpty)
         session.lock()
         let end = ContinuousClock.now + .seconds(10)
         while closed.isEmpty, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
