@@ -891,6 +891,28 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// Scrolls down until a tap can reach the element.
+    func reach(_ element: XCUIElement) -> Bool {
+        _ = element.appears(timeout: 4)
+        for swipes in 0 ... 12 {
+            if swipes > 0 { swipeUp() }
+            // The list still moves after XCTest reports that the app is idle.
+            let end = Date(timeIntervalSinceNow: 5)
+            var frame = CGRect.null
+            while element.exists, element.frame != frame, Date() < end { frame = element.frame }
+            if element.exists, element.isHittable, !isCovered(element) { return true }
+        }
+        return false
+    }
+
+    /// XCTest reports a row behind the floating tab bar or the keyboard as hittable, but the bar or the keyboard gets the tap.
+    private func isCovered(_ element: XCUIElement) -> Bool {
+        let center = CGPoint(x: element.frame.midX, y: element.frame.midY)
+        let bar = tabBars.firstMatch, keyboard = keyboards.firstMatch
+        return bar.exists && bar.buttons.firstMatch.isHittable && bar.frame.contains(center)
+            || keyboard.exists && keyboard.frame.contains(center)
+    }
+
     /// The change takes about one second. On the CI runner, one press had no effect for 11 seconds, so press again.
     func sendToBackground(file: StaticString = #filePath, line: UInt = #line) {
         for timeout in [10.0, 30.0] {
