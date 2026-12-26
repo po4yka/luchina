@@ -1,0 +1,161 @@
+{
+  "format": 1,
+  "id": "low-blood-sugar",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cross.vial.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hypo": {
+      "title": "Low blood sugar (hypoglycaemia)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+      "region": "GB",
+      "published": "2023-08-03",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "low": {
+      "amount": 4,
+      "unit": "mmol-per-litre",
+      "source": "rcuk",
+      "quote": "less than 4.0 mmol L-1 or 70 mg dL-1"
+    },
+    "lowmg": {
+      "amount": 70,
+      "unit": "mg-per-decilitre",
+      "source": "rcuk",
+      "quote": "less than 4.0 mmol L-1 or 70 mg dL-1"
+    },
+    "again": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "rcuk",
+      "quote": "still present and not improving after 15 min"
+    }
+  },
+  "title": {
+    "en": "Low blood sugar in diabetes",
+    "ru": "Низкий сахар при диабете"
+  },
+  "scope": {
+    "en": "For a person with diabetes who suddenly feels unwell, behaves strangely or does not respond normally.",
+    "ru": "Для человека с диабетом, которому внезапно стало плохо, который странно себя ведёт или не реагирует как обычно."
+  },
+  "terms": {
+    "en": "hypoglycaemia hypoglycemia hypo diabetes diabetic insulin low sugar glucose shaking sweating",
+    "ru": "гипогликемия гипа диабет диабетик инсулин низкий сахар глюкоза дрожь пот слабость голод"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the person does not respond or cannot swallow safely, put no food, drink or sugar in the mouth. Call the emergency number at once. If the person breathes normally, use the card “Unconscious but breathing”. If not, start CPR.",
+        "ru": "Если человек не реагирует или не может безопасно глотать, не давайте в рот еду, питьё или сахар. Сразу звоните в экстренную службу. Если человек дышит нормально, действуйте по карточке «Без сознания, но дышит». Если нет, начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
+        },
+        {
+          "source": "hypo",
+          "passage": "How to treat severe low blood sugar"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a glucagon injection is available for this person and you know how to use it, use it when the person is unconscious. Stay until the person has fully recovered.",
+        "ru": "Если для этого человека есть укол глюкагона и вы умеете его делать, сделайте его, когда человек без сознания. Оставайтесь рядом, пока он полностью не придёт в себя."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "How to treat severe low blood sugar"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Signs: hunger, dizziness, sweating, shaking, tingling lips, anxiety, irritability or confusion. If you can, measure the blood sugar. It is low below {low} mmol/L ({lowmg} mg/dL).",
+        "ru": "Признаки: голод, головокружение, пот, дрожь, покалывание губ, тревога, раздражительность или спутанность сознания. Если можете, измерьте сахар крови. Низкий — это меньше {low} ммоль/л ({lowmg} мг/дл)."
+      },
+      "speech": {
+        "en": "Signs: hunger, dizziness, sweating, shaking, tingling lips, anxiety, irritability or confusion. If you can, measure the blood sugar. It is low below {low} millimoles per litre, or {lowmg} milligrams per decilitre.",
+        "ru": "Признаки: голод, головокружение, пот, дрожь, покалывание губ, тревога, раздражительность или спутанность сознания. Если можете, измерьте сахар крови. Низкий — это меньше {low} миллимолей на литр или {lowmg} миллиграммов на децилитр."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "Symptoms of low blood sugar"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person is awake and can swallow, give something with sugar at once: a small glass of fruit juice, a sugary drink, a handful of sugary sweets or glucose tablets. The drink must contain sugar, not a sweetener.",
+        "ru": "Если человек в сознании и может глотать, сразу дайте сладкое: небольшой стакан фруктового сока, сладкий напиток, горсть сладких конфет или таблетки глюкозы. В напитке должен быть сахар, а не подсластитель."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "How to treat low blood sugar yourself"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check again after {again} minutes. If it is no better, give sugar again. If the condition still does not improve, call the emergency number.",
+        "ru": "Проверьте состояние через {again} минут. Если лучше не стало, снова дайте сладкое. Если состояние всё равно не улучшается, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
+        }
+      ],
+      "timer": "again"
+    },
+    {
+      "text": {
+        "en": "When the person feels better, give food that keeps the sugar up for longer, such as biscuits, a sandwich or the next meal.",
+        "ru": "Когда станет лучше, дайте еду, которая дольше поддержит сахар: печенье, бутерброд или обычный приём пищи."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "How to treat low blood sugar yourself"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia (low blood sugar value)"
+        }
+      ]
+    }
+  ]
+}

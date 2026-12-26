@@ -1,0 +1,163 @@
+{
+  "format": 1,
+  "id": "sudden-confusion",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "person.fill.questionmark",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "confusion": {
+      "title": "Sudden confusion (delirium)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/confusion/",
+      "region": "GB",
+      "published": "2024-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "stroke": {
+      "title": "Symptoms of a stroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "region": "GB",
+      "published": "2024-09-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "hypo": {
+      "title": "Low blood sugar (hypoglycaemia)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/low-blood-sugar-hypoglycaemia/",
+      "region": "GB",
+      "published": "2023-08-03",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Sudden confusion",
+    "ru": "Внезапная спутанность сознания"
+  },
+  "scope": {
+    "en": "For a person who suddenly cannot think, speak or understand clearly. It is more common in older people, but can happen to anybody.",
+    "ru": "Для человека, который внезапно перестал ясно думать, говорить или понимать. Чаще бывает у пожилых, но может случиться с каждым."
+  },
+  "terms": {
+    "en": "confusion confused delirium disoriented hallucinations older elderly dementia",
+    "ru": "спутанность сознания бред делирий не узнаёт путается заговаривается галлюцинации пожилой старик деменция"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask for the name, the age and today’s date. If the person is suddenly unsure or cannot answer, call the emergency number or go to hospital at once.",
+        "ru": "Спросите имя, возраст и сегодняшнюю дату. Если человек внезапно не может ответить или не уверен, сразу звоните в экстренную службу или отправляйтесь в больницу."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "How to tell if someone is confused"
+        },
+        {
+          "source": "confusion",
+          "passage": "Go to A&E or call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If one side of the face droops, one arm is weak or the speech is slurred, use the card “Stroke”.",
+        "ru": "Если одна сторона лица опустилась, одна рука слабая или речь невнятная, действуйте по карточке «Инсульт»."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        },
+        {
+          "source": "stroke",
+          "passage": "Check for signs of a stroke"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person has diabetes, use the card “Low blood sugar in diabetes”.",
+        "ru": "Если у человека диабет, действуйте по карточке «Низкий сахар при диабете»."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        },
+        {
+          "source": "hypo",
+          "passage": "Symptoms of low blood sugar"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If other people in the home also feel unwell, it can be carbon monoxide. Everybody must go outside at once. If you can, stop the boiler, stove or heater. Do not go back in until you get advice.",
+        "ru": "Если дома плохо и другим людям, это может быть угарный газ. Всем нужно сразу выйти на улицу. Если можете, выключите котёл, плиту или обогреватель. Не возвращайтесь, пока не получите совет специалистов."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. Say who you are and where you are. Use simple words and short sentences. Do not ask many questions.",
+        "ru": "Не оставляйте человека. Скажите, кто вы и где вы находитесь. Говорите простыми словами и короткими фразами. Не задавайте много вопросов."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Things you can do while waiting for an ambulance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Let the person move around if there is no danger. Write down the medicines that the person takes and give the list to the medical team.",
+        "ru": "Если опасности нет, не мешайте человеку двигаться. Запишите лекарства, которые он принимает, и передайте список медикам."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Things you can do while waiting for an ambulance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A head injury, an infection, medicines or alcohol can also be the cause. Do not try to find the cause yourself before you call.",
+        "ru": "Причиной могут быть и травма головы, инфекция, лекарства или алкоголь. Не пытайтесь сами найти причину, прежде чем позвонить."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        }
+      ]
+    }
+  ]
+}

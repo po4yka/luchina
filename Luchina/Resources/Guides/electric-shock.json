@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "electric-shock",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "bhc": {
+      "title": "Electric shock",
+      "publisher": "Better Health Channel, Victoria Department of Health",
+      "url": "https://www.betterhealth.vic.gov.au/health/healthyliving/electric-shock",
+      "region": "AU",
+      "published": "2021-12-17",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "hd": {
+      "title": "Electric shocks and burns",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/electric-shocks-and-burns",
+      "region": "AU",
+      "published": "2025-09-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "burns": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "line": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "bhc",
+      "quote": "stay more than 8-10 metres away"
+    },
+    "cooling": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "hd",
+      "quote": "under running water for at least 20 minutes"
+    }
+  },
+  "title": {
+    "en": "Electric shock",
+    "ru": "Удар током"
+  },
+  "scope": {
+    "en": "For a shock from household electricity. Stay away from high-voltage lines.",
+    "ru": "Для удара током от домашней электросети. К высоковольтным линиям не подходите."
+  },
+  "terms": {
+    "en": "electric shock electrocution socket wire cable power line mains current",
+    "ru": "удар током электричество розетка провод кабель линия электропередачи напряжение ударило"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not touch the person: the current can go through you too. First switch off the electricity at the fuse box or pull out the plug. Be very careful near water.",
+        "ru": "Не прикасайтесь к человеку: ток может ударить и вас. Сначала отключите электричество в щитке или выньте вилку из розетки. Будьте очень осторожны рядом с водой."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot switch off household electricity, use a dry object that does not conduct, such as a wooden broom handle, to separate the person from the source. Do not touch the person directly.",
+        "ru": "Если отключить домашнее электричество нельзя, отделите человека от источника тока сухим предметом, который не проводит ток, например деревянной ручкой метлы. Не касайтесь человека руками."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a power line is down, stay more than {line} metres away, also from water, fences and vehicles that touch it. Tell the person not to move. Call the emergency number and wait until the electricity company makes the place safe.",
+        "ru": "Если упала линия электропередачи, держитесь дальше {line} метров от неё, а также от воды, заборов и машин, которых она касается. Скажите человеку не двигаться. Звоните в экстренную службу и ждите, пока электрики не обезопасят место."
+      },
+      "support": [
+        {
+          "source": "bhc",
+          "passage": "Fallen powerlines"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        },
+        {
+          "source": "hd",
+          "passage": "What should I do while waiting for an ambulance?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the electricity is off, check the response and the breathing. If the person does not breathe normally, call the emergency number and start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Когда электричество отключено, проверьте реакцию и дыхание. Если человек не дышит нормально, звоните в экстренную службу и начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "bhc",
+          "passage": "First aid for electric shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number if the person lost consciousness, even for a second, has difficulty breathing, has a very fast, slow or irregular heartbeat, has a burn, or fell from a height.",
+        "ru": "Звоните в экстренную службу, если человек терял сознание хотя бы на секунду, ему трудно дышать, сердце бьётся очень быстро, медленно или неровно, есть ожог или он упал с высоты."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "burns",
+          "passage": "Call 999 or go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the electricity is off, cool a burn under running water for {cooling} minutes. Then cover it with a clean material that does not stick, such as cling film. Do not wrap it tightly.",
+        "ru": "Когда электричество отключено, охлаждайте ожог под проточной водой {cooling} минут. Затем накройте его чистым материалом, который не прилипает, например пищевой плёнкой. Не заматывайте туго."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "First aid for an electric shock or burn"
+        },
+        {
+          "source": "bhc",
+          "passage": "Treating burns"
+        }
+      ],
+      "timer": "cooling"
+    },
+    {
+      "text": {
+        "en": "Everybody who had an electric shock must see a doctor, even if they feel well. You cannot always see an injury to the heart or inside the body.",
+        "ru": "Любому, кого ударило током, нужно показаться врачу, даже если он чувствует себя хорошо. Повреждение сердца или внутренних органов не всегда видно снаружи."
+      },
+      "support": [
+        {
+          "source": "hd",
+          "passage": "When should I call an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "bhc",
+          "passage": "Symptoms of electric shock"
+        }
+      ]
+    }
+  ]
+}

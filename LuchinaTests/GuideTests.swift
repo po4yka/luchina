@@ -149,6 +149,23 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     ("burns", ["cooling": 20, "window": 3, "child": 5, "rinse": 1]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15]),
+    ("recovery-position", ["infant": 1, "turn": 30]),
+    ("stroke", ["window": 24]),
+    ("allergic-reaction", ["second": 5]),
+    ("asthma-attack", ["again": 10, "doctor": 2]),
+    ("seizure", ["limit": 5]),
+    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15]),
+    ("poisoning", ["rinse": 1]),
+    ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24]),
+    ("electric-shock", ["line": 10, "cooling": 20]),
+    ("broken-bone", ["cold": 20]),
+    ("eye-injury", ["rinse": 20, "better": 24]),
+    ("animal-bite", ["wash": 15, "tetanus": 10]),
+    ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2]),
+    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
+    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "aspirin": 16]),
+    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1]),
+    ("older-fall", ["move": 30]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
