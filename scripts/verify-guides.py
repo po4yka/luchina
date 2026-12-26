@@ -175,7 +175,8 @@ def check_withdrawals(data):
 
 
 def main():
-    check_withdrawals(load(RESOURCES / "GuideWithdrawals.json"))
+    withdrawals = load(RESOURCES / "GuideWithdrawals.json")
+    check_withdrawals(withdrawals)
     folder, around = RESOURCES / "Guides", interface()
     guides, approved = {}, set()
     require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
@@ -194,7 +195,8 @@ def main():
                 approved.add(name)
             state = "approved" if name in approved else "hidden, no approval by the owner"
         print(f"{name} version {guide['version']}, content {code}: {state}")
-    check_references(guides, approved)
+    withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
+    check_references(guides, approved - withdrawn)
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ The guides `meeting-point` and `share-status` explain the app and are exempt. Do
 
 | Field | Content |
 | --- | --- |
-| `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. |
+| `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
@@ -62,7 +62,7 @@ The owner reads the card, the sources and the findings, then decides. Only recor
 "decision": { "result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "Content code" }
 ```
 
-A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A withdrawal of the other card does not hide the first card. Use `rejected` to record a refusal.
+A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A card in the bundled withdrawal list counts as hidden, so correct or withdraw each card that names it in the same change. The app itself does not hide the first card, because a missing link is less dangerous than a missing stroke card. Use `rejected` to record a refusal.
 
 ## Withdraw a guide
 

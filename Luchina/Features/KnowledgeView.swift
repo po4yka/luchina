@@ -35,8 +35,12 @@ struct Guide: Identifiable {
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
         let guides = library.guides.map { Guide($0, app.language) }
+        let order = GuideLibrary.urgentOrder
         let sorted = GuideDocument.Urgency.allCases.flatMap { urgency in
-            guides.filter { $0.urgency == urgency }.sorted { $0.title.localizedStandardCompare($1.title) == .orderedAscending }
+            guides.filter { $0.urgency == urgency }.sorted {
+                let left = order.firstIndex(of: $0.id) ?? order.count, right = order.firstIndex(of: $1.id) ?? order.count
+                return left == right ? $0.title.localizedStandardCompare($1.title) == .orderedAscending : left < right
+            }
         }
         return [emergencyGuide(app)].compactMap(\.self) + sorted
     }

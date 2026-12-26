@@ -138,6 +138,20 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     }
 }
 
+@Test(arguments: [AppLanguage.english, .russian])
+func `urgent guides have a fixed order in the list and in search`(language: AppLanguage) {
+    let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: noWithdrawals, showHidden: true)
+    let app = AppLocale(language: language, region: "GE")
+    let list = Guide.catalog(app, library: library).filter { $0.id != "emergency-call" }
+    let urgent = list.prefix { $0.urgency == .immediate }.map(\.id)
+    // A new urgent guide needs a place in the order.
+    #expect(urgent == GuideLibrary.urgentOrder)
+    #expect(Set(list.map(\.id)) == Set(library.guides.map(\.id)))
+    #expect(!list.dropFirst(urgent.count).contains { $0.urgency == .immediate })
+    let found = Guide.matching(language == .russian ? "дыхание" : "breathing", in: app, library: library).filter { $0.urgency == .immediate && $0.id != "emergency-call" }.map(\.id)
+    #expect(found.count > 2 && found == urgent.filter(found.contains))
+}
+
 /// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
     ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2]),
