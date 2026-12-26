@@ -1,7 +1,6 @@
 import CoreLocation
 import Foundation
-import Valhalla
-import ValhallaConfigModels
+import RouteLibrary
 
 enum RouteMode: String, CaseIterable, Sendable {
     case walking = "pedestrian"
@@ -39,53 +38,88 @@ struct Route: Sendable {
     let endGap: Double
 }
 
+/// The road tiles of an installed map. The engine trusts the offsets in this file, so the file must have the size and the hash of the signed manifest.
+struct RouteTiles: Equatable, Sendable {
+    let url: URL
+    let size: Int64
+    let sha256: String
+
+    /// Countries and territories with traffic on the left side. The road tiles have no data about the side and assume the right side.
+    private static let leftSide = Set("""
+    GB IE MT CY IM JE GG ZA NA BW ZW ZM MZ MW TZ KE UG LS SZ MU SC SH JP TH MY SG ID BN TL IN PK BD LK NP BT MV HK MO \
+    AU NZ PG SB FJ TO WS KI TV NR CK NU TK NF PN CX CC GY SR JM BS BB TT LC VC GD DM AG KN AI MS KY TC VG VI BM FK IO GS
+    """.split(separator: " ").map(String.init))
+
+    /// Unknown countries give no routes, because a wrong side can lead a person into the opposite traffic.
+    static func isRightSide(_ regions: [String]?) -> Bool {
+        guard let regions, !regions.isEmpty else { return false }
+        let known = Set(Locale.Region.isoRegions.map(\.identifier))
+        return regions.allSatisfy { known.contains($0) && !leftSide.contains($0) }
+    }
+}
+
 /// Finds routes with the `routes.tar` file of a map package. The file has the tiles of Valhalla, and the engine reads no other data.
 actor RouteEngine {
     static let shared = RouteEngine()
     /// A person sees a longer distance to the nearest road as an error of the data.
     private static let roadLimit = 1000
-    private var open: (url: URL, engine: Valhalla)?
+    private var open: (tiles: RouteTiles, engine: UnsafeMutableRawPointer)?
 
     /// The engine keeps the file open, so close it before the package is removed.
     func close() {
-        open?.engine.close()
+        if let open { route_library_close(open.engine) }
         open = nil
     }
 
-    func route(in tiles: URL, from start: CLLocationCoordinate2D, to end: CLLocationCoordinate2D, by mode: RouteMode) throws(RouteError) -> Route {
+    func route(in tiles: RouteTiles, from start: CLLocationCoordinate2D, to end: CLLocationCoordinate2D, by mode: RouteMode) throws(RouteError) -> Route {
         guard start.meters(to: end) >= 1 else { throw .samePoint }
         do {
-            let engine = try engine(tiles)
-            let answer = try engine.route(rawRequest: Self.request(start, end, mode))
-            return try Self.route(Data(answer.utf8), start, end)
-        } catch let ValhallaError.valhallaError(code, _) {
-            // https://valhalla.github.io/valhalla/api/turn-by-turn/api-reference/#http-status-codes-and-conditions
-            switch code {
-            case 171: throw .noRoad
-            case 170, 441, 442, 443: throw .noRoute
-            case 154: throw .tooFar
-            default: throw .failed
-            }
+            guard let text = try route_library_route(engine(tiles), Self.request(start, end, mode)) else { throw RouteError.failed }
+            defer { free(text) }
+            let answer = Data(bytes: text, count: strlen(text))
+            if let failure = try? JSONDecoder().decode(Failure.self, from: answer) { throw failure.error }
+            return try Self.route(answer, start, end)
+        } catch let error as RouteError {
+            throw error
         } catch {
             throw .failed
         }
     }
 
-    private func engine(_ tiles: URL) throws -> Valhalla {
-        if let open, open.url == tiles { return open.engine }
+    private func engine(_ tiles: RouteTiles) throws -> UnsafeMutableRawPointer {
+        if let open, open.tiles == tiles { return open.engine }
         close()
-        // The engine ignores a damaged file, and then it finds no road at all.
-        let file = try FileHandle(forReadingFrom: tiles)
-        defer { try? file.close() }
-        let start = try file.read(upToCount: 512) ?? Data()
-        guard start.count == 512, start[257 ..< 262] == Data("ustar".utf8), try file.seekToEnd() % 512 == 0 else { throw RouteError.failed }
-        let engine = try Valhalla(Self.setup(tiles), configName: "routes.json")
+        guard try packageHash(tiles.url) == (tiles.size, tiles.sha256) else { throw RouteError.failed }
+        let setup = URL.temporaryDirectory.appending(path: "routes.json")
+        try Self.setup(tiles.url).write(to: setup, options: .atomic)
+        guard let engine = route_library_open(setup.path) else { throw RouteError.failed }
         open = (tiles, engine)
         return engine
     }
 
-    /// The default values of the library have no address of a server.
-    static func setup(_ tiles: URL) throws -> ValhallaConfig { try ValhallaConfig(tileExtractTar: tiles) }
+    /// `routes.json` has the default values of valhalla-mobile without servers and with less memory.
+    static func setup(_ tiles: URL) throws -> Data {
+        guard let url = Bundle.main.url(forResource: "routes", withExtension: "json"),
+              var setup = try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any],
+              var files = setup["mjolnir"] as? [String: Any] else { throw RouteError.failed }
+        files["tile_extract"] = tiles.path
+        setup["mjolnir"] = files
+        return try JSONSerialization.data(withJSONObject: setup)
+    }
+
+    private struct Failure: Decodable {
+        let code: Int
+
+        /// https://valhalla.github.io/valhalla/api/turn-by-turn/api-reference/#http-status-codes-and-conditions
+        var error: RouteError {
+            switch code {
+            case 171: .noRoad
+            case 170, 441, 442, 443: .noRoute
+            case 154: .tooFar
+            default: .failed
+            }
+        }
+    }
 
     private struct Request: Encodable {
         struct Point: Encodable {

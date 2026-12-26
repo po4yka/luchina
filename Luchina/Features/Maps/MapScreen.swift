@@ -14,6 +14,7 @@ struct MapScreen: View {
     }
 
     @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     let model: MapModel
     var store = PackageStore.shared
@@ -98,6 +99,8 @@ struct MapScreen: View {
                         }
                     }
                 }
+                // The names of the meeting points must not be in the image of the app switcher.
+                .overlay { if phase != .active { PrivacyCover() } }
                 .presentationDetents(item.id.isEmpty ? [.large] : [.medium, .large])
             }
     }

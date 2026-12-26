@@ -16,12 +16,14 @@ func sample(_ name: String, _ type: String) throws -> Data {
 }
 
 /// Writes the files of a package, as an installation does. The real folder also has a space in its path.
-func package(id: String = "map.andorra", _ changes: [String: Data] = [:]) throws -> InstalledPackage {
+func package(id: String = "map.andorra", _ changes: [String: Data] = [:], regions: [String]? = nil) throws -> InstalledPackage {
     let files = try ["map.pmtiles": sample("andorra", "pmtiles"), "places.json": sample("andorra-places", "json")].merging(changes) { $1 }
     let folder = URL.temporaryDirectory.appending(path: "map \(UUID().uuidString)")
     try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
     for (path, data) in files { try data.write(to: folder.appending(path: "Files/" + path)) }
-    let manifest = try PackageManifest.read(TestPackage(id: id, files: files, changes: ["license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors"]).manifest, app: "9.0.0")
+    var fields: [String: any Sendable] = ["license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors"]
+    if let regions { fields["regions"] = regions }
+    let manifest = try PackageManifest.read(TestPackage(id: id, files: files, changes: fields).manifest, app: "9.0.0")
     return InstalledPackage(manifest: manifest, folder: folder)
 }
 

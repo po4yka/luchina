@@ -14,17 +14,18 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
 
 /// The engine is one for the app, so the tests use it one after the other.
 @Suite(.serialized) struct RouteTests {
-    private func file(_ data: Data) throws -> URL {
+    private func file(_ data: Data) throws -> RouteTiles {
         let url = URL.temporaryDirectory.appending(path: "routes \(UUID().uuidString).tar")
         try data.write(to: url)
-        return url
+        let (size, sha256) = try packageHash(url)
+        return RouteTiles(url: url, size: size, sha256: sha256)
     }
 
     /// The road from the capital to Encamp and on to Pas de la Casa is the CG-2. Its two parts have about 7 km and 21 km.
     @Test func routesFollowKnownRoads() async throws {
-        let url = try file(tiles())
-        defer { try? FileManager.default.removeItem(at: url) }
-        let walk = try await RouteEngine.shared.route(in: url, from: capital, to: escaldes, by: .walking)
+        let road = try file(tiles())
+        defer { try? FileManager.default.removeItem(at: road.url) }
+        let walk = try await RouteEngine.shared.route(in: road, from: capital, to: escaldes, by: .walking)
         #expect((1500 ... 1900).contains(walk.meters) && (15 * 60 ... 25 * 60).contains(walk.seconds))
         #expect(walk.steps.contains { $0.streets.contains("Avinguda Carlemany") })
         #expect(walk.steps.first?.turn == .start && walk.steps.last?.turn == .end)
@@ -33,9 +34,9 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         #expect(try #require(walk.line.first).meters(to: capital) < 20 && #require(walk.line.last).meters(to: escaldes) < 20)
         let length = zip(walk.line, walk.line.dropFirst()).map { $0.meters(to: $1) }.reduce(0, +)
         #expect(abs(length - walk.meters) < 50)
-        let drive = try await RouteEngine.shared.route(in: url, from: capital, to: encamp, by: .driving)
+        let drive = try await RouteEngine.shared.route(in: road, from: capital, to: encamp, by: .driving)
         #expect((6000 ... 7500).contains(drive.meters) && drive.seconds < 15 * 60)
-        let pass = try await RouteEngine.shared.route(in: url, from: encamp, to: point(42.5424, 1.7335), by: .driving)
+        let pass = try await RouteEngine.shared.route(in: road, from: encamp, to: point(42.5424, 1.7335), by: .driving)
         #expect((21000 ... 25000).contains(pass.meters))
         #expect(pass.steps.contains { $0.streets.contains("CG-2") })
         // The sum of the steps is the length of the route, also with the roundabouts.
@@ -46,25 +47,30 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
 
     /// An address in the setup could start a request for road tiles or for statistics.
     @Test func setupHasNoServer() throws {
-        let data = try JSONEncoder().encode(RouteEngine.setup(URL(filePath: "/a b/routes.tar")))
+        let data = try RouteEngine.setup(URL(filePath: "/a b/routes.tar"))
         let setup = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
         let files = try #require(setup["mjolnir"] as? [String: Any])
-        #expect(files["tile_extract"] as? String == "/a b/routes.tar" && files["tile_url"] == nil)
+        #expect(files["tile_extract"] as? String == "/a b/routes.tar" && files["tile_url"] == nil && files["tile_dir"] == nil)
+        #expect(files["max_cache_size"] as? Int == 64_000_000)
         #expect((setup["statsd"] as? [String: Any])?["host"] == nil)
         #expect(!String(decoding: data, as: UTF8.self).contains("http:") && !String(decoding: data, as: UTF8.self).contains("https:"))
     }
 
     @Test func eachFailureHasItsOwnReason() async throws {
-        let url = try file(tiles())
-        defer { try? FileManager.default.removeItem(at: url) }
+        let road = try file(tiles())
+        defer { try? FileManager.default.removeItem(at: road.url) }
         let mountain = point(42.592, 1.445)
-        await #expect(throws: RouteError.noRoute) { try await RouteEngine.shared.route(in: url, from: capital, to: mountain, by: .walking) }
-        await #expect(throws: RouteError.noRoad) { try await RouteEngine.shared.route(in: url, from: capital, to: mountain, by: .driving) }
-        await #expect(throws: RouteError.samePoint) { try await RouteEngine.shared.route(in: url, from: capital, to: capital, by: .walking) }
-        for data in [Data(), Data(count: 4096), Data("a".utf8)] {
-            let damaged = try file(data)
+        await #expect(throws: RouteError.noRoute) { try await RouteEngine.shared.route(in: road, from: capital, to: mountain, by: .walking) }
+        await #expect(throws: RouteError.noRoad) { try await RouteEngine.shared.route(in: road, from: capital, to: mountain, by: .driving) }
+        await #expect(throws: RouteError.samePoint) { try await RouteEngine.shared.route(in: road, from: capital, to: capital, by: .walking) }
+        // One changed byte in the middle of a tile. The library reads such a file without a check.
+        var changed = try tiles()
+        changed[changed.count / 2] ^= 0xFF
+        for data in [Data(), Data(count: 4096), changed] {
+            let copy = try file(data)
+            let damaged = RouteTiles(url: copy.url, size: road.size, sha256: road.sha256)
             await #expect(throws: RouteError.failed) { try await RouteEngine.shared.route(in: damaged, from: capital, to: escaldes, by: .walking) }
-            try FileManager.default.removeItem(at: damaged)
+            try FileManager.default.removeItem(at: damaged.url)
         }
         await RouteEngine.shared.close()
     }
@@ -74,7 +80,7 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         let settings = try #require(UserDefaults(suiteName: name))
         defer { settings.removePersistentDomain(forName: name) }
         let model = MapModel(settings: settings)
-        await model.open([try package(["routes.tar": tiles()])])
+        await model.open([try package(["routes.tar": tiles()], regions: ["AD"])])
         model.center = capital
         model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
         // The start does not move with the map.
@@ -93,6 +99,26 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         model.removeRoute()
         #expect(model.routeQuery == nil)
         await model.open([])
+        #expect(model.destination == nil)
+    }
+
+    /// The road tiles assume traffic on the right side.
+    @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), ([], false), (nil, false)] as [([String]?, Bool)])
+    func routesNeedTrafficOnTheRightSide(regions: [String]?, isRight: Bool) throws {
+        let area = try SavedArea(package(["routes.tar": Data("a".utf8)], regions: regions))
+        #expect((area.routes != nil) == isRight && area.routesRefused == !isRight)
+    }
+
+    @Test @MainActor func aLockRemovesOnlyAPrivateRoute() throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
+        model.forgetPrivateRoute()
+        #expect(model.destination != nil)
+        model.go(to: Destination(name: "Home", coordinate: escaldes, isPrivate: true))
+        model.forgetPrivateRoute()
         #expect(model.destination == nil)
     }
 

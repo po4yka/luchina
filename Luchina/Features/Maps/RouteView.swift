@@ -29,7 +29,8 @@ struct RouteLink: View {
                 Label(title, systemImage: "arrow.triangle.turn.up.right.diamond.fill")
             }
         } else {
-            Text(app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
+            Text(area.routesRefused ? app.text("The app gives no routes on this map. It supports only countries where traffic is on the right side.", table: "Maps")
+                : app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
         }
     }
 }
