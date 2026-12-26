@@ -49,13 +49,6 @@ struct EntryField: View {
     }
 }
 
-extension Binding where Value == Bool {
-    /// A system dialog is above the privacy cover. A dialog with private names closes while the app is not active.
-    func whileActive(_ phase: ScenePhase) -> Binding<Bool> {
-        Binding(get: { wrappedValue && phase == .active }, set: { if phase == .active { wrappedValue = $0 } })
-    }
-}
-
 /// Runs all audio work in order on one background queue, because the audio session can block its thread for many seconds.
 /// A stop always runs after the start before it.
 @globalActor actor SoundActor {
