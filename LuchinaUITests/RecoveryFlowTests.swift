@@ -24,7 +24,8 @@ final class RecoveryFlowTests: XCTestCase {
         if !(element.appears(timeout: 4) && element.isHittable) {
             for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
         }
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        // The list can still move after the last swipe.
+        XCTAssertTrue(element.becomesHittable(timeout: 3), "\(element)", file: file, line: line)
         element.tap()
     }
 
@@ -66,6 +67,74 @@ final class RecoveryFlowTests: XCTestCase {
         tap(any("share.selected"))
         XCTAssertTrue(any("share.confirm").appears())
         capture("confirm")
+    }
+
+    /// Locks the app and proves that the plan is closed.
+    private func lock(_ closed: XCUIElement...) {
+        app.sendToBackground()
+        app.activate()
+        XCTAssertTrue(app.tabBars.buttons.element(boundBy: 1).appears())
+        for element in closed { XCTAssertFalse(element.exists, "\(element)") }
+        capture("after-lock")
+    }
+
+    private var documentName: XCUIElement { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "Synthetic")).firstMatch }
+
+    private func openShareConfirmation() {
+        tap(any("family.documents"))
+        tap(any("documents.item"))
+        tap(any("document.share"))
+        tap(any("share.selected"))
+        XCTAssertTrue(any("share.confirm").appears())
+    }
+
+    func testLockClosesADocument() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        tap(any("documents.item"))
+        XCTAssertTrue(any("paper.page").appears())
+        lock(any("paper.page"), any("document.share"), documentName)
+        openFamily()
+        tap(any("family.documents"))
+        XCTAssertTrue(documentName.appears())
+    }
+
+    func testLockClosesTheShareSheet() {
+        launch()
+        openFamily()
+        tap(any("family.documents"))
+        addDocument("Synthetic policy")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        openShareConfirmation()
+        lock(any("share.confirm"), any("share.selected"), documentName)
+        openFamily()
+        openShareConfirmation()
+        any("share.confirm").tap()
+        let sheet = app.otherElements["ActivityListView"]
+        XCTAssertTrue(sheet.appears(timeout: 15), app.debugDescription)
+        capture("share-sheet")
+        lock(sheet, any("share.selected"), documentName)
+        openFamily()
+        tap(any("family.documents"))
+        XCTAssertTrue(documentName.appears())
+    }
+
+    func testLockRemovesUnsavedCardText() {
+        launch()
+        openCardEditor()
+        let entry = any("card.entry.allergies")
+        tap(entry)
+        entry.typeText("Synthetic allergy")
+        XCTAssertEqual(entry.value as? String, "Synthetic allergy")
+        app.sendToBackground()
+        app.activate()
+        XCTAssertTrue(entry.appears())
+        XCTAssertNotEqual(entry.value as? String, "Synthetic allergy")
+        XCTAssertFalse(any("card.off").exists)
+        closeSettings()
+        XCTAssertFalse(any("now.card").exists)
     }
 
     func testDocumentIsDeletedAfterAConfirmation() {

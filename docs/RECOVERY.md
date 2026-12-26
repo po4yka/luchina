@@ -17,7 +17,7 @@ Two separate things are necessary: the sealed copy, which only the helper has, a
 | The lost iPhone is in the hands of a finder | The plan needs the device authentication. The family removes the lost iPhone. The kept copy stays after this removal. | Before the removal, a person who can unlock the lost iPhone can read the plan and replace the kept copy with another one. |
 | Somebody finds the paper with the code | The code opens nothing without a copy. The helper gives a copy only to an iPhone that it trusts, after a confirmation. | A person who has the paper and also convinces the helper gets the plan. The helper must look at the person, not only at the iPhone. |
 | A wrong helper, or a copy of another person | The new iPhone shows the name, the helper and the date. The code does not open a copy of another owner. | None for the plan. The user must find the correct helper. |
-| A hostile iPhone sends a copy that nobody asked for | An iPhone keeps copies only for the iPhones that its user selected. It accepts a returned copy only while the recovery screen waits for it. The limits for size apply before the transfer. | A selected iPhone can use up to the size limit for one copy. |
+| A hostile iPhone sends a copy that nobody asked for | An iPhone keeps copies only for the iPhones that its user selected. The end of the trust also ends this selection. It accepts a returned copy only while the recovery screen waits for it. The limits for size apply before the transfer. | A selected iPhone can use up to the size limit for one copy. |
 | The copy is damaged or changed | The signed offer contains the size and the SHA-256 value. AES-GCM authenticates the plan and each document when the code opens the copy. A damaged transfer never replaces an earlier copy. | A copy that the owner's iPhone made incorrectly fails only at recovery. The app opens each copy once before it sends it. |
 | The copy is old | The date of the copy is inside the authenticated data. The new iPhone shows it before the plan is replaced. A helper refuses a copy that is older than the one it has. The new iPhone keeps one returned copy from each helper, so a wrong or old copy does not remove the correct one. | Changes after that date are lost. The app cannot know how many. |
 | The connection breaks | The new part continues at the last complete position while both apps stay open. A lock starts the transfer again. Nothing changes before the complete copy is checked. | A large copy over Bluetooth can take many minutes. |
@@ -51,6 +51,8 @@ The copy uses the live connection between trusted iPhones. Each control packet s
 3. The receiver checks the size and the SHA-256 value, saves the copy in one transaction and confirms it. Only this confirmation makes the sender show the copy as stored.
 
 The helper can also save the closed copy as a file, for example if the connection does not work. The restore screen of the new iPhone opens this file with the same code.
+
+If the helper deletes a copy that waits to go back, the transfer stops.
 
 An event queue is not used, because a copy can be larger than the complete plan.
 
@@ -86,7 +88,7 @@ A document with a renewal date is in the review list from 60 days before this da
 ### Exposure
 
 - The private folder is outside device backups and has complete file protection. The app puts nothing into Spotlight, writes no log about a document and covers the screens in the app switcher.
-- Sharing from the list starts with an empty selection, and sharing from an open document starts with that document. The user selects the documents and confirms a list. The app then writes the selected PDF files to its temporary folder for the share sheet. The files there are not encrypted. The app deletes them after the share sheet closes, when the plan locks and when the app starts. The recipient keeps a copy.
+- Sharing from the list starts with an empty selection, and sharing from an open document starts with that document. The user selects the documents and confirms a list. The app then writes the selected PDF files to its temporary folder for the share sheet. The files there are not encrypted. The app deletes them after the share sheet closes, when the plan locks and when the app starts. The confirmation shows the names of the documents, so it closes while the app is not active. The recipient keeps a copy.
 - The family exchange never sends documents. A recovery copy contains them only if the user turns this on.
 
 ## Backup files
@@ -108,7 +110,7 @@ The medical card is for a helper who does not know the user. It is off at first.
 - The app shows only the text that the user typed, with a label for each field. It adds no advice, no dose and no check of the content.
 - The app cannot show the card on the lock screen of the iPhone. The screen recommends the Medical ID of the Health app, which can do this.
 - The file has complete file protection and is outside device backups. It is not encrypted with the key of the plan. It is not in backup files or recovery copies.
-- To turn off the card deletes the file. The app keeps no copy.
+- To turn off the card deletes the file. The app keeps no copy. If the app cannot read the file, the editor says that the card is damaged and lets the user delete it.
 
 ## Open checks
 

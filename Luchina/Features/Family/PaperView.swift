@@ -141,6 +141,7 @@ private struct PaperPreview: View {
             // The tab bar covers the bottom toolbar.
             .toolbarVisibility(.hidden, for: .tabBar)
             .alert(app.text("Printing is not available.", table: "Family"), isPresented: $failed) { Button(app.text("OK")) {} }
+            .onDisappear { removeSharedFiles() }
     }
 
     private func printPaper() {

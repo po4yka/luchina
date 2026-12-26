@@ -324,7 +324,7 @@ struct ShareDocumentsView: View {
                 Section {
                     Button(app.text("Share selected — \(chosen.count)", table: "Documents"), systemImage: "square.and.arrow.up") { confirming = true }
                         .disabled(chosen.isEmpty).accessibilityIdentifier("share.selected")
-                        .confirmationDialog(app.text("Share these documents?", table: "Documents"), isPresented: $confirming, titleVisibility: .visible) {
+                        .confirmationDialog(app.text("Share these documents?", table: "Documents"), isPresented: $confirming.whileActive(phase), titleVisibility: .visible) {
                             Button(app.text("Share", table: "Family")) { share(chosen) }.accessibilityIdentifier("share.confirm")
                         } message: {
                             Text(chosen.map(\.name).joined(separator: "\n"))

@@ -4,6 +4,7 @@ import ImageIO
 @testable import Luchina
 import PDFKit
 import SwiftData
+import SwiftUI
 import Testing
 import UIKit
 
@@ -380,6 +381,64 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         #expect(a.copies.states.isEmpty)
     }
 
+    /// Each iPhone calls the other one, so two connections offer the same copy. The one that ends can be the one that carries it.
+    @Test(arguments: [true, false]) func `two connections to one iPhone carry one copy`(_ endsFirst: Bool) async throws {
+        let family = try await Family()
+        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 15000) })
+        let (left, right) = (TestCarrier(), TestCarrier())
+        left.other = right
+        right.other = left
+        let (a, b) = (Nearby(session: family.ann) { [left] }, Nearby(session: family.ben) { [right] })
+        defer { a.stop(); b.stop() }
+        try await a.copies.prepare(for: family.benDevice, documents: true, app: english)
+        a.start()
+        b.start()
+        let end = ContinuousClock.now + .seconds(40)
+        while b.copies.arriving[family.annDevice] ?? 0 == 0, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(left.links.count == 2 && right.links.count == 2 && family.kept == nil)
+        (endsFirst ? left : right).links.forEach { $0.close() }
+        while a.copies.states[family.benDevice] != .stored, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(20)) }
+        #expect(a.copies.states[family.benDevice] == .stored && b.copies.arriving.isEmpty)
+        // The other connection finished the copy without a new call.
+        #expect(left.links.count == 2 && right.links.count == 2)
+        #expect(family.ben.household?.recovery?.kept.count == 1 && family.ben.household?.files.count == 1)
+        #expect(try PlanBackup.open(family.ben.file(#require(family.kept).id), code: family.code.text).plan.windowNote == family.ann.household?.windowNote)
+    }
+
+    @Test func `a new trust needs a new decision to keep copies`() async throws {
+        let family = try await Family()
+        let device = family.annDevice
+        #expect(family.ben.update { $0.removePeer(device) })
+        #expect(family.ben.household?.recovery?.accepts.isEmpty == true)
+        #expect(family.ben.update { plan in
+            plan.exchange?.peers[0].removed = nil
+            plan.exchange?.peers[0].trusted = start.addingTimeInterval(60)
+        })
+        try await family.send()
+        #expect(family.sender.states[family.benDevice] == .refused(.notWanted) && family.kept == nil)
+    }
+
+    @Test(arguments: [0, 2]) func `a deleted copy does not go back`(_ packets: Int) async throws {
+        let family = try await Family()
+        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 20000) })
+        try await family.send()
+        let (new, exchange) = try await family.newIPhone()
+        exchange.waitsForMine = true
+        let device = new.household!.thisDevice
+        let copy = try #require(family.kept)
+        try family.helper.giveBack(copy, to: device)
+        let offer = try #require(family.helper.offer(for: device)?.packet)
+        var request = try #require(try exchange.answer(offer, from: family.benDevice, at: start))
+        if packets > 0 {
+            let part = try #require(try family.helper.answer(request, from: device, at: start))
+            request = try #require(try exchange.answer(part, from: family.benDevice, at: start))
+        }
+        #expect(family.ben.update { $0.changeRecovery { $0.kept = [] } })
+        #expect(try family.helper.answer(request, from: device, at: start) == nil)
+        #expect(family.helper.offer(for: device) == nil && family.helper.states.isEmpty && family.helper.returning.isEmpty)
+        #expect(new.household?.recovery?.kept.isEmpty != false)
+    }
+
     @Test func `the code on paper is easy to enter and strict`() throws {
         let code = RecoveryCode(at: start)
         #expect(code.text.count == 39 && code.text != RecoveryCode().text)
@@ -486,6 +545,20 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path()).isEmpty)
     }
 
+    @Test func `a dialog with names closes while the app is not active and comes back`() {
+        var asks = true
+        let value = Binding(get: { asks }, set: { asks = $0 })
+        #expect(value.whileActive(.active).wrappedValue)
+        for phase in [ScenePhase.inactive, .background] {
+            #expect(!value.whileActive(phase).wrappedValue)
+            // The system closes the dialog. This is not an answer of the user.
+            value.whileActive(phase).wrappedValue = false
+            #expect(asks)
+        }
+        value.whileActive(.active).wrappedValue = false
+        #expect(!asks)
+    }
+
     @Test func `a renewal date gives a reminder before and on the day`() throws {
         let zone = try #require(TimeZone(identifier: "UTC"))
         var plan = Household()
@@ -587,6 +660,25 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         #expect(store.card == nil && store.damaged && (try? Data(contentsOf: file)) == Data("text".utf8))
         try store.delete()
         #expect(!store.damaged)
+    }
+
+    @Test func `an unreadable card is not shown as off and can be deleted`() throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = MedicalCardStore(folder: folder)
+        var card = MedicalCard()
+        card[.blood] = "Synthetic"
+        try store.save(card)
+        let file = folder.appending(path: "Card.json").path()
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: file)
+        store.load()
+        #expect(store.card == nil && store.damaged)
+        // The next start of the app can read it again.
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file)
+        store.load()
+        #expect(store.card == card && !store.damaged)
+        try store.delete()
+        #expect(!FileManager.default.fileExists(atPath: folder.path()))
     }
 
     @Test func `the text has a limit`() {

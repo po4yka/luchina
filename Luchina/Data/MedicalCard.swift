@@ -49,8 +49,8 @@ final class MedicalCardStore {
             damaged = false
         } catch {
             card = nil
-            // The file of a locked iPhone is only not readable now.
-            damaged = error is DecodingError
+            // Text that is still on this iPhone must not look like a card that is off.
+            damaged = FileManager.default.fileExists(atPath: file.path(percentEncoded: false))
         }
     }
 

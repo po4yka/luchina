@@ -96,14 +96,24 @@ final class CopyExchange {
     /// The first packet for each new connection.
     func offer(for peer: UUID) -> (copy: UUID, packet: Data)? {
         guard let item = outgoing[peer], let exchange = session.household?.exchange else { return nil }
-        guard let known = exchange.peer(peer), known.removed == nil, known.trusted == item.trusted else {
-            outgoing[peer] = nil
-            states[peer] = nil
-            returning[peer] = nil
+        guard let known = exchange.peer(peer), known.removed == nil, known.trusted == item.trusted, !isDeleted(item) else {
+            forget(peer)
             return nil
         }
         guard let packet = try? CopyPacket.write(.offer(item.offer), to: peer, exchange) else { return nil }
         return (item.offer.copy, packet)
+    }
+
+    /// The user deleted the kept copy after the decision to give it back.
+    private func isDeleted(_ item: Outgoing) -> Bool {
+        guard let kept = item.kept else { return false }
+        return session.household?.recovery?.kept.contains { $0.id == kept } != true
+    }
+
+    private func forget(_ peer: UUID) {
+        outgoing[peer] = nil
+        states[peer] = nil
+        returning[peer] = nil
     }
 
     // MARK: Receiving
@@ -145,6 +155,10 @@ final class CopyExchange {
             return try write(save(item, from: id, at: date) ? .stored(copy: copy) : .refused(copy: copy, .notSaved))
         case let .message(.need(copy, from)):
             guard let item = outgoing[id], item.offer.copy == copy, (0 ..< item.offer.size).contains(from) else { return nil }
+            guard !isDeleted(item) else {
+                forget(id)
+                return nil
+            }
             states[id] = .moving(Double(from) / Double(item.offer.size))
             return CopyPacket.writePart(copy, from: from, of: item.file)
         case let .message(.stored(copy)):
