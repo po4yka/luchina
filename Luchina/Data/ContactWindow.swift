@@ -2,6 +2,9 @@ import Foundation
 
 /// The agreed clock time belongs to one named zone. Every phone derives the same instant from it.
 struct ContactWindow: Identifiable, Codable, Equatable {
+    /// A report this many minutes before the start also counts. A larger value would hide a missed contact for longer.
+    static let earlyMinutes = 15
+
     var id = UUID()
     var name = ""
     var hour = 20
@@ -154,7 +157,8 @@ extension Household {
 
     private func missedTime(_ member: UUID, in window: ContactWindow, at date: Date) -> DateInterval? {
         // After a restore, this iPhone does not know the reports that came after the backup.
-        let known = [history.filter { $0.member == member && $0.kind.isContact }.map(\.time).max(), restoredDate].compactMap(\.self).max()
+        let contact = history.filter { $0.member == member && $0.kind.isContact }.map(\.time).max()
+        let known = [contact?.addingTimeInterval(Double(ContactWindow.earlyMinutes * 60)), restoredDate].compactMap(\.self).max()
         if let earlier = window.missed[member], earlier.end <= date, known.map({ $0 < earlier.start }) ?? true { return earlier }
         guard expects(member, in: window) else { return nil }
         let since = [window.agreed, window.joined[member], known].compactMap(\.self).max() ?? window.agreed

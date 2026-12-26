@@ -78,6 +78,11 @@ class GuideTests(unittest.TestCase):
         self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
         self.reject("different values", lambda guide: guide["steps"][0]["text"].update(ru="Охлаждайте."))
         self.reject("unused values", lambda guide: guide["steps"].pop())
+        salt = {"amount": 0.5, "unit": "teaspoon", "source": "who", "quote": "half a teaspoon of salt"}
+        guide = {"id": "salt", "sources": {"who": {}}}
+        verifier["check_value"](guide, "salt", salt)
+        with self.assertRaisesRegex(ValueError, "not in the quote"):
+            verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
 
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))

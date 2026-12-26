@@ -1,0 +1,31 @@
+{
+  "content": "973ea343e6a0a4a1",
+  "backTranslation": {
+    "vendor": "Anthropic",
+    "model": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "findings": [
+      {
+        "phrase": "write",
+        "text": "(low) no object, sounds like the order 'write'; better: Escreva isso, por favor.",
+        "resolution": "Changed to: Por favor, escreva isso."
+      },
+      {
+        "phrase": "thanks",
+        "text": "(low) masculine form only, a woman says 'Obrigada'; better: Obrigado / Obrigada (by speaker).",
+        "resolution": "Kept. A woman says Obrigada. The app cannot know the speaker, and the meaning is clear."
+      },
+      {
+        "phrase": "son",
+        "text": "(medium) 'son or daughter' sounds as if the speaker does not know which; unnatural; better: O meu filho desapareceu. / A minha filha desapareceu.",
+        "resolution": "Replaced by one phrase for a son and one for a daughter."
+      },
+      {
+        "phrase": "daughter",
+        "text": "(medium) 'son or daughter' sounds as if the speaker does not know which; unnatural; better: O meu filho desapareceu. / A minha filha desapareceu.",
+        "resolution": "Replaced by one phrase for a son and one for a daughter."
+      }
+    ]
+  },
+  "review": null
+}

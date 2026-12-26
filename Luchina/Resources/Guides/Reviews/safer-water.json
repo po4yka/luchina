@@ -1,5 +1,5 @@
 {
-  "content": "3543765253bdbe4d",
+  "content": "55b2ab68445490f4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -211,11 +211,171 @@
       "findings": []
     },
     {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "0efc9ee524f8dab3",
+      "findings": [
+        {
+          "text": "Step 7, both, high: One source says that people who are pregnant, have thyroid problems or are hypersensitive to iodine must avoid water treated with iodine. The card only says that it may not be safe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: \"For a long time\" replaces the limit of a few weeks.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, medium: Baby formula and ice are missing from the uses.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, medium: No warning about water from radiators and heating boilers.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not say that bleach is weaker than boiling against some parasites.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 4 and 7, both, medium: The text does not say that the tablets disinfect.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, medium: No quantity in millilitres and no larger volumes.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say to follow the label first.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 3 and 6, both, low: The words \"at least\" are missing for 3 minutes and 30 minutes.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: The preference for flowing water reads as a rule. The Russian words for floating material are too narrow.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: No advice to contact the health department.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 3, both, low: The sources give different altitudes.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        },
+        {
+          "text": "Step 3, both, low: No sanitized container and no storage advice for disinfected water.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 4, both, low: The advice to ask a doctor can delay the treatment of water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: \"Double\" can be read as an additional quantity.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "7306e13b5c20e459",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: Hand washing and the preparation of food are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 3 and 6, both, low: No tight cover, and no storage advice for disinfected water.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: Unclear subject in English and unclear storage time in Russian.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 4, both, low: The advice to ask a doctor can stop a reader in an emergency.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: No quantity in millilitres.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "609b171fd3a2d97c",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: The card does not say that some tablets do not kill all parasites.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, medium: Wrong wording for the storage time of bleach.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 5, both, low: The fixed quantity can conflict with the label.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 4 and 5, both, low: The advice to ask a doctor, and no quantity in millilitres.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 3, both, low: The containers are not called sanitized.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Steps 1 and 8, ru, low: Unclear or colloquial wording.",
+          "resolution": "Corrected in the text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "55b2ab68445490f4",
+      "findings": [
+        {
+          "text": "Step 4, both, low: The advice to ask a doctor can stop a reader in an emergency.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: No quantity in millilitres.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Scope, both, low: No advice to follow the health department.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 4, en, low: \"It\" can be read as the label.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, ru, low: The words for flowing water can mean tap water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-26",
-      "content": "ce8ff634f1d9f9f9",
+      "content": "55b2ab68445490f4",
       "findings": [
         {
           "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",

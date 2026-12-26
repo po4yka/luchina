@@ -419,6 +419,46 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         #expect(try plan.missedContact(ben.id, at: date("2027-01-02T20:00:00Z")) == nil)
         #expect(try plan.missedContact(ben.id, at: date("2027-01-02T20:30:00Z")) != nil)
     }
+
+    @Test(arguments: [("19:44:59", true), ("19:45:00", false), ("19:55:00", false), ("20:10:00", false)])
+    func `a report shortly before a contact time counts`(time: String, isMissed: Bool) throws {
+        var plan = Household()
+        let ben = Member(name: "Ben")
+        plan.save(ben)
+        plan.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T12:00:00Z"))]
+        plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T\(time)Z"), member: ben.id)]
+        #expect(try (plan.missedContact(ben.id, at: date("2027-01-01T20:30:00Z")) != nil) == isMissed)
+        // The next day needs a new report.
+        #expect(try plan.missedContact(ben.id, at: date("2027-01-02T20:30:00Z")) != nil)
+    }
+
+    @Test func `an early report counts only for a contact time that is near`() throws {
+        var plan = Household()
+        let ben = Member(name: "Ben")
+        plan.save(ben)
+        let agreed = try date("2027-01-01T12:00:00Z")
+        plan.windows = [ContactWindow(hour: 20, zone: "GMT", agreed: agreed), ContactWindow(hour: 20, minute: 20, zone: "GMT", agreed: agreed)]
+        // This report is in the first contact time, but 20 minutes before the second.
+        plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T20:00:00Z"), member: ben.id)]
+        #expect(try plan.missedContact(ben.id, at: date("2027-01-01T20:50:00Z"))?.window.minute == 20)
+        plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-01-01T20:05:00Z"), member: ben.id)]
+        #expect(try plan.missedContact(ben.id, at: date("2027-01-01T20:50:00Z")) == nil)
+        // In Berlin the clock skips 02:30 on this day. The contact time starts at 03:00, which is 01:00 GMT.
+        plan.windows = try [ContactWindow(hour: 2, minute: 30, zone: "Europe/Berlin", agreed: date("2027-03-27T12:00:00Z"))]
+        for (time, isMissed) in [("00:44:00", true), ("00:46:00", false)] {
+            plan.history = try [CheckIn(kind: .safe, place: "", created: date("2027-03-28T\(time)Z"), member: ben.id)]
+            #expect(try (plan.missedContact(ben.id, at: date("2027-03-28T02:00:00Z")) != nil) == isMissed)
+        }
+    }
+
+    @Test func `a restore is not an early report`() throws {
+        var plan = Household()
+        let ben = Member(name: "Ben")
+        plan.save(ben)
+        plan.windows = try [ContactWindow(hour: 20, zone: "GMT", agreed: date("2027-01-01T12:00:00Z"))]
+        plan.restoredDate = try date("2027-01-01T19:55:00Z")
+        #expect(try plan.missedContact(ben.id, at: date("2027-01-01T20:30:00Z")) != nil)
+    }
 }
 
 @Suite struct FamilyStateTests {
@@ -483,7 +523,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         moved.groups = [FamilyGroup(name: "Me", members: [plan.members[0].id])]
         moved.windows[0].group = moved.groups[0].id
         moved.updateExpectations(from: plan, at: now)
-        try moved.history.append(report(.safe, "2027-01-01T19:55:00Z", ben.id))
+        try moved.history.append(report(.safe, "2027-01-01T19:40:00Z", ben.id))
         #expect(moved.missedContact(ben.id, at: now)?.time == missed.time && moved.state(of: ben.id, at: now).kind == .unknown)
         // It is not lost while the owner of this iPhone is unknown.
         var unknown = old
