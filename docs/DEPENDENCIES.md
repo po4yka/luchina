@@ -1,8 +1,8 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. Version 0.6 adds snow and ur. No other library from this page is in the app. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. Version 0.6 adds snow and ur. CoreKiwix is in the app since the [offline library](BOOKS.md). MapLibre Native and valhalla-mobile are in the app since the [offline map](MAPS.md). No other library from this page is in the app. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
 
-After a change of the Rust libraries, run `./scripts/collect-licenses.py`. It writes the license texts of all linked libraries to `Luchina/Resources/Licenses.txt`. The app shows them in Settings.
+After a change of the libraries, run `./scripts/collect-licenses.py`. It writes the license texts of the Rust libraries and of [scripts/licenses](../scripts/licenses) to `Luchina/Resources/Licenses.txt`. The app shows them in Settings.
 
 ## Selected libraries
 
@@ -11,7 +11,7 @@ After a change of the Rust libraries, run `./scripts/collect-licenses.py`. It wr
 | Map display | [MapLibre Native](https://github.com/maplibre/maplibre-native) 7.1.0 | BSD-2-Clause | LUC-067, 068 | Opens a local PMTiles file. Its own offline packs do not work with PMTiles, so LUC-066 must manage the files. |
 | Map style and data | [Protomaps basemaps](https://github.com/protomaps/basemaps), [PMTiles](https://github.com/protomaps/PMTiles) | Code BSD-3-Clause, OpenStreetMap data ODbL | LUC-067, 068 | Cut country and city packages on a Mac. Show the OpenStreetMap attribution. |
 | Routes | [valhalla-mobile](https://github.com/Rallista/valhalla-mobile) 0.6.6 | MIT, Valhalla MIT | LUC-069 | Calculates walking and driving routes from local tiles. The version is below 1.0, so expect interface changes. |
-| Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the Kiwix catalog files and the search index inside them. Requires the [project license](#project-license) to be GPL-3.0-or-later. |
+| Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the book files of Kiwix and the search index inside them. The app does not read the [Kiwix catalog](BOOKS.md#books-and-packages). Requires the [project license](#project-license) to be GPL-3.0-or-later. |
 | Books in EPUB format | [Readium](https://github.com/readium/swift-toolkit) 3.11.1 | BSD-3-Clause | LUC-073 | Add it only if the catalog contains EPUB books. |
 | Search in guides and places | [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 | MIT | LUC-068, 075 | Runs in the Rust core. See the [language gaps](#language-gaps). |
 | Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
@@ -74,7 +74,7 @@ The [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) 2.0 library 
 
 The project uses GPL-3.0-or-later with an [additional permission for App Store distribution](../README.md#license). It replaced MIT on 25 December 2026. All selected libraries can be combined with GPL-3.0.
 
-- **Reason** — CoreKiwix is the only selected library that needs this license. It gives access to the Kiwix catalog and its search without a separate server or index.
+- **Reason** — CoreKiwix is the only selected library that needs this license. It reads the book files of Kiwix and searches them without a separate server or index.
 - **Effect** — Anyone who receives the app can get its source code, change it and distribute it under the same license. A closed version with these libraries is not possible. Selling the app is allowed.
 - **Earlier versions** — Published revisions remain available under MIT.
 - **Other authors** — Imported skills and libraries keep their own licenses. The additional permission covers only Luchina code.

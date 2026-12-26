@@ -45,6 +45,7 @@ final class PackageServer: Sendable {
         var files: [String: Data] = [:]
         var holds: [String: Int] = [:]
         var requests: [Request] = []
+        var connections = 0
         var sent: Set<String> = []
         var catalog: [String: [String: String]] = [:]
     }
@@ -61,6 +62,7 @@ final class PackageServer: Sendable {
         listener.stateUpdateHandler = { if $0 == .ready { ready.signal() } }
         listener.newConnectionHandler = { [weak self] connection in
             guard let self else { return }
+            state.withLock { $0.connections += 1 }
             connection.start(queue: queue)
             receive(connection, Data())
         }
@@ -74,6 +76,8 @@ final class PackageServer: Sendable {
 
     var address: String { "http://127.0.0.1:\(listener.port?.rawValue ?? 0)" }
     var requests: [Request] { state.withLock { $0.requests } }
+    /// Also counts a connection without a request.
+    var connections: Int { state.withLock { $0.connections } }
     /// Files that the server sent to the last byte.
     var sent: Set<String> { state.withLock { $0.sent } }
 

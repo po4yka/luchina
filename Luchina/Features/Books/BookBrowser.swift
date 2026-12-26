@@ -1,0 +1,212 @@
+import Network
+import SwiftUI
+import WebKit
+
+/// Gives the pages of a book to the web view. The headers permit only content from the same book and no scripts.
+@MainActor final class BookPages: NSObject, WKURLSchemeHandler {
+    static let scheme = "book"
+    static let policy = "default-src 'none'; img-src book: data:; media-src book: data:; font-src book: data:; style-src book: 'unsafe-inline'; form-action 'none'; base-uri 'none'"
+
+    private let load: @Sendable (String) async -> BookPage?
+    private var active: Set<ObjectIdentifier> = []
+
+    init(load: @escaping @Sendable (String) async -> BookPage?) { self.load = load }
+
+    static func url(_ path: String) -> URL? {
+        var parts = URLComponents()
+        (parts.scheme, parts.host, parts.path) = (scheme, "page", "/" + path)
+        return parts.url
+    }
+
+    static func path(_ url: URL) -> String { String(url.path(percentEncoded: false).dropFirst()) }
+
+    func webView(_: WKWebView, start task: any WKURLSchemeTask) {
+        let id = ObjectIdentifier(task)
+        active.insert(id)
+        Task {
+            let page: BookPage? = if let url = task.request.url { await load(Self.path(url)) } else { nil }
+            // The web view raises an exception if a stopped task gets an answer.
+            guard active.remove(id) != nil else { return }
+            guard let page, let url = task.request.url, let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: [
+                "Content-Type": page.type.hasPrefix("text/") && !page.type.contains("charset") ? page.type + "; charset=utf-8" : page.type,
+                "Content-Length": String(page.data.count),
+                "Content-Security-Policy": Self.policy,
+                "X-Content-Type-Options": "nosniff",
+                "X-DNS-Prefetch-Control": "off",
+                "Referrer-Policy": "no-referrer",
+            ]) else { return task.didFailWithError(URLError(.fileDoesNotExist)) }
+            task.didReceive(response)
+            task.didReceive(page.data)
+            task.didFinish()
+        }
+    }
+
+    func webView(_: WKWebView, stop task: any WKURLSchemeTask) { active.remove(ObjectIdentifier(task)) }
+}
+
+private final class OutsideLinks: NSObject, WKScriptMessageHandler {
+    private let show: (URL) -> Void
+    init(show: @escaping (URL) -> Void) { self.show = show }
+    func userContentController(_: WKUserContentController, didReceive message: WKScriptMessage) {
+        if let text = message.body as? String, let url = URL(string: text) { show(url) }
+    }
+}
+
+/// Shows untrusted pages without a network, scripts or saved data.
+@MainActor @Observable final class BookBrowser: NSObject, WKNavigationDelegate {
+    private(set) var canGoBack = false
+    private(set) var canGoForward = false
+    var pageFailed = false
+    /// An address outside the book that the user selected. The app does not open it.
+    var external: URL?
+
+    /// WebKit connects to a site for `preconnect` before it asks the navigation delegate, and it does not use the proxy.
+    private static let rules = Task { @MainActor in
+        try await WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "books", encodedContentRuleList: #"[{"trigger":{"url-filter":"^https?:"},"action":{"type":"block"}},{"trigger":{"url-filter":"^wss?:"},"action":{"type":"block"}}]"#)
+    }
+
+    /// WebKit also connects to the site of a link when the user taps it, before it asks the navigation delegate. A closed shadow tree hides its links, so the script cancels each tap and then does only what is permitted.
+    /// A long press on a link would start to drag its address.
+    private static let links = """
+    addEventListener('dragstart', event => event.preventDefault(), true)
+    addEventListener('click', event => {
+        event.preventDefault()
+        const item = event.composedPath().find(node => ['a', 'area', 'summary'].includes(node.localName))
+        if (item?.localName == 'summary') {
+            if (item.parentNode?.localName == 'details') item.parentNode.open = !item.parentNode.open
+            return
+        }
+        const address = item?.href?.baseVal ?? item?.href
+        if (!address) return
+        const url = new URL(address, document.baseURI).href
+        if (url.startsWith('book:')) location.href = url
+        else webkit.messageHandlers.outside.postMessage(url)
+    }, true)
+    """
+
+    private static let types: Set = ["text/html", "application/xhtml+xml", "text/plain", "application/pdf"]
+
+    @ObservationIgnored let view: WKWebView
+    var page: String? { view.url.map(BookPages.path) }
+    @ObservationIgnored private var isBlocked = false
+    @ObservationIgnored private let resolve: @Sendable (String) async -> String?
+    @ObservationIgnored private var observers: [NSKeyValueObservation] = []
+    @ObservationIgnored private var decision = 0
+    @ObservationIgnored private var redirected = false
+    @ObservationIgnored private var restarted = false
+
+    init(resolve: @escaping @Sendable (String) async -> String?, load: @escaping @Sendable (String) async -> BookPage?) {
+        self.resolve = resolve
+        let setup = WKWebViewConfiguration()
+        // Nothing about the reading stays on the disk.
+        setup.websiteDataStore = .nonPersistent()
+        // One more barrier: a request that the page policy does not cover goes to a closed port of this iPhone.
+        setup.websiteDataStore.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: 9))]
+        setup.defaultWebpagePreferences.allowsContentJavaScript = false
+        // This check can ask a server about an address.
+        setup.preferences.isFraudulentWebsiteWarningEnabled = false
+        setup.mediaTypesRequiringUserActionForPlayback = .all
+        setup.setURLSchemeHandler(BookPages(load: load), forURLScheme: BookPages.scheme)
+        view = WKWebView(frame: .zero, configuration: setup)
+        super.init()
+        // A preview of a link would open the address.
+        view.allowsLinkPreview = false
+        view.navigationDelegate = self
+        view.configuration.userContentController.add(OutsideLinks { [weak self] in self?.external = $0 }, contentWorld: .defaultClient, name: "outside")
+        setTextSize(100)
+        view.accessibilityIdentifier = "book.page"
+        // A link to a section of the same page calls no navigation delegate. WebKit changes these values on the main thread.
+        observers = [\.canGoBack, \WKWebView.canGoForward].map { value in
+            view.observe(value) { [weak self] _, _ in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    (self.canGoBack, self.canGoForward) = (self.view.canGoBack, self.view.canGoForward)
+                }
+            }
+        }
+    }
+
+    func open(_ path: String) {
+        guard let url = BookPages.url(path) else { return }
+        if isBlocked { view.load(URLRequest(url: url)); return }
+        Task {
+            guard let rules = try? await Self.rules.value else { pageFailed = true; return }
+            view.configuration.userContentController.add(rules)
+            isBlocked = true
+            view.load(URLRequest(url: url))
+        }
+    }
+
+    /// The scripts of the app run even though the scripts of a page do not. `-webkit-text-size-adjust` is not suitable, because it increases text in `em` and `rem` units again at each level. A page without a viewport has the width of a desktop.
+    func setTextSize(_ percent: Int) {
+        let script = """
+        if (!document.querySelector('meta[name=viewport]')) {
+            const viewport = document.createElement('meta')
+            viewport.name = 'viewport'
+            viewport.content = 'width=device-width'
+            document.head?.append(viewport)
+        }
+        if (document.body) document.body.style.zoom = '\(percent)%'
+        """
+        let content = view.configuration.userContentController
+        content.removeAllUserScripts()
+        content.addUserScript(WKUserScript(source: Self.links, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
+        content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
+        view.evaluateJavaScript(script, in: nil, in: .defaultClient)
+    }
+
+    func webView(_: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
+        guard let url = action.request.url else { return .cancel }
+        guard url.scheme == BookPages.scheme else { return .cancel }
+        guard action.targetFrame?.isMainFrame ?? true else { return .cancel }
+        decision += 1
+        let (current, isRedirect) = (decision, redirected)
+        redirected = false
+        let found = await resolve(BookPages.path(url))
+        // The user selected another page during the wait.
+        guard current == decision else { return .cancel }
+        // A damaged book can send a redirect to itself.
+        guard let path = found, !isRedirect || path == BookPages.path(url) else {
+            pageFailed = true
+            return .cancel
+        }
+        if path == BookPages.path(url), action.targetFrame != nil { return .allow }
+        // The relative links of a page need its own address and not the address of the redirect.
+        var target = BookPages.url(path).flatMap { URLComponents(url: $0, resolvingAgainstBaseURL: false) }
+        target?.percentEncodedFragment = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedFragment
+        if let target = target?.url {
+            redirected = true
+            view.load(URLRequest(url: target))
+        }
+        return .cancel
+    }
+
+    func webView(_: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
+        // The web view can also convert Office files and web archives. A book does not need them.
+        let type = response.response.mimeType ?? ""
+        if response.canShowMIMEType, type.hasPrefix("image/") || Self.types.contains(type) { return .allow }
+        pageFailed = true
+        return .cancel
+    }
+
+    func webView(_: WKWebView, didFailProvisionalNavigation _: WKNavigation?, withError error: any Error) { fail(error) }
+    func webView(_: WKWebView, didFail _: WKNavigation?, withError error: any Error) { fail(error) }
+
+    /// The system can end the process of the page to get memory. A page that ends it again is not usable.
+    func webViewWebContentProcessDidTerminate(_ view: WKWebView) {
+        if restarted { pageFailed = true } else { view.reload() }
+        restarted = true
+    }
+
+    private func fail(_ error: any Error) {
+        // A newer page or `decidePolicyFor` stops an earlier one. Only the handler of the book reports a missing page.
+        if (error as? URLError)?.code == .fileDoesNotExist { pageFailed = true }
+    }
+}
+
+struct BookPageView: UIViewRepresentable {
+    let browser: BookBrowser
+
+    func makeUIView(context _: Context) -> WKWebView { browser.view }
+    func updateUIView(_: WKWebView, context _: Context) {}
+}
