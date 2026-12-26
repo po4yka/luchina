@@ -1,0 +1,195 @@
+{
+  "format": 1,
+  "id": "power-line-down",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bolt.trianglebadge.exclamationmark.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "line": {
+      "title": "Motor vehicle accidents involving power lines",
+      "publisher": "BC Hydro",
+      "url": "https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html",
+      "region": "CA",
+      "published": "2026-11-18",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "shuffle": {
+      "title": "National Electrical Safety Month: Downed Power Lines",
+      "publisher": "Seattle City Light",
+      "url": "https://powerlines.seattle.gov/2018/05/08/national-electrical-safety-month-downed-power-lines/",
+      "region": "US",
+      "published": "2018-05-08",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "line": {
+      "amount": 10,
+      "unit": "metre",
+      "source": "line",
+      "quote": "stay back 10 metres (33 feet)"
+    },
+    "line-feet": {
+      "amount": 33,
+      "unit": "foot",
+      "source": "line",
+      "quote": "stay back 10 metres (33 feet)"
+    }
+  },
+  "title": {
+    "en": "Fallen power line",
+    "ru": "Упала линия электропередачи"
+  },
+  "scope": {
+    "en": "For a wire on the ground, on a car or hanging low. For a person who got a shock, use the card “Electric shock”.",
+    "ru": "Когда провод лежит на земле, на машине или низко висит. Если человека ударило током, действуйте по карточке «Удар током»."
+  },
+  "terms": {
+    "en": "power line fallen wire cable car storm electricity pole down",
+    "ru": "упал провод линия электропередачи лэп оборвался кабель столб машина ураган ток"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay at least {line} metres ({line-feet} feet) away. The line can be live even without sparks or noise.",
+        "ru": "Держитесь не ближе {line} метров ({line-feet} футов) от провода. Он может быть под напряжением, даже если не искрит и не гудит."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are on foot and already nearer than that, do not walk or run. Shuffle away from the line with very small steps. Keep your feet together and on the ground until you are at least {line} metres away.",
+        "ru": "Если вы стоите ближе, не идите обычным шагом и не бегите. Уходите от провода очень мелкими шагами. Не отрывайте ступни от земли и друг от друга, пока не отойдёте не меньше чем на {line} метров."
+      },
+      "support": [
+        {
+          "source": "shuffle",
+          "passage": "National Electrical Safety Month: Downed Power Lines"
+        },
+        {
+          "source": "line",
+          "passage": "If your vehicle contacts a power pole"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not touch the line or a vehicle that it touches. Do not walk or drive into water where the line lies.",
+        "ru": "Не прикасайтесь к проводу и к машине, которой он касается. Не заходите и не заезжайте в воду, если в ней лежит провод."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number and the electricity company. Keep other people away. Tell people in a car that touches the line to stay inside. If the car burns, do not try to put out the fire.",
+        "ru": "Звоните в экстренную службу и в электросетевую компанию. Не подпускайте других людей. Скажите тем, кто в машине под проводом, чтобы не выходили. Если машина горит, не пытайтесь её тушить."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "line",
+          "passage": "If you witness a vehicle contact a power pole"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone got a shock, do not go to them until the electricity company says that the place is safe. The current can go through them into you.",
+        "ru": "Если человека ударило током, не подходите к нему, пока электросетевая компания не скажет, что место безопасно. Ток может пройти через него в вас."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "Electricity can energize vehicles and objects in car accidents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the line is on your car, stay inside. If you can drive away safely, go at least {line} metres from the line, then stop and call.",
+        "ru": "Если провод упал на вашу машину, оставайтесь внутри. Если можно безопасно отъехать, отъезжайте не меньше чем на {line} метров от провода, потом остановитесь и звоните."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "If your vehicle contacts a power pole"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot drive away, call the emergency number and stay in the car until help arrives. Warn people not to touch the car.",
+        "ru": "Если отъехать нельзя, звоните в экстренную службу и ждите помощи в машине. Предупредите людей, чтобы не трогали машину."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "If your vehicle contacts a power pole"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get out only if you must, for example because of a fire. Never touch the car and the ground at the same time. Take off loose clothes. Open the door, hold your arms close to your body, jump away from the car and land with your feet together.",
+        "ru": "Выходите, только если иначе нельзя, например при пожаре. Никогда не касайтесь машины и земли одновременно. Снимите свободную одежду. Откройте дверь, прижмите руки к телу, прыгните в сторону от машины и приземлитесь на обе ноги вместе."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "If your vehicle contacts a power pole"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Then shuffle away with very small steps. Keep your feet together and on the ground until you are at least {line} metres away.",
+        "ru": "Дальше уходите очень мелкими шагами. Не отрывайте ступни от земли и друг от друга, пока не отойдёте не меньше чем на {line} метров."
+      },
+      "support": [
+        {
+          "source": "line",
+          "passage": "If your vehicle contacts a power pole"
+        }
+      ]
+    }
+  ]
+}
