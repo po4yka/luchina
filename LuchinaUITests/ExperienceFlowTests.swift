@@ -32,6 +32,35 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["setup.continue"].appears())
     }
 
+    /// The search shows a record of the plan above the tabs, and its field can contain a name.
+    func testASystemRequestClosesARecordFromTheSearch() throws {
+        launch("en-001", arguments: ["-trustedPeer", "-simulateLight"])
+        app.tabBars.buttons["Family"].tap()
+        tap(app.buttons["private.unlock"])
+        XCTAssertTrue(app.buttons["private.unlock"].disappears())
+        app.tabBars.buttons["Guides"].tap()
+        tap(app.searchFields.firstMatch)
+        app.searchFields.firstMatch.typeText("ben\n")
+        tap(any("search.plan"))
+        XCTAssertTrue(app.buttons["search.close"].appears())
+        // The guides are now one more screen above the record.
+        tap(app.buttons["public.urgent"].firstMatch)
+        XCTAssertTrue(app.buttons["public.close"].appears())
+        app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
+        let light = app.switches["light.steady"].firstMatch
+        XCTAssertTrue(light.appears(timeout: 12) && light.becomesHittable(timeout: 6))
+        capture("Light above the search")
+        app.buttons["function.close"].tap()
+        XCTAssertTrue(app.tabBars.firstMatch.becomesHittable(timeout: 6))
+        XCTAssertFalse(app.buttons["search.close"].exists || app.buttons["public.close"].exists)
+        app.tabBars.buttons["Guides"].tap()
+        let field = app.searchFields.firstMatch
+        XCTAssertTrue(field.appears())
+        XCTAssertFalse((field.value as? String ?? "").contains("ben"))
+        XCTAssertFalse(any("search.plan").exists)
+        capture("Search after the request")
+    }
+
     private func launch(_ locale: String, large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments

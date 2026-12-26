@@ -40,12 +40,15 @@ struct SystemRequests: ViewModifier {
     var prepare: () -> Void = {}
     /// Before the setup there is no map. Then the request stays until the setup ends.
     var openPlace: ((Shortcut, PlaceKind) -> Void)?
+    // Setup has no session, but the tools lock the plan. This session has no plan and stays locked.
+    @Environment(Session.self) private var session: Session?
+    @State private var locked = Session()
     @State private var tool: Shortcut?
     @State private var urgent = false
 
     func body(content: Content) -> some View {
         content
-            .sheet(item: $tool) { item in SystemToolView(shortcut: item) { tool = nil } }
+            .sheet(item: $tool) { item in SystemToolView(shortcut: item) { tool = nil }.environment(session ?? locked) }
             .urgentGuides(isPresented: $urgent)
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
             .onChange(of: FunctionRequests.shared.next, initial: true) { _, target in if let target { open(target) } }

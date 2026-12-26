@@ -94,7 +94,8 @@ struct UrgentButton: View {
 
 private struct UrgentGuides: ViewModifier {
     @Environment(\.appLocale) private var app
-    @Environment(Session.self) private var session
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
     @Binding var isPresented: Bool
 
     func body(content: Content) -> some View {
@@ -108,8 +109,8 @@ private struct UrgentGuides: ViewModifier {
                         }
                     }
             }
-            .onAppear { session.urgent = true }
-            .onDisappear { session.urgent = false }
+            .onAppear { session?.urgent = true }
+            .onDisappear { session?.urgent = false }
         }
     }
 }

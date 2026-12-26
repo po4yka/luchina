@@ -84,8 +84,6 @@ final class SavedSelection {
 struct RootView: View {
     @AppStorage("appLocale") private var identifier = ""
     @State private var saved = SavedSelection()
-    /// The tools lock the plan. Before the setup there is no plan, so this session stays locked.
-    @State private var locked = Session()
 
     var body: some View {
         switch StartScreen(identifier: identifier.isEmpty ? saved.identifier : identifier, isReadable: saved.isReadable) {
@@ -99,7 +97,6 @@ struct RootView: View {
                 identifier = $0.identifier
             }
             .modifier(SystemRequests())
-            .environment(locked)
             .environment(\.appLocale, .suggested)
         case .waiting:
             // Nobody sees this screen, because the iPhone is locked.

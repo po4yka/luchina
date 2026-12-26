@@ -9,6 +9,8 @@ struct BookView: View {
 
     @Environment(\.appLocale) private var app
     let package: InstalledPackage
+    /// The page to show first. Without it, the book opens at its first page.
+    var page: String?
     @State private var phase = Phase.opening
     @State private var opened: URL?
     @State private var query = ""
@@ -40,7 +42,7 @@ struct BookView: View {
             guard opened != folder else { return }
             defer { opened = folder }
             guard let url = package.book, let reader = await BookReader.open(url) else { phase = .damaged; return }
-            var page: String?
+            var page = page
             if case let .open(_, earlier) = phase, let path = earlier.page { page = await reader.resolve(path) }
             let browser = BookBrowser(isManual: BookSet.isManual(package.id), resolve: reader.resolve, load: reader.page)
             browser.setTextSize(Int(textSize))
