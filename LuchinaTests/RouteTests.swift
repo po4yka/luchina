@@ -124,7 +124,7 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
     }
 
     /// The road tiles assume traffic on the right side.
-    @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), ([], false), (nil, false)] as [([String]?, Bool)])
+    @Test(arguments: [(["AD"], true), (["FR", "ES"], true), (["GE"], true), (["GB"], false), (["JP"], false), (["FR", "GB"], false), (["XX"], false), (["EU"], false), ([], false), (nil, false)] as [([String]?, Bool)])
     func routesNeedTrafficOnTheRightSide(regions: [String]?, isRight: Bool) throws {
         let area = try SavedArea(package(["routes.tar": Data("a".utf8)], regions: regions))
         #expect((area.routes != nil) == isRight && area.routesRefused == !isRight)

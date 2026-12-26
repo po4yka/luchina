@@ -53,7 +53,8 @@ struct RouteTiles: Equatable, Sendable {
     /// Unknown countries give no routes, because a wrong side can lead a person into the opposite traffic.
     static func isRightSide(_ regions: [String]?) -> Bool {
         guard let regions, !regions.isEmpty else { return false }
-        let known = Set(Locale.Region.isoRegions.map(\.identifier))
+        // A group such as EU also has countries with traffic on the left side.
+        let known = Set(Locale.Region.isoRegions.filter(\.subRegions.isEmpty).map(\.identifier))
         return regions.allSatisfy { known.contains($0) && !leftSide.contains($0) }
     }
 }
