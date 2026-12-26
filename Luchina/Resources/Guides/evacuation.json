@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "id": "evacuation",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.walk.departure",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "chemready": {
+      "title": "Chemicals and Hazardous Materials Incidents",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/chemical",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "explosions": {
+      "title": "Explosions",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/explosions",
+      "region": "US",
+      "published": "2025-07-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "tsunamiready": {
+      "title": "Tsunamis",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/tsunamis",
+      "region": "US",
+      "published": "2026-05-11",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kitready": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kgbag": {
+      "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
+      "region": "KG",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "femacall": {
+      "title": "What's the best way to communicate after a disaster?",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
+      "region": "US",
+      "published": "2025-06-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuation",
+    "ru": "Эвакуация"
+  },
+  "scope": {
+    "en": "For the time when you must leave your home because of a danger.",
+    "ru": "Когда из-за опасности нужно покинуть дом."
+  },
+  "terms": {
+    "en": "evacuation leave home danger order shelter",
+    "ru": "эвакуация уходить из дома покинуть приказ пункт временного размещения опасность"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If officials tell you to leave or you see danger, leave at once. If the danger is close, do not collect your things.",
+        "ru": "Если власти велят уходить или вы видите опасность, уходите сразу. Если опасность близко, не собирайте вещи."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        },
+        {
+          "source": "chemready",
+          "passage": "If told to evacuate:"
+        },
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        },
+        {
+          "source": "tsunamiready",
+          "passage": "Survive DURING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take all the people and pets with you. A shelter may not accept pets, so find out where else you can go.",
+        "ru": "Возьмите с собой всех людей и животных. В пункт временного размещения с животными могут не пустить, поэтому узнайте, куда ещё можно поехать."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is time, take the emergency bag, medicines, documents and the phone with its charger.",
+        "ru": "Если есть время, возьмите тревожный чемоданчик, лекарства, документы и телефон с зарядкой."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        },
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put on strong shoes, long trousers, long sleeves and a hat.",
+        "ru": "Наденьте прочную обувь, длинные брюки, одежду с длинным рукавом и головной убор."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is time, unplug the appliances. Leave the fridge on only if there is no flood risk. Turn off the gas, water and electricity if officials tell you to.",
+        "ru": "Если есть время, выньте приборы из розеток. Холодильник оставьте включённым, только если затопление не грозит. Газ, воду и электричество отключите, если так велят власти."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Close and lock the windows and doors. Leave a note: when you left and where you are going.",
+        "ru": "Закройте и заприте окна и двери. Оставьте записку: когда ушли и куда идёте."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go by the routes that officials name. Do not take short cuts: they can be blocked. Do not walk or drive into water and stay away from fallen wires.",
+        "ru": "Двигайтесь по маршрутам, которые называют власти. Не срезайте дорогу: короткий путь может быть перекрыт. Не входите и не въезжайте в воду и держитесь подальше от упавших проводов."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask your neighbours if they need help or a ride, first of all older people and people with a disability.",
+        "ru": "Спросите соседей, не нужно ли им помочь или подвезти их, прежде всего пожилых и людей с инвалидностью."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "kgbag",
+          "passage": "ГРАЖДАНАМ РЕКОМЕНДУЕТСЯ ИМЕТЬ “ТРЕВОЖНЫЙ ЧЕМОДАНЧИК”"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell a contact in another city where you are going. Send a text message.",
+        "ru": "Сообщите близкому человеку в другом городе, куда вы едете. Отправьте сообщение."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "femacall",
+          "passage": "What's the best way to communicate after a disaster?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Return only when officials allow it.",
+        "ru": "Возвращайтесь, только когда власти разрешат."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        },
+        {
+          "source": "chemready",
+          "passage": "After an Incident"
+        }
+      ]
+    }
+  ]
+}

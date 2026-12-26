@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "earthquake",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "house.lodge.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "cdceqduring": {
+      "title": "Safety Guidelines: During an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "eqready": {
+      "title": "Earthquakes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/earthquakes",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nwstsnow": {
+      "title": "During a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Earthquake",
+    "ru": "Землетрясение"
+  },
+  "scope": {
+    "en": "For the time while the ground shakes. If officials in your country or city teach other actions for your building, follow them.",
+    "ru": "Пока земля дрожит. Если власти вашей страны или города учат действовать в вашем доме иначе, следуйте их указаниям."
+  },
+  "terms": {
+    "en": "earthquake shaking tremor drop cover hold on",
+    "ru": "землетрясение толчки трясёт дрожит земля сейсмика под стол"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Drop to your hands and knees now. Do not run to another room or outside.",
+        "ru": "Сразу опуститесь на четвереньки. Не бегите в другую комнату или на улицу."
+      },
+      "support": [
+        {
+          "source": "cdceqduring",
+          "passage": "Drop. Cover. Hold On."
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are inside, stay inside."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Crawl under a strong table. If there is none, crawl to an inside wall away from windows. Cover your head and neck with your arms.",
+        "ru": "Заползите под прочный стол. Если его нет, ползите к внутренней стене, подальше от окон. Закройте голову и шею руками."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "2. Cover"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop. Cover. Hold On."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold on to the table until the shaking stops. If the table moves, move with it. Without a table, keep your head and neck covered with both arms.",
+        "ru": "Держитесь за стол, пока толчки не закончатся. Если стол сдвигается, двигайтесь вместе с ним. Если стола нет, закрывайте голову и шею обеими руками."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "3. Hold On"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop. Cover. Hold On."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in bed, stay there. Turn face down and cover your head and neck with a pillow.",
+        "ru": "Если вы в постели, оставайтесь там. Повернитесь лицом вниз и закройте голову и шею подушкой."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "During an Earthquake"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are inside, stay inside."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a wheelchair or with a wheeled walker: lock the wheels, bend forward and cover your head and neck with your arms, a book or a pillow.",
+        "ru": "Если вы в инвалидной коляске или с ходунками на колёсах, заблокируйте колёса, наклонитесь вперёд и закройте голову и шею руками, книгой или подушкой."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "Using a Walker or Wheelchair?"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop. Cover. Hold On."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get down on the floor, sit on a chair or a bed and cover your head and neck.",
+        "ru": "Если вы не можете опуститься на пол, сядьте на стул или кровать и закройте голову и шею."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "Using a Cane?"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "Drop. Cover. Hold On."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not use the lift. Do not stand in a doorway or near windows, cupboards and shelves.",
+        "ru": "Не пользуйтесь лифтом. Не стойте в дверном проёме, у окон, шкафов и полок."
+      },
+      "support": [
+        {
+          "source": "cdceqduring",
+          "passage": "DO NOT stand in a doorway. You are safer under a table."
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are in a high-rise building, stay in the building."
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are inside, stay inside."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are outside, stay outside. Move to an open place away from buildings, trees and wires, and get down low.",
+        "ru": "Если вы на улице, не заходите в здания. Отойдите на открытое место, подальше от домов, деревьев и проводов, и пригнитесь к земле."
+      },
+      "support": [
+        {
+          "source": "cdceqduring",
+          "passage": "If you are outside, stay outside."
+        },
+        {
+          "source": "eqready",
+          "passage": "During an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in a car, stop away from buildings, bridges and wires. Set the parking brake and stay in the car. If a wire falls on the car, stay inside until a specialist removes it.",
+        "ru": "Если вы в машине, остановитесь подальше от зданий, мостов и проводов. Поставьте машину на ручной тормоз и оставайтесь внутри. Если на машину упал провод, не выходите, пока его не уберёт специалист."
+      },
+      "support": [
+        {
+          "source": "cdceqduring",
+          "passage": "If you are in a moving vehicle, stop as quickly and safely as possible."
+        },
+        {
+          "source": "eqready",
+          "passage": "During an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the shaking stops, use the card “After an earthquake”. If you are near the sea, go to high ground at once.",
+        "ru": "Когда толчки закончатся, действуйте по карточке «После землетрясения». Если вы у моря, сразу уходите на возвышенность."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "nwstsnow",
+          "passage": "+ Respond to a Tsunami Warning"
+        }
+      ]
+    }
+  ]
+}

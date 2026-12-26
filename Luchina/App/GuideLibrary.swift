@@ -173,9 +173,10 @@ struct GuideLibrary {
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
         "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding",
+        "earthquake", "car-in-flood", "flood-at-home", "chemical-release", "after-earthquake", "trapped-under-rubble",
         "home-fire", "trapped-by-fire", "clothes-on-fire", "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire",
         "recovery-position", "allergic-reaction", "power-line-down", "electric-shock", "asthma-attack", "heart-attack",
-        "stroke", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
     ]
 
     let guides: [GuideDocument]
