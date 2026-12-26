@@ -17,6 +17,8 @@ pub enum EventKind {
     Status,
     Message,
     Plan,
+    /// Keeps the place of an event that the sender took back. Without it, the sequence has a gap for ever.
+    Withdrawn,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, uniffi::Record)]
@@ -173,6 +175,7 @@ pub fn encode_event(event: &Event) -> Option<Vec<u8>> {
         EventKind::Status => 1,
         EventKind::Message => 2,
         EventKind::Plan => 3,
+        EventKind::Withdrawn => 4,
     });
     ids.iter().for_each(|id| out.extend_from_slice(id));
     out.extend_from_slice(&event.counter.to_be_bytes());
@@ -194,6 +197,7 @@ pub fn decode_event(bytes: &[u8]) -> Option<Event> {
         1 => EventKind::Status,
         2 => EventKind::Message,
         3 => EventKind::Plan,
+        4 => EventKind::Withdrawn,
         _ => return None,
     };
     let (id, sender, recipient) = (reader.id()?, reader.id()?, reader.id()?);
@@ -675,8 +679,8 @@ mod tests {
         }
 
         #[test]
-        fn changed_events_stay_canonical(body in prop::collection::vec(any::<u8>(), 0..40), place in any::<prop::sample::Index>(), value in any::<u8>(), cut in 0usize..4) {
-            let event = Event { id: vec![1; 16], sender: vec![2; 16], recipient: vec![3; 16], kind: EventKind::Plan, counter: 5, order: 9, created_ms: -1, body };
+        fn changed_events_stay_canonical(body in prop::collection::vec(any::<u8>(), 0..40), place in any::<prop::sample::Index>(), value in any::<u8>(), cut in 0usize..4, kind in prop::sample::select(vec![EventKind::Status, EventKind::Message, EventKind::Plan, EventKind::Withdrawn])) {
+            let event = Event { id: vec![1; 16], sender: vec![2; 16], recipient: vec![3; 16], kind, counter: 5, order: 9, created_ms: -1, body };
             let mut bytes = encode_event(&event).unwrap();
             prop_assert_eq!(decode_event(&bytes), Some(event));
             let index = place.index(bytes.len());

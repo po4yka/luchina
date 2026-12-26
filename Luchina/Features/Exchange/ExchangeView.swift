@@ -126,7 +126,7 @@ struct PeerView: View {
                     }
                     NearbySection()
                 }
-                let waiting = exchange.pending(for: id)
+                let waiting = exchange.pending(for: id).filter { $0.withdrawn != true }
                 if !waiting.isEmpty {
                     Section(app.text("Waiting for a receipt", table: "Exchange")) {
                         ForEach(waiting) { DeliveryLabel(item: $0, prefix: $0.kind.title(app)) }
@@ -175,6 +175,7 @@ extension EventKind {
         case .status: app.text("Status", table: "Family")
         case .message: app.text("Message", table: "Family")
         case .plan: app.text("Family plan")
+        case .withdrawn: app.text("Unknown", table: "Family")
         }
     }
 }

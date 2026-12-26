@@ -159,7 +159,7 @@ Each installation makes three key pairs with the first use of the exchange: Ed25
 
 1. The host adds the guest as a member and shows an invitation as a QR code. It contains the device ID, the public keys and the name of the host, the member ID of the guest, a random token and an end time after 10 minutes. The key in the invitation signs the invitation.
 2. The guest checks the names and accepts. The iPhone of the guest shows an answer with its own ID and keys, the same token and a signature.
-3. The host scans the answer and confirms. The answer is valid only for the invitation on the screen and only until its end time.
+3. The host scans the answer and confirms. The answer is valid only for the invitation on the screen and only until its end time. After one answer, the invitation closes.
 
 The security comes from the meeting: each person sees the screen of the other person. A signature in the invitation proves only that the code is complete and that its author has the key. The app has no other way to add a device. A known device ID with other keys is refused. The user must check it with the owner. After a restore, an iPhone has a new ID and new keys, so the family makes a new invitation.
 
@@ -172,14 +172,14 @@ An event goes from one device to one other device. A report to three iPhones mak
 | `LUE1` | Schema 1. Another value is refused without a change of the plan. |
 | ID | Random UUID of the event |
 | Sender, recipient | Device IDs. The recipient refuses an event for another device. |
-| Kind | Status, message or plan |
+| Kind | Status, message, plan or withdrawn. A withdrawn event has no body and changes nothing. |
 | Counter | Position in the sequence from this sender to this recipient. The first is 1. |
 | Order | Lamport clock for this pair of iPhones. One iPhone cannot disturb the order with another one. An answer always has a higher order than the event that it answers. |
 | Creation | Milliseconds since 1970 from the clock of the sender. Only for display and for the age of a report. |
 | Body | JSON for the kind, at most 128 KiB |
 | Signature | Ed25519 over all earlier bytes |
 
-A status contains the report ID, state, place, creation, source, optional location, member and author. An empty member means the person who uses the sending iPhone, because two plans can have different IDs for one person. A status of that person also has its position among the reports of the sending iPhone. A plan contains the city, members, pets, groups, contacts, points, contact times and rules with the revision and its earlier UUIDs. It contains no supplies, medicines, reports, device records, keys or location choices.
+A status contains the report ID, state, place, creation, source, optional location, member and author. An empty member means the person who uses the sending iPhone, because two plans can have different IDs for one person. A status of that person also has its position among the reports of the sending iPhone. A plan contains the city, members, pets, groups, contacts, points, contact times and rules with the revision and its earlier UUIDs. It contains no supplies, medicines, reports, device records, keys, location choices or choices about who uses the supplies. The last two choices belong to each iPhone, and a plan from another iPhone does not change them. A person who is new in the plan uses the supplies until the user changes this.
 
 Schema 1 has no expiry and no relay. An old report changes to Unknown on the receiving iPhone by its age, so an expiry of the event would only hide the last known report. A device does not forward an event for a third device, and a report from a trusted iPhone cannot be sent again. Each person sends their own report to each iPhone.
 
@@ -188,7 +188,7 @@ Schema 1 has no expiry and no relay. An old report changes to Unknown on the rec
 - Apply an event once. The receiver stores the counters that it applied: all up to a number, and up to 1024 separate ones after it. A repeated event changes nothing and gets the receipt again.
 - Events can arrive in any order. Messages sort by order, then sender, then counter, so both iPhones show the same list. The last position in the reports of the sending iPhone is the current status of its user. Thus an older status that the user sends later does not replace a newer one. For reports about other people, the time decides.
 - Refuse an event more than 1024 counters after the first gap, or more than 1,000,000 orders after the local clock. Thus one bad event cannot use the full range of numbers.
-- Nobody can change a stored report. A report with an ID that another source already uses gets a new ID. An event about the user of the receiving iPhone changes nothing, because only that person reports their own status.
+- Nobody can change a stored report. A report with an ID that another source already uses gets a new ID. An event about the user of the receiving iPhone changes nothing, because only that person reports their own status. The sender also refuses to send such an event, so it never shows a receipt for it.
 
 ### Receipts and delivery states
 
@@ -199,7 +199,7 @@ A receipt (`LUR1`) is a signed copy of the counters that the receiver stored. It
 | Saved | The event is in the encrypted plan of the sender. |
 | Sent | iOS accepted the event for an open and authenticated connection. Showing a QR code does not set this state. |
 | Received | A signed receipt from the selected iPhone contains the counter. Nothing can change this state. |
-| Failed | The iPhone was not found in 45 seconds, the connection ended, or the user removed it before the event was sent. The event stays in the queue, and the next connection sends it. |
+| Failed | The iPhone was not found in 45 seconds, the connection ended, or the user removed it before the event was sent. The event stays in the queue, and the next connection sends it. After a removal, only the user can send the item again. |
 
 A receipt comes from the iPhone, not from its user. It never makes an acknowledgement or a plan confirmation.
 
@@ -216,14 +216,14 @@ The app never replaces a part of the plan before the user saves the selection. A
 
 ### Removal
 
-Removing a trusted iPhone ends the exchange in both directions on this iPhone. It refuses new events, receipts, codes and connections from the removed device, marks unsent events as failed and deletes open plan offers. Removing a member, or taking a plan without that member, also removes their iPhones. The removed iPhone keeps the copies that it already received. The removal is local. Each family member must remove the device, because schema 1 has no event that removes a device for others. A new invitation can add the same iPhone again. If another person starts to use an iPhone, that iPhone gets a new device ID and deletes its keys, trusted iPhones, waiting events and messages. Otherwise the others would read the new status as a status of the earlier user.
+Removing a trusted iPhone ends the exchange in both directions on this iPhone. It refuses new events, receipts, codes and connections from the removed device, marks unsent events as failed and deletes open plan offers. It also replaces each event without a receipt with a withdrawn event. The withdrawn event has the same counter, so the sequence has no gap after a new invitation and nothing from the time before the removal goes out. Removing a member, or taking a plan without that member, also removes their iPhones. The removed iPhone keeps the copies that it already received. The removal is local. Each family member must remove the device, because schema 1 has no event that removes a device for others. A new invitation can add the same iPhone again. If another person starts to use an iPhone, that iPhone gets a new device ID and deletes its keys, trusted iPhones, waiting events and messages. Otherwise the others would read the new status as a status of the earlier user. Old reports without a member stay with the earlier user.
 
 ### Transports
 
 Each transport moves the same signed bytes. Trust and content do not depend on it.
 
-- **QR codes** — A bundle has a receipt and the waiting events for one iPhone. HPKE (RFC 9180, X25519, SHA-256, ChaCha20-Poly1305) seals it for that iPhone. A series uses the `ur` format with redundant frames of 180 bytes, so the camera can miss frames and continue later. A bundle has at most 200,000 bytes and a series at most 1200 frames. Larger queues need several bundles or a live connection. The receiver shows a bundle with its receipt as the answer.
-- **Live connection** — [Nearby.swift](../Luchina/Features/Exchange/Nearby.swift) runs only after the user starts it, only with an open plan and only in the foreground. Both iPhones search and accept connections at the same time through the small `Carrier` and `PacketLink` interfaces. [WiFiCarrier](../Luchina/Features/Exchange/WiFiCarrier.swift) uses the Network framework over local or direct Wi-Fi and never uses cellular data. [BluetoothCarrier](../Luchina/Features/Exchange/BluetoothCarrier.swift) uses one Core Bluetooth characteristic and cuts packets into pieces.
+- **QR codes** — A bundle has a receipt and the waiting events for one iPhone. HPKE (RFC 9180, X25519, SHA-256, ChaCha20-Poly1305) seals it for that iPhone. A series uses the `ur` format with redundant frames of 180 bytes, so the camera can miss frames and continue later. A bundle has at most 200,000 bytes and a series at most 1200 frames. Larger queues need several bundles or a live connection. The receiver shows a bundle with its receipt as the answer. If the receiver refuses an event of the bundle, the screen names its kind instead of the message that the data is saved.
+- **Live connection** — [Nearby.swift](../Luchina/Features/Exchange/Nearby.swift) runs only after the user starts it, only with an open plan and only in the foreground. Both iPhones search and accept connections at the same time through the small `Carrier` and `PacketLink` interfaces. [WiFiCarrier](../Luchina/Features/Exchange/WiFiCarrier.swift) uses the Network framework over local or direct Wi-Fi and never uses cellular data. [BluetoothCarrier](../Luchina/Features/Exchange/BluetoothCarrier.swift) uses one Core Bluetooth characteristic and cuts packets into pieces. The screen stays on while an iPhone is connected and for 45 seconds after the user starts a search or sends an item. Then the search continues, but the iPhone can lock itself. At most 8 incoming connections can wait for their first readable packet.
 - **Session keys** — Noise `IK_25519_ChaChaPoly_SHA256` protects each connection. The caller must know the key of the other iPhone, so it tries its trusted iPhones one after the other. The answering iPhone sends nothing private before the first readable packet, because a recorded first message can be repeated.
 - **SMS** — The text stays readable for a person without the app. It has no signature and no receipt, and the app never shows it as sent or received.
 
@@ -237,7 +237,7 @@ Each transport moves the same signed bytes. Trust and content do not depend on i
 | Packet | 256 KiB |
 | Waiting events, received messages and received reports for one iPhone | 2000 each |
 
-The complete plan must also fit in the 16 MiB snapshot. If an event does not fit, the saved plan stays as it was and the sender gets no receipt. Data from another iPhone cannot use the last 2 MiB, so the user can always save their own changes. An iPhone without a selected user refuses all events. The limit of 2000 has no automatic cleanup in schema 1. The messages of a removed iPhone stay and use space.
+The complete plan must also fit in the 16 MiB snapshot. If an event does not fit, the saved plan stays as it was and the sender gets no receipt. Data from another iPhone cannot use the last 2 MiB, so the user can always save their own changes. An iPhone without a selected user refuses all events. When a new message or report arrives after the limit of 2000, the app deletes the oldest one from the same iPhone. It keeps the reports that give the last status of each member. The counters still know a deleted item, so a repeated delivery gets its receipt and does not bring the item back. The messages of a removed iPhone stay and use space.
 
 A backup contains the reports but no keys, trusted iPhones, messages or queues, because two iPhones must never use one identity.
 

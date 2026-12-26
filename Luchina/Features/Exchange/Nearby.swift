@@ -22,7 +22,7 @@ extension Session {
     }
 
     /// If the events do not fit, the receipt still shows which of my events arrived.
-    func openBundle(_ data: Data) throws -> UUID {
+    func openBundle(_ data: Data) throws -> Household.OpenedBundle {
         do {
             return try exchange(incoming: true) { try $0.openBundle(data) }
         } catch ExchangeError.notSaved {
@@ -39,7 +39,10 @@ final class Nearby {
 
     private(set) var running = false
     private(set) var carriers: [CarrierKind: CarrierState] = [:]
-    private(set) var peers: [UUID: PeerState] = [:]
+    private(set) var peers: [UUID: PeerState] = [:] {
+        // The search continues without a result, but the iPhone can then lock itself.
+        didSet { KeepAwake.set(peers.values.contains { $0 != .notFound }, for: self) }
+    }
     @ObservationIgnored private let session: Session
     @ObservationIgnored private let makeCarriers: () -> [any Carrier]
     @ObservationIgnored private let patience: Duration
@@ -47,6 +50,8 @@ final class Nearby {
     @ObservationIgnored private var connections: [Connection] = []
     @ObservationIgnored private var found: [String: NearbyDevice] = [:]
     @ObservationIgnored private var calling: Set<String> = []
+    /// Links whose first message did not arrive.
+    @ObservationIgnored private var greeting = 0
     @ObservationIgnored private var tasks: [UUID: Task<Void, Never>] = [:]
     @ObservationIgnored private var limit: Task<Void, Never>?
 
@@ -74,7 +79,6 @@ final class Nearby {
     func start() {
         guard !running, let exchange = session.household?.exchange, !exchange.active.isEmpty else { return }
         running = true
-        KeepAwake.set(true, for: self)
         active = makeCarriers()
         for carrier in active {
             let kind = carrier.kind
@@ -101,7 +105,6 @@ final class Nearby {
 
     func stop() {
         guard running else { return }
-        KeepAwake.set(false, for: self)
         giveUp()
         running = false
         limit?.cancel()
@@ -181,17 +184,29 @@ final class Nearby {
         }
     }
 
+    /// A stranger can open connections. More of them wait for the next attempt of the caller.
+    private static let unprovenLimit = 8
+
     private func answer(_ link: any PacketLink) async {
-        guard let exchange = session.household?.exchange, let secure = answerPeer(own: exchange.keys.link) else { return link.close() }
+        guard greeting + connections.count(where: { !$0.confirmed }) < Self.unprovenLimit else { return link.close() }
+        greeting += 1
+        let connection = await greet(link)
+        greeting -= 1
+        guard let (connection, packets, limit) = connection else { return link.close() }
+        await exchangeEvents(connection, packets, limit, caller: false)
+    }
+
+    private func greet(_ link: any PacketLink) async -> (Connection, AsyncStream<Data>.Iterator, Task<Void, Never>)? {
+        guard let exchange = session.household?.exchange, let secure = answerPeer(own: exchange.keys.link) else { return nil }
         var packets = link.packets.makeAsyncIterator()
         let limit = closeLater(link)
         guard let first = await packets.next(isolation: #isolation), secure.readHandshake(packet: first), let key = secure.peer(),
               let peer = session.household?.exchange?.active.first(where: { $0.keys.link == key }), running,
               let reply = secure.writeHandshake(), (try? await link.send(reply)) != nil else {
             limit.cancel()
-            return link.close()
+            return nil
         }
-        await exchangeEvents(Connection(peer: peer.id, link: link, secure: secure), packets, limit, caller: false)
+        return (Connection(peer: peer.id, link: link, secure: secure), packets, limit)
     }
 
     private func closeLater(_ link: any PacketLink) -> Task<Void, Never> {

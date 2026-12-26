@@ -3,6 +3,7 @@ import Foundation
 @testable import Luchina
 import SwiftData
 import Testing
+import UIKit
 
 private let english = AppLocale(language: .english, region: "001")
 private let start = Date(timeIntervalSince1970: 1_800_000_000)
@@ -209,7 +210,12 @@ private extension Household {
         let own = ben.report(.safe)
         var record = CheckIn(kind: .lost, place: "", created: start, member: ann.members[1].id, author: ann.me, device: ann.thisDevice, source: .call)
         ann.history.append(record)
+        // This app does not send a report about Ben to Ben. Another version of the app can do it.
+        #expect(throws: ExchangeError.damaged) { try ann.sendReport(record.id, to: ann.peer) }
+        let right = ann.link.peers[0].member
+        ann.exchange?.peers[0].member = UUID()
         try ann.sendReport(record.id, to: ann.peer)
+        ann.exchange?.peers[0].member = right
         record = CheckIn(kind: .help, place: "", created: start, member: ann.me, author: ann.me, device: ann.thisDevice)
         record.id = own
         ann.history.append(record)
@@ -351,7 +357,7 @@ private extension Household {
         }
         #expect(writer.frames() > 3 && result == data)
         #expect(reader.read(text: "https://example.com") == nil)
-        #expect(try ben.openBundle(#require(result)) == ann.thisDevice)
+        #expect(try ben.openBundle(#require(result)).sender == ann.thisDevice)
         // Showing codes does not prove that anybody read them.
         #expect(ann.link.outgoing.map(\.state) == [.saved])
         var other = plan("Eve")
@@ -532,9 +538,10 @@ private extension Household {
         b.flush()
         try await wait { first.household?.link.messages.count == 3 && second.household?.link.outgoing.last?.state == .received }
         #expect(a.peers.values.map(\.self) == [.connected] && b.peers.values.map(\.self) == [.connected])
+        #expect(UIApplication.shared.isIdleTimerDisabled)
         a.stop()
         b.stop()
-        #expect(!a.running && a.peers.isEmpty)
+        #expect(!a.running && a.peers.isEmpty && !UIApplication.shared.isIdleTimerDisabled)
     }
 
     private func sessions() async throws -> (Session, Session) {

@@ -22,8 +22,13 @@ struct Agreement: Codable, Equatable {
     init(_ plan: Household) {
         revision = plan.revision
         city = plan.city
-        // Consent to share a location is a choice on the iPhone of that person.
-        members = plan.members.map { member in var member = member; member.sharesLocation = false; return member }
+        // Consent to share a location is a choice on the iPhone of that person. Each home counts its own supplies.
+        members = plan.members.map { member in
+            var member = member
+            member.sharesLocation = false
+            member.sharesSupplies = true
+            return member
+        }
         pets = plan.pets
         groups = plan.groups
         contacts = plan.contacts
@@ -163,11 +168,19 @@ extension Household {
     fileprivate mutating func take(_ other: Agreement, _ parts: Set<PlanPart>, at date: Date = .now) {
         if parts.contains(.people) {
             let sharing = Set(members.filter(\.sharesLocation).map(\.id))
+            let apart = Set(members.filter { !$0.sharesSupplies }.map(\.id))
             let known = Dictionary(windows.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
             let left = Set(members.map(\.id) + pets.map(\.id)).subtracting(other.members.map(\.id) + other.pets.map(\.id))
             for id in left { removeMember(id); removePet(id) }
             city = other.city
-            members = other.members.map { member in var member = member; member.sharesLocation = sharing.contains(member.id); return member }
+            var people = other.members
+            for index in people.indices {
+                people[index].sharesLocation = sharing.contains(people[index].id)
+                // A new person counts until the user changes it here. A person who is left out would make the supplies look larger.
+                people[index].sharesSupplies = !apart.contains(people[index].id)
+            }
+            if !people.contains(where: \.sharesSupplies), !people.isEmpty { people[people.firstIndex { $0.id == me } ?? 0].sharesSupplies = true }
+            members = people
             pets = other.pets
             groups = other.groups
             windows = other.windows.map { window in

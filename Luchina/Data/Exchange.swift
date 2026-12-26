@@ -113,6 +113,8 @@ struct Outgoing: Identifiable, Codable, Equatable {
     var changed: Date
     /// The signed event. Not necessary after the other iPhone confirmed it.
     var bytes: Data?
+    /// The user removed the iPhone before a receipt. The bytes then have only the counter, so that the sequence continues after a new trust.
+    var withdrawn: Bool?
 }
 
 struct FamilyMessage: Identifiable, Codable, Equatable {
@@ -140,7 +142,7 @@ struct Exchange: Codable, Equatable {
     static let messageLimit = 1000
     /// One character can have many bytes.
     static let messageBytes = 4000
-    /// A trusted iPhone cannot fill the storage of the plan.
+    /// A trusted iPhone cannot fill the storage of the plan. The oldest received items make space for new ones.
     static let itemLimit = 2000
 
     let device: UUID
@@ -190,11 +192,31 @@ struct Exchange: Codable, Equatable {
 
     mutating func mark(_ ids: Set<UUID>, _ signal: DeliverySignal, at date: Date = .now) {
         for index in outgoing.indices where ids.contains(outgoing[index].id) {
+            if outgoing[index].withdrawn == true {
+                // The receipt is for the empty event, not for the item.
+                if signal == .acknowledged { outgoing[index].bytes = nil }
+                continue
+            }
             let next = nextDelivery(state: outgoing[index].state, signal: signal)
             if next == outgoing[index].state { continue }
             outgoing[index].state = next
             outgoing[index].changed = date
             if next == .received { outgoing[index].bytes = nil }
+        }
+    }
+
+    /// Replaces the content of the events that have no receipt. Nothing of it goes out after a new trust.
+    fileprivate mutating func withdraw(for peer: UUID, at date: Date) {
+        mark(Set(outgoing.filter { $0.peer == peer }.map(\.id)), .failed, at: date)
+        for index in outgoing.indices where outgoing[index].peer == peer && outgoing[index].withdrawn != true {
+            guard let bytes = outgoing[index].bytes else { continue }
+            outgoing[index].withdrawn = true
+            outgoing[index].bytes = SignedData(bytes).flatMap { decodeEvent(bytes: $0.content) }.flatMap { event in
+                var event = event
+                event.kind = .withdrawn
+                event.body = Data()
+                return encodeEvent(event: event)
+            }.flatMap { try? keys.sign($0) }
         }
     }
 
@@ -265,10 +287,11 @@ extension Household {
     mutating func sendReport(_ id: UUID, to peer: UUID, at date: Date = .now) throws {
         guard let index = history.firstIndex(where: { $0.id == id }), let me else { throw ExchangeError.ownerMissing }
         let report = history[index]
-        // Each person sends their own status. There is no relay.
-        guard report.source != .exchange else { throw ExchangeError.damaged }
+        let sequence = self.sequence(at: index)
+        // Each person sends their own status. There is no relay, and nobody gets a report about themselves.
+        guard report.source != .exchange, exchange?.peer(peer).map({ $0.member != report.member }) != false else { throw ExchangeError.damaged }
         try withExchange { exchange in
-            guard !exchange.deliveries(of: id).contains(where: { $0.peer == peer }) else { return }
+            guard !exchange.deliveries(of: id).contains(where: { $0.peer == peer && $0.withdrawn != true }) else { return }
             // Earlier versions did not record a member for my own status.
             let member = report.member ?? me
             let author = report.author ?? (report.source == .device ? me : nil)
@@ -278,7 +301,7 @@ extension Household {
             let source = report.source == .device && (author != me || member != me) ? .other : report.source
             let body = StatusBody(id: id, kind: report.kind, place: place, created: report.created.milliseconds,
                                   member: member == me ? nil : member, author: author == me ? nil : author, mine: author == me,
-                                  source: source, location: report.location, sequence: source == .device ? UInt64(index) + 1 : nil)
+                                  source: source, location: report.location, sequence: source == .device ? sequence : nil)
             _ = try exchange.queue(.status, item: id, body: body, to: peer, at: date)
         }
     }
@@ -297,7 +320,7 @@ extension Household {
         let agreement = Agreement(self)
         try withExchange { exchange in
             // The same version waits already. After a receipt it can go again, because the other user can have lost the offer.
-            guard !exchange.deliveries(of: agreement.revision.id).contains(where: { $0.peer == peer && $0.state != .received }) else { return }
+            guard !exchange.deliveries(of: agreement.revision.id).contains(where: { $0.peer == peer && $0.state != .received && $0.withdrawn != true }) else { return }
             _ = try exchange.queue(.plan, item: agreement.revision.id, body: agreement, to: peer, at: date)
         }
     }
@@ -358,7 +381,6 @@ extension Household {
             let created = Date(milliseconds: body.created)
             guard body.kind != .unknown, body.place.count <= Self.placeLimit, body.place.utf8.count <= Self.placeBytes, body.location?.valid != false,
                   created.plausible, body.source != .exchange, body.source != .device || (body.mine && body.member == nil) else { throw ExchangeError.damaged }
-            guard history.count(where: { $0.device == peer.id }) < Exchange.itemLimit else { throw ExchangeError.tooMuch }
             let member = body.member ?? peer.member
             let author = body.mine ? peer.member : body.author == peer.knowsMeAs ? me : body.author
             // Only I report my own status.
@@ -372,20 +394,45 @@ extension Household {
             report.location = body.location
             report.order = body.sequence
             history.append(report)
+            dropOldReports(from: peer.id)
         case .message:
             let text = try JSONDecoder().decode(MessageBody.self, from: event.body).text.trimmed
             let created = Date(milliseconds: event.createdMs)
             guard !text.isEmpty, text.count <= Exchange.messageLimit, text.utf8.count <= Exchange.messageBytes, created.plausible else { throw ExchangeError.damaged }
-            guard let messages = exchange?.messages, messages.count(where: { $0.peer == peer.id && $0.received != nil }) < Exchange.itemLimit else {
-                throw ExchangeError.tooMuch
-            }
             exchange?.messages.append(FamilyMessage(id: id, peer: peer.id, text: text, created: created,
                                                     received: date, order: event.order, counter: event.counter))
+            let stored = exchange?.messages.filter { $0.peer == peer.id && $0.received != nil } ?? []
+            let old = Set(stored.dropLast(Exchange.itemLimit).map(\.id))
+            if !old.isEmpty { exchange?.messages.removeAll { old.contains($0.id) } }
+        case .withdrawn: break
         case .plan:
             let agreement = try JSONDecoder().decode(Agreement.self, from: event.body)
             guard agreement.valid else { throw ExchangeError.damaged }
             try offer(PlanOffer(peer: peer.id, counter: event.counter, received: date, agreement: agreement))
         }
+    }
+
+    /// The position of my own report. A stored value stays correct after old reports of other people are dropped.
+    private func sequence(at index: Int) -> UInt64 {
+        if let order = history[index].order { return order }
+        let fixed = history[..<index].lastIndex { $0.device == thisDevice && $0.order != nil }
+        return fixed.map { (history[$0].order ?? 0) + UInt64(index - $0) } ?? UInt64(index) + 1
+    }
+
+    /// Keeps what the state of each member needs. The counters still refuse a dropped report that arrives again.
+    private mutating func dropOldReports(from peer: UUID) {
+        let reports = history.filter { $0.device == peer }
+        guard reports.count > Exchange.itemLimit else { return }
+        var needed: Set<UUID> = []
+        for member in members {
+            let all = reports.filter { $0.member == member.id }
+            for part in [all, all.filter(\.kind.isContact)] {
+                needed.formUnion([latest(part), part.filter { $0.order != nil }.max { ($0.order ?? 0) < ($1.order ?? 0) }].compactMap { $0?.id })
+            }
+        }
+        let old = Set(reports.map(\.id).filter { !needed.contains($0) }.prefix(reports.count - Exchange.itemLimit))
+        for index in history.indices where history[index].device == thisDevice && history[index].source == .device { history[index].order = sequence(at: index) }
+        history.removeAll { old.contains($0.id) }
     }
 
     // MARK: Transfer with codes
@@ -413,8 +460,14 @@ extension Household {
 
     static func isBundle(_ data: Data) -> Bool { data.starts(with: bundleMagic) }
 
-    /// Stores each valid event. An event from a later version of the app stays without a receipt. The result is the sender.
-    mutating func openBundle(_ data: Data, receiptOnly: Bool = false, at date: Date = .now) throws -> UUID {
+    struct OpenedBundle {
+        let sender: UUID
+        /// The kinds of the events that were not stored. No value for an event of a later version of the app.
+        var refused: [EventKind?] = []
+    }
+
+    /// Stores each valid event. A refused event stays without a receipt.
+    mutating func openBundle(_ data: Data, receiptOnly: Bool = false, at date: Date = .now) throws -> OpenedBundle {
         guard let exchange, data.count > 36, Self.isBundle(data) else { throw ExchangeError.damaged }
         let body = data.dropFirst(4)
         guard var recipient = try? HPKE.Recipient(privateKey: exchange.keys.sealingKey(), ciphersuite: .Curve25519_SHA256_ChachaPoly,
@@ -426,9 +479,14 @@ extension Household {
               let sender = UUID(data: receipt.sender), buffer.isEmpty else { throw ExchangeError.damaged }
         var next = self
         _ = try next.ingest(first, from: sender, at: date)
-        for packet in packets.dropFirst() where !receiptOnly { _ = try? next.ingest(packet, from: sender, at: date) }
+        var result = OpenedBundle(sender: sender)
+        for packet in packets.dropFirst() where !receiptOnly {
+            do { _ = try next.ingest(packet, from: sender, at: date) } catch {
+                result.refused.append(SignedData(packet).flatMap { decodeEvent(bytes: $0.content) }?.kind)
+            }
+        }
         self = next
-        return sender
+        return result
     }
 
     // MARK: Trust
@@ -438,16 +496,22 @@ extension Household {
         guard let index = exchange?.peers.firstIndex(where: { $0.id == id && $0.removed == nil }) else { return }
         exchange?.peers[index].removed = date
         exchange?.offers.removeAll { $0.peer == id }
-        let waiting = exchange?.outgoing.filter { $0.peer == id }.map(\.id) ?? []
-        exchange?.mark(Set(waiting), .failed, at: date)
+        exchange?.withdraw(for: id, at: date)
     }
 
     /// The iPhones of a person who left the plan are no longer trusted.
     /// Another user of this iPhone gets a new device ID without the keys, queue and messages of the earlier one. Else the others read the new status as a status of the earlier user.
     mutating func removePeers(after old: Household, at date: Date = .now) {
         // A person who only gets another member ID stays the same person. The old ID is then not in the plan.
-        if exchange != nil, let owner = old.me, me != owner, me == nil || members.contains(where: { $0.id == owner }),
-           let index = devices.firstIndex(where: { $0.id == thisDevice }) {
+        let another = old.me.flatMap { owner in me != owner && (me == nil || members.contains { $0.id == owner }) ? owner : nil }
+        if let owner = another {
+            // Earlier versions did not record who gave a status. It stays a status of the earlier user.
+            for index in history.indices where history[index].member == nil {
+                history[index].member = owner
+                if history[index].source == .device, history[index].author == nil { history[index].author = owner }
+            }
+        }
+        if exchange != nil, let owner = another, let index = devices.firstIndex(where: { $0.id == thisDevice }) {
             let device = Device(name: devices[index].name, owner: me)
             devices[index].owner = members.contains { $0.id == owner } ? owner : nil
             devices[index].replaced = date

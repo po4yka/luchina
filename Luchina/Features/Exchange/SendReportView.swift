@@ -24,7 +24,7 @@ struct SendReportView: View {
                 let exchange = plan.exchange
                 Section {
                     ForEach(exchange?.active.filter { $0.member != report.member } ?? []) { peer in
-                        if let item = exchange?.deliveries(of: id).first(where: { $0.peer == peer.id }) {
+                        if let item = exchange?.deliveries(of: id).first(where: { $0.peer == peer.id && $0.withdrawn != true }) {
                             DeliveryLabel(item: item, prefix: peer.person)
                             if item.state != .received {
                                 Button(app.text("Show codes", table: "Exchange"), systemImage: "qrcode") { codes = peer }

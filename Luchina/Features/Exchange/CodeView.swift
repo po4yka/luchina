@@ -89,7 +89,7 @@ struct BundleView: View {
             Section {
                 Button(app.text("Scan their code", table: "Exchange"), systemImage: "qrcode.viewfinder") { scanning = true }
                     .accessibilityIdentifier("exchange.scan")
-                ForEach(session.household?.exchange?.outgoing.filter { $0.peer == peer }.suffix(5) ?? []) {
+                ForEach(session.household?.exchange?.outgoing.filter { $0.peer == peer && $0.withdrawn != true }.suffix(5) ?? []) {
                     DeliveryLabel(item: $0, prefix: $0.kind.title(app))
                 }
             }
@@ -133,6 +133,7 @@ struct InviteView: View {
     @State private var invitation: Invitation?
     @State private var data: Data?
     @State private var scanning = false
+    @State private var answered = false
     @State private var problem: String?
 
     var body: some View {
@@ -147,11 +148,11 @@ struct InviteView: View {
             }
             Section {
                 Button(app.text("Scan the answer", table: "Exchange"), systemImage: "qrcode.viewfinder") { scanning = true }
-                    .disabled(invitation == nil).accessibilityIdentifier("invite.scan")
+                    .disabled(invitation == nil || answered).accessibilityIdentifier("invite.scan")
             }
         }
         .onAppear(perform: start)
-        .sheet(isPresented: $scanning) { ScanView(invitation: invitation) { dismiss() } }
+        .sheet(isPresented: $scanning) { if answered { dismiss() } } content: { ScanView(invitation: invitation) { answered = true } }
     }
 
     private func start() {
@@ -172,7 +173,7 @@ struct InviteView: View {
 /// Reads an invitation, an answer or data from a trusted iPhone.
 struct ScanView: View {
     private enum Step {
-        case scanning, invited(Invitation), answered(InvitationAnswer), trusted(DeviceCard, Data?), stored(UUID, Data)
+        case scanning, invited(Invitation), answered(InvitationAnswer), trusted(DeviceCard, Data?), stored(Household.OpenedBundle, Data)
     }
 
     @Environment(\.appLocale) private var app
@@ -180,6 +181,7 @@ struct ScanView: View {
     @Environment(Session.self) private var session
     /// The invitation that this iPhone shows now.
     var invitation: Invitation?
+    /// The invitation has its answer now and must not accept another one.
     var onTrust: () -> Void = {}
     @State private var step = Step.scanning
     @State private var reader = readCodes()
@@ -187,13 +189,15 @@ struct ScanView: View {
     @State private var problem: String?
     /// A complete series was refused. Its next frame must not remove the explanation.
     @State private var refused = false
+    /// A new camera view reads the same code again.
+    @State private var attempt = 0
 
     var body: some View {
         PrivateSheet(title: app.text("Scan a code", table: "Exchange")) {
             switch step {
             case .scanning:
                 Section {
-                    CodeCamera(read: read).frame(minHeight: 300).listRowInsets(EdgeInsets())
+                    CodeCamera(read: read).id(attempt).frame(minHeight: 300).listRowInsets(EdgeInsets())
                     if let progress, progress.total > 1 {
                         ProgressView(value: Double(progress.found), total: Double(progress.total)) {
                             Text(app.text("Parts — \(Int(progress.found)) of \(Int(progress.total))", table: "Exchange"))
@@ -214,6 +218,8 @@ struct ScanView: View {
                             Button(app.text("Scan again", table: "Exchange"), systemImage: "arrow.clockwise") {
                                 self.problem = nil
                                 refused = false
+                                reader = readCodes()
+                                attempt += 1
                             }.accessibilityIdentifier("scan.again")
                         }
                     }
@@ -247,11 +253,18 @@ struct ScanView: View {
                         ? app.text("You can now send a status, a message or the plan.", table: "Exchange")
                         : app.text("Show this answer to \(card.person). The exchange starts after they scan it.", table: "Exchange"))
                 }
-                Section { Button(app.text("Done", table: "Exchange")) { dismiss(); onTrust() }.accessibilityIdentifier("scan.done") }
-            case let .stored(peer, receipt):
+                Section { Button(app.text("Done", table: "Exchange")) { dismiss() }.accessibilityIdentifier("scan.done") }
+            case let .stored(bundle, receipt):
+                let peer = bundle.sender
                 Section {
-                    Label(app.text("The data from \(person(peer)) is saved.", table: "Exchange"), systemImage: "tray.and.arrow.down.fill")
-                        .accessibilityIdentifier("scan.stored")
+                    if bundle.refused.isEmpty {
+                        Label(app.text("The data from \(person(peer)) is saved.", table: "Exchange"), systemImage: "tray.and.arrow.down.fill")
+                            .accessibilityIdentifier("scan.stored")
+                    } else {
+                        let kinds = Set(bundle.refused.map { $0?.title(app) ?? app.text("Unknown", table: "Family") }).sorted().joined(separator: ", ")
+                        Label(app.text("Not accepted from \(person(peer)): \(kinds). Update the app on both iPhones and try again.", table: "Exchange"), systemImage: "exclamationmark.triangle")
+                            .accessibilityIdentifier("scan.refused")
+                    }
                     CodeView(data: receipt)
                 } footer: {
                     Text(app.text("Show this code to \(person(peer)). It contains your receipt and your waiting data.", table: "Exchange"))
@@ -290,9 +303,9 @@ struct ScanView: View {
             return .invited(value)
         }
         if let value = try InvitationAnswer.read(data, for: invitation) { return .answered(value) }
-        let peer = try session.openBundle(data)
-        guard let receipt = try session.household?.bundle(for: peer) else { throw ExchangeError.notSaved }
-        return .stored(peer, receipt)
+        let bundle = try session.openBundle(data)
+        guard let receipt = try session.household?.bundle(for: bundle.sender) else { throw ExchangeError.notSaved }
+        return .stored(bundle, receipt)
     }
 
     private func accept(_ invitation: Invitation) {
@@ -311,6 +324,7 @@ struct ScanView: View {
             guard let invitation else { throw ExchangeError.expired }
             try session.exchange { try $0.trust(answer.card, member: invitation.guest, knowsMeAs: invitation.host) }
             step = .trusted(answer.card, nil)
+            onTrust()
         } catch { problem = error.exchangeText(app) }
     }
 }

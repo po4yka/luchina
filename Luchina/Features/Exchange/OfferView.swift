@@ -23,8 +23,7 @@ extension Agreement {
         switch part {
         case .people:
             return [join(app.text("City"), city)].filter { _ in !city.trimmed.isEmpty } + members.map { member in
-                join(name(member.id), member.role?.title(app), member.language.map(app.languageName), member.zone, member.phone, member.duties,
-                     member.sharesSupplies ? nil : app.text("Does not use household supplies", table: "Family"))
+                join(name(member.id), member.role?.title(app), member.language.map(app.languageName), member.zone, member.phone, member.duties)
             } + pets.enumerated().map { index, pet in
                 join(pet.name.trimmed.isEmpty ? app.text("Pet \(index + 1)", table: "Family") : pet.name, name(pet.caregiver), pet.note)
             } + groups.map { group in
@@ -82,6 +81,11 @@ struct OfferView: View {
                         if part == .people, !plan.canTakePeople(from: offer) {
                             Text(ExchangeError.planWithoutMe.text(app)).foregroundStyle(.secondary)
                         }
+                        if part == .people {
+                            ForEach(leaving(plan)) { peer in
+                                Text(app.text("The other version ends the trust in the iPhone of \(peer.person).", table: "Exchange")).foregroundStyle(.secondary)
+                            }
+                        }
                         Picker(app.text("Keep", table: "Exchange"), selection: $choices[part]) {
                             if choices[part] == nil { Text(app.text("Select", table: "Exchange")).tag(Bool?.none) }
                             Text(app.text("My version", table: "Exchange")).tag(Bool?.some(false))
@@ -105,6 +109,12 @@ struct OfferView: View {
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .exchangeAlert($problem)
         }
+    }
+
+    private func leaving(_ plan: Household) -> [Peer] {
+        plan.exchange?.active.filter { peer in
+            plan.members.contains { $0.id == peer.member } && !offer.agreement.members.contains { $0.id == peer.member }
+        } ?? []
     }
 
     private func version(_ revision: PlanRevision) -> String {
