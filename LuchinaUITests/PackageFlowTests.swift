@@ -24,7 +24,8 @@ final class PackageFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !element.waitForExistence(timeout: 8) || !element.isHittable {
+        // A list creates a row only when it is near the screen. Scroll soon.
+        if !element.waitForExistence(timeout: 2) || !element.isHittable {
             for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
         }
         XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
@@ -46,14 +47,16 @@ final class PackageFlowTests: XCTestCase {
         tap(app.buttons["package.download"])
     }
 
-    func testReleaseStateExplainsThatDownloadsAreClosed() {
-        for locale in ["en-001", "ru-GE", "ka-GE"] {
-            open(nil, locale: locale, large: true)
-            XCTAssertTrue(app.descendants(matching: .any)["packages.closed"].firstMatch.waitForExistence(timeout: 8))
-            XCTAssertFalse(app.buttons["packages.check"].exists)
-            capture("closed-\(locale)")
-            app.terminate()
-        }
+    // One language for each test. The runner is slow, and a test must stay short.
+    func testReleaseStateIsClosedInEnglish() { checkClosed("en-001") }
+    func testReleaseStateIsClosedInRussian() { checkClosed("ru-GE") }
+    func testReleaseStateIsClosedInGeorgian() { checkClosed("ka-GE") }
+
+    private func checkClosed(_ locale: String) {
+        open(nil, locale: locale, large: true)
+        XCTAssertTrue(app.descendants(matching: .any)["packages.closed"].firstMatch.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["packages.check"].exists)
+        capture("closed-\(locale)")
     }
 
     func testDownloadContinuesAfterTheAppEnds() throws {
@@ -82,15 +85,9 @@ final class PackageFlowTests: XCTestCase {
         XCTAssertTrue(installed.waitForNonExistence(timeout: 8))
     }
 
-    func testPauseFailureAndMissingSpace() throws {
+    func testPauseAndDamagedFile() throws {
         let server = try PackageServer()
         server.publish(TestPackage(files: ["a.bin": Data(count: 3_000_000)]))
-        // The size is above the free space of each device. The app must not ask for the file.
-        server.publish(TestPackage(id: "map.large", files: ["a.bin": Data(count: 1)], changes: [
-            "size": 900_000_000_000 + 1,
-            "files": [["path": "a.bin", "size": 1, "sha256": String(repeating: "a", count: 64)] as [String: any Sendable],
-                      ["path": "b.bin", "size": 900_000_000_000, "sha256": String(repeating: "a", count: 64)]],
-        ]))
         server.hold("/map.test/1/a.bin", 1_000_000)
         open(server, large: true)
         download("map.test")
@@ -103,8 +100,19 @@ final class PackageFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["transfer.retry"].waitForExistence(timeout: 20))
         capture("failed")
         tap(app.buttons["transfer.cancel"])
-        tap(app.buttons["package.map.large"])
-        tap(app.buttons["package.download"])
+        XCTAssertTrue(app.buttons["transfer.retry"].waitForNonExistence(timeout: 8))
+    }
+
+    func testMissingSpaceAndMissingList() throws {
+        let server = try PackageServer()
+        // The size is above the free space of each device. The app must not ask for the file.
+        server.publish(TestPackage(id: "map.large", files: ["a.bin": Data(count: 1)], changes: [
+            "size": 900_000_000_000 + 1,
+            "files": [["path": "a.bin", "size": 1, "sha256": String(repeating: "a", count: 64)] as [String: any Sendable],
+                      ["path": "b.bin", "size": 900_000_000_000, "sha256": String(repeating: "a", count: 64)]],
+        ]))
+        open(server, large: true)
+        download("map.large")
         XCTAssertTrue(app.buttons["transfer.retry"].waitForExistence(timeout: 8))
         capture("no-space")
         XCTAssertFalse(server.requests.contains { $0.path.hasPrefix("/map.large") })
@@ -112,5 +120,22 @@ final class PackageFlowTests: XCTestCase {
         tap(app.buttons["packages.check"])
         XCTAssertTrue(app.descendants(matching: .any)["packages.check.failed"].firstMatch.waitForExistence(timeout: 20))
         capture("list-not-available")
+    }
+
+    func testWithdrawalReplacesAnOpenGuide() throws {
+        let server = try PackageServer()
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1]}]}"#.utf8)
+        server.publish(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list]))
+        server.hold("/guides/1/withdrawals.json", 1)
+        open(server)
+        download("guides")
+        XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
+        tap(app.buttons["public.urgent"].firstMatch)
+        tap(app.buttons["guide.meeting-point"])
+        XCTAssertTrue(app.buttons["guide.next"].waitForExistence(timeout: 8))
+        server.hold("/guides/1/withdrawals.json", nil)
+        XCTAssertTrue(app.descendants(matching: .any)["guide.withdrawn"].firstMatch.waitForExistence(timeout: 30))
+        XCTAssertFalse(app.buttons["guide.next"].exists)
+        capture("withdrawn")
     }
 }
