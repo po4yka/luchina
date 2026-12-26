@@ -171,6 +171,7 @@ struct GuideLibrary {
     static let appGuides: Set = ["meeting-point", "share-status"]
 
     let guides: [GuideDocument]
+    let withdrawals: GuideWithdrawals
 
     private static let current = Mutex<GuideLibrary?>(nil)
 
@@ -213,6 +214,7 @@ struct GuideLibrary {
             list = try packages?.savedWithdrawals().map { try bundled.adding(.read($0)) } ?? bundled
         } catch {
             guides = []
+            self.withdrawals = GuideWithdrawals(format: 1, withdrawn: [])
             return
         }
 
@@ -230,6 +232,7 @@ struct GuideLibrary {
             found[id] = guide
         }
         guides = Array(found.values)
+        self.withdrawals = list
     }
 
     private static func updates(_ folder: PackageFolder) -> [(id: String, file: (guide: Data, review: Data?))] {

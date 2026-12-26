@@ -363,10 +363,13 @@ private let part = "tiles/a.bin"
         try JSONSerialization.data(withJSONObject: ["format": 1, "withdrawn": [["id": id, "versions": versions, "reason": "Test"]]])
     }
 
+    private func library(_ test: Fixture) -> GuideLibrary {
+        GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
+                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
+    }
+
     private func guides(_ test: Fixture) -> [String: Int] {
-        let library = GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
-                                   withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
-        return Dictionary(uniqueKeysWithValues: library.guides.map { ($0.id, $0.version) })
+        Dictionary(uniqueKeysWithValues: library(test).guides.map { ($0.id, $0.version) })
     }
 
     @Test func `a signed withdrawal stays in effect offline`() async throws {
@@ -379,6 +382,7 @@ private let part = "tiles/a.bin"
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)
         #expect(guides(test)["share-status"] == 1)
+        #expect(library(test).withdrawals.contains("meeting-point", 1) && !library(test).withdrawals.contains("meeting-point", 2))
         await test.store.remove("guides").value
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)

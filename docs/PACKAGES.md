@@ -90,6 +90,8 @@ The app does these steps in this order. A failure at any step keeps the installe
 
 The app checks the signature and the file sizes again when it reads an installed package. It checks the hash of guide files each time. It does not calculate the hash of a large file again, because this takes too long at start. If an installed package is not readable, the app shows an error and deletes nothing. The user can remove it.
 
+The app does not remember the version of a removed package. After the removal, it accepts an older signed version, as on a new iPhone. The withdrawals of guides stay in effect.
+
 The files are in `Application Support/Packages`. This folder is not in backups. The protection class is `completeUntilFirstUserAuthentication`, so a download can finish on a locked iPhone. After a restart, the files are readable only after the first unlock of the iPhone. They never depend on the lock of the plan. The withdrawal list has no protection class because it must always be readable.
 
 ## Downloads
@@ -105,7 +107,7 @@ A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.jso
 
 `withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json`. The app only adds entries to this file and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. If the saved list exists but is not readable, the app hides all guides from files, as it does for the bundled list.
 
-A guide that is open at the time of the withdrawal stays open until the user closes it.
+If a guide is open at the time of its withdrawal, the app replaces its steps with a warning and stops the speech and the rhythm. The emergency call stays on the screen. An update without a withdrawal does not change an open guide.
 
 ## Use a package in a feature
 
