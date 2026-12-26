@@ -4,6 +4,34 @@ import XCTest
 final class ExperienceFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
+    /// A widget, a control or Siri can ask while a private screen and Settings are open.
+    func testASystemRequestLocksThePlanAndClosesSettings() throws {
+        launch("en-GE", arguments: ["-simulateLight"])
+        app.tabBars.buttons["Supplies"].tap()
+        tap(app.buttons["private.unlock"])
+        XCTAssertTrue(app.buttons["private.unlock"].disappears())
+        app.tabBars.buttons["Now"].tap()
+        app.navigationBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].appears())
+        app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
+        XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
+        capture("System light")
+        app.open(try XCTUnwrap(URL(string: "luchina-function:/urgent")))
+        XCTAssertTrue(app.buttons["public.close"].appears(timeout: 12))
+        app.buttons["public.close"].tap()
+        XCTAssertFalse(app.switches["light.steady"].firstMatch.exists)
+        app.tabBars.buttons["Supplies"].tap()
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
+
+        // A public function also works before the first setup.
+        launch("setup", arguments: ["-simulateLight"])
+        XCTAssertTrue(app.buttons["setup.continue"].appears(timeout: 12))
+        app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
+        XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
+        app.buttons["function.close"].tap()
+        XCTAssertTrue(app.buttons["setup.continue"].appears())
+    }
+
     private func launch(_ locale: String, large: Bool = false, arguments: [String] = []) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments

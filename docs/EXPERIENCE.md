@@ -79,6 +79,30 @@ The simple view shows the mode, the two status buttons, a call to a trusted pers
 
 A status is a local record. The user selects the recipient and confirms each message. A call uses a `tel:` link, and iOS asks before it starts the call. The app calls nobody without the user.
 
+## System functions
+
+One widget, one control and one action open six public functions: the urgent guides, the light, the compass, water, hospital and phrases. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
+
+An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. If the plan is open at that time, the app locks it before it shows the function.
+
+Before the first setup, the urgent guides, the light, the compass and the phrases open above the setup. A request for water or a hospital waits until the setup ends, because there is no map before it.
+
+No widget, control, action or notification contains data of the plan. The extension has no app group and no access to the Keychain, so it cannot read the plan. The widget shows only the name and the symbol of the function that the user selected.
+
+The system uses the language of the iPhone for these names. The language that the user selected in the app applies only in the app.
+
+The values `urgent`, `light`, `compass`, `water`, `hospital` and `phrases`, the name `OpenFunctionIntent` and the kinds `function` and `function.control` are in the saved shortcuts and widgets of the user. Do not change them.
+
+### Timers, notifications and Live Activities
+
+The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. No new notification is necessary for the functions of this version.
+
+There is no Live Activity. The only timer of the app that continues in the background is the shelter timer, and its shortest period is 24 hours. [iOS ends a Live Activity after a maximum of eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). A shelter countdown that disappears before the period ends can look like a permission to go outside.
+
+### Signing
+
+The extension has the bundle identifier of the app with the suffix `.widgets` in each build type: `io.github.po4yka.luchina.debug.widgets`, `io.github.po4yka.luchina.beta.widgets`, `io.github.po4yka.luchina.rc.widgets` and `io.github.po4yka.luchina.widgets`. A build for the simulator needs no signing. For a physical iPhone, each used build type needs an App ID and a provisioning profile for the extension from the same team as the app. Automatic signing in Xcode can create them. No capability is necessary.
+
 ## Data
 
 The mode, the tour, the simple view, the package size, the rehearsal and the date of the last backup are in `UserDefaults`. They contain no part of the plan. The plan format has no change.

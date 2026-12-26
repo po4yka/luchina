@@ -84,6 +84,8 @@ final class SavedSelection {
 struct RootView: View {
     @AppStorage("appLocale") private var identifier = ""
     @State private var saved = SavedSelection()
+    /// The tools lock the plan. Before the setup there is no plan, so this session stays locked.
+    @State private var locked = Session()
 
     var body: some View {
         switch StartScreen(identifier: identifier.isEmpty ? saved.identifier : identifier, isReadable: saved.isReadable) {
@@ -96,6 +98,9 @@ struct RootView: View {
                 PublicSettings.store.set(true, forKey: PublicSettings.tourPending)
                 identifier = $0.identifier
             }
+            .modifier(SystemRequests())
+            .environment(locked)
+            .environment(\.appLocale, .suggested)
         case .waiting:
             // Nobody sees this screen, because the iPhone is locked.
             Color(uiColor: .systemGroupedBackground)
@@ -199,6 +204,7 @@ private struct MainTabs: View {
                     }
             }
         }
+        .modifier(SystemRequests(prepare: closeForRequest, openPlace: open))
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
@@ -239,6 +245,18 @@ private struct MainTabs: View {
                 UnlockView(tab: item)
             }
         }
+    }
+
+    /// The system can ask at any time. The function must be visible, so the app closes the other screens, as it does in the background.
+    private func closeForRequest() {
+        (showSettings, tour, interrupted, resumed) = (false, false, nil, nil)
+        lock()
+    }
+
+    private func open(_ shortcut: Shortcut, _ kind: PlaceKind) {
+        // Without a map, the tab tells how to get one.
+        if shortcut.isAvailable(package: map.selected(in: PackageStore.shared.savedMaps), area: map.area) { map.opening = .places(kind) }
+        tab = .map
     }
 
     private func lock() {
