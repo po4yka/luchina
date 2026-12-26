@@ -31,7 +31,7 @@ struct FamilyRecoveryView: View {
                     }.accessibilityIdentifier("recovery.get")
                 }
             }
-            .navigationTitle(app.text("Recovery with a family iPhone", table: "Recovery"))
+            .navigationTitle(app.text("Recovery", table: "Recovery"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(isPresented: $showsCode) { CodeSheet() }

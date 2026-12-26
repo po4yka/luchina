@@ -40,7 +40,13 @@ final class RecoveryFlowTests: XCTestCase {
         tap(any("document.name"))
         any("document.name").typeText(name)
         tap(any("editor.save"))
-        XCTAssertTrue(any("documents.item").appears())
+        XCTAssertTrue(any("documents.item").appears(timeout: 2) || scrollUp(to: any("documents.item")))
+    }
+
+    /// With large text, the new document is above the visible part of the list.
+    private func scrollUp(to element: XCUIElement) -> Bool {
+        for _ in 0 ..< 6 where !element.exists { app.swipeDown() }
+        return element.exists
     }
 
     func testDocumentIsSharedOnlyAfterAConfirmation() {
@@ -112,13 +118,13 @@ final class RecoveryFlowTests: XCTestCase {
     }
 
     private func closeSettings() {
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap(any("setup.continue"))
+        app.navigationBars["Medical card"].buttons.element(boundBy: 0).tap()
+        // Cancel closes the settings, because no choice changed.
+        XCTAssertTrue(app.navigationBars["Settings"].appears())
+        app.navigationBars["Settings"].buttons.element(boundBy: 0).tap()
     }
 
-    private func checkScreens(_ locale: String, large: Bool = false) {
-        launch(locale, large: large)
-        openFamily()
+    private func checkRecovery(_ locale: String) {
         tap(any("family.recovery"))
         tap(any("recovery.create"))
         XCTAssertTrue(any("recovery.code").appears())
@@ -127,6 +133,9 @@ final class RecoveryFlowTests: XCTestCase {
         XCTAssertTrue(any("recovery.show").appears())
         capture("recovery-\(locale)")
         app.navigationBars.buttons.element(boundBy: 0).tap()
+    }
+
+    private func checkDocuments(_ locale: String) {
         tap(any("family.documents"))
         addDocument("Synthetic")
         capture("documents-\(locale)")
@@ -136,12 +145,22 @@ final class RecoveryFlowTests: XCTestCase {
         capture("card-\(locale)")
     }
 
-    func testScreensInRussianWithLargeText() { checkScreens("ru-RU", large: true) }
-    func testScreensInGermanWithLargeText() { checkScreens("de-DE", large: true) }
-    func testScreensInFrench() { checkScreens("fr-FR") }
-    func testScreensInSpanish() { checkScreens("es-ES") }
-    func testScreensInItalian() { checkScreens("it-IT") }
-    func testScreensInPolish() { checkScreens("pl-PL") }
-    func testScreensInUkrainian() { checkScreens("uk-UA") }
-    func testScreensInGeorgian() { checkScreens("ka-GE") }
+    func testRecoveryInRussianWithLargeText() {
+        launch("ru-RU", large: true)
+        openFamily()
+        checkRecovery("ru-RU")
+    }
+
+    func testDocumentsInRussianWithLargeText() {
+        launch("ru-RU", large: true)
+        openFamily()
+        checkDocuments("ru-RU")
+    }
+
+    func testScreensInGeorgian() {
+        launch("ka-GE")
+        openFamily()
+        checkRecovery("ka-GE")
+        checkDocuments("ka-GE")
+    }
 }

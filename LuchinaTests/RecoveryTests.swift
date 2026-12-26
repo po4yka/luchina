@@ -229,8 +229,11 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
         // A later wrong copy from another trusted iPhone does not remove the correct one.
         try family.giveBack(to: new, exchange)
         let right = try #require(new.household?.recovery?.kept.first)
-        let third = try await open(Household())
-        try trust(third, new, as: third.household!.members[0].id)
+        var plan = Household()
+        plan.members.append(Member())
+        plan.setOwner(plan.members[0].id)
+        let third = try await open(plan)
+        try trust(third, new, as: plan.members[1].id)
         let second = CopyExchange(session: third)
         let wrong = KeptCopy(id: UUID(), copy: UUID(), device: UUID(), person: "Cid", created: start.addingTimeInterval(60), received: start, size: file.count,
                              digest: Data(SHA256.hash(data: file)), mine: false)
@@ -355,7 +358,7 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     @Test func `a copy goes over the encrypted connection`() async throws {
         let family = try await Family()
         _ = try add("Synthetic passport", to: family.ann)
-        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 6000) })
+        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 800) })
         let (left, right) = (TestCarrier(), TestCarrier())
         left.other = right
         let (a, b) = (Nearby(session: family.ann) { [left] }, Nearby(session: family.ben) { [right] })

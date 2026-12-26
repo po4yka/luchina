@@ -193,7 +193,7 @@ struct DocumentEditor: View {
     }
 
     var body: some View {
-        Editor(title: app.text("Document", table: "Documents"), valid: document.valid, save: save) {
+        Editor(title: app.text("Document", table: "Documents"), draft: document, valid: document.valid, save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Documents"), prompt: document.kind.title(app), text: $document.name, fieldID: "document.name")
                 Picker(app.text("Type", table: "Documents"), selection: $document.kind) {
@@ -220,6 +220,8 @@ struct DocumentEditor: View {
                 Text(app.text("The app shows a reminder in the review list 60 days before this date.", table: "Documents"))
             }
         }
+        // A swipe must not lose the scanned pages.
+        .interactiveDismissDisabled(pdf != nil)
     }
 
     private func save() -> Bool {
