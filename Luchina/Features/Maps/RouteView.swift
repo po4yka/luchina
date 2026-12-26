@@ -79,6 +79,9 @@ struct RouteView: View {
                         detail: app.text("The app does not know about closed roads, damage or danger. Follow the signs and the officials on site.", table: "Maps"),
                         symbol: "exclamationmark.triangle.fill", color: .orange)
                 .accessibilityIdentifier("route.warning")
+            if model.mode == .walking {
+                Label(app.text("The way can follow a main road without a sidewalk.", table: "Maps"), systemImage: "figure.walk").accessibilityIdentifier("route.walking")
+            }
             Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
                 model.showRoute()
                 close()

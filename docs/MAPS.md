@@ -53,11 +53,11 @@ The script leaves out places with the access `private` or `no` and places that a
 
 The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. The same input gives the same file.
 
-valhalla-mobile 0.6.6 contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
+The app uses the released binary of valhalla-mobile 0.6.6 (22.4 MB) through the local package [RouteLibrary](../Packages/RouteLibrary/Package.swift). Swift Package Manager checks its SHA-256. The package of that project needs the complete Git history of Valhalla (1.2 GB), so the app does not use it. The binary contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
 
 The script uses no file for country borders, time zones and heights, because each of them needs a separate download. The effects on the routes are:
 
-- The builder assumes traffic on the right side. Do not publish routes for a country with traffic on the left side without the file for borders.
+- The builder assumes traffic on the right side. The app gives routes only if the manifest names each country of the area in `regions`, and all of them have traffic on the right side. Without `regions`, the map opens and tells that it has no routes. Name also each neighbor country in the box, for example `["TH", "LA"]`.
 - The rules that a country has for unmarked roads are not applied, for example the default access on foot. Only the marks in the data count.
 - A border crossing adds no time.
 - A restriction for some hours of the day is not applied.
@@ -90,13 +90,16 @@ The meeting points are on the map only while the plan is unlocked. After a lock,
 | No road within 1 km of the start or the end | The data has no road or path there. |
 | The roads do not connect the points | A way can exist outside the saved area. |
 | More than 250 km on foot or 5000 km by car | The distance is too long. |
-| `routes.tar` is damaged | Remove the map and download it again. |
+| `routes.tar` does not have the hash of the manifest | Remove the map and download it again. |
+| The area has a country with traffic on the left side, or `regions` is missing | The app gives no routes on this map. |
 
 If the nearest road is 50 m or more from the start or the end, the app shows this distance. The time has no stops and no traffic. Each route has a warning that the app does not know about closed roads, damage or danger.
 
 The tests compare routes with known roads: about 1.7 km on foot from the capital to Escaldes, 6.7 km by car to Encamp, and 21 km by car from Encamp to Pas de la Casa on the CG-2.
 
-The setup of the engine has no address of a server. A check of the network functions of the process during six pairs of points found only the local socket of the system log.
+The setup of the engine has no address of a server. The app also gives the engine no network client, so the engine cannot load a tile from a server. The engine trusts the offsets in `routes.tar`, so the app compares the file with the signed manifest before it opens the file. [routes.json](../Luchina/Resources/routes.json) has the settings of the library with 64 MB for tiles. `TimeZones` has the time zone files 2025b from valhalla-mobile. The engine cannot find a road without them.
+
+A comparison of about 1,160 requests in Andorra with the marks in OpenStreetMap found no car against a one-way street, on stairs or on a footpath, and no person on a motorway. A route uses a private road only if the start or the end is near it. One walk of 21 m used a driveway that is closed to walkers. Walks often follow a main road without a sidewalk, and the app tells this.
 
 ## Size and memory
 
@@ -104,12 +107,16 @@ These values are from 26 December 2026. The app size is a Release build for iPho
 
 | Value | Without maps | With maps | With maps and routes |
 | --- | --- | --- | --- |
-| App on the iPhone | 20.3 MB | 29.4 MB | 43.8 MB |
-| Compressed app | 9.3 MB | 12.8 MB | 16.3 MB |
+| App on the iPhone | 20.3 MB | 29.4 MB | 38.9 MB |
+| Compressed app | 9.3 MB | 12.8 MB | 15.2 MB |
 | Memory on the Now tab | – | 43 MB | Not measured |
 | Memory with the open map | – | 50 MB, and 56 MB after two zoom steps | Not measured |
 
+The last column also contains 22 guides that came to `main` after the first two columns.
+
 The first map also stores 1.7 MB of drawn letters in the caches folder.
+
+The route engine added at most 20 MB of memory during 700 requests in Andorra, measured with a small program in the simulator. A large country can need more. The limit for the tiles is 64 MB.
 
 ## Limits
 

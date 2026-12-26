@@ -90,6 +90,7 @@ actor RouteEngine {
         if let open, open.tiles == tiles { return open.engine }
         close()
         guard try packageHash(tiles.url) == (tiles.size, tiles.sha256) else { throw RouteError.failed }
+        try Self.linkTimeZones()
         let setup = URL.temporaryDirectory.appending(path: "routes.json")
         try Self.setup(tiles.url).write(to: setup, options: .atomic)
         guard let engine = route_library_open(setup.path) else { throw RouteError.failed }
@@ -105,6 +106,15 @@ actor RouteEngine {
         files["tile_extract"] = tiles.path
         setup["mjolnir"] = files
         return try JSONSerialization.data(withJSONObject: setup)
+    }
+
+    /// The engine reads the time zones only from this folder. Without them it reports that no road is near.
+    private static func linkTimeZones() throws {
+        guard let zones = Bundle.main.url(forResource: "TimeZones", withExtension: nil) else { throw RouteError.failed }
+        let link = URL.libraryDirectory.appending(path: "tzdata")
+        // The folder of the app changes with each update.
+        try? FileManager.default.removeItem(at: link)
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: zones)
     }
 
     private struct Failure: Decodable {

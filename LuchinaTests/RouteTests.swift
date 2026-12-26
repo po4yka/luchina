@@ -45,6 +45,24 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         await RouteEngine.shared.close()
     }
 
+    /// Each pair has a short way that is closed to cars, so a car needs a much longer way.
+    @Test func carsFollowOneWayStreetsAndAvoidStairs() async throws {
+        let road = try file(tiles())
+        defer { try? FileManager.default.removeItem(at: road.url) }
+        // Against the direction of Carrer Josep Viladomat.
+        let (end, start) = (point(42.5110782, 1.5399383), point(42.5106467, 1.5411686))
+        let walk = try await RouteEngine.shared.route(in: road, from: end, to: start, by: .walking)
+        let drive = try await RouteEngine.shared.route(in: road, from: end, to: start, by: .driving)
+        #expect(walk.meters < 150 && drive.meters > 3000)
+        // The stairs with the number 28833468 in OpenStreetMap.
+        let (top, bottom) = (point(42.544615, 1.518785), point(42.5442591, 1.521391))
+        let climb = try await RouteEngine.shared.route(in: road, from: top, to: bottom, by: .walking)
+        let around = try await RouteEngine.shared.route(in: road, from: top, to: bottom, by: .driving)
+        #expect(climb.meters < 300 && climb.steps.contains { $0.turn == .stairs })
+        #expect(around.meters > 2500 && !around.steps.contains { $0.turn == .stairs })
+        await RouteEngine.shared.close()
+    }
+
     /// An address in the setup could start a request for road tiles or for statistics.
     @Test func setupHasNoServer() throws {
         let data = try RouteEngine.setup(URL(filePath: "/a b/routes.tar"))
