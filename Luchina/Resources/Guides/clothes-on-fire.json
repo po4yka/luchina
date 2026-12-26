@@ -1,0 +1,146 @@
+{
+  "format": 1,
+  "id": "clothes-on-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tshirt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "burns": {
+      "title": "Burns and scalds",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/burns-and-scalds/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Clothes on fire",
+    "ru": "Горит одежда"
+  },
+  "scope": {
+    "en": "For burning clothes on you or on another person.",
+    "ru": "Когда одежда горит на вас или на другом человеке."
+  },
+  "terms": {
+    "en": "clothes fire burning person stop drop roll flames",
+    "ru": "горит одежда загорелась человек горит пламя рубашка остановиться лечь катиться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop. Do not run: running makes the flames worse. If another person is on fire, tell them to follow these steps.",
+        "ru": "Остановитесь. Не бегите: от бега пламя разгорается. Если горит другой человек, подсказывайте ему эти шаги."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your clothes catch fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drop to the ground and cover your face with your hands.",
+        "ru": "Лягте на землю или на пол и закройте лицо руками."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Roll over and over, or back and forth, until the fire is out.",
+        "ru": "Перекатывайтесь с боку на бок, пока огонь не погаснет."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if your clothes catch fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you or another person cannot drop and roll, smother the flames with a heavy coat, a blanket or a towel.",
+        "ru": "Если вы или другой человек не можете лечь и перекатываться, накройте пламя плотным пальто, одеялом или полотенцем, чтобы сбить огонь."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your clothes catch fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the flames are out, call the emergency number at once. If the building is on fire, first get out.",
+        "ru": "Как только пламя погасло, сразу звоните в экстренную службу. Если горит здание, сначала выйдите наружу."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cool the burn with cool water at once. Then use the card “Burns and scalds”.",
+        "ru": "Сразу охлаждайте ожог прохладной водой. Дальше действуйте по карточке «Ожоги»."
+      },
+      "support": [
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "burns",
+          "passage": "What to do if you have a burn or scald"
+        }
+      ]
+    }
+  ]
+}

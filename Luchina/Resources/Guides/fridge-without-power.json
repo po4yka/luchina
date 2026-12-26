@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "fridge-without-power",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "refrigerator.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodchart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodfsis": {
+      "title": "Keep Your Food Safe During Emergencies: Power Outages, Floods & Fires",
+      "publisher": "US Department of Agriculture",
+      "url": "https://www.fsis.usda.gov/food-safety/safe-food-handling-and-preparation/emergencies/keep-your-food-safe-during-emergencies",
+      "region": "US",
+      "published": "2013-08-07",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "keep food cold for about 4 hours if it is unopened"
+    },
+    "full": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "approximately 48 hours (24 hours if it is half full)"
+    },
+    "half": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "approximately 48 hours (24 hours if it is half full)"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    }
+  },
+  "title": {
+    "en": "Fridge and freezer without power",
+    "ru": "Холодильник без электричества"
+  },
+  "scope": {
+    "en": "To keep food cold during a power cut. When the power is back, use the card “Food after a power cut”.",
+    "ru": "Как сохранить еду холодной, пока нет электричества. Когда его включат, действуйте по карточке «Еда после отключения электричества»."
+  },
+  "terms": {
+    "en": "fridge freezer refrigerator food cold power cut ice cooler",
+    "ru": "холодильник морозильник морозилка еда продукты лёд нет света размораживается сумка холодильник"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep the doors of the fridge and the freezer closed. Write down when the power went off.",
+        "ru": "Не открывайте холодильник и морозильник. Запишите, когда отключили электричество."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A closed fridge keeps food cold for about {fridge} hours. A closed freezer keeps it cold for about {full} hours if it is full, and for about {half} hours if it is half full.",
+        "ru": "Закрытый холодильник держит холод около {fridge} часов. Закрытый морозильник держит холод около {full} часов, если он полный. Если он заполнен наполовину, то около {half} часов."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take during a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the power can stay off for more than {fridge} hours, do not wait: before that time ends, move meat, fish, milk, eggs and cooked food to a cool box with ice or frozen gel packs.",
+        "ru": "Если света может не быть дольше {fridge} часов, не ждите: до конца этого срока переложите мясо, рыбу, молоко, яйца и готовую еду в сумку-холодильник со льдом или замороженными аккумуляторами холода."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take during a power outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Prepare Yourself Before Power Emergencies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the temperature with a thermometer. Food must stay at {cold} °C ({cold-f} °F) or below.",
+        "ru": "Проверяйте температуру термометром. Еда должна оставаться не теплее {cold} °C ({cold-f} °F)."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take during a power outage"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not put food outside in the snow: the temperature changes and animals can reach it. If it freezes outside, make ice there in containers and put the ice in the fridge.",
+        "ru": "Не кладите еду на улицу в снег: температура там меняется, и до еды могут добраться животные. Если на улице мороз, заморозьте там воду в ёмкостях и положите этот лёд в холодильник."
+      },
+      "support": [
+        {
+          "source": "foodfsis",
+          "passage": "During a Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For medicines from the fridge, use the card “Medical devices and medicines without power”.",
+        "ru": "О лекарствах из холодильника читайте в карточке «Медицинские приборы и лекарства без электричества»."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Know Your Medical Needs"
+        }
+      ]
+    }
+  ]
+}

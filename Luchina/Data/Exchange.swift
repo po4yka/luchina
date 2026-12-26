@@ -639,12 +639,16 @@ struct FrameBuffer {
     mutating func add(_ data: Data) throws -> [Data] {
         bytes += data
         var packets: [Data] = []
-        while bytes.count >= 4 {
-            let length = bytes.prefix(4).reduce(0) { $0 << 8 | Int($1) }
+        var start = bytes.startIndex
+        // One removal at the end. A removal for each packet copies the remaining bytes each time.
+        defer { bytes = Data(bytes[start...]) }
+        while bytes.endIndex - start >= 4 {
+            let content = start + 4
+            let length = bytes[start ..< content].reduce(0) { $0 << 8 | Int($1) }
             guard (1 ... Self.limit).contains(length) else { throw ExchangeError.damaged }
-            guard bytes.count >= 4 + length else { break }
-            packets.append(Data(bytes.dropFirst(4).prefix(length)))
-            bytes = Data(bytes.dropFirst(4 + length))
+            guard bytes.endIndex - content >= length else { break }
+            packets.append(Data(bytes[content ..< content + length]))
+            start = content + length
         }
         return packets
     }
