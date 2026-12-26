@@ -39,6 +39,19 @@ open Luchina.xcodeproj
 
 Select the **Luchina** scheme in Xcode. To run the app on a physical iPhone, select your signing team. The device must have a passcode to protect personal data. If system authentication is unavailable, you can still read the action cards and check the network.
 
+Each build type has its own app icon and bundle identifier, so you can install all of them on one iPhone.
+
+| Build | Scheme | Icon | Bundle identifier |
+| --- | --- | --- | --- |
+| Debug | **Luchina** → Run | Blue blueprint | `io.github.po4yka.luchina.debug` |
+| Beta | **Luchina Beta** → Run or Archive | Orange blueprint with a BETA label | `io.github.po4yka.luchina.beta` |
+| RC | **Luchina RC** → Run or Archive | Purple blueprint with an RC label | `io.github.po4yka.luchina.rc` |
+| Release | **Luchina** → Archive | App icon | `io.github.po4yka.luchina` |
+
+Each installed build has its own family plan and encryption key. To move the plan to a different build, use Supplies → Backup and restore.
+
+TestFlight needs a separate App Store Connect app record for each bundle identifier. Make the App Store archive with the **Luchina** scheme.
+
 Rebuild the core after you change the Rust code. The build script writes the Swift bindings and a static XCFramework for the iPhone and the ARM64 simulator to `.build/`. Run `xcodegen generate` again after you add, remove, or move files or change the project settings in `project.yml`.
 
 ## Run checks
