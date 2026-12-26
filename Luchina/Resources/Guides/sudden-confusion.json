@@ -43,6 +43,15 @@
       "published": "2025-12-16",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -61,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Ask for the name, the age and today’s date. If the person is suddenly unsure or cannot answer, call the emergency number or go to hospital at once.",
-        "ru": "Спросите имя, возраст и сегодняшнюю дату. Если человек внезапно не может ответить или не уверен, сразу звоните в экстренную службу или отправляйтесь в больницу."
+        "en": "Ask for the name, the age and today’s date. If the person is suddenly unsure or cannot answer, call the emergency number or go to hospital at once. The person must not drive.",
+        "ru": "Спросите имя, возраст и сегодняшнюю дату. Если человек внезапно не может ответить или не уверен, сразу звоните в экстренную службу или отправляйтесь в больницу. Этому человеку нельзя садиться за руль."
       },
       "support": [
         {
@@ -72,6 +81,26 @@
         {
           "source": "confusion",
           "passage": "Go to A&E or call 999 if"
+        },
+        {
+          "source": "confusion",
+          "passage": "Go to A&E or call 999 if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If other people in the home also feel unwell, it can be carbon monoxide. Everybody must go outside at once. If you can, stop the boiler, stove or heater. Do not go back in until you get advice.",
+        "ru": "Если дома плохо и другим людям, это может быть угарный газ. Всем нужно сразу выйти на улицу. Если можете, выключите котёл, плиту или обогреватель. Не возвращайтесь, пока не получите совет специалистов."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         }
       ]
     },
@@ -109,29 +138,21 @@
     },
     {
       "text": {
-        "en": "If other people in the home also feel unwell, it can be carbon monoxide. Everybody must go outside at once. If you can, stop the boiler, stove or heater. Do not go back in until you get advice.",
-        "ru": "Если дома плохо и другим людям, это может быть угарный газ. Всем нужно сразу выйти на улицу. Если можете, выключите котёл, плиту или обогреватель. Не возвращайтесь, пока не получите совет специалистов."
-      },
-      "support": [
-        {
-          "source": "confusion",
-          "passage": "Causes of sudden confusion"
-        },
-        {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stay with the person. Say who you are and where you are. Use simple words and short sentences. Do not ask many questions.",
-        "ru": "Не оставляйте человека. Скажите, кто вы и где вы находитесь. Говорите простыми словами и короткими фразами. Не задавайте много вопросов."
+        "en": "Stay with the person. If the person stops responding, use the card “Unconscious but breathing”, or start CPR if the breathing is not normal. Say who you are and where you are. Use simple words and short sentences. Do not ask many questions.",
+        "ru": "Не оставляйте человека. Если он перестал реагировать, действуйте по карточке «Без сознания, но дышит», а если дышит ненормально, начинайте СЛР. Скажите, кто вы и где вы находитесь. Говорите простыми словами и короткими фразами. Не задавайте много вопросов."
       },
       "support": [
         {
           "source": "confusion",
           "passage": "Things you can do while waiting for an ambulance"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
         }
       ]
     },

@@ -45,6 +45,14 @@ struct EntryField: View {
     }
 }
 
+/// Runs all audio work in order on one background queue, because the audio session can block its thread for many seconds.
+/// A stop always runs after the start before it.
+@globalActor actor SoundActor {
+    static let shared = SoundActor()
+    private let queue = DispatchSerialQueue(label: "sound", qos: .userInitiated)
+    nonisolated var unownedExecutor: UnownedSerialExecutor { queue.asUnownedSerialExecutor() }
+}
+
 /// Turns off Auto-Lock while one or more tools need the screen.
 @MainActor enum KeepAwake {
     private static var owners: Set<ObjectIdentifier> = []

@@ -170,6 +170,12 @@ struct GuideLibrary {
     /// These two guides explain the app. They have no review record and give no safety advice.
     static let appGuides: Set = ["meeting-point", "share-status"]
 
+    /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
+    static let urgentOrder = [
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "recovery-position", "allergic-reaction", "electric-shock",
+        "asthma-attack", "heart-attack", "stroke", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
+    ]
+
     let guides: [GuideDocument]
     let withdrawals: GuideWithdrawals
 

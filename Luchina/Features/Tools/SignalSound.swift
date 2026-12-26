@@ -9,38 +9,62 @@ final class SignalSound {
     }
 
     struct Playback {
-        let setAudible: @MainActor (Bool) -> Void
-        let stop: @MainActor () -> Void
+        let setAudible: @SoundActor (Bool) -> Void
+        let stop: @SoundActor () -> Void
+    }
+
+    @SoundActor private final class Output {
+        var playback: Playback?
+        nonisolated init() {}
     }
 
     private(set) var problem: Problem?
-    private var playback: Playback?
-    @ObservationIgnored private let play: @MainActor (Data, Bool) throws -> Playback
+    private var output: Output?
+    @ObservationIgnored private var starting: Task<Void, Never>?
+    @ObservationIgnored private let play: @SoundActor (Data, Bool) throws -> Playback
 
-    var isPlaying: Bool { playback != nil }
+    /// Also true while the sound starts, so the user can stop it at once.
+    var isPlaying: Bool { output != nil }
 
-    init(play: @escaping @MainActor (Data, Bool) throws -> Playback = SignalSound.playOnSpeaker) {
+    init(play: @escaping @SoundActor (Data, Bool) throws -> Playback = SignalSound.playOnSpeaker) {
         self.play = play
     }
 
     func start(_ sound: Data, audible: Bool = true) {
         stop()
         problem = nil
-        do {
-            playback = try play(sound, audible)
-        } catch {
-            problem = error as? Problem ?? .failed
+        let output = Output()
+        self.output = output
+        starting = Task { @SoundActor [play] in
+            do {
+                try Task.checkCancellation()
+                output.playback = try play(sound, audible)
+            } catch {
+                await self.fail(output, error as? Problem ?? .failed)
+            }
         }
     }
 
+    private func fail(_ output: Output, _ reason: Problem) {
+        // A late failure must not end the next sound.
+        guard self.output === output else { return }
+        self.output = nil
+        problem = reason
+    }
+
     func setAudible(_ audible: Bool) {
-        playback?.setAudible(audible)
+        guard let output else { return }
+        Task { @SoundActor in output.playback?.setAudible(audible) }
     }
 
     func stop() {
-        guard let playback else { return }
-        self.playback = nil
-        playback.stop()
+        guard let output else { return }
+        self.output = nil
+        starting?.cancel()
+        Task { @SoundActor in
+            output.playback?.stop()
+            output.playback = nil
+        }
     }
 
     /// A loud sound must not start again without the user.
@@ -50,17 +74,17 @@ final class SignalSound {
         problem = reason
     }
 
-    static var usesExternalOutput: Bool {
+    @SoundActor static var usesExternalOutput: Bool {
         AVAudioSession.sharedInstance().currentRoute.outputs.contains { $0.portType != .builtInSpeaker }
     }
 
-    static func playOnSpeaker(_ sound: Data, audible: Bool) throws -> Playback {
+    @SoundActor static func playOnSpeaker(_ sound: Data, audible: Bool) throws -> Playback {
         #if DEBUG && targetEnvironment(simulator)
         // A UI test uses this argument, because the simulator plays through the Mac.
         if UserDefaults.standard.bool(forKey: "simulateSound") { return Playback(setAudible: { _ in }, stop: {}) }
         #endif
         let session = AVAudioSession.sharedInstance()
-        let release: @MainActor () -> Void = {
+        let release: @SoundActor () -> Void = {
             try? session.setActive(false, options: .notifyOthersOnDeactivation)
             // Guide speech must obey silent mode again.
             try? session.setCategory(.soloAmbient)
@@ -69,6 +93,8 @@ final class SignalSound {
             // This category plays in silent mode.
             try session.setCategory(.playback)
             try session.setActive(true)
+            // The user can stop the sound while the session starts.
+            try Task.checkCancellation()
             // iOS can select the speaker only in a category that also records. The app does not ask for the microphone.
             if usesExternalOutput { throw Problem.externalOutput }
             let player = try AVAudioPlayer(data: sound)
@@ -138,7 +164,8 @@ extension View {
                 if context?.source != .app { sound.interrupt(.interrupted) }
             }
             .onReceive(center.publisher(for: AVAudioSession.routeChangeNotification).receive(on: DispatchQueue.main)) { _ in
-                if SignalSound.usesExternalOutput { sound.interrupt(.externalOutput) }
+                guard sound.isPlaying else { return }
+                Task { if await SignalSound.usesExternalOutput { sound.interrupt(.externalOutput) } }
             }
             .onReceive(center.publisher(for: AVAudioSession.mediaServicesWereResetNotification).receive(on: DispatchQueue.main)) { _ in
                 sound.interrupt(.failed)
@@ -161,7 +188,7 @@ struct SoundProblem: View {
         switch problem {
         case .failed: app.text("Could not play the sound. Try again.", table: "Whistle")
         case .interrupted: app.text("Another app or a call interrupted the sound. Start it again.", table: "Whistle")
-        case .externalOutput: app.text("The signal uses only the iPhone speaker. Unplug the headphones or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
+        case .externalOutput: app.text("The signal uses only the iPhone speaker. Disconnect headphones and other audio devices, or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
         }
     }
 }

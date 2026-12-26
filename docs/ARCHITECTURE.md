@@ -208,6 +208,8 @@ The sky tool sends the limits of the local day to Rust. Swift calculates them in
 
 The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
 
+The audio session can block its thread for many seconds. Therefore the rhythm, the whistle and Morse code do all audio work on `SoundActor`, one background queue that keeps the order of starts and stops. The visible beat starts at once. If the sound does not start in one second, the card says that there is no sound. A stop cancels a start that is not complete, so no sound follows.
+
 ## Build boundaries
 
 [project.yml](../project.yml) defines the app and test targets. [build-core.sh](../scripts/build-core.sh) produces Swift bindings and a static XCFramework with ARM64 device and simulator slices. Keep both outputs together under `.build/`. Regenerate them after a Rust change. Regenerate the tracked Xcode project with XcodeGen after a file list or settings change. See [Verification](TESTING.md).

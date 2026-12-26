@@ -28,14 +28,14 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 
 | Field | Content |
 | --- | --- |
-| `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. |
+| `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
-| `illustration` | Optional `name` of an image set and a `label` in both languages |
+| `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Content review
 
@@ -54,7 +54,7 @@ Resolve each finding from the source, not by a vote. If a resolution changes the
 }
 ```
 
-Use `null` as the resolution of an open finding. If a model is not available, add its entry with one open finding that gives the reason. The guide stays hidden until you replace this entry with the result.
+Use `null` as the resolution of an open finding. Add an entry only for a check that took place. The app counts each entry as a check by its vendor. If a model is not available, add nothing: the guide stays hidden without the second vendor.
 
 The owner reads the card, the sources and the findings, then decides. Only record a decision that the owner made. This is a change of data only:
 
@@ -62,7 +62,7 @@ The owner reads the card, the sources and the findings, then decides. Only recor
 "decision": { "result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "Content code" }
 ```
 
-A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A withdrawal of the other card does not hide the first card. Use `rejected` to record a refusal.
+A later change of the content hides the guide in the app, and the verifier fails. Remove the decision and repeat the review. If a card sends the reader to another card, approve the other card first. The verifier checks this. A card in the bundled withdrawal list counts as hidden, so correct or withdraw each card that names it in the same change. The app itself does not hide the first card, because a missing link is less dangerous than a missing stroke card. Use `rejected` to record a refusal.
 
 ## Withdraw a guide
 

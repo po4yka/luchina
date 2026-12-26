@@ -7,11 +7,15 @@ import SwiftUI
 import Testing
 
 /// Replaces the speaker.
-@MainActor private final class Speaker {
+@SoundActor private final class Speaker {
     var starts = 0
     var stops = 0
+    var isOn: Bool { starts > stops }
     var audible: [Bool] = []
     var error: SignalSound.Problem?
+    nonisolated init() {}
+
+    func set(error: SignalSound.Problem?) { self.error = error }
 
     func play(_: Data, _ on: Bool) throws -> SignalSound.Playback {
         if let error { throw error }
@@ -59,25 +63,51 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") == nil)
 }
 
-@Test @MainActor func `an interruption stops the sound and does not start it again`() {
+@Test @MainActor func `an interruption stops the sound and does not start it again`() async throws {
     let speaker = Speaker()
     let sound = SignalSound(play: speaker.play)
     sound.start(SignalSound.tone)
     #expect(sound.isPlaying)
     sound.interrupt(.interrupted)
     #expect(!sound.isPlaying && sound.problem == .interrupted)
-    #expect(speaker.stops == 1)
+    #expect(await !speaker.isOn)
     sound.interrupt(.failed)
     #expect(sound.problem == .interrupted)
 
-    speaker.error = .externalOutput
+    await speaker.set(error: .externalOutput)
     sound.start(SignalSound.tone)
+    for _ in 0 ..< 50 where sound.isPlaying { try await Task.sleep(for: .milliseconds(20)) }
     #expect(!sound.isPlaying && sound.problem == .externalOutput)
-    speaker.error = nil
+    await speaker.set(error: nil)
     sound.start(SignalSound.tone)
+    while await speaker.starts == 0 { await Task.yield() }
     #expect(sound.isPlaying && sound.problem == nil)
     sound.stop()
-    #expect(speaker.starts == 2 && speaker.stops == 2)
+    #expect(await !speaker.isOn)
+}
+
+@Test(.timeLimit(.minutes(1))) @MainActor func `a slow audio start never holds the screen, and a stop leaves no sound`() async {
+    let speaker = Speaker()
+    let gate = DispatchSemaphore(value: 0)
+    let sound = SignalSound(play: { data, audible in
+        gate.wait()
+        return try speaker.play(data, audible)
+    })
+    sound.start(SignalSound.tone)
+    #expect(sound.isPlaying)
+    sound.stop()
+    sound.start(SignalSound.tone)
+    sound.stop()
+    #expect(!sound.isPlaying && sound.problem == nil)
+    gate.signal()
+    #expect(await !speaker.isOn)
+    // An earlier start must not end this one.
+    sound.start(SignalSound.tone)
+    gate.signal()
+    while await !speaker.isOn { await Task.yield() }
+    #expect(sound.isPlaying && sound.problem == nil)
+    sound.stop()
+    #expect(await !speaker.isOn)
 }
 
 @Test @MainActor func `the sound locks the plan and stops on an interruption, in the background and after the screen closes`() async throws {
@@ -125,7 +155,7 @@ private func samples(_ wave: Data) -> [Int16] {
                              sound: SignalSound(play: speaker.play), sleep: { _ in await Task.yield() })
     let pulses = morse(text: "E").pulses
     signal.start(pulses, usesLight: true, usesSound: true)
-    while speaker.audible.count < 5 { await Task.yield() }
+    while await speaker.audible.count < 5 { await Task.yield() }
     #expect(signal.isSending && signal.lightFailed && signal.sound.isPlaying)
     // Without the sound, nothing is left to send.
     signal.sound.interrupt(.interrupted)
@@ -138,9 +168,9 @@ private func samples(_ wave: Data) -> [Int16] {
 
     torchFails = false
     light = []
-    speaker.error = .externalOutput
+    await speaker.set(error: .externalOutput)
     signal.start(pulses, usesLight: true, usesSound: true)
-    while light.count < 4 { await Task.yield() }
+    while light.count < 4 || signal.sound.isPlaying { await Task.yield() }
     #expect(signal.isSending && !signal.lightFailed && signal.sound.problem == .externalOutput)
     signal.stop()
     #expect(!signal.isSending && light.last == false)
@@ -178,10 +208,12 @@ private func samples(_ wave: Data) -> [Int16] {
     while waits.count < 4 { await Task.yield() }
     #expect(Array(waits.prefix(4)) == [1, 1, 3, 7].map { MorseSignal.unit * $0 })
     #expect(Array(light.prefix(4)) == [true, false, true, false])
-    #expect(Array(speaker.audible.prefix(5)) == [false, true, false, true, false])
+    while await speaker.audible.count < 5 { await Task.yield() }
+    #expect(await Array(speaker.audible.prefix(5)) == [false, true, false, true, false])
     signal.stop()
     #expect(!signal.isSending && !signal.sound.isPlaying)
-    #expect(light.last == false && speaker.stops == 1)
+    #expect(light.last == false)
+    #expect(await speaker.stops == 1)
 }
 
 @Test @MainActor func `Morse uses only the selected outputs`() async {
@@ -190,19 +222,22 @@ private func samples(_ wave: Data) -> [Int16] {
     let signal = MorseSignal(setTorch: { light.append($0) }, sound: SignalSound(play: speaker.play), sleep: { _ in await Task.yield() })
     let pulses = morse(text: "E").pulses
     signal.start(pulses, usesLight: false, usesSound: true)
-    while speaker.audible.count < 4 { await Task.yield() }
+    while await speaker.audible.count < 4 { await Task.yield() }
     signal.stop()
     #expect(light.isEmpty)
 
     signal.start(pulses, usesLight: true, usesSound: false)
     while light.count < 4 { await Task.yield() }
     signal.stop()
-    #expect(speaker.starts == 1)
+    #expect(await speaker.starts == 1)
 
     signal.start([], usesLight: true, usesSound: true)
     #expect(!signal.isSending)
-    speaker.error = .failed
+    await speaker.set(error: .failed)
     signal.start(pulses, usesLight: false, usesSound: true)
+    while signal.sound.isPlaying { await Task.yield() }
+    // The view reports the end of the sound.
+    signal.soundStopped()
     #expect(!signal.isSending && signal.sound.problem == .failed)
 }
 

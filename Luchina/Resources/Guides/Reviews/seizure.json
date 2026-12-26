@@ -1,5 +1,31 @@
 {
-  "content": "cfcc8463995badd0",
-  "checks": [],
+  "content": "daa52b8e817f3aeb",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "cfcc8463995badd0",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: the care plan of a person with epilepsy is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: the CDC turns the person during the seizure, the NHS after it.",
+          "resolution": "No change. Both sources forbid the use of force, and the NHS order avoids it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "daa52b8e817f3aeb",
+      "findings": []
+    }
+  ],
   "decision": null
 }
