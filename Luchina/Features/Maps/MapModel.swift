@@ -119,6 +119,9 @@ final class MapModel {
         self.destination = destination
     }
 
+    /// A lock can occur while the map is not visible.
+    func forgetPrivateRoute() { if destination?.isPrivate == true { removeRoute() } }
+
     func removeRoute() { (destination, route) = (nil, .none) }
 
     var routeQuery: RouteQuery? {

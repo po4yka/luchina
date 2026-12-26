@@ -173,8 +173,8 @@ private struct MainTabs: View {
             SettingsView(draft: app, firstRun: false, save: save)
         }
         // A tool can lock the plan without `lock()`.
-        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles() } }
-        .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop() } }
+        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute() } }
+        .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
         .sheet(item: $resumed) { place in
             NavigationStack {
                 GuideView(place: place)

@@ -14,6 +14,7 @@ struct MapScreen: View {
     }
 
     @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     let model: MapModel
     var store = PackageStore.shared
@@ -79,9 +80,7 @@ struct MapScreen: View {
             .navigationBarTitleDisplayMode(.inline)
             .task(id: model.routeQuery) { await model.findRoute() }
             .onChange(of: isOpen, initial: true) {
-                guard !isOpen, model.destination?.isPrivate == true else { return }
-                model.removeRoute()
-                if case .route = panel { panel = nil }
+                if !isOpen { model.forgetPrivateRoute() }
             }
             .sheet(item: $panel) { item in
                 NavigationStack {
@@ -98,6 +97,8 @@ struct MapScreen: View {
                         }
                     }
                 }
+                // The names of the meeting points must not be in the image of the app switcher.
+                .overlay { if phase != .active { PrivacyCover() } }
                 .presentationDetents(item.id.isEmpty ? [.large] : [.medium, .large])
             }
     }

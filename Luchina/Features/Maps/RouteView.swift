@@ -29,17 +29,22 @@ struct RouteLink: View {
                 Label(title, systemImage: "arrow.triangle.turn.up.right.diamond.fill")
             }
         } else {
-            Text(app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
+            Text(area.routesRefused ? app.text("The app gives no routes on this map. It supports only countries where traffic is on the right side.", table: "Maps")
+                : app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
         }
     }
 }
 
 struct RouteView: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     @Bindable var model: MapModel
     let area: SavedArea
     let destination: Destination
     let close: () -> Void
+
+    /// The name and the position of a meeting point are a part of the plan.
+    private var isLocked: Bool { destination.isPrivate && (session.household == nil || session.hidden) }
 
     var body: some View {
         List {
@@ -55,10 +60,15 @@ struct RouteView: View {
             OriginSection(model: model, isRoute: true)
             if case let .found(route) = model.route { steps(route) }
         }
-        .navigationTitle(destination.name ?? app.text("The point that you selected", table: "Maps"))
+        .navigationTitle(isLocked ? "" : destination.name ?? app.text("The point that you selected", table: "Maps"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .onAppear { model.go(to: destination) }
+        .overlay { if isLocked { PrivacyCover() } }
+        // The list of places can also open this screen, so it closes itself after a lock.
+        // A hidden plan only needs the cover: the guide for CPR can be open above this screen.
+        .onChange(of: destination.isPrivate && session.household == nil, initial: true) { _, locked in
+            if locked { close() } else { model.go(to: destination) }
+        }
     }
 
     @ViewBuilder private var result: some View {
@@ -78,6 +88,9 @@ struct RouteView: View {
                         detail: app.text("The app does not know about closed roads, damage or danger. Follow the signs and the officials on site.", table: "Maps"),
                         symbol: "exclamationmark.triangle.fill", color: .orange)
                 .accessibilityIdentifier("route.warning")
+            if model.mode == .walking {
+                Label(app.text("The way can follow a main road without a sidewalk.", table: "Maps"), systemImage: "figure.walk").accessibilityIdentifier("route.walking")
+            }
             Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
                 model.showRoute()
                 close()

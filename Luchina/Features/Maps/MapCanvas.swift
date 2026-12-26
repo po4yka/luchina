@@ -99,7 +99,7 @@ struct MapCanvas: UIViewRepresentable {
         private var view: MapCanvas
         private var look: Look
         private var command: MapModel.Command?
-        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, length: Int, mode: RouteMode)?
+        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, line: [CLLocationCoordinate2D])?
 
         init(_ view: MapCanvas) {
             self.view = view
@@ -167,7 +167,7 @@ struct MapCanvas: UIViewRepresentable {
             }
             if shown == nil || shown?.origin != model.origin { set("origin", Self.shapes(model.origin)) }
             if shown == nil || shown?.selected != model.selected { set("selected", model.selected.map { [feature($0)] } ?? []) }
-            if shown == nil || shown?.destination != view.destination || shown?.length != view.line.count || shown?.mode != model.mode {
+            if shown == nil || shown?.destination != view.destination || !same(view.line) {
                 var line = view.line
                 let end = view.destination.map { destination in
                     let point = MLNPointFeature()
@@ -176,7 +176,11 @@ struct MapCanvas: UIViewRepresentable {
                 }
                 set("route", (line.count > 1 ? [MLNPolylineFeature(coordinates: &line, count: UInt(line.count))] : []) + (end.map { [$0] } ?? []))
             }
-            shown = (view.pins, model.origin, model.selected, view.destination, view.line.count, model.mode)
+            shown = (view.pins, model.origin, model.selected, view.destination, view.line)
+        }
+
+        private func same(_ line: [CLLocationCoordinate2D]) -> Bool {
+            shown?.line.elementsEqual(line) { $0.latitude == $1.latitude && $0.longitude == $1.longitude } ?? false
         }
 
         private func feature(_ place: Place) -> MLNPointFeature {

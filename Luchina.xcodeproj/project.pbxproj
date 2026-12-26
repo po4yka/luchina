@@ -14,7 +14,9 @@
 		096F3049DD83973ACFB4E285 /* ToolsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5595BD796EC6305AFF0E7644 /* ToolsView.swift */; };
 		0986423285E1CF416EAC196B /* ZimArchive.mm in Sources */ = {isa = PBXBuildFile; fileRef = 56842ED6172C50E499E1D7D8 /* ZimArchive.mm */; };
 		09B97041ECE896B64486D2B6 /* RecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C103DC567992DEC35C9CF21E /* RecoveryView.swift */; };
+		0A451CAFE61ACF143B98CEA1 /* routes.json in Resources */ = {isa = PBXBuildFile; fileRef = DFFA4B979844DAF2599F984E /* routes.json */; };
 		0B020C547147667525ABD1EB /* WiFiCarrier.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABEDF16CE9EFB4C1F16D825A /* WiFiCarrier.swift */; };
+		0B472C7B741B16F385F302D1 /* TimeZones in Resources */ = {isa = PBXBuildFile; fileRef = 7DFDC527A9D084E7E72D0F32 /* TimeZones */; };
 		0C524489A2C89100F401957F /* BookBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = F61EE1F2119FFA49FFC01679 /* BookBrowser.swift */; };
 		0DA3821DB917C728F024B2A2 /* Maps.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFDA58C09C4537A811BD2A3F /* Maps.swift */; };
 		0F46B9ED759B125A9A6F360C /* OfferView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDD8F072D94117C7E845467 /* OfferView.swift */; };
@@ -53,7 +55,7 @@
 		3A80CADEE47B2289667D19C4 /* PackageServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB419B13A99F159E8681954 /* PackageServer.swift */; };
 		3C0A2DD0EF51BE3A077FF6B1 /* Vault.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58756BA3F978692867BE90F2 /* Vault.swift */; };
 		3C9F6A037717C7A1636E58FC /* PackageManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D17911746F9DDCE59DD9D3C /* PackageManifest.swift */; };
-		3DF1ECECCAB1DC64E613BB8E /* Valhalla in Frameworks */ = {isa = PBXBuildFile; productRef = BF07AAC44AEBB920D5698407 /* Valhalla */; };
+		3DF1ECECCAB1DC64E613BB8E /* RouteLibrary in Frameworks */ = {isa = PBXBuildFile; productRef = E9D649141234FEAB73944149 /* RouteLibrary */; };
 		3DFF611BCAECD14DCBD7C0D7 /* PlanBackup.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF75935039BF2579E032D0AA /* PlanBackup.swift */; };
 		3E79CD000B22C22848C81EF4 /* LuchinaCore.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2D8DDC557859F51529FA669 /* LuchinaCore.xcframework */; };
 		3FFEA43BAAB3FAEB73D08DE9 /* Exchange.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B56217D554A0A73B74A2254 /* Exchange.swift */; };
@@ -298,11 +300,13 @@
 		7AE03C7AE2539ECFA88A90BC /* Routes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Routes.swift; sourceTree = "<group>"; };
 		7B743CB2600E64F94AAA1127 /* MedicineImport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicineImport.swift; sourceTree = "<group>"; };
 		7CBD14861825D4EE6229E81A /* ToolSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolSupport.swift; sourceTree = "<group>"; };
+		7DFDC527A9D084E7E72D0F32 /* TimeZones */ = {isa = PBXFileReference; lastKnownFileType = folder; name = TimeZones; path = Luchina/Resources/TimeZones; sourceTree = SOURCE_ROOT; };
 		7E6F09DCE6083625124037F2 /* BookFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookFlowTests.swift; sourceTree = "<group>"; };
 		7E8CAB63AB79F6B4A6452F71 /* InventoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InventoryTests.swift; sourceTree = "<group>"; };
 		803E8AC4F81EE5EEB784F0EE /* GuideLibrary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GuideLibrary.swift; sourceTree = "<group>"; };
 		82F00F49EE82C88E32BE402A /* Nearby.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Nearby.swift; sourceTree = "<group>"; };
 		833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		84538F4CABD034830E1B7044 /* RouteLibrary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RouteLibrary; path = Packages/RouteLibrary; sourceTree = SOURCE_ROOT; };
 		87C291C5433636CF93D0640F /* AppLocale.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLocale.swift; sourceTree = "<group>"; };
 		89746A15972CABAC996ED724 /* CompassView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CompassView.swift; sourceTree = "<group>"; };
 		8A903CAE6EB19A104A8E2DB1 /* BooksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BooksView.swift; sourceTree = "<group>"; };
@@ -370,6 +374,7 @@
 		DD0E4FB029B8F46A1CF08EF3 /* SkyFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkyFlowTests.swift; sourceTree = "<group>"; };
 		DF75935039BF2579E032D0AA /* PlanBackup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlanBackup.swift; sourceTree = "<group>"; };
 		DFDA58C09C4537A811BD2A3F /* Maps.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Maps.swift; sourceTree = "<group>"; };
+		DFFA4B979844DAF2599F984E /* routes.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = routes.json; sourceTree = "<group>"; };
 		E010BCF69B4BC835F8954637 /* FamilyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FamilyTests.swift; sourceTree = "<group>"; };
 		E03453AA5D83CCD7F6AD98F3 /* RestoreSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RestoreSection.swift; sourceTree = "<group>"; };
 		E05D0DD31C4C76EFD4EDD4C3 /* SensorSimulation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SensorSimulation.swift; sourceTree = "<group>"; };
@@ -399,7 +404,7 @@
 				513E4FF1649BA7186E74D13C /* CoreKiwix.xcframework in Frameworks */,
 				229E4C2654B73B222A442A19 /* libc++.tbd in Frameworks */,
 				E95A834E3B4BA7BF2F8EECCF /* MapLibre in Frameworks */,
-				3DF1ECECCAB1DC64E613BB8E /* Valhalla in Frameworks */,
+				3DF1ECECCAB1DC64E613BB8E /* RouteLibrary in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -435,11 +440,13 @@
 				833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */,
 				8AC7B6535660166D7B5ECC8B /* Recovery.xcstrings */,
 				9D459F87CED8CEDAFBCA3CF5 /* Regions.json */,
+				DFFA4B979844DAF2599F984E /* routes.json */,
 				A3C8AB88CF100948C0FD62FF /* Shelter.xcstrings */,
 				1FC975DB496832D3366C31C8 /* ShelterReview.json */,
 				09118B20639BD032FF6ED22A /* Sky.xcstrings */,
 				4BC1812F5BB1FC53CFBD0BD5 /* Stars.xcstrings */,
 				03CB2E9B15074E6F3A241ECF /* Storm.xcstrings */,
+				7DFDC527A9D084E7E72D0F32 /* TimeZones */,
 				B86638E9F92693D9935EDCAE /* Tools.xcstrings */,
 				0DCDF0DB94D5BDC361001A62 /* Units.xcstrings */,
 				D54E1A7A039D58D004F3BF5E /* Valhalla-LICENSE.txt */,
@@ -486,10 +493,19 @@
 				9BD6C028A6F3EC41A0910889 /* Luchina */,
 				DBA9CA22A3B77511321AB7B9 /* LuchinaTests */,
 				56F368C26C8D3085A3D64FDB /* LuchinaUITests */,
+				419835D61E8651EFACDE668E /* Packages */,
 				A32308BB4D02A4521D314515 /* TestSupport */,
 				CF93D483D8B6CD71BC831509 /* Frameworks */,
 				0ED8860DD5EA9EF41027336B /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		419835D61E8651EFACDE668E /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				84538F4CABD034830E1B7044 /* RouteLibrary */,
+			);
+			path = Packages;
 			sourceTree = "<group>";
 		};
 		44C8A6521E6D7AC2B968CD8A /* Maps */ = {
@@ -832,7 +848,7 @@
 			name = Luchina;
 			packageProductDependencies = (
 				619C6DEB69CFF2D9342C1600 /* MapLibre */,
-				BF07AAC44AEBB920D5698407 /* Valhalla */,
+				E9D649141234FEAB73944149 /* RouteLibrary */,
 			);
 			productName = Luchina;
 			productReference = C13FD921AA64E495A17B85D9 /* Luchina.app */;
@@ -871,7 +887,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
-				500358DCCB40574B2A4ACBAE /* XCRemoteSwiftPackageReference "valhalla-mobile" */,
+				8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 0ED8860DD5EA9EF41027336B /* Products */;
@@ -937,10 +953,12 @@
 				0031EC1B6072125DEF9762F0 /* Sky.xcstrings in Resources */,
 				FD64ECC7B3362E148CA042D4 /* Stars.xcstrings in Resources */,
 				C0E1E771676FC5D971F8108D /* Storm.xcstrings in Resources */,
+				0B472C7B741B16F385F302D1 /* TimeZones in Resources */,
 				E01D4E300E7A2F4BB5FFD579 /* Tools.xcstrings in Resources */,
 				BF95F845DD4C8F08E4963141 /* Units.xcstrings in Resources */,
 				F4D77991A9EC546FC56426DA /* Valhalla-LICENSE.txt in Resources */,
 				BC4ED39C3EA2E9979B1B7932 /* Whistle.xcstrings in Resources */,
+				0A451CAFE61ACF143B98CEA1 /* routes.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1699,15 +1717,14 @@
 		};
 /* End XCConfigurationList section */
 
-/* Begin XCRemoteSwiftPackageReference section */
-		500358DCCB40574B2A4ACBAE /* XCRemoteSwiftPackageReference "valhalla-mobile" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/Rallista/valhalla-mobile";
-			requirement = {
-				kind = exactVersion;
-				version = 0.6.6;
-			};
+/* Begin XCLocalSwiftPackageReference section */
+		8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/RouteLibrary;
 		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
 		EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/maplibre/maplibre-gl-native-distribution";
@@ -1724,10 +1741,9 @@
 			package = EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */;
 			productName = MapLibre;
 		};
-		BF07AAC44AEBB920D5698407 /* Valhalla */ = {
+		E9D649141234FEAB73944149 /* RouteLibrary */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 500358DCCB40574B2A4ACBAE /* XCRemoteSwiftPackageReference "valhalla-mobile" */;
-			productName = Valhalla;
+			productName = RouteLibrary;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

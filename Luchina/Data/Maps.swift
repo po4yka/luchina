@@ -303,7 +303,9 @@ struct SavedArea: Identifiable, Sendable {
     /// The map opens without the list of places if this file is damaged.
     let placesFailed: Bool
     /// The road tiles of Valhalla. A map can have none.
-    let routes: URL?
+    let routes: RouteTiles?
+    /// The map has road tiles, but the side of the traffic is wrong or not known.
+    let routesRefused: Bool
 
     var id: String { "\(manifest.id)/\(manifest.version)" }
 
@@ -316,7 +318,10 @@ struct SavedArea: Identifiable, Sendable {
         try TileCheck.run(file, header)
         manifest = package.manifest
         self.tiles = tiles
-        routes = package.url(Self.routesPath)
+        let road = package.manifest.files.first { $0.path == Self.routesPath }
+        let isRightSide = RouteTiles.isRightSide(package.manifest.regions)
+        routes = if isRightSide, let road, let url = package.url(Self.routesPath) { RouteTiles(url: url, size: road.size, sha256: road.sha256) } else { nil }
+        routesRefused = road != nil && !isRightSide
         if let url = package.url(Self.placesPath) {
             let entry = package.manifest.files.first { $0.path == Self.placesPath }
             let index = (entry?.size ?? 0) <= PlaceIndex.sizeLimit ? try? PlaceIndex(Data(contentsOf: url)) : nil

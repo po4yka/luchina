@@ -26,21 +26,23 @@ packages:
   MapLibre:
     url: https://github.com/maplibre/maplibre-gl-native-distribution
     exactVersion: 7.1.0
-  ValhallaMobile:
-    url: https://github.com/Rallista/valhalla-mobile
-    exactVersion: 0.6.6
+  RouteLibrary:
+    path: Packages/RouteLibrary
 targets:
   Luchina:
     type: application
     platform: iOS
     sources:
       - path: Luchina
-        excludes: [Resources/Guides, Resources/Phrasebook]
+        excludes: [Resources/Guides, Resources/Phrasebook, Resources/TimeZones]
       # A folder reference: a new guide file needs no project change.
       - path: Luchina/Resources/Guides
         type: folder
         buildPhase: resources
       - path: Luchina/Resources/Phrasebook
+        type: folder
+        buildPhase: resources
+      - path: Luchina/Resources/TimeZones
         type: folder
         buildPhase: resources
       - path: .build/luchina_core.swift
@@ -51,8 +53,7 @@ targets:
         embed: false
       - sdk: libc++.tbd
       - package: MapLibre
-      - package: ValhallaMobile
-        product: Valhalla
+      - package: RouteLibrary
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
