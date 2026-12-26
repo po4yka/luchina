@@ -36,10 +36,12 @@ enum InventoryReminders {
         let dates = plan.inventory.batches.filter { $0.amount > 0 }.compactMap(\.expires) +
             plan.stocks.values.compactMap(\.expires) +
             plan.medicines.filter(\.hasStock).compactMap(\.expires)
-        return dates.compactMap { day -> Date? in
+        let expiries = dates.compactMap { day -> Date? in
             guard let date = day.date(in: zone), date > now, let early = day.warningDate(in: zone) else { return nil }
             return early > now ? early : date
-        }.min()
+        }
+        let renewals = (plan.documents ?? []).flatMap { [$0.reminder(in: zone), $0.renewal?.date(in: zone)].compactMap(\.self) }.filter { $0 > now }
+        return (expiries + renewals).min()
     }
 
     @concurrent static func accessDenied() async -> Bool {
@@ -130,7 +132,11 @@ struct ReviewView: View {
                         }
                         let medicines = plan.medicines.filter { !$0.warnings(at: tick.date, app: app).isEmpty }
                         ForEach(medicines) { item in MedicineLink(item: item, date: tick.date) }
-                        if rows.isEmpty, due.isEmpty, medicines.isEmpty { Text(app.text("No items")) }
+                        let documents = (plan.documents ?? []).filter { $0.needsRenewal(at: tick.date) }
+                        ForEach(documents) { item in
+                            NavigationLink { DocumentView(id: item.id) } label: { DocumentLabel(document: item, plan: plan, date: tick.date) }
+                        }
+                        if rows.isEmpty, due.isEmpty, medicines.isEmpty, documents.isEmpty { Text(app.text("No items")) }
                     }
                 }
             }.navigationTitle(app.text("Review and reminders"))

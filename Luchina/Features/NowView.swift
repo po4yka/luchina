@@ -134,6 +134,7 @@ struct NowView: View {
                 Text(session.error.map(app.text) ?? app.text("A status stays on this iPhone until you send it to a trusted iPhone or by SMS.", table: "Exchange"))
             }
 
+            MedicalCardLink()
             if mode == .blackout, let plan = session.household, plan.medicines.contains(where: \.hasStock) {
                 Section {
                     NavigationLink { MedicineCabinet(outage: true) } label: {

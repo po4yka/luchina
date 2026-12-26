@@ -137,6 +137,10 @@ struct Household: Codable, Equatable {
     var confirmations: [PlanConfirmation] = []
     /// Keys, trusted iPhones and messages. No value before the first use.
     var exchange: Exchange?
+    /// Scans and PDF files. No value before the first use.
+    var documents: [FamilyDocument]?
+    /// No value before the first use.
+    var recovery: FamilyRecovery?
 
     init() {
         let member = Member()
@@ -176,7 +180,7 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              inventory.valid,
+              inventory.valid, documentsValid, recoveryValid,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
               inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
@@ -230,12 +234,15 @@ struct Household: Codable, Equatable {
 
 /// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
-    static let current = 5
+    static let current = 6
     let version: Int
     let plan: Household
+    /// Only a backup or a family copy has it.
+    let created: Date?
 
-    init(plan: Household) {
+    init(plan: Household, created: Date? = nil) {
         version = Self.current
+        self.created = created
         self.plan = plan
     }
 
@@ -243,13 +250,17 @@ struct PlanSnapshot: Codable {
         let fields = try decoder.container(keyedBy: CodingKeys.self)
         if fields.contains(.version) || fields.contains(.plan) {
             version = try fields.decode(Int.self, forKey: .version)
+            created = try fields.decodeIfPresent(Date.self, forKey: .created)
             switch version {
-            case Self.current: plan = try fields.decode(Household.self, forKey: .plan)
+            case 5, Self.current:
+                plan = try fields.decode(Household.self, forKey: .plan)
+                guard version == Self.current || (plan.documents == nil && plan.recovery == nil) else { throw CocoaError(.fileReadCorruptFile) }
             case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
             default: throw CocoaError(.fileReadUnsupportedScheme)
             }
         } else {
             version = 1
+            created = nil
             plan = try LegacyHousehold(from: decoder).upgraded(from: 1)
         }
         guard plan.valid else { throw CocoaError(.fileReadCorruptFile) }

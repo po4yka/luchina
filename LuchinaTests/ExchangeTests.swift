@@ -128,7 +128,7 @@ private extension Household {
     @Test func `a backup has no keys and a restore ends the trust`() throws {
         let (ann, _) = try family()
         let backup = try PlanBackup(ann)
-        let restored = try PlanBackup.verify(backup.file, code: backup.recoveryCode)
+        let restored = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan
         #expect(restored.exchange == nil && restored.members == ann.members)
         var plan = restored.restored(over: ann)
         #expect(plan.exchange == nil)
@@ -477,7 +477,7 @@ private extension Household {
 }
 
 /// Two Bluetooth connections without a radio. Each piece has 20 bytes and the queue of the system is often full.
-@MainActor private final class TestCarrier: Carrier {
+@MainActor final class TestCarrier: Carrier {
     let kind = CarrierKind.bluetooth
     var onState: (CarrierState) -> Void = { _ in }
     var onFound: (NearbyDevice) -> Void = { _ in }

@@ -24,6 +24,13 @@ struct PaperView: View {
         _selection = State(initialValue: PaperSelection(plan, app: app))
     }
 
+    /// Without a selected contact or meeting point, the paper has no code.
+    private var canPrintCode: Bool {
+        var selection = selection
+        selection.code = true
+        return PaperPlan(plan: plan, selection: selection, format: format, app: app).codeText != nil
+    }
+
     var body: some View {
         Form {
             Section {
@@ -71,6 +78,19 @@ struct PaperView: View {
             Section {
                 Toggle(app.text("If there is no news"), isOn: $selection.rules)
                 Toggle(app.text("Responsibilities", table: "Family"), isOn: $selection.duties)
+                if canPrintCode {
+                    Toggle(app.text("QR code with contacts and meeting points", table: "Documents"), isOn: $selection.code)
+                        .accessibilityIdentifier("paper.code")
+                }
+                let paper = PaperPlan(plan: plan, selection: selection, format: format, app: app)
+                if !paper.codeIsComplete {
+                    Label(app.text("The code has no space for all selected lines. Select fewer contacts or meeting points.", table: "Documents"), systemImage: "exclamationmark.triangle")
+                        .accessibilityIdentifier("paper.code.cut")
+                }
+                if let text = paper.codeText {
+                    DetailLabel(title: app.text("Any phone reads this text from the code", table: "Documents"), detail: text, symbol: "qrcode")
+                        .accessibilityIdentifier("paper.code.text")
+                }
             } footer: {
                 Text(app.text("The PDF is not encrypted. Anyone who gets the file or the paper can read it.", table: "Family"))
             }
@@ -121,6 +141,7 @@ private struct PaperPreview: View {
             // The tab bar covers the bottom toolbar.
             .toolbarVisibility(.hidden, for: .tabBar)
             .alert(app.text("Printing is not available.", table: "Family"), isPresented: $failed) { Button(app.text("OK")) {} }
+            .onDisappear { removeSharedFiles() }
     }
 
     private func printPaper() {
@@ -156,7 +177,7 @@ func removeSharedFiles(in folder: URL = FileManager.default.temporaryDirectory) 
     for file in files { try? FileManager.default.removeItem(at: file) }
 }
 
-private struct PDFPage: UIViewRepresentable {
+struct PDFPage: UIViewRepresentable {
     let data: Data
 
     func makeUIView(context _: Context) -> PDFView {
