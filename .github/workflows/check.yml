@@ -40,8 +40,12 @@ jobs:
     needs: core
     if: needs.core.outputs.app == 'true'
     runs-on: xcode-27
-    # The limit frees the runner if the job hangs. The complete UI suite needs about 45 minutes.
-    timeout-minutes: 75
+    # The limit frees the runner if the job hangs. One part needs about 35 minutes.
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [access, flows]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -81,3 +85,5 @@ jobs:
           echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$id" -b
       - run: ./scripts/check-app.sh test
+        env:
+          TEST_PART: ${{ matrix.part }}
