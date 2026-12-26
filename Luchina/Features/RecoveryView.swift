@@ -60,7 +60,7 @@ struct RecoveryView: View {
             }
             if let candidate {
                 Section {
-                    Text(app.text("People — \(candidate.people) · Pets — \(candidate.pets)"))
+                    Text(app.text("People — \(candidate.people) · Pets — \(candidate.pets.count)"))
                     LabeledContent(app.text("Medicine cabinet"), value: String(candidate.medicines.count))
                     LabeledContent(app.text("Inventory"), value: String(candidate.inventory.batches.count))
                     Button(app.text("Replace plan"), role: .destructive) { confirming = true }
@@ -92,7 +92,7 @@ struct RecoveryView: View {
         .confirmationDialog(app.text("Replace plan"), isPresented: $confirming, titleVisibility: .visible) {
             Button(app.text("Replace plan"), role: .destructive) {
                 guard let candidate else { return }
-                if session.update({ $0 = candidate }) {
+                if session.update({ $0 = candidate.restored(over: $0) }) {
                     self.candidate = nil
                     clearExport()
                 } else { failed = true }

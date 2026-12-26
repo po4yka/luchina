@@ -6,7 +6,7 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests.
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests. Two jobs run the tests at the same time: `TEST_PART=access` runs `AccessTests`, and `TEST_PART=flows` runs all other tests. Without `TEST_PART` the script runs everything.
 
 For Rust changes, run the core tests without a simulator.
 
@@ -34,8 +34,10 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Localization tests](../LuchinaTests/LocalizationTests.swift) | Preference parsing, language fallback, mixed selections, localized status and search, contact isolation, legacy cash units and mode title wrapping |
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
+| [Family tests](../LuchinaTests/FamilyTests.swift) | Migration from each earlier version, failed writes, unknown versions, size limit, IDs, clock changes in several zones, missed contacts, age of reports, confirmations and PDF content |
 | [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, the content code, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
+| [Family UI tests](../LuchinaUITests/FamilyFlowTests.swift) | Members, a report with its origin, contact times, plan confirmation, PDF preview, lock, the CPR rhythm over a private screen, and large text in three languages |
 | [Shelter tests](../LuchinaTests/ShelterTests.swift) | Elapsed time after a relaunch, restart, clock change and time zone change, a future explosion time, period limits, generic reminders, a source for each step and a hidden card without an approval |
 | [UI tests](../LuchinaUITests/AccessTests.swift) | Public and locked screens, tools, light controls and shelter timer, batch entry, targets, purchases, withdrawal, reopen, backup controls and large text |
 
@@ -84,6 +86,17 @@ For the date regression, use 8 January as the printed date. Check the list befor
 3. Check an unknown quantity, zero, the precise threshold and a quantity above it. Inspect the list before and after local midnight. Enable reminders on a dedicated device. Check the generic 09:00 alert, switch to Power outage and check the one-hour reminder. Exit the mode and check cancellation. Disable reminders and verify that no requests remain.
 4. Upgrade an encrypted 0.3 plan. Compare its bytes before the first edit. Export a 0.4 plan with photos and restore it on a clean installation. Check an oversized edit and an invalid image. Neither failure may replace the previous plan.
 5. Verify locked views, VoiceOver and the app switcher on a physical iPhone. Check the manual household estimate before and after a cabinet edit. It must stay the same.
+
+## Family protocol checks for 0.5
+
+[Family tests](../LuchinaTests/FamilyTests.swift) use synthetic records, fixed dates and temporary keys. The migration tests contain the exact field names of versions 1 to 4. They do not use the current encoder to make an old plan.
+
+1. Upgrade an encrypted plan of an earlier version with several people, a contact, a contact time as text and individual rates. Check all values before and after the first save. The contact time text must stay visible in Family.
+2. On two phones in different time zones, enter the same contact time and agreed zone. Compare the next contact. Repeat with dates before and after a clock change in each zone.
+3. Enter a report with a time in the past. Check the author, creation, receipt, age and source. Wait for the selected limit or a missed contact. The state must change to Unknown and the last report must keep its age.
+4. Confirm the plan, then change a meeting point. The confirmation must show the old version.
+5. Remove values from the PDF selection and compare the preview. Print the A4 plan and the wallet card at actual size. Measure a card. Ask a relative without the app to find the next contact, the meeting point and the next step.
+6. Repeat with English, Russian and Georgian at large text sizes. Check the locked and empty states.
 
 ## Tool checks
 

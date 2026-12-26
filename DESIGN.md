@@ -17,7 +17,7 @@ Use five stable tabs with one `NavigationStack` per tab inside the system `TabVi
 | Screen | Information | Main action |
 | --- | --- | --- |
 | Now | Mode, next action, status, communication, supplies and family | Select a mode or record a status |
-| Family | Contact plan, meeting points and newest check-ins first | Edit the plan, add a point or prepare an SMS |
+| Family | Next contact, state of each member with its age, meeting points, my updates and the plan | Enter a report, add a status, edit the plan or print it |
 | Supplies | Target, limiting resource, daily needs and inventory | Record a batch, review purchases or update rates |
 | Map | Coordinate diagram and list of all landmarks | Add or edit a meeting point |
 | Guides | Regional information, search and offline steps | Open a guide and follow one step at a time |

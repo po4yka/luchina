@@ -71,7 +71,7 @@ final class AccessTests: XCTestCase {
         for _ in 0 ..< 2 {
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 4))
             XCUIDevice.shared.press(.home)
-            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+            XCTAssertTrue(isInBackground(app))
             app.activate()
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 8))
         }
@@ -81,10 +81,15 @@ final class AccessTests: XCTestCase {
         XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
         // A closed guide does not come back.
         XCUIDevice.shared.press(.home)
-        XCTAssertTrue(app.wait(for: .runningBackground, timeout: 8))
+        XCTAssertTrue(isInBackground(app))
         app.activate()
         XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
         XCTAssertFalse(app.buttons["guide.next"].exists)
+    }
+
+    /// The system can suspend the app before the test reads the running state.
+    private func isInBackground(_ app: XCUIApplication) -> Bool {
+        app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended
     }
 
     /// The search field, the tab bar and the step buttons cover the bottom of a list.

@@ -16,6 +16,13 @@ if [[ "$phase" != test ]]; then
     run 'generic/platform=iOS Simulator' ARCHS=arm64 build-for-testing
 fi
 if [[ "$phase" != build ]]; then
+    # CI runs two parts at the same time. A new test class is in the "flows" part without a change here.
+    case "${TEST_PART:-all}" in
+        all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
+        access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
+        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests) ;;
+        *) echo "TEST_PART must be access or flows" >&2; exit 64 ;;
+    esac
     run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \
-        -only-testing:LuchinaTests -only-testing:LuchinaUITests test-without-building
+        "${tests[@]}" test-without-building
 fi

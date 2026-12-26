@@ -26,6 +26,16 @@ struct PointsView: View {
     }
 }
 
+extension MeetingPoint.Kind {
+    func title(_ app: AppLocale) -> String {
+        switch self {
+        case .primary: app.text("Primary point", table: "Family")
+        case .alternate: app.text("Alternate point", table: "Family")
+        case .outOfTown: app.text("Out-of-town point", table: "Family")
+        }
+    }
+}
+
 private struct Diagram: View {
     let points: [MeetingPoint]
     var body: some View {
@@ -72,6 +82,10 @@ struct PointList: View {
     let plan: Household
     @State private var draft: MeetingPoint?
 
+    private var nextKind: MeetingPoint.Kind? {
+        MeetingPoint.Kind.allCases.first { kind in !plan.points.contains { $0.kind == kind } }
+    }
+
     private var numbers: [UUID: Int] {
         let located = plan.points.filter { $0.latitude != nil && $0.longitude != nil }
         return Dictionary(uniqueKeysWithValues: located.enumerated().map { ($0.element.id, $0.offset + 1) })
@@ -84,6 +98,7 @@ struct PointList: View {
                 Label {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(point.name).font(.headline)
+                        if let kind = point.kind { Text(kind.title(app)).font(.subheadline) }
                         if let lat = point.latitude, let lon = point.longitude, let number = positions[point.id] {
                             Text("№ \(number) · \(lat.formatted(.number.precision(.fractionLength(1 ... 6)).locale(app.locale)))° / \(lon.formatted(.number.precision(.fractionLength(1 ... 6)).locale(app.locale)))°")
                                 .font(.subheadline).monospacedDigit()
@@ -105,7 +120,7 @@ struct PointList: View {
             .buttonStyle(.plain)
             .accessibilityHint(app.text("Edit meeting point"))
         }
-        Button(app.text("Add point"), systemImage: "plus.circle.fill") { draft = MeetingPoint(name: "") }
+        Button(app.text("Add point"), systemImage: "plus.circle.fill") { draft = MeetingPoint(name: "", kind: nextKind) }
             .sheet(item: $draft) { PointEditor(point: $0) }
     }
 }
@@ -127,6 +142,14 @@ private struct PointEditor: View {
     var body: some View {
         Editor(title: app.text("Meeting point"), valid: valid, save: save) {
             EntryField(title: app.text("Meeting place"), prompt: app.text("Name or landmark"), text: $point.name)
+            Section {
+                Picker(app.text("Purpose", table: "Family"), selection: $point.kind) {
+                    Text(app.text("Not set")).tag(MeetingPoint.Kind?.none)
+                    ForEach(MeetingPoint.Kind.allCases, id: \.self) { Text($0.title(app)).tag(MeetingPoint.Kind?.some($0)) }
+                }.pickerStyle(.navigationLink).accessibilityIdentifier("point.kind")
+            } footer: {
+                Text(app.text("Agree on one nearby place, one alternate and one place out of town.", table: "Family"))
+            }
             Section {
                 EntryField(title: app.text("Latitude"), prompt: app.text("From −90 to 90"), text: $latitude, keyboard: .numbersAndPunctuation)
                 EntryField(title: app.text("Longitude"), prompt: app.text("From −180 to 180"), text: $longitude, keyboard: .numbersAndPunctuation)

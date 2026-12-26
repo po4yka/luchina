@@ -1,0 +1,198 @@
+import XCTest
+
+@MainActor
+final class FamilyFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func openFamily(_ locale: String = "en-001", large: Bool = false, arguments: [String] = []) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        app.launch()
+        tap(app.tabBars.buttons.element(boundBy: 1))
+        XCTAssertFalse(app.buttons["family.members"].exists)
+        tap(app.buttons["private.unlock"])
+    }
+
+    private func find(_ element: XCUIElement) {
+        if element.waitForExistence(timeout: 4), element.isHittable { return }
+        for _ in 0 ..< 12 {
+            app.swipeUp()
+            if element.exists, element.isHittable { return }
+        }
+    }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        find(element)
+        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func enter(_ value: String, in id: String) {
+        let field = app.descendants(matching: .any)[id].firstMatch
+        tap(field)
+        field.typeText(value)
+    }
+
+    private func save() {
+        let button = app.buttons["editor.save"]
+        XCTAssertTrue(button.isEnabled)
+        button.tap()
+        XCTAssertTrue(button.waitForNonExistence(timeout: 8))
+    }
+
+    private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func addMember(_ name: String) {
+        tap(app.buttons["family.members"])
+        tap(app.buttons["member.add"])
+        enter(name, in: "member.name")
+        XCTAssertEqual(app.switches["member.location"].firstMatch.value as? String ?? "0", "0")
+        save()
+        back()
+    }
+
+    func testReportShowsItsOriginAndAcknowledgement() {
+        openFamily()
+        addMember("Ben")
+        app.swipeDown(velocity: .fast)
+        let member = app.buttons["family.member"].firstMatch
+        XCTAssertTrue(member.waitForExistence(timeout: 8))
+        XCTAssertTrue(member.label.contains("Ben — Unknown"))
+        tap(member)
+        tap(app.buttons["status.report"])
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        tap(app.buttons["Safe"])
+        XCTAssertFalse(app.buttons["editor.save"].isEnabled)
+        tap(app.buttons["report.source"])
+        tap(app.buttons["Phone call"])
+        save()
+        tap(app.buttons["status.entry"].firstMatch)
+        XCTAssertTrue(app.staticTexts["Source, Phone call"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["No acknowledgement"].exists)
+        for label in ["Age", "Author", "Created", "Received", "Source"] { XCTAssertTrue(app.staticTexts[label].exists, label) }
+        capture("report")
+        tap(app.buttons["report.acknowledge"])
+        tap(app.buttons["Person 1"])
+        XCTAssertTrue(app.staticTexts["No acknowledgement"].waitForNonExistence(timeout: 8))
+    }
+
+    func testContactTimeConfirmationAndPaper() {
+        openFamily()
+        tap(app.buttons["family.windows"])
+        tap(app.buttons["window.add"])
+        enter("Evening", in: "window.name")
+        save()
+        tap(app.buttons["rule.add"])
+        enter("Go to the gate", in: "rule.action")
+        save()
+        capture("rules")
+        back()
+        XCTAssertTrue(app.descendants(matching: .any)["family.next"].firstMatch.label.contains("Evening"))
+        tap(app.buttons["family.agreement"])
+        tap(app.buttons["agreement.confirm"])
+        XCTAssertTrue(app.buttons["agreement.confirm"].waitForNonExistence(timeout: 8))
+        back()
+        tap(app.buttons["family.paper"])
+        capture("paper-options")
+        tap(app.buttons["paper.preview"])
+        XCTAssertTrue(app.buttons["paper.print"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["paper.print"].isHittable && app.buttons["paper.share"].isHittable)
+        capture("paper-preview")
+        back()
+        tap(app.buttons["paper.format"])
+        tap(app.buttons["Wallet card"])
+        tap(app.buttons["paper.preview"])
+        XCTAssertTrue(app.buttons["paper.print"].waitForExistence(timeout: 8))
+        capture("wallet-preview")
+        back()
+        back()
+        tap(app.buttons["Lock"].firstMatch)
+        tap(app.tabBars.buttons["Family"])
+        XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["family.paper"].exists)
+    }
+
+    /// The rhythm turns off Auto-Lock, so the plan is covered while it runs and locked when the guide closes.
+    func testRhythmLocksFamilyScreens() {
+        for start in ["member", "preview"] {
+            openFamily(arguments: ["-showHiddenGuides"])
+            let screen = start == "member" ? app.buttons["editor.cancel"] : app.buttons["paper.share"]
+            if start == "member" {
+                tap(app.buttons["family.members"])
+                tap(app.buttons["member.add"])
+            } else {
+                tap(app.buttons["family.paper"])
+                tap(app.buttons["paper.preview"])
+            }
+            XCTAssertTrue(screen.waitForExistence(timeout: 8))
+            app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
+            tap(app.buttons["guide.cpr-adult"].firstMatch)
+            let rhythm = app.buttons["guide.rhythm"]
+            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            tap(rhythm)
+            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            capture("rhythm-over-\(start)")
+            app.navigationBars.buttons.firstMatch.tap()
+            XCTAssertTrue(screen.waitForNonExistence(timeout: 8))
+            tap(app.tabBars.buttons["Family"])
+            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            capture("after-rhythm-\(start)")
+        }
+    }
+
+    func testLockClosesPrintAndSharePanels() {
+        let share = app.otherElements["ActivityListView"]
+        let print = app.navigationBars["Options"]
+        // The share sheet can open another panel above it.
+        for (id, action, panel) in [("paper.share", nil, share), ("paper.print", nil, print), ("paper.share", "Print", print),
+                                    ("paper.share", "Save to Files", app.buttons["Save"])] as [(String, String?, XCUIElement)] {
+            openFamily()
+            tap(app.buttons["family.paper"])
+            tap(app.buttons["paper.preview"])
+            tap(app.buttons[id])
+            if let action {
+                XCTAssertTrue(share.waitForExistence(timeout: 15), app.debugDescription)
+                let row = app.cells[action].firstMatch
+                if !row.waitForExistence(timeout: 5) || !row.isHittable { share.swipeUp() }
+                row.tap()
+            }
+            XCTAssertTrue(panel.waitForExistence(timeout: 15), app.debugDescription)
+            capture("before-lock-\(id)-\(action ?? "alone")")
+            XCUIDevice.shared.press(.home)
+            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
+            app.activate()
+            XCTAssertTrue(app.tabBars.buttons["Family"].waitForExistence(timeout: 8))
+            capture("after-lock-\(id)-\(action ?? "alone")")
+            XCTAssertFalse(panel.exists || share.exists)
+            tap(app.tabBars.buttons["Family"])
+            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        }
+    }
+
+    func testFamilyScreensAtLargeText() {
+        for locale in ["en-001", "ru-GE", "ka-GE"] {
+            openFamily(locale, large: true)
+            capture("\(locale)-family-top")
+            for id in ["family.windows", "family.members", "family.contacts", "family.agreement", "family.paper"] {
+                tap(app.buttons[id])
+                XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 8))
+                capture("\(locale)-\(id)")
+                back()
+            }
+            tap(app.buttons["family.members"])
+            tap(app.buttons["member.row"].firstMatch)
+            XCTAssertTrue(app.buttons["public.urgent"].firstMatch.waitForExistence(timeout: 8))
+            capture("\(locale)-member")
+            app.buttons["editor.cancel"].tap()
+            app.terminate()
+        }
+    }
+}

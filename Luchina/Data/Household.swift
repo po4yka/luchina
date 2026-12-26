@@ -93,69 +93,59 @@ struct Stock: Codable, Equatable {
 }
 
 struct MeetingPoint: Identifiable, Codable, Equatable {
+    enum Kind: String, Codable, CaseIterable { case primary, alternate, outOfTown }
+
     var id = UUID()
     var name: String
+    /// Plans from earlier versions have no kind until the user selects one.
+    var kind: Kind?
     var latitude: Double?
     var longitude: Double?
     var updated = Date.now
 }
 
-enum StatusKind: String, Codable {
-    case safe, help, moving
-
-    func title(_ app: AppLocale) -> String {
-        switch self {
-        case .safe: app.text("I’m OK")
-        case .help: app.text("I need help")
-        case .moving: app.text("Going to a meeting point")
-        }
-    }
-}
-
-struct CheckIn: Identifiable, Codable, Equatable {
-    var id = UUID()
-    let kind: StatusKind
-    let place: String
-    let created: Date
-
-    func text(_ app: AppLocale) -> String {
-        [kind.title(app), place, app.timestamp(created)]
-            .filter { !$0.isEmpty }.joined(separator: " · ")
-    }
-}
-
 struct Household: Codable, Equatable {
     var city = ""
-    var people = 1 {
-        didSet { if oldValue != people { requireRateReview() } }
+    var members: [Member] {
+        didSet { requireRateReview(from: Set(oldValue.filter(\.sharesSupplies).map(\.id)), to: Set(members.filter(\.sharesSupplies).map(\.id))) }
     }
-    var pets = 0 {
-        didSet { if oldValue != pets { requireRateReview() } }
+    var pets: [Pet] = [] {
+        didSet { requireRateReview(from: Set(oldValue.map(\.id)), to: Set(pets.map(\.id))) }
     }
-    var contact = ""
-    var internationalPhone: String?
-    var window = ""
-    var hours = 6
-    var fallback = ""
+    var groups: [FamilyGroup] = []
+    var contacts: [TrustedContact] = []
+    var windows: [ContactWindow] = []
+    /// Free text from earlier versions. The user converts it to a contact window.
+    var windowNote = ""
+    var rules: [MissedRule] = []
+    /// After this time a report no longer describes the current state.
+    var freshHours = 6
     var points: [MeetingPoint] = []
     var history: [CheckIn] = []
     var stocks: [Category: Stock] = [:]
 
     /// Only the selected balance contributes to the cash estimate. No exchange rates.
     var otherCash: [String: Stock]?
-    private var cabinetData: [Medicine]? = []
-    var medicines: [Medicine] {
-        get { cabinetData ?? [] }
-        set { cabinetData = newValue }
+    var medicines: [Medicine] = []
+    var inventory = Inventory()
+
+    var devices: [Device]
+    var thisDevice: UUID
+    /// When a backup replaced the plan on this iPhone. Later reports can be missing.
+    var restoredDate: Date?
+    var revision = PlanRevision()
+    var confirmations: [PlanConfirmation] = []
+
+    init() {
+        let member = Member()
+        let device = Device(owner: member.id)
+        members = [member]
+        devices = [device]
+        thisDevice = device.id
     }
 
-    private var inventoryData: Inventory? = Inventory()
-    var inventory: Inventory {
-        get { inventoryData ?? Inventory() }
-        set { inventoryData = newValue }
-    }
-
-    private mutating func requireRateReview() {
+    private mutating func requireRateReview(from old: Set<UUID>, to new: Set<UUID>) {
+        guard old != new else { return }
         for kind in inventory.individual.keys {
             inventory.individual[kind]?.needsReview = true
         }
@@ -182,16 +172,15 @@ struct Household: Codable, Equatable {
     }
 
     var valid: Bool {
-        guard (1 ... 99).contains(people), (0 ... 99).contains(pets), (1 ... 168).contains(hours),
-              let cabinetData, cabinetData.allSatisfy(\.valid),
-              Set(cabinetData.map(\.id)).count == cabinetData.count,
-              let inventoryData, inventoryData.valid,
+        guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
+              medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
+              inventory.valid,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
-              inventoryData.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
+              inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
         for (kind, entry) in stocks {
             guard entry.valid(for: kind) else { return false }
-            if kind != .medicine, inventoryData.individual[kind] == nil, entry.person == 0, entry.legacyRateNeedsReview != true { return false }
+            if kind != .medicine, inventory.individual[kind] == nil, entry.person == 0, entry.legacyRateNeedsReview != true { return false }
             if StockGroup(rawValue: kind.rawValue) != nil, entry.amount != 0 || entry.expires != nil { return false }
         }
         return (otherCash ?? [:]).allSatisfy { code, value in
@@ -224,48 +213,43 @@ struct Household: Codable, Equatable {
             guard entry.legacyRateNeedsReview != true, hasBatches(kind) || entry.amount > 0 else { return nil }
             var input = entry.input(kind, at: date)
             if let rates = inventory.individual[kind] {
-                guard rates.needsReview != true, rates.people.count == people, rates.pets.count == pets else { return nil }
-                input.individual = rates.people + rates.pets
-            } else if pets > 0, entry.pet == nil, kind != .medicine { return nil }
+                guard rates.needsReview != true, Set(rates.rates.map(\.id)) == consumers else { return nil }
+                input.individual = rates.rates.map(\.value)
+            } else if !pets.isEmpty, entry.pet == nil, kind != .medicine { return nil }
             input.lots = inventory.batches.compactMap { batch in
                 guard batch.item.group.category == kind else { return nil }
                 return Lot(amount: batch.amount, validDays: batch.expires?.inclusiveDays(from: date))
             }
             return input
         }
-        return readiness(supplies: supplies, people: UInt32(people), pets: UInt32(pets), targetDays: UInt32(inventory.target))
+        return readiness(supplies: supplies, people: UInt32(people), pets: UInt32(pets.count), targetDays: UInt32(inventory.target))
     }
 }
 
 /// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
+    static let current = 5
     let version: Int
     let plan: Household
 
     init(plan: Household) {
-        version = 4
+        version = Self.current
         self.plan = plan
     }
 
     init(from decoder: Decoder) throws {
         let fields = try decoder.container(keyedBy: CodingKeys.self)
-        var decoded: Household
         if fields.contains(.version) || fields.contains(.plan) {
             version = try fields.decode(Int.self, forKey: .version)
-            guard (2 ... 4).contains(version) else { throw CocoaError(.fileReadUnsupportedScheme) }
-            decoded = try fields.decode(Household.self, forKey: .plan)
+            switch version {
+            case Self.current: plan = try fields.decode(Household.self, forKey: .plan)
+            case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
+            default: throw CocoaError(.fileReadUnsupportedScheme)
+            }
         } else {
             version = 1
-            decoded = try Household(from: decoder)
+            plan = try LegacyHousehold(from: decoder).upgraded(from: 1)
         }
-        if version < 3 { try decoded.migrateStock() }
-        if version < 4 {
-            guard decoded.medicines.isEmpty else { throw CocoaError(.fileReadCorruptFile) }
-            decoded.medicines = []
-        }
-        plan = decoded
-        guard plan.valid else {
-            throw CocoaError(.fileReadCorruptFile)
-        }
+        guard plan.valid else { throw CocoaError(.fileReadCorruptFile) }
     }
 }

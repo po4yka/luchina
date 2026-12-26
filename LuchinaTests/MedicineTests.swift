@@ -117,14 +117,8 @@ private let english = AppLocale(language: .english, region: "001")
 }
 
 @Test @MainActor func `version three plans and exports open without a cabinet or a write`() throws {
-    var plan = Household()
-    plan.city = "Previous"
-    plan.inventory.target = 14
-    let bytes = try JSONEncoder().encode(plan)
-    var fields = try #require(JSONSerialization.jsonObject(with: bytes) as? [String: Any])
-    fields.removeValue(forKey: "cabinetData")
-    let old = try JSONSerialization.data(withJSONObject: ["version": 3, "plan": fields])
-    let malformed = try JSONSerialization.data(withJSONObject: ["version": 4, "plan": fields])
+    let old = legacyPlan(version: 3, fields: #""inventoryData":{"target":14,"reviewDays":30,"batches":[],"purchases":[],"individual":[]}"#)
+    let malformed = legacyPlan(version: 4, fields: #""inventoryData":{"target":14,"reviewDays":30,"batches":[],"purchases":[],"individual":[]}"#)
     #expect(throws: (any Error).self) { try JSONDecoder().decode(PlanSnapshot.self, from: malformed) }
     let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
     let store = try Vault(context: ModelContext(ModelContainer(for: EncryptedPlan.self, configurations: config)),
@@ -133,20 +127,20 @@ private let english = AppLocale(language: .english, region: "001")
     let row = EncryptedPlan(payload: payload)
     store.context.insert(row)
     try store.context.save()
-    let migrated = try store.read()
-    #expect(migrated == plan)
+    var plan = try store.read()
+    #expect(plan.city == "Test" && plan.inventory.target == 14 && plan.medicines.isEmpty)
     #expect(row.payload == payload)
     #expect(!store.context.hasChanges)
     let header = Data("Luchina.backup.1\n".utf8)
     let exportKey = SymmetricKey(size: .bits256)
     let box = try #require(AES.GCM.seal(old, using: exportKey, authenticating: header).combined)
     let code = exportKey.withUnsafeBytes { Data($0).base64EncodedString() }
-    #expect(try PlanBackup.verify(header + box, code: code) == plan)
+    #expect(try PlanBackup.verify(header + box, code: code).inventory == plan.inventory)
     plan.medicines = [Medicine(name: "New")]
     try store.write(plan)
     #expect(try store.read() == plan)
     let newBytes = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: store.key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 4)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 5)
     let saved = row.payload
     plan.medicines[0].instructions = String(repeating: "X", count: PlanBackup.limit)
     #expect(throws: VaultError.tooLarge) { try store.write(plan) }

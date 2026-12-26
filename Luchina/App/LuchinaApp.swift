@@ -3,6 +3,8 @@ import SwiftUI
 @main
 struct LuchinaApp: App {
     init() {
+        // The last run can end before a lock.
+        removeSharedFiles()
         #if DEBUG && targetEnvironment(simulator)
         // The long inventory tests spend a third of their time on transitions. AccessTests keep the animations.
         if Vault.usesTestStore { UIView.setAnimationsEnabled(false) }
@@ -117,6 +119,8 @@ private struct MainTabs: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
+        // A tool can lock the plan without `lock()`.
+        .onChange(of: session.household == nil) { _, locked in if locked { removeSharedFiles() } }
         .sheet(item: $resumed) { place in
             if let guide = Guide.catalog(app).first(where: { $0.id == place.id }) {
                 NavigationStack {
@@ -169,6 +173,9 @@ private struct MainTabs: View {
     }
 
     private func lock() {
+        // Settings contains no private data and keeps its unsaved choice. No private panel can be above it.
+        if !showSettings { closePaperPanels() }
+        removeSharedFiles()
         session.lock()
         generation += 1
         tab = .now

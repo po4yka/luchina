@@ -1,13 +1,13 @@
 # Security and privacy
 
-The private plan can contain package photos, medicine names, schedules, a city, contact details, meeting coordinates, check-in history and supplies. The design limits exposure on a locked phone and protects the saved payload against disclosure or modification. It depends on iOS and the device passcode.
+The private plan can contain package photos, medicine names, schedules, a city, names, phone numbers, languages, time zones, contact details, meeting coordinates, check-in history and supplies. The design limits exposure on a locked phone and protects the saved payload against disclosure or modification. It depends on iOS and the device passcode.
 
 ## What stays on the phone
 
 | Data | Storage and lifetime |
 | --- | --- |
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
-| Household | One versioned JSON snapshot including balances and the optional international contact number, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
+| Household | One versioned JSON snapshot including members, contacts, reports, device IDs and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
@@ -21,7 +21,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 - A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
 - **Keep a separate copy of the plan.** There is no recovery of the device key. An exported file and its separate key can restore a saved plan on a new installation. Removing the passcode or losing the phone can make the plan inaccessible.
 
-See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a 0.1, 0.2 or 0.3 plan does not rewrite it. A successful save changes the format.
+See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a plan of an earlier version does not rewrite it. A successful save changes the format.
 
 ### Simulator test isolation
 
@@ -32,6 +32,12 @@ Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses a
 The camera permission prompt follows a scan request. The system photo picker supplies only the selected image. The app does not save a camera capture to Photos. A selected original stays in the user’s library. An image that is available only in cloud storage may be unavailable offline. Use a local image, the camera or manual entry.
 
 The app reads codes and text locally. It never opens a scanned URL or sends label content to a product service. Vision can make errors. Confirm each value against the source. Only explicitly retained, resized images enter the encrypted plan. Visible details in a photo can still identify a person. Images and personal notes are excluded from shopping lists, messages and notification text.
+
+## Family records
+
+A member record can contain the data of another person. Ask that person before you enter it. The choice to share a location is off by default. It is only a note for a later version. The app does not request a location for it and stores no position of a member.
+
+Member and device IDs are random. They contain no name, phone number or hardware identifier. They are not keys and give no access. All reports about other people come from the user of this iPhone. The app cannot verify them. An acknowledgement or a plan confirmation is also only a local record. It does not show delivery.
 
 ## Location and motion
 
@@ -51,6 +57,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
 - The system message composer receives a plain text status, an optional place and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
+- The user can print or share a PDF of the family plan. The user selects the contacts, points, times and numbers and sees the final document first. The file and the paper are not encrypted. Anyone who gets them can read them. The share sheet writes a copy to the temporary folder of the app. The app deletes the files in this folder when the plan locks and when the app starts. A printer, a print service or the target app can keep a copy. The PDF contains no supplies, medicines, reports or city.
 - Reading a guide aloud can reveal it to people nearby. The app does not read the private plan through this action.
 
 The design assumes an uncompromised operating system. It cannot protect a plan from someone who can authenticate as the device owner. The prototype has no independent security audit. Check Keychain behavior and lifecycle transitions on a physical device before release. Follow [Verification](TESTING.md) and use only synthetic records.
