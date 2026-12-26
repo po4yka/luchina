@@ -86,7 +86,7 @@ struct MembersView: View {
                 } header: {
                     Text(app.text("iPhones", table: "Family"))
                 } footer: {
-                    Text(app.text("This list identifies iPhones in the plan. It does not connect them.", table: "Family"))
+                    Text(app.text("This list identifies iPhones in the plan. Family → Trusted iPhones connects them.", table: "Family"))
                 }
             }
             .navigationTitle(app.text("Members, pets and groups", table: "Family"))
@@ -161,7 +161,7 @@ private struct MemberEditor: View {
                 Toggle(app.text("Agrees to share location", table: "Family"), isOn: $draft.sharesLocation)
                     .accessibilityIdentifier("member.location")
             } footer: {
-                Text(app.text("Off by default. This records a choice for a later version. The app does not read or share a location.", table: "Family"))
+                Text(app.text("Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.", table: "Family"))
             }
         }
     }

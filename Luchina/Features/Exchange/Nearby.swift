@@ -1,0 +1,237 @@
+import SwiftUI
+
+extension Session {
+    /// Stores one packet from a trusted iPhone. Damaged data never reaches the saved plan.
+    /// Other iPhones cannot use the last part of the space for the plan.
+    private static let reserve = 2 * 1024 * 1024
+
+    func ingest(_ packet: Data, from peer: UUID) throws -> Bool {
+        guard var plan = household else { throw ExchangeError.notSaved }
+        let old = plan
+        let answer = try plan.ingest(packet, from: peer)
+        guard plan == old || update(reserve: answer ? Self.reserve : 0, { $0 = plan }) else { throw ExchangeError.notSaved }
+        return answer
+    }
+
+    /// Runs a change that can fail for a reason that the user must see.
+    func exchange<T>(incoming: Bool = false, _ edit: (inout Household) throws -> T) throws -> T {
+        guard var plan = household else { throw ExchangeError.notSaved }
+        let result = try edit(&plan)
+        guard update(reserve: incoming ? Self.reserve : 0, { $0 = plan }) else { throw ExchangeError.notSaved }
+        return result
+    }
+}
+
+/// Exchanges events with trusted iPhones from Start to Stop or to the lock of the plan.
+@Observable @MainActor
+final class Nearby {
+    enum PeerState: Equatable { case searching, connected, notFound }
+
+    private(set) var running = false
+    private(set) var carriers: [CarrierKind: CarrierState] = [:]
+    private(set) var peers: [UUID: PeerState] = [:]
+    @ObservationIgnored private let session: Session
+    @ObservationIgnored private let makeCarriers: () -> [any Carrier]
+    @ObservationIgnored private let patience: Duration
+    @ObservationIgnored private var active: [any Carrier] = []
+    @ObservationIgnored private var connections: [Connection] = []
+    @ObservationIgnored private var found: [String: NearbyDevice] = [:]
+    @ObservationIgnored private var calling: Set<String> = []
+    @ObservationIgnored private var tasks: [UUID: Task<Void, Never>] = [:]
+    @ObservationIgnored private var limit: Task<Void, Never>?
+
+    private final class Connection {
+        let peer: UUID
+        let link: any PacketLink
+        let secure: SecureLink
+        var written: Set<UUID> = []
+        /// A copied first message proves nothing. Only a readable packet shows that the peer is there.
+        var confirmed = false
+
+        init(peer: UUID, link: any PacketLink, secure: SecureLink) {
+            self.peer = peer
+            self.link = link
+            self.secure = secure
+        }
+    }
+
+    init(session: Session, patience: Duration = .seconds(45), carriers: @escaping () -> [any Carrier] = { [WiFiCarrier(), BluetoothCarrier()] }) {
+        self.session = session
+        self.patience = patience
+        makeCarriers = carriers
+    }
+
+    func start() {
+        guard !running, let exchange = session.household?.exchange, !exchange.active.isEmpty else { return }
+        running = true
+        KeepAwake.set(true, for: self)
+        active = makeCarriers()
+        for carrier in active {
+            let kind = carrier.kind
+            carrier.onState = { [weak self] in self?.carriers[kind] = $0 }
+            carrier.onFound = { [weak self] device in
+                self?.found[device.id] = device
+                self?.run { await self?.call(device) }
+            }
+            carrier.onAccept = { [weak self] link in self?.run { await self?.answer(link) } }
+            carrier.start()
+        }
+        expect()
+        // The other iPhone can start later or lose the connection.
+        run { [weak self] in
+            while (try? await Task.sleep(for: .seconds(5))) != nil, let self {
+                let active = Set(session.household?.exchange?.active.map(\.id) ?? [])
+                if active.isEmpty { return stop() }
+                for connection in connections where !active.contains(connection.peer) { connection.link.close() }
+                // One iPhone that went away must not delay the others.
+                for device in found.values { run { [weak self] in await self?.call(device) } }
+            }
+        }
+    }
+
+    func stop() {
+        guard running else { return }
+        KeepAwake.set(false, for: self)
+        giveUp()
+        running = false
+        limit?.cancel()
+        tasks.values.forEach { $0.cancel() }
+        connections.forEach { $0.link.close() }
+        active.forEach { $0.stop() }
+        tasks = [:]
+        connections = []
+        active = []
+        found = [:]
+        calling = []
+        carriers = [:]
+        peers = [:]
+    }
+
+    /// Sends new events through the open connections.
+    func flush() {
+        guard running else { return }
+        expect()
+        for connection in connections { run { [weak self] in await self?.send(connection) } }
+    }
+
+    private func run(_ work: @escaping @MainActor () async -> Void) {
+        let id = UUID()
+        tasks[id] = Task { [weak self] in
+            await work()
+            self?.tasks[id] = nil
+        }
+    }
+
+    /// Gives each iPhone without a connection a new period to appear.
+    private func expect() {
+        let active = session.household?.exchange?.active.map(\.id) ?? []
+        peers = Dictionary(uniqueKeysWithValues: active.map { ($0, isConnected($0) ? .connected : .searching) })
+        limit?.cancel()
+        limit = Task { [weak self, patience] in
+            try? await Task.sleep(for: patience)
+            if !Task.isCancelled { self?.giveUp() }
+        }
+    }
+
+    private func isConnected(_ peer: UUID) -> Bool { connections.contains { $0.peer == peer && $0.confirmed } }
+
+    /// The attempt failed for the iPhones that did not connect. The search continues.
+    private func giveUp() {
+        let missing = peers.filter { $0.value == .searching }.keys
+        guard !missing.isEmpty else { return }
+        missing.forEach { fail($0) }
+    }
+
+    private func fail(_ peer: UUID) {
+        peers[peer] = .notFound
+        let waiting = session.household?.exchange?.pending(for: peer).filter { $0.state == .saved }.map(\.id) ?? []
+        if !waiting.isEmpty { session.update { $0.exchange?.mark(Set(waiting), .failed) } }
+    }
+
+    // MARK: Connections
+
+    /// The found iPhone does not say who it is. Only the right one can answer the first message.
+    private func call(_ device: NearbyDevice) async {
+        guard let exchange = session.household?.exchange, calling.insert(device.id).inserted else { return }
+        defer { calling.remove(device.id) }
+        for peer in exchange.active where running {
+            if isConnected(peer.id) { continue }
+            guard let secure = callPeer(own: exchange.keys.link, peer: peer.keys.link), let first = secure.writeHandshake(),
+                  let link = try? await device.connect() else { continue }
+            var packets = link.packets.makeAsyncIterator()
+            let limit = closeLater(link)
+            guard (try? await link.send(first)) != nil, let reply = await packets.next(isolation: #isolation), secure.readHandshake(packet: reply), running else {
+                limit.cancel()
+                link.close()
+                continue
+            }
+            let connection = Connection(peer: peer.id, link: link, secure: secure)
+            run { [weak self] in await self?.exchangeEvents(connection, packets, limit, caller: true) }
+            return
+        }
+    }
+
+    private func answer(_ link: any PacketLink) async {
+        guard let exchange = session.household?.exchange, let secure = answerPeer(own: exchange.keys.link) else { return link.close() }
+        var packets = link.packets.makeAsyncIterator()
+        let limit = closeLater(link)
+        guard let first = await packets.next(isolation: #isolation), secure.readHandshake(packet: first), let key = secure.peer(),
+              let peer = session.household?.exchange?.active.first(where: { $0.keys.link == key }), running,
+              let reply = secure.writeHandshake(), (try? await link.send(reply)) != nil else {
+            limit.cancel()
+            return link.close()
+        }
+        await exchangeEvents(Connection(peer: peer.id, link: link, secure: secure), packets, limit, caller: false)
+    }
+
+    private func closeLater(_ link: any PacketLink) -> Task<Void, Never> {
+        Task {
+            try? await Task.sleep(for: .seconds(15))
+            if !Task.isCancelled { link.close() }
+        }
+    }
+
+    private func exchangeEvents(_ connection: Connection, _ packets: AsyncStream<Data>.Iterator, _ limit: Task<Void, Never>, caller: Bool) async {
+        var packets = packets
+        connections.append(connection)
+        if caller { await sendReceipt(connection) }
+        while running, let bytes = await packets.next(isolation: #isolation) {
+            guard let packet = connection.secure.decrypt(bytes: bytes) else { break }
+            do {
+                let first = !connection.confirmed
+                connection.confirmed = true
+                limit.cancel()
+                peers[connection.peer] = .connected
+                if try session.ingest(packet, from: connection.peer) || first && !caller { await sendReceipt(connection) }
+            } catch ExchangeError.removedDevice, ExchangeError.unknownDevice, ExchangeError.notSaved {
+                break
+            } catch {
+                // An event from a later version of the app gets no receipt. The other events continue.
+            }
+            await send(connection)
+        }
+        limit.cancel()
+        connection.link.close()
+        connections.removeAll { $0 === connection }
+        // A connection without one readable packet says nothing about the other iPhone.
+        if running, connection.confirmed, !isConnected(connection.peer) { fail(connection.peer) }
+    }
+
+    private func sendReceipt(_ connection: Connection) async {
+        guard let packet = try? session.household?.exchange?.receipt(for: connection.peer),
+              let bytes = connection.secure.encrypt(message: packet) else { return connection.link.close() }
+        try? await connection.link.send(bytes)
+    }
+
+    private func send(_ connection: Connection) async {
+        guard connection.confirmed else { return }
+        while let exchange = session.household?.exchange, exchange.peer(connection.peer)?.removed == nil,
+              let item = exchange.pending(for: connection.peer).first(where: { !connection.written.contains($0.id) }), let packet = item.bytes {
+            connection.written.insert(item.id)
+            guard let bytes = connection.secure.encrypt(message: packet), (try? await connection.link.send(bytes)) != nil else {
+                return connection.link.close()
+            }
+            guard session.update({ $0.exchange?.mark([item.id], .written) }) else { return connection.link.close() }
+        }
+    }
+}

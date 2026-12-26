@@ -92,6 +92,10 @@ struct SettingsView: View {
                         .accessibilityIdentifier("setup.continue").buttonStyle(.borderedProminent).controlSize(.large).listRowBackground(Color.clear)
                         NavigationLink(draft.text("Check network")) { NetworkView() }
                     }
+                } else {
+                    Section {
+                        NavigationLink(draft.text("Licenses of libraries")) { LicensesView().navigationTitle(draft.text("Licenses of libraries")) }
+                    }
                 }
             }
             .navigationTitle(firstRun ? draft.text("Welcome") : draft.text("Settings"))
@@ -216,5 +220,19 @@ struct ZonePicker: View {
                 }
             }
         }.navigationTitle(title ?? app.text("Home time zone")).searchable(text: $query)
+    }
+}
+
+/// The file comes from `scripts/collect-licenses.py`.
+private struct LicensesView: View {
+    @State private var blocks: [String] = []
+
+    var body: some View {
+        List(blocks.indices, id: \.self) { Text(verbatim: blocks[$0]).font(.footnote).textSelection(.enabled) }
+            .navigationBarTitleDisplayMode(.inline)
+            .task {
+                let text = Bundle.main.url(forResource: "Licenses", withExtension: "txt").flatMap { try? String(contentsOf: $0, encoding: .utf8) }
+                blocks = text?.components(separatedBy: "\n\n" + String(repeating: "=", count: 40) + "\n\n") ?? []
+            }
     }
 }

@@ -1,4 +1,3 @@
-import MessageUI
 import SwiftUI
 
 struct FamilyView: View {
@@ -6,7 +5,7 @@ struct FamilyView: View {
     let plan: Household
     @State private var edit = false
     @State private var checkIn: StatusKind?
-    @State private var message: CheckIn?
+    @State private var sending: CheckIn?
 
     var body: some View {
         List {
@@ -37,7 +36,7 @@ struct FamilyView: View {
                 }) { report in
                     NavigationLink { ReportView(id: report.id) } label: {
                         VStack(alignment: .leading) {
-                            Text(app.text("Former member", table: "Family")).font(.subheadline).foregroundStyle(.secondary)
+                            Text(plan.name(of: report.member, app)).font(.subheadline).foregroundStyle(.secondary)
                             ReportLabel(plan: plan, report: report)
                         }
                     }
@@ -48,7 +47,18 @@ struct FamilyView: View {
             } header: {
                 Text(app.text("Family status", table: "Family"))
             } footer: {
-                Text(app.text("Only reports that you entered on this iPhone. After \(plan.freshHours) h or a missed contact, the state becomes unknown.", table: "Family"))
+                Text(app.text("Reports from this iPhone and trusted iPhones. After \(plan.freshHours) h or a missed contact, the state becomes unknown.", table: "Family"))
+            }
+            Section(app.text("Exchange", table: "Exchange")) {
+                OfferLinks(plan: plan)
+                NavigationLink { ExchangeView() } label: {
+                    Label(app.text("Trusted iPhones", table: "Exchange"), systemImage: "iphone.badge.checkmark")
+                }.accessibilityIdentifier("family.exchange")
+                ForEach(plan.exchange?.active ?? []) { peer in
+                    NavigationLink { ThreadView(id: peer.id) } label: {
+                        Label(app.text("Messages with \(peer.person)", table: "Exchange"), systemImage: "bubble.left.and.bubble.right")
+                    }
+                }
             }
             Section(app.text("Meeting points")) { PointList(plan: plan) }
             Section {
@@ -63,17 +73,13 @@ struct FamilyView: View {
                     NavigationLink { ReportView(id: event.id) } label: {
                         ReportLabel(plan: plan, report: event)
                     }
-                    if MFMessageComposeViewController.canSendText() {
-                        Button(app.text("Prepare SMS"), systemImage: "message") { message = event }
-                            .accessibilityHint(event.text(app))
-                    }
+                    Button(app.text("Send the status", table: "Exchange"), systemImage: "paperplane") { sending = event }
+                        .accessibilityHint(event.text(app)).accessibilityIdentifier("family.send")
                 }
             } header: {
                 Text(app.text("My updates"))
             } footer: {
-                Text(MFMessageComposeViewController.canSendText()
-                    ? app.text("The SMS includes your status, location and time in plain text. Choose the recipient and confirm before sending. The app cannot verify delivery.")
-                    : app.text("SMS is unavailable on this device. Only this iPhone shows these entries."))
+                Text(app.text("A status stays on this iPhone until you send it to a trusted iPhone or by SMS.", table: "Exchange"))
             }
             Section(app.text("Family plan")) {
                 DetailLabel(title: plan.city.isEmpty ? app.text("Household") : plan.city,
@@ -96,12 +102,12 @@ struct FamilyView: View {
         }
         .sheet(isPresented: $edit) { PlanEditor(city: plan.city, note: plan.windowNote) }
         .sheet(item: $checkIn) { CheckInEditor(kind: $0) }
-        .sheet(item: $message) { event in MessageComposer(text: event.text(app)) }
+        .sheet(item: $sending) { SendReportView(id: $0.id) }
     }
 }
 
 /// Missed contacts need to know which member is the user.
-private struct OwnerPicker: View {
+struct OwnerPicker: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let plan: Household
