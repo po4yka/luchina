@@ -3,9 +3,9 @@ import Foundation
 import Testing
 import WebKit
 
-private final class Marker {}
+private final class BookMarker {}
 
-private func fixture() throws -> URL { try #require(Bundle(for: Marker.self).url(forResource: "book", withExtension: "zim")) }
+private func fixture() throws -> URL { try #require(Bundle(for: BookMarker.self).url(forResource: "book", withExtension: "zim")) }
 
 private func damaged(_ change: (inout Data) -> Void) throws -> URL {
     var data = try Data(contentsOf: fixture())
