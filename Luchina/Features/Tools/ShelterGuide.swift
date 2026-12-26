@@ -145,7 +145,8 @@ struct ShelterGuide {
 /// The review record of the card. To approve the card, the owner sets `open` to null and `ownerApproved` to the date in ShelterReview.json.
 struct ShelterReview: Decodable {
     struct Entry: Decodable {
-        let vendor: String
+        /// The closed list of the guide library. An unknown spelling makes the record invalid and hides the card.
+        let vendor: GuideReview.Vendor
         let model: String
         let date: String
         let findings: String
@@ -166,7 +167,7 @@ struct ShelterReview: Decodable {
 
     /// The specification requires models from two vendors and the decision of the owner for the current text.
     var isApproved: Bool {
-        let vendors = Set(reviews.filter { $0.content == ShelterGuide.digest }.map { $0.vendor.lowercased() })
+        let vendors = Set(reviews.filter { $0.content == ShelterGuide.digest }.map(\.vendor))
         return ownerApproved?.wholeMatch(of: /\d{4}-\d{2}-\d{2}/) != nil && open == nil && vendors.count >= 2 &&
             content == ShelterGuide.digest
     }
