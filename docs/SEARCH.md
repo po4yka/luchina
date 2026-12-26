@@ -66,7 +66,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 823 queries: 601 urgent texts, 95 other texts and 127 texts that have no guide. Each language has between 63 and 75 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 825 queries: 603 urgent texts, 95 other texts and 127 texts that have no guide. Each language has between 63 and 75 urgent texts with spelling errors, other word forms and other writing systems.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
@@ -75,7 +75,7 @@ A reviewer who did not write the search made two sets of new queries in all nine
 | First set, 104 queries. The corrections used it | 80 (77 %) | 97 (93 %) |
 | Second set, 68 queries. It was measured before a change for it | 46 (68 %) | 65 (96 %) |
 
-In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 601 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
+In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 603 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
 
 Limits of the control set:
 

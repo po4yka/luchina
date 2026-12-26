@@ -42,7 +42,7 @@ const STOP: &[&str] = &[
 
 /// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
 const BABY: &str = "baby babies newborn infant toddler младенец младенцу младенца грудничок новорожденный малыш малышу немовля немовляті малюк säugling baby neugeborenes kleinkind bébé nourrisson bebé lactante neonato lattante niemowlę niemowlak noworodek ჩვილი ჩვილს ახალშობილი";
-const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сыну сынок дочь дочка дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
+const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сыну сынок дочь дочка дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku syn synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
 const PAIN: &str = "pain pains hurt hurts ache aching боль боли болит болят біль болю болить schmerz schmerzen douleur douleurs mal dolor duele dolores dolore dolori male ból bóle boli ტკივილი მტკივა სტკივა";
 const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
 /// Together with a negation, these words tell that a person needs resuscitation.
@@ -145,8 +145,10 @@ fn keys(text: &str) -> Vec<Vec<char>> {
     words(text).into_iter().map(|word| word.0).collect()
 }
 
-/// The keys, and if the word has only Latin letters.
-fn words(text: &str) -> Vec<(Vec<char>, bool)> {
+/// The key, the written word without accents, and if it has only Latin letters.
+type Word = (Vec<char>, String, bool);
+
+fn words(text: &str) -> Vec<Word> {
     let mut words = Vec::new();
     let mut word = String::new();
     let mut is_latin = true;
@@ -154,8 +156,7 @@ fn words(text: &str) -> Vec<(Vec<char>, bool)> {
         match letter {
             // "L'eau" has the word "eau".
             '\'' | '’' if is_latin && ELISIONS.contains(&word.as_str()) => {
-                words.push((key(&word, true), true));
-                word.clear();
+                words.push((key(&word, true), std::mem::take(&mut word), true));
             }
             // Accents as separate characters, and the signs inside a word.
             '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | '`' | '´' => {}
@@ -165,8 +166,7 @@ fn words(text: &str) -> Vec<(Vec<char>, bool)> {
             }
             _ if word.is_empty() => {}
             _ => {
-                words.push((key(&word, is_latin), is_latin));
-                word.clear();
+                words.push((key(&word, is_latin), std::mem::take(&mut word), is_latin));
                 is_latin = true;
             }
         }
@@ -180,8 +180,6 @@ const IS_CHILD: char = 'c';
 const IS_PAIN: char = 'p';
 const IS_SMELL: char = 's';
 const NO_BREATH: char = 'n';
-
-type Word = (Vec<char>, bool);
 
 struct Meanings {
     groups: Vec<(char, Vec<Word>)>,
@@ -205,7 +203,7 @@ static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
 });
 
 impl Meanings {
-    /// The meanings of each word. A short word must have the same writing system: "сын" is a child, and "sin" is "without".
+    /// The meanings of each word. A short word must have the same letters, because its key is not sufficient: "syn" and "сын" are a child, and "sin" is "without".
     fn find(&self, words: &[Word]) -> Vec<Vec<char>> {
         let is_in = |index: Option<usize>, group: &[Word]| {
             index
@@ -658,7 +656,7 @@ mod tests {
     /// The recovery position is only for a person who breathes.
     #[test]
     fn a_person_who_does_not_breathe_needs_resuscitation() {
-        let adult = "resuscitation not breathing unconscious не дышит без сознания atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente";
+        let adult = "resuscitation not breathing unconscious не дышит без сознания не дихає nie oddycha nieprzytomny atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente";
         let mut recovery = entry(
             "recovery",
             "Recovery position",
@@ -700,6 +698,9 @@ mod tests {
         for query in [
             "kid not breathing",
             "ребенок не дышит",
+            "syn nie oddycha",
+            "syn nieprzytomny nie oddycha",
+            "син не дихає",
             "сын не дышит",
             "säugling atmet nicht",
             "enfant ne respire pas",
@@ -708,7 +709,7 @@ mod tests {
         ] {
             assert_eq!(first(query), "child", "{query}");
         }
-        // "Without" in Spanish has the same letters as "son" in Russian.
+        // "Without" in Spanish has the same key as "son" in Polish, Russian and Ukrainian.
         assert_eq!(first("inconsciente sin respirar"), "adult");
     }
 
