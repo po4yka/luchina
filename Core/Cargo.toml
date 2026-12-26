@@ -16,4 +16,9 @@ required-features = ["bindings"]
 bindings = ["uniffi/cli", "uniffi/cargo-metadata"]
 
 [dependencies]
+snow = { version = "=0.10.3", default-features = false, features = ["default-resolver", "use-curve25519", "use-chacha20poly1305", "use-sha2", "use-getrandom"] }
 uniffi = { version = "0.33.0", default-features = false, features = ["macro-scaffolding"] }
+ur = "=0.5.2"
+
+[dev-dependencies]
+proptest = { version = "=1.12.0", default-features = false, features = ["std"] }
