@@ -1,0 +1,203 @@
+{
+  "format": 1,
+  "id": "flood-at-home",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "house.and.flag.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "beflood": {
+      "title": "Flooding",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcfloodwater": {
+      "title": "Safety Guidelines: Floodwater",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Flood water in the home",
+    "ru": "Вода заливает дом"
+  },
+  "scope": {
+    "en": "For people in a building that flood water has reached.",
+    "ru": "Для тех, кто в здании, которое затапливает."
+  },
+  "terms": {
+    "en": "flood water rising house trapped roof attic",
+    "ru": "наводнение вода в доме затапливает крыша чердак поднимается паводок отрезаны"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are in danger, call the emergency number and do what the operator says. If officials tell you to leave, leave.",
+        "ru": "Если вам грозит опасность, звоните в экстренную службу и делайте, что скажет оператор. Если власти велят уходить, уходите."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "What should I do if water is coming into my home?"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the water rises and you cannot leave, go to the highest floor. Take children, pets and the phone with you.",
+        "ru": "Если вода поднимается, а уйти нельзя, поднимитесь на самый верхний этаж. Возьмите с собой детей, животных и телефон."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not climb into an attic that has no other way out: water can trap you there.",
+        "ru": "Не забирайтесь на чердак, откуда нет другого выхода: вода может отрезать путь назад."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go onto the roof only if there is no other way. Signal for help from there.",
+        "ru": "Выходите на крышу, только если другого выхода нет. Оттуда подавайте сигналы о помощи."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off the gas, electricity and water if you can do it safely from a dry place.",
+        "ru": "Отключите газ, электричество и воду, если это можно безопасно сделать с сухого места."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "What should I do if water is coming into my home?"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not touch switches or appliances that are wet, and do not touch them while you stand in water.",
+        "ru": "Не трогайте мокрые выключатели и приборы. Если стоите в воде, не трогайте никакие выключатели и приборы."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave only if the way out is safe or rescuers lead you. Do not walk or swim through the water. Even shallow fast water can knock an adult down, and wires, holes and sharp things can be under it.",
+        "ru": "Уходите, только если путь безопасен или вас ведут спасатели. Не идите и не плывите через воду. Даже мелкий быстрый поток может сбить взрослого с ног, а под водой могут быть провода, ямы и острые предметы."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "Should I get everyone out if flood water is in my home?"
+        },
+        {
+          "source": "floodready",
+          "passage": "If you are under a flood warning"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take after a flood"
+        },
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in a safe dry place, stay there and wait for the rescuers. They first go to the people in the greatest danger.",
+        "ru": "Если вы в безопасном сухом месте, оставайтесь там и ждите спасателей. Сначала они едут к тем, кому грозит самая большая опасность."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "I called the fire brigade, no one has arrived?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep children and pets out of flood water. Wash your hands and skin with soap if the water touched them.",
+        "ru": "Не пускайте детей и животных в паводковую воду. Если она попала на кожу, вымойте это место и руки с мылом."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "Should I get everyone out if flood water is in my home?"
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "If you come in contact with floodwater:"
+        }
+      ]
+    }
+  ]
+}

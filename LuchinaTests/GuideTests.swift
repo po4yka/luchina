@@ -204,6 +204,18 @@ func `urgent guides have a fixed order in the list and in search`(language: AppL
     ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1]),
     ("cook-without-power", ["away": 6, "away-feet": 20, "cold": 4, "cold-f": 40]),
     ("food-supply", ["days": 3, "water": 3]),
+    ("water-supply", ["litres": 3, "days": 3, "months": 6]),
+    ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
+    ("hygiene-without-water", ["wash": 20, "alcohol": 60]),
+    ("sewage-spill", ["dry": 24]),
+    ("earthquake-prepare", ["days": 3]),
+    ("after-flood", ["air": 30, "low": 24, "high": 48]),
+    ("heatstroke", ["rest": 30, "fan": 35]),
+    ("hot-weather", ["fan": 35, "low": 2, "high": 3]),
+    ("car-in-snow", ["run": 10]),
+    ("extreme-cold", ["infant": 1]),
+    ("go-bag", ["days": 3]),
+    ("missing-relative", ["wait": 24]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
