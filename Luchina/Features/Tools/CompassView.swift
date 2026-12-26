@@ -90,7 +90,10 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        if let last = locations.last(where: { $0.horizontalAccuracy >= 0 }) { location = last }
+        guard let last = locations.last(where: { $0.horizontalAccuracy >= 0 }) else { return }
+        location = last
+        // One position is sufficient in low power mode, but the first can be old or not accurate. The direction continues to change.
+        if ProcessInfo.processInfo.isLowPowerModeEnabled, last.horizontalAccuracy <= 50, last.timestamp.timeIntervalSinceNow > -15 { manager.stopUpdatingLocation() }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {
