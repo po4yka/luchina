@@ -63,6 +63,19 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
 }
 
+@Test func `the content code of a guide covers its illustration`() throws {
+    func file(_ code: String) throws -> Data {
+        var guide = try object("burns")
+        var steps = try #require(guide["steps"] as? [[String: Any]])
+        steps[0]["illustration"] = ["name": "cooling", "label": ["en": "Water", "ru": "Вода"], "sha256": code]
+        guide["steps"] = steps
+        return try JSONSerialization.data(withJSONObject: guide, options: .sortedKeys)
+    }
+    let first = try file("a")
+    #expect(try GuideDocument.load(first, id: "burns").steps[0].illustration?.name == "cooling")
+    #expect(try GuideReview.content(first) != GuideReview.content(file("b")))
+}
+
 @Test func `only a complete review and a decision for this content show a guide`() throws {
     let file = try #require(GuideLibrary.bundledFiles["cpr-adult"])
     let code = GuideReview.content(file)

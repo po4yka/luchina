@@ -161,7 +161,10 @@ def check_guide(guide, stem, resources=RESOURCES):
                 require(guide["values"].get(step[field], {}).get("unit") in units, f"{name} has a wrong {field}")
         if image := step.get("illustration"):
             check_text(guide, image["label"], used)
-            require((resources / "Assets.xcassets" / f"{image['name']}.imageset").is_dir(), f"{name} has no image {image['name']}")
+            files = sorted((resources.parent / "Assets.xcassets" / f"{image['name']}.imageset").glob("[!.]*"))
+            require(files, f"{name} has no image {image['name']}")
+            code = hashlib.sha256(b"".join(file.read_bytes() for file in files)).hexdigest()
+            require(image.get("sha256") == code, f"{name} has a new image {image['name']}. Set sha256 to {code} and repeat the review")
     require(used == set(guide["values"]), f"{name} has unused values: {set(guide['values']) - used}")
     require(cited == set(guide["sources"]), f"{name} has an unused source")
 

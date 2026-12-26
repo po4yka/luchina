@@ -35,7 +35,7 @@ The guides `meeting-point` and `share-status` explain the app and are exempt. Do
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
-| `illustration` | Optional `name` of an image set and a `label` in both languages |
+| `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
 
 ## Content review
 
@@ -54,7 +54,7 @@ Resolve each finding from the source, not by a vote. If a resolution changes the
 }
 ```
 
-Use `null` as the resolution of an open finding. If a model is not available, add its entry with one open finding that gives the reason. The guide stays hidden until you replace this entry with the result.
+Use `null` as the resolution of an open finding. Add an entry only for a check that took place. The app counts each entry as a check by its vendor. If a model is not available, add nothing: the guide stays hidden without the second vendor.
 
 The owner reads the card, the sources and the findings, then decides. Only record a decision that the owner made. This is a change of data only:
 
