@@ -28,6 +28,13 @@ struct PackagesView: View {
                         .accessibilityIdentifier("packages.closed")
                 }
             }
+            // A row and not an overlay, because large text would cover the actions.
+            if store.trust.canDownload, store.check == .none, store.installed.isEmpty, store.transfers.isEmpty, store.unreadable.isEmpty {
+                Section {
+                    ContentUnavailableView(app.text("No packages", table: "Packages"), systemImage: "shippingbox",
+                                           description: Text(app.text("Check for packages when you have a connection.", table: "Packages")))
+                }
+            }
             if !store.transfers.isEmpty {
                 Section(app.text("Downloads", table: "Packages")) {
                     ForEach(sorted(store.transfers.values.map(\.manifest))) { manifest in
@@ -49,13 +56,6 @@ struct PackagesView: View {
                 }
             }
             if store.trust.canDownload { catalog }
-        }
-        .overlay {
-            if store.trust.canDownload, store.check == .none, store.installed.isEmpty, store.transfers.isEmpty, store.unreadable.isEmpty {
-                ContentUnavailableView(app.text("No packages", table: "Packages"), systemImage: "shippingbox",
-                                       description: Text(app.text("Check for packages when you have a connection.", table: "Packages")))
-                    .allowsHitTesting(false)
-            }
         }
         .navigationTitle(app.text("Offline packages", table: "Packages"))
         .navigationBarTitleDisplayMode(.inline)
