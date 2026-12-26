@@ -20,7 +20,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 ## Add a guide
 
 1. Copy a similar file and set a new ID with lowercase letters and hyphens. Use version 1.
-2. Find a current official source for each step. Record its title, publisher, HTTPS link, region, publication date, date checked and license.
+2. Find a current official source for each step. Record its title, publisher, HTTPS link, region, publication date, date checked and license. `published` is the date that the page prints for its last update or review. If the page prints no date, use the date from the server or the site map. If that date is not available or changes each day, use the date checked. In the pull request, name the pages with such a technical date.
 3. Write each step in your own words, in English and Russian. In `support`, name the source and the section that contains the passage. Do not copy a passage into this public repository if the license does not permit it.
 4. Put each time, rate, age and quantity in `values`. Write `{name}` in the text. The verifier rejects a digit in the text. Add a `quote` of fewer than 15 words that contains the number. For a value inside a published range, add `within`. Do not calculate a value and do not state a medicine dose. The verifier compares each amount with its quote.
 5. Add the review record with `content`, an empty list of `checks` and `null` as the `decision`. Run `python3 scripts/verify-guides.py`. It gives the code for `content`.

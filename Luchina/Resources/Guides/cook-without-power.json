@@ -97,20 +97,29 @@
       "published": "2024-08-08",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "outageko": {
+      "title": "정전 (Power Outages, Korean edition)",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/ko/power-outages",
+      "region": "US",
+      "published": "2025-10-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {
     "away": {
       "amount": 6,
       "unit": "metre",
-      "source": "cohome",
-      "quote": "at least 6 metres (20 feet) from buildings"
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
     },
     "away-feet": {
       "amount": 20,
       "unit": "foot",
-      "source": "outage",
-      "quote": "at least 20 feet away from windows"
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
     },
     "cold": {
       "amount": 4,
@@ -171,6 +180,10 @@
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
         }
       ]
     },

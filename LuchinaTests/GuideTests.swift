@@ -201,7 +201,7 @@ func `urgent guides have a fixed order in the list and in search`(language: AppL
     ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40]),
     ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
-    ("unsafe-cans", ["boil": 10, "honey": 1]),
+    ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1]),
     ("cook-without-power", ["away": 6, "away-feet": 20, "cold": 4, "cold-f": 40]),
     ("food-supply", ["days": 3, "water": 3]),
 ] as [(String, [String: Double])])
