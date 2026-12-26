@@ -55,15 +55,18 @@ struct RegionalResources: Decodable {
     let contacts: [EmergencyContact]
     let emergencySource: URL?
     let instructions: [String: [String]]?
-    let probe: String?
+    /// Sites in the country for the manual network check.
+    let probes: [String]?
 
-    static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probe: nil)
+    static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil)
 
-    var firstHost: String { probe ?? "www.wikipedia.org" }
-    var secondHost: String { "www.apple.com" }
+    /// Sites that people use in many countries. `docs/CONNECTIVITY.md` gives the reasons for each site.
+    static let internationalProbes = ["www.wikipedia.org", "www.apple.com"]
 
     var valid: Bool {
-        guard firstHost.wholeMatch(of: /[a-z0-9.-]+/) != nil else { return false }
+        let hosts = (probes ?? []) + Self.internationalProbes
+        guard Set(hosts).count == hosts.count, hosts.count <= 4,
+              hosts.allSatisfy({ $0.wholeMatch(of: /[a-z0-9-]+(\.[a-z0-9-]+)+/) != nil }) else { return false }
         if contacts.isEmpty { return emergencySource == nil && instructions == nil }
         guard emergencySource?.scheme == "https", emergencySource?.host != nil,
               Set(contacts.map(\.number)).count == contacts.count,

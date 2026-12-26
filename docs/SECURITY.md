@@ -11,6 +11,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Documents, family copies and the medical card | See [Recovery, documents and the medical card](RECOVERY.md). |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
+| Battery and service reports | Charge history, external batteries and reports about calls, SMS and cards are in protected files outside the plan and backups. They are available before authentication. See [storage](CONNECTIVITY.md#storage). |
 | Packages | Public files in `Application Support/Packages`, outside backups. They are readable after the first unlock of the iPhone, also with a locked plan. The IDs can reveal a selected country or book. The signed description of a removed package stays, so an older version cannot replace it. The permission for mobile data is in the app preferences. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
 
@@ -79,7 +80,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 
 ## What can leave the phone
 
-- A user starts the [network check](../Luchina/Features/NetworkView.swift). The [selected sites](LOCALIZATION.md) can observe the IP address and request metadata. The app sends HTTPS `HEAD` requests without household values, uses ephemeral sessions, disables cookie acceptance and refuses redirects. The request timeout is five seconds and the resource timeout is seven seconds per site.
+- A user starts the [network check](CONNECTIVITY.md#requests). The sites can see the IP address, the time and the connection parameters, but no household value.
 - A user checks for [packages](PACKAGES.md) or starts a download. The server can observe the IP address, the selected package and the time. The app sends no household values and no cookies. The app installs only files that a trusted key signed. The key list is empty now, so the app cannot start a request.
 - A [book](BOOKS.md#untrusted-content) cannot use the network. The app shows its links as plain text and does not save the pages or the search text.
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
