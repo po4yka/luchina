@@ -7,6 +7,7 @@ import SwiftData
 import SwiftUI
 import Testing
 import UIKit
+import zlib
 
 private final class Marker {}
 
@@ -44,6 +45,9 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
     #expect(places.find(nil, "major 5", from: center).map(\.id) == ["n2"])
     #expect(places.find(nil, "аптеки", titles: [.pharmacy: "Аптеки"], from: center).map(\.id) == ["n2", "n1"])
     #expect(places.find(nil, "nothing", from: center).isEmpty)
+    // The keyboard of the iPhone writes a curved apostrophe.
+    let other = try index(##"{"id":"a","kind":"clinic","lat":1,"lon":1,"name":"Clinique de l'Étoile","names":{"uk":"Об'єднана лікарня","pl":"Łódź"}}"##)
+    for text in ["l’etoile", "l'Étoile", "об’єднана", "обʼєднана", "lodz", "ŁÓDŹ"] { #expect(other.find(nil, text, from: center).count == 1, "\(text)") }
     let nearest = places.nearest(from: center)
     #expect(nearest[.pharmacy]?.id == "n2" && nearest[.hospital]?.id == "w3" && nearest[.water] == nil)
     #expect(abs((nearest[.pharmacy]?.meters ?? 0) - 1111) < 5)
@@ -96,6 +100,75 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
         changed[offset] = value
         #expect(throws: PackageError.invalid) { try TileHeader(changed, size: data.count) }
     }
+}
+
+private func number(_ value: Int) -> Data {
+    var (value, result) = (value, Data())
+    while value > 127 { result.append(UInt8(value & 127 | 128)); value >>= 7 }
+    return result + [UInt8(value)]
+}
+
+private func gzip(_ data: Data) -> Data {
+    var (stream, data) = (z_stream(), data)
+    deflateInit2_(&stream, 1, Z_DEFLATED, 31, 8, Z_DEFAULT_STRATEGY, ZLIB_VERSION, Int32(MemoryLayout<z_stream>.size))
+    defer { deflateEnd(&stream) }
+    var result = [UInt8](repeating: 0, count: data.count / 100 + 1000)
+    let count = data.count
+    data.withUnsafeMutableBytes { source in
+        result.withUnsafeMutableBufferPointer { target in
+            (stream.next_in, stream.avail_in) = (source.bindMemory(to: UInt8.self).baseAddress, UInt32(count))
+            (stream.next_out, stream.avail_out) = (target.baseAddress, UInt32(target.count))
+            deflate(&stream, Z_FINISH)
+        }
+    }
+    return Data(result.prefix(Int(stream.total_out)))
+}
+
+/// One entry of a directory: the tile, the number of tiles (0 for a leaf directory), the length and the start.
+private typealias Entry = (tile: Int, run: Int, length: Int, start: Int)
+
+private func directory(_ entries: [Entry]) -> Data {
+    let parts = [number(entries.count)] + entries.indices.map { number(entries[$0].tile - ($0 == 0 ? 0 : entries[$0 - 1].tile)) }
+        + entries.map { number($0.run) } + entries.map { number($0.length) } + entries.map { number($0.start + 1) }
+    return gzip(parts.reduce(Data(), +))
+}
+
+/// An archive with a correct header and with other content.
+private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = Data("{}".utf8), leaves: Data = Data()) throws -> Data {
+    var header = Data(try sample("andorra", "pmtiles").prefix(127))
+    var start = 127
+    for (index, part) in [root, gzip(metadata), leaves, Data(count: 4)].enumerated() {
+        for (field, value) in [start, part.count].enumerated() {
+            withUnsafeBytes(of: UInt64(value).littleEndian) { header.replaceSubrange(8 + index * 16 + field * 8 ..< 16 + index * 16 + field * 8, with: $0) }
+        }
+        start += part.count
+    }
+    return header + root + gzip(metadata) + leaves + Data(count: 4)
+}
+
+/// MapLibre reads these parts without a limit, so the app must refuse the file first.
+@Test func archiveIsCheckedBeforeTheLibraryReadsIt() throws {
+    func open(_ data: Data) throws { _ = try SavedArea(package(["map.pmtiles": data])) }
+    let leaf = directory([(0, 1, 4, 0)])
+    try open(archive())
+    try open(archive(directory([(0, 0, leaf.count, 0)]), leaves: leaf))
+    let wrong: [(String, Data)] = try [
+        ("an address of tiles", archive(metadata: Data(#"{"tiles":["https://example.invalid/{z}/{x}/{y}"]}"#.utf8))),
+        ("no object", archive(metadata: Data("[]".utf8))),
+        ("deep nesting", archive(metadata: Data(repeating: UInt8(ascii: "["), count: 1_000_000))),
+        ("metadata that grows", archive(metadata: Data(repeating: 0x20, count: 5 << 20))),
+        ("a tile of 4 GB", archive(directory([(0, 1, Int(UInt32.max), 0)]))),
+        ("a tile behind the end", archive(directory([(0, 1, 4, 1)]))),
+        ("a very large start", archive(directory([(0, 1, 4, Int.max - 1)]))),
+        ("an empty tile", archive(directory([(0, 1, 0, 0)]))),
+        ("a missing leaf", archive(directory([(0, 0, 4, 0)]))),
+        ("a directory that is in the list two times", archive(directory([(0, 0, leaf.count, 0), (1, 0, leaf.count, 0)]), leaves: leaf)),
+        ("a directory that contains itself", archive(directory([(0, 0, leaf.count, 0)]), leaves: directory([(0, 0, leaf.count, 0)]))),
+        ("a wrong number of entries", archive(gzip(Data([200, 1, 0])))),
+        ("a directory that is not compressed", archive(Data(count: 20))),
+        ("a directory with more data", archive(gzip(Data([1, 0, 1, 4, 1, 0])))),
+    ]
+    for (reason, data) in wrong { #expect(throws: (any Error).self, "\(reason)") { try open(data) } }
 }
 
 @Test func damagedPlacesDoNotCloseTheMap() throws {
@@ -235,10 +308,12 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
         #expect(count("points") == 0 && count("places") > 0)
     }
 
-    /// Proves that the check above sees a request.
+    /// Proves that the check above sees a request, and that the request does not reach a server.
     @Test func requestIsRefusedAndCounted() async throws {
+        let server = try PackageServer()
+        defer { server.stop() }
         let style = #"""
-        {"version":8,"sources":{"far":{"type":"vector","tiles":["https://example.invalid/{z}/{x}/{y}.mvt"]}},
+        {"version":8,"sources":{"far":{"type":"vector","tiles":["\#(server.address)/{z}/{x}/{y}.mvt"]}},
          "layers":[{"id":"far","type":"line","source":"far","source-layer":"roads"}]}
         """#
         let before = ClosedMapNetwork.refused.withLock { $0 }
@@ -246,6 +321,78 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
         defer { withExtendedLifetime(watcher) {} }
         _ = try await show(style, watcher) { _ in ClosedMapNetwork.refused.withLock { $0 } > before }
         #expect(ClosedMapNetwork.refused.withLock { $0 } > before)
+        #expect(server.requests.isEmpty)
+        // Without the lock of the library, the same address answers.
+        _ = try await URLSession.shared.data(from: #require(URL(string: server.address + "/0/0/0.mvt")))
+        #expect(!server.requests.isEmpty)
+    }
+
+    /// iOS or the package manager can remove the file while the map is open.
+    @Test func mapStaysOpenWithoutItsFile() async throws {
+        let installed = try package()
+        let area = try SavedArea(installed)
+        let watcher = Watcher()
+        let style = try MapStyle.json(tiles: area.tiles, glyphs: nil, language: .english, isDark: false)
+        let map = try await show(style, watcher) { _ in watcher.isDrawn }
+        #expect(watcher.isDrawn)
+        try FileManager.default.removeItem(at: installed.folder)
+        map.setCenter(.init(latitude: 42.495, longitude: 1.512), zoomLevel: 13, animated: false)
+        try await Task.sleep(for: .seconds(1))
+        #expect(throws: (any Error).self) { try SavedArea(installed) }
+    }
+
+    private struct Tabs: View {
+        @Environment(Session.self) private var session
+        let model: MapModel
+        let selection: Selection
+        var body: some View {
+            @Bindable var selection = selection
+            TabView(selection: $selection.tab) {
+                Tab("Map", systemImage: "map", value: 0) { Host(model: model) }
+                Tab("Other", systemImage: "book", value: 1) { Text(verbatim: "Other") }
+            }
+        }
+    }
+
+    @Observable @MainActor fileprivate final class Selection { var tab = 0 }
+
+    /// A tool in another tab can lock the plan while the map is not visible.
+    @Test func hiddenMapForgetsTheMeetingPoints() async throws {
+        let session = Session()
+        let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+        await session.unlock(.suggested) { _ in vault }
+        #expect(session.update { $0.points = [MeetingPoint(name: "Test", latitude: 42.5075, longitude: 1.525)] })
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        await model.open([try package()])
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let selection = Selection()
+        window.rootViewController = UIHostingController(rootView: Tabs(model: model, selection: selection).environment(session))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func find(_ view: UIView) -> MLNMapView? { view as? MLNMapView ?? view.subviews.lazy.compactMap(find).first }
+        func wait(_ condition: () -> Bool) async throws {
+            let end = ContinuousClock.now + .seconds(20)
+            while !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        let root = try #require(window.rootViewController)
+        try await wait { find(root.view) != nil && model.isDrawn }
+        let map = try #require(find(root.view))
+        // The library keeps the shapes of a source only while an object holds the source.
+        let source = try #require(map.style?.source(withIdentifier: "points") as? MLNShapeSource)
+        func points() -> Int? { (source.shape as? MLNShapeCollection)?.shapes.count }
+        #expect(session.update { $0.points.append(MeetingPoint(name: "Second", latitude: 42.508, longitude: 1.526)) })
+        try await wait { points() == 2 }
+        #expect(points() == 2)
+        selection.tab = 1
+        try await wait { map.window == nil }
+        session.lock()
+        try await wait { points() == 0 }
+        #expect(points() == 0)
     }
 }
 

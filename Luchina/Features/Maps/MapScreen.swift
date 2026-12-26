@@ -141,6 +141,8 @@ struct MapScreen: View {
                 .labelStyle(.iconOnly).buttonStyle(MapButton())
                 .accessibilityIdentifier("map.options")
             }
+            // The circle of a large area is not visible, because it covers the complete map.
+            if case .device = model.origin { Text(model.origin.text(app)).font(.caption).fixedSize(horizontal: false, vertical: true).accessibilityIdentifier("map.position") }
             Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
