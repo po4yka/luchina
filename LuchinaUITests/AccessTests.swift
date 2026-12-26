@@ -71,8 +71,7 @@ final class AccessTests: XCTestCase {
         attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 4))
-            XCUIDevice.shared.press(.home)
-            XCTAssertTrue(isInBackground(app))
+            app.sendToBackground()
             app.activate()
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
         }
@@ -83,16 +82,10 @@ final class AccessTests: XCTestCase {
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 8))
         // A closed guide does not come back.
-        XCUIDevice.shared.press(.home)
-        XCTAssertTrue(isInBackground(app))
+        app.sendToBackground()
         app.activate()
         XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["guide.next"].exists)
-    }
-
-    /// The system can suspend the app before the test reads the running state.
-    private func isInBackground(_ app: XCUIApplication) -> Bool {
-        app.wait(for: .runningBackground, timeout: 8) || app.state == .runningBackgroundSuspended
     }
 
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
@@ -729,4 +722,17 @@ extension XCUIElement {
     }
 
     func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
+}
+
+extension XCUIApplication {
+    /// The change takes about one second. On the CI runner, one press had no effect for 11 seconds, so press again.
+    func sendToBackground(file: StaticString = #filePath, line: UInt = #line) {
+        for timeout in [10.0, 30.0] {
+            XCUIDevice.shared.press(.home)
+            // The system can suspend the app before the test reads the running state.
+            if wait(for: .runningBackground, timeout: timeout) || state == .runningBackgroundSuspended { return }
+            NSLog("The app did not go to the background in \(timeout) seconds, state \(state.rawValue)")
+        }
+        XCTFail("The app stays in state \(state.rawValue) after two presses of the Home button", file: file, line: line)
+    }
 }
