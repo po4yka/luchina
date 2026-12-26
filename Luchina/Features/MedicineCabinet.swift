@@ -39,6 +39,7 @@ struct MedicineCabinet: View {
             }
             .searchable(text: $query, prompt: app.text("Name, owner or code"))
             .navigationTitle(outage ? app.text("Storage conditions") : app.text("Medicine cabinet"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(isPresented: $adding) { MedicineEditor() }
         }
     }
@@ -112,6 +113,7 @@ private struct MedicineDetail: View {
                     .accessibilityIdentifier("cabinet.remove")
             }
             .navigationTitle(item.name)
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .navigationBarTitleDisplayMode(.inline)
             .sheet(isPresented: $editing) { MedicineEditor(existing: item) }
             .sheet(item: $photo) { MedicinePhotoViewer(photo: $0) }

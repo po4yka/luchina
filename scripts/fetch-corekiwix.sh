@@ -9,7 +9,8 @@ out="$PWD/.build/CoreKiwix.xcframework"
 mkdir -p .build
 work="$(mktemp -d "$PWD/.build/corekiwix.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
-curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --retry 3 --max-time 900 -o "$work/archive.tar.gz" \
+# Without --retry-all-errors, curl does not try again after a refused connection.
+curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 15 --retry 5 --retry-delay 20 --retry-all-errors --max-time 900 -o "$work/archive.tar.gz" \
     "https://download.kiwix.org/release/libkiwix/libkiwix_xcframework-$version.tar.gz"
 echo "$hash  $work/archive.tar.gz" | shasum -a 256 --check --quiet
 tar -xzf "$work/archive.tar.gz" -C "$work"

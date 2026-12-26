@@ -44,7 +44,7 @@ final class BookFlowTests: XCTestCase {
         app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
     }
 
-    private func book() throws -> Data { try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "book", withExtension: "zim"))) }
+    private func book(_ name: String = "book") throws -> Data { try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: "zim"))) }
 
     func testChooseDownloadReadAndSearch() throws {
         let server = try PackageServer()
@@ -89,6 +89,43 @@ final class BookFlowTests: XCTestCase {
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
         XCTAssertFalse(text("Учебная книга").isHittable)
+    }
+
+    func testManualIsOnlyOnRequestAndItsCodeCanBeCopied() throws {
+        let server = try PackageServer()
+        try publish(server, "book.wikivoyage.en", book(), language: "en")
+        try publish(server, "book.manual-git.en", book("manual"), language: "en")
+        open(server)
+        tap(app.buttons["books.choose"])
+        tap(app.buttons["books.check"])
+        XCTAssertTrue(app.switches["offer.book.wikivoyage.en"].waitForExistence(timeout: 10))
+        let manual = app.switches["offer.book.manual-git.en"]
+        XCTAssertFalse(manual.exists)
+        let travel = app.switches["offer.book.wikivoyage.en"]
+        tap(travel.switches.firstMatch)
+        XCTAssertEqual(travel.value as? String, "0")
+        if !app.switches["books.manuals"].isHittable { app.swipeDown() }
+        // A tap in the middle of a row does not change its switch.
+        tap(app.switches["books.manuals"].switches.firstMatch)
+        XCTAssertTrue(manual.waitForExistence(timeout: 8))
+        XCTAssertEqual(manual.value as? String, "1")
+        // The book that the user removed does not come back.
+        if !travel.exists { app.swipeUp() }
+        XCTAssertEqual(travel.value as? String, "0")
+        capture("manuals")
+        tap(app.buttons["books.download"])
+        tap(app.buttons["book.book.manual-git.en"])
+        tap(app.webViews.links["sample-rebase"])
+        let code = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'rebase --onto main'")).firstMatch
+        XCTAssertTrue(code.waitForExistence(timeout: 8))
+        capture("code")
+        code.coordinate(withNormalizedOffset: CGVector(dx: 0, dy: 0)).withOffset(CGVector(dx: 40, dy: 8)).press(forDuration: 1.2)
+        tap(app.menuItems["Copy"].firstMatch)
+        let search = app.searchFields.firstMatch
+        tap(search)
+        search.press(forDuration: 1.2)
+        tap(app.menuItems["Paste"].firstMatch)
+        XCTAssertTrue(["git", "rebase"].contains((search.value as? String ?? "").trimmingCharacters(in: .whitespaces)), "\(search.value ?? "")")
     }
 
     func testAnOpenBookContinuesAfterItsUpdate() throws {

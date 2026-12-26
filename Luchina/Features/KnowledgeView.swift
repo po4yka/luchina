@@ -254,7 +254,7 @@ struct GuideView: View {
             speaker.stopSpeaking(at: .immediate)
             rhythm.stop()
             session?.guide = nil
-            if session?.hidden == true { session?.lock() }
+            session?.leaveGuide()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
     }

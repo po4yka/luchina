@@ -39,7 +39,10 @@ final class ExperienceFlowTests: XCTestCase {
         while app.buttons["tour.next"].exists, steps < 10 {
             XCTAssertTrue(app.buttons["tour.skip"].isHittable && app.buttons["public.urgent"].firstMatch.isHittable, "\(steps)")
             capture("Tour-\(steps)")
+            // A scrolled step must not hide the title of the next step.
+            app.swipeUp()
             app.buttons["tour.next"].tap()
+            XCTAssertGreaterThan(any("tour.title").frame.minY, app.buttons["public.urgent"].firstMatch.frame.maxY)
             steps += 1
         }
         XCTAssertGreaterThanOrEqual(steps, 5)
@@ -71,6 +74,19 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(any("simple.call").appears())
         capture("Simple")
         any("simple.point").tap()
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
+        app.buttons["private.unlock"].tap()
+        XCTAssertTrue(app.buttons["private.unlock"].disappears())
+        // The end of a guide with a rhythm locks the plan. Urgent must stay open above the private screen.
+        tap(app.buttons["public.urgent"].firstMatch)
+        tap(app.buttons["guide.cpr-adult"])
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
+        back()
+        XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 3))
+        capture("Urgent-after-rhythm")
+        app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["private.unlock"].appears())
         back()
         tap(any("simple.urgent"))

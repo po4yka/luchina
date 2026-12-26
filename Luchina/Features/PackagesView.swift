@@ -140,6 +140,9 @@ struct PackagesView: View {
                     Text(app.text("\(app.bytes(transfer.total)) of \(app.bytes(transfer.manifest.size))", table: "Packages")).font(.footnote)
                 }
             }
+            if transfer.state == .paused, EnergyStore.shared.lowPower {
+                Text(app.text("Low power mode is on and pauses downloads when it starts. You can resume this download.", table: "Packages")).font(.footnote)
+            }
             if store.installed[id] != nil {
                 Text(app.text("The installed version still works.", table: "Packages")).font(.footnote).foregroundStyle(.secondary)
             }

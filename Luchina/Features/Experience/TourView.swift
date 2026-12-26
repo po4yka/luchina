@@ -54,6 +54,7 @@ struct TourView: View {
     @State private var index = 0
     /// The parameter is true if the user selects the optional setup.
     let close: (Bool) -> Void
+    @State private var position = ScrollPosition(edge: .top)
     /// Settings cannot open the setup, because it must show no part of the plan.
     var offersSetup = true
 
@@ -72,6 +73,7 @@ struct TourView: View {
             .frame(maxWidth: .infinity)
             .padding(24)
         }
+        .scrollPosition($position)
         .safeAreaInset(edge: .bottom) {
             VStack(spacing: 8) {
                 if isLast {
@@ -100,6 +102,8 @@ struct TourView: View {
 
     private func move(_ value: Int) {
         index += value
+        // A long step can be scrolled. The next step must start with its title.
+        position.scrollTo(edge: .top)
         focused = true
     }
 }

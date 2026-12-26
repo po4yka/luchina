@@ -5,7 +5,6 @@ struct FamilyRecoveryView: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Environment(Nearby.self) private var nearby
-    @Environment(\.scenePhase) private var phase
     @State private var showsCode = false
     @State private var renewing = false
     @State private var documents = false
@@ -123,7 +122,7 @@ struct FamilyRecoveryView: View {
                 Button(app.text("Delete this copy", table: "Recovery"), systemImage: "trash", role: .destructive) { deleting = copy }
                     .confirmationDialog(app.text("Delete this copy", table: "Recovery"), isPresented: Binding(
                         get: { deleting?.id == copy.id }, set: { if !$0 { deleting = nil } }
-                    ).whileActive(phase), titleVisibility: .visible) {
+                    ), titleVisibility: .visible) {
                         Button(app.text("Delete this copy", table: "Recovery"), role: .destructive) {
                             failed = !session.update { plan in plan.changeRecovery { $0.kept.removeAll { $0.id == copy.id } } }
                         }
@@ -145,13 +144,12 @@ struct FamilyRecoveryView: View {
                 do { exported = try BackupDocument(data: session.file(copy.id)) } catch { failed = true }
             }
         } label: {
-            Label(app.text("Give the copy back", table: "Recovery"), systemImage: "arrow.up.forward.app")
-                .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+            Label(app.text("Give the copy back", table: "Recovery"), systemImage: "arrow.up.forward.app").menuRow()
         }
         .accessibilityIdentifier("recovery.give")
         .confirmationDialog(app.text("Is \(copy.person) with you?", table: "Recovery"), isPresented: Binding(
             get: { giving?.id == copy.id }, set: { if !$0 { giving = nil } }
-        ).whileActive(phase), titleVisibility: .visible) {
+        ), titleVisibility: .visible) {
             Button(app.text("Give the copy back", table: "Recovery")) { give(copy) }.accessibilityIdentifier("recovery.give.confirm")
         } message: {
             Text(app.text("Give the copy only if you see this person and the new iPhone. Do not ask for the code and do not enter it here.", table: "Recovery"))

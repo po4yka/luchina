@@ -48,7 +48,7 @@ enum Shortcut: String, CaseIterable, Identifiable {
     @MainActor func isAvailable(package: InstalledPackage?, area: SavedArea?) -> Bool {
         if let tool { return tool.isAvailable() }
         guard let package else { return false }
-        if let area, area.manifest == package.manifest { return !area.placesFailed && area.places.places.contains { $0.kind == place } }
+        if let area, area.manifest == package.manifest { return !area.placesFailed && area.places.places.contains { $0.kind == place && $0.notForDrinking != true } }
         return package.manifest.files.contains { $0.path == SavedArea.placesPath }
     }
 }
@@ -64,7 +64,8 @@ struct ShortcutSection: View {
     let open: (Shortcut) -> Void
 
     var body: some View {
-        let package = map.selected(in: PackageStore.shared.savedMaps)
+        // A map that did not open has no places to show.
+        let package = if case .failed = map.state { nil as InstalledPackage? } else { map.selected(in: PackageStore.shared.savedMaps) }
         let available = Shortcut.allCases.filter { $0.isAvailable(package: package, area: map.area) }
         Section(app.text("Quick access", table: "Experience")) {
             if !available.isEmpty {
