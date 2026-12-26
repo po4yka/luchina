@@ -1,0 +1,26 @@
+{
+  "content": "33b145af62ef27bc",
+  "backTranslation": {
+    "vendor": "Anthropic",
+    "model": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "findings": [
+      {
+        "phrase": "language",
+        "text": "(medium) reads as 'I am not (now) speaking in your language'; better: Mən sizin dilinizi bilmirəm.",
+        "resolution": "Changed to: Mən sizin dilinizi bilmirəm."
+      },
+      {
+        "phrase": "shelter",
+        "text": "(low) 'sığınmaq' normally takes the dative 'hara'; better: Təhlükədən qorunmaq üçün hara sığına bilərəm?",
+        "resolution": "Changed to: Təhlükədən qorunmaq üçün hara sığına bilərəm?"
+      },
+      {
+        "phrase": "water",
+        "text": "(low) 'su götürmək' is to fetch/draw water, not to find drinking water; better: Haradan su tapa bilərəm?",
+        "resolution": "Changed to: Haradan su tapa bilərəm?"
+      }
+    ]
+  },
+  "review": null
+}

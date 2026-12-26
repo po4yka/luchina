@@ -1,0 +1,213 @@
+import AVFoundation
+import SwiftUI
+
+extension Tool {
+    static let phrasebook = Tool(
+        id: "phrasebook",
+        symbol: "character.bubble",
+        title: { $0.text("Phrasebook", table: "Phrasebook") },
+        detail: { $0.text("Phrases to show or play in 22 languages", table: "Phrasebook") },
+        isAvailable: { !Phrasebook.bundled.available.isEmpty },
+        screen: { AnyView(PhrasebookView()) }
+    )
+}
+
+@MainActor @Observable
+final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
+    private var current: ObjectIdentifier?
+    var isSpeaking: Bool { current != nil }
+    @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
+
+    /// Portuguese phrases use the European form.
+    private static let preferred = ["en": "en-US", "pt": "pt-PT", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL"]
+
+    /// The best installed voice. The system can return a voice for another language, so compare the language.
+    static func voice(for language: String, in voices: [AVSpeechSynthesisVoice] = AVSpeechSynthesisVoice.speechVoices()) -> AVSpeechSynthesisVoice? {
+        voices
+            .filter { Locale.Language(identifier: $0.language).languageCode?.identifier == language && !$0.voiceTraits.contains(.isNoveltyVoice) }
+            .max { rank($0, language) < rank($1, language) }
+    }
+
+    private static func rank(_ voice: AVSpeechSynthesisVoice, _ language: String) -> Int {
+        (voice.language == preferred[language] ? 10 : 0) + voice.quality.rawValue
+    }
+
+    func speak(_ text: String, voice: AVSpeechSynthesisVoice) {
+        stop()
+        synthesizer.delegate = self
+        // Another person must hear the phrase also in silent mode.
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .spokenAudio, options: .duckOthers)
+        try? session.setActive(true)
+        let utterance = AVSpeechUtterance(string: text)
+        utterance.voice = voice
+        utterance.rate = AVSpeechUtteranceDefaultSpeechRate * 0.85
+        current = ObjectIdentifier(utterance)
+        synthesizer.speak(utterance)
+    }
+
+    func stop() {
+        guard isSpeaking else { return }
+        current = nil
+        synthesizer.stopSpeaking(at: .immediate)
+        release()
+    }
+
+    private func release() {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setActive(false, options: .notifyOthersOnDeactivation)
+        // Guide speech must obey silent mode again.
+        try? session.setCategory(.soloAmbient, mode: .default)
+    }
+
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        let finished = ObjectIdentifier(utterance)
+        Task { @MainActor in
+            // The user can start the next phrase before this runs.
+            guard current == finished else { return }
+            current = nil
+            release()
+        }
+    }
+}
+
+struct PhrasebookView: View {
+    @Environment(\.appLocale) private var app
+    @AppStorage("phrasebookLanguage") private var saved = ""
+    var book = Phrasebook.bundled
+
+    private var language: String? { book.available.contains(saved) ? saved : book.suggestion(for: app) }
+
+    var body: some View {
+        List {
+            Section {
+                Picker(app.text("Language of the other person", table: "Phrasebook"), selection: Binding { language ?? "" } set: { saved = $0 }) {
+                    if language == nil { Text(app.text("Select", table: "Phrasebook")).tag("") }
+                    ForEach(book.available, id: \.self) { Text(name($0)).tag($0) }
+                }
+                .pickerStyle(.navigationLink)
+                .accessibilityIdentifier("phrases.language")
+                if let language {
+                    if book.hidesUrgent(language) {
+                        Label(app.text("Urgent phrases in this language are hidden. No person who knows the language has checked them yet. For urgent help, use the Urgent button.", table: "Phrasebook"),
+                              systemImage: "eye.slash")
+                            .accessibilityIdentifier("phrases.hidden")
+                    }
+                    if !book.reviewed.contains(language) { UncheckedNote() }
+                }
+            }
+            if let language {
+                ForEach(Phrase.Topic.allCases, id: \.self) { topic in
+                    let phrases = book.phrases.filter { $0.topic == topic && book.text($0, in: language) != nil }
+                    if !phrases.isEmpty {
+                        Section(title(topic)) {
+                            ForEach(phrases) { phrase in
+                                NavigationLink {
+                                    PhraseCard(text: book.text(phrase, in: language) ?? "", meaning: book.meaning(phrase, for: app.language),
+                                               language: language, isReviewed: book.reviewed.contains(language))
+                                } label: {
+                                    Text(book.meaning(phrase, for: app.language)).frame(minHeight: 44)
+                                }.accessibilityIdentifier("phrase.\(phrase.id)")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navigationTitle(app.text("Phrasebook", table: "Phrasebook"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+    }
+
+    private func name(_ code: String) -> String {
+        let translated = app.currentLocale.localizedString(forLanguageCode: code) ?? code
+        let native = Locale(identifier: code).localizedString(forLanguageCode: code) ?? code
+        return translated.lowercased() == native.lowercased() ? translated : "\(translated) · \(native)"
+    }
+
+    private func title(_ topic: Phrase.Topic) -> String {
+        switch topic {
+        case .medical: app.text("Medical help", table: "Phrasebook")
+        case .danger: app.text("Danger", table: "Phrasebook")
+        case .allergies: app.text("Allergies", table: "Phrasebook")
+        case .water: app.text("Water", table: "Phrasebook")
+        case .shelter: app.text("Shelter", table: "Phrasebook")
+        case .way: app.text("Finding the way", table: "Phrasebook")
+        case .family: app.text("Family", table: "Phrasebook")
+        case .communication: app.text("Communication", table: "Phrasebook")
+        }
+    }
+}
+
+private struct UncheckedNote: View {
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        Label(app.text("No person has checked this translation. It can contain errors.", table: "Phrasebook"), systemImage: "exclamationmark.triangle")
+            .accessibilityIdentifier("phrases.unchecked")
+    }
+}
+
+/// Another person reads this screen, so the phrase comes first and in large text.
+struct PhraseCard: View {
+    @Environment(\.appLocale) private var app
+    @ScaledMetric(relativeTo: .largeTitle) private var size = 44.0
+    @State private var speaker = PhraseSpeaker()
+    @State private var voice: AVSpeechSynthesisVoice?
+    let text: String
+    let meaning: String
+    let language: String
+    let isReviewed: Bool
+
+    static func direction(of language: String) -> LayoutDirection {
+        Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
+    }
+
+    /// VoiceOver reads the phrase with a voice for its language.
+    private var phrase: AttributedString {
+        var value = AttributedString(text)
+        value.languageIdentifier = language
+        return value
+    }
+
+    var body: some View {
+        List {
+            Section {
+                Text(phrase)
+                    .font(.system(size: size, weight: .bold))
+                    .typesettingLanguage(.init(identifier: language))
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .environment(\.layoutDirection, Self.direction(of: language))
+                    .padding(.vertical, 12)
+                    .accessibilityIdentifier("phrase.text")
+            }
+            Section {
+                if let voice {
+                    Button {
+                        if speaker.isSpeaking { speaker.stop() } else { speaker.speak(text, voice: voice) }
+                    } label: {
+                        LargeActionLabel(title: speaker.isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Play the phrase", table: "Phrasebook"),
+                                         symbol: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .listRowInsets(EdgeInsets())
+                    .accessibilityIdentifier("phrase.play")
+                } else {
+                    Label(app.text("This iPhone has no voice for this language. Show the text to the other person.", table: "Phrasebook"), systemImage: "speaker.slash")
+                        .accessibilityIdentifier("phrase.noVoice")
+                }
+            }
+            Section(app.text("Meaning", table: "Phrasebook")) {
+                Text(meaning)
+                if !isReviewed { UncheckedNote() }
+            }
+        }
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton { speaker.stop() } } }
+        .runsWhileVisible(start: findVoice, stop: speaker.stop)
+        // The user can install or remove a voice in the iPhone settings.
+        .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: DispatchQueue.main)) { _ in findVoice() }
+    }
+
+    private func findVoice() { voice = PhraseSpeaker.voice(for: language) }
+}
