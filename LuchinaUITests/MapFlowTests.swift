@@ -14,7 +14,8 @@ final class MapFlowTests: XCTestCase {
         func sample(_ name: String, _ type: String) throws -> Data {
             try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
         }
-        server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json")],
+        server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
+                                                           "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data],
                                    changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
@@ -126,5 +127,27 @@ final class MapFlowTests: XCTestCase {
         capture("points-locked-ka")
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
+    }
+
+    func testFindsARouteOnFootAndByCar() throws {
+        try open("de-CH")
+        tap(app.buttons["map.locate"])
+        tap(app.buttons["map.places"])
+        tap(app.buttons["places.hospital"])
+        tap(app.buttons["place.w194554955"])
+        tap(app.buttons["place.route"])
+        XCTAssertTrue(element("route.found").waitForExistence(timeout: 15), app.debugDescription)
+        let walk = element("route.found").label
+        XCTAssertTrue(element("route.warning").exists)
+        capture("route-walk-de")
+        app.segmentedControls["route.mode"].buttons.element(boundBy: 1).tap()
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND label != %@", walk), object: element("route.found"))
+        XCTAssertEqual(XCTWaiter.wait(for: [changed], timeout: 15), .completed)
+        capture("route-drive-de")
+        tap(app.buttons["route.show"])
+        XCTAssertTrue(app.buttons["map.route"].waitForExistence(timeout: 8))
+        capture("route-map-de")
+        tap(app.buttons["map.route.remove"])
+        XCTAssertTrue(app.buttons["map.route"].waitForNonExistence(timeout: 8))
     }
 }

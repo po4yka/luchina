@@ -24,6 +24,9 @@ packages:
   MapLibre:
     url: https://github.com/maplibre/maplibre-gl-native-distribution
     exactVersion: 7.1.0
+  ValhallaMobile:
+    url: https://github.com/Rallista/valhalla-mobile
+    exactVersion: 0.6.6
 targets:
   Luchina:
     type: application
@@ -43,6 +46,8 @@ targets:
       - framework: .build/LuchinaCore.xcframework
         embed: false
       - package: MapLibre
+      - package: ValhallaMobile
+        product: Valhalla
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"

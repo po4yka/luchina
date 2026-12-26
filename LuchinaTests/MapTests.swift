@@ -9,14 +9,14 @@ import Testing
 import UIKit
 import zlib
 
-private final class Marker {}
+final class Marker {}
 
-private func sample(_ name: String, _ type: String) throws -> Data {
+func sample(_ name: String, _ type: String) throws -> Data {
     try Data(contentsOf: #require(Bundle(for: Marker.self).url(forResource: name, withExtension: type)))
 }
 
 /// Writes the files of a package, as an installation does. The real folder also has a space in its path.
-private func package(id: String = "map.andorra", _ changes: [String: Data] = [:]) throws -> InstalledPackage {
+func package(id: String = "map.andorra", _ changes: [String: Data] = [:]) throws -> InstalledPackage {
     let files = try ["map.pmtiles": sample("andorra", "pmtiles"), "places.json": sample("andorra-places", "json")].merging(changes) { $1 }
     let folder = URL.temporaryDirectory.appending(path: "map \(UUID().uuidString)")
     try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
@@ -219,7 +219,7 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
 }
 
 @Test @MainActor func symbolsExist() {
-    for name in PlaceKind.allCases.map(\.symbol) + ["drop.triangle.fill", "square.3.layers.3d", "scope", "ruler", "flag.fill"] {
+    for name in PlaceKind.allCases.map(\.symbol) + ["drop.triangle.fill", "square.3.layers.3d", "scope", "ruler", "flag.fill"] + Route.Turn.all.map(\.symbol) {
         #expect(UIImage(systemName: name) != nil, "\(name)")
     }
 }
@@ -269,7 +269,7 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
         let model: MapModel
         var body: some View {
             if case let .ready(area, glyphs) = model.state {
-                MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session)) { _ in }
+                MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session), destination: nil, line: []) { _ in }
             }
         }
     }

@@ -7,6 +7,13 @@
       "type": "vector",
       "url": "@tiles"
     },
+    "route": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
     "places": {
       "type": "geojson",
       "data": {
@@ -65,6 +72,8 @@
     {"id": "street-names", "type": "symbol", "source": "area", "source-layer": "roads", "filter": ["all", ["has", "name"], ["in", ["get", "kind"], ["literal", ["minor_road", "major_road", "highway", "path", "other"]]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 11, 18, 16], "text-max-width": 8, "symbol-placement": "line", "symbol-spacing": 300}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 13},
     {"id": "peaks", "type": "symbol", "source": "area", "source-layer": "pois", "filter": ["in", ["get", "kind"], ["literal", ["peak", "volcano"]]], "layout": {"text-field": ["concat", "▲ ", "@name"], "text-font": ["@font"], "text-size": 12, "text-max-width": 8}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 12},
     {"id": "house-numbers", "type": "symbol", "source": "area", "source-layer": "buildings", "filter": ["has", "addr_housenumber"], "layout": {"text-field": ["get", "addr_housenumber"], "text-font": ["@font"], "text-size": 12, "text-max-width": 8}, "paint": {"text-color": "@quiet", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 17},
+    {"id": "route-casing", "type": "line", "source": "route", "filter": ["==", ["geometry-type"], "LineString"], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": 10}},
+    {"id": "route", "type": "line", "source": "route", "filter": ["==", ["geometry-type"], "LineString"], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@accent", "line-width": 6}},
     {"id": "origin-area", "type": "fill", "source": "origin", "filter": ["==", ["geometry-type"], "Polygon"], "paint": {"fill-color": "@accent", "fill-opacity": 0.15, "fill-outline-color": "@accent"}},
     {"id": "places", "type": "symbol", "source": "places", "layout": {"icon-image": ["get", "kind"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 15, 1], "icon-padding": 1, "symbol-sort-key": ["get", "rank"], "text-field": ["step", ["zoom"], "", 15, ["get", "name"]], "text-font": ["@font"], "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.1], "text-optional": true, "text-max-width": 9}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}},
     {"id": "localities", "type": "symbol", "source": "area", "source-layer": "places", "filter": ["in", ["get", "kind"], ["literal", ["locality"]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 6, 12, 14, 20], "text-max-width": 8, "symbol-sort-key": ["-", 0, ["to-number", ["get", "population_rank"], 0]]}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 2}},
@@ -73,6 +82,7 @@
     {"id": "selected", "type": "circle", "source": "selected", "paint": {"circle-radius": 20, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "@accent", "circle-stroke-width": 4}},
     {"id": "selected-icon", "type": "symbol", "source": "selected", "layout": {"icon-image": ["get", "kind"], "icon-allow-overlap": true, "icon-ignore-placement": true}},
     {"id": "points", "type": "symbol", "source": "points", "layout": {"icon-image": "meeting-point", "icon-allow-overlap": true, "icon-ignore-placement": true, "text-field": ["get", "name"], "text-font": ["@font"], "text-size": 14, "text-anchor": "top", "text-offset": [0, 1.2], "text-optional": true}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 2}},
+    {"id": "route-end", "type": "symbol", "source": "route", "filter": ["==", ["geometry-type"], "Point"], "layout": {"icon-image": "route-end", "icon-allow-overlap": true, "icon-ignore-placement": true}},
     {"id": "origin", "type": "circle", "source": "origin", "filter": ["==", ["geometry-type"], "Point"], "paint": {"circle-radius": 8, "circle-color": "@accent", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3}}
   ]
 }

@@ -3,8 +3,14 @@ import SwiftUI
 /// The map and the places are public data, so they work with a locked plan. Only the meeting points need an unlocked plan.
 struct MapScreen: View {
     private enum Panel: Identifiable {
-        case places, place(Place)
-        var id: String { if case let .place(place) = self { place.id } else { "" } }
+        case places, place(Place), route(Destination)
+        var id: String {
+            switch self {
+            case .places: ""
+            case let .place(place): place.id
+            case .route: "route"
+            }
+        }
     }
 
     @Environment(\.appLocale) private var app
@@ -56,7 +62,8 @@ struct MapScreen: View {
     }
 
     private func map(_ area: SavedArea, _ glyphs: String?) -> some View {
-        MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session)) { panel = .place($0) }
+        MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session),
+                  destination: destination, line: line) { panel = .place($0) }
             // A new version of the package has another file.
             .id(area.id)
             .accessibilityElement(children: .ignore)
@@ -70,12 +77,19 @@ struct MapScreen: View {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) { bar(area) }
             .navigationBarTitleDisplayMode(.inline)
+            .task(id: model.routeQuery) { await model.findRoute() }
+            .onChange(of: isOpen, initial: true) {
+                guard !isOpen, model.destination?.isPrivate == true else { return }
+                model.removeRoute()
+                if case .route = panel { panel = nil }
+            }
             .sheet(item: $panel) { item in
                 NavigationStack {
                     Group {
                         switch item {
                         case .places: PlacesView(model: model, area: area) { panel = nil }
                         case let .place(place): PlaceView(model: model, area: area, place: place) { panel = nil }
+                        case let .route(destination): RouteView(model: model, area: area, destination: destination) { panel = nil }
                         }
                     }
                     .toolbar {
@@ -86,6 +100,18 @@ struct MapScreen: View {
                 }
                 .presentationDetents(item.id.isEmpty ? [.large] : [.medium, .large])
             }
+    }
+
+    private var isOpen: Bool { session.household != nil && !session.hidden }
+
+    /// A route to a meeting point is visible only with an unlocked plan.
+    private var destination: Destination? {
+        guard let destination = model.destination, isOpen || !destination.isPrivate else { return nil }
+        return destination
+    }
+
+    private var line: [CLLocationCoordinate2D] {
+        if destination != nil, case let .found(route) = model.route { route.line } else { [] }
     }
 
     private var zoomButtons: some View {
@@ -125,6 +151,7 @@ struct MapScreen: View {
 
     private func bar(_ area: SavedArea) -> some View {
         VStack(alignment: .leading, spacing: 8) {
+            if let destination { routeBar(destination) }
             HStack(spacing: 12) {
                 Button { panel = .places } label: {
                     Label(app.text("Places", table: "Maps"), systemImage: "magnifyingglass").frame(maxWidth: .infinity, minHeight: 32)
@@ -152,6 +179,30 @@ struct MapScreen: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .background(.bar)
+    }
+}
+
+extension MapScreen {
+    fileprivate func routeBar(_ destination: Destination) -> some View {
+        HStack(spacing: 12) {
+            Button { panel = .route(destination) } label: {
+                Label {
+                    if case let .found(route) = model.route {
+                        Text(app.distance(route.meters) + " · " + app.duration(route.seconds))
+                    } else if case .failed = model.route {
+                        Text(app.text("No route", table: "Maps"))
+                    } else {
+                        Text(app.text("Finding a route…", table: "Maps"))
+                    }
+                } icon: { Image(systemName: model.mode == .walking ? "figure.walk" : "car.fill") }
+                    .frame(maxWidth: .infinity, minHeight: 32, alignment: .leading)
+            }
+            .buttonStyle(.bordered)
+            .accessibilityIdentifier("map.route")
+            Button(app.text("Remove the route", table: "Maps"), systemImage: "xmark") { model.removeRoute() }
+                .labelStyle(.iconOnly).buttonStyle(MapButton())
+                .accessibilityIdentifier("map.route.remove")
+        }
     }
 }
 
