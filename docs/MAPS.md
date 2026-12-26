@@ -125,4 +125,5 @@ The route engine added at most 20 MB of memory during 700 requests in Andorra, m
 - A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
 - A search of 100,000 places took less than 0.1 seconds and the first load took 1.5 to 2.5 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
+- The map has no satellite images. The [source review](SATELLITE.md) gives the reasons and the conditions for a new decision.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.
