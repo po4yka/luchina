@@ -254,7 +254,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
 
-Status on 26 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. The other items of this table are not started.
+Status on 26 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals, adds them to a set only on request and shows code and tables, but this was tested only with a book that the project made. No real manual was opened, and the Git manual needs its exact source text beside the file before publication. The other items of this table are not started.
 
 ## Language rollout
 
