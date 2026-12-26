@@ -144,8 +144,7 @@ struct FamilyRecoveryView: View {
                 do { exported = try BackupDocument(data: session.file(copy.id)) } catch { failed = true }
             }
         } label: {
-            Label(app.text("Give the copy back", table: "Recovery"), systemImage: "arrow.up.forward.app")
-                .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+            Label(app.text("Give the copy back", table: "Recovery"), systemImage: "arrow.up.forward.app").menuRow()
         }
         .accessibilityIdentifier("recovery.give")
         .confirmationDialog(app.text("Is \(copy.person) with you?", table: "Recovery"), isPresented: Binding(
