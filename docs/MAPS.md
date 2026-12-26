@@ -1,0 +1,76 @@
+# Maps
+
+The Map tab shows a saved area with streets and paths, and lists the places in it. It works without internet and with a locked plan. Only the meeting points need an unlocked plan.
+
+## Files of a map package
+
+A map is a [package](PACKAGES.md) of the type `map`. The date in `published` is the date of the map data.
+
+| File | Content |
+| --- | --- |
+| `map.pmtiles` | Required. A PMTiles 3 archive with vector tiles in the [Protomaps schema](https://docs.protomaps.com/basemaps/layers) 4, compressed with gzip. |
+| `places.json` | Optional. Hospitals, clinics, pharmacies, water points, police, fire stations, fuel, food shops and transport from OpenStreetMap. |
+
+```json
+{
+  "format": 1,
+  "date": "2026-12-25",
+  "places": [
+    { "id": "w194554955", "kind": "hospital", "lon": 1.533933, "lat": 42.511468, "area": true,
+      "name": "Hospital de Nostra Senyora de Meritxell", "names": { "en": "Hospital of Our Lady of Meritxell" }, "address": "Avinguda Fiter i Rossell 13" }
+  ]
+}
+```
+
+`id` is the type and the number of the OpenStreetMap object. `area` means that the position is the middle of an outline and not the entrance. A water point also has `water` (`tap`, `spring` or `well`) and `notForDrinking` if the data says so. The app ignores a place with an unknown `kind` or a wrong position. If this file is damaged, the map still opens and the list shows an error.
+
+## Make a package
+
+You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area.
+
+```sh
+./scripts/build-map.py --osm andorra-latest.osm.pbf --tiles 20261225.pmtiles --box 1.40,42.42,1.79,42.66 files/
+```
+
+Then write the manifest and [sign the package](PACKAGES.md#create-a-key-and-sign). Use the license `ODbL-1.0`, the attribution `© OpenStreetMap contributors` and the source `https://www.openstreetmap.org/copyright`. The script prints the number of places of each kind. Compare it with the previous version before you sign.
+
+The script leaves out places with the access `private` or `no` and places that are marked as disused or abandoned. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. A large country was not tested.
+
+| Area | `map.pmtiles` | `places.json` | Places |
+| --- | --- | --- | --- |
+| Andorra, zoom 0–15 | 8.7 MB | 30 KB | 309 |
+
+## Display
+
+- [MapLibre Native](DEPENDENCIES.md) 7.1.0 draws the map. [MapStyle.json](../Luchina/Resources/MapStyle.json) contains the layers, and [MapStyle.swift](../Luchina/Features/Maps/MapStyle.swift) adds the colors, the language of the names and the addresses of the files.
+- The map has no font files. [MapGlyphs](../Luchina/Features/Maps/MapGlyphs.swift) draws the letters with the system font and keeps them in the cache folder. It draws Latin, Greek, Cyrillic, Armenian and Georgian. A name in another writing system is not visible on the map, but it is in the list of places. If the app cannot save the letters, the map opens without names and tells the user the reason. The icons are system symbols, so the style needs no sprite file.
+- The map makes no network request. The style contains only `file:` addresses, and `ClosedMapNetwork` refuses each request of the library. `MapNetworkTests` draws the sample map, checks that streets and names are visible, and fails if the library starts a request. A second test proves that the check sees a request.
+- The attribution and the data date are always visible below the map.
+
+## Places and distances
+
+Distances are in a straight line. They start from the center of the visible map, from a point that the user holds on the map, from a selected place, or from the position of the iPhone. The app reads the position once after a tap on My position, and shows its time and accuracy. It does not save or send the position. If the user refuses the permission, all other start points work.
+
+The app never says that a place is open or that water is safe. Each list shows the data date. Each water point has a warning, and a mark in the data that the water is not for drinking has its own warning.
+
+The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map.
+
+## Size and memory
+
+These values are from 26 December 2026. The app size is a Release build for iPhone without a signature. The memory is a Debug build in the iPhone Air simulator with the sample area from `TestSupport/Map/`. A physical iPhone can give other values.
+
+| Value | Without maps | With maps |
+| --- | --- | --- |
+| App on the iPhone | 20.3 MB | 29.4 MB |
+| Compressed app | 9.3 MB | 12.8 MB |
+| Memory on the Now tab | – | 43 MB |
+| Memory with the open map | – | 50 MB, and 56 MB after two zoom steps |
+
+The first map also stores 1.7 MB of drawn letters in the caches folder.
+
+## Limits
+
+- The search looks at the name, the street and the type of the listed places. It does not find each street or address.
+- The search reads all places. The app refuses a list with more than 100,000 places and tells the user that the list cannot be opened.
+- Two saved maps do not show at the same time.
+- VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

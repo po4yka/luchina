@@ -1,0 +1,283 @@
+import CoreLocation
+import CryptoKit
+import Foundation
+@testable import Luchina
+import MapLibre
+import SwiftData
+import SwiftUI
+import Testing
+import UIKit
+
+private final class Marker {}
+
+private func sample(_ name: String, _ type: String) throws -> Data {
+    try Data(contentsOf: #require(Bundle(for: Marker.self).url(forResource: name, withExtension: type)))
+}
+
+/// Writes the files of a package, as an installation does. The real folder also has a space in its path.
+private func package(id: String = "map.andorra", _ changes: [String: Data] = [:]) throws -> InstalledPackage {
+    let files = try ["map.pmtiles": sample("andorra", "pmtiles"), "places.json": sample("andorra-places", "json")].merging(changes) { $1 }
+    let folder = URL.temporaryDirectory.appending(path: "map \(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
+    for (path, data) in files { try data.write(to: folder.appending(path: "Files/" + path)) }
+    let manifest = try PackageManifest.read(TestPackage(id: id, files: files, changes: ["license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors"]).manifest, app: "9.0.0")
+    return InstalledPackage(manifest: manifest, folder: folder)
+}
+
+private func index(_ places: String, format: Int = 1, date: String = "2026-12-25") throws -> PlaceIndex {
+    try PlaceIndex(Data(#"{"format":\#(format),"date":"\#(date)","places":[\#(places)]}"#.utf8))
+}
+
+private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
+
+@Test func placesAreSortedByDistanceAndFoundInEachScript() throws {
+    let places = try index(#"""
+    {"id":"n1","kind":"pharmacy","lat":42.53,"lon":1.5,"name":"Farmàcia Més","names":{"ru":"Аптека Ёлка"}},
+    {"id":"n2","kind":"pharmacy","lat":42.51,"lon":1.5,"address":"Carrer Major 5"},
+    {"id":"w3","kind":"hospital","lat":42.6,"lon":1.5,"area":true,"name":"Straßen Klinik"}
+    """#)
+    #expect(places.date == "2026-12-25")
+    #expect(places.find(from: center).map(\.id) == ["n2", "n1", "w3"])
+    #expect(places.find(.pharmacy, from: center, limit: 1).map(\.id) == ["n2"])
+    #expect(places.find(nil, "farmacia mes", from: center).map(\.id) == ["n1"])
+    #expect(places.find(nil, "ЕЛКА", from: center).map(\.id) == ["n1"])
+    #expect(places.find(nil, "major 5", from: center).map(\.id) == ["n2"])
+    #expect(places.find(nil, "аптеки", titles: [.pharmacy: "Аптеки"], from: center).map(\.id) == ["n2", "n1"])
+    #expect(places.find(nil, "nothing", from: center).isEmpty)
+    let nearest = places.nearest(from: center)
+    #expect(nearest[.pharmacy]?.id == "n2" && nearest[.hospital]?.id == "w3" && nearest[.water] == nil)
+    #expect(abs((nearest[.pharmacy]?.meters ?? 0) - 1111) < 5)
+    #expect(places.places[0].name(.russian) == "Аптека Ёлка" && places.places[0].name(.german) == "Farmàcia Més")
+}
+
+@Test func placesFileIsUntrusted() throws {
+    // A later kind and a wrong position are ignored. The other places stay.
+    let places = try index(#"""
+    {"id":"a","kind":"volcano","lat":1,"lon":1},{"id":"b","kind":"water","lat":91,"lon":1},{"id":"c","kind":"water","lat":1},
+    {"id":"d","kind":"water","lat":1,"lon":1,"water":"well","notForDrinking":true}
+    """#)
+    #expect(places.places.map(\.id) == ["d"] && places.places[0].notForDrinking == true && places.places[0].water == .well)
+    let place = #"{"id":"a","kind":"water","lat":1,"lon":1}"#
+    #expect(throws: (any Error).self) { try index(place + "," + place) }
+    #expect(throws: (any Error).self) { try index(place, format: 2) }
+    #expect(throws: (any Error).self) { try index(place, date: "yesterday") }
+    #expect(throws: (any Error).self) { try PlaceIndex(Data("[]".utf8)) }
+    #expect(throws: (any Error).self) { try index(Array(repeating: "{}", count: PlaceIndex.countLimit + 1).joined(separator: ",")) }
+    // One character can have many marks.
+    #expect(try index(#"{"id":"a","kind":"water","lat":1,"lon":1,"name":"\#("a" + String(repeating: "\u{301}", count: 600))"}"#).places.isEmpty)
+    #expect(try index(#"{"id":"a","kind":"water","lat":1,"lon":1,"name":"","names":{"ru":""}}"#).places.first?.name(.russian) == nil)
+}
+
+@Test func nearestWaterIsForDrinkingIfPossible() throws {
+    let bad = #"{"id":"bad","kind":"water","lat":42.5,"lon":1.5,"notForDrinking":true}"#
+    #expect(try index(bad).nearest(from: center)[.water]?.id == "bad")
+    #expect(try index(bad + #",{"id":"far","kind":"water","lat":42.6,"lon":1.5}"#).nearest(from: center)[.water]?.id == "far")
+}
+
+@Test func directionsHaveEightSectors() {
+    let targets = [(1.0, 0.0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)]
+    let start = CLLocationCoordinate2D(latitude: 0, longitude: 0)
+    #expect(targets.map { start.sector(to: .init(latitude: $0.0, longitude: $0.1)) } == Array(0 ... 7))
+}
+
+@Test func tileHeaderIsChecked() throws {
+    let data = try sample("andorra", "pmtiles")
+    let header = try TileHeader(data, size: data.count)
+    #expect(header.zooms == 10 ... 14)
+    #expect(abs(header.west - 1.51) < 1e-6 && abs(header.north - 42.515) < 1e-6)
+    // The width of 0.03° is 320 points at this level.
+    #expect(abs(header.zoomToFit(width: 320, height: 480) - 12.87) < 0.01)
+    #expect(header.contains(header.center) && !header.contains(.init(latitude: 41.7, longitude: 44.8)))
+    #expect(throws: PackageError.invalid) { try TileHeader(data.prefix(126), size: data.count) }
+    #expect(throws: PackageError.invalid, "A part of the file is missing") { try TileHeader(data, size: data.count - 1) }
+    // The version, the size of the directory, the compression, the tile type, the zoom levels and the west side.
+    for (offset, value) in [(0, 0), (7, 2), (23, 0xFF), (97, 1), (99, 2), (100, 23), (105, 0x7F)] as [(Int, UInt8)] {
+        var changed = data.prefix(127)
+        changed[offset] = value
+        #expect(throws: PackageError.invalid) { try TileHeader(changed, size: data.count) }
+    }
+}
+
+@Test func damagedPlacesDoNotCloseTheMap() throws {
+    let whole = try SavedArea(package())
+    #expect(!whole.placesFailed && whole.places.places.count == 82 && whole.places.date == "2026-12-25")
+    let damaged = try SavedArea(package(["places.json": Data("{".utf8)]))
+    #expect(damaged.placesFailed && damaged.places.places.isEmpty)
+    #expect(throws: PackageError.invalid) { try SavedArea(package(["map.pmtiles": Data(count: 500)])) }
+}
+
+@Test func glyphsCoverTheInterfaceLanguages() throws {
+    let folder = URL.temporaryDirectory.appending(path: "glyphs-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: folder) }
+    let address = try MapGlyphs.prepare(in: folder)
+    #expect(address.hasPrefix("file:///") && address.hasSuffix("/{fontstack}/{range}.pbf"))
+    #expect(try FileManager.default.contentsOfDirectory(atPath: folder.appending(path: MapGlyphs.font).path).count == 256)
+    for letter in "AzñßłЖїђγაჰ№ա" {
+        let code = Int(try #require(letter.unicodeScalars.first).value)
+        // A letter with a drawing has more than its measures.
+        #expect(try #require(MapGlyphs.glyph(code), "\(letter)").count > 100, "\(letter)")
+    }
+    #expect(MapGlyphs.glyph(0x378) == nil, "A code without a letter")
+    // iOS can delete a part of the cache.
+    try FileManager.default.removeItem(at: folder.appending(path: "\(MapGlyphs.font)/0-255.pbf"))
+    _ = try MapGlyphs.prepare(in: folder)
+    #expect(FileManager.default.fileExists(atPath: folder.appending(path: "\(MapGlyphs.font)/0-255.pbf").path))
+}
+
+@Test(arguments: [true, false]) func styleHasOnlyLocalAddresses(isDark: Bool) throws {
+    for language in AppLanguage.allCases {
+        let text = try MapStyle.json(tiles: URL(filePath: "/a b/map.pmtiles"), glyphs: "file:///g/{fontstack}/{range}.pbf", language: language, isDark: isDark)
+        _ = try JSONSerialization.jsonObject(with: Data(text.utf8))
+        #expect(!text.contains("http") && !text.contains("\"@"))
+        #expect(text.contains("name:\(language.rawValue)"))
+        let plain = try MapStyle.json(tiles: URL(filePath: "/map.pmtiles"), glyphs: nil, language: language, isDark: isDark)
+        #expect(!plain.contains("text-") && !plain.contains("glyphs") && plain.contains("icon-image"))
+    }
+}
+
+@Test func lettersAreDrawnOnceForTwoMaps() async throws {
+    let folder = URL.temporaryDirectory.appending(path: "glyphs-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: folder) }
+    try await withThrowingTaskGroup(of: String.self) { group in
+        for _ in 0 ..< 3 { group.addTask { try MapGlyphs.prepare(in: folder) } }
+        for try await address in group { #expect(address.hasSuffix("/{fontstack}/{range}.pbf")) }
+    }
+    #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path) == [MapGlyphs.font])
+}
+
+@Test @MainActor func symbolsExist() {
+    for name in PlaceKind.allCases.map(\.symbol) + ["drop.triangle.fill", "square.3.layers.3d", "scope", "ruler", "flag.fill"] {
+        #expect(UIImage(systemName: name) != nil, "\(name)")
+    }
+}
+
+@MainActor private final class Watcher: NSObject, @MainActor MLNMapViewDelegate {
+    var isDrawn = false
+    var failure: (any Error)?
+    func mapViewDidFinishRenderingMap(_ map: MLNMapView, fullyRendered: Bool) { isDrawn = isDrawn || fullyRendered }
+    func mapViewDidFailLoadingMap(_ map: MLNMapView, withError error: any Error) { failure = error }
+}
+
+@MainActor @Suite(.serialized) struct MapNetworkTests {
+    private func show(_ style: String, _ watcher: Watcher, until condition: (MLNMapView) -> Bool) async throws -> MLNMapView {
+        ClosedMapNetwork.install()
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        let map = MLNMapView(frame: CGRect(x: 0, y: 0, width: 390, height: 600), styleJSON: style)
+        map.delegate = watcher
+        map.setCenter(.init(latitude: 42.5075, longitude: 1.525), zoomLevel: 14, animated: false)
+        let controller = UIViewController()
+        controller.view.addSubview(map)
+        window.rootViewController = controller
+        window.isHidden = false
+        defer { window.isHidden = true }
+        let end = ContinuousClock.now + .seconds(20)
+        while !condition(map), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        return map
+    }
+
+    /// The map draws streets and names from files, and the library starts no request.
+    @Test func mapStartsNoRequest() async throws {
+        let area = try SavedArea(package())
+        let style = try MapStyle.json(tiles: area.tiles, glyphs: MapGlyphs.prepare(), language: .russian, isDark: false)
+        let before = ClosedMapNetwork.refused.withLock { $0 }
+        let watcher = Watcher()
+        let map = try await show(style, watcher) { _ in watcher.isDrawn }
+        #expect(watcher.isDrawn && watcher.failure == nil)
+        func count(_ layer: String) -> Int { map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: [layer]).count }
+        #expect(count("minor") > 0 && count("buildings") > 0)
+        // A name is visible only if the letters are correct.
+        #expect(count("street-names") > 0)
+        #expect(ClosedMapNetwork.refused.withLock { $0 } == before)
+    }
+
+    private struct Host: View {
+        @Environment(Session.self) private var session
+        let model: MapModel
+        var body: some View {
+            if case let .ready(area, glyphs) = model.state {
+                MapCanvas(area: area, glyphs: glyphs, model: model, pins: MapPin.visible(in: session)) { _ in }
+            }
+        }
+    }
+
+    /// The screen of the app shows the places, and the meeting points only while the plan is unlocked.
+    @Test func canvasForgetsTheMeetingPointsAfterALock() async throws {
+        let session = Session()
+        let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+        await session.unlock(.suggested) { _ in vault }
+        #expect(session.update { $0.points = [MeetingPoint(name: "Test", latitude: 42.5075, longitude: 1.525)] })
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        await model.open([try package()])
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Host(model: model).environment(session))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func find(_ view: UIView) -> MLNMapView? { view as? MLNMapView ?? view.subviews.lazy.compactMap(find).first }
+        func count(_ layer: String) -> Int {
+            window.rootViewController.flatMap { find($0.view) }.map { $0.visibleFeatures(in: $0.bounds, styleLayerIdentifiers: [layer]).count } ?? 0
+        }
+        func wait(_ condition: () -> Bool) async throws {
+            let end = ContinuousClock.now + .seconds(20)
+            while !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        try await wait { model.isDrawn && count("points") > 0 && count("places") > 0 }
+        #expect(model.isDrawn && !model.drawingFailed)
+        #expect(count("points") > 0 && count("places") > 0)
+        #expect(try #require(model.center).meters(to: #require(model.area).header.center) < 50, "The map opens at the saved area")
+        session.lock()
+        try await wait { count("points") == 0 }
+        #expect(count("points") == 0 && count("places") > 0)
+    }
+
+    /// Proves that the check above sees a request.
+    @Test func requestIsRefusedAndCounted() async throws {
+        let style = #"""
+        {"version":8,"sources":{"far":{"type":"vector","tiles":["https://example.invalid/{z}/{x}/{y}.mvt"]}},
+         "layers":[{"id":"far","type":"line","source":"far","source-layer":"roads"}]}
+        """#
+        let before = ClosedMapNetwork.refused.withLock { $0 }
+        let watcher = Watcher()
+        defer { withExtendedLifetime(watcher) {} }
+        _ = try await show(style, watcher) { _ in ClosedMapNetwork.refused.withLock { $0 } > before }
+        #expect(ClosedMapNetwork.refused.withLock { $0 } > before)
+    }
+}
+
+@MainActor @Test func modelKeepsTheSelectedAreaAndReportsAFailure() async throws {
+    let name = "map-\(UUID().uuidString)"
+    let settings = try #require(UserDefaults(suiteName: name))
+    defer { settings.removePersistentDomain(forName: name) }
+    let packages = try [package(id: "map.a"), package(id: "map.b"), package(id: "map.c", ["map.pmtiles": Data(count: 200)])]
+    let model = MapModel(settings: settings)
+    await model.open(packages)
+    #expect(model.area?.manifest.id == "map.a")
+    model.origin = .point(center)
+    await model.open(packages, select: "map.b")
+    #expect(model.area?.manifest.id == "map.b" && model.origin == .center)
+    let next = MapModel(settings: settings)
+    await next.open(packages)
+    #expect(next.area?.manifest.id == "map.b")
+    next.origin = .device(GeoPoint(latitude: 41.7, longitude: 44.8, accuracy: 10, date: .now))
+    #expect(next.isOutside)
+    next.origin = .device(GeoPoint(latitude: 42.507, longitude: 1.52, accuracy: 10, date: .now))
+    #expect(!next.isOutside)
+    await next.open(packages, select: "map.c")
+    #expect(next.area == nil)
+    if case .failed = next.state {} else { Issue.record("The damaged map has no error") }
+    // The last selection wins, also when an earlier one needs more time.
+    async let first: Void = next.open(packages, select: "map.a")
+    async let second: Void = next.open(packages, select: "map.b")
+    _ = await (first, second)
+    #expect(next.area?.manifest.id == "map.b" && settings.string(forKey: "mapArea") == "map.b")
+    // Another map opens after the failure, and a removal closes the map.
+    await next.open(packages, select: "map.a")
+    #expect(next.area?.manifest.id == "map.a")
+    await next.open([])
+    #expect(next.area == nil)
+}

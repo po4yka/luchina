@@ -249,6 +249,6 @@ extension PackageManifest: Identifiable {
     func title(_ app: AppLocale) -> String { name[app.language.rawValue] ?? name["en"] ?? id }
 }
 
-private extension AppLocale {
+extension AppLocale {
     func bytes(_ count: Int64) -> String { count.formatted(.byteCount(style: .file).locale(currentLocale)) }
 }
