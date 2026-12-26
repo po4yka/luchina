@@ -37,6 +37,7 @@ Use a sheet with Cancel and Save for an edit. Keep the system appearance of auth
 | Color | Use primary and secondary text. Use system blue for actions, red for urgency or expiration, orange for attention and green for a confirmed site response. Repeat the meaning in text or a symbol. |
 | Symbols | Use SF Symbols consistently for the same status. The sun shows normal mode. Do not use the flame from the app icon as a status symbol. |
 | App icon | A thin vertical splinter (*luchina*) with one flame shows light that needs no electricity. Use a white background, an orange flame with a yellow core and a graphite splinter. In the dark appearance, use a near-black background and a light splinter. Keep the slanted cut on the splinter and the gap below the flame. The core must be the brightest part of the flame in all appearances. Edit `Luchina/AppIcon.icon` in Icon Composer and let the system draw highlights and shadows. |
+| Build icons | Debug, Beta and RC builds use blueprint versions of the app icon: blue for Debug, orange with a BETA label for Beta and purple with an RC label for RC. Use one system hue for each build type, with a white drawing on a grid. In the dark appearance, use a near-black background and draw the lines in the build hue. If the flame or the splinter changes in `AppIcon.icon`, change it in `AppIconDebug.icon`, `AppIconBeta.icon` and `AppIconRC.icon` too. |
 | Motion | Use system transitions. Respect Reduce Motion and Reduce Transparency. Avoid flashing, repeated pulses and automatic step changes. |
 
 ## Shared controls and states

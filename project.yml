@@ -5,6 +5,12 @@ options:
     iOS: "27.3"
   developmentLanguage: en
   createIntermediateGroups: true
+  defaultConfig: Debug
+configs:
+  Debug: debug
+  Beta: release
+  RC: release
+  Release: release
 settings:
   base:
     SWIFT_VERSION: "6.0"
@@ -46,6 +52,13 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      configs:
+        Debug:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconDebug
+        Beta:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconBeta
+        RC:
+          ASSETCATALOG_COMPILER_APPICON_NAME: AppIconRC
   LuchinaTests:
     type: bundle.unit-test
     platform: iOS
@@ -79,3 +92,23 @@ schemes:
         LuchinaUITests: [test]
     test:
       targets: [LuchinaTests, LuchinaUITests]
+  Luchina Beta:
+    build:
+      targets:
+        Luchina: all
+    run:
+      config: Beta
+    profile:
+      config: Beta
+    archive:
+      config: Beta
+  Luchina RC:
+    build:
+      targets:
+        Luchina: all
+    run:
+      config: RC
+    profile:
+      config: RC
+    archive:
+      config: RC
