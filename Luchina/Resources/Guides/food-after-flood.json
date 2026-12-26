@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "food-after-flood",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "water.waves",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "boil": {
+      "amount": 2,
+      "unit": "minute",
+      "source": "foodpower",
+      "quote": "continue boiling for 2 minutes"
+    },
+    "dry": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "for a minimum of 1 hour before opening or storing"
+    }
+  },
+  "title": {
+    "en": "Food after a flood",
+    "ru": "Еда после наводнения"
+  },
+  "scope": {
+    "en": "For food, dishes and cans that flood water may have touched.",
+    "ru": "Для еды, посуды и консервов, на которые могла попасть вода наводнения."
+  },
+  "terms": {
+    "en": "flood food cans water contaminated throw away dishes",
+    "ru": "наводнение потоп паводок еда консервы посуда грязная вода выбросить затопило"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not eat food that flood water may have touched. Unsafe food can look and smell normal.",
+        "ru": "Не ешьте еду, на которую могла попасть вода наводнения. Опасная еда может нормально выглядеть и пахнуть."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away food in cardboard, in packages that are not waterproof, and in containers with screw caps, snap lids, crimped caps or a pull ring. Throw away all home-made preserves.",
+        "ru": "Выбросьте еду в картоне, в упаковках, которые пропускают воду, и в ёмкостях с закручивающейся, защёлкивающейся или обжатой крышкой либо с кольцом для открывания. Выбросьте все домашние заготовки."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Throw away these foods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away cans that are swollen, leaking, rusty, dented or cracked, or that have holes.",
+        "ru": "Выбросьте консервные банки, которые вздулись, текут, заржавели, помяты, треснули или пробиты."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You can keep factory-made cans that are all metal and have no damage, but only after this step and the next two. Note the contents and the expiry date and remove the label. Brush off the dirt, wash the can with soap and rinse it with safe water.",
+        "ru": "Можно оставить неповреждённые заводские банки целиком из металла, но только после этого шага и двух следующих. Запишите, что внутри и какой срок годности, и снимите этикетку. Счистите грязь, вымойте банку с мылом и ополосните безопасной водой."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        },
+        {
+          "source": "foodafter",
+          "passage": "How to save commercially prepared food"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put the closed cans in water, bring it to the boil and boil for {boil} minutes.",
+        "ru": "Положите закрытые банки в воду, доведите её до кипения и кипятите {boil} минуты."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        },
+        {
+          "source": "foodafter",
+          "passage": "How to save commercially prepared food"
+        }
+      ],
+      "timer": "boil"
+    },
+    {
+      "text": {
+        "en": "Let the cans dry in the air for at least {dry} hour before you open or store them. Write the contents and the expiry date on each can. Eat this food as soon as possible.",
+        "ru": "Дайте банкам высохнуть на воздухе не меньше {dry} часа, прежде чем открывать или убирать их. Напишите на каждой банке, что внутри и какой срок годности. Съешьте эту еду как можно скорее."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away wooden cutting boards, bottle teats and dummies that flood water touched.",
+        "ru": "Выбросьте деревянные разделочные доски, соски для бутылочек и пустышки, на которые попала вода наводнения."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Clean and sanitize food-contact surfaces that have been flooded"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash metal and ceramic dishes, cutlery and can openers with soap and, if you have it, hot water. Rinse them, then boil them in clean water.",
+        "ru": "Металлическую и керамическую посуду, приборы и консервные ножи вымойте с мылом, по возможности горячей водой. Ополосните, потом прокипятите в чистой воде."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only safe water for drinking, cooking and washing dishes. Use the card “Make water safer” and, for a baby, the card “Feed an infant without safe water”.",
+        "ru": "Пейте, готовьте и мойте посуду только с безопасной водой. Действуйте по карточке «Как сделать воду безопаснее», а для младенца по карточке «Как кормить младенца без безопасной воды»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Baby Formula Tip"
+        }
+      ]
+    }
+  ]
+}

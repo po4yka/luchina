@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "id": "medical-devices-without-power",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "powerplug.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "insulin": {
+      "title": "Information Regarding Insulin Storage and Switching Between Products in an Emergency",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/drugs/emergency-preparedness-drugs/information-regarding-insulin-storage-and-switching-between-products-emergency",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Medical devices and medicines without power",
+    "ru": "Медицинские приборы и лекарства без электричества"
+  },
+  "scope": {
+    "en": "For a person who needs a device that uses electricity, or a medicine from the fridge.",
+    "ru": "Для человека, которому нужен прибор от сети или лекарство из холодильника."
+  },
+  "terms": {
+    "en": "medical device ventilator oxygen concentrator insulin medicine fridge battery power cut",
+    "ru": "медицинский прибор аппарат ивл кислород концентратор инсулин лекарство холодильник батарея отключили электричество"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If a life depends on the device, call the emergency number now, even if the battery still works.",
+        "ru": "Если от прибора зависит жизнь, звоните в экстренную службу сейчас, даже если батарея ещё работает."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "General Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Read the instructions or ask the supplier if the device can work with a battery or a generator. Use a generator only outdoors, as the card “Use a generator safely” says.",
+        "ru": "Посмотрите в инструкции или спросите у поставщика, работает ли прибор от батареи или генератора. Генератор включайте только на улице, как написано в карточке «Как безопасно пользоваться генератором»."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        },
+        {
+          "source": "devices",
+          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the electricity company and the fire service that a person in the home needs a medical device with power.",
+        "ru": "Сообщите электросетевой компании и пожарной службе, что дома есть человек, которому нужен медицинский прибор на электричестве."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Near oxygen, use only lights with batteries. No candles and no other flames.",
+        "ru": "Рядом с кислородом светите только фонарём на батарейках. Никаких свечей и другого огня."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "General Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not plug in a device or a cord that is wet.",
+        "ru": "Не включайте в сеть мокрый прибор или мокрый шнур."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the medicines that need cold in the closed fridge. Ask a pharmacist or a doctor how long each one can stay warm.",
+        "ru": "Лекарства, которым нужен холод, держите в закрытом холодильнике. Спросите у фармацевта или врача, сколько каждое может пробыть в тепле."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Know Your Medical Needs"
+        },
+        {
+          "source": "outage",
+          "passage": "Food Storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For insulin, use the next step. For other medicines that need cold: if the power is off for more than a day, ask a pharmacist or a doctor at once for a new supply. Do not use the warm medicine unless its leaflet or the doctor allows it.",
+        "ru": "Об инсулине читайте в следующем шаге. Остальные лекарства, которым нужен холод: если света нет больше суток, сразу попросите у фармацевта или врача замену. Не используйте нагревшееся лекарство, если это не разрешают инструкция или врач."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Returning After A Power Outage"
+        },
+        {
+          "source": "outage",
+          "passage": "Know Your Medical Needs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep insulin cool and out of the sun, but do not let it freeze. Never use insulin that was frozen. If you have only insulin that became warm, you may still need to use it: do not throw it away, ask a doctor at once and replace it as soon as you can. Insulin in a pump is different: if it was hotter than the human body, throw it away and follow the instructions of the pump.",
+        "ru": "Держите инсулин в прохладе и не на солнце, но не давайте ему замёрзнуть. Никогда не используйте инсулин, который замерзал. Если остался только нагревшийся инсулин, он всё ещё может понадобиться: не выбрасывайте его, сразу спросите врача и замените при первой возможности. С инсулином в помпе иначе: если он нагрелся выше температуры тела, выбросьте его и действуйте по инструкции к помпе."
+      },
+      "support": [
+        {
+          "source": "insulin",
+          "passage": "Extreme Temperatures"
+        },
+        {
+          "source": "insulin",
+          "passage": "Special Storage: Insulin Pumps"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the power comes back, check the settings of the device: they can change.",
+        "ru": "Когда электричество вернётся, проверьте настройки прибора: они могли сбиться."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    }
+  ]
+}
