@@ -130,14 +130,21 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         }
     }
 
-    /// The scripts of the app run even though the scripts of a page do not.
+    /// The scripts of the app run even though the scripts of a page do not. `-webkit-text-size-adjust` is not suitable, because it increases text in `em` and `rem` units again at each level. A page without a viewport has the width of a desktop.
     func setTextSize(_ percent: Int) {
-        let script = "document.documentElement.style.webkitTextSizeAdjust = '\(percent)%'"
+        let script = """
+        if (!document.querySelector('meta[name=viewport]')) {
+            const viewport = document.createElement('meta')
+            viewport.name = 'viewport'
+            viewport.content = 'width=device-width'
+            document.head?.append(viewport)
+        }
+        if (document.body) document.body.style.zoom = '\(percent)%'
+        """
         let content = view.configuration.userContentController
         content.removeAllUserScripts()
-        for source in [script, Self.links] {
-            content.addUserScript(WKUserScript(source: source, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
-        }
+        content.addUserScript(WKUserScript(source: Self.links, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
+        content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         view.evaluateJavaScript(script, in: nil, in: .defaultClient)
     }
 

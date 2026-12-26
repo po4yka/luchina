@@ -72,6 +72,8 @@ struct BookView: View {
                     Button(app.text("About this book", table: "Books"), systemImage: "info.circle") { showInfo = true }.accessibilityIdentifier("book.info")
                 }
             }
+            // The bar of the reader is at the same place.
+            .toolbarVisibility(.hidden, for: .tabBar)
             .onChange(of: textSize) { browser.setTextSize(Int(textSize)) }
             .task(id: words) { await search(reader) }
             .alert(app.text("This address is outside the book", table: "Books"), isPresented: Binding(get: { browser.external != nil }, set: { if !$0 { browser.external = nil } }), presenting: browser.external) { url in

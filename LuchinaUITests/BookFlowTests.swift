@@ -58,7 +58,10 @@ final class BookFlowTests: XCTestCase {
         XCTAssertTrue(offer.waitForExistence(timeout: 10))
         XCTAssertEqual(offer.value as? String, "1")
         XCTAssertFalse(app.switches["offer.book.wikivoyage.en"].exists)
-        for part in ["CC-BY-SA-4.0", "2026-12-26", "https://example.com/"] { XCTAssertTrue(text(part).waitForExistence(timeout: 4), part) }
+        for part in ["2026-12-26", "CC-BY-SA-4.0", "https://example.com/"] {
+            if !text(part).waitForExistence(timeout: 1) { app.swipeUp() }
+            XCTAssertTrue(text(part).waitForExistence(timeout: 4), part)
+        }
         capture("set")
         tap(app.buttons["books.download"])
         tap(app.buttons["book.book.wikivoyage.ru"])

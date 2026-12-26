@@ -188,6 +188,21 @@ private func use(_ url: URL) async -> Bool {
         #expect(server.connections == 0, "\(server.requests)")
     }
 
+    @Test(arguments: ["", "<meta name=viewport content='width=device-width'>"]) func increasesTheTextOnlyOnce(viewport: String) async throws {
+        let html = "<!doctype html>\(viewport)<p style='font-size:1rem'><span>text</span></p><p style='font-size:1em'><span>text</span></p><p style='font-size:16px'><span>text</span></p>"
+        let browser = BookBrowser(resolve: { $0 }, load: { BookPage(path: $0, type: "text/html", data: Data(html.utf8)) })
+        browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 600)
+        browser.open("a")
+        try await wait { await value(browser.view, "document.readyState + document.querySelectorAll('span').length") == "complete3" }
+        let widths = "[...document.querySelectorAll('span')].map(span => Math.round(span.getBoundingClientRect().width)).join(' ')"
+        func measure() async throws -> [Double] { try #require(await value(browser.view, widths)).split(separator: " ").compactMap { Double($0) } }
+        try await wait { await value(browser.view, "String(innerWidth)") == "390" }
+        let usual = try await measure()
+        browser.setTextSize(200)
+        try await wait { ((try? await measure()) ?? usual) != usual }
+        for (large, small) in zip(try await measure(), usual) { #expect(abs(large / small - 2) < 0.1, "\(small) \(large)") }
+    }
+
     @Test func showsTheContentOfTheBook() async throws {
         let reader = try #require(await BookReader.open(fixture()))
         let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
@@ -201,7 +216,7 @@ private func use(_ url: URL) async -> Bool {
         try await wait { await value(browser.view, "String(document.images[0]?.naturalWidth)") == "20" }
         #expect(await value(browser.view, "decodeURIComponent(location.pathname)") == "/Горное_озеро")
         #expect(await value(browser.view, "getComputedStyle(document.querySelector('h1')).color") == "rgb(1, 2, 3)")
-        #expect(await value(browser.view, "document.documentElement.style.webkitTextSizeAdjust") == "200%")
+        #expect(await value(browser.view, "getComputedStyle(document.body).zoom") == "2")
         #expect(!browser.view.configuration.websiteDataStore.isPersistent)
         _ = await value(browser.view, "document.body.innerHTML = '<a href=\"./Нет_страницы\">x</a>'; document.querySelector('a').click()")
         try await wait { browser.pageFailed }
