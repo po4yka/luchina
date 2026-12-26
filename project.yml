@@ -19,7 +19,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     SUPPORTS_MACCATALYST: NO
     GENERATE_INFOPLIST_FILE: YES
-    MARKETING_VERSION: "0.6.0"
+    MARKETING_VERSION: "0.10.0"
     CURRENT_PROJECT_VERSION: 1
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 packages:
@@ -46,7 +46,9 @@ targets:
         type: folder
         buildPhase: resources
       - path: .build/luchina_core.swift
+      - path: Shared
     dependencies:
+      - target: LuchinaWidgets
       - framework: .build/LuchinaCore.xcframework
         embed: false
       - framework: .build/CoreKiwix.xcframework
@@ -83,6 +85,28 @@ targets:
         RC:
           ASSETCATALOG_COMPILER_APPICON_NAME: AppIconRC
           PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.rc
+  # Contains only public functions. It has no app group and no access to the Keychain, so it cannot read the plan.
+  LuchinaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: LuchinaWidgets
+      - path: Shared
+      - path: Luchina/Resources/System.xcstrings
+    settings:
+      base:
+        TARGETED_DEVICE_FAMILY: "1"
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.widgets
+        INFOPLIST_FILE: LuchinaWidgets/Info.plist
+        INFOPLIST_KEY_CFBundleDisplayName: Luchina
+        APPLICATION_EXTENSION_API_ONLY: YES
+      configs:
+        Debug:
+          PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.debug.widgets
+        Beta:
+          PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.beta.widgets
+        RC:
+          PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina.rc.widgets
   LuchinaTests:
     type: bundle.unit-test
     platform: iOS

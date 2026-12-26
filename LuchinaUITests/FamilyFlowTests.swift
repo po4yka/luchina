@@ -141,6 +141,9 @@ final class FamilyFlowTests: XCTestCase {
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             capture("rhythm-over-\(start)")
             app.navigationBars.buttons.firstMatch.tap()
+            // The end of the guide must not close the list of the urgent guides.
+            XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
+            app.buttons["public.close"].tap()
             XCTAssertTrue(screen.disappears(timeout: 8))
             tap(app.tabBars.buttons["Family"])
             XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))

@@ -1,0 +1,263 @@
+{
+  "format": 1,
+  "id": "after-flood",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.badge.exclamationmark.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcfloodwater": {
+      "title": "Safety Guidelines: Floodwater",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "air": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "cdcreenter",
+      "quote": "let the house air out for a while (at least 30 minutes)"
+    },
+    "low": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    },
+    "high": {
+      "amount": 48,
+      "unit": "hour",
+      "source": "cdccleansafe",
+      "quote": "within 24 to 48 hours if possible"
+    }
+  },
+  "title": {
+    "en": "Home after a flood",
+    "ru": "Дом после наводнения"
+  },
+  "scope": {
+    "en": "For the return to a home that flood water has reached.",
+    "ru": "Для возвращения в дом, который был затоплен."
+  },
+  "terms": {
+    "en": "after flood return cleaning mould electricity well wet home",
+    "ru": "после наводнения вернуться уборка плесень электричество колодец сырость просушить"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Return only when officials say that it is safe. If the building is damaged, do not go in until it has been inspected.",
+        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Если дом повреждён, не заходите, пока его не осмотрят специалисты."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be careful when entering damaged buildings."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go in daylight. Use a torch, not candles.",
+        "ru": "Приходите днём. Светите фонариком, а не свечами."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you smell gas, do not touch switches. Leave at once and use the card “Smell of gas”.",
+        "ru": "Если пахнет газом, не трогайте выключатели, сразу выйдите и действуйте по карточке «Пахнет газом»."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home."
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be careful when entering damaged buildings."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the home was closed for several days, open the windows and doors and wait outside for at least {air} minutes.",
+        "ru": "Если дом несколько дней стоял закрытым, откройте окна и двери и подождите на улице не меньше {air} минут."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home."
+        }
+      ],
+      "timer": "air"
+    },
+    {
+      "text": {
+        "en": "Turn off the electricity at the main switch, but only from a dry place. If you must stand in water to reach it, call an electrician. Do not turn the power on before an electrician has checked the wiring.",
+        "ru": "Отключите электричество на щитке, но только с сухого места. Если до щитка можно дойти только по воде, вызовите электрика. Не включайте электричество, пока электрик не проверит проводку."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Warning!"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Children must not help with the cleaning. People with asthma, another lung disease or weak immunity must stay out if there is mould or damp.",
+        "ru": "Дети не должны участвовать в уборке. Людям с астмой, другими болезнями лёгких или слабым иммунитетом нельзя заходить, если есть плесень или сырость."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For the cleaning, wear rubber boots, rubber gloves and goggles, and a respirator if there is mould.",
+        "ru": "Для уборки наденьте резиновые сапоги, резиновые перчатки и защитные очки, а если есть плесень, то и респиратор."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Is sewage involved?"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Clean up mold with a mix of bleach and water."
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "If you come in contact with floodwater:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Dry the home within {low}–{high} hours if you can. Open the windows. Throw away wet things that you cannot clean and dry quickly.",
+        "ru": "Постарайтесь просушить дом за {low}–{high} часов. Откройте окна. Выбросьте мокрые вещи, которые нельзя быстро отмыть и высушить."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Dry out your home to prevent mold."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash hard surfaces with hot water and detergent. If you use bleach, follow its label, open the windows and never mix it with another cleaner.",
+        "ru": "Вымойте твёрдые поверхности горячей водой с моющим средством. Если берёте отбеливатель, следуйте инструкции на этикетке, откройте окна и никогда не смешивайте его с другими средствами."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Follow safety guidelines when using bleach."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Until officials say that the tap water is safe, do not use it to drink, cook, wash food, dishes or hands, or brush your teeth. Do not use water from a flooded well before a laboratory has tested it.",
+        "ru": "Пока власти не скажут, что вода из-под крана безопасна, не пейте её, не готовьте на ней, не мойте ею продукты, посуду и руки и не чистите ею зубы. Воду из затопленного колодца не используйте, пока её не проверит лаборатория."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Use safe water."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For food, use the card “Food after a flood”. Run a generator only outdoors, away from windows and doors, as the card “Use a generator safely” shows.",
+        "ru": "Что делать с едой, сказано в карточке «Еда после наводнения». Генератор включайте только на улице, подальше от окон и дверей, и действуйте по карточке «Как безопасно пользоваться генератором»."
+      },
+      "support": [
+        {
+          "source": "cdcreenter",
+          "passage": "Throw away unsafe food."
+        },
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands with soap after the work. If a wound becomes red or swollen, or fluid comes out of it, get medical help at once.",
+        "ru": "После работы вымойте руки с мылом. Если рана покраснела, опухла или мокнет, сразу обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "cdcfloodwater",
+          "passage": "Prevent infection of open wounds and rashes."
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "Protect yourself and your loved ones from diarrheal diseases."
+        }
+      ]
+    }
+  ]
+}

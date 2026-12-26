@@ -98,9 +98,8 @@ struct StocksView: View {
     }
 
     private func detail(_ kind: Category, _ report: Readiness, _ date: Date) -> String {
-        guard let entry = plan.stocks[kind] else { return app.text("Not set") }
-        guard let value = report.known.first(where: { $0.resource == kind.resource }) else {
-            return plan.hasBatches(kind) ? app.text("Check daily use") : app.text("Add batch")
+        guard let entry = plan.stocks[kind], let value = report.known.first(where: { $0.resource == kind.resource }) else {
+            return plan.missingEstimate(kind, app)
         }
         var parts = [app.days(Int(value.days))]
         if value.shortfallMilli > 0 {

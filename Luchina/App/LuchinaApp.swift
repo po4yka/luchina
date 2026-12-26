@@ -8,7 +8,10 @@ struct LuchinaApp: App {
         removeSharedFiles()
         #if DEBUG && targetEnvironment(simulator)
         // The long inventory tests spend a third of their time on transitions. AccessTests keep the animations.
-        if Vault.usesTestStore { UIView.setAnimationsEnabled(false) }
+        if Vault.usesTestStore {
+            UIView.setAnimationsEnabled(false)
+            FunctionRequests.shared.listenToTests()
+        }
         #endif
     }
 
@@ -92,7 +95,12 @@ struct RootView: View {
                 .environment(\.appLocale, app)
                 .environment(\.locale, app.currentLocale)
         case .setup:
-            SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
+            SettingsView(draft: .suggested, firstRun: true) {
+                PublicSettings.store.set(true, forKey: PublicSettings.tourPending)
+                identifier = $0.identifier
+            }
+            .modifier(SystemRequests())
+            .environment(\.appLocale, .suggested)
         case .waiting:
             // Nobody sees this screen, because the iPhone is locked.
             Color(uiColor: .systemGroupedBackground)
@@ -109,12 +117,17 @@ private struct MainTabs: View {
     @State private var session: Session
     @State private var nearby: Nearby
     @State private var tab = SectionTab.now
-    @State private var mode = Mode.normal
+    // Only the user changes the mode, so it stays after a restart.
+    @AppStorage(PublicSettings.mode, store: PublicSettings.store) private var mode = Mode.normal
+    @AppStorage(PublicSettings.tourPending, store: PublicSettings.store) private var tour = false
+    @State private var now = NowState()
     @State private var generation = 0
     @State private var network = NetworkCheck()
     @State private var map = MapModel()
     @State private var interrupted: OpenGuide?
     @State private var resumed: OpenGuide?
+    /// The returned guide that a request for Urgent replaced. It opens again after Urgent closes.
+    @State private var replaced: OpenGuide?
 
     init(save: @escaping (AppLocale) -> Void) {
         self.save = save
@@ -147,7 +160,7 @@ private struct MainTabs: View {
                             }
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
-                    .id(item.isPrivate && session.household != nil)
+                    .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 : 0)
                     // Knowledge has no private data and can show the running rhythm.
                     .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }
                 }
@@ -172,6 +185,14 @@ private struct MainTabs: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
+        .sheet(isPresented: $tour) {
+            NavigationStack {
+                TourView { setup in
+                    tour = false
+                    if setup { now.destination = .preparation }
+                }
+            }
+        }
         // A tool can lock the plan without `lock()`.
         .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute() } }
         .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
@@ -185,6 +206,7 @@ private struct MainTabs: View {
                     }
             }
         }
+        .modifier(SystemRequests(prepare: closeForRequest, urgentClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
@@ -194,11 +216,13 @@ private struct MainTabs: View {
         .environment(network)
         .environment(nearby)
         .overlay { if phase != .active { PrivacyCover() } }
+        .modifier(SceneCover())
         .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
             if next == .background {
                 // A guide can tell the user to call, so show the same step after the call.
-                interrupted = session.guide
+                interrupted = session.guide ?? replaced
+                replaced = nil
                 resumed = nil
                 lock()
             } else if next == .active {
@@ -215,7 +239,7 @@ private struct MainTabs: View {
 
     @ViewBuilder private func content(_ item: SectionTab) -> some View {
         switch item {
-        case .now: NowView(tab: $tab, mode: $mode)
+        case .now: NowView(tab: $tab, mode: $mode, now: now, map: map)
         case .knowledge: KnowledgeView()
         case .map: MapScreen(model: map)
         case .family, .stocks:
@@ -227,14 +251,51 @@ private struct MainTabs: View {
         }
     }
 
+    /// The function must be visible, so the app closes the other screens, as it does in the background.
+    private func closeForRequest(_ target: PublicFunction) {
+        replaced = target == .urgent ? interrupted ?? (resumed == nil ? nil : session.guide ?? resumed) : nil
+        (showSettings, tour, interrupted, resumed) = (false, false, nil, nil)
+        lock()
+    }
+
+    private func open(_ kind: PlaceKind) {
+        // Without a map, the tab tells how to get one. The list tells if it is empty or damaged.
+        if !PackageStore.shared.savedMaps.isEmpty { map.opening = .places(kind) }
+        tab = .map
+    }
+
     private func lock() {
-        // Settings contains no data of the plan and keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
-        if !showSettings { closePaperPanels() }
+        // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
+        if !showSettings, !tour { closePaperPanels() }
         removeSharedFiles()
         nearby.stop()
         session.lock()
         generation += 1
+        now.destination = nil
         tab = .now
+    }
+}
+
+/// Dialogs, menus and system sheets are above each SwiftUI overlay. A separate window covers them and closes nothing, so typed text stays.
+private struct SceneCover: ViewModifier {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    @State private var window: UIWindow?
+
+    func body(content: Content) -> some View {
+        content.onChange(of: phase) { _, next in
+            guard next != .active else {
+                window?.isHidden = true
+                window = nil
+                return
+            }
+            guard window == nil, let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+            let cover = UIWindow(windowScene: scene)
+            cover.windowLevel = .alert + 1
+            cover.rootViewController = UIHostingController(rootView: PrivacyCover().environment(\.appLocale, app))
+            cover.isHidden = false
+            window = cover
+        }
     }
 }
 

@@ -63,6 +63,9 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
     {"id":"d","kind":"water","lat":1,"lon":1,"water":"well","notForDrinking":true}
     """#)
     #expect(places.places.map(\.id) == ["d"] && places.places[0].notForDrinking == true && places.places[0].water == .well)
+    // Water that is not for drinking is never the first result, also if it is nearer.
+    let water = try index(#"{"id":"near","kind":"water","lat":1,"lon":1,"notForDrinking":true},{"id":"far","kind":"water","lat":2,"lon":1}"#)
+    #expect(water.find(.water, from: .init(latitude: 1, longitude: 1)).map(\.id) == ["far", "near"])
     let place = #"{"id":"a","kind":"water","lat":1,"lon":1}"#
     #expect(throws: (any Error).self) { try index(place + "," + place) }
     #expect(throws: (any Error).self) { try index(place, format: 2) }
@@ -257,9 +260,13 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
         let style = try MapStyle.json(tiles: area.tiles, glyphs: MapGlyphs.prepare(), language: .russian, isDark: false)
         let before = ClosedMapNetwork.refused.withLock { $0 }
         let watcher = Watcher()
-        let map = try await show(style, watcher) { _ in watcher.isDrawn }
+        func count(_ layer: String, in map: MLNMapView) -> Int { map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: [layer]).count }
+        // The library can place the names after the first complete drawing.
+        let map = try await show(style, watcher) { map in
+            watcher.isDrawn && count("minor", in: map) > 0 && count("buildings", in: map) > 0 && count("street-names", in: map) > 0
+        }
         #expect(watcher.isDrawn && watcher.failure == nil)
-        func count(_ layer: String) -> Int { map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: [layer]).count }
+        func count(_ layer: String) -> Int { count(layer, in: map) }
         #expect(count("minor") > 0 && count("buildings") > 0)
         // A name is visible only if the letters are correct.
         #expect(count("street-names") > 0)
@@ -420,9 +427,11 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
     #expect(next.area == nil)
     if case .failed = next.state {} else { Issue.record("The damaged map has no error") }
     // The last selection wins, also when an earlier one needs more time.
-    async let first: Void = next.open(packages, select: "map.a")
-    async let second: Void = next.open(packages, select: "map.b")
-    _ = await (first, second)
+    // An immediate task runs up to its first suspension, so the first request always starts before the second one.
+    let first = Task.immediate { await next.open(packages, select: "map.a") }
+    #expect(settings.string(forKey: "mapArea") == "map.a" && next.area == nil)
+    await next.open(packages, select: "map.b")
+    await first.value
     #expect(next.area?.manifest.id == "map.b" && settings.string(forKey: "mapArea") == "map.b")
     // Another map opens after the failure, and a removal closes the map.
     await next.open(packages, select: "map.a")

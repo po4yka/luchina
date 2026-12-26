@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "tap-water-notice",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "exclamationmark.octagon.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "cdcadvisory": {
+      "title": "Drinking Water Advisories: An Overview",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdchandemerg": {
+      "title": "Guidelines for Personal Hygiene During an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/safety/guidelines-for-personal-hygiene-during-an-emergency.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Warning about tap water",
+    "ru": "Предупреждение о воде из-под крана"
+  },
+  "scope": {
+    "en": "For the time when officials say that tap water can be unsafe.",
+    "ru": "Когда власти сообщили, что вода из-под крана может быть опасной."
+  },
+  "terms": {
+    "en": "boil water advisory do not drink do not use tap water contaminated notice",
+    "ru": "вода загрязнена кипятить нельзя пить предупреждение авария водоканал из-под крана отравлена"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Read or listen to the full warning. It says if you must boil the water, not drink it, or not use it at all. Do exactly what it says.",
+        "ru": "Прочитайте или прослушайте предупреждение целиком. В нём сказано, что делать с водой: кипятить, не пить или не использовать совсем. Делайте точно так, как сказано."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Terms to know"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you do not know which warning it is, do not drink tap water, not even after boiling: boiling does not help against chemicals. Use only bottled water or water from another safe source. Ask the water company or local officials which warning it is.",
+        "ru": "Если вы не знаете, какое это предупреждение, не пейте воду из-под крана, даже кипячёную: от химии кипячение не помогает. Берите только бутилированную воду или воду из другого безопасного источника. Спросите в водоканале или у местных властей, какое это предупреждение."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Terms to know"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Water with fuel or toxic chemicals in it"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With any warning, do not use water or ice from a fridge that is connected to the water supply.",
+        "ru": "При любом предупреждении не берите воду и лёд из холодильника, который подключён к водопроводу."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water or ice from your fridge"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "“Boil”: use only bottled or boiled water to drink, cook, wash food, make ice and brush your teeth. A filter does not replace boiling. Boil as the card “Make water safer” shows.",
+        "ru": "«Кипятить»: для питья и готовки, для мытья продуктов, для льда и для чистки зубов берите только бутилированную или кипячёную воду. Фильтр не заменяет кипячение. Кипятите, как сказано в карточке «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Boiling water"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Drinking and cooking"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Brushing teeth"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "“Boil”: do not swallow water in the shower. Wash babies and small children with a wet sponge, so that they do not swallow water.",
+        "ru": "«Кипятить»: не глотайте воду в душе. Младенцев и маленьких детей обтирайте влажной губкой, чтобы они не глотали воду."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Bathing and showering"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "“Do not drink”: use only bottled water to drink, cook, brush your teeth, wash fruit and vegetables and make ice. Boiling does not make this water safe.",
+        "ru": "«Не пить»: берите только бутилированную воду для питья, готовки, чистки зубов, мытья овощей и фруктов и для льда. Кипячение не сделает воду из-под крана безопасной."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "“Do not use”: do not drink tap water, do not wash with it and do not touch it. Use bottled water for everything.",
+        "ru": "«Не использовать»: не пейте воду из-под крана, не мойтесь ею и не касайтесь её. Для всего берите бутилированную воду."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Terms to know"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With the “boil” or “do not drink” warning, ask officials if you can wash your hands with tap water and soap. With “boil” it is often allowed. With “do not use”, do not wash your hands with this water.",
+        "ru": "При предупреждении «кипятить» или «не пить» спросите у властей, можно ли мыть руки водой из-под крана с мылом. При «кипятить» это часто разрешают. При «не использовать» руки такой водой не мойте."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Handwashing"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdchandemerg",
+          "passage": "Wash your hands"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a baby on formula, use the card “Feed an infant without safe water”. Pets need the same safe water as people.",
+        "ru": "Если кормите младенца смесью, действуйте по карточке «Как кормить младенца без безопасной воды». Животным нужна такая же безопасная вода, как и людям."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Drinking and cooking"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Caring for pets"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not drink water advisory"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Continue until officials say that the warning has ended.",
+        "ru": "Соблюдайте предупреждение, пока власти не сообщат, что оно снято."
+      },
+      "support": [
+        {
+          "source": "cdcadvisory",
+          "passage": "Do not use water advisory"
+        },
+        {
+          "source": "cdcadvisory",
+          "passage": "Follow advice in the water advisory"
+        }
+      ]
+    }
+  ]
+}

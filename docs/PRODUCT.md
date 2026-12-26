@@ -2,7 +2,7 @@
 
 Luchina helps a household prepare for disruptions and use its plan when the internet is unavailable. One person keeps a copy on an iPhone. Each household decides where to meet, how often to check in and when to take the next action.
 
-This page describes the 0.4 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
+This page describes the 0.10 development build. See the [specification](SPECIFICATION.md) and [roadmap](ROADMAP.md) for the full release scope. The [country register](COUNTRY_SUPPORT.md) lists local resources for 39 countries. The same core features remain available worldwide.
 
 ## What people can do
 
@@ -20,7 +20,7 @@ This page describes the 0.4 development build. See the [specification](SPECIFICA
 - The same tools are available in every region. A regional extension can add verified local content and select a site for a manual network check. It cannot restrict the general tools.
 - The user selects the mode. A network observation cannot change the mode or prove the cause of an outage.
 - A missing value stays unknown. An estimate uses the last quantities entered. The user updates them after use. Only the household can estimate its medicine supply.
-- The app shows a diagram of entered coordinates. It has no routing or live location service.
+- A saved map shows streets, places and routes without internet. It has no live navigation and does not know if a road or a place is open.
 
 ## Personal readiness
 
@@ -34,6 +34,6 @@ Use Review and reminders to enable local alerts. A balance at or below your thre
 
 ## Prototype limits
 
-This version has no shared family account, automatic check-in, message delivery confirmation, emergency dispatch integration or recovery service. It does not include downloaded map packages, medical advice, a drug database, device-to-device transfers or AI models. The app cannot replace a separate copy of the plan.
+This version has no shared family account, automatic check-in, confirmation of SMS delivery or emergency dispatch integration. It does not include medical advice, a drug database or AI models. No map or book is available for download until a production key and a server exist. Recovery needs a trusted family iPhone and the code on paper, or a backup file and its key. The exchange between two physical iPhones is not verified. The app cannot replace a separate copy of the plan.
 
 See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.
