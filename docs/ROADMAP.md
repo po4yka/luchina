@@ -159,7 +159,7 @@ Measure charge history, remaining time with uncertainty, external batteries and 
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
 
-Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22) and for safer water are written in English and Russian. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The guides for the other water topics, earthquakes, floods, extreme temperatures, evacuation and family communication are not in the project yet. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
 | Topics | Target |
 | --- | ---: |
