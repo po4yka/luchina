@@ -1,9 +1,9 @@
 import CryptoKit
 import Foundation
 
-/// An official page that supports the card. `date` is the date of the page, not of our check.
+/// An official page that supports the card. `date` is the date of the page, not of our check. The ICRP page has no date.
 enum ShelterSource: CaseIterable {
-    case ready, cdcInside, cdcFood, fema, bfs, ssk, ssm
+    case ready, cdcInside, cdcFood, fema, icrp, epa, bfs, ssk, ssm
 
     var name: String {
         switch self {
@@ -11,6 +11,8 @@ enum ShelterSource: CaseIterable {
         case .cdcInside: "CDC (Get Inside)"
         case .cdcFood: "CDC (Food and Water)"
         case .fema: "FEMA"
+        case .icrp: "ICRP"
+        case .epa: "EPA"
         case .bfs: "BfS"
         case .ssk: "SSK"
         case .ssm: "SSM"
@@ -19,18 +21,21 @@ enum ShelterSource: CaseIterable {
 
     var country: String {
         switch self {
-        case .ready, .cdcInside, .cdcFood, .fema: "US"
+        case .ready, .cdcInside, .cdcFood, .fema, .epa: "US"
+        case .icrp: "001"
         case .bfs, .ssk: "DE"
         case .ssm: "SE"
         }
     }
 
-    var date: String {
+    var date: String? {
         switch self {
         case .ready: "2025-01-07"
         case .cdcInside: "2024-04-15"
         case .cdcFood: "2024-04-15"
         case .fema: "2024-04"
+        case .icrp: nil
+        case .epa: "2026-02-18"
         case .bfs: "2026-11-18"
         case .ssk: "2024-10-10"
         case .ssm: "2025-05-23"
@@ -43,6 +48,8 @@ enum ShelterSource: CaseIterable {
         case .cdcInside: URL(string: "https://www.cdc.gov/radiation-emergencies/response/get-inside.html")
         case .cdcFood: URL(string: "https://www.cdc.gov/radiation-emergencies/safety/food-drinking-water-medicine-safety.html")
         case .fema: URL(string: "https://www.fema.gov/sites/default/files/documents/fema_oet_nuclear-detonation-preparedness-communicating-aftermath_052024.pdf")
+        case .icrp: URL(string: "https://www.icrp.org/page.asp?id=611")
+        case .epa: URL(string: "https://www.epa.gov/emergencies-iaq/power-outages-and-indoor-air-quality-iaq")
         case .bfs: URL(string: "https://www.bfs.de/DE/themen/ion/notfallschutz/verhalten/aufenthalt-haus/aufenthalt-haus_node.html")
         case .ssk: URL(string: "https://ssk.de/en/publikationen/2024/2024-10-10-schutzstrategien-nuklearwaffen")
         case .ssm: URL(string: "https://www.stralsakerhetsmyndigheten.se/omraden/krisberedskap-och-civilt-forsvar/fragor-och-svar-karnvapen/")
@@ -65,7 +72,7 @@ struct ShelterGuide {
     static let digest: String = {
         let guides = ShelterPeriod.allCases.map(period) + steps
         let text = guides.flatMap { [$0.english, $0.russian] + $0.sources.map(\.name) } +
-            ShelterSource.allCases.flatMap { [$0.name, $0.country, $0.date, $0.url?.absoluteString ?? ""] } +
+            ShelterSource.allCases.flatMap { [$0.name, $0.country, $0.date ?? "", $0.url?.absoluteString ?? ""] } +
             ShelterPeriod.allCases.map { String($0.end ?? 0) } +
             AppLanguage.allCases.flatMap(interface)
         return SHA256.hash(data: Data(text.joined(separator: "\n").utf8)).map { String(format: "%02x", $0) }.joined()
@@ -81,18 +88,18 @@ struct ShelterGuide {
     static func period(_ period: ShelterPeriod) -> Self {
         switch period {
         case .firstDay: ShelterGuide(
-                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire or building collapse. Stay in the basement or in the middle of the building. The radiation outside is very dangerous in the first 24 hours. It can stay dangerous after that.",
-                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Выходите раньше, только если есть непосредственная опасность, например пожар или обрушение здания. Находитесь в подвале или в середине здания. В первые 24 часа излучение снаружи очень опасно. Оно может оставаться опасным и позже.",
+                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire, a gas leak, building collapse or a life-threatening injury or illness. Stay in the basement or in the middle of the building. The radiation outside is very dangerous in the first 24 hours. It can stay dangerous after that.",
+                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Не выходите раньше, если нет непосредственной опасности, например пожара, утечки газа, обрушения здания или угрожающей жизни травмы или болезни. Находитесь в подвале или в середине здания. В первые 24 часа излучение снаружи очень опасно. Оно может оставаться опасным и позже.",
                 sources: [.fema, .ready, .cdcInside, .ssk]
             )
         case .secondDay: ShelterGuide(
-                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire or building collapse. German guidance recommends staying in a building for the first 24 to 48 hours, and then until you receive other instructions. Radiation outside can still be dangerous.",
-                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Выходите раньше, только если есть непосредственная опасность, например пожар или обрушение здания. В Германии рекомендуют находиться в здании первые 24–48 часов и дальше, пока не поступят другие указания. Излучение снаружи всё ещё может быть опасным.",
+                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire, a gas leak, building collapse or a life-threatening injury or illness. German guidance recommends staying in a building for the first 24 to 48 hours, and then until you receive other instructions. Radiation outside can still be dangerous.",
+                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Не выходите раньше, если нет непосредственной опасности, например пожара, утечки газа, обрушения здания или угрожающей жизни травмы или болезни. В Германии рекомендуют находиться в здании первые 24–48 часов и дальше, пока не поступят другие указания. Излучение снаружи всё ещё может быть опасным.",
                 sources: [.bfs, .ssk]
             )
         case .later: ShelterGuide(
-                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire or building collapse. Swedish guidance says that shelter can be necessary for several days, depending on how much fallout reached your location. In some areas, radiation can stay harmful for days or weeks.",
-                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Выходите раньше, только если есть непосредственная опасность, например пожар или обрушение здания. В рекомендациях шведского ведомства по радиационной безопасности сказано, что укрываться может понадобиться несколько суток: это зависит от того, сколько радиоактивных осадков выпало там, где вы находитесь. В некоторых районах излучение может оставаться вредным несколько дней или недель.",
+                english: "Stay inside until the authorities tell you that you can leave. Leave earlier only if there is an immediate danger, such as fire, a gas leak, building collapse or a life-threatening injury or illness. The Swedish radiation safety authority says that shelter can be necessary for several days, depending on how much fallout reached your location. In some areas, radiation can stay harmful for days or weeks.",
+                russian: "Оставайтесь в здании, пока власти не сообщат, что можно выйти. Не выходите раньше, если нет непосредственной опасности, например пожара, утечки газа, обрушения здания или угрожающей жизни травмы или болезни. В рекомендациях шведского ведомства по радиационной безопасности сказано, что, возможно, придётся укрываться несколько суток: это зависит от того, сколько радиоактивных осадков выпало там, где вы находитесь. В некоторых районах излучение может оставаться вредным несколько дней или недель.",
                 sources: [.ssm, .ssk, .ready]
             )
         }
@@ -100,19 +107,24 @@ struct ShelterGuide {
 
     static let steps = [
         ShelterGuide(
-            english: "If you are outside or in a vehicle, go into the nearest building immediately. Go instead to a basement, an underground garage, a subway station or a multi-story brick or concrete building only if you can safely reach it within a few minutes of the explosion. Radioactive fallout can arrive a few minutes after the explosion. Cover your nose and mouth until you are inside. If you are already in a building, stay inside unless there is an immediate danger or the authorities tell you to leave.",
-            russian: "Если вы снаружи или в машине, немедленно зайдите в ближайшее здание. Идите вместо этого в подвал, подземную парковку, метро или многоэтажное кирпичное либо бетонное здание, только если до них можно безопасно добраться в первые минуты после взрыва. Радиоактивные осадки могут начать выпадать уже через несколько минут после взрыва. Пока вы снаружи, закрывайте нос и рот. Если вы уже в здании, оставайтесь внутри. Выходите, только если есть непосредственная опасность или если власти велят уйти.",
+            english: "If the shock wave has already passed, start with the next step. If it has not passed, take cover behind anything that can protect you. If you are outside, lie face down. If you are inside, get down on the floor away from windows and doors, under something sturdy if you can. Cover your face and head. After the shock wave passes, go to the next step immediately.",
+            russian: "Если ударная волна уже прошла, начните со следующего шага. Если ещё нет, укройтесь за любым предметом, который может вас защитить. Если вы снаружи, лягте лицом вниз. Если вы в здании, лягте на пол подальше от окон и дверей, по возможности под что-нибудь прочное. Закройте лицо и голову. Когда ударная волна пройдёт, сразу переходите к следующему шагу.",
+            sources: [.ready, .icrp]
+        ),
+        ShelterGuide(
+            english: "If you are outside or in a vehicle, go inside immediately. If you can safely reach a basement, an underground garage, a subway station or a multi-story brick or concrete building within a few minutes of the explosion, go there. If you cannot, go into the nearest building. Radioactive fallout can arrive a few minutes after the explosion. Cover your nose and mouth until you are inside. If you are already in a building, stay inside unless there is an immediate danger or the authorities tell you to leave.",
+            russian: "Если вы снаружи или в машине, немедленно укройтесь в здании. Если в первые минуты после взрыва можно безопасно добраться до подвала, подземной парковки, метро или многоэтажного кирпичного либо бетонного здания, идите туда. Если нельзя, зайдите в ближайшее здание. Радиоактивные осадки могут начать выпадать уже через несколько минут после взрыва. Пока вы снаружи, закрывайте нос и рот. Если вы уже в здании, оставайтесь внутри. Не выходите, если нет непосредственной опасности и власти не велели уйти.",
             sources: [.ready, .cdcInside, .ssk]
         ),
         ShelterGuide(
-            english: "Stay in the basement or in the middle of the building, as far as you can from outer walls, windows and the roof.",
-            russian: "Оставайтесь в подвале или в середине здания, как можно дальше от наружных стен, окон и крыши.",
-            sources: [.cdcInside, .ready]
+            english: "Stay in the basement or in the middle of the building, as far as you can from outer walls, windows and the roof. Give children and pregnant women the most protected places.",
+            russian: "Оставайтесь в подвале или в середине здания, как можно дальше от наружных стен, окон и крыши. Самые защищённые места отдайте детям и беременным.",
+            sources: [.cdcInside, .ready, .icrp]
         ),
         ShelterGuide(
-            english: "Close windows and doors. If possible, turn off fans, air conditioning and forced-air heating that bring in air from outside. Keep pets inside.",
-            russian: "Закройте окна и двери. По возможности выключите вентиляторы, кондиционер и воздушное отопление, если они подают воздух снаружи. Держите домашних животных внутри.",
-            sources: [.ready, .cdcInside]
+            english: "Close windows and doors. If possible, turn off fans, air conditioning and forced-air heating that bring in air from outside. Close a fireplace damper only if the fire is out and the ashes are cold. If the ashes are still warm, keep the damper open, because poisonous gases can collect inside. Do not use a barbecue or a camp stove inside, do not heat rooms with a gas stove or oven, do not use a gas heater in a closed room or where people sleep, and do not run a car engine in a garage. Do not use a fuel generator inside, in a garage, on a balcony or near doors, vents or windows. Keep pets inside.",
+            russian: "Закройте окна и двери. По возможности выключите вентиляторы, кондиционер и воздушное отопление, если они подают воздух снаружи. Закрывайте заслонку камина, только если огонь погас и зола остыла. Если зола ещё тёплая, оставьте заслонку открытой: в помещении могут скопиться ядовитые газы. Не пользуйтесь внутри мангалом и походной горелкой, не обогревайте комнаты газовой плитой или духовкой, не включайте газовый обогреватель в закрытой комнате и там, где спят, и не запускайте двигатель машины в гараже. Не включайте топливный генератор внутри, в гараже, на балконе и рядом с дверями, вентиляцией или окнами. Держите домашних животных внутри.",
+            sources: [.ready, .cdcInside, .epa]
         ),
         ShelterGuide(
             english: "If you were outside, carefully take off your outer layer of clothing, before you enter the building if you can. Take off your shoes at the entrance. Do not shake the clothing and do not delay going inside. Put the clothing and shoes in a plastic bag, close it and keep it away from people and pets. Use soap and water to wash skin and hair that were uncovered. If you cannot wash, wipe them with a clean wet cloth, not with household cleaning wipes. Do not touch your eyes, nose or mouth. Put on clean clothing if you can.",
@@ -130,14 +142,19 @@ struct ShelterGuide {
             sources: [.cdcInside, .ssk, .bfs]
         ),
         ShelterGuide(
-            english: "Do not leave shelter unless there is an immediate danger, such as fire, a gas leak, building collapse or a serious injury, or the authorities tell you that you can or must leave. If you must go outside, cover your nose and mouth with an FFP2 or FFP3 mask if you have one, or with a cloth. If the building is in danger, go straight into the nearest building that is not in danger. If the authorities tell you to leave, follow their instructions.",
-            russian: "Оставайтесь в укрытии. Выходите, только если есть непосредственная опасность (например, пожар, утечка газа, обрушение здания или серьёзная травма) или если власти сообщат, что можно или нужно уйти. Если выйти необходимо, закройте нос и рот маской FFP2 или FFP3, если она есть, или тканью. Если опасность угрожает зданию, сразу идите в ближайшее здание, которому она не угрожает. Если уйти велят власти, следуйте их указаниям.",
-            sources: [.ready, .cdcInside, .fema, .bfs, .ssk]
+            english: "Do not leave shelter unless there is an immediate danger, such as fire, a gas leak, building collapse or a life-threatening injury or illness, or the authorities tell you that you can or must leave. If you must go outside, cover your nose and mouth with an FFP2 or FFP3 mask if you have one, or with a cloth. Stay outside for as short a time as possible. When you come back, take off your shoes and outer clothing and wash uncovered skin. If the building is in danger, go straight into the nearest building that is not in danger. If the authorities tell you to leave, follow their instructions.",
+            russian: "Не выходите из укрытия, если нет непосредственной опасности (например, пожара, утечки газа, обрушения здания, угрожающей жизни травмы или болезни) и власти не сообщили, что можно или нужно уйти. Если выйти необходимо, закройте нос и рот маской FFP2 или FFP3, если она есть, или тканью. Проводите снаружи как можно меньше времени. Когда вернётесь, снимите обувь и верхнюю одежду и вымойте открытую кожу. Если опасность угрожает зданию, сразу идите в ближайшее безопасное здание. Если уйти велят власти, следуйте их указаниям.",
+            sources: [.ready, .cdcInside, .fema, .icrp, .bfs, .ssk]
         ),
         ShelterGuide(
-            english: "Listen to official broadcasts. If other communication fails, use a battery-powered or hand-crank radio. Radiation decreases with time, but this app cannot show whether it is safe to go outside at your location.",
-            russian: "Слушайте официальные сообщения. Если другая связь не работает, используйте радио на батарейках или с ручной подзарядкой. Излучение со временем слабеет, но приложение не может показать, безопасно ли выходить там, где вы находитесь.",
-            sources: [.ready, .bfs, .ssm]
+            english: "Call the emergency number for medical help only if a person's life is in danger. Help can take longer than usual. Do not go to a hospital unless a person's life is in danger. Give first aid for other injuries in the shelter.",
+            russian: "За медицинской помощью звоните в экстренную службу, только если жизнь человека в опасности. Помощь может прийти позже, чем обычно. Не отправляйтесь в больницу, если жизни ничего не угрожает. При других травмах оказывайте первую помощь в укрытии.",
+            sources: [.icrp]
+        ),
+        ShelterGuide(
+            english: "Listen to official broadcasts. If other communication fails, use a battery-powered or hand-crank radio. If you receive no instructions, stay inside unless life is in danger. You may have to shelter for several days. Radiation decreases with time, but this app cannot show whether it is safe to go outside at your location.",
+            russian: "Слушайте официальные сообщения. Если другая связь не работает, используйте радио на батарейках или с ручной подзарядкой. Если никаких указаний нет, оставайтесь внутри и не выходите, если нет угрозы жизни. Возможно, укрываться придётся несколько дней. Излучение со временем слабеет, но приложение не может показать, безопасно ли выходить там, где вы находитесь.",
+            sources: [.ready, .icrp, .bfs, .ssm]
         ),
     ]
 }

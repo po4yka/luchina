@@ -68,6 +68,7 @@ final class AccessTests: XCTestCase {
         open(timer, in: app)
         XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
         app.buttons["guide.next"].tap()
+        attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 4))
             XCUIDevice.shared.press(.home)
@@ -76,7 +77,9 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 8))
         }
         app.buttons["Previous step"].tap()
-        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        // The text of the first step can fill the screen above the timer.
+        XCTAssertTrue(reveal(app.buttons["Stop the timer"], in: app).exists)
+        attach(app, "Burns-timer")
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
         // A closed guide does not come back.

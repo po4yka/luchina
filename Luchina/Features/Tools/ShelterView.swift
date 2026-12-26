@@ -179,7 +179,7 @@ struct ShelterView: View {
         Section {
             ForEach(ShelterSource.allCases, id: \.self) { source in
                 if let url = source.url {
-                    Link("\(source.name) · \(app.regionName(source.country)) · \(source.date)", destination: url)
+                    Link([source.name, app.regionName(source.country), source.date].compactMap(\.self).joined(separator: " · "), destination: url)
                         .frame(minHeight: 44)
                 }
             }

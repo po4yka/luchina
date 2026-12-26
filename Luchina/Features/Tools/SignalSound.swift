@@ -54,6 +54,13 @@ final class SignalSound {
         AVAudioSession.sharedInstance().currentRoute.outputs.contains { $0.portType != .builtInSpeaker }
     }
 
+    /// A trapped person can be unable to remove headphones. The second check stays, because a loud sound in headphones can damage hearing.
+    static func requireSpeaker(isExternal: () -> Bool, select: () throws -> Void) throws {
+        guard isExternal() else { return }
+        do { try select() } catch { throw Problem.externalOutput }
+        if isExternal() { throw Problem.externalOutput }
+    }
+
     static func playOnSpeaker(_ sound: Data, audible: Bool) throws -> Playback {
         #if DEBUG && targetEnvironment(simulator)
         // A UI test uses this argument, because the simulator plays through the Mac.
@@ -69,7 +76,11 @@ final class SignalSound {
             // This category plays in silent mode.
             try session.setCategory(.playback)
             try session.setActive(true)
-            if usesExternalOutput { throw Problem.externalOutput }
+            try requireSpeaker(isExternal: { usesExternalOutput }, select: {
+                // Only this category can select the speaker while headphones are connected. The app never records.
+                try session.setCategory(.playAndRecord, options: .defaultToSpeaker)
+                try session.overrideOutputAudioPort(.speaker)
+            })
             let player = try AVAudioPlayer(data: sound)
             player.numberOfLoops = -1
             player.volume = audible ? 1 : 0
@@ -160,7 +171,7 @@ struct SoundProblem: View {
         switch problem {
         case .failed: app.text("Could not play the sound. Try again.", table: "Whistle")
         case .interrupted: app.text("Another app or a call interrupted the sound. Start it again.", table: "Whistle")
-        case .externalOutput: app.text("Disconnect headphones and other audio devices. The signal uses only the iPhone speaker.", table: "Whistle")
+        case .externalOutput: app.text("The iPhone speaker is not available. Unplug the headphones or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
         }
     }
 }

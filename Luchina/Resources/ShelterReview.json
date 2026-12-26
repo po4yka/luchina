@@ -1,5 +1,5 @@
 {
-  "content": "72b7599d1cb71ef1dbedaf9d96fbd84dfabd02c919ae4a125f867af44cf627de",
+  "content": "e4c86a0a1716017afeddd8b49e1cc7adf0785becccd302150e44a316f6daf5c3",
   "checked": "2026-12-26",
   "reviews": [
     {
@@ -29,8 +29,29 @@
       "date": "2026-12-26",
       "findings": "Fourth draft: 2 major and 18 minor. Both major findings and the supported minor findings were resolved. This changed the text, so no review covers the current content.",
       "content": null
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-26",
+      "findings": "Fifth draft, with a shock wave step, medical help, no instructions and a fireplace damper: 2 high, 7 medium and 12 low. The high findings were a Russian sentence that started with a command to go out, and no warning about barbecues and gas heating in closed rooms. Both were resolved from the sources. This changed the text.",
+      "content": null
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-26",
+      "findings": "Four checks of later drafts: no high findings. The warnings about generators, gas heaters and drinks were made more exact. This changed the text.",
+      "content": null
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-26",
+      "findings": "Current text: no high, 2 medium and 8 low. Medium: the card says not to go outside for water, but ICRP permits it to sustain life. This is open for the owner. Medium: the clothing step comes after the steps inside the building. No change, because the source puts going inside first and the step already says to undress before entering if possible. The low findings are omissions or wording and do not change the action.",
+      "content": "e4c86a0a1716017afeddd8b49e1cc7adf0785becccd302150e44a316f6daf5c3"
     }
   ],
-  "open": "Reviews of the current content by models from two vendors. The second vendor's service reached its usage limit on 2026-12-26.",
+  "open": "A review of the current content by a model from a second vendor. The second vendor's service reached its usage limit on 2026-12-26. The owner also decides if the card must permit a short trip outside for water that sustains life. ICRP permits it, and the card does not.",
   "ownerApproved": null
 }
