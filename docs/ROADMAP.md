@@ -155,6 +155,8 @@ P0. Allow 3–4 weeks. Check path state, possible sign-in pages, DNS, TLS and se
 
 Measure charge history, remaining time with uncertainty, external batteries and a daily budget. Suppress optional work, AI and frequent location updates in low power mode. Exchange in agreed windows. Verify heat and consumption on hardware.
 
+Status on 27 December 2026: the code is complete and passes the simulator checks. Open: heat and consumption on a physical iPhone, the sites from inside each country, and a real network with a sign-in page. See [Connectivity and energy](CONNECTIVITY.md).
+
 ## 0.8 — Emergency guides
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
