@@ -35,17 +35,17 @@ import Testing
             #expect(app.resources.contacts.isEmpty)
             #expect(Guide.catalog(app).count == GuideLibrary.bundled.guides.count)
             #expect(Guide.matching("112", in: app).isEmpty)
-            #expect(app.resources.firstHost == "www.wikipedia.org")
+            #expect(app.resources.probeHosts == ["www.wikipedia.org", "www.apple.com"])
         }
         let georgia = AppLocale(language: language, region: "GE")
         #expect(georgia.resources.contacts.first?.number == "112")
-        #expect(georgia.resources.firstHost == "www.tsu.ge")
+        #expect(georgia.resources.probeHosts.first == "www.tsu.ge")
         #expect(Guide.catalog(georgia).first?.sources.first?.url.host == "112.gov.ge")
         #expect(Guide.catalog(georgia).first?.steps.first?.text.contains(georgia.guides.language == .english ? "Georgia" : "Грузии") == true)
         let russia = AppLocale(language: language, region: "RU")
         #expect(Guide.catalog(russia).first?.steps.first?.text.contains(russia.guides.language == .english ? "Russia" : "России") == true)
         #expect(russia.resources.contacts.first?.number == "112")
-        #expect(russia.resources.firstHost == "www.msu.ru")
+        #expect(russia.resources.probeHosts.first == "www.msu.ru")
     }
 }
 
