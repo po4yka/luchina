@@ -1,5 +1,7 @@
+import CryptoKit
 import Foundation
 @testable import Luchina
+import SwiftData
 import Testing
 
 private let app = AppLocale(language: .english, region: "GE")
@@ -18,13 +20,13 @@ private let day = 86400.0
     #expect(open == [.readiness, .updates, .battery, .downloads, .channels, .guides])
 }
 
-@Test func `only two failed sites give a suggestion and more serious modes get none`() {
-    #expect(Mode.normal.suggestsOffline(local: false, foreign: false))
-    #expect(Mode.preparing.suggestsOffline(local: false, foreign: false))
-    for (local, foreign) in [(nil, nil), (true, false), (false, true), (false, nil), (nil, false), (true, true)] as [(Bool?, Bool?)] {
-        #expect(!Mode.normal.suggestsOffline(local: local, foreign: foreign))
+@Test func `only a check without an answer gives a suggestion and more serious modes get none`() {
+    for result in [Connectivity.noPath, .noneRespond, .namesFail] {
+        #expect(Mode.normal.suggestsOffline(result) && Mode.preparing.suggestsOffline(result))
+        for mode in [Mode.offline, .blackout, .evacuating] { #expect(!mode.suggestsOffline(result)) }
     }
-    for mode in [Mode.offline, .blackout, .evacuating] { #expect(!mode.suggestsOffline(local: false, foreign: false)) }
+    #expect(!Mode.normal.suggestsOffline(nil))
+    #expect(!Mode.normal.suggestsOffline(diagnose(path: .available, signIn: .expected, sites: [.responded, .responded])))
 }
 
 @Test func `the saved mode has a stable name`() {
@@ -117,9 +119,10 @@ private func manifest(files: [String]) throws -> PackageManifest {
 
 @MainActor @Test func `missing functions are named`() {
     let value = line(.unavailable, ReadinessFacts(hiddenGuides: 3, missing: ["Compass"]))
-    #expect(value.state == .info && value.detail == "Compass\nGuides without a complete review — 3")
+    #expect(value.state == .info && value.detail == "Compass\nGuides not shown (withdrawn or without a complete review) — 3")
     #expect(line(.unavailable, ReadinessFacts()).state == .good)
     #expect(line(.maps, ReadinessFacts()).state == .info)
+    #expect(line(.rehearsal, ReadinessFacts(plan: Household(), rehearsal: .now - 2000 * day)).state == .attention)
     #expect(line(.maps, ReadinessFacts(canDownload: true)).state == .attention)
 }
 
@@ -146,19 +149,57 @@ private func manifest(files: [String]) throws -> PackageManifest {
     #expect(!RehearsalStep.canFinish(all.subtracting(["plan"]), hasMap: false, offline: true))
 }
 
-@Test func `a call list has only other people with a usable number`() {
+@Test func `a call list has only other people with a phone number`() {
     var plan = Household()
     plan.members[0].phone = "+995 555 000 000"
-    plan.contacts = [TrustedContact(name: "Sample", phone: "+995 (555) 00-00-01"), TrustedContact(name: "No number"), TrustedContact(phone: "ext;*#")]
+    plan.contacts = [TrustedContact(name: "Sample", phone: "+995 (555) 00-00-01"), TrustedContact(name: "No number"), TrustedContact(name: "Unclear", phone: "ext;*#")]
     let targets = plan.callable(app)
-    #expect(targets.map(\.name) == ["Sample"])
-    #expect(targets.first?.url?.absoluteString == "tel:+995555000001")
-    func link(_ phone: String) -> String? { CallTarget(id: UUID(), name: "", phone: phone).url?.absoluteString }
-    // An extension and a second number are not a part of the first number.
-    #expect(link("0322 000 001,15") == "tel:0322000001")
-    #expect(link("0322 000 001 ext. 15") == "tel:0322000001")
-    #expect(link("+995 555 000 001 +995 555 000 002") == "tel:+995555000001")
-    #expect(link("0322000001 0322000002") == nil)
+    #expect(targets.map(\.name) == ["Sample", "Unclear"])
+    #expect(targets.map { $0.url?.absoluteString } == ["tel:+995555000001", nil])
+}
+
+@Test(arguments: [
+    ("+995 555 000 001", "+995555000001"), ("0322 000 001", "0322000001"), ("8 (495) 000-00-01", "84950000001"), ("00 995 555 000 001", "00995555000001"),
+    ("\u{202A}+995\u{A0}555\u{A0}000\u{A0}001\u{202C}", "+995555000001"), ("\u{200E}+995 555 000 001", "+995555000001"),
+    ("0322 000 001,15", "0322000001"), ("0322 000 001 ext. 15", "0322000001"), ("0322 000 001 доб. 15", "0322000001"), ("0322000001; 0322000002", "0322000001"),
+])
+func `a clear number gives a call link`(text: String, number: String) {
+    #expect(CallTarget(id: UUID(), name: "", phone: text).url?.absoluteString == "tel:" + number)
+}
+
+/// Each of these texts gave a link to a different number or can mean two numbers.
+@Test(arguments: [
+    "1-800-FLOWERS", "555 1234 / 555 5678", "030/1234567", "555 1234 or 555 5678", "555 1234\n555 5678", "555 1234 555 5678", "0322000001 0322000002",
+    "+995 555 000 001 +995 555 000 002", "+44 (0)20 7946 0018", "*100#", "#31#0322000001", "0322000001*2", "030, 1234567", "+", "12", "٠٣٢٢٠٠٠٠٠١", "+0322000001",
+])
+func `a number that is not clear gives no call link`(text: String) {
+    #expect(CallTarget(id: UUID(), name: "", phone: text).url == nil)
+}
+
+@MainActor @Test func `a lock waits until the urgent guides close`() async throws {
+    let session = Session()
+    session.hide()
+    session.urgent = true
+    session.leaveGuide()
+    #expect(session.hidden)
+    session.urgent = false
+    #expect(!session.hidden)
+    // A lock in the background does not wait.
+    session.hide()
+    session.urgent = true
+    session.lock()
+    #expect(!session.hidden && !session.urgent)
+}
+
+@MainActor @Test func `an unlock has no effect after the urgent guides open`() async throws {
+    let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none))
+    let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+    let session = Session()
+    await session.unlock(app) { _ in session.urgent = true; return vault }
+    #expect(session.household == nil && !session.opening)
+    session.urgent = false
+    await session.unlock(app) { _ in vault }
+    #expect(session.household != nil)
 }
 
 @MainActor @Test func `the tour has only functions of this build`() {

@@ -198,8 +198,7 @@ struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
     @Environment(\.verticalSizeClass) private var verticalSize
-    // Setup has no session.
-    @Environment(Session.self) private var session: Session?
+    @Environment(Session.self) private var session
     @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
@@ -248,13 +247,13 @@ struct GuideView: View {
             AccessibilityNotification.Announcement(app.text("This guide was withdrawn", table: "Packages")).post()
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
-        .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
-        .onChange(of: place, initial: true) { session?.guide = place }
+        .onChange(of: rhythm.started) { if rhythm.started != nil { session.hide() } }
+        .onChange(of: place, initial: true) { session.guide = place }
         .onDisappear {
             speaker.stopSpeaking(at: .immediate)
             rhythm.stop()
-            session?.guide = nil
-            if session?.hidden == true { session?.lock() }
+            session.guide = nil
+            session.leaveGuide()
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
     }

@@ -71,6 +71,7 @@ struct RecoveryView: View {
             }
         }
         .navigationTitle(app.text("Backup and restore"))
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .fileExporter(isPresented: $exporting, document: backup.map { BackupDocument(data: $0.file) },
                       contentType: .data, defaultFilename: "Luchina.luchina")
         { result in

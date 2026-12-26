@@ -532,6 +532,65 @@
         }
       }
     },
+    "Calls": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calls"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Звонки"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anrufe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appels"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llamadas"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chiamate"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Połączenia"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дзвінки"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ზარები"
+          }
+        }
+      }
+    },
     "Change the mode to No internet": {
       "extractionState": "manual",
       "localizations": {
@@ -587,65 +646,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "„ინტერნეტის გარეშე“ რეჟიმის ჩართვა"
-          }
-        }
-      }
-    },
-    "Charging": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Charging"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Заряжается"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lädt"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En charge"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cargando"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In carica"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ładowanie"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Заряджається"
-          }
-        },
-        "ka": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "იტენება"
           }
         }
       }
@@ -1889,61 +1889,120 @@
         }
       }
     },
-    "Guides without a complete review — %lld": {
+    "Guides not shown (withdrawn or without a complete review) — %lld": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guides without a complete review — %lld"
+            "value": "Guides not shown (withdrawn or without a complete review) — %lld"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Инструкции без полной проверки — %lld"
+            "value": "Скрытые инструкции (отозваны или без полной проверки) — %lld"
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Anleitungen ohne vollständige Prüfung — %lld"
+            "value": "Ausgeblendete Anleitungen (zurückgezogen oder ohne vollständige Prüfung) — %lld"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guides sans vérification complète — %lld"
+            "value": "Guides masqués (retirés ou sans vérification complète) — %lld"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guías sin revisión completa — %lld"
+            "value": "Guías ocultas (retiradas o sin revisión completa) — %lld"
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Guide senza revisione completa — %lld"
+            "value": "Guide nascoste (ritirate o senza revisione completa) — %lld"
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Poradniki bez pełnej weryfikacji — %lld"
+            "value": "Ukryte poradniki (wycofane lub bez pełnej weryfikacji) — %lld"
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Інструкції без повної перевірки — %lld"
+            "value": "Приховані інструкції (відкликані або без повної перевірки) — %lld"
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ინსტრუქციები სრული შემოწმების გარეშე — %lld"
+            "value": "დამალული ინსტრუქციები (გაუქმებული ან სრული შემოწმების გარეშე) — %lld"
+          }
+        }
+      }
+    },
+    "No call button, because the number is not clear. Check it in the plan.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No call button, because the number is not clear. Check it in the plan."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нет кнопки вызова, потому что номер непонятен. Проверьте его в плане."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Anruftaste, weil die Nummer nicht eindeutig ist. Prüfe sie im Plan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas de bouton d’appel, car le numéro n’est pas clair. Vérifiez-le dans le plan."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay botón de llamada porque el número no está claro. Compruébalo en el plan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nessun pulsante di chiamata perché il numero non è chiaro. Controllalo nel piano."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brak przycisku połączenia, bo numer jest niejasny. Sprawdź go w planie."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Немає кнопки виклику, бо номер незрозумілий. Перевірте його в плані."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ზარის ღილაკი არ არის, რადგან ნომერი გაურკვეველია. შეამოწმეთ ის გეგმაში."
           }
         }
       }
@@ -2597,65 +2656,6 @@
         }
       }
     },
-    "Neither site responded": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neither site responded"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ни один сайт не ответил"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Keine der beiden Websites hat geantwortet"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun des deux sites n’a répondu"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ningún sitio respondió"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessuno dei due siti ha risposto"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Żadna z witryn nie odpowiedziała"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Жоден сайт не відповів"
-          }
-        },
-        "ka": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "არცერთმა საიტმა არ უპასუხა"
-          }
-        }
-      }
-    },
     "Next 24 hours": {
       "extractionState": "manual",
       "localizations": {
@@ -2947,65 +2947,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ახლა მიუწვდომელია"
-          }
-        }
-      }
-    },
-    "Not charging": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Not charging"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не заряжается"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lädt nicht"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas en charge"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se está cargando"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non in carica"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nie ładuje się"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не заряджається"
-          }
-        },
-        "ka": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "არ იტენება"
           }
         }
       }
@@ -4245,6 +4186,124 @@
           "stringUnit": {
             "state": "translated",
             "value": "მზადყოფნის შემოწმება"
+          }
+        }
+      }
+    },
+    "Readiness": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Readiness"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовность"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereitschaft"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préparation"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparación"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preparazione"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowość"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готовність"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მზადყოფნა"
+          }
+        }
+      }
+    },
+    "Rehearsal": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rehearsal"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Репетиция"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Probe"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exercice"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ensayo"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prova"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Próba"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Репетиція"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "რეპეტიცია"
           }
         }
       }

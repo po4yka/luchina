@@ -86,7 +86,9 @@ struct ReadinessLine: Identifiable, Equatable {
         guard let plan else { return locked(app) }
         let known = plan.report(at: date).known.count
         let old = plan.attentionCount(at: date, app: app)
+        let oldest = plan.stocks.values.map(\.updated).min()
         let detail = app.text("\(known) of \(Category.allCases.count) complete")
+            + (oldest.map { " · " + app.text("Updated \($0.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "")
         if old > 0 { return (detail + " · " + app.text("Needs attention") + " · " + String(old), .attention) }
         return (detail, known == Category.allCases.count ? .good : .attention)
     }
@@ -147,12 +149,12 @@ struct ReadinessLine: Identifiable, Equatable {
 
     private func rehearsal(_ app: AppLocale, _ date: Date) -> Value {
         guard let rehearsal, rehearsal <= date else { return (app.text("No completed rehearsal", table: "Experience"), .info) }
-        return (app.text("Completed \(app.timestamp(rehearsal))", table: "Experience"), .good)
+        return (app.text("Completed \(app.timestamp(rehearsal))", table: "Experience"), plan.map { isOld(rehearsal, date, $0) } == true ? .attention : .good)
     }
 
     private func unavailable(_ app: AppLocale) -> Value {
         var items = missing
-        if hiddenGuides > 0 { items.append(app.text("Guides without a complete review — \(hiddenGuides)", table: "Experience")) }
+        if hiddenGuides > 0 { items.append(app.text("Guides not shown (withdrawn or without a complete review) — \(hiddenGuides)", table: "Experience")) }
         return items.isEmpty ? (app.text("All functions are available", table: "Experience"), .good) : (items.joined(separator: "\n"), .info)
     }
 }
@@ -225,7 +227,7 @@ struct ReadinessView: View {
             }
         }
         .task { voices = await ReadinessFacts.installedVoices() }
-        .navigationTitle(app.text("Readiness check", table: "Experience"))
+        .navigationTitle(app.text("Readiness", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
@@ -237,10 +239,10 @@ struct ReadinessView: View {
             .accessibilityValue(line.state.title(app) + ". " + line.detail)
         Group {
             switch line.id {
-            case .supplies: NavigationLink { PlanGate(addsUrgent: true) { _ in ReviewView() } } label: { label }
+            case .supplies: NavigationLink { PlanGate { _ in ReviewView() } } label: { label }
             case .phraseVoices where !Phrasebook.bundled.available.isEmpty: NavigationLink { PhrasebookView() } label: { label }
             case .maps, .storage: NavigationLink { PackagesView() } label: { label }
-            case .backup: NavigationLink { PlanGate(addsUrgent: true) { _ in RecoveryView() } } label: { label }
+            case .backup: NavigationLink { PlanGate { _ in RecoveryView() } } label: { label }
             case .exchange: NavigationLink { PlanGate { _ in ExchangeView() } } label: { label }
             case .rehearsal: NavigationLink { RehearsalView() } label: { label }
             case .guideVoice, .phraseVoices, .unavailable: label

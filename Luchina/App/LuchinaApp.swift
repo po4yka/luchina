@@ -214,6 +214,7 @@ private struct MainTabs: View {
         .environment(network)
         .environment(nearby)
         .overlay { if phase != .active { PrivacyCover() } }
+        .modifier(SceneCover())
         .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
             if next == .background {
@@ -268,6 +269,29 @@ private struct MainTabs: View {
         generation += 1
         now.destination = nil
         tab = .now
+    }
+}
+
+/// Dialogs, menus and system sheets are above each SwiftUI overlay. A separate window covers them and closes nothing, so typed text stays.
+private struct SceneCover: ViewModifier {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    @State private var window: UIWindow?
+
+    func body(content: Content) -> some View {
+        content.onChange(of: phase) { _, next in
+            guard next != .active else {
+                window?.isHidden = true
+                window = nil
+                return
+            }
+            guard window == nil, let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+            let cover = UIWindow(windowScene: scene)
+            cover.windowLevel = .alert + 1
+            cover.rootViewController = UIHostingController(rootView: PrivacyCover().environment(\.appLocale, app))
+            cover.isHidden = false
+            window = cover
+        }
     }
 }
 

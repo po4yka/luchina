@@ -1,4 +1,3 @@
-import Combine
 import SwiftUI
 
 enum Mode: String, Hashable, CaseIterable {
@@ -90,17 +89,10 @@ struct NowView: View {
     @State private var status: StatusKind?
     @State private var saved: UUID?
     @State private var sending: CheckIn?
-    @State private var battery = BatteryState.current
 
     var body: some View {
         // A timeline inside the list is one row for all its content, so it must be around the list.
         TimelineView(.everyMinute) { tick in list(at: tick.date) }
-        .onAppear {
-            UIDevice.current.isBatteryMonitoringEnabled = true
-            battery = .current
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)
-            .merge(with: NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)).receive(on: RunLoop.main)) { _ in battery = .current }
         .onChange(of: mode) { now.declinedAction = nil }
         .navigationDestination(item: $now.destination) { place in
             switch place {
@@ -110,7 +102,6 @@ struct NowView: View {
             case .preparation: PreparationView()
             }
         }
-        .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
         .sheet(item: $status, onDismiss: {
             // With a trusted iPhone, the next step after saving is to select the recipient.
             defer { saved = nil }
@@ -164,7 +155,7 @@ struct NowView: View {
                 tab = .map
             } else { now.destination = .shortcut(item) }
         }
-        ModeSection(tab: $tab, mode: mode, map: map, battery: battery, date: date)
+        ModeSection(tab: $tab, mode: mode, map: map, date: date)
         if mode == .normal { invitation }
         if let plan = session.household, mode == .normal {
             let report = plan.report(at: date)
@@ -192,9 +183,7 @@ struct NowView: View {
                 overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
             }
             overviewButton(.family, detail: familySummary, color: .purple)
-            if !mode.priorities.contains(.battery), let text = battery.text(app) {
-                DetailLabel(title: app.text("iPhone battery"), detail: text, symbol: battery.symbol, color: battery.isLow ? .red : .green)
-            }
+            if !mode.priorities.contains(.battery) { BatteryBudgetCard() }
             Button(app.text("Simple view", table: "Experience"), systemImage: "rectangle.compress.vertical") { simple = true }
                 .accessibilityIdentifier("now.simple")
         }
@@ -217,9 +206,9 @@ struct NowView: View {
 
     /// Only the user changes the mode. The check gives the evidence.
     @ViewBuilder private var suggestion: some View {
-        if let date = network.checkedAt, now.declinedCheck != date, mode.suggestsOffline(local: network.local, foreign: network.foreign) {
+        if let date = network.checkedAt, now.declinedCheck != date, mode.suggestsOffline(network.report?.conclusion) {
             Section {
-                DetailLabel(title: app.text("Neither site responded", table: "Experience"), detail: app.timestamp(date) + " · " + app.text("The cause is not known.", table: "Experience"),
+                DetailLabel(title: network.summary(app), detail: app.timestamp(date) + " · " + app.text("The cause is not known.", table: "Experience"),
                             symbol: "wifi.slash", color: .orange)
                 Button(app.text("Change the mode to No internet", table: "Experience")) { mode = .offline }.accessibilityIdentifier("suggestion.accept")
                 Button(app.text("Not now", table: "Experience")) { now.declinedCheck = date }.accessibilityIdentifier("suggestion.decline")

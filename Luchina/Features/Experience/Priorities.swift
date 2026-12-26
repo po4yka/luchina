@@ -65,10 +65,11 @@ extension Mode {
         }
     }
 
-    /// Both sites gave no response to a check that the user started. This is only a suggestion: the user changes the mode.
+    /// The result of a check that the user started. This is only a suggestion: the user changes the mode.
     /// An outage or an evacuation is more important than the network.
-    func suggestsOffline(local: Bool?, foreign: Bool?) -> Bool {
-        (self == .normal || self == .preparing) && local == false && foreign == false
+    func suggestsOffline(_ conclusion: Connectivity?) -> Bool {
+        guard self == .normal || self == .preparing, let conclusion else { return false }
+        return [.noPath, .noneRespond, .namesFail].contains(conclusion)
     }
 }
 
@@ -90,15 +91,11 @@ final class NowState {
 /// A private screen that opens from a public one. After a lock it asks to unlock and shows no old content.
 struct PlanGate<Content: View>: View {
     @Environment(Session.self) private var session
-    /// Some screens of the plan have no urgent button of their own.
-    var addsUrgent = false
     @ViewBuilder let content: (Household) -> Content
 
     var body: some View {
         if let plan = session.household {
-            if addsUrgent {
-                content(plan).toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-            } else { content(plan) }
+            content(plan)
         } else {
             UnlockView(tab: .family).toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         }
@@ -131,7 +128,6 @@ struct ModeSection: View {
     @Binding var tab: SectionTab
     let mode: Mode
     let map: MapModel
-    let battery: BatteryState
     let date: Date
     private var store: PackageStore { .shared }
 
@@ -160,7 +156,7 @@ struct ModeSection: View {
                 link(item, updates, "arrow.down.circle") { PackagesView() }
             }
         case .battery:
-            if let text = battery.text(app) { DetailLabel(title: item.title(app), detail: text, symbol: battery.symbol, color: battery.isLow ? .red : .green) }
+            BatteryBudgetCard()
         case .downloads:
             link(item, store.transfers.isEmpty ? app.text("Installed — \(store.installed.count)", table: "Experience")
                 : app.text("Not complete — \(store.transfers.count)", table: "Experience"), "arrow.down.circle") { PackagesView() }
@@ -181,7 +177,7 @@ struct ModeSection: View {
         case .expiring:
             let count = plan.attentionCount(at: date, app: app)
             link(item, count == 0 ? app.text("No items") : app.text("Needs attention") + " · " + String(count), count == 0 ? "checkmark.circle" : "exclamationmark.triangle") {
-                PlanGate(addsUrgent: true) { _ in ReviewView() }
+                PlanGate { _ in ReviewView() }
             }
         case .updates:
             ForEach(plan.openOffers) { offer in
@@ -219,15 +215,15 @@ struct ModeSection: View {
             let point = plan.firstPoint
             link(item, point.map { [$0.name, $0.kind?.title(app)].compactMap(\.self).joined(separator: " · ") } ?? app.text("Set a meeting point"), "flag.fill") { PointsScreen() }
         case .medicines:
-            if plan.medicines.contains(where: \.hasStock) {
-                NavigationLink { PlanGate(addsUrgent: true) { _ in MedicineCabinet(outage: true) } } label: { Label(item.title(app), systemImage: "pills") }
-                    .accessibilityIdentifier("cabinet.outage")
-            }
+            let count = plan.medicines.count(where: \.hasStock)
+            NavigationLink { PlanGate { _ in MedicineCabinet(outage: true) } } label: {
+                DetailLabel(title: item.title(app), detail: count == 0 ? app.text("No items") : String(count), symbol: "pills")
+            }.accessibilityIdentifier("cabinet.outage")
         case .route: route(item, plan)
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
         case .things:
-            link(item, app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), "backpack") { PlanGate(addsUrgent: true) { _ in BatchList() } }
+            link(item, app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), "backpack") { PlanGate { _ in BatchList() } }
         case .readiness, .battery, .downloads, .channels, .guides: EmptyView()
         }
     }
@@ -291,37 +287,5 @@ extension Household {
     func attentionCount(at date: Date, app: AppLocale) -> Int {
         reviewCategories(at: date).count + inventory.batches.count { $0.attention(at: date, interval: inventory.reviewDays, app: app) != nil }
             + medicines.count { !$0.warnings(at: date, app: app).isEmpty } + (documents ?? []).count { $0.needsRenewal(at: date) }
-    }
-}
-
-struct BatteryState: Equatable {
-    /// Below zero if iOS does not give the level, for example in the simulator.
-    var level: Float = -1
-    var state = UIDevice.BatteryState.unknown
-
-    var isLow: Bool { level >= 0 && level < 0.2 && state != .charging }
-
-    @MainActor static var current: Self { Self(level: UIDevice.current.batteryLevel, state: UIDevice.current.batteryState) }
-
-    func text(_ app: AppLocale) -> String? {
-        guard level >= 0 else { return nil }
-        let value = Double(level).formatted(.percent.precision(.fractionLength(0)).locale(app.locale))
-        return switch state {
-        case .charging: value + " · " + app.text("Charging", table: "Experience")
-        case .full: value
-        case .unplugged: value + " · " + app.text("Not charging", table: "Experience")
-        default: value
-        }
-    }
-
-    var symbol: String {
-        if state == .charging { return "battery.100percent.bolt" }
-        return switch level {
-        case ..<0.15: "battery.0percent"
-        case ..<0.4: "battery.25percent"
-        case ..<0.65: "battery.50percent"
-        case ..<0.9: "battery.75percent"
-        default: "battery.100percent"
-        }
     }
 }

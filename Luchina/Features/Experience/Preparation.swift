@@ -220,7 +220,7 @@ struct RehearsalView: View {
         }
         // This reads the state of the connection. It sends nothing.
         .task { for await path in NWPathMonitor() { offline = path.status != .satisfied } }
-        .navigationTitle(app.text("Offline rehearsal", table: "Experience"))
+        .navigationTitle(app.text("Rehearsal", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }

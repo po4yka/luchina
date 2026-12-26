@@ -18,12 +18,12 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 - The line for package updates shows only if the build can download packages.
 - The app shows a guide only if the guide library has it. A guide without a complete review stays hidden, so a mode can have no guide lines.
 - The route needs a meeting point with coordinates and a saved map. The line opens the route on the Map tab. If the map has no data for routes, the screen gives the reason.
-- The battery line shows the level and the state of the charge. It does not show if iOS does not give the level.
+- The battery line is the [battery budget](CONNECTIVITY.md). It shows one time in each mode and works with a locked plan.
 
 ## Suggestions
 
 - Each mode has one suggested action. "Not now" hides it until the user selects a mode again or starts the app again.
-- The app suggests "No internet" only if the user started a network check and neither site responded. An inconclusive check gives no suggestion. "Not now" hides the suggestion for this check. Power outage and Evacuation get no such suggestion.
+- The app suggests "No internet" only if the user started a network check and iOS reported no usable connection, no site answered, or iOS found no address for the site names. An inconclusive check gives no suggestion. "Not now" hides the suggestion for this check. Power outage and Evacuation get no such suggestion.
 - "Not now" for "Get ready" hides the invitation on Now. The readiness check keeps the link.
 
 ## Quick access
@@ -35,7 +35,7 @@ Now has buttons for light, compass, water, hospital and phrases. Each button als
 | Light | The iPhone has a flash |
 | Compass | The iPhone has a heading sensor |
 | Phrases | The phrasebook has an available language |
-| Water, Hospital | The map that opens has a list of places. If the map is open, its list must contain a place of this kind |
+| Water, Hospital | The map that opens has a list of places. If the map is open, its list must contain a place of this kind. Water that is not for drinking does not count. A map that did not open gives no buttons |
 
 A button for places opens the Map tab with the list, on the map that the user selected last. The list shows the distance from the center of the map, a selected point or a position that the user requested. The app does not start location services from Now.
 
@@ -57,15 +57,15 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 
 | Line | Evidence | Needs attention |
 | --- | --- | --- |
-| Supplies | Categories with an estimate and items for review | A missing category or an item for review |
+| Supplies | Categories with an estimate, the date of the oldest entry and items for review | A missing category or an item for review |
 | Voice for guides | An installed voice for the guide language | No voice |
 | Voices for phrases | Languages with an installed voice | Never, because iOS has no voice for some languages |
 | Saved maps | Name and publication date | No map, if the build can download packages |
 | Free storage | The value from iOS | Less than the remaining budget and a reserve of 200 MB |
 | Backup | The time when this iPhone saved the last file | Older than the review interval, or the agreed plan changed later |
-| Exchange | The last contact with a trusted iPhone | No contact, or older than the review interval |
-| Offline rehearsal | The time of the last rehearsal | Never |
-| Not available now | Tools, SMS, downloads and guides without a complete review | Never |
+| Exchange | The last contact with a trusted iPhone | A trusted iPhone without a contact, or a contact older than the review interval |
+| Offline rehearsal | The time of the last rehearsal | Older than the review interval. No rehearsal is only information |
+| Not available now | Tools, SMS, downloads and guides that are withdrawn or have no complete review | Never |
 
 The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
 
@@ -78,6 +78,12 @@ The app records the date of a backup when iOS confirms the export. It does not k
 The simple view shows the mode, the two status buttons, a call to a trusted person, the meeting point and the urgent guides in large rows. The user turns it on and off on Now.
 
 A status is a local record. The user selects the recipient and confirms each message. A call uses a `tel:` link, and iOS asks before it starts the call. The app calls nobody without the user.
+
+A call link shows only if the phone number is clear. The app accepts a national or an international number, and an extension after it. Letters, two numbers, a network code or "(0)" in an international number give no link. The list then shows the text and tells the user to check it.
+
+## Urgent
+
+Each screen that opens from Now has Urgent. The rhythm for CPR hides the plan. The plan locks after Urgent closes, because a lock removes the private screen below Urgent. An unlock that ends while Urgent is open has no effect. The app also locks the plan when it goes to the background.
 
 ## System functions
 
