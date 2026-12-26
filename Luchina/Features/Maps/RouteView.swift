@@ -1,0 +1,174 @@
+import CoreLocation
+import SwiftUI
+
+/// The end of a route.
+struct Destination: Equatable {
+    /// `nil` for a point that the user selected on the map.
+    let name: String?
+    let coordinate: CLLocationCoordinate2D
+    /// A meeting point is a part of the plan, so the map must forget it after a lock.
+    var isPrivate = false
+
+    static func == (a: Self, b: Self) -> Bool {
+        a.name == b.name && a.isPrivate == b.isPrivate && a.coordinate.latitude == b.coordinate.latitude && a.coordinate.longitude == b.coordinate.longitude
+    }
+}
+
+/// Opens the screen of a route, or tells that the map has no data for routes.
+struct RouteLink: View {
+    @Environment(\.appLocale) private var app
+    let model: MapModel
+    let area: SavedArea
+    let destination: Destination
+    let title: String
+    let close: () -> Void
+
+    var body: some View {
+        if area.routes != nil {
+            NavigationLink { RouteView(model: model, area: area, destination: destination, close: close) } label: {
+                Label(title, systemImage: "arrow.triangle.turn.up.right.diamond.fill")
+            }
+        } else {
+            Text(app.text("This map has no data for routes.", table: "Maps")).foregroundStyle(.secondary).accessibilityIdentifier("route.unavailable")
+        }
+    }
+}
+
+struct RouteView: View {
+    @Environment(\.appLocale) private var app
+    @Bindable var model: MapModel
+    let area: SavedArea
+    let destination: Destination
+    let close: () -> Void
+
+    var body: some View {
+        List {
+            Section {
+                Picker(app.text("Type of route", table: "Maps"), selection: $model.mode) {
+                    Text(app.text("On foot", table: "Maps")).tag(RouteMode.walking)
+                    Text(app.text("By car", table: "Maps")).tag(RouteMode.driving)
+                }
+                .pickerStyle(.segmented)
+                .accessibilityIdentifier("route.mode")
+                result
+            }
+            OriginSection(model: model, isRoute: true)
+            if case let .found(route) = model.route { steps(route) }
+        }
+        .navigationTitle(destination.name ?? app.text("The point that you selected", table: "Maps"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .onAppear { model.go(to: destination) }
+    }
+
+    @ViewBuilder private var result: some View {
+        switch model.route {
+        case .none, .finding:
+            ProgressView(app.text("Finding a route…", table: "Maps"))
+        case let .found(route):
+            VStack(alignment: .leading, spacing: 4) {
+                Text(app.distance(route.meters)).font(.title2.bold())
+                Text(app.text("About \(app.duration(route.seconds)) without stops", table: "Maps")).foregroundStyle(.secondary)
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("route.found")
+            if route.startGap >= 50 { gap(app.text("The start is \(app.distance(route.startGap)) from the nearest road in the data.", table: "Maps")) }
+            if route.endGap >= 50 { gap(app.text("The route ends \(app.distance(route.endGap)) before the place.", table: "Maps")) }
+            DetailLabel(title: app.text("Check the way yourself", table: "Maps"),
+                        detail: app.text("The app does not know about closed roads, damage or danger. Follow the signs and the officials on site.", table: "Maps"),
+                        symbol: "exclamationmark.triangle.fill", color: .orange)
+                .accessibilityIdentifier("route.warning")
+            Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
+                model.showRoute()
+                close()
+            }
+            .accessibilityIdentifier("route.show")
+        case let .failed(error):
+            DetailLabel(title: app.text("No route", table: "Maps"), detail: text(error), symbol: "xmark.circle.fill", color: .orange)
+                .accessibilityIdentifier("route.failed")
+        }
+    }
+
+    private func gap(_ text: String) -> some View { Label(text, systemImage: "figure.walk").accessibilityIdentifier("route.gap") }
+
+    private func text(_ error: RouteError) -> String {
+        switch error {
+        case .outside: app.text("The start or the end is outside this map. Download a larger map, or select another point.", table: "Maps")
+        case .noRoad: app.text("The data has no road or path near the start or the end.", table: "Maps")
+        case .noRoute: app.text("The roads on this map do not connect the two points. A way can exist outside the saved area.", table: "Maps")
+        case .tooFar: app.text("The distance is too long for this type of route.", table: "Maps")
+        case .samePoint: app.text("The start and the end are the same point. Select another start.", table: "Maps")
+        case .failed: app.text("The data for routes cannot be read. Remove this map and download it again.", table: "Maps")
+        }
+    }
+
+    private func steps(_ route: Route) -> some View {
+        Section {
+            ForEach(route.steps) { step in
+                Label {
+                    VStack(alignment: .leading) {
+                        Text(title(step.turn))
+                        if !step.streets.isEmpty { Text(verbatim: step.streets.joined(separator: ", ")).foregroundStyle(.secondary) }
+                    }
+                    if step.meters >= 1 {
+                        Spacer()
+                        Text(app.distance(step.meters)).monospacedDigit().foregroundStyle(.secondary)
+                    }
+                } icon: { Image(systemName: step.turn.symbol) }
+                    .accessibilityElement(children: .combine)
+            }
+        } header: {
+            Text(app.text("Steps", table: "Maps"))
+        } footer: {
+            Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
+        }
+    }
+
+    private func title(_ turn: Route.Turn) -> String {
+        switch turn {
+        case .start: app.text("Start", table: "Maps")
+        case .straight: app.text("Straight ahead", table: "Maps")
+        case .slightRight: app.text("Keep right", table: "Maps")
+        case .right: app.text("Turn right", table: "Maps")
+        case .sharpRight: app.text("Sharp turn to the right", table: "Maps")
+        case .uTurn: app.text("Turn around", table: "Maps")
+        case .sharpLeft: app.text("Sharp turn to the left", table: "Maps")
+        case .left: app.text("Turn left", table: "Maps")
+        case .slightLeft: app.text("Keep left", table: "Maps")
+        case let .roundabout(exit?): app.text("Roundabout, exit \(exit.formatted(.number.locale(app.locale)))", table: "Maps")
+        case .roundabout(nil): app.text("Roundabout", table: "Maps")
+        case .ferry: app.text("Ferry", table: "Maps")
+        case .stairs: app.text("Stairs", table: "Maps")
+        case .end: app.text("End of the route", table: "Maps")
+        }
+    }
+
+}
+
+extension Route.Turn {
+    static let all: [Self] = [.start, .straight, .slightRight, .right, .sharpRight, .uTurn, .sharpLeft, .left, .slightLeft, .roundabout(exit: 2), .ferry, .stairs, .end]
+
+    var symbol: String {
+        switch self {
+        case .start: "circle.fill"
+        case .straight: "arrow.up"
+        case .slightRight: "arrow.up.right"
+        case .right: "arrow.turn.up.right"
+        case .sharpRight: "arrow.down.right"
+        case .uTurn: "arrow.uturn.down"
+        case .sharpLeft: "arrow.down.left"
+        case .left: "arrow.turn.up.left"
+        case .slightLeft: "arrow.up.left"
+        case .roundabout: "arrow.trianglehead.clockwise"
+        case .ferry: "ferry.fill"
+        case .stairs: "figure.stairs"
+        case .end: "flag.checkered"
+        }
+    }
+}
+
+extension AppLocale {
+    func duration(_ seconds: Double) -> String {
+        Duration.seconds(max(60, (seconds / 60).rounded() * 60)).formatted(.units(allowed: [.hours, .minutes], width: .abbreviated).locale(locale))
+    }
+}

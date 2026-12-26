@@ -58,7 +58,7 @@ struct PackageManifest: Codable, Equatable, Sendable {
         text.wholeMatch(of: /[a-z0-9][a-z0-9.\-]{0,63}/) != nil
     }
 
-    private static func isDate(_ text: String) -> Bool {
+    static func isDate(_ text: String) -> Bool {
         text.wholeMatch(of: /[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])/) != nil
     }
 

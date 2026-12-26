@@ -225,9 +225,9 @@ final class Nearby {
         var packets = packets
         connections.append(connection)
         if caller { await sendReceipt(connection) }
-        // The exchange can stop while this waits. A late packet must not hold off Auto-Lock again.
-        while running, let bytes = await packets.next(isolation: #isolation), running {
-            guard let packet = connection.secure.decrypt(bytes: bytes) else { break }
+        while running, let bytes = await packets.next(isolation: #isolation) {
+            // Stop drops the connection while this waits. A late packet must not hold off Auto-Lock again.
+            guard connections.contains(where: { $0 === connection }), let packet = connection.secure.decrypt(bytes: bytes) else { break }
             do {
                 let first = !connection.confirmed
                 connection.confirmed = true
@@ -246,6 +246,8 @@ final class Nearby {
         }
         limit.cancel()
         connection.link.close()
+        // A dropped connection says nothing about a new exchange.
+        guard connections.contains(where: { $0 === connection }) else { return }
         connections.removeAll { $0 === connection }
         guard running, connection.confirmed else { return }
         if isConnected(connection.peer) {

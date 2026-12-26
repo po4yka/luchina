@@ -1,0 +1,88 @@
+{
+  "version": 8,
+  "name": "Luchina",
+  "glyphs": "@glyphs",
+  "sources": {
+    "area": {
+      "type": "vector",
+      "url": "@tiles"
+    },
+    "route": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
+    "places": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
+    "points": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
+    "origin": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    },
+    "selected": {
+      "type": "geojson",
+      "data": {
+        "type": "FeatureCollection",
+        "features": []
+      }
+    }
+  },
+  "layers": [
+    {"id": "background", "type": "background", "paint": {"background-color": "@background"}},
+    {"id": "earth", "type": "fill", "source": "area", "source-layer": "earth", "paint": {"fill-color": "@earth"}, "filter": ["==", ["geometry-type"], "Polygon"]},
+    {"id": "landcover", "type": "fill", "source": "area", "source-layer": "landcover", "paint": {"fill-color": "@green", "fill-opacity": ["interpolate", ["linear"], ["zoom"], 5, 1, 7, 0]}, "filter": ["in", ["get", "kind"], ["literal", ["forest", "grassland", "scrub", "farmland"]]]},
+    {"id": "built", "type": "fill", "source": "area", "source-layer": "landuse", "paint": {"fill-color": "@built"}, "filter": ["in", ["get", "kind"], ["literal", ["residential", "commercial", "industrial", "school", "university", "college", "railway"]]]},
+    {"id": "green", "type": "fill", "source": "area", "source-layer": "landuse", "paint": {"fill-color": "@green"}, "filter": ["in", ["get", "kind"], ["literal", ["park", "forest", "wood", "nature_reserve", "national_park", "protected_area", "grass", "grassland", "meadow", "scrub", "orchard", "vineyard", "garden", "recreation_ground", "golf_course", "cemetery", "village_green", "pitch", "playground"]]]},
+    {"id": "bare", "type": "fill", "source": "area", "source-layer": "landuse", "paint": {"fill-color": "@bare"}, "filter": ["in", ["get", "kind"], ["literal", ["bare_rock", "scree", "sand", "beach", "glacier"]]]},
+    {"id": "hospital-ground", "type": "fill", "source": "area", "source-layer": "landuse", "paint": {"fill-color": "@hospital"}, "filter": ["in", ["get", "kind"], ["literal", ["hospital"]]]},
+    {"id": "water", "type": "fill", "source": "area", "source-layer": "water", "paint": {"fill-color": "@water"}, "filter": ["==", ["geometry-type"], "Polygon"]},
+    {"id": "streams", "type": "line", "source": "area", "source-layer": "water", "filter": ["all", ["==", ["geometry-type"], "LineString"], ["in", ["get", "kind"], ["literal", ["stream", "ditch", "drain"]]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@water", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 13, 0.6, 18, 4]}, "minzoom": 13},
+    {"id": "rivers", "type": "line", "source": "area", "source-layer": "water", "filter": ["all", ["==", ["geometry-type"], "LineString"], ["in", ["get", "kind"], ["literal", ["river", "canal"]]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@water", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.6, 18, 14]}},
+    {"id": "runways", "type": "fill", "source": "area", "source-layer": "landuse", "paint": {"fill-color": "@road"}, "filter": ["in", ["get", "kind"], ["literal", ["aerodrome", "runway", "taxiway"]]]},
+    {"id": "tunnels", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["has", "is_tunnel"], ["in", ["get", "kind"], ["literal", ["highway", "major_road", "minor_road"]]]], "layout": {"line-cap": "butt", "line-join": "round"}, "paint": {"line-color": "@casing", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.8, 18, 14], "line-dasharray": [2, 1.5]}, "minzoom": 8},
+    {"id": "rail", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["rail"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "butt", "line-join": "round"}, "paint": {"line-color": "@rail", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.6, 18, 4]}, "minzoom": 8},
+    {"id": "minor-casing", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["minor_road", "other"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@casing", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 0.8, 15, 5, 18, 22]}, "minzoom": 12},
+    {"id": "major-casing", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["major_road"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@casing", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 1.6, 15, 9, 18, 32]}, "minzoom": 7},
+    {"id": "highway-casing", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["highway"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@casing", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 6, 2, 15, 12, 18, 40]}, "minzoom": 5},
+    {"id": "paths", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["path"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "butt", "line-join": "round"}, "paint": {"line-color": "@path", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 0.8, 18, 4], "line-dasharray": [3, 1.5]}, "minzoom": 12},
+    {"id": "ferry", "type": "line", "source": "area", "source-layer": "roads", "filter": ["in", ["get", "kind"], ["literal", ["ferry"]]], "layout": {"line-cap": "butt", "line-join": "round"}, "paint": {"line-color": "@path", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.8, 18, 3], "line-dasharray": [5, 3]}, "minzoom": 8},
+    {"id": "minor", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["minor_road", "other"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@road", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 0.4, 15, 3.5, 18, 18]}, "minzoom": 12},
+    {"id": "major", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["major_road"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@major", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 8, 0.9, 15, 7, 18, 28]}, "minzoom": 7},
+    {"id": "highway", "type": "line", "source": "area", "source-layer": "roads", "filter": ["all", ["in", ["get", "kind"], ["literal", ["highway"]]], ["!", ["has", "is_tunnel"]]], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@highway", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 6, 1, 15, 9, 18, 34]}, "minzoom": 5},
+    {"id": "buildings", "type": "fill", "source": "area", "source-layer": "buildings", "paint": {"fill-color": "@building"}, "filter": ["in", ["get", "kind"], ["literal", ["building", "building_part"]]], "minzoom": 14},
+    {"id": "borders", "type": "line", "source": "area", "source-layer": "boundaries", "filter": ["<=", ["to-number", ["get", "kind_detail"], 99], 4], "layout": {"line-cap": "butt", "line-join": "round"}, "paint": {"line-color": "@border", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 3, 0.8, 14, 2.5], "line-dasharray": [4, 2]}},
+    {"id": "water-names", "type": "symbol", "source": "area", "source-layer": "water", "filter": ["all", ["has", "name"], ["==", ["geometry-type"], "Point"]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 8, 11, 16, 15], "text-max-width": 8}, "paint": {"text-color": "@waterText", "text-halo-color": "@halo", "text-halo-width": 1.5}},
+    {"id": "river-names", "type": "symbol", "source": "area", "source-layer": "water", "filter": ["all", ["has", "name"], ["==", ["geometry-type"], "LineString"]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": 13, "text-max-width": 8, "symbol-placement": "line", "symbol-spacing": 350}, "paint": {"text-color": "@waterText", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 13},
+    {"id": "street-names", "type": "symbol", "source": "area", "source-layer": "roads", "filter": ["all", ["has", "name"], ["in", ["get", "kind"], ["literal", ["minor_road", "major_road", "highway", "path", "other"]]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 13, 11, 18, 16], "text-max-width": 8, "symbol-placement": "line", "symbol-spacing": 300}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 13},
+    {"id": "peaks", "type": "symbol", "source": "area", "source-layer": "pois", "filter": ["in", ["get", "kind"], ["literal", ["peak", "volcano"]]], "layout": {"text-field": ["concat", "▲ ", "@name"], "text-font": ["@font"], "text-size": 12, "text-max-width": 8}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 12},
+    {"id": "house-numbers", "type": "symbol", "source": "area", "source-layer": "buildings", "filter": ["has", "addr_housenumber"], "layout": {"text-field": ["get", "addr_housenumber"], "text-font": ["@font"], "text-size": 12, "text-max-width": 8}, "paint": {"text-color": "@quiet", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 17},
+    {"id": "route-casing", "type": "line", "source": "route", "filter": ["==", ["geometry-type"], "LineString"], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "#ffffff", "line-width": 10}},
+    {"id": "route", "type": "line", "source": "route", "filter": ["==", ["geometry-type"], "LineString"], "layout": {"line-cap": "round", "line-join": "round"}, "paint": {"line-color": "@accent", "line-width": 6}},
+    {"id": "origin-area", "type": "fill", "source": "origin", "filter": ["==", ["geometry-type"], "Polygon"], "paint": {"fill-color": "@accent", "fill-opacity": 0.15, "fill-outline-color": "@accent"}},
+    {"id": "places", "type": "symbol", "source": "places", "layout": {"icon-image": ["get", "kind"], "icon-size": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 15, 1], "icon-padding": 1, "symbol-sort-key": ["get", "rank"], "text-field": ["step", ["zoom"], "", 15, ["get", "name"]], "text-font": ["@font"], "text-size": 13, "text-anchor": "top", "text-offset": [0, 1.1], "text-optional": true, "text-max-width": 9}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 1.5}},
+    {"id": "localities", "type": "symbol", "source": "area", "source-layer": "places", "filter": ["in", ["get", "kind"], ["literal", ["locality"]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 6, 12, 14, 20], "text-max-width": 8, "symbol-sort-key": ["-", 0, ["to-number", ["get", "population_rank"], 0]]}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 2}},
+    {"id": "quarters", "type": "symbol", "source": "area", "source-layer": "places", "filter": ["in", ["get", "kind"], ["literal", ["neighbourhood", "macrohood"]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": 13, "text-max-width": 8}, "paint": {"text-color": "@quiet", "text-halo-color": "@halo", "text-halo-width": 1.5}, "minzoom": 13},
+    {"id": "countries", "type": "symbol", "source": "area", "source-layer": "places", "filter": ["in", ["get", "kind"], ["literal", ["country"]]], "layout": {"text-field": "@name", "text-font": ["@font"], "text-size": ["interpolate", ["linear"], ["zoom"], 2, 12, 7, 20], "text-max-width": 8}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 2}},
+    {"id": "selected", "type": "circle", "source": "selected", "paint": {"circle-radius": 20, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": "@accent", "circle-stroke-width": 4}},
+    {"id": "selected-icon", "type": "symbol", "source": "selected", "layout": {"icon-image": ["get", "kind"], "icon-allow-overlap": true, "icon-ignore-placement": true}},
+    {"id": "points", "type": "symbol", "source": "points", "layout": {"icon-image": "meeting-point", "icon-allow-overlap": true, "icon-ignore-placement": true, "text-field": ["get", "name"], "text-font": ["@font"], "text-size": 14, "text-anchor": "top", "text-offset": [0, 1.2], "text-optional": true}, "paint": {"text-color": "@text", "text-halo-color": "@halo", "text-halo-width": 2}},
+    {"id": "route-end", "type": "symbol", "source": "route", "filter": ["==", ["geometry-type"], "Point"], "layout": {"icon-image": "route-end", "icon-allow-overlap": true, "icon-ignore-placement": true}},
+    {"id": "origin", "type": "circle", "source": "origin", "filter": ["==", ["geometry-type"], "Point"], "paint": {"circle-radius": 8, "circle-color": "@accent", "circle-stroke-color": "#ffffff", "circle-stroke-width": 3}}
+  ]
+}

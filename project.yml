@@ -20,6 +20,13 @@ settings:
     MARKETING_VERSION: "0.6.0"
     CURRENT_PROJECT_VERSION: 1
     ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    exactVersion: 7.1.0
+  ValhallaMobile:
+    url: https://github.com/Rallista/valhalla-mobile
+    exactVersion: 0.6.6
 targets:
   Luchina:
     type: application
@@ -38,6 +45,9 @@ targets:
     dependencies:
       - framework: .build/LuchinaCore.xcframework
         embed: false
+      - package: MapLibre
+      - package: ValhallaMobile
+        product: Valhalla
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
@@ -49,7 +59,7 @@ targets:
         INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find trusted iPhones nearby to exchange statuses, messages and the plan without internet.
         INFOPLIST_KEY_NSCameraUsageDescription: Photograph a package to read its label, scan a document, or scan a code from the iPhone of a family member.
         INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your family plan, meeting points and supplies.
-        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Show your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it.
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it.
         INFOPLIST_KEY_NSMotionUsageDescription: Read the air pressure sensor to show the pressure and altitude on this iPhone.
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES

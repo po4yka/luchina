@@ -34,7 +34,7 @@ enum SectionTab: Hashable, CaseIterable, Identifiable {
     }
 
     var id: Self { self }
-    var isPrivate: Bool { self == .family || self == .stocks || self == .map }
+    var isPrivate: Bool { self == .family || self == .stocks }
     var icon: String {
         switch self {
         case .now: "sun.horizon.fill"
@@ -112,6 +112,7 @@ private struct MainTabs: View {
     @State private var mode = Mode.normal
     @State private var generation = 0
     @State private var network = NetworkCheck()
+    @State private var map = MapModel()
     @State private var interrupted: OpenGuide?
     @State private var resumed: OpenGuide?
 
@@ -216,13 +217,10 @@ private struct MainTabs: View {
         switch item {
         case .now: NowView(tab: $tab, mode: $mode)
         case .knowledge: KnowledgeView()
-        case .family, .stocks, .map:
+        case .map: MapScreen(model: map)
+        case .family, .stocks:
             if let household = session.household {
-                switch item {
-                case .family: FamilyView(plan: household)
-                case .stocks: StocksView(plan: household)
-                default: PointsView(plan: household)
-                }
+                if item == .family { FamilyView(plan: household) } else { StocksView(plan: household) }
             } else {
                 UnlockView(tab: item)
             }

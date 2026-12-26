@@ -245,6 +245,8 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Packages](PACKAGES.md) specifies the format, the checks and the recovery. `PackageManifest` contains the rules, and the signing tool compiles the same file. `PackageFolder` does each change on the disk and has no network code. `PackageTransfers` receives the events of the background sessions and moves each file. `PackageStore` holds the state for the screens and runs the actions for one package in order. The state on the disk is the source after a restart. The note `stopped.json` separates a pause or an error from an interrupted transfer.
 
+[Maps](MAPS.md) describes the files of a map package, the display and the list of places. The map tab holds no part of the plan except the meeting points of an unlocked session.
+
 `GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
 
 ## Reminders and recovery

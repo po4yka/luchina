@@ -669,7 +669,7 @@ private extension Household {
         b.stop()
     }
 
-    @Test func `a packet that arrives just before Stop does not connect again`() async throws {
+    @Test(arguments: [false, true]) func `a packet that arrives just before Stop does not connect again`(restart: Bool) async throws {
         let (first, second) = try await sessions()
         let (left, right) = (TestCarrier(), TestCarrier())
         let (a, b) = (Nearby(session: first) { [left] }, Nearby(session: second) { [right] })
@@ -679,16 +679,23 @@ private extension Household {
         left.onFound(NearbyDevice(id: "direct") { right.onAccept(there); return here })
         try await wait { [first, second].allSatisfy { $0.household?.link.outgoing.allSatisfy { $0.state == .received } == true } }
         #expect(b.peers.values.first == .connected)
-        there.arrived = { b.stop() }
+        var stopped = false
+        there.arrived = {
+            guard !stopped else { return }
+            stopped = true
+            b.stop()
+            if restart { b.start() }
+        }
         let peer = try #require(first.household?.peer)
         try first.exchange { try $0.sendMessage("Late", to: peer) }
         a.flush()
-        try await wait { !b.running }
+        try await wait { stopped }
         try await Task.sleep(for: .milliseconds(100))
         // A peer in this list holds off Auto-Lock.
-        #expect(b.peers.isEmpty)
+        #expect(b.peers.values.map(\.self) == (restart ? [.searching] : []))
         #expect(second.household?.link.messages.contains { $0.text == "Late" } == false)
         a.stop()
+        b.stop()
     }
 
     @Test func `a lock stops a running exchange`() async throws {
