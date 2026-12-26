@@ -7,13 +7,13 @@ final class AccessTests: XCTestCase {
         app.launchArguments = ["-appLocale", "setup", "-AppleLanguages", "(en)"]
         app.launch()
         let urgent = app.buttons["public.urgent"].firstMatch
-        XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+        XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
-        XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["public.close"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.buttons["setup.continue"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["setup.continue"].appears(timeout: 8))
     }
 
     /// Opens the hidden cards in setup and with a locked plan. It never uses the call link.
@@ -25,14 +25,14 @@ final class AccessTests: XCTestCase {
                                    "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
             app.launch()
             let urgent = app.buttons["public.urgent"].firstMatch
-            XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+            XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
-            XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["public.close"].appears(timeout: 8))
             attach(app, "Urgent-\(locale)")
             let card = app.buttons["guide.cpr-adult"]
             open(card, in: app)
             let next = app.buttons["guide.next"]
-            XCTAssertTrue(next.waitForExistence(timeout: 8))
+            XCTAssertTrue(next.appears(timeout: 8))
             if locale != "setup" {
                 let call = app.links.firstMatch
                 XCTAssertTrue(call.exists && call.label.contains("112"))
@@ -40,7 +40,7 @@ final class AccessTests: XCTestCase {
             attach(app, "CPR-\(locale)")
             for _ in 0 ..< 4 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
-            XCTAssertTrue(rhythm.waitForExistence(timeout: 4))
+            XCTAssertTrue(rhythm.appears(timeout: 4))
             // The button must be on the first screen, also with large text.
             XCTAssertTrue(rhythm.isHittable && rhythm.frame.maxY < next.frame.minY, "\(locale) \(rhythm.frame)")
             rhythm.tap()
@@ -61,29 +61,32 @@ final class AccessTests: XCTestCase {
         app.launchArguments = ["-appLocale", "en-GE", "-AppleLanguages", "(en)", "-showHiddenGuides"]
         app.launch()
         let urgent = app.buttons["public.urgent"].firstMatch
-        XCTAssertTrue(urgent.waitForExistence(timeout: 12))
+        XCTAssertTrue(urgent.appears(timeout: 12))
         urgent.tap()
         open(app.buttons["guide.burns"], in: app)
         let timer = app.buttons["guide.timer"]
         open(timer, in: app)
-        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        XCTAssertTrue(app.buttons["Stop the timer"].appears(timeout: 4))
         app.buttons["guide.next"].tap()
+        attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 4))
             XCUIDevice.shared.press(.home)
             XCTAssertTrue(isInBackground(app))
             app.activate()
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
         }
         app.buttons["Previous step"].tap()
-        XCTAssertTrue(app.buttons["Stop the timer"].waitForExistence(timeout: 4))
+        // The text of the first step can fill the screen above the timer.
+        XCTAssertTrue(reveal(app.buttons["Stop the timer"], in: app).exists)
+        attach(app, "Burns-timer")
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 8))
         // A closed guide does not come back.
         XCUIDevice.shared.press(.home)
         XCTAssertTrue(isInBackground(app))
         app.activate()
-        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["guide.next"].exists)
     }
 
@@ -94,7 +97,7 @@ final class AccessTests: XCTestCase {
 
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
     private func open(_ button: XCUIElement, in app: XCUIApplication) {
-        _ = button.waitForExistence(timeout: 4)
+        _ = button.appears(timeout: 4)
         for _ in 0 ..< 8 where !(button.exists && button.frame.midY < app.frame.height * 0.75) { app.swipeUp(velocity: .slow) }
         button.tap()
     }
@@ -107,18 +110,18 @@ final class AccessTests: XCTestCase {
         let supplies = app.tabBars.buttons["Supplies"]
         let add = app.buttons["inventory.add"]
         for start in ["guides", "batch", "status"] {
-            XCTAssertTrue(supplies.waitForExistence(timeout: 12))
+            XCTAssertTrue(supplies.appears(timeout: 12))
             if start == "status" {
                 app.tabBars.buttons["Now"].tap()
             } else {
                 supplies.tap()
                 app.buttons["private.unlock"].tap()
-                XCTAssertTrue(app.buttons["private.unlock"].waitForNonExistence(timeout: 8))
+                XCTAssertTrue(app.buttons["private.unlock"].disappears(timeout: 8))
             }
             if start != "guides" {
                 // The status button also unlocks the plan.
                 open(start == "batch" ? add : app.buttons["now.safe"], in: app)
-                XCTAssertTrue(app.buttons["editor.cancel"].waitForExistence(timeout: 8))
+                XCTAssertTrue(app.buttons["editor.cancel"].appears(timeout: 8))
                 app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
             } else {
                 app.tabBars.buttons["Guides"].tap()
@@ -129,13 +132,13 @@ final class AccessTests: XCTestCase {
             let rhythm = app.buttons["guide.rhythm"]
             open(rhythm, in: app)
             // The card must stay open while the rhythm runs.
-            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
-                XCTAssertTrue(app.buttons["editor.cancel"].waitForNonExistence(timeout: 8))
+                XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
             }
             supplies.tap()
-            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
             XCTAssertFalse(add.exists)
         }
     }
@@ -145,13 +148,13 @@ final class AccessTests: XCTestCase {
         app.launchArguments = ["-appLocale", "en-001", "-AppleLanguages", "(en)"]
         app.launch()
         let supplies = app.tabBars.buttons["Supplies"]
-        XCTAssertTrue(supplies.waitForExistence(timeout: 12))
+        XCTAssertTrue(supplies.appears(timeout: 12))
         supplies.tap()
-        XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
         app.buttons["public.urgent"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["public.close"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["inventory.add"].exists)
         XCTAssertFalse(app.buttons["cabinet.open"].exists)
     }
@@ -162,7 +165,7 @@ final class AccessTests: XCTestCase {
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)"] + arguments
         app.launch()
         let tools = app.buttons["now.tools"]
-        XCTAssertTrue(app.buttons["now.mode"].waitForExistence(timeout: 12))
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
         for _ in 0 ..< 5 where !(tools.exists && tools.isHittable) { app.swipeUp() }
         tools.tap()
         return app
@@ -170,7 +173,7 @@ final class AccessTests: XCTestCase {
 
     func testToolsHideMissingHardware() {
         let app = openTools()
-        XCTAssertTrue(app.navigationBars["Tools"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.navigationBars["Tools"].appears(timeout: 8))
         // The simulator has a speaker and no light, compass, barometer or motion sensor.
         XCTAssertTrue(app.buttons["tool.whistle"].exists)
         for tool in ["light", "compass", "pressure", "measure"] {
@@ -231,12 +234,12 @@ final class AccessTests: XCTestCase {
             ])
             XCTAssertEqual(app.tabBars.buttons.count, 5)
             let tool = app.buttons["tool.light"]
-            XCTAssertTrue(tool.waitForExistence(timeout: 8))
+            XCTAssertTrue(tool.appears(timeout: 8))
             attach(app, "Tools-\(locale)")
             tool.tap()
             let steady = app.switches["light.steady"].firstMatch
             let sos = app.switches["light.sos"].firstMatch
-            XCTAssertTrue(steady.waitForExistence(timeout: 8))
+            XCTAssertTrue(steady.appears(timeout: 8))
             flip(steady, in: app)
             XCTAssertEqual(steady.value as? String, "1")
             attach(app, "Light-\(locale)")
@@ -245,9 +248,9 @@ final class AccessTests: XCTestCase {
             attach(app, "SOS-\(locale)")
             // The urgent sheet covers the tool and does not stop the signal.
             app.buttons["public.urgent"].firstMatch.tap()
-            XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["public.close"].appears(timeout: 8))
             app.buttons["public.close"].tap()
-            XCTAssertTrue(app.buttons["public.close"].waitForNonExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["public.close"].disappears(timeout: 8))
             XCTAssertEqual(sos.value as? String, "1")
             flip(sos, in: app)
             XCTAssertEqual(sos.value as? String, "0")
@@ -262,7 +265,7 @@ final class AccessTests: XCTestCase {
     @discardableResult
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
         for _ in 0 ..< 8 {
-            if element.exists || element.waitForExistence(timeout: 1), element.isHittable { break }
+            if element.exists || element.appears(timeout: 1), element.isHittable { break }
             app.swipeUp(velocity: .slow)
         }
         XCTAssertTrue(element.exists, element.description)
@@ -343,11 +346,11 @@ final class AccessTests: XCTestCase {
             open(app.buttons["guide.cpr-adult"].firstMatch, in: app)
             let rhythm = app.buttons["guide.rhythm"]
             // A tap during the transition between steps can have no effect.
-            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            for _ in 0 ..< 8 where !rhythm.appears(timeout: 1) { app.buttons["guide.next"].tap() }
             open(rhythm, in: app)
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears())
             // The tools update during this time.
-            XCTAssertFalse(app.buttons["Start the rhythm"].waitForExistence(timeout: 3))
+            XCTAssertFalse(app.buttons["Start the rhythm"].appears(timeout: 3))
             XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
             for _ in 0 ..< 3 where !app.buttons["public.close"].exists { app.navigationBars.buttons.firstMatch.tap() }
             app.buttons["public.close"].tap()
@@ -448,13 +451,13 @@ final class InventoryFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !(element.exists && element.isHittable),
-           !(element.waitForExistence(timeout: 6) && element.wait(for: \.isHittable, toEqual: true, timeout: 1))
-        {
-            for _ in 0 ..< 3 {
-                app.swipeUp()
-                if element.exists && element.isHittable { break }
-            }
+        if element.appears(timeout: 6) && element.becomesHittable(timeout: 1) {
+            element.tap()
+            return
+        }
+        for _ in 0 ..< 3 {
+            app.swipeUp()
+            if element.exists && element.isHittable { break }
         }
         XCTAssertTrue(element.exists, file: file, line: line)
         XCTAssertTrue(element.isHittable, file: file, line: line)
@@ -564,12 +567,16 @@ final class InventoryFlowTests: XCTestCase {
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
         // The keyboard can appear seconds after the previous entry and cover a field that is visible now.
         let keyboard = app.keyboards.firstMatch
-        if !keyboard.exists { _ = keyboard.waitForExistence(timeout: 3) }
+        _ = keyboard.appears(timeout: 3)
         for _ in 0 ..< 8 {
-            if field.exists && field.isHittable { break }
+            // The field can stay visible for a moment while the keyboard moves over it.
+            if field.exists && field.isHittable {
+                Thread.sleep(forTimeInterval: 0.5)
+                if field.isHittable { break }
+            }
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
-        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
+        XCTAssertTrue(field.becomesHittable(timeout: 4), id)
         field.tap()
         field.typeText(value)
     }
@@ -619,7 +626,7 @@ final class InventoryFlowTests: XCTestCase {
         let light = app.switches["light.steady"].firstMatch
         XCTAssertTrue(light.appears())
         light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        XCTAssertTrue(light.wait(for: \.isHittable, toEqual: true, timeout: 4))
+        XCTAssertTrue(light.becomesHittable(timeout: 4))
         XCTAssertEqual(light.value as? String, "1")
         tap(app.tabBars.buttons["Supplies"])
         XCTAssertTrue(app.buttons["private.unlock"].appears())
@@ -703,8 +710,18 @@ final class InventoryFlowTests: XCTestCase {
     }
 }
 
-private extension XCUIElement {
+extension XCUIElement {
     // The wait methods take a second even if the condition is already true.
-    func appears() -> Bool { exists || waitForExistence(timeout: 8) }
-    func disappears() -> Bool { !exists || waitForNonExistence(timeout: 8) }
+    func appears(timeout: TimeInterval = 8) -> Bool { exists || waitForExistence(timeout: timeout) }
+    // wait(for: \.isHittable) fails the test if it reads an element while the screen moves.
+    func becomesHittable(timeout: TimeInterval) -> Bool {
+        let end = Date(timeIntervalSinceNow: timeout)
+        repeat {
+            if exists && isHittable { return true }
+            Thread.sleep(forTimeInterval: 0.2)
+        } while Date() < end
+        return false
+    }
+
+    func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
 }

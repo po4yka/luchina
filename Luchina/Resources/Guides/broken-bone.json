@@ -1,0 +1,187 @@
+{
+  "format": 1,
+  "id": "broken-bone",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.walk",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "arm": {
+      "title": "Broken arm or wrist",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-arm-or-wrist/",
+      "region": "GB",
+      "published": "2026-10-02",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "leg": {
+      "title": "Broken leg",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-leg/",
+      "region": "GB",
+      "published": "2025-06-11",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "hip": {
+      "title": "Broken hip",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/broken-hip/",
+      "region": "GB",
+      "published": "2026-07-29",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fracture": {
+      "title": "Fractures",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
+      "region": "AU",
+      "published": "2024-10-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "arm",
+      "quote": "injured area for up to 20 minutes every 2 to 3 hours"
+    }
+  },
+  "title": {
+    "en": "Broken bone",
+    "ru": "Перелом"
+  },
+  "scope": {
+    "en": "For a possible broken arm, wrist, leg or hip. It is often not possible to see whether a bone is broken.",
+    "ru": "Для возможного перелома руки, запястья, ноги или шейки бедра. Часто нельзя понять по виду, сломана ли кость."
+  },
+  "terms": {
+    "en": "fracture broken bone arm wrist leg hip sling splint sprain dislocation",
+    "ru": "перелом сломал кость рука запястье нога бедро шейка бедра шина косынка вывих растяжение ушиб"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number or go to hospital at once if a bone comes through the skin, the arm or leg is bent or has changed colour, there is numbness or tingling, or a wound bleeds heavily.",
+        "ru": "Сразу звоните в экстренную службу или отправляйтесь в больницу, если кость вышла через кожу, рука или нога искривлена либо изменила цвет, есть онемение или покалывание или рана сильно кровоточит."
+      },
+      "support": [
+        {
+          "source": "arm",
+          "passage": "Go to A&E or call 999 if"
+        },
+        {
+          "source": "leg",
+          "passage": "Call 999 or go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call if there is severe pain in the hip or groin after a fall, or the person cannot walk or put weight on the leg. Call if the skin is cold and sweaty, pale, blue or grey, or the breathing is fast or difficult.",
+        "ru": "Также звоните, если после падения сильно болит тазобедренный сустав или пах либо человек не может ходить и опираться на ногу. Звоните, если кожа холодная и потная, бледная, синяя или серая либо дыхание частое или затруднённое."
+      },
+      "support": [
+        {
+          "source": "hip",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "hip",
+          "passage": "Symptoms of a broken hip"
+        },
+        {
+          "source": "leg",
+          "passage": "Call 999 or go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is a wound, stop the bleeding: press on it with a clean cloth or dressing. Never try to push a bone back into place.",
+        "ru": "Если есть рана, остановите кровь: прижмите её чистой тканью или повязкой. Никогда не пытайтесь вправить кость."
+      },
+      "support": [
+        {
+          "source": "leg",
+          "passage": "While you're waiting to get medical help"
+        },
+        {
+          "source": "arm",
+          "passage": "Things to do while you're waiting to see a doctor"
+        },
+        {
+          "source": "fracture",
+          "passage": "What should I do while waiting for the ambulance?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Arm or wrist: take off rings, bracelets and a watch before it swells. Support the arm with a sling, for example from a towel. Do not use the arm.",
+        "ru": "Рука или запястье: снимите кольца, браслеты и часы, пока не начался отёк. Подвяжите руку, например полотенцем. Не двигайте этой рукой и не нагружайте её."
+      },
+      "support": [
+        {
+          "source": "arm",
+          "passage": "Things to do while you're waiting to see a doctor"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold a cold pack in a cloth gently on the injured arm or wrist for not more than {cold} minutes at a time.",
+        "ru": "Осторожно прикладывайте к повреждённой руке или запястью холод, завёрнутый в ткань, не дольше чем на {cold} минут за один раз."
+      },
+      "support": [
+        {
+          "source": "arm",
+          "passage": "Things to do while you're waiting to see a doctor"
+        }
+      ],
+      "timer": "cold"
+    },
+    {
+      "text": {
+        "en": "Leg: do not move the leg, raise it or stand on it. Put clothing or a blanket around it for support.",
+        "ru": "Нога: не двигайте ногой, не поднимайте её и не вставайте на неё. Обложите ногу одеждой или одеялом для опоры."
+      },
+      "support": [
+        {
+          "source": "leg",
+          "passage": "While you're waiting to get medical help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat or drink while you wait: surgery can be necessary. The injured person must not drive. Get medical help for any possible break, also if it does not look serious.",
+        "ru": "Пока ждёте помощи, не ешьте и не пейте: может понадобиться операция. Пострадавшему нельзя садиться за руль. При любом подозрении на перелом обратитесь за медицинской помощью, даже если он не выглядит серьёзным."
+      },
+      "support": [
+        {
+          "source": "arm",
+          "passage": "Things to do while you're waiting to see a doctor"
+        },
+        {
+          "source": "arm",
+          "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "arm",
+          "passage": "Introduction"
+        },
+        {
+          "source": "leg",
+          "passage": "While you're waiting to get medical help"
+        }
+      ]
+    }
+  ]
+}

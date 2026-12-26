@@ -1,0 +1,145 @@
+{
+  "format": 1,
+  "id": "heart-attack",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "waveform.path.ecg",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "heart": {
+      "title": "Heart attack",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heart-attack/",
+      "region": "GB",
+      "published": "2026-03-31",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Chest pain or heart attack",
+    "ru": "Боль в груди или инфаркт"
+  },
+  "scope": {
+    "en": "For chest pain that can be a heart attack.",
+    "ru": "Для боли в груди, которая может быть признаком инфаркта."
+  },
+  "terms": {
+    "en": "heart attack chest pain pressure squeezing angina arm jaw infarction aspirin",
+    "ru": "инфаркт сердце сердечный приступ боль в груди давит жжёт стенокардия рука челюсть аспирин нитроглицерин"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number at once if the chest pain is tight or squeezing, or spreads to the arms, neck or jaw. Also call at once for severe difficulty breathing, for pale, blue or grey lips or skin, or if somebody passed out and does not respond normally.",
+        "ru": "Сразу звоните в экстренную службу, если боль в груди сжимающая или давящая либо отдаёт в руки, шею или челюсть. Также сразу звоните, если человеку очень трудно дышать, губы или кожа бледные, синие или серые либо он потерял сознание и не реагирует как обычно."
+      },
+      "support": [
+        {
+          "source": "heart",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Sit on the floor and rest, with the knees bent and the back supported. If this is not possible, sit on a chair. Do not drive yourself to hospital.",
+        "ru": "Больному нужно сесть на пол и не двигаться: колени согнуты, спина на опоре. Если так сесть нельзя, подойдёт стул. Больному нельзя самому ехать в больницу за рулём."
+      },
+      "support": [
+        {
+          "source": "heart",
+          "passage": "While you're waiting for medical help"
+        },
+        {
+          "source": "heart",
+          "passage": "Call 999 if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is aspirin, help an adult take it as soon as possible, ideally chewed or dissolved. Never give it to a person with an aspirin allergy. This card does not state the amount: ask the emergency operator.",
+        "ru": "Если есть аспирин, помогите взрослому принять его как можно скорее, лучше разжевать или растворить. Никогда не давайте его при аллергии на аспирин. В этой карточке нет количества: спросите оператора экстренной службы."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Chest pain"
+        },
+        {
+          "source": "heart",
+          "passage": "While you're waiting for medical help"
+        },
+        {
+          "source": "heart",
+          "passage": "Call 999 if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person has angina and has their own nitroglycerin spray or tablets, help the person use them as prescribed.",
+        "ru": "Если у человека стенокардия и есть свой спрей или таблетки нитроглицерина, помогите принять их так, как назначил врач."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Chest pain"
+        },
+        {
+          "source": "heart",
+          "passage": "While you're waiting for medical help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person and keep checking the response and the breathing. If the person does not respond and does not breathe normally, use the card “CPR for an adult”.",
+        "ru": "Не оставляйте человека и постоянно проверяйте, реагирует ли он и дышит ли. Если человек не реагирует и не дышит нормально, действуйте по карточке «СЛР взрослому»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Chest pain"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "heart",
+          "passage": "While you're waiting for medical help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A heart attack can also cause shortness of breath, nausea, vomiting, sweating, or a burning feeling as with indigestion. Get urgent medical advice if chest pain comes with nausea, vomiting or an unusual heartbeat, or if breathing is suddenly harder than usual.",
+        "ru": "При инфаркте также бывают одышка, тошнота, рвота, пот или жжение, как при изжоге. Срочно обратитесь за медицинской помощью, если вместе с болью в груди есть тошнота, рвота или необычное сердцебиение либо если дышать внезапно стало труднее обычного."
+      },
+      "support": [
+        {
+          "source": "heart",
+          "passage": "Symptoms of a heart attack"
+        },
+        {
+          "source": "heart",
+          "passage": "Call NHS 111 if"
+        }
+      ]
+    }
+  ]
+}

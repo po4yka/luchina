@@ -1,5 +1,5 @@
 {
-  "content": "7752546cd4524fae",
+  "content": "3b12ff2a3d5f7287",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -118,7 +118,200 @@
       "findings": [
         {
           "text": "Scope or title, both, low: New, uncertain (L6, L16): the scope now says to cool a severe heat burn while waiting, but for a chemical or electrical burn it says only to call. The contrast can suggest that these burns must not be cooled. The passage says to treat all burns straight away, but it also refers to separate advice for acid and chemical burns, so it does not settle this. A medical reviewer should decide. The source does not settle this, so the owner decides.",
-          "resolution": null
+          "resolution": "Resolved from two official pages. NHS, Acid and chemical burns: rinse for about 1 hour. nidirect: rinse for an hour. The card now has a separate step for a chemical burn. For an electrical burn it says to switch off the power, not to touch the person before that, and to call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c1a5ecc0d5e69426",
+      "findings": [
+        {
+          "text": "Scope, both, high: No warning to switch off the power before the reader touches a person with an electrical burn, and to stay away from a high-voltage source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not say to move the person away from the heat source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, medium: No warning against ice.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not say to keep the person warm.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: \"Very large or deep\" gives no way to judge the burn.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: No advice for a person who breathed in smoke or fumes.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: One source also sends children under 10, adults over 49, pregnant women and people with a medical problem to a doctor.",
+          "resolution": "No change. The NHS page names only children under 5. Step 6 sends each reader who is not sure to medical advice."
+        },
+        {
+          "text": "Step 1, both, low: One source says at least 20 minutes, another says 30 minutes.",
+          "resolution": "The text now says at least 20 minutes."
+        },
+        {
+          "text": "Step 2, both, low: The scope sends a chemical in the eyes to this step, but the step does not name the eyes.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, low: The warning against neutralising the chemical is only implied.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: The scope says to call at once, but the step also allows a hospital.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say to lay the film loosely.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 1, 2 and 6, ru, low: Three unclear or unnatural expressions.",
+          "resolution": "Corrected in the text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "502fd0f505ec55cd",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The source forbids anything on a chemical burn, the card only cream.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, both, medium: White or charred burns are missing from the reasons to call at once.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: Blisters on the hands, arms, feet and legs are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: Groups with a higher risk are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 1, 3, 4 and 5, ru, low: Boiling water in place of any hot liquid, an unclear hand size and a grammar error.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 5, both, low: Ice water and gels are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The plastic bag for a hand or foot is missing.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Scope, both, low: The card does not say to sit up with a burned face or eyes.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Scope, both, low: The card does not say to switch off the power safely.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "b435778153f3b8b7",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: \"Medical advice\" is weaker than the medical attention in the source, and the ages are missing.",
+          "resolution": "Corrected to medical care. The ages are not shown, because the sources differ."
+        },
+        {
+          "text": "Step 6, both, low: People with a weak immune system are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, low: No later warning signs, such as fever.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 3, both, low: The card names the hand of the injured person, the source \"your hand\".",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The card does not say to sit up with a burned face or eyes.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "05d3a72f0286a96a",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: The source gives an age over 49, the card says \"an older adult\".",
+          "resolution": "No change. The sources give different ages. Step 6 sends each reader who is not sure to medical advice."
+        },
+        {
+          "text": "Step 6, both, low: Advice for a child under 5 and care for a child can read as two rules.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The card gives no cooling for an electrical burn, although one source says to treat all burns.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        },
+        {
+          "text": "Scope, both, low: The scope uses a higher limit for an immediate call than step 3 for a hospital.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, low: The card does not say to sit up with a burned face or eyes.",
+          "resolution": "Corrected in a later check. Step 3 now says to sit up, because nidirect gives this against swelling."
+        },
+        {
+          "text": "Scope, both, low: No later warning signs, such as fever.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "3b12ff2a3d5f7287",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card does not say that a baby's nappy must come off. A nappy can hold hot liquid against the skin.",
+          "resolution": "Corrected. nidirect names nappies with the clothing to remove."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not say to sit up with a burned face or eyes.",
+          "resolution": "Corrected. nidirect says to sit up as much as possible to reduce swelling."
+        },
+        {
+          "text": "Step 1, both, low: NHS and nidirect name the removal of clothing after the cooling. The card says to do it during the cooling.",
+          "resolution": "No change. St John Ambulance says to remove them before the area swells. NHS gives no instruction to wait until the end."
+        },
+        {
+          "text": "Step 2, both, low: Other sources give a shorter time to rinse a chemical burn.",
+          "resolution": "No change. NHS and nidirect both give 1 hour."
         }
       ]
     },
@@ -127,7 +320,7 @@
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-26",
-      "content": "bc6dd2940857b725",
+      "content": "3b12ff2a3d5f7287",
       "findings": [
         {
           "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",

@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "dehydration",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "humidity.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "dv": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "whoors": {
+      "title": "Cholera outbreaks: questions and answers",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/cholera-outbreaks",
+      "region": "001",
+      "published": "2026-09-29",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dehyd": {
+      "title": "Dehydration",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "region": "GB",
+      "published": "2026-05-01",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "dv",
+      "quote": "a child under 5 years has signs of dehydration"
+    },
+    "water": {
+      "amount": 1,
+      "unit": "litre",
+      "source": "whoors",
+      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
+    },
+    "sugar": {
+      "amount": 6,
+      "unit": "teaspoon",
+      "source": "whoors",
+      "quote": "mixing 1 litre of safe water, 6 teaspoons of sugar"
+    },
+    "salt": {
+      "amount": 0.5,
+      "unit": "teaspoon",
+      "source": "whoors",
+      "quote": "half a teaspoon of salt"
+    },
+    "diarrhoea": {
+      "amount": 7,
+      "unit": "day",
+      "source": "dv",
+      "quote": "diarrhoea for more than 7 days"
+    },
+    "vomiting": {
+      "amount": 2,
+      "unit": "day",
+      "source": "dv",
+      "quote": "vomiting for more than 2 days"
+    },
+    "home": {
+      "amount": 2,
+      "unit": "day",
+      "source": "dv",
+      "quote": "not been sick or had diarrhoea for at least 2 days"
+    }
+  },
+  "title": {
+    "en": "Diarrhoea, vomiting and dehydration",
+    "ru": "Понос, рвота и обезвоживание"
+  },
+  "scope": {
+    "en": "For adults and for children from {child} years. For a younger child, use the card “Diarrhoea and vomiting: young child”.",
+    "ru": "Для взрослых и детей от {child} лет. Для ребёнка младше используйте карточку «Понос и рвота у маленького ребёнка»."
+  },
+  "terms": {
+    "en": "diarrhoea diarrhea vomiting dehydration stomach bug food poisoning rehydration salts ors cholera",
+    "ru": "понос диарея рвота тошнота обезвоживание регидрон регидратация соль сахар пищевое отравление кишечная инфекция холера живот"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number if the person is confused or hard to wake, has cold, pale, blue or grey skin, or breathes fast or with difficulty. Also call for vomit with blood, green vomit, a stiff neck, a sudden severe headache or belly pain, or possible poisoning.",
+        "ru": "Звоните в экстренную службу, если человек сбит с толку или его трудно разбудить, кожа холодная, бледная, синяя или серая, дыхание частое или затруднённое. Также звоните при рвоте с кровью или зелёной рвоте, если шея не сгибается, внезапно сильно заболели голова или живот либо возможно отравление."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "dv",
+          "passage": "Call 999 or go to A&E if you or your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drink a lot of water. If you feel sick, start with small sips and drink more little by little. Do not drink alcohol, drinks with caffeine, fruit juice or fizzy drinks.",
+        "ru": "Пейте много воды. Если тошнит, начните с маленьких глотков и понемногу пейте больше. Не пейте алкоголь, напитки с кофеином, фруктовый сок и газировку."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Things you can do to treat dehydration"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Oral rehydration powder replaces the lost sugar and salts. Mix it with safe water exactly as the packet says. For safe water, use the card “Make water safer”.",
+        "ru": "Порошок для регидратации возвращает потерянные сахар и соли. Разведите его безопасной водой точно по инструкции на пакете. Как получить безопасную воду, смотрите в карточке «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "A pharmacist can help with dehydration"
+        },
+        {
+          "source": "whoors",
+          "passage": "How can I use oral rehydration solution to treat someone with cholera?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have no powder, mix {water} litre of safe water, {sugar} teaspoons of sugar and half a teaspoon ({salt}) of salt.",
+        "ru": "Если порошка нет, смешайте {water} литр безопасной воды, {sugar} чайных ложек сахара и половину чайной ложки ({salt}) соли."
+      },
+      "speech": {
+        "en": "If you have no powder, mix {water} litre of safe water, {sugar} teaspoons of sugar and half a teaspoon of salt.",
+        "ru": "Если порошка нет, смешайте {water} литр безопасной воды, {sugar} чайных ложек сахара и половину чайной ложки соли."
+      },
+      "support": [
+        {
+          "source": "whoors",
+          "passage": "How can I use oral rehydration solution to treat someone with cholera?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently if the person cannot keep fluid down, has blood in the diarrhoea, or still has dark urine, little urine or dizziness after rehydration drinks. Also get help for diarrhoea for more than {diarrhoea} days or vomiting for more than {vomiting} days.",
+        "ru": "Срочно обратитесь за медицинской помощью, если жидкость не удерживается, в поносе есть кровь или после раствора для регидратации моча всё ещё тёмная, её мало или кружится голова. Обратитесь за помощью и в том случае, если понос длится больше {diarrhoea} дней или рвота больше {vomiting} дней."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Call 111 now if"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Ask for an urgent GP appointment or get help from NHS 111 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Eat when you feel able to. Rest. Older people and people with a weak immune system must get medical advice early.",
+        "ru": "Ешьте, когда сможете. Отдыхайте. Пожилым людям и людям со слабым иммунитетом лучше рано посоветоваться с медиком."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        },
+        {
+          "source": "dv",
+          "passage": "A pharmacist can help with diarrhoea and vomiting"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands often with soap. Clean the toilet, taps and door handles every day. If possible, do not prepare food for others. Stay at home until {home} days have passed without diarrhoea or vomiting.",
+        "ru": "Часто мойте руки с мылом. Каждый день мойте туалет, краны и дверные ручки. По возможности не готовьте еду для других. Оставайтесь дома, пока не пройдёт {home} дня без поноса и рвоты."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        }
+      ]
+    }
+  ]
+}

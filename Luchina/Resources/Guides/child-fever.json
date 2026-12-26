@@ -1,0 +1,228 @@
+{
+  "format": 1,
+  "id": "child-fever",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "thermometer.high",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "fever": {
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "region": "GB",
+      "published": "2024-01-03",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "febrile": {
+      "title": "Febrile seizures",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/febrile-seizures/",
+      "region": "GB",
+      "published": "2026-11-26",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "A high temperature is 38C or more"
+    },
+    "young": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is under 3 months old and has a temperature of 38C or higher"
+    },
+    "youngtemp": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "is under 3 months old and has a temperature of 38C or higher"
+    },
+    "low": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "high": {
+      "amount": 6,
+      "unit": "month",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "hightemp": {
+      "amount": 39,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "is 3 to 6 months old and has a temperature of 39C or higher"
+    },
+    "long": {
+      "amount": 5,
+      "unit": "day",
+      "source": "fever",
+      "quote": "a high temperature that's lasted for 5 days or more"
+    },
+    "paracetamol": {
+      "amount": 2,
+      "unit": "month",
+      "source": "fever",
+      "quote": "do not give paracetamol to a child under 2 months"
+    },
+    "ibuprofen": {
+      "amount": 3,
+      "unit": "month",
+      "source": "fever",
+      "quote": "who is under 3 months, weighs under 5kg"
+    },
+    "weight": {
+      "amount": 5,
+      "unit": "kilogram",
+      "source": "fever",
+      "quote": "who is under 3 months, weighs under 5kg"
+    },
+    "aspirin": {
+      "amount": 16,
+      "unit": "year",
+      "source": "fever",
+      "quote": "do not give aspirin to children under 16 years of age"
+    }
+  },
+  "title": {
+    "en": "Fever in a child",
+    "ru": "Высокая температура у ребёнка"
+  },
+  "scope": {
+    "en": "For infants and children with a temperature of {fever} °C or more.",
+    "ru": "Для младенцев и детей с температурой {fever} °C и выше."
+  },
+  "terms": {
+    "en": "fever temperature child baby infant hot rash meningitis paracetamol ibuprofen seizure",
+    "ru": "температура жар лихорадка ребёнок младенец горячий сыпь менингит парацетамол ибупрофен нурофен судороги"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number if the child is hard to wake, confused, does not respond as usual, has a stiff neck, cannot bear light, or has a rash that does not fade when you press a glass on it.",
+        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, он сбит с толку или реагирует не как обычно, шея не сгибается, мешает свет или есть сыпь, которая не бледнеет, если прижать к ней стакан."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call if the child has difficulty breathing or breathes very fast, has blue, grey, pale or blotchy skin or lips, has unusually cold hands and feet, or does not stop crying.",
+        "ru": "Также звоните, если ребёнку трудно дышать или он дышит очень часто, кожа или губы синие, серые, бледные или пятнистые, руки и ноги необычно холодные или ребёнок не перестаёт плакать."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a seizure starts, use the card “Seizure”. Call the emergency number if it is the first one. Do not undress the child or cool the child with water.",
+        "ru": "Если начались судороги, действуйте по карточке «Судороги (припадок)». Звоните в экстренную службу, если они случились впервые. Не раздевайте ребёнка и не охлаждайте его водой."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "What to do if your child is having a febrile seizure"
+        },
+        {
+          "source": "febrile",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently for an infant under {young} months with {youngtemp} °C or more, or an infant of {low} to {high} months with {hightemp} °C or more. Without a thermometer, act in the same way if you think that the temperature is high.",
+        "ru": "Срочно обратитесь за медицинской помощью, если у младенца до {young} месяцев температура {youngtemp} °C и выше или у младенца от {low} до {high} месяцев температура {hightemp} °C и выше. Если термометра нет, поступайте так же, когда думаете, что температура высокая."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 111 if your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently also if there is a rash, the child does not want to eat, the fever lasts {long} days or more, or there are signs of dehydration: few wet nappies, sunken eyes, no tears.",
+        "ru": "Срочно обратитесь за помощью и в том случае, если есть сыпь, ребёнок не хочет есть, температура держится {long} дней и дольше или есть признаки обезвоживания: мало мокрых подгузников, запавшие глаза, плач без слёз."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Call 111 if your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give plenty of fluids. Continue to breastfeed. Give food if the child wants it. Check the child regularly, also at night.",
+        "ru": "Давайте много пить. Продолжайте кормить грудью. Давайте еду, если ребёнок хочет. Регулярно проверяйте ребёнка, в том числе ночью."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature: Do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not undress the child to cool the child and do not sponge with water. Do not use too much clothing or too many blankets.",
+        "ru": "Не раздевайте ребёнка, чтобы охладить, и не обтирайте водой. Но и не укутывайте его слишком тепло."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature: Don't"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child is distressed, you can give paracetamol or ibuprofen that is suitable for the child’s age. Follow the leaflet. Do not alternate the two medicines without medical advice. Never give aspirin to a child under {aspirin} years.",
+        "ru": "Если ребёнку плохо от температуры, можно дать парацетамол или ибупрофен, который подходит ему по возрасту. Следуйте инструкции к лекарству. Не чередуйте эти два лекарства без совета медика. Никогда не давайте аспирин детям младше {aspirin} лет."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not give paracetamol to an infant under {paracetamol} months. Do not give ibuprofen to an infant under {ibuprofen} months or under {weight} kg, or to a child with chickenpox or dehydration. For a child with asthma, ask a doctor before you give ibuprofen.",
+        "ru": "Не давайте парацетамол младенцу до {paracetamol} месяцев. Не давайте ибупрофен младенцу до {ibuprofen} месяцев или весом меньше {weight} кг, а также при ветрянке и обезвоживании. Если у ребёнка астма, перед ибупрофеном посоветуйтесь с врачом."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature: Don't"
+        }
+      ]
+    }
+  ]
+}
