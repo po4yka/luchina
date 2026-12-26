@@ -68,8 +68,8 @@
     },
     {
       "text": {
-        "en": "Help the person use their own inhaler for attacks (reliever), with a spacer if there is one. Follow the person’s asthma plan. This card does not state the number of puffs.",
-        "ru": "Помогите человеку воспользоваться его собственным ингалятором для снятия приступа, со спейсером, если он есть. Следуйте личному плану лечения астмы. В этой карточке нет числа вдохов."
+        "en": "Help the person use their own inhaler for attacks (reliever), with a spacer if there is one. Follow the person’s asthma plan. This card does not state the number of puffs: without a plan, follow the leaflet of the inhaler or ask the emergency operator.",
+        "ru": "Помогите человеку воспользоваться его собственным ингалятором для снятия приступа, со спейсером, если он есть. Следуйте личному плану лечения астмы. В этой карточке нет числа вдохов: если плана нет, следуйте инструкции к ингалятору или спросите оператора экстренной службы."
       },
       "support": [
         {
@@ -84,8 +84,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number at once if the person has no inhaler, gets worse at any time, or does not feel better after the full amount from the plan.",
-        "ru": "Сразу звоните в экстренную службу, если ингалятора нет, если в любой момент становится хуже или если не стало лучше после всего количества, указанного в плане."
+        "en": "Call the emergency number at once if the person has no inhaler, gets worse at any time, or does not feel better after the maximum amount from the plan or the leaflet.",
+        "ru": "Сразу звоните в экстренную службу, если ингалятора нет, если в любой момент становится хуже или если не стало лучше после наибольшего количества, указанного в плане или инструкции."
       },
       "support": [
         {
@@ -96,8 +96,8 @@
     },
     {
       "text": {
-        "en": "If it is no better after {again} minutes and the ambulance has not arrived, use the inhaler again, up to the same maximum from the plan.",
-        "ru": "Если через {again} минут не стало лучше, а скорая ещё не приехала, снова используйте ингалятор, не превышая того же максимума из плана."
+        "en": "If it is no better after {again} minutes and the ambulance has not arrived, use the inhaler again, up to the same maximum.",
+        "ru": "Если через {again} минут не стало лучше, а скорая ещё не приехала, снова используйте ингалятор, не превышая того же максимума."
       },
       "support": [
         {
@@ -109,8 +109,8 @@
     },
     {
       "text": {
-        "en": "The person must not drive to hospital. If the person does not respond and does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Больному нельзя садиться за руль. Если человек не реагирует и не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "The person must not drive to hospital. If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Больному нельзя садиться за руль. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -120,6 +120,10 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ]
     },

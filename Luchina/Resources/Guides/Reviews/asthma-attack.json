@@ -1,5 +1,31 @@
 {
-  "content": "373b83958451aef8",
-  "checks": [],
+  "content": "4cbf40e385c72f44",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "373b83958451aef8",
+      "findings": [
+        {
+          "text": "Steps 2 and 3, both, major: a person without an asthma plan has no limit for the inhaler and no condition for the call.",
+          "resolution": "Corrected. The NHS gives a maximum amount for each type of inhaler. The card refers to the plan, the leaflet or the emergency operator, because a card must not state a medicine amount."
+        },
+        {
+          "text": "Step 5, both, major: no instruction for a person who does not respond but breathes normally.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "4cbf40e385c72f44",
+      "findings": []
+    }
+  ],
   "decision": null
 }

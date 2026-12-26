@@ -1,8 +1,10 @@
 """Check every bundled guide. Also check that the verifier rejects wrong data."""
 
 import copy
+import hashlib
 import io
 import runpy
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -91,6 +93,18 @@ class GuideTests(unittest.TestCase):
         self.reject("reviewed format", lambda guide: guide.update(medical=False))
         self.reject("wrong timer", lambda guide: guide["steps"][0].update(timer="child"))
         self.reject("missing or unknown fields", lambda guide: guide.pop("license"))
+
+    def test_a_new_image_needs_a_new_code(self):
+        with tempfile.TemporaryDirectory() as folder:
+            images = Path(folder) / "Assets.xcassets" / "cooling.imageset"
+            images.mkdir(parents=True)
+            (images / "cooling.png").write_bytes(b"first")
+            image = {"name": "cooling", "label": {"en": "Water", "ru": "Вода"}, "sha256": hashlib.sha256(b"first").hexdigest()}
+            self.guide["steps"][0]["illustration"] = image
+            verifier["check_guide"](self.guide, "burns", Path(folder) / "Resources")
+            (images / "cooling.png").write_bytes(b"second")
+            with self.assertRaisesRegex(ValueError, "new image cooling"):
+                verifier["check_guide"](self.guide, "burns", Path(folder) / "Resources")
 
     def test_withdrawals_need_a_reason(self):
         with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):

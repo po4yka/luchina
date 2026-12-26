@@ -241,6 +241,12 @@ The complete plan must also fit in the 16 MiB snapshot. If an event does not fit
 
 A backup contains the reports but no keys, trusted iPhones, messages or queues, because two iPhones must never use one identity.
 
+## Packages
+
+[Packages](PACKAGES.md) specifies the format, the checks and the recovery. `PackageManifest` contains the rules, and the signing tool compiles the same file. `PackageFolder` does each change on the disk and has no network code. `PackageTransfers` receives the events of the background sessions and moves each file. `PackageStore` holds the state for the screens and runs the actions for one package in order. The state on the disk is the source after a restart. The note `stopped.json` separates a pause or an error from an interrupted transfer.
+
+`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.
@@ -275,6 +281,7 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 | [Pressure](../Luchina/Features/Tools/PressureView.swift) | [pressure](../Core/src/pressure.rs) | Compares the first and last recorded readings if at least 10 minutes separate them. A difference below 1 hPa is not a clear change. The altitude uses the International Standard Atmosphere. |
 | [Height and slope](../Luchina/Features/Tools/MeasureView.swift) | [measure](../Core/src/measure.rs) | Uses the horizontal distance and two angles up to 80°. The range combines an error of 5% in the distance and 1° in each angle. |
 | [Distance to a storm](../Luchina/Features/Tools/StormView.swift) | [storm](../Core/src/storm.rs) | Uses 343 m/s for a delay of up to 120 seconds. |
+| [Sun, Moon and stars](../Luchina/Features/Tools/SkyView.swift) | [sky](../Core/src/sky.rs) | Uses Astronomy Engine and 68 stars. Each function accepts the years 1900 to 2099. |
 | [Unit converter](../Luchina/Features/Tools/UnitsView.swift) | [units](../Core/src/units.rs) | Uses the exact definitions. The factors in Foundation are rounded and change the sixth digit of some results. |
 
 [SignalSound](../Luchina/Features/Tools/SignalSound.swift) repeats a generated sound through the iPhone speaker for the [whistle](../Luchina/Features/Tools/WhistleView.swift) and Morse code. The playback audio category ignores silent mode. The sound does not start, or stops, when another audio output is connected, because a loud signal in headphones can damage hearing. The message tells the user to unplug the headphones or to turn off Bluetooth. The app does not select the speaker itself, because iOS permits that only in an audio category that can record. An interruption stops the sound. Only the user can start it again. After the signal stops, the app restores the default audio category for guide speech. Morse code uses the pulses of `SignalLight` for the light and the volume of the sound, so both have the same timing.
@@ -283,9 +290,17 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 
 A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock while a signal, a sensor or a storm timer runs. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet covers the stop button, so it stops the sound. A light signal continues. If the light or the sound of Morse code fails, the other output continues and the screen shows the problem.
 
+The sky tool sends the limits of the local day to Rust. Swift calculates them in the time zone of the place, so a day with a change of the clock has 23 or 25 hours. Rust returns every sunrise and sunset in this interval. Polar day and polar night are separate states without times. The next event after a polar period has a date. Coordinates do not give a time zone without a map of the zones. Thus the user selects the zone, and the screen shows a warning if its offset differs from the solar time by more than 3.5 hours.
+
+[StarsView](../Luchina/Features/Tools/StarsView.swift) gives the direction of north from an object that is visible at this time: the shadow of the Sun, Polaris, the Moon, or the brightest planet or star at a useful height. Polaris needs a darker sky than the brightest stars. In daylight, at least about half of the Moon must be lit, because a crescent is hard to see and close to the Sun. For a selected time, a warning tells the user not to use the direction now. The chart follows the compass only if the direction is from true north, its accuracy is 20° or better, and the chart shows the current place and time. In all other cases, the screen gives the reason, and the user selects the direction. In the dark, the screen opens with a red display. The user can turn it off.
+
+[engine.rs](../Core/src/sky/engine.rs) declares the C functions of the library by hand, so the build needs no binding generator and no separate compiler setting for the simulator. `cc` compiles the file in [Core/vendor/astronomy](../Core/vendor/astronomy) for each target. The library does not check coordinates, so [sky.rs](../Core/src/sky.rs) rejects invalid coordinates and dates before the first call. The core does not declare the functions that change global tables or can stop the process.
+
 [Phrasebook](../Luchina/Features/Tools/Phrasebook.swift) reads one file for each language and hides the urgent phrases without a human review. [PhraseSpeaker](../Luchina/Features/Tools/PhrasebookView.swift) uses the playback audio category while it speaks and then restores the default category. See [Phrasebook](PHRASEBOOK.md) for the files and the review.
 
 The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
+
+The audio session can block its thread for many seconds. Therefore the rhythm, the whistle and Morse code do all audio work on `SoundActor`, one background queue that keeps the order of starts and stops. The visible beat starts at once. If the sound does not start in one second, the card says that there is no sound. A stop cancels a start that is not complete, so no sound follows.
 
 ## Build boundaries
 
@@ -293,7 +308,7 @@ The CPR rhythm also turns off Auto-Lock. A lock at the start could close the car
 
 ## Planned boundaries
 
-These interfaces describe work after the 0.6 family exchange. No remote package loader or backup service exists in this build.
+These interfaces describe work after the 0.6 family exchange. No backup service exists in this build.
 
 | Boundary | Design rule |
 | --- | --- |
@@ -301,6 +316,5 @@ These interfaces describe work after the 0.6 family exchange. No remote package 
 | Rust and UniFFI | Move independently testable domain rules into Rust as they appear. Split domain, readiness, family, events, sync, network, regions, content, search and FFI into workspace crates only as each gains real behavior. Keep the ABI small and typed. |
 | Protected data | Separate household records, event log and private attachments from public packages, maps, indexes, model files and preferences. Never put secrets in the package catalog. |
 | Device recovery | Extend local file recovery to trusted family devices. Keep the last durable plan if authentication, validation or storage fails. Test recovery without the source device. |
-| Content packages | Require a signed manifest and supported schema before loading external content. Track IDs, region, language, license, review, size, dependencies and revocation. Download in verified chunks, stage changes, block unauthorized rollback and keep a known good copy until activation succeeds. |
 
 The [family exchange](#family-exchange) sends the whole plan to each trusted iPhone. Access for a group, a relay through a third iPhone and shared stock movements need a new event schema. Never require background discovery or a relay for the local workflow.

@@ -106,7 +106,7 @@ Keep critical guides, family status and diagnostics free of payment checks. Do n
 
 ## Content and storage targets
 
-Every distributed package needs an ID, type, version, applicable languages and regions, provenance, publication and review dates, license, size before and after installation, dependencies and compatibility. Require authenticated updates, integrity checks, resume, revocation and a known good installation until verification succeeds. Require the [medical content review](#medical-content-review) for urgent medical content. Label reference material separately. Never use an unreviewed article or machine translation as an urgent instruction.
+Every distributed package needs an ID, type, version, applicable languages and regions, provenance, publication and review dates, license, size before and after installation, dependencies and compatibility. Require authenticated updates, integrity checks, resume, revocation and a known good installation until verification succeeds. Require the [medical content review](#medical-content-review) for urgent medical content. See [Packages](PACKAGES.md) for the format. Label reference material separately. Never use an unreviewed article or machine translation as an urgent instruction.
 
 | Optional installation level | Planning budget | Contents |
 | --- | ---: | --- |

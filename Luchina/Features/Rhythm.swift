@@ -2,11 +2,11 @@ import AVFoundation
 import SwiftUI
 
 /// Plays one click for each beat. The audio hardware clock keeps the rate.
-@MainActor final class RhythmSound {
+@SoundActor final class RhythmSound {
     let engine = AVAudioEngine()
     private let player = AVAudioPlayerNode()
 
-    init() { engine.attach(player) }
+    nonisolated init() { engine.attach(player) }
 
     /// One beat: a short tone, then silence. The player repeats this buffer.
     nonisolated static func beat(rate: Double, format: AVAudioFormat) -> AVAudioPCMBuffer? {
@@ -28,6 +28,8 @@ import SwiftUI
         // Playback ignores silent mode. Ducking also makes the session mixable.
         try session.setCategory(.playback, options: .duckOthers)
         try session.setActive(true)
+        // The user can stop the rhythm while the session starts.
+        try Task.checkCancellation()
         player.stop()
         engine.stop()
         guard let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1),
@@ -49,16 +51,17 @@ import SwiftUI
     }
 }
 
-/// Runs the visible beat. The beat continues if the sound stops.
+/// Runs the visible beat. The beat never waits for the sound and continues without it.
 @MainActor @Observable final class Rhythm {
     private(set) var started: Date?
-    private(set) var hasSound = false
+    private(set) var isSilent = false
     @ObservationIgnored private var rate = 0.0
     @ObservationIgnored private var origin: TimeInterval = 0
-    @ObservationIgnored private let play: @MainActor (Double, TimeInterval) throws -> Void
-    @ObservationIgnored private let silence: @MainActor () -> Void
+    @ObservationIgnored private var attempt: Task<Void, Error>?
+    @ObservationIgnored private let play: @SoundActor (Double, TimeInterval) throws -> Void
+    @ObservationIgnored private let silence: @SoundActor () -> Void
 
-    init(play: @escaping @MainActor (Double, TimeInterval) throws -> Void, silence: @escaping @MainActor () -> Void) {
+    init(play: @escaping @SoundActor (Double, TimeInterval) throws -> Void, silence: @escaping @SoundActor () -> Void) {
         self.play = play
         self.silence = silence
     }
@@ -80,21 +83,41 @@ import SwiftUI
     func stop() {
         guard started != nil else { return }
         started = nil
-        hasSound = false
-        silence()
+        isSilent = false
+        attempt?.cancel()
+        attempt = nil
+        Task { @SoundActor [silence] in silence() }
         KeepAwake.set(false, for: self)
     }
 
     func resumeSound() {
         guard started != nil else { return }
-        do {
+        attempt?.cancel()
+        let attempt = Task { @SoundActor [play, rate, origin] in
+            try Task.checkCancellation()
             try play(rate, origin)
-            hasSound = true
-        } catch { hasSound = false }
+        }
+        self.attempt = attempt
+        let late = Task {
+            try await Task.sleep(for: .seconds(1))
+            try Task.checkCancellation()
+            if self.attempt == attempt { isSilent = true }
+        }
+        Task {
+            let result = await attempt.result
+            late.cancel()
+            guard self.attempt == attempt else { return }
+            if case .success = result { isSilent = false } else { isSilent = true }
+        }
     }
 
     /// The system stopped the sound, for example for a call.
-    func loseSound() { hasSound = false }
+    func loseSound() {
+        guard started != nil else { return }
+        attempt?.cancel()
+        attempt = nil
+        isSilent = true
+    }
 
     /// The heart is bright in the first half of each beat.
     nonisolated static func isBeat(_ date: Date, from start: Date, rate: Double) -> Bool {
@@ -116,7 +139,7 @@ struct RhythmControl: View {
                         .frame(maxWidth: .infinity)
                 }
                 .accessibilityHidden(true)
-                if !rhythm.hasSound {
+                if rhythm.isSilent {
                     Label(app.text("No sound. Follow the visible beat.", table: "Guides"), systemImage: "speaker.slash.fill")
                     Button(app.text("Try the sound again", table: "Guides")) { rhythm.resumeSound() }
                         .frame(minHeight: 44)

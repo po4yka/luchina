@@ -1,0 +1,176 @@
+# Packages
+
+A package adds public content to the app: a map, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
+
+**No package is available now.** There is no server and no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
+
+## Files on the server
+
+A package has no archive. Its files are on the server with their usual names, so the app needs no archive library and no second copy of the data during installation.
+
+```text
+catalog.json
+<id>/<version>/<path of each file>
+```
+
+`catalog.json` contains the signed manifest of the current version of each package. The key of an entry is the package ID.
+
+```json
+{
+  "format": 1,
+  "packages": {
+    "map.georgia": { "manifest": "Base64 of the manifest file", "signature": "Base64 of 64 bytes" }
+  }
+}
+```
+
+The signature is Ed25519. It covers the text `Luchina package 1`, one line feed and the exact bytes of the manifest. The app does not normalize JSON. The catalog itself has no signature. A changed catalog can hide a package or offer an older one. It cannot supply content that the owner did not sign.
+
+Never change a file below `<id>/<version>/`. Publish a new version.
+
+## Manifest
+
+```json
+{
+  "format": 1,
+  "id": "map.georgia",
+  "type": "map",
+  "version": 3,
+  "minimumApp": "0.9.0",
+  "name": { "en": "Map of Georgia", "ru": "Карта Грузии" },
+  "published": "2026-12-26",
+  "reviewed": "2026-12-20",
+  "languages": ["ka", "en"],
+  "regions": ["GE"],
+  "license": "ODbL-1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "source": "https://www.openstreetmap.org/copyright",
+  "size": 734003200,
+  "files": [
+    { "path": "tiles/georgia.pmtiles", "size": 734003200, "sha256": "64 lowercase hexadecimal digits" }
+  ]
+}
+```
+
+| Field | Rule |
+| --- | --- |
+| `format` | `1`. The app refuses a different number. |
+| `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
+| `type` | `map`, `book`, `document`, `guides` or `model` |
+| `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
+| `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
+| `name` | Text for each interface language. `en` is required and is the fallback. |
+| `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. |
+| `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. |
+| `license`, `attribution`, `source` | Required text and an HTTPS address. The app shows them before the download. |
+| `size` | The sum of the file sizes in bytes. It is the size of the download and of the installed package. |
+| `files` | 1–1,000 files. Each file has 1 byte or more. The total is 1 TB or less. |
+
+A path has at most 200 characters and 8 parts. Each part contains only `A`–`Z`, `a`–`z`, `0`–`9`, `.`, `_` and `-`, and does not start with a dot. Two paths that differ only in letter case are duplicates. A path cannot be a folder of another path. A manifest has at most 1 MiB and a catalog at most 8 MiB.
+
+Format 1 has no dependencies. A package must work without other packages. A dependency needs a new format number, so an earlier app refuses it.
+
+## Checks and installation
+
+The app does these steps in this order. A failure at any step keeps the installed version.
+
+1. Check the signature of the manifest with each trusted key. Only then read the manifest and check each rule above.
+2. Refuse a manifest for another ID, for a later app, or with a version that is not higher than the installed version. Refuse a version that is lower than the version memory.
+3. Compare the size with the free space. Keep 200 MB free.
+4. Download each file to `Staging/<id>/<version>/Files/`. Stop if a file is larger than its declared size.
+5. Read each file in parts of 1 MiB and compare the size and the SHA-256 hash. Delete a file that is not correct, so the next attempt downloads only this file.
+6. For guide updates, save the withdrawals.
+7. Save the signed manifest as `Versions/<id>.json`. It is the version memory.
+8. Rename the staged folder to `Installed/<id>/<version>`. The file system does this in one step.
+9. Delete the earlier version and the rest of the staged files.
+
+| Interruption | State at the next start |
+| --- | --- |
+| Before step 8 | The earlier version is active. The staged files stay. The app follows a transfer that still runs, or repeats step 5 if all files are there. Without a running transfer, the package is paused and the user continues it. |
+| Between steps 8 and 9 | The highest version with a correct signature is active. The app deletes the other versions that it does not need. |
+
+The app checks the signature and the file sizes again when it reads an installed package. It checks the hash of guide files each time. It does not calculate the hash of a large file again, because this takes too long at start. If an installed package is not readable, the app shows an error and deletes nothing. The user can remove it.
+
+The version memory stays after the removal of a package. The app then accepts the same version or a higher one, but not an older one. Without this rule, a changed catalog could give the user an old map or an old guide with a known error. The memory is a signed manifest and not a number. If the app no longer trusts its key, the app ignores it, so a stolen key cannot block later packages. A new installation of the app has no memory. The withdrawals of guides also stay in effect.
+
+The files are in `Application Support/Packages`. This folder is not in backups. The protection class is `completeUntilFirstUserAuthentication`, so a download can finish on a locked iPhone. After a restart, the files are readable only after the first unlock of the iPhone. They never depend on the lock of the plan. The withdrawal list has no protection class because it must always be readable.
+
+## Downloads
+
+- Two background `URLSession` sessions transfer the files. One never uses mobile data, a personal hotspot or a network in Low Data Mode. The other can use them. The user selects the second one with Use mobile data. The app moves active downloads to the other session when this choice changes.
+- The transfer continues when the user leaves the app or the system ends it. If the user closes the app in the app switcher, iOS stops the transfer. The app then shows it as paused.
+- Pause keeps the received part of each file. If the file on the server changed, the server sends the full file again. The hash check then accepts or refuses it.
+- iOS can start the app in the background when a download finishes. If this occurs before the first unlock after a restart, the saved language and region are not readable. The app then waits and reads them again after the unlock. It does not open the setup, because the setup would replace them.
+- The app asks for the catalog only when the user taps Check for packages.
+
+## Guide updates and withdrawal
+
+A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest version of a guide that passes the same approval rules as a bundled guide. In a package, `meeting-point` and `share-status` also need a review record. A guide can use only illustrations that are in the app.
+
+`withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the entries of both files. The app only adds entries to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
+
+If a guide is open at the time of its withdrawal, the app replaces its steps with a warning and stops the speech and the rhythm. The emergency call stays on the screen. An update without a withdrawal does not change an open guide.
+
+## Use a package in a feature
+
+```swift
+for map in PackageStore.shared.installed.values where map.manifest.type == .map {
+    let tiles = map.url("tiles/georgia.pmtiles")
+}
+```
+
+`url` returns `nil` if the manifest does not contain the path. An update changes the address, so read it again after a change of `installed`. A file that is already open stays readable after an update. Validate the content as untrusted input in the reader. A signature proves the origin and not the correctness of a file.
+
+## Create a key and sign
+
+Only the owner of the project does this. The tool uses the same rules as the app. It runs on a Mac and publishes nothing.
+
+1. Create the key outside the repository, for example on an encrypted disk image. The tool never overwrites a key and refuses a path in a Git worktree. It prints the public key.
+
+    ```sh
+    ./scripts/package.sh create-key /Volumes/Keys/luchina-1.key
+    ```
+
+2. Put the files of the package in one folder. Write a manifest without `size` and `files`. Sign it. The tool copies the files to the output folder and updates `catalog.json` there.
+
+    ```sh
+    ./scripts/package.sh sign /Volumes/Keys/luchina-1.key manifest.json files/ output/
+    ```
+
+3. Check the output with the public key. This command checks all signatures, rules and hashes.
+
+    ```sh
+    ./scripts/package.sh verify "public key" output/
+    ```
+
+Keep two copies of the private key in different places. The file is not encrypted. Never put it in the repository, in a CI secret or on the server.
+
+### Change the key
+
+1. Create the new key. Add its public key to `PackageTrust.keys` and keep the old one. Release the app.
+2. Wait until most users have this version. Then sign new versions with the new key.
+3. Remove the old public key in a later release, after each package has a version with the new signature. The app no longer opens packages that only the old key signed.
+
+If a private key is lost, do the same steps. If someone else got the key, remove its public key at once and release the app. Installed packages from this key then stop working, and the user must download them again. Withdrawals stay in effect.
+
+## Open the downloads
+
+These points are open. The owner must complete them before a release can accept a package:
+
+- Create the production key and add the public key to `PackageTrust.keys`.
+- Select the hosting and set `PackageTrust.server` to its HTTPS address.
+- Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
+
+### Recommended hosting
+
+Use Cloudflare R2 with a custom domain. The figures are from the [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) pages on 26 December 2026.
+
+| Point | Value |
+| --- | --- |
+| Storage | 10 GB free, then $0.0185 for each GB in a month from 1 January 2027. 200 GB cost about $3.50 in a month. |
+| Data transfer to users | Free. This is the reason for the choice, because one map has several gigabytes. |
+| Requests | 10 million reads in a month are free, then $0.36 for each million. |
+| Public address | Use a custom domain. The `r2.dev` address has a rate limit and is only for tests. |
+| Cache | The Free, Pro and Business plans cache files up to 512 MB. The server sends larger files from the bucket. |
+
+Check the maximum object size and the upload method for files above 5 GB before setup. R2 sees the IP address of the user and the selected package. Turn off request logs that you do not need. GitHub Releases needs no new account, but [limits each file](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) to less than 2 GiB, so it cannot hold large maps or models without splitting.

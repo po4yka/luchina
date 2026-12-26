@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 @main
@@ -13,6 +14,9 @@ struct LuchinaApp: App {
 
     var body: some Scene {
         WindowGroup { RootView() }
+            // iOS starts the app for these sessions when it finishes or stops the downloads.
+            .backgroundTask(.urlSession(PackageStore.sessions[0])) { await PackageStore.shared.finishBackgroundWork(PackageStore.sessions[0]) }
+            .backgroundTask(.urlSession(PackageStore.sessions[1])) { await PackageStore.shared.finishBackgroundWork(PackageStore.sessions[1]) }
     }
 }
 
@@ -42,16 +46,56 @@ enum SectionTab: Hashable, CaseIterable, Identifiable {
     }
 }
 
+enum StartScreen: Equatable {
+    case main(AppLocale), setup, waiting
+
+    /// iOS can start the app for a download before the first unlock after a restart. The saved selection is then not readable.
+    /// That is not a first run: the setup would replace the saved selection.
+    init(identifier: String, isReadable: Bool) {
+        self = AppLocale(identifier: identifier).map(Self.main) ?? (isReadable ? .setup : .waiting)
+    }
+}
+
+/// Knows if the saved settings are readable. The first unlock and the start of the use both end the wait.
+@Observable @MainActor
+final class SavedSelection {
+    private(set) var isReadable: Bool
+    /// The value after the wait. `AppStorage` can still have the empty value of the start.
+    private(set) var identifier = ""
+    @ObservationIgnored private var unlock: AnyCancellable?
+
+    init(isReadable: Bool = UIApplication.shared.isProtectedDataAvailable, center: NotificationCenter = .default, settings: UserDefaults = .standard) {
+        self.isReadable = isReadable
+        guard !isReadable else { return }
+        // UIKit posts both on the main thread.
+        unlock = center.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)
+            .merge(with: center.publisher(for: UIApplication.didBecomeActiveNotification))
+            .first()
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated {
+                    CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication)
+                    self?.identifier = settings.string(forKey: "appLocale") ?? ""
+                    self?.isReadable = true
+                }
+            }
+    }
+}
+
 struct RootView: View {
     @AppStorage("appLocale") private var identifier = ""
+    @State private var saved = SavedSelection()
 
     var body: some View {
-        if let app = AppLocale(identifier: identifier) {
+        switch StartScreen(identifier: identifier.isEmpty ? saved.identifier : identifier, isReadable: saved.isReadable) {
+        case let .main(app):
             MainTabs { identifier = $0.identifier }
                 .environment(\.appLocale, app)
                 .environment(\.locale, app.currentLocale)
-        } else {
+        case .setup:
             SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
+        case .waiting:
+            // Nobody sees this screen, because the iPhone is locked.
+            Color(uiColor: .systemGroupedBackground)
         }
     }
 }
@@ -131,15 +175,13 @@ private struct MainTabs: View {
         .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles() } }
         .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop() } }
         .sheet(item: $resumed) { place in
-            if let guide = Guide.catalog(app).first(where: { $0.id == place.id }) {
-                NavigationStack {
-                    GuideView(guide: guide, place: place)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
-                            }
+            NavigationStack {
+                GuideView(place: place)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
                         }
-                }
+                    }
             }
         }
         .onChange(of: app) {
@@ -158,9 +200,13 @@ private struct MainTabs: View {
                 interrupted = session.guide
                 resumed = nil
                 lock()
-            } else if next == .active, let place = interrupted {
-                interrupted = nil
-                resumed = place
+            } else if next == .active {
+                // A start before the first unlock of the iPhone cannot read the packages.
+                PackageStore.shared.refresh()
+                if let place = interrupted {
+                    interrupted = nil
+                    resumed = place
+                }
             }
         }
     }

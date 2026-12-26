@@ -52,6 +52,15 @@
       "published": "2026-03-12",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -77,8 +86,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you. Then call the emergency number or go to hospital at once, even if there are no signs yet. Signs can start hours or days later. The poisoned person must not drive.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Затем сразу звоните в экстренную службу или отправляйтесь в больницу, даже если признаков ещё нет. Они могут появиться через часы или дни. Пострадавшему нельзя садиться за руль."
+        "en": "Make sure that the place is safe for you. If it can be gas or carbon monoxide, everybody must go outside at once. Do not go back in until you get advice. Call the emergency number or go to hospital at once, even if there are no signs yet. Signs can start hours or days later. The poisoned person must not drive.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Если это может быть газ, в том числе угарный, всем нужно сразу выйти на улицу. Не возвращайтесь, пока не получите совет специалистов. Сразу звоните в экстренную службу или отправляйтесь в больницу, даже если признаков ещё нет. Они могут появиться через часы или дни. Пострадавшему нельзя садиться за руль."
       },
       "support": [
         {
@@ -92,6 +101,26 @@
         {
           "source": "poison",
           "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. If the person is awake, keep talking and keep checking the breathing.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Если человек в сознании, говорите с ним и постоянно проверяйте дыхание."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you're waiting for medical help: Do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
         }
       ]
     },
@@ -125,22 +154,6 @@
     },
     {
       "text": {
-        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. If the person is awake, keep talking and keep checking the breathing.",
-        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Если человек в сознании, говорите с ним и постоянно проверяйте дыхание."
-      },
-      "support": [
-        {
-          "source": "poison",
-          "passage": "While you're waiting for medical help: Do"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cardiac arrest"
-        }
-      ]
-    },
-    {
-      "text": {
         "en": "Look for the packaging, bottle, medicine or plant and take it to the hospital. If the person vomits, put some of the vomit in a container for the medical team.",
         "ru": "Найдите упаковку, бутылку, лекарство или растение и возьмите с собой в больницу. Если человека вырвало, соберите немного рвоты в ёмкость для медиков."
       },
@@ -153,8 +166,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is on the skin, protect your hands with gloves if you can. Take off clothing with the chemical on it and brush off dry chemicals. Rinse the skin with a lot of cool or lukewarm water for about {rinse} hour. Put no cream on it.",
-        "ru": "Если химическое вещество попало на кожу, по возможности наденьте перчатки. Снимите загрязнённую одежду и стряхните сухое вещество. Промывайте кожу большим количеством прохладной или чуть тёплой воды около {rinse} часа. Не наносите кремы."
+        "en": "If a chemical is on the skin, act at once. Protect your hands with gloves if you can. Take off clothing with the chemical on it and brush off dry chemicals. Rinse the skin with a lot of cool or lukewarm water for about {rinse} hour. Put no cream on it.",
+        "ru": "Если химическое вещество попало на кожу, действуйте сразу. По возможности наденьте перчатки. Снимите загрязнённую одежду и стряхните сухое вещество. Промывайте кожу большим количеством прохладной или чуть тёплой воды около {rinse} часа. Не наносите кремы."
       },
       "support": [
         {
@@ -165,8 +178,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is in the eye, use the card “Eye injury or chemical in the eye”.",
-        "ru": "Если вещество попало в глаз, действуйте по карточке «Травма глаза или химия в глазу»."
+        "en": "If a chemical is in the eye, start to rinse at once and use the card “Eye injury or chemical in the eye”.",
+        "ru": "Если вещество попало в глаз, сразу начинайте промывать и действуйте по карточке «Травма глаза или химия в глазу»."
       },
       "support": [
         {

@@ -39,6 +39,8 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Exchange tests](../LuchinaTests/ExchangeTests.swift) | Invitations, removal, delivery states, repeated and late events, damaged data, conflicts, a backup without keys, an exchange in 20-byte radio pieces with a broken connection, and an exchange over the local network |
 | [Exchange UI tests](../LuchinaUITests/ExchangeFlowTests.swift) | A status from Now to a selected iPhone, a message, removal, invitation and codes, and large text |
 | [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, the content code, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
+| [Package tests](../LuchinaTests/PackageTests.swift) | Unsafe manifests, signatures, memory use for a file of 1 GB, installation, damaged, wrong and older packages, free space, pause, a changed file, recovery at each step and offline withdrawal. A local HTTP server supplies the files. |
+| [Package UI tests](../LuchinaUITests/PackageFlowTests.swift) | The closed state in three languages, a background download that continues after the app ends, pause, a damaged file, missing space and an unavailable list |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, hidden urgent phrases, suggested language, direction, fonts and voices |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |
 | [Family UI tests](../LuchinaUITests/FamilyFlowTests.swift) | Members, a report with its origin, contact times, plan confirmation, PDF preview, lock, the CPR rhythm over a private screen, and large text in three languages |
@@ -138,9 +140,24 @@ Record the iPhone models, times and battery use. Check VoiceOver on the code, st
 
 ## Physical device checks
 
+The [sky tests](../Core/src/sky.rs) compare the core with [published values](../Core/src/sky/reference.rs) of the U.S. Naval Observatory, read on 26 December 2026. The largest accepted differences are larger than the measured differences:
+
+| Values | Published data | Accepted | Measured |
+| --- | --- | --- | --- |
+| Sunrise and sunset | 16 days in Quito, Tbilisi, Berlin, Tromsø and Sydney, with polar day, polar night and the days next to them. The table rounds to one minute. | 40 s | 30 s |
+| Moon phase | 50 principal phases in 2026 | 0.02° and 90 s | In limits |
+| Sun, Moon, planets and stars | More than 140 positions at five places and times | 0.05° | 0.03° |
+| Second set, collected by the reviewer | 19 local days in Mumbai, Kathmandu, Berlin, Sydney, Kiritimati, Tromsø and McMurdo, with days of 23 and 25 hours and a day with two sunsets | 60 s, and 300 s in Tromsø | In limits |
+| Second set, collected by the reviewer | 14 positions in Tbilisi and Sydney. Jupiter, Mars and Venus come from JPL Horizons. | 0.05° | In limits |
+
+Other core tests check invalid coordinates and dates, the poles, ±180° and calls from eight threads at the same time.
+
+[Sky tests](../LuchinaTests/SkyTests.swift) check the local day on a change of the clock, the polar states, the time zone warning, the chart and the names. [Sky flow tests](../LuchinaUITests/SkyFlowTests.swift) open the screens with the plan locked.
+
 - In airplane mode with the plan locked, open each tool in Now → Tools. Refuse each permission and check the explanation. Then allow it in the iPhone settings and check the tool again.
 - Start the whistle with silent mode on. Check the warning before the first use, the loudness and the stop button. Receive a call, start music in another app, connect headphones, go back and press the side button. The sound must stop each time and must not start again. Then start the whistle with wired headphones connected, and again with Bluetooth headphones. Keep the headphones off your ears. The sound must not start, and the app must show how to disconnect them. Follow the message and start the whistle again. iOS must not ask for the microphone. Repeat with Morse code, light and sound. Compare the light and the sound, and decode the signal with an independent decoder.
 - Compare the compass with a reference compass in portrait and landscape, near metal and after the figure eight. Compare the coordinates with a known point. Check the time of the position outdoors and indoors.
+- At night in airplane mode, open Sun, Moon and stars. Compare the chart, the list and the direction of north with the sky and a reference compass. Check the red display outdoors, with the largest text and with VoiceOver. By day, compare the direction from the shadow with the reference compass. Repeat with location access off.
 - In airplane mode with silent mode on, open Phrasebook. Play a phrase in each language that has a voice, also with headphones. For a language without a voice, check the message. Install a voice in the iPhone settings and check the card again. Let VoiceOver read a phrase.
 - Compare the pressure with a nearby weather station and the altitude with a known height. Keep the screen open for more than 10 minutes, then come back an hour later. The change must show only the recorded period.
 - Measure an object of known height and a surface of known angle. The known height must be inside the range. Check the angle with and without a case.
