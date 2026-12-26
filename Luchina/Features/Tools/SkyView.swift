@@ -87,6 +87,9 @@ struct SkyView: View {
     @State private var usesNow = true
     @State private var selected = Date.now
 
+    /// The core accepts the years 1900 to 2099. One day at each end is free for the limits of the local day.
+    private static let dates = Date(timeIntervalSince1970: -2_208_902_400) ... Date(timeIntervalSince1970: 4_102_358_400)
+
     private var zone: TimeZone { zoneName.flatMap(TimeZone.init(identifier:)) ?? .current }
 
     private var place: SkyPlace? {
@@ -167,7 +170,7 @@ struct SkyView: View {
         Section {
             Toggle(app.text("Use the time now", table: "Sky"), isOn: $usesNow).accessibilityIdentifier("sky.now")
             if !usesNow {
-                DatePicker(app.text("Date and time", table: "Sky"), selection: $selected)
+                DatePicker(app.text("Date and time", table: "Sky"), selection: $selected, in: Self.dates)
                     .environment(\.timeZone, zone)
                     .environment(\.locale, app.locale)
             }

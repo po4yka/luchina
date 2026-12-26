@@ -62,7 +62,18 @@ final class SkyFlowTests: XCTestCase {
         app.buttons["sky.stars"].tap()
         find(text("stars.compass"))
         XCTAssertTrue(text("stars.compass").label.contains("another place"))
+        XCTAssertFalse(text("stars.selectedTime").exists)
         capture("coordinates")
+
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        for _ in 0 ..< 4 { app.swipeDown() }
+        let now = app.switches["sky.now"].firstMatch
+        find(now)
+        now.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        find(app.buttons["sky.stars"])
+        app.buttons["sky.stars"].tap()
+        XCTAssertTrue(text("stars.selectedTime").waitForExistence(timeout: 8))
+        capture("selected-time")
     }
 
     func testSkyWithoutLocationAtLargeText() {

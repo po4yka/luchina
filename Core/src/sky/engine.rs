@@ -100,6 +100,8 @@ struct Spherical {
     dist: f64,
 }
 
+// SAFETY: The types above have the sizes, field offsets and enum values of `astronomy.h` 2.1.19 on arm64. These functions
+// take values or a unique reference to a `Time`, keep no pointer and accept any number: `safe` needs no more conditions.
 unsafe extern "C" {
     safe fn Astronomy_TimeFromDays(ut: f64) -> Time;
     safe fn Astronomy_MakeObserver(latitude: f64, longitude: f64, height: f64) -> Observer;

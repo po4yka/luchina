@@ -18,6 +18,8 @@ const PLANETS: [(&str, std::ffi::c_int); 5] = [
 
 /// Below this altitude of the Sun, the brightest stars are visible.
 const DARK: f64 = -6.;
+/// Polaris is weaker than the brightest stars and becomes visible later.
+const DARK_FOR_POLARIS: f64 = -9.;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]
 pub enum Daylight {
@@ -191,7 +193,7 @@ pub fn sky(latitude: f64, longitude: f64, time: f64) -> Option<Sky> {
     });
     let is_dark = sun_altitude < DARK;
     Some(Sky {
-        north: north(&objects, is_dark),
+        north: north(&objects, sun_altitude),
         objects,
         is_dark,
     })
@@ -199,7 +201,8 @@ pub fn sky(latitude: f64, longitude: f64, time: f64) -> Option<Sky> {
 
 /// Selects an object that is easy to find. A high object gives a poor direction.
 /// Low objects are often behind buildings and trees.
-fn north(objects: &[SkyObject], is_dark: bool) -> Option<NorthReference> {
+fn north(objects: &[SkyObject], sun_altitude: f64) -> Option<NorthReference> {
+    let is_dark = sun_altitude < DARK;
     let within = |o: &&SkyObject, low: f64, high: f64| (low..=high).contains(&o.altitude);
     let find = |kind, low, high| {
         objects
@@ -210,9 +213,10 @@ fn north(objects: &[SkyObject], is_dark: bool) -> Option<NorthReference> {
         .iter()
         .find(|o| o.name == "Polaris" && within(o, 10., 70.));
     let object = find(SkyKind::Sun, 3., 65.)
-        .or(polaris.filter(|_| is_dark))
-        // A thin crescent near the Sun is hard to see. Its magnitude is weaker than -6.
-        .or(find(SkyKind::Moon, 5., 65.).filter(|o| o.magnitude < -6.))
+        .or(polaris.filter(|_| sun_altitude < DARK_FOR_POLARIS))
+        // A thin crescent near the Sun is hard to see. In daylight, the search for it is also a danger
+        // for the eyes, so about half of the disc must be lit.
+        .or(find(SkyKind::Moon, 5., 65.).filter(|o| o.magnitude < if is_dark { -6. } else { -10. }))
         .or_else(|| {
             objects
                 .iter()
@@ -379,14 +383,28 @@ mod tests {
         };
         let vega = object(SkyKind::Star, "Vega", 270., 40., 0.03);
         assert_eq!(
-            super::north(std::slice::from_ref(&vega), true)
+            super::north(std::slice::from_ref(&vega), -10.)
                 .unwrap()
                 .turn,
             90.
         );
-        assert_eq!(super::north(&[vega], false), None);
+        assert_eq!(super::north(std::slice::from_ref(&vega), -5.), None);
+        // In bright twilight, Polaris is not visible yet, but Vega is.
+        let polaris = object(SkyKind::Star, "Polaris", 0.5, 42., 2.02);
+        let both = [vega, polaris];
+        let name = |sun| super::north(&both, sun).unwrap().object.name;
+        assert_eq!(
+            (name(-7.), name(-10.)),
+            ("Vega".to_string(), "Polaris".to_string())
+        );
         let crescent = object(SkyKind::Moon, "Moon", 90., 20., -5.);
-        assert_eq!(super::north(&[crescent], false), None);
+        assert_eq!(super::north(&[crescent], -10.), None);
+        // A crescent that is 45 degrees from the Sun is useful at night only.
+        let crescent = object(SkyKind::Moon, "Moon", 90., 20., -8.);
+        assert_eq!(super::north(std::slice::from_ref(&crescent), 70.), None);
+        assert!(super::north(&[crescent], -10.).is_some());
+        let half = object(SkyKind::Moon, "Moon", 90., 20., -10.2);
+        assert!(super::north(&[half], 70.).is_some());
     }
 
     /// The start of a day in 2026 in seconds. `day` is 0 on 1 January and `offset` is in hours.

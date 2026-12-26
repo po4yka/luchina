@@ -179,4 +179,5 @@ extension AppLocale {
         case 7: text("Northwest", table: "Compass")
         default: text("North", table: "Compass")
         }
-    }}
+    }
+}

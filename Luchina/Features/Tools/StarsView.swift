@@ -132,25 +132,38 @@ struct StarsView: View {
             LabeledContent(app.text("Time", table: "Sky"), value: SkyView.clock(date, nil, zone, app.locale))
         }
         Section {
+            if selected != nil {
+                Label(app.text("The selected time is not the time now. Do not use this direction now.", table: "Sky"), systemImage: "clock.badge.exclamationmark")
+                    .accessibilityIdentifier("stars.selectedTime")
+            }
             if let north = sky.north {
                 Text(instruction(north)).font(.title3.bold()).accessibilityIdentifier("stars.north")
                 Text(position(north.object))
-                if north.object.kind == .sun {
-                    Label(app.text("Never look directly at the Sun.", table: "Sky"), systemImage: "exclamationmark.triangle")
-                } else {
+                if north.object.kind != .sun {
                     Text(app.text("A fist at the end of a straight arm covers about 10° of the sky.", table: "Sky"))
                 }
+                if north.object.kind == .star || north.object.kind == .planet {
+                    Text(app.text("If you are not sure that you see this object, do not use this direction.", table: "Sky"))
+                }
             } else {
-                Text(app.text("No object is easy to find now. Use the compass or wait until the Moon or the stars are visible.", table: "Sky"))
+                Text(app.text("No object is easy to find now. Use the compass or wait until the Sun, the Moon or the stars are visible.", table: "Sky"))
                     .accessibilityIdentifier("stars.noReference")
+            }
+            if sky.objects.contains(where: { $0.kind == .sun }) {
+                Label(app.text("Never look directly at the Sun.", table: "Sky"), systemImage: "exclamationmark.triangle")
             }
         } header: {
             Text(app.text("Find north without a compass", table: "Sky"))
+        } footer: {
+            Text(app.text("Correct only for the place \(app.decimal(place.latitude, fraction: 2 ... 2))°, \(app.decimal(place.longitude, fraction: 2 ... 2))° and the time above. Check the clock of the iPhone.", table: "Sky"))
         }
         Section {
             if case .follows = compass {
                 Label(app.text("The chart follows the compass. Hold the iPhone flat and turn with it.", table: "Sky"), systemImage: "safari")
                     .accessibilityIdentifier("stars.follows")
+                if let bearing = sensor.bearing {
+                    LabeledContent(app.text("Direction accuracy", table: "Compass"), value: "±\(app.decimal(bearing.accuracy))°")
+                }
             } else {
                 Text(explanation(compass)).accessibilityIdentifier("stars.compass")
                 Picker(app.text("You look toward", table: "Sky"), selection: $manualSector) {
