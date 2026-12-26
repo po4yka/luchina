@@ -114,7 +114,7 @@ private func use(_ url: URL) async -> Bool {
         let book = try #require(reader)
         let opened = memory()
         var searches: [Duration] = []
-        for query in ["Тбилиси", "музеев", "аптека", "вокзал", "казань", "тбил"] { searches.append(await clock.measure { let hits = try #require(await book.search(query)); #expect(!hits.titles.isEmpty || !hits.text.isEmpty, "\(query)") }) }
+        for query in ["Тбилиси", "музеев", "аптека", "вокзал", "казань", "тбил"] { searches.append(try await clock.measure { let hits = try #require(await book.search(query)); #expect(!hits.titles.isEmpty || !hits.text.isEmpty, "\(query)") }) }
         var pages = 0
         for query in ["город", "музей", "гора", "море", "храм"] { for hit in await book.search(query)?.text ?? [] where await book.page(hit.path) != nil { pages += 1 } }
         print("BOOKS open \(opening) memory KB \(before) \(opened) \(memory()) pages \(pages) slowest search \(searches.max() ?? .zero)")
@@ -136,7 +136,9 @@ private func use(_ url: URL) async -> Bool {
     }
 
     private static func hostile(_ server: String) -> String {
-        """
+        // A script cannot see the link in a closed shadow tree. The tap goes to the element that has the tree.
+        let hidden = "<span><template shadowrootmode='closed'><a href='\(server)/hidden'>x</a></template></span>"
+        return """
         <!doctype html><html><head><meta charset="utf-8"><title>wait</title>
         <link rel="preconnect" href="\(server)"><link rel="dns-prefetch" href="\(server)"><link rel="prefetch" href="\(server)/prefetch"><link rel="preload" as="image" href="\(server)/preload">
         <link rel="stylesheet" href="\(server)/style"><link rel="icon" href="\(server)/icon"><base href="\(server)/">
@@ -146,6 +148,8 @@ private func use(_ url: URL) async -> Bool {
         <body onload="location = '\(server)/onload'"><img src="\(server)/img"><img src="x" onerror="fetch('\(server)/onerror')"><video src="\(server)/video" autoplay></video><audio src="\(server)/audio" autoplay></audio>
         <iframe src="\(server)/frame"></iframe><iframe srcdoc="<img src='\(server)/srcdoc'>"></iframe><object data="\(server)/object"></object><embed src="\(server)/embed">
         <svg width="9" height="9"><image href="\(server)/svg" width="9" height="9"/></svg><a id="link" href="\(server)/link" ping="\(server)/ping">link</a>
+        <details><summary id="summary">\(hidden)</summary></details><a id="inner" href="book://page/a#x">\(hidden)</a><div id="closed">\(hidden)</div>
+        <math><mrow id="math" href="\(server)/math"><mi>x</mi></mrow></math>
         <form id="form" action="\(server)/form"><input name="a"></form><p>text</p></body></html>
         """
     }
@@ -168,6 +172,13 @@ private func use(_ url: URL) async -> Bool {
         #expect(server.connections == 0, "\(server.requests)")
         #expect(await value(browser.view, "document.title") == "wait")
         #expect(await value(browser.view, "location.href") == "book://page/a")
+        #expect(browser.external == nil)
+
+        for id in ["summary span", "inner span", "closed span", "math"] { _ = await value(browser.view, "document.querySelector('#\(id)').dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }))") }
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(server.connections == 0, "\(server.requests)")
+        #expect(await value(browser.view, "String(document.querySelector('details').open)") == "true")
+        #expect(await value(browser.view, "location.href") == "book://page/a#x")
         #expect(browser.external == nil)
 
         _ = await value(browser.view, "document.getElementById('link').click()")

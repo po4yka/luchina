@@ -65,16 +65,20 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         try await WKContentRuleListStore.default().compileContentRuleList(forIdentifier: "books", encodedContentRuleList: #"[{"trigger":{"url-filter":"^https?:"},"action":{"type":"block"}},{"trigger":{"url-filter":"^wss?:"},"action":{"type":"block"}}]"#)
     }
 
-    /// WebKit also connects to the site of a link when the user taps it, before it asks the navigation delegate. A closed shadow tree hides its links, so a tap without a visible link does nothing.
+    /// WebKit also connects to the site of a link when the user taps it, before it asks the navigation delegate. A closed shadow tree hides its links, so the script cancels each tap and then does only what is permitted.
     private static let links = """
     addEventListener('click', event => {
-        const item = event.composedPath().find(node => ['a', 'area', 'summary'].includes(node.localName))
-        if (item?.localName == 'summary') return
-        const address = item?.href?.baseVal ?? item?.href
-        const url = address ? new URL(address, document.baseURI).href : ''
-        if (url.startsWith('book:')) return
         event.preventDefault()
-        if (url) webkit.messageHandlers.outside.postMessage(url)
+        const item = event.composedPath().find(node => ['a', 'area', 'summary'].includes(node.localName))
+        if (item?.localName == 'summary') {
+            if (item.parentNode?.localName == 'details') item.parentNode.open = !item.parentNode.open
+            return
+        }
+        const address = item?.href?.baseVal ?? item?.href
+        if (!address) return
+        const url = new URL(address, document.baseURI).href
+        if (url.startsWith('book:')) location.href = url
+        else webkit.messageHandlers.outside.postMessage(url)
     }, true)
     """
 
