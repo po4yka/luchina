@@ -2,6 +2,7 @@ import CoreLocation
 import CryptoKit
 import Foundation
 @testable import Luchina
+import MapLibre
 import SwiftData
 import SwiftUI
 import Testing
@@ -141,6 +142,62 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         model.go(to: Destination(name: "Home", coordinate: escaldes, isPrivate: true))
         model.forgetPrivateRoute()
         #expect(model.destination == nil)
+    }
+
+    /// The line of the route and the position of the map tell where the meeting point is, also after the user removes the route.
+    @Test(arguments: [true, false]) @MainActor func aLockForgetsThePositionOfAPrivateRoute(isRemoved: Bool) async throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        await model.open([try package(["routes.tar": tiles()], regions: ["AD"])])
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Canvas(model: model))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func find(_ view: UIView) -> MLNMapView? { view as? MLNMapView ?? view.subviews.lazy.compactMap(find).first }
+        func wait(_ condition: () -> Bool) async throws {
+            let end = ContinuousClock.now + .seconds(20)
+            while !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        }
+        let root = try #require(window.rootViewController)
+        try await wait { model.isDrawn }
+        let map = try #require(find(root.view))
+        let middle = try #require(model.area).header.center
+
+        // The position after a public route stays.
+        model.center = capital
+        model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
+        await model.findRoute()
+        model.showRoute()
+        try await wait { map.centerCoordinate.meters(to: middle) > 300 && model.center != nil }
+        model.forgetPrivateRoute()
+        #expect(model.command != nil && model.destination != nil)
+
+        model.go(to: Destination(name: "Test", coordinate: escaldes, isPrivate: true))
+        await model.findRoute()
+        guard case let .found(route) = model.route else { Issue.record("No route"); return }
+        #expect(route.line.count > 1)
+        model.showRoute()
+        try await Task.sleep(for: .seconds(1))
+        #expect(map.centerCoordinate.meters(to: middle) > 300)
+        if isRemoved { model.removeRoute() }
+        model.forgetPrivateRoute()
+        if case .fit = model.command?.action { Issue.record("The line of the route stays in the memory") }
+        #expect(model.origin == .center)
+        try await wait { map.centerCoordinate.meters(to: middle) < 50 }
+        #expect(map.centerCoordinate.meters(to: middle) < 50)
+        #expect(model.start.meters(to: middle) < 50)
+    }
+
+    private struct Canvas: View {
+        let model: MapModel
+        var body: some View {
+            if case let .ready(area, glyphs) = model.state {
+                MapCanvas(area: area, glyphs: glyphs, model: model, pins: [], destination: nil, line: []) { _ in }
+            }
+        }
     }
 
     /// The list of places and the map both open this screen.

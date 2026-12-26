@@ -17,7 +17,7 @@ final class MapFlowTests: XCTestCase {
         server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
                                                            "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data],
                                    changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
-        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", sensors,
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-showHiddenGuides", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
@@ -149,5 +149,95 @@ final class MapFlowTests: XCTestCase {
         capture("route-map-de")
         tap(app.buttons["map.route.remove"])
         XCTAssertTrue(app.buttons["map.route"].waitForNonExistence(timeout: 8))
+    }
+
+    /// Unlocks the plan and adds a synthetic meeting point in the saved area.
+    private func addMeetingPoint(_ name: String) {
+        tap(app.buttons["map.options"])
+        tap(app.buttons["map.points"])
+        tap(app.buttons["private.unlock"])
+        tap(app.buttons["Add point"])
+        for (field, text) in [("point.name", name), ("Latitude", "42.5086"), ("Longitude", "1.5394")] {
+            // The title above a field has the same text.
+            let fields = app.textFields[field].exists ? app.textFields : app.textViews
+            let entry = fields[field].firstMatch
+            tap(entry)
+            entry.typeText(text)
+            guard field == "Latitude" else { continue }
+            // On a small screen, the keyboard covers the last field. A swipe from the middle of the screen starts on the keyboard.
+            _ = app.keyboards.firstMatch.waitForExistence(timeout: 4)
+            for _ in 0 ..< 4 where !fields["Longitude"].firstMatch.isHittable {
+                app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.42)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.22)))
+            }
+        }
+        tap(app.buttons["editor.save"])
+        XCTAssertTrue(app.buttons["point.row"].waitForExistence(timeout: 8))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(element("map.points").waitForExistence(timeout: 8))
+        XCTAssertTrue(back())
+    }
+
+    /// The rhythm of a guide above the route hides the plan, and the end of the guide locks it.
+    func testARouteToAMeetingPointClosesAfterALock() throws {
+        try open("en-001")
+        addMeetingPoint("Test square")
+        tap(app.buttons["map.locate"])
+        for start in ["places", "map"] {
+            if start == "map" {
+                // The lock closed the plan.
+                tap(app.buttons["map.options"])
+                tap(app.buttons["map.points"])
+                tap(app.buttons["private.unlock"])
+                XCTAssertTrue(app.buttons["point.row"].waitForExistence(timeout: 8))
+                app.navigationBars.buttons.element(boundBy: 0).tap()
+                XCTAssertTrue(element("map.points").waitForExistence(timeout: 8))
+                XCTAssertTrue(back())
+            }
+            tap(app.buttons["map.places"])
+            tap(app.buttons["Test square"])
+            XCTAssertTrue(element("route.found").waitForExistence(timeout: 15), app.debugDescription)
+            if start == "map" {
+                tap(app.buttons["route.show"])
+                tap(app.buttons["map.route"])
+                XCTAssertTrue(element("route.found").waitForExistence(timeout: 8))
+            }
+            capture("private-route-\(start)")
+            app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.last(where: \.isHittable)?.tap()
+            tap(app.buttons["guide.cpr-adult"].firstMatch)
+            let rhythm = app.buttons["guide.rhythm"]
+            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            tap(rhythm)
+            // The guide must stay open while the rhythm runs.
+            XCTAssertFalse(app.buttons["Stop the rhythm"].waitForNonExistence(timeout: 3), start)
+            for _ in 0 ..< 3 where !app.buttons["public.close"].exists { app.navigationBars.buttons.firstMatch.tap() }
+            app.buttons["public.close"].tap()
+            XCTAssertTrue(app.buttons["public.close"].waitForNonExistence(timeout: 8))
+            _ = app.navigationBars["Test square"].waitForNonExistence(timeout: 5)
+            capture("private-route-locked-\(start)")
+            XCTAssertFalse(app.navigationBars["Test square"].exists, start)
+            XCTAssertFalse(element("route.found").exists, start)
+            XCTAssertFalse(app.buttons["map.route"].exists, start)
+            // The places stay available.
+            tap(app.buttons["map.places"])
+            XCTAssertTrue(app.buttons["places.hospital"].waitForExistence(timeout: 8))
+            XCTAssertFalse(app.buttons["Test square"].exists)
+            tap(app.buttons["places.close"])
+        }
+    }
+
+    /// The system makes a picture of the app for the app switcher.
+    func testTheAppSwitcherDoesNotShowAMeetingPoint() throws {
+        try open("en-001")
+        addMeetingPoint("Test square")
+        tap(app.buttons["map.places"])
+        XCTAssertTrue(app.buttons["Test square"].waitForExistence(timeout: 8))
+        let bottom = app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.999))
+        bottom.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: .init(dx: 0.5, dy: 0.55)), withVelocity: .slow, thenHoldForDuration: 1)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "app-switcher"
+        shot.lifetime = .keepAlways
+        add(shot)
+        // One cover is above the tabs, but a sheet hides it. The other cover is in the sheet.
+        XCTAssertTrue(app.images.matching(identifier: "Luchina is locked").element(boundBy: 1).waitForExistence(timeout: 4), app.debugDescription)
     }
 }

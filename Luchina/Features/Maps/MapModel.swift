@@ -33,7 +33,7 @@ final class MapModel {
     }
 
     struct Command: Equatable {
-        enum Action { case show(CLLocationCoordinate2D), zoom(Double), fit([CLLocationCoordinate2D]) }
+        enum Action { case show(CLLocationCoordinate2D), zoom(Double), fit([CLLocationCoordinate2D]), area }
         let id = UUID()
         let action: Action
         static func == (a: Self, b: Self) -> Bool { a.id == b.id }
@@ -54,6 +54,8 @@ final class MapModel {
     private(set) var route = RouteState.none
     private(set) var isLocating = false
     private(set) var locationFailed = false
+    /// The map moved to a private route. This stays after the user removes the route.
+    @ObservationIgnored private var isAtPrivateRoute = false
     @ObservationIgnored private var request = 0
     @ObservationIgnored private let settings: UserDefaults
     private static let areaKey = "mapArea"
@@ -103,7 +105,7 @@ final class MapModel {
         // The engine keeps the file of the old map open.
         Task { await RouteEngine.shared.close() }
         (origin, selected, center, zoom, command) = (.center, nil, nil, nil, nil)
-        (isDrawn, drawingFailed, locationFailed) = (false, false, false)
+        (isDrawn, drawingFailed, locationFailed, isAtPrivateRoute) = (false, false, false, false)
     }
 
     func show(_ place: Place) {
@@ -120,7 +122,14 @@ final class MapModel {
     }
 
     /// A lock can occur while the map is not visible.
-    func forgetPrivateRoute() { if destination?.isPrivate == true { removeRoute() } }
+    func forgetPrivateRoute() {
+        if destination?.isPrivate == true { removeRoute() }
+        guard isAtPrivateRoute else { return }
+        isAtPrivateRoute = false
+        // The position of the map, and a start from its middle, tell where the meeting point is.
+        if case .point = origin { origin = .center }
+        (center, zoom, command) = (nil, nil, Command(action: .area))
+    }
 
     func removeRoute() { (destination, route) = (nil, .none) }
 
@@ -144,7 +153,9 @@ final class MapModel {
     }
 
     func showRoute() {
-        if case let .found(route) = route { command = Command(action: .fit(route.line)) }
+        guard case let .found(route) = route else { return }
+        if destination?.isPrivate == true { isAtPrivateRoute = true }
+        command = Command(action: .fit(route.line))
     }
 
     func zoom(by steps: Double) { command = Command(action: .zoom(steps)) }
