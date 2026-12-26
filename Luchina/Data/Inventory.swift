@@ -66,7 +66,7 @@ extension Double {
     }
 }
 
-struct StockItem: Codable, Equatable {
+struct StockItem: Codable, Hashable {
     var name: String
     var group: StockGroup
     var unit: StockUnit

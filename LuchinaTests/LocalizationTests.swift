@@ -118,7 +118,7 @@ import Testing
     defer { window.isHidden = true }
     for language in AppLanguage.allCases {
         let app = AppLocale(language: language, region: "001")
-        let screen = Editor(title: app.text("Add medicine"), save: { true }) {
+        let screen = Editor(title: app.text("Add medicine"), draft: "", save: { true }) {
             EntryField(title: app.text("Trade name"), prompt: app.text("Required"), text: .constant(""))
         }
         .environment(Session())

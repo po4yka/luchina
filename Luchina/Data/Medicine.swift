@@ -1,6 +1,6 @@
 import Foundation
 
-struct Medicine: Codable, Equatable, Identifiable {
+struct Medicine: Codable, Hashable, Identifiable {
     var id = UUID()
     var name = ""
     var genericName = "" {
@@ -52,7 +52,7 @@ struct Medicine: Codable, Equatable, Identifiable {
     }
 }
 
-struct LabelPhoto: Identifiable, Codable, Equatable {
+struct LabelPhoto: Identifiable, Codable, Hashable {
     let id: UUID
     let jpeg: Data
     static let limit = 900 * 1024

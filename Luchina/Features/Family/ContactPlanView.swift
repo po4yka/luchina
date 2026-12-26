@@ -73,8 +73,8 @@ struct ContactPlanView: View {
                     ForEach(plan.windows) { item in
                         Button { window = item } label: { WindowLabel(plan: plan, window: item) }
                             .buttonStyle(.plain).accessibilityIdentifier("window.row")
+                            .swipeRemoval { failed = !session.update { $0.windows.removeAll { $0.id == item.id } } }
                     }
-                    .onDelete { rows in failed = !session.update { $0.windows.remove(atOffsets: rows) } }
                     Button(app.text("Add contact time", table: "Family"), systemImage: "plus.circle.fill") {
                         window = ContactWindow(zone: app.homeTimeZone ?? TimeZone.current.identifier)
                     }.accessibilityIdentifier("window.add")
@@ -90,11 +90,7 @@ struct ContactPlanView: View {
                             DetailLabel(title: app.text("Wait \(item.hours) h after the contact time.", table: "Family"),
                                         detail: item.action.trimmed.isEmpty ? app.text("Not set") : item.action, symbol: "bell.fill", color: .indigo)
                         }.buttonStyle(.plain)
-                    }
-                    .onDelete { rows in
-                        let sorted = plan.rules.sorted { $0.hours < $1.hours }
-                        let ids = rows.map { sorted[$0].id }
-                        failed = !session.update { $0.rules.removeAll { ids.contains($0.id) } }
+                        .swipeRemoval { failed = !session.update { $0.rules.removeAll { $0.id == item.id } } }
                     }
                     Button(app.text("Add rule", table: "Family"), systemImage: "plus.circle.fill") { rule = MissedRule() }
                         .accessibilityIdentifier("rule.add")
@@ -163,7 +159,9 @@ private struct WindowEditor: View {
     }
 
     var body: some View {
-        Editor(title: app.text("Contact time", table: "Family"), valid: draft.valid && draft.timeZone != nil, save: save) {
+        Editor(title: app.text("Contact time", table: "Family"), draft: draft, valid: draft.valid && draft.timeZone != nil,
+               remove: plan.windows.contains { $0.id == draft.id } ? { session.update { $0.windows.removeAll { $0.id == draft.id } } } : nil,
+               save: save) {
             Section {
                 EntryField(title: app.text("Name", table: "Family"), prompt: app.text("Optional"), text: $draft.name, fieldID: "window.name")
                 DatePicker(app.text("Time", table: "Family"), selection: time, displayedComponents: .hourAndMinute)
@@ -234,7 +232,9 @@ private struct RuleEditor: View {
     @State var draft: MissedRule
 
     var body: some View {
-        Editor(title: app.text("If there is no news"), valid: !draft.action.trimmed.isEmpty, save: {
+        Editor(title: app.text("If there is no news"), draft: draft, valid: !draft.action.trimmed.isEmpty,
+               remove: session.household?.rules.contains { $0.id == draft.id } == true
+                   ? { session.update { $0.rules.removeAll { $0.id == draft.id } } } : nil, save: {
             session.update { plan in
                 if let index = plan.rules.firstIndex(where: { $0.id == draft.id }) { plan.rules[index] = draft }
                 else { plan.rules.append(draft) }
@@ -263,8 +263,10 @@ struct ContactsView: View {
                                             .filter { !$0.trimmed.isEmpty }.joined(separator: " · "),
                                         symbol: "person.crop.circle.fill")
                         }.buttonStyle(.plain).accessibilityIdentifier("contact.row")
+                        .swipeRemoval {
+                            failed = !session.update { $0.contacts.removeAll { $0.id == item.id } }
+                        }
                     }
-                    .onDelete { rows in failed = !session.update { $0.contacts.remove(atOffsets: rows) } }
                     Button(app.text("Add contact", table: "Family"), systemImage: "plus.circle.fill") { contact = TrustedContact() }
                         .accessibilityIdentifier("contact.add")
                 } footer: {
@@ -286,7 +288,9 @@ private struct ContactEditor: View {
     @State var draft: TrustedContact
 
     var body: some View {
-        Editor(title: app.text("Trusted contact", table: "Family"), valid: draft.valid && draft.phone.contactPhone != nil, save: {
+        Editor(title: app.text("Trusted contact", table: "Family"), draft: draft, valid: draft.valid && draft.phone.contactPhone != nil,
+               remove: session.household?.contacts.contains { $0.id == draft.id } == true
+                   ? { session.update { $0.contacts.removeAll { $0.id == draft.id } } } : nil, save: {
             draft.phone = draft.phone.contactPhone ?? draft.phone
             return session.update { plan in
                 if let index = plan.contacts.firstIndex(where: { $0.id == draft.id }) { plan.contacts[index] = draft }
