@@ -83,7 +83,7 @@ struct PackagesView: View {
             case .running:
                 ProgressView(app.text("Checking…"))
             case let .failed(error):
-                DetailLabel(title: app.text("The list is not available", table: "Packages"), detail: message(error), symbol: "wifi.exclamationmark", color: .orange)
+                DetailLabel(title: app.text("The list is not available", table: "Packages"), detail: Self.message(error, app), symbol: "wifi.exclamationmark", color: .orange)
                     .accessibilityIdentifier("packages.check.failed")
             case .none, .done:
                 EmptyView()
@@ -167,11 +167,11 @@ struct PackagesView: View {
         case .downloading: reachable ? app.text("Downloading", table: "Packages") : store.cellular ? app.text("Waiting for a connection", table: "Packages") : app.text("Waiting for Wi-Fi", table: "Packages")
         case .paused: app.text("Paused", table: "Packages")
         case .checking: app.text("Checking and installing…", table: "Packages")
-        case let .failed(error): message(error)
+        case let .failed(error): Self.message(error, app)
         }
     }
 
-    private func message(_ error: PackageError) -> String {
+    static func message(_ error: PackageError, _ app: AppLocale) -> String {
         switch error {
         case .untrusted: app.text("The signature is not from a trusted key. Nothing was installed.", table: "Packages")
         case .invalid, .otherPackage: app.text("The package description is not correct. Nothing was installed.", table: "Packages")

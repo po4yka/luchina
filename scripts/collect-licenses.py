@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes the license texts of the Rust libraries in the app to Luchina/Resources/Licenses.txt."""
+"""Writes the license texts of the Rust libraries and of `scripts/licenses/` to Luchina/Resources/Licenses.txt."""
 
 import json
 import subprocess
@@ -47,6 +47,9 @@ for item in sorted((packages[name] for name in found - {root}), key=lambda item:
         text = f'Source: {item["repository"]}\n\n{apache.strip()}'
     texts.setdefault(text, []).append(title)
 
-output = ("\n\n" + "=" * 40 + "\n\n").join("\n".join(titles) + "\n\n" + text for text, titles in texts.items())
+blocks = ["\n".join(titles) + "\n\n" + text for text, titles in texts.items()]
+# Libraries that Cargo does not know. Update a file here together with the version of its library.
+blocks += [path.read_text(encoding="utf-8").strip() for path in sorted((ROOT / "scripts/licenses").glob("*.txt"))]
+output = ("\n\n" + "=" * 40 + "\n\n").join(blocks)
 (ROOT / "Luchina/Resources/Licenses.txt").write_text(output + "\n", encoding="utf-8")
 print(len(found) - 1, "libraries")
