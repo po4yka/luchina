@@ -106,9 +106,24 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 ## Physical device checks
 
+The [sky tests](../Core/src/sky.rs) compare the core with [published values](../Core/src/sky/reference.rs) of the U.S. Naval Observatory, read on 26 December 2026. The largest accepted differences are larger than the measured differences:
+
+| Values | Published data | Accepted | Measured |
+| --- | --- | --- | --- |
+| Sunrise and sunset | 16 days in Quito, Tbilisi, Berlin, Tromsø and Sydney, with polar day, polar night and the days next to them. The table rounds to one minute. | 40 s | 30 s |
+| Moon phase | 50 principal phases in 2026 | 0.02° and 90 s | In limits |
+| Sun, Moon, planets and stars | More than 140 positions at five places and times | 0.05° | 0.03° |
+| Second set, collected by the reviewer | 19 local days in Mumbai, Kathmandu, Berlin, Sydney, Kiritimati, Tromsø and McMurdo, with days of 23 and 25 hours and a day with two sunsets | 60 s, and 300 s in Tromsø | In limits |
+| Second set, collected by the reviewer | 14 positions in Tbilisi and Sydney. Jupiter, Mars and Venus come from JPL Horizons. | 0.05° | In limits |
+
+Other core tests check invalid coordinates and dates, the poles, ±180° and calls from eight threads at the same time.
+
+[Sky tests](../LuchinaTests/SkyTests.swift) check the local day on a change of the clock, the polar states, the time zone warning, the chart and the names. [Sky flow tests](../LuchinaUITests/SkyFlowTests.swift) open the screens with the plan locked.
+
 - In airplane mode with the plan locked, open each tool in Now → Tools. Refuse each permission and check the explanation. Then allow it in the iPhone settings and check the tool again.
 - Start the whistle with silent mode on. Check the warning before the first use, the loudness and the stop button. Receive a call, start music in another app, connect headphones, go back and press the side button. The sound must stop each time and must not start again. Repeat with Morse code, light and sound. Compare the light and the sound, and decode the signal with an independent decoder.
 - Compare the compass with a reference compass in portrait and landscape, near metal and after the figure eight. Compare the coordinates with a known point. Check the time of the position outdoors and indoors.
+- At night in airplane mode, open Sun, Moon and stars. Compare the chart, the list and the direction of north with the sky and a reference compass. Check the red display outdoors, with the largest text and with VoiceOver. By day, compare the direction from the shadow with the reference compass. Repeat with location access off.
 - Compare the pressure with a nearby weather station and the altitude with a known height. Keep the screen open for more than 10 minutes, then come back an hour later. The change must show only the recorded period.
 - Measure an object of known height and a surface of known angle. The known height must be inside the range. Check the angle with and without a case.
 - Time a recorded flash and its sound with a delay of 10 seconds. The result must be about 3.4 km.

@@ -1,6 +1,6 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. No library from this page was in the app on that date. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. No other library from this page is in the app. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
 
 ## Selected libraries
 
@@ -15,8 +15,17 @@ This page selects libraries for the [roadmap](ROADMAP.md). The versions and lice
 | Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
 | Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
 | Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | Restores the data when the camera misses some frames. |
-| Sun, moon and planets | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | MIT | LUC-050, 055 | One C file. The last release was in 2023. The Rust bindings need a compiler setting for the simulator. |
+| Sun, moon and planets | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | MIT | LUC-050, 055 | In the app. One C file in [Core/vendor/astronomy](../Core/vendor/astronomy). The last release was in 2023. See [Sky data](#sky-data). |
 | Page for a phone without the app | [FlyingFox](https://github.com/swhitty/FlyingFox) 0.29.0 | MIT | LUC-080 | Serves a local web page over Wi-Fi. |
+
+## Sky data
+
+- **Library** — `astronomy.c`, `astronomy.h` and `LICENSE` are exact copies from the release archive [v2.1.19](https://github.com/cosinekitty/astronomy/releases/tag/v2.1.19), which has the SHA-256 code `ee466bca06c18bb0c54b30c0617c22a119c9ad9cf1fb8ae6f315824f49205fbe`. Do not edit them. The Rust binding package needs a binding generator and a compiler setting for the simulator. The app uses only 11 functions, so it declares them itself and compiles the file with the build tool `cc` 1.13.0 (MIT or Apache-2.0). `cc` is not in the app. The compiled library for iPhone has 155 KB before the linker removes the functions that the app does not use.
+- **Star catalog** — [stars.rs](../Core/src/sky/stars.rs) has 68 stars in 3 KB: the 57 navigation stars of the Nautical Almanac, Polaris, and 10 stars that complete the Big Dipper, Cassiopeia and the Southern Cross. The names, positions (J2000) and visual magnitudes come from [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing), read on 26 December 2026. Its data has the CC0 1.0 license, which agrees with GPL-3.0-or-later and has no terms against App Store distribution. The magnitudes of the double stars Acamar and Mizar are for both stars together and were entered by hand.
+- **Names** — [Stars.xcstrings](../Luchina/Resources/Stars.xcstrings) has the names in nine languages. If a language has no common name, it shows the international name. A person has not checked the names.
+- **Not selected** — HYG 4.4 uses CC BY-SA 4.0, which does not permit technical protection such as that of the App Store. Its 120,000 stars are not necessary to find north.
+- **Notices** — The app shows the license of Astronomy Engine and the source of the stars in Tools → Sun, Moon and stars → Sources and licenses.
+- **Accuracy** — The core tests compare the results with the tables of the U.S. Naval Observatory. See [Tool checks](TESTING.md#tool-checks).
 
 ## System frameworks
 
@@ -69,7 +78,7 @@ The project uses GPL-3.0-or-later with an [additional permission for App Store d
 - **Other authors** — Imported skills and libraries keep their own licenses. The additional permission covers only Luchina code.
 - **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed.
 - **Before release** — Add a screen with the license, library notices and a link to the source code of the installed version. Ask a lawyer to check the wording of the additional permission.
-- **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use. The HYG 4.4 star catalog uses CC BY-SA 4.0 and needs attribution.
+- **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use.
 
 ## Checks and gaps
 

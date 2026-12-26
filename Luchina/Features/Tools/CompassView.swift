@@ -121,7 +121,7 @@ struct CompassView: View {
                         Text(verbatim: "\(app.decimal(bearing.degrees.rounded().truncatingRemainder(dividingBy: 360)))°")
                             .font(.largeTitle.bold().monospacedDigit())
                             .accessibilityIdentifier("compass.bearing")
-                        Text(direction(bearing.sector)).font(.title.bold())
+                        Text(app.direction(bearing.sector)).font(.title.bold())
                         Text(bearing.isTrue ? app.text("From true north", table: "Compass") : app.text("From magnetic north", table: "Compass"))
                             .font(.headline)
                     }
@@ -164,17 +164,19 @@ struct CompassView: View {
         // The search for a position continues without a direction.
         .keepsAwake(while: sensor.isRunning)
     }
-
-    private func direction(_ sector: Int) -> String {
-        switch sector {
-        case 1: app.text("Northeast", table: "Compass")
-        case 2: app.text("East", table: "Compass")
-        case 3: app.text("Southeast", table: "Compass")
-        case 4: app.text("South", table: "Compass")
-        case 5: app.text("Southwest", table: "Compass")
-        case 6: app.text("West", table: "Compass")
-        case 7: app.text("Northwest", table: "Compass")
-        default: app.text("North", table: "Compass")
-        }
-    }
 }
+
+extension AppLocale {
+    /// 0 is north, 1 is northeast and 7 is northwest.
+    func direction(_ sector: Int) -> String {
+        switch sector {
+        case 1: text("Northeast", table: "Compass")
+        case 2: text("East", table: "Compass")
+        case 3: text("Southeast", table: "Compass")
+        case 4: text("South", table: "Compass")
+        case 5: text("Southwest", table: "Compass")
+        case 6: text("West", table: "Compass")
+        case 7: text("Northwest", table: "Compass")
+        default: text("North", table: "Compass")
+        }
+    }}
