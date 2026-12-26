@@ -31,6 +31,7 @@ struct Guide: Identifiable {
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
+    var version = 0
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -73,6 +74,7 @@ extension Guide {
         medical = guide.medical
         license = guide.license
         updated = guide.updated
+        version = guide.version
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
@@ -90,6 +92,8 @@ struct KnowledgeView: View {
     @Environment(\.appLocale) private var app
     @State private var query = ""
     var body: some View {
+        // A signed update can withdraw a guide while this list is open.
+        let _ = PackageStore.shared.guideRevision
         List {
             EmergencyCall()
             Section {
@@ -151,10 +155,14 @@ struct EmergencyCall: View {
 }
 
 /// The place of the reader in a guide. A call sends the app to the background, which rebuilds all screens.
+/// It keeps the content, because a signed update can change the guide while it is open.
 struct OpenGuide: Identifiable, Equatable {
-    let id: String
+    let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
+    var id: String { guide.id }
+
+    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
 }
 
 struct GuideView: View {
@@ -162,31 +170,51 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
-    let guide: Guide
     @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
     @AccessibilityFocusState private var reading: Bool
+    private var guide: Guide { place.guide }
     private var step: Int { place.step }
+    private var isWithdrawn: Bool {
+        _ = PackageStore.shared.guideRevision
+        return GuideLibrary.bundled.withdrawals.contains(guide.id, guide.version)
+    }
 
-    init(guide: Guide, place: OpenGuide? = nil) {
-        self.guide = guide
-        _place = State(initialValue: place ?? OpenGuide(id: guide.id))
+    init(guide: Guide) { self.init(place: OpenGuide(guide: guide)) }
+
+    init(place: OpenGuide) {
+        _place = State(initialValue: place)
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            instructions
-            stepControls
+            if isWithdrawn {
+                List {
+                    EmergencyCall()
+                    DetailLabel(title: app.text("This guide was withdrawn", table: "Packages"),
+                                detail: app.text("It contains an error. Do not follow its steps.", table: "Packages"),
+                                symbol: "exclamationmark.octagon.fill", color: .red)
+                        .accessibilityIdentifier("guide.withdrawn")
+                }
+            } else {
+                instructions
+                stepControls
+            }
         }
         .id(step)
         .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle(app.text("Step \(step + 1) of \(guide.steps.count)"))
+        .navigationTitle(isWithdrawn ? guide.title : app.text("Step \(step + 1) of \(guide.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: step) {
             speaker.stopSpeaking(at: .immediate)
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
+        }
+        .onChange(of: isWithdrawn) {
+            speaker.stopSpeaking(at: .immediate)
+            rhythm.stop()
+            AccessibilityNotification.Announcement(app.text("This guide was withdrawn", table: "Packages")).post()
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }

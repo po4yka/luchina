@@ -49,7 +49,7 @@ targets:
   LuchinaTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [LuchinaTests]
+    sources: [LuchinaTests, TestSupport]
     dependencies:
       - target: Luchina
       - framework: .build/LuchinaCore.xcframework
@@ -62,7 +62,7 @@ targets:
   LuchinaUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [LuchinaUITests]
+    sources: [LuchinaUITests, TestSupport]
     dependencies:
       - target: Luchina
     settings:

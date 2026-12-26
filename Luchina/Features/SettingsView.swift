@@ -84,6 +84,12 @@ struct SettingsView: View {
                         }
                     }
                 }
+                if !firstRun {
+                    Section {
+                        NavigationLink(draft.text("Offline packages", table: "Packages")) { PackagesView() }
+                            .accessibilityIdentifier("settings.packages")
+                    }
+                }
                 if firstRun {
                     Section {
                         Button { save(draft) } label: {

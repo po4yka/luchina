@@ -20,6 +20,7 @@ All regions have the same planning tools and general guides. The current country
 - [Security and privacy](docs/SECURITY.md) explains the storage and disclosure risks.
 - [Dependencies](docs/DEPENDENCIES.md) selects libraries for planned features and explains the choice of license.
 - [Guides](docs/GUIDES.md) explains the guide format, the content review and withdrawal.
+- [Packages](docs/PACKAGES.md) specifies the package format, downloads, signing and hosting.
 - [Phrasebook](docs/PHRASEBOOK.md) lists the languages and explains the phrase selection and the human review.
 - [Verification](docs/TESTING.md) separates automated checks from simulator and device checks.
 
@@ -73,7 +74,7 @@ Language, format, home and current countries, travel favorites and home zone are
 
 **Keep a separate copy of your family plan.** The first successful save in this version writes snapshot format 5. Earlier versions of the app cannot open it. To save a copy, open Supplies → Backup and restore. Keep the recovery key separate from the exported file. The encrypted file contains the cabinet and selected photos. It has a 16 MiB limit. Restore replaces the entire private plan after confirmation. A 0.3 backup has no cabinet. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover a lost key. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
-The prototype does not yet support signed synchronization, QR or Bluetooth transfers, map packages, separate DNS and captive portal checks, a content library, or AI models. Medical cards are not included. Storage and data exchange have not undergone an external audit.
+The prototype does not yet support signed synchronization, QR or Bluetooth transfers, map packages, separate DNS and captive portal checks, a content library, or AI models. The download manager for signed packages is ready, but no server and no production key exist. Settings → Offline packages shows this state. Medical cards are not included. Storage and data exchange have not undergone an external audit.
 
 ## License
 

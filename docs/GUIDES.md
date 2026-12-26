@@ -15,7 +15,7 @@ The app hides a guide until the owner approves it. The list, search and speech g
 
 The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. The app and the verifier calculate the code independently. After any change of these files, the old checks and the old decision do not count. Put interface text that is not on a card in another catalog.
 
-The guides `meeting-point` and `share-status` explain the app and are exempt. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
+The guides `meeting-point` and `share-status` explain the app. Their bundled versions are exempt. A version from a package needs a review record. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
 
 ## Add a guide
 
@@ -66,7 +66,7 @@ A later change of the content hides the guide in the app, and the verifier fails
 
 ## Withdraw a guide
 
-Add the ID, versions, date and reason to [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app hides these versions without a connection. A corrected guide needs a higher version. If the list is not readable, the app hides all guides from files and keeps the emergency call. The app only reads the bundled list now. The package manager adds signed delivery.
+Add the ID, versions, date and reason to [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app hides these versions without a connection. A corrected guide needs a higher version. If the list is not readable, the app hides all guides from files and keeps the emergency call. A signed package can also withdraw a version. The app keeps this withdrawal offline. See [Guide updates and withdrawal](PACKAGES.md#guide-updates-and-withdrawal).
 
 ```json
 { "id": "burns", "versions": [1], "date": "2026-12-26", "reason": "Wrong cooling time" }
