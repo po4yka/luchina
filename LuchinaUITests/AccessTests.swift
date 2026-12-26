@@ -614,15 +614,10 @@ final class InventoryFlowTests: XCTestCase {
         // Scroll inside the form above the keyboard. A full swipe can skip a lazy row.
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.54))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.27))
-        // The keyboard can appear seconds after the previous entry and cover a field that is visible now.
-        let keyboard = app.keyboards.firstMatch
-        _ = keyboard.appears(timeout: 3)
-        for _ in 0 ..< 8 {
-            // The field can stay visible for a moment while the keyboard moves over it.
-            if field.exists && field.isHittable {
-                Thread.sleep(forTimeInterval: 0.5)
-                if field.isHittable { break }
-            }
+        // The keyboard exists before it is on the screen. Then it covers a field that is visible now.
+        _ = app.keyboards.firstMatch.becomesHittable(timeout: 5)
+        // Do not stop at the first visible field, because a late keyboard can still cover it.
+        for _ in 0 ..< 8 where !field.becomesHittable(timeout: 0.5) {
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
         XCTAssertTrue(field.becomesHittable(timeout: 4), id)

@@ -1,0 +1,255 @@
+{
+  "format": 1,
+  "id": "light-and-heat-without-power",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "lightbulb.slash.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "candle": {
+      "title": "Candle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cuts": {
+      "title": "Power cuts",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Light and heat without power",
+    "ru": "Свет и тепло без электричества"
+  },
+  "scope": {
+    "en": "To prevent a fire and carbon monoxide poisoning when you use candles, lamps and heaters.",
+    "ru": "Чтобы свечи, лампы и обогреватели не привели к пожару или отравлению угарным газом."
+  },
+  "terms": {
+    "en": "candle lamp heater cold light heating power cut paraffin kerosene",
+    "ru": "свеча лампа керосинка обогреватель холод освещение отопление нет света греться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Use torches and lamps with batteries. They are safer than candles.",
+        "ru": "Пользуйтесь фонарями и лампами на батарейках. Они безопаснее свечей."
+      },
+      "support": [
+        {
+          "source": "candle",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting your home"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must use a candle, put it in a stable holder on a surface that does not burn, far from everything that can burn. Do not walk around with it. Never light a flame near medical oxygen.",
+        "ru": "Если без свечи не обойтись, поставьте её в устойчивый подсвечник на негорючую поверхность, подальше от всего, что может загореться. Не ходите с ней по дому. Никогда не зажигайте огонь рядом с медицинским кислородом."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "General Safety"
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting your home"
+        },
+        {
+          "source": "candle",
+          "passage": "Messages to share"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never leave a candle alone: put it out when you leave the room or go to bed. Do not leave children alone with a flame.",
+        "ru": "Не оставляйте свечу без присмотра: гасите её, когда выходите из комнаты или ложитесь спать. Не оставляйте детей одних рядом с огнём."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Lighting your home"
+        },
+        {
+          "source": "candle",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "fires",
+          "passage": "Keeping Children Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep warm with blankets and several layers of clothes. Close the doors of rooms that you do not use, and close the curtains.",
+        "ru": "Грейтесь одеялами и несколькими слоями одежды. Закройте двери в комнаты, где никого нет, и задёрните шторы."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only a heater or a fuel lamp that is made for indoor use, and air the room. Keep it far from curtains and furniture. Do not dry clothes on a heater and do not move it while it burns. In a high-rise flat, never use a heater with a gas cylinder.",
+        "ru": "Берите только обогреватель или топливную лампу, которые предназначены для помещений, и проветривайте комнату. Ставьте их подальше от штор и мебели. Не сушите на обогревателе одежду и не передвигайте его, пока он горит. В многоэтажном доме никогда не пользуйтесь обогревателем с газовым баллоном."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Heating your home"
+        },
+        {
+          "source": "cuts",
+          "passage": "Gas and paraffin lamps"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off the heater when you leave the room or go to bed.",
+        "ru": "Выключайте обогреватель, когда выходите из комнаты или ложитесь спать."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Heating your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never heat the home with a gas cooker, an oven, a grill, a camping stove or a generator.",
+        "ru": "Никогда не обогревайте дом газовой плитой, духовкой, мангалом, туристической горелкой или генератором."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If fuel burns in the room, use a carbon monoxide alarm. If it sounds, or if anyone gets a headache or feels dizzy or sick, take everyone outside and use the card “Carbon monoxide”.",
+        "ru": "Если в комнате горит топливо, нужен датчик угарного газа. Если он сработал или у кого-то заболела или закружилась голова или его тошнит, выведите всех на улицу и действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Heating your home"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot keep warm, go to a heated public place. The cold is most dangerous for babies, small children, older people and people who are ill.",
+        "ru": "Если согреться не получается, идите в отапливаемое общественное место. Холод опаснее всего для младенцев, маленьких детей, пожилых и больных."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "How to Protect Yourself During A Power Outage"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    }
+  ]
+}
