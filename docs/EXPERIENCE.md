@@ -89,9 +89,11 @@ Each screen that opens from Now has Urgent. The rhythm for CPR hides the plan. T
 
 One widget, one control and one action open six public functions: the urgent guides, the light, the compass, water, hospital and phrases. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
 
-An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. If the plan is open at that time, the app locks it before it shows the function.
+An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. The function replaces the open screens and locks the plan. If the plan, a guide or a sheet is open at that time, the app asks first, because unsaved text and a running rhythm would be lost. This occurs only if the app stayed in the foreground, for example with Control Center. If the urgent guides are already open, a request for them changes nothing. A request does not stay when the app goes to the background.
 
-Before the first setup, the urgent guides, the light, the compass and the phrases open above the setup. A request for water or a hospital waits until the setup ends, because there is no map before it.
+The app registers no URL scheme, so only its own widgets can send a link. It accepts only the six exact links.
+
+Before the first setup, the urgent guides, the light, the compass and the phrases open above the setup. A request for water or a hospital then shows that there is no saved map.
 
 No widget, control, action or notification contains data of the plan. The extension has no app group and no access to the Keychain, so it cannot read the plan. The widget shows only the name and the symbol of the function that the user selected.
 

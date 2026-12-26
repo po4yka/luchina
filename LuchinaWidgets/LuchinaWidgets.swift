@@ -55,12 +55,12 @@ struct FunctionWidgetView: View {
                 Image(systemName: target.symbol).font(.title2)
             }.accessibilityElement(children: .ignore).accessibilityLabel(Text(title))
         case .accessoryRectangular:
-            Label { Text(title).font(.headline) } icon: { Image(systemName: target.symbol) }.frame(maxWidth: .infinity, alignment: .leading)
+            Label { Text(title).font(.headline).minimumScaleFactor(0.6) } icon: { Image(systemName: target.symbol).widgetAccentable() }.frame(maxWidth: .infinity, alignment: .leading)
         default:
             VStack(alignment: .leading) {
-                Image(systemName: target.symbol).font(.largeTitle).foregroundStyle(target == .urgent ? .red : .blue).accessibilityHidden(true)
+                Image(systemName: target.symbol).font(.largeTitle).foregroundStyle(target == .urgent ? .red : .blue).widgetAccentable().accessibilityHidden(true)
                 Spacer()
-                Text(title).font(.headline).minimumScaleFactor(0.7)
+                Text(title).font(.headline).minimumScaleFactor(0.6)
             }.frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         }
     }

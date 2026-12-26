@@ -1,4 +1,7 @@
 import AppIntents
+#if DEBUG && targetEnvironment(simulator)
+import notify
+#endif
 
 /// The functions that the system can open. All of them are public, so they also work with a locked plan.
 /// A saved shortcut keeps the raw value, so do not change it.
@@ -19,8 +22,8 @@ enum PublicFunction: String, AppEnum {
     var url: URL { URL(string: "luchina-function:/\(rawValue)")! }
 
     init?(url: URL) {
-        guard url.scheme == "luchina-function" else { return nil }
-        self.init(rawValue: url.lastPathComponent)
+        guard let item = Self.allCases.first(where: { $0.url == url }) else { return nil }
+        self = item
     }
 
     var symbol: String {
@@ -40,6 +43,18 @@ enum PublicFunction: String, AppEnum {
 final class FunctionRequests {
     static let shared = FunctionRequests()
     var next: PublicFunction?
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// `XCUIApplication.open` starts the app again, so an interface test sends a request to the running app with this notification.
+    func listenToTests() {
+        for item in PublicFunction.allCases {
+            var token: Int32 = 0
+            notify_register_dispatch("luchina.function.\(item.rawValue)", &token, .main) { _ in
+                MainActor.assumeIsolated { FunctionRequests.shared.next = item }
+            }
+        }
+    }
+    #endif
 }
 
 struct OpenFunctionIntent: AppIntent {

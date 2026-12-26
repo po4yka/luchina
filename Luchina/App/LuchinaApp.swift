@@ -8,7 +8,10 @@ struct LuchinaApp: App {
         removeSharedFiles()
         #if DEBUG && targetEnvironment(simulator)
         // The long inventory tests spend a third of their time on transitions. AccessTests keep the animations.
-        if Vault.usesTestStore { UIView.setAnimationsEnabled(false) }
+        if Vault.usesTestStore {
+            UIView.setAnimationsEnabled(false)
+            FunctionRequests.shared.listenToTests()
+        }
         #endif
     }
 
@@ -245,15 +248,15 @@ private struct MainTabs: View {
         }
     }
 
-    /// The system can ask at any time. The function must be visible, so the app closes the other screens, as it does in the background.
+    /// The function must be visible, so the app closes the other screens, as it does in the background.
     private func closeForRequest() {
         (showSettings, tour, interrupted, resumed) = (false, false, nil, nil)
         lock()
     }
 
-    private func open(_ shortcut: Shortcut, _ kind: PlaceKind) {
-        // Without a map, the tab tells how to get one.
-        if shortcut.isAvailable(package: map.selected(in: PackageStore.shared.savedMaps), area: map.area) { map.opening = .places(kind) }
+    private func open(_ kind: PlaceKind) {
+        // Without a map, the tab tells how to get one. The list tells if it is empty or damaged.
+        if !PackageStore.shared.savedMaps.isEmpty { map.opening = .places(kind) }
         tab = .map
     }
 

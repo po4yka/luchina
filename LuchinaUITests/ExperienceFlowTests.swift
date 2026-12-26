@@ -1,3 +1,4 @@
+import notify
 import XCTest
 
 @MainActor
@@ -6,20 +7,40 @@ final class ExperienceFlowTests: XCTestCase {
 
     /// A widget, a control or Siri can ask while a private screen and Settings are open.
     func testASystemRequestLocksThePlanAndClosesSettings() throws {
-        launch("en-GE", arguments: ["-simulateLight"])
+        launch("en-GE", arguments: ["-simulateLight", "-showHiddenGuides"])
         app.tabBars.buttons["Supplies"].tap()
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(app.buttons["private.unlock"].disappears())
         app.tabBars.buttons["Now"].tap()
         app.navigationBars.buttons["Settings"].tap()
         XCTAssertTrue(app.navigationBars["Settings"].appears())
-        app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
+        request("light")
+        // The question protects unsaved text. "Cancel" closes nothing.
+        XCTAssertTrue(app.alerts.buttons["Cancel"].appears(timeout: 12))
+        capture("Question above Settings")
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].isHittable)
+        request("light")
+        tap(app.alerts.buttons["Close and open"])
         XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
         capture("System light")
-        app.open(try XCTUnwrap(URL(string: "luchina-function:/urgent")))
+        request("urgent")
         XCTAssertTrue(app.buttons["public.close"].appears(timeout: 12))
-        app.buttons["public.close"].tap()
         XCTAssertFalse(app.switches["light.steady"].firstMatch.exists)
+        // A request must not stop a rhythm for CPR.
+        tap(app.buttons["guide.cpr-adult"].firstMatch)
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
+        request("urgent")
+        XCTAssertFalse(app.alerts.firstMatch.appears(timeout: 2))
+        request("compass")
+        XCTAssertTrue(app.alerts.buttons["Cancel"].appears(timeout: 12))
+        app.alerts.buttons["Cancel"].tap()
+        XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["public.close"].disappears())
         app.tabBars.buttons["Supplies"].tap()
         XCTAssertTrue(app.buttons["private.unlock"].appears())
 
@@ -30,6 +51,8 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.switches["light.steady"].firstMatch.appears(timeout: 12))
         app.buttons["function.close"].tap()
         XCTAssertTrue(app.buttons["setup.continue"].appears())
+        request("water")
+        XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
 
     /// The search shows a record of the plan above the tabs, and its field can contain a name.
@@ -46,7 +69,8 @@ final class ExperienceFlowTests: XCTestCase {
         // The guides are now one more screen above the record.
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].appears())
-        app.open(try XCTUnwrap(URL(string: "luchina-function:/light")))
+        request("light")
+        tap(app.alerts.buttons["Close and open"])
         let light = app.switches["light.steady"].firstMatch
         XCTAssertTrue(light.appears(timeout: 12) && light.becomesHittable(timeout: 6))
         capture("Light above the search")
@@ -74,6 +98,9 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
+
+    /// Asks the running app, as a control or Siri does. `app.open` starts the app again.
+    private func request(_ function: String) { notify_post("luchina.function." + function) }
 
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
 

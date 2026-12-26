@@ -8,7 +8,12 @@ struct SystemFunctionTests {
     @Test func `a link of a widget opens only a known function`() {
         for item in PublicFunction.allCases { #expect(PublicFunction(url: item.url) == item) }
         #expect(PublicFunction(url: URL(string: "luchina-function:/family")!) == nil)
-        #expect(PublicFunction(url: URL(string: "https://example.com/light")!) == nil)
+        for text in ["https://example.com/light", "luchina-function:/family/light", "luchina-function:/light?now", "luchina-function:/Light",
+                     "luchina-function:/light#x", "luchina-function:/" + String(repeating: "light/", count: 50000) + "light"] {
+            #expect(PublicFunction(url: URL(string: text)!) == nil, "\(text.prefix(60))")
+        }
+        // The app registers no scheme, so only its own widgets can send a link.
+        #expect(Bundle.main.object(forInfoDictionaryKey: "CFBundleURLTypes") == nil)
     }
 
     @Test func `saved shortcuts keep their function`() {
