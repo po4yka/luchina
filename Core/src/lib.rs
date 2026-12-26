@@ -1,3 +1,9 @@
+mod measure;
+mod morse;
+mod pressure;
+mod storm;
+mod units;
+
 uniffi::setup_scaffolding!();
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, uniffi::Enum)]

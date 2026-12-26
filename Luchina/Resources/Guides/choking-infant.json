@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "id": "choking-infant",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "stroller.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "pls": {
+      "title": "Paediatric Life Support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhs": {
+      "title": "How to stop a child from choking",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/",
+      "region": "GB",
+      "published": "2024-10-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "pls",
+      "quote": "children older than 1 year"
+    },
+    "blows": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "up to 5 back blows"
+    },
+    "thrusts": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "up to 5 chest/abdominal thrusts"
+    },
+    "first-breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "pls",
+      "quote": "CPR instructions with 5 initial rescue breaths"
+    }
+  },
+  "title": {
+    "en": "Choking: infant",
+    "ru": "Подавился младенец"
+  },
+  "scope": {
+    "en": "For infants under {infant} year.",
+    "ru": "Для младенцев до {infant} года."
+  },
+  "terms": {
+    "en": "choke baby newborn airway cannot breathe cry cough back blows chest thrusts",
+    "ru": "подавился грудничок малыш поперхнулся задыхается не дышит не плачет удары по спине толчки в грудь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Suspect choking if the infant cannot cry aloud, particularly during feeding, eating or play. Call the emergency number as soon as possible or have somebody call. Turn on the speaker and help the infant during the call.",
+        "ru": "Считайте, что младенец подавился, если он не может громко плакать, особенно во время кормления, еды или игры. Как можно скорее позвоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь и помогайте младенцу во время звонка."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While the infant coughs effectively, do not give back blows. If the infant cannot cough or coughing no longer helps, put the infant face down on your forearm. Rest your forearm on your leg. Support the head with your hand and keep it lower than the chest.",
+        "ru": "Пока младенец хорошо откашливается, не бейте его по спине. Если он не может кашлять или кашель перестал помогать, положите его лицом вниз на своё предплечье. Предплечьем обопритесь на ногу. Поддерживайте голову рукой и держите её ниже груди."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give up to {blows} sharp blows between the shoulder blades. Stop immediately if the infant coughs effectively, cries or breathes loudly. Do not search the mouth blindly with a finger.",
+        "ru": "Сделайте до {blows} резких ударов между лопатками. Сразу остановитесь, если младенец начал хорошо откашливаться, заплакал или шумно задышал. Не ищите предмет во рту пальцем вслепую."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the blows do not help, turn the infant face up and lay the infant on your knees. Put your hands around the chest and both thumbs on the lower half of the breastbone. Give up to {thrusts} chest thrusts. Press more sharply than for CPR. Stop immediately if the infant coughs effectively, cries or breathes loudly.",
+        "ru": "Если удары не помогли, поверните младенца на спину у себя на коленях. Обхватите грудную клетку младенца руками, большие пальцы поставьте на нижнюю половину грудины. Сделайте до {thrusts} толчков в грудь. Нажимайте резче, чем при СЛР. Сразу остановитесь, если младенец начал хорошо откашливаться, заплакал или шумно задышал."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Chest compressions"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While the infant is conscious, alternate up to {blows} back blows and up to {thrusts} chest thrusts until the obstruction clears. For an infant, use chest thrusts, not abdominal thrusts. If you clearly see the object in the mouth, remove it with one movement.",
+        "ru": "Пока младенец в сознании, чередуйте до {blows} ударов по спине и до {thrusts} толчков в грудь, пока дыхательные пути не освободятся. Младенцу делайте толчки в грудь, а не в живот. Если предмет во рту хорошо виден, уберите его одним движением."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the infant becomes unconscious, start CPR at once with {first-breaths} rescue breaths. Use the card “CPR for a child or an infant”. Make sure that somebody has called the emergency number.",
+        "ru": "Если младенец потерял сознание, сразу начинайте СЛР с {first-breaths} искусственных вдохов. Откройте карточку «СЛР ребёнку или младенцу». Убедитесь, что экстренную службу вызвали."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help even if the object has come out. A part of the object can remain in the airway, or the blows and thrusts can cause an injury.",
+        "ru": "Обратитесь за медицинской помощью, даже если предмет вышел. Часть предмета может остаться в дыхательных путях, а удары и толчки могут вызвать травму."
+      },
+      "support": [
+        {
+          "source": "nhs",
+          "passage": "How to give back blows, chest thrusts and abdominal thrusts"
+        }
+      ]
+    }
+  ]
+}

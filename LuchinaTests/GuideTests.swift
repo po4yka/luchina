@@ -1,0 +1,319 @@
+import AVFoundation
+import Foundation
+@testable import Luchina
+import SwiftUI
+import Testing
+
+private let noWithdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
+
+private func object(_ id: String) throws -> [String: Any] {
+    let data = try #require(GuideLibrary.bundledFiles[id])
+    return try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
+}
+
+private func check(_ vendor: String, content: String, resolution: Any = "Fixed") -> [String: Any] {
+    ["vendor": vendor, "content": content, "findings": [["text": "Test", "resolution": resolution]]]
+}
+
+private func approved(_ id: String) throws -> Bool {
+    let review = try JSONDecoder().decode(GuideReview.self, from: #require(GuideLibrary.bundledReviews[id]))
+    return try review.approves(GuideReview.content(#require(GuideLibrary.bundledFiles[id])))
+}
+
+/// `scripts/verify-guides.py` calculates the recorded code from the source files. The app must calculate the same code.
+@Test func `the app and the verifier use the same content code`() throws {
+    #expect(Set(GuideLibrary.bundledReviews.keys) == Set(GuideLibrary.bundledFiles.keys).subtracting(GuideLibrary.appGuides))
+    for (id, data) in GuideLibrary.bundledReviews {
+        let review = try JSONDecoder().decode(GuideReview.self, from: data)
+        #expect(try review.content == GuideReview.content(#require(GuideLibrary.bundledFiles[id])), "\(id)")
+    }
+    let text = String(decoding: GuideReview.interface, as: UTF8.self)
+    for language in AppLanguage.allCases {
+        #expect(text.contains(AppLocale(language: language, region: "001").text("Not reviewed by a medical professional.", table: "Guides")))
+    }
+}
+
+@Test func `every bundled guide is valid and has a supported symbol`() throws {
+    #expect(GuideLibrary.bundledFiles.count >= 9)
+    for (id, data) in GuideLibrary.bundledFiles {
+        let guide = try GuideDocument.load(data, id: id)
+        #expect(UIImage(systemName: guide.symbol) != nil, "\(id)")
+        for step in guide.steps {
+            if let image = step.illustration { #expect(UIImage(named: image.name) != nil, "\(id)") }
+        }
+    }
+    #expect(GuideLibrary(files: [:], withdrawals: GuideLibrary.bundledWithdrawals).guides.isEmpty)
+}
+
+/// The expected state comes from the data. An approval by the owner needs no change here.
+@Test(arguments: AppLanguage.allCases)
+func `a guide without the decision of the owner stays hidden`(language: AppLanguage) throws {
+    let app = AppLocale(language: language, region: "GE")
+    let shown = Set(Guide.catalog(app).map(\.id))
+    for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
+        let guide = try GuideDocument.load(data, id: id)
+        #expect(guide.medical)
+        #expect(try shown.contains(id) == approved(id), "\(id)")
+        let hidden = Guide(guide, app.guides.language)
+        for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
+            #expect(try Guide.matching(text, in: app).contains { $0.id == id } == approved(id), "\(id)")
+        }
+    }
+    #expect(GuideLibrary.appGuides.isSubset(of: shown))
+}
+
+@Test func `only a complete review and a decision for this content show a guide`() throws {
+    let file = try #require(GuideLibrary.bundledFiles["cpr-adult"])
+    let code = GuideReview.content(file)
+    func visible(_ checks: [[String: Any]], _ decision: Any, file: Data = file) throws -> Bool {
+        let review = try JSONSerialization.data(withJSONObject: ["content": code, "checks": checks, "decision": decision])
+        let library = GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": review], withdrawals: noWithdrawals)
+        let app = AppLocale(language: .english, region: "001")
+        let found = !Guide.matching("chest compressions", in: app, library: library).isEmpty
+        #expect(found == Guide.catalog(app, library: library).contains { $0.id == "cpr-adult" })
+        return found
+    }
+    func decision(_ result: String = "approved", by: String = "owner", content: String? = nil) -> [String: Any] {
+        ["result": result, "by": by, "content": content ?? code]
+    }
+    let both = [check("Anthropic", content: code), check("OpenAI", content: code)]
+    #expect(try visible(both, decision()))
+    #expect(try !visible(both, NSNull()))
+    #expect(try !visible([], decision()))
+    #expect(try !visible([both[0], both[0]], decision()))
+    // One vendor with two spellings.
+    #expect(try !visible([both[1], check("openai", content: code)], decision()))
+    #expect(try !visible([both[0], check("OpenAI", content: "an earlier text")], decision()))
+    #expect(try !visible([both[0], check("OpenAI", content: code, resolution: NSNull())], decision()))
+    #expect(try !visible(both + [check("Google", content: "an earlier text", resolution: " ")], decision()))
+    #expect(try !visible(both, decision(content: "an earlier text")))
+    #expect(try !visible(both, decision("rejected")))
+    #expect(try !visible(both, decision(by: "model")))
+    // The text changed after the approval.
+    var changed = String(decoding: file, as: UTF8.self)
+    changed.replace("not more than", with: "maybe more than")
+    #expect(Data(changed.utf8) != file)
+    #expect(try !visible(both, decision(), file: Data(changed.utf8)))
+    // Changed interface text gives another code. A missing or damaged record hides the guide.
+    #expect(GuideReview.content(file, interface: GuideReview.interface + Data("x".utf8)) != code)
+    #expect(GuideLibrary(files: ["cpr-adult": file], withdrawals: noWithdrawals).guides.isEmpty)
+    #expect(GuideLibrary(files: ["cpr-adult": file], reviews: ["cpr-adult": Data("{".utf8)], withdrawals: noWithdrawals).guides.isEmpty)
+    // Other guides do not share the exemption of the app guides.
+    var guide = try object("cpr-adult")
+    guide["medical"] = false
+    #expect(try !visible(both, NSNull(), file: JSONSerialization.data(withJSONObject: guide)))
+}
+
+@Test func `a withdrawn version is hidden and a later version is not`() throws {
+    let files = GuideLibrary.bundledFiles
+    func ids(_ versions: String, showHidden: Bool = false) -> Set<String> {
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":\#(versions)}]}"#.utf8)
+        return Set(GuideLibrary(files: files, withdrawals: list, showHidden: showHidden).guides.map(\.id))
+    }
+    #expect(!ids("[1]").contains("meeting-point"))
+    #expect(!ids("[1]", showHidden: true).contains("meeting-point"))
+    #expect(ids("[1]").contains("share-status"))
+    #expect(ids("[2]").contains("meeting-point"))
+    // An unreadable list must not show a guide that it can withdraw. The emergency call stays available.
+    let library = GuideLibrary(files: files, withdrawals: Data("{".utf8), showHidden: true)
+    #expect(library.guides.isEmpty)
+    #expect(Guide.catalog(AppLocale(language: .russian, region: "GE"), library: library).map(\.id) == ["emergency-call"])
+}
+
+@Test func `invalid guide data is rejected and other guides stay`() throws {
+    let source = try #require(GuideLibrary.bundledFiles["burns"])
+    let text = try #require(String(data: source, encoding: .utf8))
+    let changes = [
+        ("\"format\": 1", "\"format\": 2"), ("\"id\": \"burns\"", "\"id\": \"other\""), ("https://", "http://"),
+        ("{cooling} minutes", "30 minutes"), ("{cooling} minutes", "{missing} minutes"), ("\"timer\": \"cooling\"", "\"timer\": \"child\""),
+        ("\"source\": \"nhs\"", "\"source\": \"none\""), ("\"soon\"", "\"later\""), ("\"scope\"", "\"range\""),
+    ]
+    for (old, new) in changes {
+        #expect(text.contains(old))
+        var files = GuideLibrary.bundledFiles
+        files["burns"] = Data(text.replacingOccurrences(of: old, with: new).utf8)
+        files["broken"] = Data("{".utf8)
+        let ids = Set(GuideLibrary(files: files, withdrawals: noWithdrawals, showHidden: true).guides.map(\.id))
+        #expect(ids == Set(GuideLibrary.bundledFiles.keys).subtracting(["burns"]), "\(old) -> \(new)")
+    }
+}
+
+/// These numbers come from the sources. Keep them separate from the guide files.
+@Test(arguments: [
+    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2]),
+    ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
+                   "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8]),
+    ("severe-bleeding", ["above-min": 5, "above-max": 7]),
+    ("choking", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
+    ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
+    ("burns", ["cooling": 20, "window": 3, "child": 5]),
+    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 6, "strength-high": 8.25, "volume": 1,
+                     "drops": 2, "stand": 30, "stand-again": 15]),
+] as [(String, [String: Double])])
+func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
+    let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
+    #expect(guide.values.mapValues(\.amount) == expected)
+}
+
+@Test func `rendered text has values in the format of the guide language`() throws {
+    let water = try GuideDocument.load(#require(GuideLibrary.bundledFiles["safer-water"]), id: "safer-water")
+    let russian = Guide(water, .russian).steps.map(\.text).joined()
+    let english = Guide(water, .english).steps.map(\.text).joined()
+    #expect(russian.contains("8,25%") && russian.contains("1000 м"))
+    #expect(english.contains("8.25%") && english.contains("1000 m"))
+    #expect(!(russian + english).contains("{"))
+    #expect(Guide(water, .russian).steps.compactMap(\.timer) == [1800])
+}
+
+/// Returns the start of each click in frames.
+private func clicks(_ samples: UnsafeBufferPointer<Float>, offset: Int, last: inout Int, gap: Int) -> [Int] {
+    var found: [Int] = []
+    for (index, sample) in samples.enumerated() where abs(sample) > 0.05 {
+        if offset + index - last > gap { found.append(offset + index) }
+        last = offset + index
+    }
+    return found
+}
+
+@Test func `the rhythm keeps its rate for two minutes of audio`() throws {
+    let cpr = try GuideDocument.load(#require(GuideLibrary.bundledFiles["cpr-adult"]), id: "cpr-adult")
+    let rate = try #require(Guide(cpr, .english).steps.compactMap(\.rhythm).first)
+    #expect(rate == 110)
+    let format = try #require(AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1))
+    let engine = AVAudioEngine()
+    let player = AVAudioPlayerNode()
+    try engine.enableManualRenderingMode(.offline, format: format, maximumFrameCount: 4096)
+    engine.attach(player)
+    engine.connect(player, to: engine.mainMixerNode, format: format)
+    try engine.start()
+    player.scheduleBuffer(try #require(RhythmSound.beat(rate: rate, format: format)), at: nil, options: .loops)
+    player.play()
+    let output = try #require(AVAudioPCMBuffer(pcmFormat: format, frameCapacity: 4096))
+    let total = 120 * 48000
+    var starts: [Int] = []
+    var position = 0
+    var last = -48000
+    while position < total {
+        #expect(try engine.renderOffline(AVAudioFrameCount(min(4096, total - position)), to: output) == .success)
+        let data = try #require(output.floatChannelData)
+        starts += clicks(UnsafeBufferPointer(start: data[0], count: Int(output.frameLength)), offset: position, last: &last, gap: 4800)
+        position += Int(output.frameLength)
+    }
+    engine.stop()
+    #expect(starts.count == 220)
+    let measured = Double(starts.count - 1) * 60 * 48000 / Double(starts[starts.count - 1] - starts[0])
+    #expect(abs(measured - 110) < 0.01)
+    let gaps = zip(starts.dropFirst(), starts).map { $0 - $1 }
+    #expect(gaps.allSatisfy { abs($0 - 26182) <= 2 })
+}
+
+@Test func `the visible beat has the same rate for two minutes`() {
+    let start = Date(timeIntervalSinceReferenceDate: 1000)
+    var beats = 0
+    var previous = false
+    for (index, date) in beatDates(from: start).enumerated() {
+        let on = Rhythm.isBeat(date, from: start, rate: 110)
+        #expect(on == index.isMultiple(of: 2))
+        if on, !previous { beats += 1 }
+        previous = on
+    }
+    #expect(beats == 220)
+}
+
+private func beatDates(from start: Date) -> [Date] {
+    PeriodicTimelineSchedule(from: start, by: 30.0 / 110).entries(from: start, mode: .normal)
+        .prefix { $0.timeIntervalSince(start) < 120 - 0.001 }
+}
+
+/// Runs only on request because it needs two minutes and an audio output:
+/// `TEST_RUNNER_MEASURE_RHYTHM=1 xcodebuild ... -only-testing:LuchinaTests test`
+@Test(.enabled(if: ProcessInfo.processInfo.environment["MEASURE_RHYTHM"] != nil))
+@MainActor func `the live rhythm keeps its rate for two minutes`() async throws {
+    let sound = RhythmSound()
+    let recorder = ClickRecorder()
+    let start = CACurrentMediaTime() + 0.5
+    try sound.play(rate: 110, start: start)
+    recorder.install(on: sound.engine.mainMixerNode)
+    #expect(AVAudioSession.sharedInstance().category == .playback)
+    try await Task.sleep(for: .seconds(120.6))
+    sound.engine.mainMixerNode.removeTap(onBus: 0)
+    sound.stop()
+    let times = recorder.times
+    let first = try #require(times.first)
+    let last = try #require(times.last)
+    let measured = Double(times.count - 1) * 60 / (last - first)
+    print("Live rhythm: \(times.count) beats, \(measured) per minute, first beat \(first - start) s after the visible beat")
+    #expect((218 ... 221).contains(times.count))
+    #expect(abs(measured - 110) < 0.1)
+}
+
+private final class ClickRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var found: [TimeInterval] = []
+    private var last = -48000
+    private var offset = 0
+    var times: [TimeInterval] { lock.withLock { found } }
+
+    nonisolated func install(on node: AVAudioNode) {
+        node.installTap(onBus: 0, bufferSize: 4096, format: nil) { [self] buffer, time in
+            guard let data = buffer.floatChannelData else { return }
+            lock.withLock {
+                let rate = buffer.format.sampleRate
+                let samples = UnsafeBufferPointer(start: data[0], count: Int(buffer.frameLength))
+                for start in clicks(samples, offset: offset, last: &last, gap: Int(rate / 10)) {
+                    found.append(AVAudioTime.seconds(forHostTime: time.hostTime) + Double(start - offset) / rate)
+                }
+                offset += Int(buffer.frameLength)
+            }
+        }
+    }
+}
+
+@Test @MainActor func `Auto-Lock returns only after the light and the rhythm stop`() {
+    let rhythm = Rhythm(play: { _, _ in }, silence: {})
+    let light = SignalLight(setLight: { _ in })
+    light.start(.steady)
+    rhythm.start(rate: 110)
+    light.stop()
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    light.start(.steady)
+    rhythm.stop()
+    #expect(UIApplication.shared.isIdleTimerDisabled)
+    light.stop()
+    #expect(!UIApplication.shared.isIdleTimerDisabled)
+}
+
+@Test @MainActor func `the plan stays covered until the lock`() {
+    let session = Session()
+    session.hide()
+    #expect(session.hidden)
+    session.lock()
+    #expect(!session.hidden)
+}
+
+@Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() {
+    var plays: [TimeInterval] = []
+    var fails = false
+    var silenced = 0
+    let rhythm = Rhythm(play: { _, start in
+        if fails { throw CocoaError(.featureUnsupported) }
+        plays.append(start)
+    }, silence: { silenced += 1 })
+    rhythm.resumeSound()
+    #expect(plays.isEmpty)
+    rhythm.start(rate: 110)
+    let started = rhythm.started
+    #expect(started != nil && rhythm.hasSound && UIApplication.shared.isIdleTimerDisabled)
+    rhythm.loseSound()
+    #expect(!rhythm.hasSound && rhythm.started == started)
+    fails = true
+    rhythm.resumeSound()
+    #expect(!rhythm.hasSound && rhythm.started == started)
+    fails = false
+    rhythm.resumeSound()
+    #expect(rhythm.hasSound && rhythm.started == started)
+    // The sound joins the first beat again, so it stays with the visible beat.
+    #expect(plays.count == 2 && plays[0] == plays[1])
+    rhythm.stop()
+    #expect(rhythm.started == nil && silenced == 1 && !UIApplication.shared.isIdleTimerDisabled)
+}

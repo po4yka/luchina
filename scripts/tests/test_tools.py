@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parents[2] / "Luchina" / "Features" / "Tools"
+APP = TOOLS.parents[1]
 PRIVATE = re.compile(r"\b(household|Household|Vault|EncryptedPlan)\b")
 TEXT = re.compile(r'"[^"]*"')
 
@@ -23,6 +24,12 @@ class ToolBoundaryTests(unittest.TestCase):
         self.assertTrue(files)
         for path in files:
             self.assertNotRegex(code(path.read_text(encoding="utf-8")), PRIVATE, path.name)
+
+    def test_one_type_changes_auto_lock(self):
+        # Another write could turn on Auto-Lock while the CPR rhythm runs.
+        writers = [path.name for path in APP.rglob("*.swift")
+                   if "isIdleTimerDisabled" in path.read_text(encoding="utf-8")]
+        self.assertEqual(writers, ["Components.swift"])
 
     def test_only_plain_text_can_name_the_household(self):
         self.assertNotRegex(code('english: "Use household wipes.",'), PRIVATE)

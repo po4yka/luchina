@@ -1,0 +1,228 @@
+{
+  "content": "3543765253bdbe4d",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "fad8653c66a8740d",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: The card omits that the bleach must be liquid and fresh, or stored at room temperature for less than one year. Old bleach may not disinfect at the stated dose.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: The iodine warning omits long-term use, which the source lists with pregnancy, thyroid problems and hypersensitivity, and the advice to consult a doctor.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 0, both, medium: The card does not say to use only disinfected water also for cooking, making drinks, washing dishes and brushing teeth.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: 'If the water can contain chemicals, use a different source' has no direct support; the passages only say that treatment does not remove most chemicals and to check for chemical spill alerts.",
+          "resolution": "No change. The EPA page says that boiling and disinfection do not remove most chemicals, so the card directs the reader to other water. The owner can check this inference."
+        },
+        {
+          "text": "Step 1, ru, low: 'Пейте её' narrows the English and source 'use' to drinking only.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, low: 'Если кипятить нельзя' means boiling is not permitted; 'cannot boil' should be 'Если вскипятить воду невозможно'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, ru, low: 'Болезнях щитовидной железы и аллергии' uses 'и' where 'or' is meant.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: The 1000 m threshold follows the EPA text, but that text equates it with 5,000 feet (about 1500 m) and NPS uses 6,500 feet. The value is conservative but the sources disagree.",
+          "resolution": "No change. The card uses the lowest published limit, so the reader boils longer. The conflict between the sources is listed for the owner."
+        },
+        {
+          "text": "Step 1, both, low: The advice to prefer flowing water over still or stagnant water when choosing a source is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "2598b635df75d5b2",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card never says plainly that natural water must be treated even when it looks clean. With 'Choose flowing water' and only cloudy or suspicious water singled out, a reader may drink clear flowing water untreated.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: 'If the water can contain chemicals, use a different source' has no direct support. The passages only say that treatment does not remove most chemicals and to check for chemical spill alerts.",
+          "resolution": "No change. The EPA page says that boiling and disinfection do not remove most chemicals, so the card directs the reader to other water. The owner can check this inference."
+        },
+        {
+          "text": "Step 7, both, low: The source advises consulting a physician before using any disinfection product, especially iodine; the card limits this to iodine.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, ru, low: 'Прокипятите или обеззаразьте' lacks an object. Add 'её'.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "f90fa9d4056db5f8",
+      "findings": [
+        {
+          "text": "Step 1, ru, medium: 'Безопасная вода нужна для питья, готовки...' says that safe water is needed for these uses. It loses the restriction 'Use only safe water' in English and in the source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, ru, medium: English tells the reader to ask a doctor before using 'a disinfection product', as the source does ('any disinfection products'). Russian says 'такие средства' (such products), which after the sentences on tablets reads as tablets only.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: The advice to ask a doctor applies to any disinfection product, but it comes after the bleach steps 4 to 6. A reader who uses bleach may not see it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: Step 1 forbids dark water, while step 5 gives a double dose for coloured water. The source has both rules, but the card does not explain the difference.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: 'If the water can contain chemicals, use a different source' is not stated in the passages. It is a reasonable conclusion from the statement that these methods do not destroy most chemicals.",
+          "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+        },
+        {
+          "text": "Step 1, both, low: The card omits clean collection: use a clean container and wash your hands first.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 1, both, low: The card omits water sources in the home, such as melted ice cubes, the hot water tank and the pipes.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 3, both, low: The two sources give different altitude limits: EPA 5,000 feet (printed as 1,000 meters) and NPS 6,500 feet. The card uses 1000 m, which is the most cautious value.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        },
+        {
+          "text": "Step 4, both, low: 'If the strength is different or unknown, do not use the quantity on this card' is not in the passages. It is cautious, but the card does not direct the reader to the alternative in step 7.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the other methods for a reader without liquid bleach: granular calcium hypochlorite, tincture of iodine with a dose, and UV purifiers. This can be deliberate.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the clean dropper. Without it the reader cannot measure 2 drops reliably.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The card does not say if 'cloudy' means before or after the settling and filtering in step 2. The reader can be unsure whether to double the dose.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: 'Возьмите вдвое больше' does not say of what. A stressed reader can apply it to the water; 'добавьте вдвое больше отбеливателя' is clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, low: The card omits what to do if the chlorine taste is too strong: pour the water between clean containers and let it stand for a few hours.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 6, both, low: The timer covers only the first 30 minutes. The second wait of 15 minutes has no timer.",
+          "resolution": "No change. The text gives both waiting times."
+        },
+        {
+          "text": "Step 7, both, low: The card does not warn that the contact time for tablets varies (example: 30 minutes to 4 hours). After step 6 a reader can assume 30 minutes.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, en, low: 'Do not use tablets for swimming pools' can be misread as advice about pools. 'Do not use pool-cleaning tablets' is clearer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, low: The source says that filters 'can remove' protozoa and some bacteria. The card says that most filters remove them, which is more definite.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope or title, both, low: The titles differ: 'Make water safer' and 'Как обеззаразить воду' (how to disinfect water). The Russian title promises more than the English one.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "b7644809de9438c4",
+      "findings": [
+        {
+          "text": "Step 4, ru, low: New difference in meaning (L22): English says 'Use tablets for drinking water instead'. Russian says only 'Возьмите таблетки', so a reader can take the tablets as an addition to the bleach. Suggested: 'Вместо него возьмите таблетки для питьевой воды.'",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, en, low: New (L10): 'ask a doctor if you can' can mean 'if it is possible' or 'whether you are allowed to'. The Russian 'по возможности' has only the first meaning. Suggested: 'If possible, ask a doctor before you use any disinfection product.'",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: New (L10 and L13, L22 and L25): step 4 says to ask a doctor if possible, but step 7 repeats the advice without that condition. The source has no such condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, low: New grammar error (L22): 'Перед любым средством для обеззараживания' has no word for use. Correct: 'Перед применением любого средства для обеззараживания'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, ru, low: New grammar error (L19): 'Пейте... только с безопасной водой' means 'drink with safe water'. Suggested: 'Для питья, готовки, мытья посуды и чистки зубов используйте только безопасную воду.'",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, ru, low: Difference in meaning that I missed before (L26): 'Одного фильтра недостаточно' can be read as 'one filter is not enough', so use two. English says that a filter alone does not make water safe. Suggested: 'Фильтр сам по себе не делает воду безопасной.'",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "0d599b7b652e2c9f",
+      "findings": [
+        {
+          "text": "Step 4, ru, low: New (L22): in 'не используйте количество из этой карточки. Вместо него возьмите таблетки', the word 'него' refers grammatically to 'количество' (the quantity), not to the bleach. My earlier suggestion caused this. 'Вместо отбеливателя возьмите таблетки для питьевой воды' is clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "ce8ff634f1d9f9f9",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "ce8ff634f1d9f9f9",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

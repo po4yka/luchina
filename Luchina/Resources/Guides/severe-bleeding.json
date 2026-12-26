@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "id": "severe-bleeding",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "drop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "aid": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "above-min": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "aid",
+      "quote": "5-7cm above the injury"
+    },
+    "above-max": {
+      "amount": 7,
+      "unit": "cm",
+      "source": "aid",
+      "quote": "5-7cm above the injury"
+    }
+  },
+  "title": {
+    "en": "Severe bleeding",
+    "ru": "Сильное кровотечение"
+  },
+  "scope": {
+    "en": "For life-threatening bleeding from a wound.",
+    "ru": "Для кровотечения из раны, которое угрожает жизни."
+  },
+  "terms": {
+    "en": "blood wound tourniquet bandage dressing pressure injury limb arm leg bleed",
+    "ru": "кровь рана жгут турникет повязка бинт давление травма рука нога истекает"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure that the place is safe. Call the emergency number. Press firmly with your hand directly on the bleeding place.",
+        "ru": "Убедитесь, что вокруг безопасно. Позвоните в экстренную службу. Сильно прижмите рукой место, откуда идёт кровь."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave an open chest wound uncovered. If necessary, press only on the place that bleeds. On any other wound, put a dressing directly on the wound, ideally a haemostatic one, and press firmly. If you have no dressing, use any clean material. On some parts of the body, you may have to pack the material into the wound.",
+        "ru": "Открытую рану груди оставьте незакрытой. Если нужно, прижимайте только то место, откуда идёт кровь. На любую другую рану положите повязку, лучше кровоостанавливающую, и сильно прижмите. Если повязки нет, возьмите любую чистую ткань. На некоторых частях тела ткань может понадобиться плотно вложить в саму рану."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
+        },
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the bleeding is under control, apply a pressure dressing.",
+        "ru": "Когда кровотечение удалось сдержать, наложите давящую повязку."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If pressure does not control life-threatening bleeding from an arm or a leg, apply a tourniquet as soon as possible. Put it around the limb {above-min} to {above-max} cm above the wound, but not over a joint.",
+        "ru": "Если давление не останавливает опасное для жизни кровотечение из руки или ноги, как можно скорее наложите жгут. Оберните его вокруг конечности на {above-min}–{above-max} см выше раны, но не на суставе."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tighten the tourniquet until the bleeding slows and stops. This can be painful. Write down the time when you applied the tourniquet.",
+        "ru": "Затягивайте жгут, пока кровотечение не ослабнет и не остановится. Это может быть больно. Запишите время, когда наложили жгут."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not loosen or remove the tourniquet. Only a healthcare professional may release it. If the bleeding continues, you may need a second tourniquet above the first one.",
+        "ru": "Не ослабляйте и не снимайте жгут. Это может сделать только медицинский работник. Если кровь продолжает идти, может понадобиться второй жгут выше первого."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    }
+  ]
+}

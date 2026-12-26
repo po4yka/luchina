@@ -44,7 +44,7 @@ final class SignalLight {
         failed = false
         signal = next
         // Auto-Lock sends the app to the background, which turns the light off.
-        UIApplication.shared.isIdleTimerDisabled = true
+        KeepAwake.set(true, for: self)
         switch next {
         case .steady:
             do {
@@ -76,7 +76,7 @@ final class SignalLight {
         task?.cancel()
         task = nil
         signal = nil
-        UIApplication.shared.isIdleTimerDisabled = false
+        KeepAwake.set(false, for: self)
         do {
             try setLight(false)
             failed = false

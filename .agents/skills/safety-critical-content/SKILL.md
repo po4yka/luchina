@@ -7,7 +7,7 @@ license: GPL-3.0-or-later
 # Review an instruction before release
 
 Find the exact Russian text, its presentation and its spoken form. Check
-`Luchina/Features/KnowledgeView.swift` and other screens that repeat the claim.
+`Luchina/Resources/Guides/`, `Luchina/Features/KnowledgeView.swift` and other screens that repeat the claim.
 
 1. Separate interface text from factual advice. For each consequential claim,
    record the responsible authority, link, jurisdiction, date checked and applicable conditions.
@@ -19,6 +19,7 @@ Find the exact Russian text, its presentation and its spoken form. Check
 3. Complete the medical content review in `docs/SPECIFICATION.md` before adding medical instructions.
    The owner makes the final decision. Never describe the result as a professional review.
    Never derive medication doses from stock or household size.
+   For the guide format, value table, review record and withdrawal, follow `docs/GUIDES.md`.
 4. Check offline reading, search, expanded text and speech. Listen for ambiguous
    numbers and abbreviations. Make the key instruction usable without opening a link.
 

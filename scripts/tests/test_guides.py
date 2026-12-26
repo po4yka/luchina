@@ -1,0 +1,93 @@
+"""Check every bundled guide. Also check that the verifier rejects wrong data."""
+
+import copy
+import io
+import runpy
+import unittest
+from contextlib import redirect_stdout
+from pathlib import Path
+
+verifier = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-guides.py"))
+GUIDES = verifier["RESOURCES"] / "Guides"
+
+
+class GuideTests(unittest.TestCase):
+    def setUp(self):
+        self.guide = verifier["load"](GUIDES / "burns.json")
+        self.review = {"content": "code", "checks": [self.check(vendor) for vendor in ("Anthropic", "OpenAI")], "decision": None}
+
+    def check(self, vendor):
+        return {"vendor": vendor, "model": "test", "version": 1, "date": "2026-12-26", "content": "code",
+                "findings": [{"text": "Test", "resolution": "Fixed"}]}
+
+    def approve(self):
+        self.review["decision"] = {"result": "approved", "by": "owner", "date": "2026-12-26", "version": 1, "content": "code"}
+
+    def reject(self, message, change):
+        guide = copy.deepcopy(self.guide)
+        change(guide)
+        with self.assertRaisesRegex(ValueError, message):
+            verifier["check_guide"](guide, "burns")
+
+    def reject_review(self, message, change, code="code"):
+        review = copy.deepcopy(self.review)
+        change(review)
+        with self.assertRaisesRegex(ValueError, message):
+            verifier["check_review"](review, self.guide, code)
+
+    def test_bundled_guides(self):
+        with redirect_stdout(io.StringIO()):
+            verifier["main"]()
+
+    def test_approval_is_a_data_change(self):
+        self.assertFalse(verifier["check_review"](self.review, self.guide, "code"))
+        self.approve()
+        self.assertTrue(verifier["check_review"](self.review, self.guide, "code"))
+
+    def test_approval_needs_the_same_content_and_a_complete_review(self):
+        self.approve()
+        self.reject_review("new content code", lambda review: None, code="new")
+        self.reject_review("changed after the decision", lambda review: review.update(content="new"), code="new")
+        self.reject_review("two vendors", lambda review: review["checks"].pop())
+        self.reject_review("two vendors", lambda review: review["checks"][0].update(vendor="OpenAI"))
+        self.reject_review("two vendors", lambda review: review["checks"][0].update(content="old"))
+        self.reject_review("unknown vendor", lambda review: review["checks"][0].update(vendor="openai"))
+        self.reject_review("open finding", lambda review: review["checks"][0]["findings"][0].update(resolution=None))
+        self.reject_review("open finding", lambda review: review["checks"].append(
+            {**self.check("Google"), "content": "old", "findings": [{"text": "Test", "resolution": " "}]}))
+        self.reject_review("invalid decision", lambda review: review["decision"].update(by="model"))
+
+    def test_content_code_covers_the_guide_and_the_interface(self):
+        around = verifier["interface"]()
+        for warning in ("Not reviewed by a medical professional.", "Не проверено медицинским специалистом."):
+            self.assertIn(warning.encode(), around)
+        codes = {verifier["digest"](guide, text) for guide in (b"a", b"b") for text in (around, around + b"x")}
+        self.assertEqual(len(codes), 4)
+
+    def test_a_card_can_only_name_a_visible_card(self):
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child")}
+        verifier["check_references"](guides, set(guides))
+        with self.assertRaisesRegex(ValueError, "hidden card cpr-child"):
+            verifier["check_references"](guides, set(guides) - {"cpr-child"})
+        guides["cpr-child"]["title"]["ru"] = "Другое"
+        with self.assertRaisesRegex(ValueError, "unknown card"):
+            verifier["check_references"](guides, set())
+
+    def test_numbers_come_from_the_quoted_source(self):
+        self.reject("outside the value table", lambda guide: guide["steps"][0]["text"].update(en="Cool for 20 minutes."))
+        self.reject("not in the quote", lambda guide: guide["values"]["cooling"].update(amount=10))
+        self.reject("different values", lambda guide: guide["steps"][0]["text"].update(ru="Охлаждайте."))
+        self.reject("unused values", lambda guide: guide["steps"].pop())
+
+    def test_required_fields(self):
+        self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))
+        self.reject("HTTPS", lambda guide: guide["sources"]["nhs"].update(url="http://www.nhs.uk/"))
+        self.reject("missing or unknown language", lambda guide: guide["title"].pop("ru"))
+        self.reject("reviewed format", lambda guide: guide.update(medical=False))
+        self.reject("wrong timer", lambda guide: guide["steps"][0].update(timer="child"))
+        self.reject("missing or unknown fields", lambda guide: guide.pop("license"))
+
+    def test_withdrawals_need_a_reason(self):
+        with self.assertRaisesRegex(ValueError, "Incomplete withdrawal"):
+            verifier["check_withdrawals"]({"format": 1, "withdrawn": [
+                {"id": "burns", "versions": [1], "date": "2026-12-26", "reason": ""}]})

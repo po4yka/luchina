@@ -45,12 +45,26 @@ struct EntryField: View {
     }
 }
 
+/// Turns off Auto-Lock while one or more tools need the screen.
+@MainActor enum KeepAwake {
+    private static var owners: Set<ObjectIdentifier> = []
+
+    static func set(_ on: Bool, for owner: AnyObject) {
+        if on { owners.insert(ObjectIdentifier(owner)) } else { owners.remove(ObjectIdentifier(owner)) }
+        UIApplication.shared.isIdleTimerDisabled = !owners.isEmpty
+    }
+}
+
 struct UrgentButton: View {
     @Environment(\.appLocale) private var app
+    var onOpen: () -> Void = {}
     @State private var urgent = false
 
     var body: some View {
-        Button(app.text("Urgent")) { urgent = true }
+        Button(app.text("Urgent")) {
+            onOpen()
+            urgent = true
+        }
             .accessibilityIdentifier("public.urgent")
             .tint(.red)
             .accessibilityHint(app.text("Opens the guides and available emergency contacts"))
@@ -109,7 +123,11 @@ struct Editor<Content: View>: View {
                 Text(session.error.map(app.text) ?? app.text("Unlock your family plan and try again."))
             }
         }
-        .overlay { if phase != .active { PrivacyCover() } }
+        .overlay { if phase != .active || session.hidden || session.household == nil { PrivacyCover() } }
+        // A tool can lock the plan below its own screen. The Now tab does not reset, so the draft must close here.
+        .onChange(of: session.household == nil) { _, locked in
+            if locked { dismiss() }
+        }
         .onDisappear { session.error = nil }
     }
 }
