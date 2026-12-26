@@ -280,10 +280,16 @@ private struct DeviceEditor: View {
             }
         }) {
             EntryField(title: app.text("Name", table: "Family"), prompt: app.text("Optional"), text: $draft.name)
-            Picker(app.text("Owner"), selection: $draft.owner) {
-                Text(app.text("Not set")).tag(UUID?.none)
-                ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
-            }.pickerStyle(.navigationLink).accessibilityIdentifier("device.owner")
+            Section {
+                Picker(app.text("Owner"), selection: $draft.owner) {
+                    Text(app.text("Not set")).tag(UUID?.none)
+                    ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
+                }.pickerStyle(.navigationLink).accessibilityIdentifier("device.owner")
+            } footer: {
+                if draft.id == plan.thisDevice, plan.exchange != nil {
+                    Text(app.text("Another owner starts without trusted iPhones. The app deletes the messages and unsent data of the earlier owner.", table: "Exchange"))
+                }
+            }
         }
     }
 }

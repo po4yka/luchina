@@ -1,0 +1,36 @@
+{
+  "content": "de6dd3f671cc13e2",
+  "backTranslation": {
+    "vendor": "Anthropic",
+    "model": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "findings": [
+      {
+        "phrase": "language",
+        "text": "(medium) can sound like 'I do not (will not) speak in your language' rather than inability; better: Мен сіздің тіліңізді білмеймін.",
+        "resolution": "Changed to: Мен сіздің тіліңізді білмеймін."
+      },
+      {
+        "phrase": "place",
+        "text": "(low) 'бұл жерге' can be heard as 'to here'; better: Мына жерге қалай баруға болады?",
+        "resolution": "Changed to: Мына жерге қалай баруға болады?"
+      },
+      {
+        "phrase": "injured",
+        "text": "(low) bare 'Адам' reads as a general statement or the name Adam; better: Мұнда бір адам жарақат алды.",
+        "resolution": "Changed to: Мұнда жараланған адам бар."
+      },
+      {
+        "phrase": "injured",
+        "text": "(low) reads as a report of an event, slightly less direct than saying an injured person is here; better: Мұнда жараланған адам бар.",
+        "resolution": "Changed to: Мұнда жараланған адам бар."
+      },
+      {
+        "phrase": "injured",
+        "text": "(low) 'жараланған' suggests a wound more than any injury; better: Мұнда жарақат алған адам бар.",
+        "resolution": "Changed to: Мұнда жарақат алған адам бар."
+      }
+    ]
+  },
+  "review": null
+}

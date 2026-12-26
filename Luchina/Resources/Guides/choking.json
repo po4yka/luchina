@@ -43,6 +43,15 @@
       "published": "2024-10-28",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nlm": {
+      "title": "Choking - adult or child over 1 year",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000047.htm",
+      "region": "US",
+      "published": "2026-02-17",
+      "checked": "2026-12-26",
+      "license": "Copyright A.D.A.M. Facts only, in our own words."
     }
   },
   "values": {
@@ -86,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect choking if the person suddenly cannot speak or cough, particularly during a meal, or if a child cannot speak while eating or playing. Ask: “Are you choking?” If the person can cough, encourage the person to keep coughing.",
-        "ru": "Считайте, что человек подавился, если он внезапно не может говорить или кашлять, особенно во время еды, или если ребёнок не может говорить, когда ест или играет. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы продолжал кашлять."
+        "en": "Suspect choking if the person suddenly cannot speak or cough, particularly during a meal, or if a child cannot speak, particularly while eating or playing. Ask: “Are you choking?” If the person can cough, encourage the person to keep coughing. Stay with the person and check if the cough gets weaker.",
+        "ru": "Возможно, человек подавился, если он внезапно не может говорить или кашлять, особенно во время еды, или если ребёнок не может говорить, особенно когда ест или играет. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы он продолжал кашлять. Не оставляйте его одного и следите, не слабеет ли кашель."
       },
       "support": [
         {
@@ -97,13 +106,17 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "Tips on helping a choking child"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person cannot cough or coughing no longer helps, have somebody call the emergency number. If you are alone, call with the speaker on while you help.",
-        "ru": "Если человек не может кашлять или кашель перестал помогать, попросите кого-то позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
+        "en": "If the person cannot breathe or cough, or the cough is silent or does not help, have somebody call the emergency number. If you are alone, call with the speaker on while you help.",
+        "ru": "Если человек не может дышать или кашлять либо кашель беззвучный или не помогает, попросите кого-нибудь позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
       },
       "support": [
         {
@@ -113,13 +126,17 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "Tips on helping a choking child"
         }
       ]
     },
     {
       "text": {
-        "en": "Lean the person forward. Give up to {blows} blows between the shoulder blades. Stop at once if the obstruction clears: the person coughs effectively, breathes loudly or cries.",
-        "ru": "Наклоните человека вперёд. Сделайте до {blows} ударов между лопатками. Сразу остановитесь, если дыхательные пути освободились: человек хорошо откашливается, шумно дышит или плачет."
+        "en": "If the person cannot cough or coughing does not help, support the person’s chest with one arm and lean the person forward. For a child, you may have to kneel. Give up to {blows} blows between the shoulder blades with the heel of your other hand. Stop at once if the obstruction clears: the person coughs effectively, breathes loudly or cries.",
+        "ru": "Если человек не может кашлять или кашель не помогает, одной рукой поддерживайте грудь человека и наклоните его вперёд. Чтобы помочь ребёнку, вам, возможно, придётся встать на колени. Основанием ладони другой руки сделайте до {blows} ударов между лопатками. Сразу остановитесь, если дыхательные пути освободились: человек хорошо откашливается, шумно дышит или плачет."
       },
       "support": [
         {
@@ -129,13 +146,17 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nlm",
+          "passage": "To perform back blows"
         }
       ]
     },
     {
       "text": {
-        "en": "If the blows do not help, give up to {thrusts} abdominal thrusts. Stand behind the person and put your arms around the upper abdomen. Lean the person forward. Put your fist between the navel and the lower end of the breastbone. Hold it with your other hand and pull sharply inwards and upwards. Stop at once if the obstruction clears.",
-        "ru": "Если удары не помогли, сделайте до {thrusts} толчков в живот. Встаньте сзади и обхватите верхнюю часть живота. Наклоните человека вперёд. Поставьте кулак между пупком и нижним краем грудины. Обхватите его другой рукой и резко тяните на себя и вверх. Сразу остановитесь, если дыхательные пути освободились."
+        "en": "If the person is pregnant or has obesity, go to the next step. For all others, if the blows do not help, give up to {thrusts} abdominal thrusts. Stand behind the person and put your arms around the upper abdomen. Lean the person forward. Put your fist between the navel and the lower end of the breastbone, not on the ribs. Hold it with your other hand and pull sharply inwards and upwards. Stop at once if the obstruction clears.",
+        "ru": "Если помогаете беременной или человеку с ожирением, перейдите к следующему шагу. Всем остальным, если удары не помогли, сделайте до {thrusts} толчков в живот. Встаньте сзади и обхватите человека руками за верхнюю часть живота. Наклоните его вперёд. Поставьте кулак между пупком и нижним краем грудины, не на рёбра. Обхватите кулак другой рукой и резко тяните на себя и вверх. Сразу остановитесь, если дыхательные пути освободились."
       },
       "support": [
         {
@@ -145,13 +166,37 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nlm",
+          "passage": "To perform abdominal thrusts (Heimlich maneuver)"
+        },
+        {
+          "source": "nhs",
+          "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
       ]
     },
     {
       "text": {
-        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with one movement.",
-        "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков в живот, пока дыхательные пути не освободятся или человек не перестанет реагировать. Не ищите предмет во рту пальцем вслепую. Если во рту у ребёнка хорошо виден предмет, уберите его одним движением."
+        "en": "Only for a person who is pregnant or has obesity: if the blows do not help, give up to {thrusts} chest thrusts instead of abdominal thrusts. Stand behind the person and put your arms around the chest. Put your fist on the middle of the breastbone. Hold it with your other hand and pull firmly backwards. Stop at once if the obstruction clears.",
+        "ru": "Только для беременных и людей с ожирением: если удары не помогли, вместо толчков в живот сделайте до {thrusts} толчков в грудь. Встаньте сзади и обхватите человека руками за грудь. Поставьте кулак на середину грудины. Обхватите кулак другой рукой и с силой тяните на себя. Сразу остановитесь, если дыхательные пути освободились."
+      },
+      "support": [
+        {
+          "source": "nlm",
+          "passage": "For pregnant or obese people"
+        },
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts, or chest thrusts for a person who is pregnant or has obesity, until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with one movement.",
+        "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков в живот (беременным и людям с ожирением — в грудь), пока дыхательные пути не освободятся или человек не перестанет реагировать. Не ищите предмет во рту пальцем вслепую. Если во рту у ребёнка хорошо виден предмет, уберите его одним движением."
       },
       "support": [
         {
@@ -161,13 +206,17 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nlm",
+          "passage": "First aid: cycles of back blows and thrusts"
         }
       ]
     },
     {
       "text": {
         "en": "If the person becomes unresponsive, start CPR and make sure that somebody has called the emergency number. For an adult, use the card “CPR for an adult”. For a child, start with {first-breaths} rescue breaths and use the card “CPR for a child or an infant”.",
-        "ru": "Если человек перестал реагировать, начинайте СЛР и убедитесь, что экстренную службу вызвали. Взрослому помогайте по карточке «СЛР взрослому». Ребёнку сначала сделайте {first-breaths} искусственных вдохов и откройте карточку «СЛР ребёнку или младенцу»."
+        "ru": "Если человек перестал реагировать, начинайте сердечно-лёгочную реанимацию (СЛР) и убедитесь, что экстренную службу вызвали. Взрослому помогайте по карточке «СЛР взрослому». Ребёнку сначала сделайте {first-breaths} искусственных вдохов и откройте карточку «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -182,8 +231,8 @@
     },
     {
       "text": {
-        "en": "After abdominal thrusts or chest compressions, a healthcare professional must examine the person, even if the person feels well. Injuries are possible. Get medical help for a child in every case, even if the object has come out. A part of the object can remain in the airway.",
-        "ru": "После толчков в живот или нажатий на грудь человека должен осмотреть медицинский работник, даже если он чувствует себя хорошо. Возможны травмы. Ребёнку медицинская помощь нужна в любом случае, даже если предмет вышел. Часть предмета может остаться в дыхательных путях."
+        "en": "After abdominal thrusts, chest thrusts or chest compressions, a healthcare professional must examine the person, even if the person feels well. Injuries are possible. Get medical help for a child in every case, even if the object has come out. A part of the object can remain in the airway.",
+        "ru": "Если человеку делали толчки в живот или грудь либо нажатия на грудь, его должен осмотреть медицинский работник, даже при хорошем самочувствии. Возможны травмы. Ребёнку медицинская помощь нужна в любом случае, даже если предмет вышел. Часть предмета может остаться в дыхательных путях."
       },
       "support": [
         {

@@ -1,0 +1,149 @@
+{
+  "format": 1,
+  "id": "stroke",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "brain.head.profile",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "stroke": {
+      "title": "Symptoms of a stroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "region": "GB",
+      "published": "2024-09-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcstroke": {
+      "title": "Signs and Symptoms of Stroke",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/stroke/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "window": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "stroke",
+      "quote": "signs of a stroke within the last 24 hours"
+    }
+  },
+  "title": {
+    "en": "Stroke",
+    "ru": "Инсульт"
+  },
+  "scope": {
+    "en": "For sudden weakness, a drooping face or problems with speech. A stroke can happen at any age.",
+    "ru": "Для внезапной слабости, перекошенного лица или нарушения речи. Инсульт бывает в любом возрасте."
+  },
+  "terms": {
+    "en": "stroke face arm speech droop numb weakness paralysis mini-stroke",
+    "ru": "инсульт удар лицо перекосило рука речь невнятная онемение слабость паралич микроинсульт"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Look at the face: does one side droop, or is it hard to smile? Ask the person to lift both arms and keep them up: is one arm weak or numb? Listen: is the speech slurred or confused?",
+        "ru": "Посмотрите на лицо: опустилась ли одна сторона, трудно ли улыбнуться? Попросите поднять обе руки и удержать их: не слабеет или не немеет ли одна рука? Послушайте: речь невнятная или спутанная?"
+      },
+      "support": [
+        {
+          "source": "stroke",
+          "passage": "Check for signs of a stroke"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you see even one of these signs, call the emergency number at once. Also call if the signs stopped but were there within the last {window} hours.",
+        "ru": "Если есть хотя бы один из этих признаков, сразу звоните в экстренную службу. Звоните и в том случае, если признаки прошли, но были в последние {window} часа."
+      },
+      "support": [
+        {
+          "source": "stroke",
+          "passage": "Call 999 now if"
+        },
+        {
+          "source": "stroke",
+          "passage": "Check for signs of a stroke"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Note the time when the signs first appeared and tell the medical team. The choice of treatment depends on it.",
+        "ru": "Запишите, во сколько появились первые признаки, и сообщите это медикам. От этого зависит выбор лечения."
+      },
+      "support": [
+        {
+          "source": "cdcstroke",
+          "passage": "Signs and symptoms: Note the time"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not go to hospital by car if an ambulance can come. The ambulance team can begin treatment on the way.",
+        "ru": "Не поезжайте в больницу на машине, если может приехать скорая. Бригада может начать лечение уже в пути."
+      },
+      "support": [
+        {
+          "source": "cdcstroke",
+          "passage": "Signs and symptoms: do not drive"
+        },
+        {
+          "source": "stroke",
+          "passage": "Call 999 now if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Other sudden signs: weakness or numbness on one side of the body, loss of sight or blurred vision, confusion, dizziness or a fall, a severe headache, nausea or vomiting. If you think that it is a stroke, call.",
+        "ru": "Другие внезапные признаки: слабость или онемение одной стороны тела, потеря или нечёткость зрения, спутанность сознания, головокружение или падение, сильная головная боль, тошнота или рвота. Если вы думаете, что это инсульт, звоните."
+      },
+      "support": [
+        {
+          "source": "stroke",
+          "passage": "Other symptoms of a stroke"
+        },
+        {
+          "source": "cdcstroke",
+          "passage": "Signs and symptoms"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    }
+  ]
+}

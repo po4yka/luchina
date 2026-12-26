@@ -244,15 +244,24 @@ private extension Household {
     }
 
     @Test func `the trust ends when another person starts to use this iPhone`() throws {
-        let (ann, _) = try family()
+        var (ann, _) = try family()
+        // This status waits. It must not go out later as a status of the new user.
+        try ann.sendReport(ann.report(.safe), to: ann.peer)
+        let card = DeviceCard(device: ann.peer, keys: ann.link.peers[0].keys, person: "Ben")
+        var eve = Member()
+        eve.name = "Eve"
+        ann.members.append(eve)
         var changed = ann
-        changed.setOwner(ann.members[1].id)
+        changed.setOwner(eve.id)
         changed.removePeers(after: ann)
-        #expect(changed.link.active.isEmpty)
+        #expect(changed.exchange == nil && changed.thisDevice != ann.thisDevice && changed.me == eve.id && changed.valid)
+        #expect(changed.devices.first { $0.id == ann.thisDevice }?.owner == ann.me)
+        try changed.trust(card, member: ann.members[1].id, knowsMeAs: UUID())
+        #expect(changed.link.pending(for: card.device).isEmpty && changed.link.keys != ann.link.keys)
         var empty = ann
         empty.devices[0].owner = nil
         empty.removePeers(after: ann)
-        #expect(empty.link.active.isEmpty)
+        #expect(empty.exchange == nil && empty.valid)
         // The same person with another ID keeps the trust.
         var renamed = ann
         renamed.replaceMember(ann.me!, with: UUID())

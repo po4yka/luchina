@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "allergic-reaction",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "allergens.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "anaph": {
+      "title": "Anaphylaxis",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/anaphylaxis/",
+      "region": "GB",
+      "published": "2023-06-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "second": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "anaph",
+      "quote": "symptoms have not improved after 5 minutes"
+    }
+  },
+  "title": {
+    "en": "Severe allergic reaction",
+    "ru": "Тяжёлая аллергическая реакция"
+  },
+  "scope": {
+    "en": "For anaphylaxis: a sudden reaction to a food, a medicine or a sting that makes breathing difficult or causes faintness.",
+    "ru": "Для анафилаксии: внезапной реакции на еду, лекарство или укус насекомого, при которой трудно дышать или человек слабеет."
+  },
+  "terms": {
+    "en": "anaphylaxis allergy allergic sting bee wasp nuts swelling throat tongue adrenaline epinephrine epipen hives rash",
+    "ru": "анафилаксия анафилактический шок аллергия укус пчела оса орехи отёк квинке горло язык адреналин эпинефрин эпипен крапивница сыпь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Signs: swelling of the lips, tongue or throat, difficulty breathing or swallowing, faintness, sudden confusion, or cold, pale, blue or grey skin. There can also be a rash, belly pain, vomiting or diarrhoea. If you think that it is this reaction, do not wait: go to the next step.",
+        "ru": "Признаки: отёк губ, языка или горла, трудно дышать или глотать, слабость и предобморочное состояние, внезапная спутанность сознания, холодная, бледная, синяя или серая кожа. Также бывают сыпь, боль в животе, рвота или понос. Если думаете, что это такая реакция, не ждите: переходите к следующему шагу."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "Symptoms of anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person has an adrenaline auto-injector, use it at once in the outer thigh. Follow the instructions on the injector.",
+        "ru": "Если у человека есть автоинъектор с адреналином, сразу введите его в наружную часть бедра. Следуйте инструкции на автоинъекторе."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number at once, also if you have no injector. Say that you think it is anaphylaxis.",
+        "ru": "Сразу звоните в экстренную службу, даже если автоинъектора нет. Скажите, что подозреваете анафилаксию."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The person must lie down and can raise the legs. If breathing is difficult, the person can sit up slowly with the legs stretched out. A pregnant person lies on the left side. Do not let the person stand or walk, even if they feel better.",
+        "ru": "Человек должен лечь, ноги можно приподнять. Если трудно дышать, можно медленно сесть, вытянув ноги. Беременным нужно лечь на левый бок. Не давайте человеку вставать и ходить, даже если стало лучше."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Remove the cause if you can. For example, take out an insect sting that is still in the skin.",
+        "ru": "Если можно, уберите причину реакции. Например, удалите жало, если оно осталось в коже."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no improvement {second} minutes after the injection, use a second auto-injector if there is one, ideally in the other leg.",
+        "ru": "Если через {second} минут после укола лучше не стало, используйте второй автоинъектор, если он есть, лучше в другую ногу."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ],
+      "timer": "second"
+    },
+    {
+      "text": {
+        "en": "Hospital treatment is necessary even if the person feels better. If the person does not respond and does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Лечение в больнице нужно, даже если стало лучше. Если человек не реагирует и не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "Treatment for anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    }
+  ]
+}

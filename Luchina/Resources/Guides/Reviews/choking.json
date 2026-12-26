@@ -1,5 +1,5 @@
 {
-  "content": "f21c84f1758706b5",
+  "content": "f278f2ade1b0f2f5",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -142,11 +142,135 @@
       "findings": []
     },
     {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c90511053ef8cc3c",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: A silent or ineffective cough is not described.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not say to stay with the person and watch the cough.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: The technique of the back blows and the position for a child are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: No warning about pressure on the lower ribs.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: The technique follows the exception for pregnancy and obesity, so a reader can use it on the wrong person.",
+          "resolution": "Corrected. The exception now comes first and sends the reader to the next step."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not say to lay the person on a firm surface and to remove a visible object before CPR.",
+          "resolution": "No change. The step opens the CPR card, and step 6 covers a visible object in a child."
+        },
+        {
+          "text": "Step 8, ru, medium: The word order can be misunderstood.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Steps 2, 4, 5 and 7, ru, low: Unclear or missing words, and an abbreviation without its full form.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 3, both, low: \"Breathes loudly\" can be confused with difficult breathing.",
+          "resolution": "No change. The wording agrees with the source and stands next to an effective cough."
+        },
+        {
+          "text": "Step 5, both, low: The landmark between the nipples is missing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: No instruction for a visible object in the mouth of an adult.",
+          "resolution": "No change. The sources give this instruction only for a child."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "7d96d507404eaeda",
+      "findings": [
+        {
+          "text": "Step 1, both, low: Eating or playing reads as a condition for a child.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 1 and 8, ru, low: A grammar error, and a sentence that covers only the actions of the reader.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 3, both, low: The step has no condition of its own.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 3 and 4, both, low: The position across the lap and the kneeling position for thrusts are missing.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 8, both, low: Chest thrusts and the words \"even if the person feels well\" go beyond the passage about adults.",
+          "resolution": "No change. The card uses the earlier or safer value or action from the sources."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "c303a808b61cb6a4",
+      "findings": [
+        {
+          "text": "Step 3, both, low: The condition does not name a person who cannot cough.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 3 and 4, both, low: The position across the lap and the kneeling position for thrusts are missing.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Steps 1 and 8, ru, low: Unclear wording.",
+          "resolution": "Corrected in the text."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "f278f2ade1b0f2f5",
+      "findings": [
+        {
+          "text": "Step 3, both, low: \"Breathes loudly\" comes from the source about children.",
+          "resolution": "No change. The words stand next to an effective cough."
+        },
+        {
+          "text": "Step 3, both, low: The position of a small child across the lap is missing.",
+          "resolution": "No change. The card leaves out this detail to stay short, and the text agrees with the source."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say to use a firm, flat surface.",
+          "resolution": "No change. The step opens the CPR card."
+        }
+      ]
+    },
+    {
       "vendor": "OpenAI",
       "model": "gpt-6.3-astra",
       "version": 1,
       "date": "2026-12-26",
-      "content": "0f0027814a543dde",
+      "content": "f278f2ade1b0f2f5",
       "findings": [
         {
           "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",

@@ -443,11 +443,18 @@ extension Household {
     }
 
     /// The iPhones of a person who left the plan are no longer trusted.
-    /// The trust also ends if another person starts to use this iPhone. The others would read their status as mine.
+    /// Another user of this iPhone gets a new device ID without the keys, queue and messages of the earlier one. Else the others read the new status as a status of the earlier user.
     mutating func removePeers(after old: Household, at date: Date = .now) {
         // A person who only gets another member ID stays the same person. The old ID is then not in the plan.
-        if let owner = old.me, me != owner, me == nil || members.contains(where: { $0.id == owner }) {
-            for peer in exchange?.active ?? [] { removePeer(peer.id, at: date) }
+        if exchange != nil, let owner = old.me, me != owner, me == nil || members.contains(where: { $0.id == owner }),
+           let index = devices.firstIndex(where: { $0.id == thisDevice }) {
+            let device = Device(name: devices[index].name, owner: me)
+            devices[index].owner = members.contains { $0.id == owner } ? owner : nil
+            devices[index].replaced = date
+            devices[index].successor = device.id
+            devices.append(device)
+            thisDevice = device.id
+            exchange = nil
         }
         let left = Set(old.members.map(\.id)).subtracting(members.map(\.id))
         for peer in exchange?.active ?? [] where left.contains(peer.member) { removePeer(peer.id, at: date) }

@@ -21,7 +21,7 @@ final class ExchangeFlowTests: XCTestCase {
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !(element.waitForExistence(timeout: 4) && element.isHittable) {
+        if !(element.appears(timeout: 4) && element.isHittable) {
             for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
         }
         XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
@@ -40,13 +40,13 @@ final class ExchangeFlowTests: XCTestCase {
         tap(any("now.safe"))
         tap(any("editor.save"))
         let peer = any("send.peer")
-        XCTAssertTrue(peer.waitForExistence(timeout: 8))
+        XCTAssertTrue(peer.appears())
         XCTAssertFalse(any("delivery.saved").exists)
         capture("send")
         tap(peer)
         tap(any("send.confirm"))
-        XCTAssertTrue(peer.waitForNonExistence(timeout: 8))
-        XCTAssertTrue(any("delivery.saved").waitForExistence(timeout: 8))
+        XCTAssertTrue(peer.disappears())
+        XCTAssertTrue(any("delivery.saved").appears())
         XCTAssertFalse(any("delivery.sent").exists || any("delivery.received").exists)
         capture("saved")
     }
@@ -61,12 +61,12 @@ final class ExchangeFlowTests: XCTestCase {
         tap(any("message.entry"))
         any("message.entry").typeText("Synthetic text")
         tap(app.buttons["message.send"])
-        XCTAssertTrue(any("delivery.saved").waitForExistence(timeout: 8))
+        XCTAssertTrue(any("delivery.saved").appears())
         capture("message")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         tap(any("peer.remove"))
         tap(any("peer.remove.confirm"))
-        XCTAssertTrue(any("peer.remove").waitForNonExistence(timeout: 8))
+        XCTAssertTrue(any("peer.remove").disappears())
         XCTAssertFalse(any("peer.messages").exists)
         capture("removed")
     }
@@ -78,18 +78,18 @@ final class ExchangeFlowTests: XCTestCase {
         capture("exchange-\(locale)")
         tap(any("exchange.invite"))
         tap(app.buttons["Ben"].firstMatch)
-        XCTAssertTrue(any("code.image").waitForExistence(timeout: 8))
+        XCTAssertTrue(any("code.image").appears())
         capture("invite-\(locale)")
         tap(any("sheet.close"))
         tap(any("exchange.scan"))
-        XCTAssertTrue(any("sheet.close").waitForExistence(timeout: 8))
+        XCTAssertTrue(any("sheet.close").appears())
         capture("scan-\(locale)")
         tap(any("sheet.close"))
         for _ in 0 ..< 6 where !(any("exchange.peer").exists && any("exchange.peer").isHittable) { app.swipeDown() }
         tap(any("exchange.peer"))
         capture("peer-\(locale)")
         tap(any("peer.codes"))
-        XCTAssertTrue(any("code.image").waitForExistence(timeout: 8))
+        XCTAssertTrue(any("code.image").appears())
         capture("codes-\(locale)")
     }
 

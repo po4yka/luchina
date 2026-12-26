@@ -1,0 +1,139 @@
+{
+  "format": 1,
+  "id": "asthma-attack",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "inhaler.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "asthma": {
+      "title": "Asthma",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/asthma/",
+      "region": "GB",
+      "published": "2025-04-07",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "again": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "asthma",
+      "quote": "symptoms are no better after 10 minutes"
+    },
+    "doctor": {
+      "amount": 2,
+      "unit": "day",
+      "source": "asthma",
+      "quote": "see a GP within 2 days"
+    }
+  },
+  "title": {
+    "en": "Asthma attack",
+    "ru": "Приступ астмы"
+  },
+  "scope": {
+    "en": "For a person with asthma who has difficulty breathing.",
+    "ru": "Для человека с астмой, которому трудно дышать."
+  },
+  "terms": {
+    "en": "asthma attack inhaler wheeze breath breathing spacer puffer salbutamol",
+    "ru": "астма приступ ингалятор одышка задыхается хрипы свист дыхание спейсер сальбутамол"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Help the person sit up straight and stay calm.",
+        "ru": "Помогите человеку сесть прямо и успокоиться."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "How to treat an asthma attack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Help the person use their own inhaler for attacks (reliever), with a spacer if there is one. Follow the person’s asthma plan. This card does not state the number of puffs.",
+        "ru": "Помогите человеку воспользоваться его собственным ингалятором для снятия приступа, со спейсером, если он есть. Следуйте личному плану лечения астмы. В этой карточке нет числа вдохов."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Asthma"
+        },
+        {
+          "source": "asthma",
+          "passage": "How to treat an asthma attack"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number at once if the person has no inhaler, gets worse at any time, or does not feel better after the full amount from the plan.",
+        "ru": "Сразу звоните в экстренную службу, если ингалятора нет, если в любой момент становится хуже или если не стало лучше после всего количества, указанного в плане."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is no better after {again} minutes and the ambulance has not arrived, use the inhaler again, up to the same maximum from the plan.",
+        "ru": "Если через {again} минут не стало лучше, а скорая ещё не приехала, снова используйте ингалятор, не превышая того же максимума из плана."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if"
+        }
+      ],
+      "timer": "again"
+    },
+    {
+      "text": {
+        "en": "The person must not drive to hospital. If the person does not respond and does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Больному нельзя садиться за руль. Если человек не реагирует и не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if: Information"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After an attack, see a doctor within {doctor} days, even if the person feels better.",
+        "ru": "После приступа обратитесь к врачу в течение {doctor} дней, даже если стало лучше."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Ask for an urgent GP appointment if"
+        }
+      ]
+    }
+  ]
+}

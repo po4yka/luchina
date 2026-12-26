@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "head-injury",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bandage.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "head": {
+      "title": "Head injury and concussion",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "region": "GB",
+      "published": "2025-05-29",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sja": {
+      "title": "How to put someone in the recovery position",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/recovery-position/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "height": {
+      "amount": 1,
+      "unit": "metre",
+      "source": "head",
+      "quote": "more than 1 metre or 5 stairs"
+    },
+    "stairs": {
+      "amount": 5,
+      "unit": "count",
+      "source": "head",
+      "quote": "more than 1 metre or 5 stairs"
+    },
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "head",
+      "quote": "they are under 1 year old"
+    },
+    "watch": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "head",
+      "quote": "at least the first 24 hours"
+    }
+  },
+  "title": {
+    "en": "Head or neck injury",
+    "ru": "Травма головы или шеи"
+  },
+  "scope": {
+    "en": "For a blow to the head, or a fall or accident that can injure the neck.",
+    "ru": "Для удара головой, а также падения или аварии, при которых могла пострадать шея."
+  },
+  "terms": {
+    "en": "head injury concussion neck spine back fall blow unconscious bump skull",
+    "ru": "травма головы сотрясение мозга шея позвоночник спина упал ударился шишка череп"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "After a fall from a height, a dive, a road accident or a crush by a heavy object, the neck can be injured. Ask the person not to move the neck and to keep it in a comfortable position. Never force the person into a position. Call the emergency number.",
+        "ru": "После падения с высоты, ныряния, аварии или сдавления тяжёлым предметом может быть повреждена шея. Попросите человека не двигать шеей и держать её в удобном положении. Не меняйте его положение силой. Звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is not normal, start CPR. If it is normal, do not turn the person while the airway stays open. Kneel behind the head and hold the head and neck steady, in line with the body.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно ненормальное, начинайте СЛР. Если нормальное, не поворачивайте человека, пока дыхательные пути свободны. Встаньте на колени за его головой и удерживайте голову и шею неподвижно, на одной линии с телом."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "An open airway is more important than a still neck. If the airway does not stay open, use the card “Unconscious but breathing”.",
+        "ru": "Свободное дыхание важнее неподвижности шеи. Если дыхательные пути не остаются свободными, действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After a blow to the head, call the emergency number if the person cannot stay awake, has a seizure, sees or hears badly, has weakness or numbness, or has problems with walking, speech or understanding. Also call if behaviour has changed.",
+        "ru": "После удара головой звоните в экстренную службу, если человек постоянно засыпает и не может держать глаза открытыми, у него судороги, он плохо видит или слышит, есть слабость или онемение, трудно ходить, говорить или понимать. Также звоните, если изменилось поведение."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call for clear fluid from the nose or ears, blood from the ears, bruises behind the ears, a black eye without a blow to the eye, a dent in the head or an object in the wound. Call after a fall from more than {height} metre or {stairs} stairs, or a blow at high speed.",
+        "ru": "Также звоните, если из носа или ушей течёт прозрачная жидкость, из ушей идёт кровь, за ушами синяки, появился синяк под глазом без удара в глаз, на голове вмятина или в ране предмет. Звоните после падения с высоты более {height} метра или {stairs} ступеней и после удара на большой скорости."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number for an infant under {infant} year with a bruise, a swelling or a large cut on the head.",
+        "ru": "Звоните в экстренную службу, если у младенца до {infant} года на голове синяк, отёк или большая рана."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical advice urgently if the person vomits, is dizzy, takes medicine that thins the blood, or was drinking alcohol or taking drugs at the time of the injury.",
+        "ru": "Срочно обратитесь за медицинской помощью, если человека рвёт, кружится голова, он принимает препараты, разжижающие кровь, или во время травмы был под действием алкоголя или наркотиков."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "Get help from NHS 111 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the injury is minor, an adult must stay with the person for at least the first {watch} hours. Rest, and hold a cold pack in a cloth on the place for short periods. The person can sleep. Do not drink alcohol, and do not drive until fully recovered.",
+        "ru": "Если травма лёгкая, хотя бы первые {watch} часа рядом должен быть взрослый. Нужен покой. Ненадолго прикладывайте холод, завёрнутый в ткань. Спать можно. Не употребляйте алкоголь и не садитесь за руль до полного выздоровления."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "How to care for a minor head injury"
+        }
+      ]
+    }
+  ]
+}

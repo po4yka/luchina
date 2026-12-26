@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "id": "seizure",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "brain.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "seizure": {
+      "title": "What to do if someone has a seizure (fit)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/what-to-do-if-someone-has-a-seizure-fit/",
+      "region": "GB",
+      "published": "2023-12-19",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcseizure": {
+      "title": "First Aid for Seizures",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/epilepsy/first-aid-for-seizures/index.html",
+      "region": "US",
+      "published": "2024-05-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "limit": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "seizure",
+      "quote": "the seizure lasts more than 5 minutes"
+    }
+  },
+  "title": {
+    "en": "Seizure",
+    "ru": "Судороги (припадок)"
+  },
+  "scope": {
+    "en": "For an adult or a child who shakes, stiffens or loses awareness.",
+    "ru": "Для взрослого или ребёнка, у которого тело дёргается или напряглось либо который перестал воспринимать окружающее."
+  },
+  "terms": {
+    "en": "seizure fit convulsion epilepsy shaking febrile child fever",
+    "ru": "судороги припадок приступ эпилепсия эпилептический трясёт конвульсии фебрильные ребёнок температура"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay with the person. Move dangerous things away. Move the person only if there is danger, such as traffic or a hot cooker. Put something soft under the head and loosen tight clothing around the neck.",
+        "ru": "Не оставляйте человека. Уберите опасные предметы. Перемещайте человека только при опасности, например на дороге или у горячей плиты. Подложите под голову что-нибудь мягкое и ослабьте одежду на шее."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "If you're with someone having a seizure"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "How to keep someone safe during a seizure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Note the time when the seizure starts. If it lasts more than {limit} minutes, call the emergency number. Call earlier if it lasts longer than is usual for this person.",
+        "ru": "Запомните время начала судорог. Если они длятся больше {limit} минут, звоните в экстренную службу. Звоните раньше, если они длятся дольше, чем обычно у этого человека."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "How to keep someone safe during a seizure"
+        }
+      ],
+      "timer": "limit"
+    },
+    {
+      "text": {
+        "en": "Do not hold the person down. Put nothing in the mouth, including your fingers. Do not give rescue breaths during the seizure.",
+        "ru": "Не удерживайте человека силой. Ничего не кладите ему в рот, в том числе свои пальцы. Не делайте искусственное дыхание во время судорог."
+      },
+      "support": [
+        {
+          "source": "cdcseizure",
+          "passage": "What to avoid"
+        },
+        {
+          "source": "seizure",
+          "passage": "If you're with someone having a seizure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call the emergency number if it is the first seizure or you do not know, if another seizure follows, or if the person is injured, pregnant, or in water. Call if a person with diabetes loses consciousness.",
+        "ru": "Также звоните в экстренную службу, если это первый приступ или вы этого не знаете, если начался ещё один приступ, если человек получил травму, приступ случился у беременной или в воде. Звоните, если сознание потерял человек с диабетом."
+      },
+      "support": [
+        {
+          "source": "cdcseizure",
+          "passage": "When to call for help"
+        },
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the shaking stops, check the breathing and turn the person onto the side. Use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR.",
+        "ru": "Когда судороги прекратятся, проверьте дыхание и поверните человека на бок. Действуйте по карточке «Без сознания, но дышит». Если человек не дышит нормально, начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "If you're with someone having a seizure"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call if the person has difficulty breathing or does not fully wake up. Stay and speak calmly until the person recovers. Give no food or drink until the person is fully alert.",
+        "ru": "Звоните в экстренную службу, если человеку трудно дышать или он не приходит в себя полностью. Оставайтесь рядом и говорите спокойно, пока он не придёт в себя. Не давайте еду и питьё, пока человек полностью не очнётся."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
+        },
+        {
+          "source": "seizure",
+          "passage": "If you're with someone having a seizure"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "What to avoid"
+        }
+      ]
+    }
+  ]
+}

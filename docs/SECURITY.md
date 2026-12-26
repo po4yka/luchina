@@ -63,6 +63,8 @@ The exchange uses CryptoKit and the `snow` library. No independent person review
 
 The compass uses the location only while its screen is open. It keeps the position in memory and does not save or send it. A user can also add a location to their own status. This needs a choice in the member record and a tap for each status. The app reads the location once and saves the coordinates, accuracy and time in the encrypted plan. They go to the iPhone or the SMS that the user selects for this status. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
 
+The app does not use the microphone and does not request access to it. The whistle and Morse code use an audio category that can only play sound.
+
 ## User-controlled backups and reminders
 
 Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory, purchases, cabinet records and saved label photos. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. File providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.

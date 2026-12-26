@@ -1,0 +1,193 @@
+{
+  "format": 1,
+  "id": "animal-bite",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "dog.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "who": {
+      "title": "Rabies",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+      "region": "001",
+      "published": "2026-09-17",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bites": {
+      "title": "Animal and human bites",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/animal-and-human-bites/",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rabies": {
+      "title": "Rabies",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/rabies/",
+      "region": "GB",
+      "published": "2026-08-03",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "wash": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "who",
+      "quote": "with water and soap for at least 15 minutes"
+    },
+    "tetanus": {
+      "amount": 10,
+      "unit": "year",
+      "source": "bites",
+      "quote": "a tetanus vaccine in the last 10 years"
+    }
+  },
+  "title": {
+    "en": "Animal or human bite",
+    "ru": "Укус животного или человека"
+  },
+  "scope": {
+    "en": "For bites and scratches from dogs, cats, bats, wild animals and people. Not for snake bites.",
+    "ru": "Для укусов и царапин от собак, кошек, летучих мышей, диких животных и людей. Не для укусов змей."
+  },
+  "terms": {
+    "en": "bite dog cat bat fox rat rabies scratch tetanus wound animal",
+    "ru": "укус укусила собака кошка летучая мышь лиса крыса бешенство поцарапала столбняк рана животное"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the wound bleeds heavily, first press a clean cloth firmly on it. Use the card “Severe bleeding”.",
+        "ru": "Если рана сильно кровоточит, сначала крепко прижмите её чистой тканью. Действуйте по карточке «Сильное кровотечение»."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "What to do after animal or human bites"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Control of life-threatening bleeding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no heavy bleeding, wash the bite or scratch at once with soap and a lot of water for at least {wash} minutes. Do this also for a small scratch.",
+        "ru": "Если сильного кровотечения нет, сразу промывайте укус или царапину водой с мылом не меньше {wash} минут. Делайте это и при маленькой царапине."
+      },
+      "support": [
+        {
+          "source": "who",
+          "passage": "Key facts"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis (PEP)"
+        }
+      ],
+      "timer": "wash"
+    },
+    {
+      "text": {
+        "en": "Then get medical help immediately, also for a small wound and also if you had a rabies vaccine. Rabies can come from a bite, a scratch, or a lick on a wound, the eyes, the nose or the mouth. Always get help after contact with a bat.",
+        "ru": "Затем немедленно обратитесь за медицинской помощью, даже если рана маленькая или вы привиты от бешенства. Бешенством можно заразиться через укус, царапину или если животное лизнуло рану, глаза, нос или рот. После контакта с летучей мышью помощь нужна всегда."
+      },
+      "support": [
+        {
+          "source": "rabies",
+          "passage": "When and where to get medical help"
+        },
+        {
+          "source": "rabies",
+          "passage": "Check if you're at risk of rabies"
+        },
+        {
+          "source": "who",
+          "passage": "Post-exposure prophylaxis (PEP)"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not wait for signs of rabies. Treatment can prevent the disease, but after the signs start, it is almost always fatal. In some countries the risk is very low: a medical professional decides which treatment is necessary.",
+        "ru": "Не ждите признаков бешенства. Лечение может предотвратить болезнь, но после появления признаков она почти всегда смертельна. В некоторых странах риск очень низкий: какое лечение нужно, решает медик."
+      },
+      "support": [
+        {
+          "source": "rabies",
+          "passage": "Treatment for possible rabies"
+        },
+        {
+          "source": "rabies",
+          "passage": "Check if you're at risk of rabies"
+        },
+        {
+          "source": "who",
+          "passage": "Transmission"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pat the wound dry and cover it with a clean dressing. Go to hospital if the wound is large or deep, or if you cannot stop the bleeding.",
+        "ru": "Осторожно промокните рану и накройте чистой повязкой. Отправляйтесь в больницу, если рана большая или глубокая либо кровь не останавливается."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "What to do after animal or human bites"
+        },
+        {
+          "source": "bites",
+          "passage": "Go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently if the bite is on the hand, foot, face or head, if a person bit you, if a tooth or dirt is in the wound, or if you had no tetanus vaccine in the last {tetanus} years.",
+        "ru": "Срочно обратитесь за медицинской помощью, если укус на кисти, стопе, лице или голове, если укусил человек, если в ране зуб или грязь или если за последние {tetanus} лет вам не делали прививку от столбняка."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Get help from NHS 111 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Later, get help at once if the bite is hot, swollen, smells bad or leaks fluid, or if you have a fever. Do not touch wild or stray animals, even if they look healthy.",
+        "ru": "Позже сразу обратитесь за помощью, если место укуса горячее, опухло, плохо пахнет или из него течёт жидкость либо у вас поднялась температура. Не трогайте диких и бездомных животных, даже если они выглядят здоровыми."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Get help from NHS 111 if"
+        },
+        {
+          "source": "rabies",
+          "passage": "How to reduce your risk of rabies"
+        }
+      ]
+    }
+  ]
+}
