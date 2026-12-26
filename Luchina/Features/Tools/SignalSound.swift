@@ -188,7 +188,7 @@ struct SoundProblem: View {
         switch problem {
         case .failed: app.text("Could not play the sound. Try again.", table: "Whistle")
         case .interrupted: app.text("Another app or a call interrupted the sound. Start it again.", table: "Whistle")
-        case .externalOutput: app.text("The signal uses only the iPhone speaker. Unplug the headphones or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
+        case .externalOutput: app.text("The signal uses only the iPhone speaker. Disconnect headphones and other audio devices, or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
         }
     }
 }
