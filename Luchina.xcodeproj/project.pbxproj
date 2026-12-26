@@ -43,6 +43,7 @@
 		26FAAD4BB95B2A5680702B54 /* CodeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7037BB896E36F1CFACD4AA0 /* CodeView.swift */; };
 		298BB1302007AAF898554E92 /* Books.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = FD66742E5D6AF39BC230E67C /* Books.xcstrings */; };
 		2A26F075BC3CA4C77E4A15E5 /* StormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 183E27967EAE259A541151E1 /* StormView.swift */; };
+		2B5BFEC3E315D8380597AE6F /* manual.zim in Resources */ = {isa = PBXBuildFile; fileRef = E8E76EEEF7FEB6FC0E78D899 /* manual.zim */; };
 		2C93E9D6A49773619B925B90 /* MedicalCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01C1BC962091ECC53C459F1E /* MedicalCardView.swift */; };
 		2DB80FA47075E3C9C2703679 /* Guides in Resources */ = {isa = PBXBuildFile; fileRef = B28EAF735FF522B32875A87C /* Guides */; };
 		2E7A69B423DF0062DCD45A71 /* InventoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E8CAB63AB79F6B4A6452F71 /* InventoryTests.swift */; };
@@ -104,6 +105,7 @@
 		7C03E2D26C14C0E01ABBD9E7 /* AppIconDebug.icon in Resources */ = {isa = PBXBuildFile; fileRef = 6BB9FE7D7CC250F0220565DB /* AppIconDebug.icon */; };
 		7D00A5EE6948B26F5D56FAEE /* PointsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9728D6BD79272FA8172B95C8 /* PointsView.swift */; };
 		7E3CAA0A60639236B90A0E25 /* SkyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4019248DACE8FDAE22B74BC5 /* SkyTests.swift */; };
+		7FBC22A955956226148A3CDE /* manual.zim in Resources */ = {isa = PBXBuildFile; fileRef = E8E76EEEF7FEB6FC0E78D899 /* manual.zim */; };
 		8071B65DE22A68A11A65C586 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B7493F9BCE3E0A9CAFEB1CA /* ReviewView.swift */; };
 		854D4EB7E0EB767105232773 /* MembersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A63A28575AC81C4799AD3470 /* MembersView.swift */; };
 		86022C62B2AAF42A59D1F1AA /* DocumentsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E99C355E4745D32D8FB5C11 /* DocumentsView.swift */; };
@@ -195,6 +197,7 @@
 		EFBE9D114287AFD1ECF593F0 /* Routes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7AE03C7AE2539ECFA88A90BC /* Routes.swift */; };
 		EFFBE51C6DA431D743E88451 /* search-queries.json in Resources */ = {isa = PBXBuildFile; fileRef = 24E69F682596ED76CA7F9B96 /* search-queries.json */; };
 		F1D42E74A89F86FAD9B2B90E /* PackageFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1241A7E1C521A0DFE4887E74 /* PackageFlowTests.swift */; };
+		F358B54210B5A20B99B183FA /* PrivacyFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9C6D5D805B17E356A66CBC4 /* PrivacyFlowTests.swift */; };
 		F4D77991A9EC546FC56426DA /* Valhalla-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = D54E1A7A039D58D004F3BF5E /* Valhalla-LICENSE.txt */; };
 		F6398AE7921CE2CDABB9C1B3 /* PressureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 322E4B354B67A158B0BB9D3F /* PressureView.swift */; };
 		FBAEC78E0F4C00249A3B43F2 /* PaperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 454D929B9249EC32CA35B7DD /* PaperView.swift */; };
@@ -364,6 +367,7 @@
 		B585F8E8FB925F5779855AF8 /* ExchangeFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeFlowTests.swift; sourceTree = "<group>"; };
 		B77BD2BDA30E694EEDA5DD6B /* MeasureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeasureView.swift; sourceTree = "<group>"; };
 		B86638E9F92693D9935EDCAE /* Tools.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Tools.xcstrings; sourceTree = "<group>"; };
+		B9C6D5D805B17E356A66CBC4 /* PrivacyFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyFlowTests.swift; sourceTree = "<group>"; };
 		BAB359454360EDE84E4D7A47 /* CopyExchange.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyExchange.swift; sourceTree = "<group>"; };
 		BD1DD62E4B46E0FB76F686ED /* Phrasebook */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Phrasebook; path = Luchina/Resources/Phrasebook; sourceTree = SOURCE_ROOT; };
 		BD440C50C6D7F453BCD4AFAB /* Inventory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Inventory.swift; sourceTree = "<group>"; };
@@ -401,6 +405,7 @@
 		E1E5C9D00D87951855F09994 /* Phrasebook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Phrasebook.swift; sourceTree = "<group>"; };
 		E2C1DBE5423061844984C739 /* luchina_core.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = luchina_core.swift; sourceTree = "<group>"; };
 		E3D07CF9B03C79202AE36E24 /* MapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapTests.swift; sourceTree = "<group>"; };
+		E8E76EEEF7FEB6FC0E78D899 /* manual.zim */ = {isa = PBXFileReference; path = manual.zim; sourceTree = "<group>"; };
 		E8EE4E19BAEE666AAAC56468 /* PaperPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaperPlan.swift; sourceTree = "<group>"; };
 		EA412687DEE3CC979C7244EB /* AccessTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessTests.swift; sourceTree = "<group>"; };
 		EE69395A08C3411F467C1991 /* MedicineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicineTests.swift; sourceTree = "<group>"; };
@@ -581,6 +586,7 @@
 				24009026BB7777EFE86D09E1 /* MapFlowTests.swift */,
 				1241A7E1C521A0DFE4887E74 /* PackageFlowTests.swift */,
 				B3FD1EAA443C0EF59ABCB184 /* PhrasebookFlowTests.swift */,
+				B9C6D5D805B17E356A66CBC4 /* PrivacyFlowTests.swift */,
 				39A3E8242857FA506B417E73 /* RecoveryFlowTests.swift */,
 				027BF9D88B0C2B317BA8798A /* SearchFlowTests.swift */,
 				DD0E4FB029B8F46A1CF08EF3 /* SkyFlowTests.swift */,
@@ -592,6 +598,7 @@
 			isa = PBXGroup;
 			children = (
 				00C1C3C93B9A31A61592D5AC /* book.zim */,
+				E8E76EEEF7FEB6FC0E78D899 /* manual.zim */,
 				24E69F682596ED76CA7F9B96 /* search-queries.json */,
 			);
 			path = Fixtures;
@@ -946,6 +953,7 @@
 				8F2A8D1A6D44D336CB881A54 /* andorra-routes.tar.xz in Resources */,
 				509B50331B61A1B7BA064076 /* andorra.pmtiles in Resources */,
 				1C67ECF3CDA3706331C2EF60 /* book.zim in Resources */,
+				7FBC22A955956226148A3CDE /* manual.zim in Resources */,
 				0EBBB127755F2DAA476D067F /* search-queries.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1009,6 +1017,7 @@
 				25ABFF8B51D13E49B90266BA /* andorra-routes.tar.xz in Resources */,
 				694A4EFD6C89D50371AA583D /* andorra.pmtiles in Resources */,
 				DC598255942CB2C4B63B9FC6 /* book.zim in Resources */,
+				2B5BFEC3E315D8380597AE6F /* manual.zim in Resources */,
 				EFFBE51C6DA431D743E88451 /* search-queries.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -1165,6 +1174,7 @@
 				F1D42E74A89F86FAD9B2B90E /* PackageFlowTests.swift in Sources */,
 				3A80CADEE47B2289667D19C4 /* PackageServer.swift in Sources */,
 				99596CE8DCB70FB4BA0FE26B /* PhrasebookFlowTests.swift in Sources */,
+				F358B54210B5A20B99B183FA /* PrivacyFlowTests.swift in Sources */,
 				DF5E98D73133AD3D6215BE40 /* RecoveryFlowTests.swift in Sources */,
 				D4F6D7F0438720332BD8A91B /* SearchFlowTests.swift in Sources */,
 				5332D7BFDFD17C3E7CB9802D /* SkyFlowTests.swift in Sources */,
@@ -1320,7 +1330,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
-				MARKETING_VERSION = 0.6.0;
+				MARKETING_VERSION = 0.10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1382,7 +1392,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
-				MARKETING_VERSION = 0.6.0;
+				MARKETING_VERSION = 0.10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1464,7 +1474,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
-				MARKETING_VERSION = 0.6.0;
+				MARKETING_VERSION = 0.10.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1632,7 +1642,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
-				MARKETING_VERSION = 0.6.0;
+				MARKETING_VERSION = 0.10.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

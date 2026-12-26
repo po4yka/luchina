@@ -1,6 +1,6 @@
 # Luchina development roadmap
 
-This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.6 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
+This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.10 is in development. The work of 0.7 and a part of 0.8 are still open. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
@@ -159,7 +159,7 @@ Measure charge history, remaining time with uncertainty, external batteries and 
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
 
-Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6) and for safer water are written. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The other core guides are not in the project yet. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6), for fire, gas, power failure and food (22), and for water, earthquakes, floods, extreme temperatures, evacuation and family communication (32) are written in English and Russian. This completes the core topics in the table below. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
 | Topics | Target |
 | --- | ---: |
@@ -203,7 +203,7 @@ Complete LUC-066 first. Maps, books and models all depend on it.
 | LUC-069 | P0 | Find a route offline to a listed place, a meeting point or any point on the map. Support walking and driving. Report when no route exists or the saved area is too small. Compare sample routes with known roads. |
 | LUC-070 | P2 | Offer satellite images as a separate download with a capture date. Review the source, license, resolution and size before adding them. |
 
-Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067 through LUC-069 are in development.
+Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067, LUC-068 and LUC-069 work in the simulator with a sample area. No map is available to users until a production key and a server exist. Routes work only for countries with traffic on the right side, because the road tiles have no data about the side. The checks on a physical iPhone, a large country, address search, tracks and return paths are open. LUC-070 is not started.
 
 ## 0.10 — Recovery, documents and paper
 
@@ -214,6 +214,8 @@ Support scans, PDF and photos, renewal dates and selective sharing. Cover identi
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
 | LUC-071 | P1 | Add a medical card that a stranger can read without authentication. Keep it off by default and separate from the encrypted plan. Let the user enter each field and preview the public view. Explain who can read it before the user turns it on. Recommend Apple Medical ID as well. Copy nothing from the plan automatically. Remove all card data when the user turns it off. |
+
+Status on 26 December 2026: recovery through a trusted family iPhone with a code on paper, encrypted documents with renewal dates and selective sharing, the optional QR code on paper and LUC-071 are implemented and pass the simulator checks. The transfer between two physical iPhones, the document camera, printing, the file protection of a locked iPhone and an independent review of the design are open. See [Recovery](RECOVERY.md#open-checks).
 
 ## 0.11 — Preparedness experience
 
@@ -251,6 +253,8 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | LUC-078 | 1.2 | P2 | Translate entered text offline after the language download. Show it in large text or speak it. Label it as a machine translation. Never use it for urgent instructions. List the supported language pairs from device tests. |
 | LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
+
+Status on 26 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals, adds them to a set only on request and shows code and tables, but this was tested only with a book that the project made. No real manual was opened, and the Git manual needs its exact source text beside the file before publication. The other items of this table are not started.
 
 ## Language rollout
 

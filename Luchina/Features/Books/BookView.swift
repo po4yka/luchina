@@ -44,7 +44,7 @@ struct BookView: View {
             guard let url = package.book, let reader = await BookReader.open(url) else { phase = .damaged; return }
             var page = page
             if case let .open(_, earlier) = phase, let path = earlier.page { page = await reader.resolve(path) }
-            let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
+            let browser = BookBrowser(isManual: BookSet.isManual(package.id), resolve: reader.resolve, load: reader.page)
             browser.setTextSize(Int(textSize))
             browser.open(page ?? reader.home)
             phase = .open(reader, browser)
@@ -112,6 +112,7 @@ struct BookView: View {
     private func results(_ reader: BookReader, _ browser: BookBrowser) -> some View {
         List {
             if let hits {
+                if let words = hits.fewer { Text(app.text("No title has all the words. These titles match: \(words)", table: "Books")).accessibilityIdentifier("book.fewer") }
                 if !hits.titles.isEmpty { Section(app.text("Titles", table: "Books")) { rows(hits.titles, browser) } }
                 if !hits.text.isEmpty { Section(app.text("In the text", table: "Books")) { rows(hits.text, browser) } }
                 if hits.failed { damagedSearch } else if hits == BookHits() { ContentUnavailableView(app.text("No results"), systemImage: "magnifyingglass").accessibilityIdentifier("book.nothing") }
