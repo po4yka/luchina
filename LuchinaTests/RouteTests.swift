@@ -1,6 +1,9 @@
 import CoreLocation
+import CryptoKit
 import Foundation
 @testable import Luchina
+import SwiftData
+import SwiftUI
 import Testing
 
 private func point(_ latitude: Double, _ longitude: Double) -> CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
@@ -138,6 +141,35 @@ private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as
         model.go(to: Destination(name: "Home", coordinate: escaldes, isPrivate: true))
         model.forgetPrivateRoute()
         #expect(model.destination == nil)
+    }
+
+    /// The list of places and the map both open this screen.
+    @Test @MainActor func aLockClosesOnlyAPrivateRoute() async throws {
+        let session = Session()
+        let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+        let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+        await session.unlock(.suggested) { _ in vault }
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let area = try SavedArea(package(["routes.tar": tiles()], regions: ["AD"]))
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        var closed: [String] = []
+        let windows = [true, false].map { isPrivate in
+            let window = UIWindow(windowScene: scene)
+            let destination = Destination(name: "Home", coordinate: escaldes, isPrivate: isPrivate)
+            let view = RouteView(model: MapModel(settings: settings), area: area, destination: destination) { closed.append(isPrivate ? "private" : "public") }
+            window.rootViewController = UIHostingController(rootView: NavigationStack { view }.environment(session))
+            window.isHidden = false
+            return window
+        }
+        defer { windows.forEach { $0.isHidden = true } }
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(closed.isEmpty)
+        session.lock()
+        let end = ContinuousClock.now + .seconds(10)
+        while closed.isEmpty, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        #expect(closed == ["private"])
     }
 
     @Test func linesAreDecoded() {

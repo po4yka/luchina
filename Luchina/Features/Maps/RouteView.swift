@@ -37,10 +37,14 @@ struct RouteLink: View {
 
 struct RouteView: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     @Bindable var model: MapModel
     let area: SavedArea
     let destination: Destination
     let close: () -> Void
+
+    /// The name and the position of a meeting point are a part of the plan.
+    private var isLocked: Bool { destination.isPrivate && (session.household == nil || session.hidden) }
 
     var body: some View {
         List {
@@ -56,10 +60,14 @@ struct RouteView: View {
             OriginSection(model: model, isRoute: true)
             if case let .found(route) = model.route { steps(route) }
         }
-        .navigationTitle(destination.name ?? app.text("The point that you selected", table: "Maps"))
+        .navigationTitle(isLocked ? "" : destination.name ?? app.text("The point that you selected", table: "Maps"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .onAppear { model.go(to: destination) }
+        .overlay { if isLocked { PrivacyCover() } }
+        // The list of places can also open this screen, so it closes itself after a lock.
+        .onChange(of: isLocked, initial: true) { _, locked in
+            if locked { close() } else { model.go(to: destination) }
+        }
     }
 
     @ViewBuilder private var result: some View {
