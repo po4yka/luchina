@@ -48,7 +48,7 @@ The data is from the [Kiwix catalog](https://library.kiwix.org) on 26 December 2
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Git, `devdocs_en_git` | `book.manual-git.en` | English | 2026-10-02 | 1.6 MB | No | GPL-2.0, [stated by DevDocs](https://github.com/freeCodeCamp/devdocs/blob/main/lib/docs/scrapers/git.rb) | The full reference of all commands |
 | Python, `devdocs_en_python` | `book.manual-python.en` | English | 2026-10-31 | 4.8 MB | No | [PSF-2.0](https://docs.python.org/3/license.html), code examples also 0BSD | The language and its standard library |
-| Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | No | [GFDL-1.3](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
+| Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | No | [GFDL-1.3-or-later](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
 | ArchWiki, `archlinux_en_all_maxi` | `book.manual-linux.en` | English | 2026-10-21 | 38.3 MB | Yes | [GFDL-1.3-or-later](https://wiki.archlinux.org/title/ArchWiki:Copyrights) | The best text for Linux administration for its size. Most of it applies to other distributions too. |
 
 The four manuals need 45.3 MB together. Publish them first.
@@ -59,8 +59,8 @@ The next candidates are larger. They need a check with the real file first, beca
 | --- | --- | --- | --- | --- | --- |
 | Unix & Linux Stack Exchange, `unix.stackexchange.com_en_all` | English | 2026-10-19 | 1.3 GB | Yes | [CC BY-SA 2.5, 3.0 and 4.0](https://stackoverflow.com/help/licensing) by the date of each text |
 | Server Fault, `serverfault.com_en_all` | English | 2026-10-19 | 1.6 GB | Yes | The same |
-| Stack Overflow in Russian, `ru.stackoverflow.com_mul_all` | Russian | 2026-10-19 | 2.7 GB | Yes | The same license is probable. Its own license page did not open. |
-| Stack Overflow in Spanish, `es.stackoverflow.com_mul_all` | Spanish | 2026-10-19 | 1.4 GB | Yes | The same |
+| Stack Overflow in Russian, `ru.stackoverflow.com_mul_all` | Russian | 2026-10-19 | 2.7 GB | Yes | [CC BY-SA](https://ru.stackoverflow.com/help/licensing) |
+| Stack Overflow in Spanish, `es.stackoverflow.com_mul_all` | Spanish | 2026-10-19 | 1.4 GB | Yes | [CC BY-SA](https://es.stackoverflow.com/help/licensing) |
 | Gentoo Wiki, `gentoo_en_all_maxi` | English | 2026-07-03 | 96 MB | Yes | [CC BY-SA 4.0](https://wiki.gentoo.org). It has much of the same content as ArchWiki. |
 
 DevDocs has 243 manuals in the catalog, all in English and without an index for the text. PostgreSQL (2.6 MB), SQLite (3.5 MB), nginx (0.8 MB) and Rust (6.2 MB) have a clear license and can follow on request. The catalog has no selected manual in German, French, Italian, Polish, Ukrainian or Georgian.
@@ -110,7 +110,7 @@ The sizes are from the [Kiwix catalog](https://library.kiwix.org) on 26 December
 - **Build** — [fetch-corekiwix.sh](../scripts/fetch-corekiwix.sh) downloads CoreKiwix 15.0.0, compares a fixed SHA-256 hash and keeps the parts for iPhone and the ARM64 simulator in `.build/`. XcodeGen runs it before it writes the project. A build without internet works after the first download.
 - **Search** — The app searches the title index and the text index of the book. Titles come first. The text index knows the word forms of its language. A book without a text index says that only titles are searched. In such a book, the app removes words from the end of the search until a title has all of them, so `git rebase --onto` finds the page `git-rebase`. The search ignores the case and reads signs such as `.` and `+` as spaces: `Path` and `path` give the same result, `os.path` finds the title `os.path`, and `C++` finds the same titles as `C`.
 - **Text size** — Pages follow the text size of iOS. The app sets the CSS `zoom` of the page and gives a page without a viewport the width of the iPhone. With large text, a wide table scrolls horizontally.
-- **Code and tables** — A long line of code scrolls in its own block and does not wrap. The user can select and copy code. The pages of DevDocs keep an empty column for a list that their script shows. The reader removes this column, because it has two thirds of the width of an iPhone. The list is not available, so a user opens a page from the first page, from a link or from the search.
+- **Code and tables** — A long line of code scrolls in its own block and does not wrap. The user can select and copy code. The pages of DevDocs keep an empty column for a list that their script shows. The reader removes this column, because it has two thirds of the width of an iPhone. The list is not available, so a user opens a page from the first page, from a link or from the search. The first pages of Git, Python and Bash on DevDocs have links to their chapters.
 - **Dark appearance** — Most books have only light pages. In the dark appearance the app inverts the colors of such a page and keeps the colors of its pictures. A page that has its own dark colors does not change.
 - **Private data** — The app does not save the reading history, the search text or the position. The web view keeps its data in memory only. The library closes when the app goes to the background. After an update of an open book, the reader opens the new edition at the same page.
 
@@ -158,4 +158,6 @@ On a Mac, the same library code read 4,500 files with random damage without a cr
 
 A review with real taps, long presses and drags in the simulator found no connection and no DNS request from a page. It included links, `dns-prefetch`, a video playlist with network addresses, a PDF with a link, SVG, XML and nested frames.
 
-Not checked: a physical iPhone, a book larger than 122 MB, a book in another language than Russian, and VoiceOver by hand.
+The tests of software manuals use the synthetic manual. They check code that scrolls in its block, wide tables, links between pages, the dark appearance, the text size of 300% and a copy of code to another field. One page of the Git manual and the style of DevDocs were also read from the DevDocs site and put into a book that is not in the repository. Its text used the width of the iPhone, and the search for `git rebase --onto` found its page.
+
+Not checked: a physical iPhone, a book larger than 122 MB, a real file of a software manual, and VoiceOver by hand.

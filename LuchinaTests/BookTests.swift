@@ -230,6 +230,11 @@ private func use(_ url: URL) async -> Bool {
                      "plain": "x", "scheme": "<meta name='color-scheme' content='light dark'><style>:root { color-scheme: light dark }</style>x"]
         let browser = BookBrowser(resolve: { $0 }, load: { path in pages[path].map { BookPage(path: path, type: "text/html", data: Data("<!doctype html>\($0)<img>".utf8)) } })
         let filter = "String(document.readyState == 'complete' && location.pathname) + getComputedStyle(document.documentElement).filter.includes('invert')"
+        // A web view gets the appearance only in a window.
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.addSubview(browser.view)
+        window.isHidden = false
         for style in [UIUserInterfaceStyle.dark, .light] {
             browser.view.overrideUserInterfaceStyle = style
             for path in pages.keys.sorted() {
@@ -285,7 +290,7 @@ private func use(_ url: URL) async -> Bool {
         let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
         browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
         browser.open(reader.home)
-        try await wait { await value(browser.view, "document.readyState") == "complete" && browser.page == reader.home }
+        try await wait { await value(browser.view, "document.readyState + (document.querySelector('h1, p') != null)") == "completetrue" }
         #expect(await value(browser.view, "String(document.querySelector('h1, p').getBoundingClientRect().width > 250)") == "true")
     }
 
