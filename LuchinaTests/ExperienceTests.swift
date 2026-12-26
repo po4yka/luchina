@@ -37,14 +37,14 @@ private let day = 86400.0
 }
 
 @MainActor @Test func `water and hospital need a map with places`() throws {
-    #expect(!Shortcut.water.isAvailable(maps: [], area: nil))
-    #expect(!Shortcut.hospital.isAvailable(maps: [], area: nil))
+    #expect(!Shortcut.water.isAvailable(package: nil, area: nil))
+    #expect(!Shortcut.hospital.isAvailable(package: nil, area: nil))
     let folder = URL(filePath: "/nonexistent")
     let empty = try InstalledPackage(manifest: manifest(files: ["map.pmtiles"]), folder: folder)
-    #expect(!Shortcut.water.isAvailable(maps: [empty], area: nil))
+    #expect(!Shortcut.water.isAvailable(package: empty, area: nil))
     let full = try InstalledPackage(manifest: manifest(files: ["map.pmtiles", "places.json"]), folder: folder)
-    #expect(Shortcut.water.isAvailable(maps: [empty, full], area: nil))
-    #expect(Shortcut.phrases.isAvailable(maps: [], area: nil) == !Phrasebook.bundled.available.isEmpty)
+    #expect(Shortcut.water.isAvailable(package: full, area: nil))
+    #expect(Shortcut.phrases.isAvailable(package: nil, area: nil) == !Phrasebook.bundled.available.isEmpty)
 }
 
 private func manifest(files: [String]) throws -> PackageManifest {
@@ -80,6 +80,25 @@ private func manifest(files: [String]) throws -> PackageManifest {
     plan.revision.date = now - day
     #expect(state(now - 2 * day) == .attention)
     #expect(state(now) == .good)
+    // A locked plan can have a later change, so the file is not "in order".
+    #expect(line(.backup, ReadinessFacts(backup: now), at: now).state == .unknown)
+}
+
+@Test func `an entered category without an estimate is not empty`() {
+    var plan = Household()
+    #expect(plan.missingEstimate(.water, app) == "Not set")
+    plan.stocks[.water] = Stock(amount: 5, person: 1)
+    #expect(plan.missingEstimate(.water, app) == "Add batch")
+}
+
+@MainActor @Test func `a lock forgets the private route that the map did not open`() {
+    let map = MapModel()
+    map.opening = .places(.water)
+    map.forgetPrivateRoute()
+    #expect(map.opening == .places(.water))
+    map.opening = .route(Destination(name: "Sample", coordinate: .init(latitude: 42.5, longitude: 1.5), isPrivate: true))
+    map.forgetPrivateRoute()
+    #expect(map.opening == nil)
 }
 
 @MainActor @Test func `storage compares the selected size with the free space`() {
@@ -134,6 +153,12 @@ private func manifest(files: [String]) throws -> PackageManifest {
     let targets = plan.callable(app)
     #expect(targets.map(\.name) == ["Sample"])
     #expect(targets.first?.url?.absoluteString == "tel:+995555000001")
+    func link(_ phone: String) -> String? { CallTarget(id: UUID(), name: "", phone: phone).url?.absoluteString }
+    // An extension and a second number are not a part of the first number.
+    #expect(link("0322 000 001,15") == "tel:0322000001")
+    #expect(link("0322 000 001 ext. 15") == "tel:0322000001")
+    #expect(link("+995 555 000 001 +995 555 000 002") == "tel:+995555000001")
+    #expect(link("0322000001 0322000002") == nil)
 }
 
 @MainActor @Test func `the tour has only functions of this build`() {

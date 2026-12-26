@@ -43,12 +43,13 @@ enum Shortcut: String, CaseIterable, Identifiable {
     }
 
     /// - Parameters:
-    ///   - maps: the installed maps. The app reads the places only after a map opens.
+    ///   - package: the map that opens next. The app reads its places only after it opens.
     ///   - area: the open map. It shows if the area has a place of this kind.
-    @MainActor func isAvailable(maps: [InstalledPackage], area: SavedArea?) -> Bool {
+    @MainActor func isAvailable(package: InstalledPackage?, area: SavedArea?) -> Bool {
         if let tool { return tool.isAvailable() }
-        if let area, maps.contains(where: { $0.manifest == area.manifest }) { return !area.placesFailed && area.places.places.contains { $0.kind == place } }
-        return maps.contains { map in map.manifest.files.contains { $0.path == SavedArea.placesPath } }
+        guard let package else { return false }
+        if let area, area.manifest == package.manifest { return !area.placesFailed && area.places.places.contains { $0.kind == place } }
+        return package.manifest.files.contains { $0.path == SavedArea.placesPath }
     }
 }
 
@@ -63,8 +64,8 @@ struct ShortcutSection: View {
     let open: (Shortcut) -> Void
 
     var body: some View {
-        let maps = PackageStore.shared.savedMaps
-        let available = Shortcut.allCases.filter { $0.isAvailable(maps: maps, area: map.area) }
+        let package = map.selected(in: PackageStore.shared.savedMaps)
+        let available = Shortcut.allCases.filter { $0.isAvailable(package: package, area: map.area) }
         Section(app.text("Quick access", table: "Experience")) {
             if !available.isEmpty {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: width), spacing: 10)], spacing: 10) {
@@ -85,46 +86,5 @@ struct ShortcutSection: View {
                             symbol: "wrench.and.screwdriver.fill", color: .teal)
             }.accessibilityIdentifier("now.tools")
         }
-    }
-}
-
-struct ShortcutScreen: View {
-    let shortcut: Shortcut
-    let map: MapModel
-    let showMap: () -> Void
-
-    var body: some View {
-        if let tool = shortcut.tool {
-            tool.screen()
-        } else if let kind = shortcut.place {
-            SavedMapGate(model: map) { area in PlaceList(model: map, area: area, kind: kind, close: showMap) }
-        }
-    }
-}
-
-/// Opens the selected map before a screen that needs it.
-struct SavedMapGate<Content: View>: View {
-    @Environment(\.appLocale) private var app
-    let model: MapModel
-    @ViewBuilder let content: (SavedArea) -> Content
-
-    var body: some View {
-        let maps = PackageStore.shared.savedMaps
-        Group {
-            if maps.isEmpty {
-                unavailable(app.text("No saved map", table: "Maps"))
-            } else {
-                switch model.state {
-                case .loading: ProgressView(app.text("Opening the map…", table: "Maps")).toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-                case .failed: unavailable(app.text("The map cannot be opened", table: "Maps"))
-                case let .ready(area, _): content(area)
-                }
-            }
-        }
-        .task { await model.open(maps) }
-    }
-
-    private func unavailable(_ title: String) -> some View {
-        ContentUnavailableView(title, systemImage: "map").toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 }

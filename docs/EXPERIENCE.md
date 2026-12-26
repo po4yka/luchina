@@ -12,12 +12,12 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 | Preparation | Battery, offline packages | Next contact time, cash, plan confirmation |
 | No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
 | Power outage | Battery, guides | Water, food, medicine storage |
-| Evacuation | Guides | Meeting point, expected people, route, documents, things to take |
+| Evacuation | Guides, when the library has a reviewed evacuation guide | Meeting point, expected people, route, documents, things to take |
 
 - With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.
 - The line for package updates shows only if the build can download packages.
 - The app shows a guide only if the guide library has it. A guide without a complete review stays hidden, so a mode can have no guide lines.
-- The route needs a meeting point with coordinates and a saved map with data for routes.
+- The route needs a meeting point with coordinates and a saved map. The line opens the route on the Map tab. If the map has no data for routes, the screen gives the reason.
 - The battery line shows the level and the state of the charge. It does not show if iOS does not give the level.
 
 ## Suggestions
@@ -35,9 +35,9 @@ Now has buttons for light, compass, water, hospital and phrases. Each button als
 | Light | The iPhone has a flash |
 | Compass | The iPhone has a heading sensor |
 | Phrases | The phrasebook has an available language |
-| Water, Hospital | An installed map has a list of places. If the map is open, its list must contain a place of this kind |
+| Water, Hospital | The map that opens has a list of places. If the map is open, its list must contain a place of this kind |
 
-A button for places opens the map that the user selected last. The list shows the distance from the center of the map, a selected point or a position that the user requested. The app does not start location services from Now.
+A button for places opens the Map tab with the list, on the map that the user selected last. The list shows the distance from the center of the map, a selected point or a position that the user requested. The app does not start location services from Now.
 
 ## Tour
 
@@ -67,7 +67,9 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 | Offline rehearsal | The time of the last rehearsal | Never |
 | Not available now | Tools, SMS, downloads and guides without a complete review | Never |
 
-The review interval is the one that the user selected for the supplies. With a locked plan it is 30 days. A date in the future shows as unknown, because the clock was wrong.
+The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
+
+With a locked plan the backup shows as unknown, because the app cannot compare the file with the plan. The app has no date for a change of the supplies, medicines or documents, so the line asks the user to save a new file after such a change.
 
 The app records the date of a backup when iOS confirms the export. It does not know if the file still exists. A backup from a version before 0.11 shows as unknown.
 

@@ -153,7 +153,7 @@ private struct MainTabs: View {
                             }
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
-                    .id(item.isPrivate && session.household != nil)
+                    .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 : 0)
                     // Knowledge has no private data and can show the running rhythm.
                     .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }
                 }
@@ -242,8 +242,8 @@ private struct MainTabs: View {
     }
 
     private func lock() {
-        // Settings contains no data of the plan and keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
-        if !showSettings { closePaperPanels() }
+        // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
+        if !showSettings, !tour { closePaperPanels() }
         removeSharedFiles()
         nearby.stop()
         session.lock()

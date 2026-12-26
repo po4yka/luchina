@@ -7,8 +7,13 @@ struct CallTarget: Identifiable, Equatable {
 
     /// iOS asks before each call from a link.
     var url: URL? {
-        let digits = phone.filter { ("0" ... "9").contains($0) || $0 == "+" }
-        return digits.contains(where: \.isNumber) ? URL(string: "tel:" + digits) : nil
+        // An extension or a second number must not become a part of this number.
+        let text = phone.trimmingCharacters(in: .whitespaces)
+        let isInternational = text.hasPrefix("+")
+        let number = text.dropFirst(isInternational ? 1 : 0).prefix { !"+,;*#".contains($0) && !$0.isLetter }
+        let digits = number.filter { ("0" ... "9").contains($0) }
+        // An international number has a maximum of 15 digits.
+        return (1 ... 15).contains(digits.count) ? URL(string: "tel:" + (isInternational ? "+" : "") + digits) : nil
     }
 }
 
@@ -53,6 +58,7 @@ struct SimpleSections: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     @Binding var simple: Bool
+    @State private var urgent = false
 
     var body: some View {
         Section {
@@ -60,10 +66,10 @@ struct SimpleSections: View {
                 .accessibilityIdentifier("simple.call")
             NavigationLink { PointsScreen() } label: { row(session.household?.firstPoint?.name ?? app.text("Meeting point"), "flag.fill", .blue) }
                 .accessibilityIdentifier("simple.point")
-            NavigationLink {
-                KnowledgeView().navigationTitle(app.text("Urgent"))
-            } label: { row(app.text("Urgent guides", table: "Experience"), "cross.case.fill", .red) }
-                .accessibilityIdentifier("simple.urgent")
+            // The rhythm for CPR hides the tabs, so the guides open above them.
+            Button { urgent = true } label: { row(app.text("Urgent guides", table: "Experience"), "cross.case.fill", .red) }
+                .buttonStyle(.plain).accessibilityIdentifier("simple.urgent")
+                .urgentGuides(isPresented: $urgent)
         }
         Section {
             Button(app.text("Show the full view", table: "Experience"), systemImage: "rectangle.expand.vertical") { simple = false }

@@ -17,6 +17,9 @@ enum StorageLevel: String, CaseIterable, Identifiable {
         }
     }
 
+    /// The free storage for the rest of the budget and for the work of iOS.
+    @MainActor static func need(_ level: Self?, used: Int64) -> Int64 { max(0, (level?.bytes ?? 0) - used) + PackageStore.reserve }
+
     func title(_ app: AppLocale) -> String {
         switch self {
         case .essential: app.text("Essential", table: "Experience")
@@ -134,7 +137,7 @@ private struct StorageLevelView: View {
                                 Text(item.content(app)).font(.subheadline).foregroundStyle(.secondary)
                                 Text(item == .expedition ? app.text("\(app.bytes(item.bytes)) or more", table: "Experience") : app.text("Up to \(app.bytes(item.bytes))", table: "Experience"))
                                     .font(.subheadline).foregroundStyle(.secondary)
-                                if free > 0, free + used < item.bytes + PackageStore.reserve {
+                                if free > 0, free < StorageLevel.need(item, used: used) {
                                     Label(app.text("Not enough free storage", table: "Experience"), systemImage: "exclamationmark.triangle").font(.subheadline)
                                 }
                             }.fixedSize(horizontal: false, vertical: true)

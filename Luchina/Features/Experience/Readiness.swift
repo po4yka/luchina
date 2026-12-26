@@ -31,6 +31,9 @@ struct ReadinessLine: Identifiable, Equatable {
     /// Function names in the language of the interface.
     var missing: [String] = []
 
+    /// The files do not change while the app runs, and this check runs often.
+    private static let guideIDs = Set(GuideLibrary.bundledFiles.keys)
+
     /// Asks the system for all voices, which can take time.
     nonisolated static func installedVoices() async -> Set<String> {
         await Task.detached {
@@ -50,7 +53,7 @@ struct ReadinessLine: Identifiable, Equatable {
                     installedSize: packages.installed.values.reduce(0) { $0 + $1.manifest.size },
                     level: settings.string(forKey: PublicSettings.storageLevel).flatMap(StorageLevel.init),
                     backup: PublicSettings.date(PublicSettings.backupDate), rehearsal: PublicSettings.date(PublicSettings.rehearsalDate),
-                    hiddenGuides: max(0, GuideLibrary.bundledFiles.count - GuideLibrary.bundled.guides.count), missing: missing)
+                    hiddenGuides: guideIDs.subtracting(GuideLibrary.bundled.guides.map(\.id)).count, missing: missing)
     }
 
     func lines(_ app: AppLocale, at date: Date) -> [ReadinessLine] {
@@ -72,11 +75,9 @@ struct ReadinessLine: Identifiable, Equatable {
 
     private typealias Value = (String, ReadinessLine.State)
 
-    /// The time between two checks that the user selected for the supplies.
-    private var interval: Int { plan?.inventory.reviewDays ?? Inventory().reviewDays }
-
-    private func isOld(_ value: Date, _ now: Date) -> Bool {
-        Calendar.current.date(byAdding: .day, value: interval, to: value).map { $0 <= now } ?? true
+    /// Uses the time between two checks that the user selected for the supplies.
+    private func isOld(_ value: Date, _ now: Date, _ plan: Household) -> Bool {
+        Calendar.current.date(byAdding: .day, value: plan.inventory.reviewDays, to: value).map { $0 <= now } ?? true
     }
 
     private func locked(_ app: AppLocale) -> Value { (app.text("Unknown. Unlock the plan to check.", table: "Experience"), .unknown) }
@@ -114,7 +115,7 @@ struct ReadinessLine: Identifiable, Equatable {
     private func storage(_ app: AppLocale) -> Value {
         guard freeSpace > 0 else { return (app.text("Unknown"), .unknown) }
         let detail = app.text("Free — \(app.bytes(freeSpace))", table: "Experience")
-        let need = max(0, (level?.bytes ?? 0) - installedSize) + PackageStore.reserve
+        let need = StorageLevel.need(level, used: installedSize)
         guard freeSpace < need else { return (detail, .good) }
         return (detail + " · " + app.text("Necessary — \(app.bytes(need))", table: "Experience"), .attention)
     }
@@ -127,10 +128,13 @@ struct ReadinessLine: Identifiable, Equatable {
             return (app.text("Unknown. This iPhone has no record of a saved backup file.", table: "Experience") + extra, .unknown)
         }
         let detail = app.text("File saved \(app.timestamp(backup))", table: "Experience")
-        if let changed = plan?.revision.date, changed > backup {
+        // Without the plan, the app knows neither its last change nor the interval of the user.
+        guard let plan else { return (detail + "\n" + app.text("Unlock the plan to compare the file with it.", table: "Experience"), .unknown) }
+        if let changed = plan.revision.date, changed > backup {
             return (detail + " · " + app.text("The plan changed later", table: "Experience") + extra, .attention)
         }
-        return (detail + extra, isOld(backup, date) ? .attention : .good)
+        // shortcut: only the agreed plan has a date of change, compare the full plan when the plan format records one.
+        return (detail + "\n" + app.text("Save a new file after you change supplies, medicines or documents.", table: "Experience") + extra, isOld(backup, date, plan) ? .attention : .good)
     }
 
     private func exchange(_ app: AppLocale, _ date: Date) -> Value {
@@ -138,7 +142,7 @@ struct ReadinessLine: Identifiable, Equatable {
         let active = plan.exchange?.active ?? []
         guard !active.isEmpty else { return (app.text("No trusted iPhones. You can add one in Family.", table: "Exchange"), .info) }
         guard let last = active.compactMap(\.lastContact).filter({ $0 <= date }).max() else { return (app.text("No exchange yet", table: "Exchange"), .attention) }
-        return (app.text("Last exchange \(app.timestamp(last))", table: "Exchange"), isOld(last, date) ? .attention : .good)
+        return (app.text("Last exchange \(app.timestamp(last))", table: "Exchange"), isOld(last, date, plan) ? .attention : .good)
     }
 
     private func rehearsal(_ app: AppLocale, _ date: Date) -> Value {
@@ -233,10 +237,10 @@ struct ReadinessView: View {
             .accessibilityValue(line.state.title(app) + ". " + line.detail)
         Group {
             switch line.id {
-            case .supplies: NavigationLink { PlanGate { _ in ReviewView() } } label: { label }
+            case .supplies: NavigationLink { PlanGate(addsUrgent: true) { _ in ReviewView() } } label: { label }
             case .phraseVoices where !Phrasebook.bundled.available.isEmpty: NavigationLink { PhrasebookView() } label: { label }
             case .maps, .storage: NavigationLink { PackagesView() } label: { label }
-            case .backup: NavigationLink { PlanGate { _ in RecoveryView() } } label: { label }
+            case .backup: NavigationLink { PlanGate(addsUrgent: true) { _ in RecoveryView() } } label: { label }
             case .exchange: NavigationLink { PlanGate { _ in ExchangeView() } } label: { label }
             case .rehearsal: NavigationLink { RehearsalView() } label: { label }
             case .guideVoice, .phraseVoices, .unavailable: label

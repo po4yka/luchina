@@ -105,10 +105,7 @@ struct NowView: View {
         .navigationDestination(item: $now.destination) { place in
             switch place {
             case let .shortcut(item):
-                ShortcutScreen(shortcut: item, map: map) {
-                    now.destination = nil
-                    tab = .map
-                }
+                item.tool?.screen()
             case .readiness: ReadinessView()
             case .preparation: PreparationView()
             }
@@ -161,7 +158,12 @@ struct NowView: View {
 
     @ViewBuilder private func fullSections(at date: Date) -> some View {
         MedicalCardLink()
-        ShortcutSection(map: map) { now.destination = .shortcut($0) }
+        ShortcutSection(map: map) { item in
+            if let kind = item.place {
+                map.opening = .places(kind)
+                tab = .map
+            } else { now.destination = .shortcut(item) }
+        }
         ModeSection(tab: $tab, mode: mode, map: map, battery: battery, date: date)
         if mode == .normal { invitation }
         if let plan = session.household, mode == .normal {

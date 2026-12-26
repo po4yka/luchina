@@ -90,11 +90,15 @@ final class NowState {
 /// A private screen that opens from a public one. After a lock it asks to unlock and shows no old content.
 struct PlanGate<Content: View>: View {
     @Environment(Session.self) private var session
+    /// Some screens of the plan have no urgent button of their own.
+    var addsUrgent = false
     @ViewBuilder let content: (Household) -> Content
 
     var body: some View {
         if let plan = session.household {
-            content(plan)
+            if addsUrgent {
+                content(plan).toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+            } else { content(plan) }
         } else {
             UnlockView(tab: .family).toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         }
@@ -177,7 +181,7 @@ struct ModeSection: View {
         case .expiring:
             let count = plan.attentionCount(at: date, app: app)
             link(item, count == 0 ? app.text("No items") : app.text("Needs attention") + " · " + String(count), count == 0 ? "checkmark.circle" : "exclamationmark.triangle") {
-                PlanGate { _ in ReviewView() }
+                PlanGate(addsUrgent: true) { _ in ReviewView() }
             }
         case .updates:
             ForEach(plan.openOffers) { offer in
@@ -210,20 +214,20 @@ struct ModeSection: View {
             }
         case .contacts:
             let count = plan.callable(app).count
-            link(item, count == 0 ? app.text("Not set") : app.text("With a phone number — \(count)", table: "Experience"), "phone") { TrustedCallView() }
+            link(item, count == 0 ? (plan.contacts.isEmpty ? app.text("Not set") : app.text("No person in the plan has a phone number.", table: "Experience")) : app.text("With a phone number — \(count)", table: "Experience"), "phone") { TrustedCallView() }
         case .points, .gathering:
             let point = plan.firstPoint
             link(item, point.map { [$0.name, $0.kind?.title(app)].compactMap(\.self).joined(separator: " · ") } ?? app.text("Set a meeting point"), "flag.fill") { PointsScreen() }
         case .medicines:
             if plan.medicines.contains(where: \.hasStock) {
-                NavigationLink { PlanGate { _ in MedicineCabinet(outage: true) } } label: { Label(item.title(app), systemImage: "pills") }
+                NavigationLink { PlanGate(addsUrgent: true) { _ in MedicineCabinet(outage: true) } } label: { Label(item.title(app), systemImage: "pills") }
                     .accessibilityIdentifier("cabinet.outage")
             }
         case .route: route(item, plan)
         case .documents:
             link(item, app.text("Saved — \((plan.documents ?? []).count)", table: "Experience"), "doc.on.doc") { PlanGate { _ in DocumentsView() } }
         case .things:
-            link(item, app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), "backpack") { PlanGate { _ in BatchList() } }
+            link(item, app.text("Items in your supplies — \(plan.inventory.batches.count { $0.amount > 0 })", table: "Experience"), "backpack") { PlanGate(addsUrgent: true) { _ in BatchList() } }
         case .readiness, .battery, .downloads, .channels, .guides: EmptyView()
         }
     }
@@ -234,15 +238,12 @@ struct ModeSection: View {
             if store.savedMaps.isEmpty {
                 DetailLabel(title: item.title(app), detail: app.text("No saved map", table: "Maps"), symbol: "map", color: .secondary)
             } else {
-                link(item, point.name, "arrow.triangle.turn.up.right.diamond.fill") {
-                    SavedMapGate(model: map) { area in
-                        if area.routes == nil {
-                            Text(app.text("This map has no data for routes.", table: "Maps"))
-                        } else {
-                            RouteView(model: map, area: area, destination: Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true)) { tab = .map }
-                        }
-                    }
-                }
+                // The map finds and draws the route, so it also shows the screen of the route.
+                Button {
+                    map.opening = .route(Destination(name: point.name, coordinate: .init(latitude: latitude, longitude: longitude), isPrivate: true))
+                    tab = .map
+                } label: { otherTab(DetailLabel(title: item.title(app), detail: point.name, symbol: "arrow.triangle.turn.up.right.diamond.fill")) }
+                    .buttonStyle(.plain).accessibilityIdentifier("now.route")
             }
         } else {
             DetailLabel(title: item.title(app), detail: point == nil ? app.text("Set a meeting point") : app.text("No coordinates"), symbol: "map", color: .secondary)
@@ -253,12 +254,16 @@ struct ModeSection: View {
         let value = plan.report(at: date).known.first { $0.resource == kind.resource }
         let entry = plan.stocks[kind]
         return Button { tab = .stocks } label: {
-            HStack {
-                DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
-                    ?? app.text("Not set"), symbol: kind.icon, color: kind.color)
-                Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
-            }.contentShape(.rect)
+            otherTab(DetailLabel(title: kind.title(app), detail: value.map { app.days(Int($0.days)) + (entry.map { " · " + app.text("Updated \($0.updated.formatted(.dateTime.day().month().year().locale(app.locale)))") } ?? "") }
+                ?? plan.missingEstimate(kind, app), symbol: kind.icon, color: kind.color))
         }.buttonStyle(.plain).accessibilityIdentifier("now.supply.\(kind.rawValue)")
+    }
+
+    private func otherTab(_ label: DetailLabel) -> some View {
+        HStack {
+            label
+            Image(systemName: "arrow.up.forward").font(.footnote).foregroundStyle(.secondary).accessibilityHidden(true)
+        }.contentShape(.rect)
     }
 
     private func link(_ item: Priority, _ detail: String, _ symbol: String, @ViewBuilder _ screen: () -> some View) -> some View {
@@ -276,6 +281,12 @@ struct ModeSection: View {
 }
 
 extension Household {
+    /// Tells why a category has no estimate. An entered category is not "not set".
+    func missingEstimate(_ kind: Category, _ app: AppLocale) -> String {
+        guard stocks[kind] != nil else { return app.text("Not set") }
+        return hasBatches(kind) ? app.text("Check daily use") : app.text("Add batch")
+    }
+
     /// Supplies, medicines and documents that need a look.
     func attentionCount(at date: Date, app: AppLocale) -> Int {
         reviewCategories(at: date).count + inventory.batches.count { $0.attention(at: date, interval: inventory.reviewDays, app: app) != nil }
