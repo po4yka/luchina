@@ -10,6 +10,17 @@ final class EncryptedPlan {
     init(payload: Data) { self.payload = payload }
 }
 
+/// One sealed document or family copy. The record with its ID is in the plan.
+@Model
+final class StoredFile {
+    var id: UUID
+    @Attribute(.externalStorage) var payload: Data
+    init(id: UUID, payload: Data) {
+        self.id = id
+        self.payload = payload
+    }
+}
+
 enum VaultError: Error {
     case keyUnavailable, corrupted, tooLarge
 }
@@ -24,7 +35,7 @@ struct Vault {
     static let usesTestStore = ProcessInfo.processInfo.arguments.contains("-isolatedInventoryTests")
     private static let testStore = Result {
         let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
-        return try (ModelContainer(for: EncryptedPlan.self, configurations: config), SymmetricKey(size: .bits256))
+        return try (ModelContainer(for: EncryptedPlan.self, StoredFile.self, configurations: config), SymmetricKey(size: .bits256))
     }
 
     private static func openTestStore() throws -> Vault {
@@ -62,7 +73,7 @@ struct Vault {
         flags.isExcludedFromBackup = true
         try location.setResourceValues(flags)
         let config = ModelConfiguration(url: dir.appending(path: "Plan.store"), cloudKitDatabase: .none)
-        let container = try ModelContainer(for: EncryptedPlan.self, configurations: config)
+        let container = try ModelContainer(for: EncryptedPlan.self, StoredFile.self, configurations: config)
         let context = ModelContext(container)
         context.autosaveEnabled = false
         let empty = try context.fetchCount(FetchDescriptor<EncryptedPlan>()) == 0
@@ -111,17 +122,36 @@ struct Vault {
         return rows.first
     }
 
-    func write(_ household: Household, reserve: Int = 0) throws {
+    func file(_ id: UUID) throws -> Data {
+        // A separate context, so that large files do not stay in memory.
+        var search = FetchDescriptor<StoredFile>(predicate: #Predicate { $0.id == id })
+        search.fetchLimit = 1
+        guard let row = try ModelContext(context.container).fetch(search).first else { throw VaultError.corrupted }
+        return row.payload
+    }
+
+    private func change(files: [UUID: Data], removing: Set<UUID>) throws {
+        let replaced = removing.union(files.keys)
+        guard !replaced.isEmpty else { return }
+        for id in replaced {
+            for row in try context.fetch(FetchDescriptor<StoredFile>(predicate: #Predicate { $0.id == id })) { context.delete(row) }
+        }
+        for (id, payload) in files { context.insert(StoredFile(id: id, payload: payload)) }
+    }
+
+    /// Saves the plan and its files in one transaction.
+    func write(_ household: Household, files: [UUID: Data] = [:], removing: Set<UUID> = [], reserve: Int = 0) throws {
         guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
         guard PlanBackup.fits(data, reserve: reserve) else { throw VaultError.tooLarge }
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
-        if let existing = try row() {
-            existing.payload = payload
-        } else {
-            context.insert(EncryptedPlan(payload: payload))
-        }
         do {
+            if let existing = try row() {
+                existing.payload = payload
+            } else {
+                context.insert(EncryptedPlan(payload: payload))
+            }
+            try change(files: files, removing: removing)
             try context.save()
         } catch {
             context.rollback()
@@ -175,9 +205,20 @@ final class Session {
         error = nil
     }
 
+    /// The sealed bytes of a document or a family copy.
+    func file(_ id: UUID) throws -> Data {
+        guard let vault else { throw VaultError.keyUnavailable }
+        return try vault.file(id)
+    }
+
+    func documentFiles() throws -> [UUID: Data] {
+        try Dictionary(uniqueKeysWithValues: (household?.documents ?? []).map { try ($0.id, file($0.id)) })
+    }
+
     /// `reserve` keeps space for the changes of the user when another iPhone sends data.
+    /// `files` has the content of each new record. The files of removed records are deleted.
     @discardableResult
-    func update(reserve: Int = 0, _ edit: (inout Household) throws -> Void) -> Bool {
+    func update(reserve: Int = 0, files: [UUID: Data] = [:], _ edit: (inout Household) throws -> Void) -> Bool {
         guard let household, let vault else { return false }
         var next = household
         do {
@@ -185,7 +226,8 @@ final class Session {
             next.updateExpectations(from: household)
             next.updateRevision(from: household)
             next.removePeers(after: household)
-            try vault.write(next, reserve: reserve)
+            guard next.files.subtracting(household.files).isSubset(of: files.keys), next.files.isSuperset(of: files.keys) else { throw VaultError.corrupted }
+            try vault.write(next, files: files, removing: household.files.subtracting(next.files), reserve: reserve)
             self.household = next
             return true
         } catch VaultError.tooLarge {

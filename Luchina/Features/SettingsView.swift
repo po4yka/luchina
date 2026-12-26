@@ -89,6 +89,8 @@ struct SettingsView: View {
                     Section {
                         NavigationLink(draft.text("Offline packages", table: "Packages")) { PackagesView() }
                             .accessibilityIdentifier("settings.packages")
+                        NavigationLink(draft.text("Medical card", table: "MedicalCard")) { MedicalCardEditor() }
+                            .accessibilityIdentifier("settings.card")
                     }
                 }
                 if firstRun {

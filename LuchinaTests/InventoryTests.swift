@@ -84,12 +84,12 @@ extension Household {
     let another = try PlanBackup(plan)
     #expect(backup.file.range(of: Data(plan.city.utf8)) == nil)
     #expect(backup.file.range(of: Data(backup.recoveryCode.utf8)) == nil)
-    #expect(try PlanBackup.verify(backup.file, code: backup.recoveryCode) == plan)
-    #expect(throws: (any Error).self) { try PlanBackup.verify(backup.file, code: another.recoveryCode) }
+    #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan == plan)
+    #expect(throws: (any Error).self) { try PlanBackup.open(backup.file, code: another.recoveryCode).plan }
     for index in [0, backup.file.count - 1] {
         var bytes = backup.file
         bytes[index] ^= 1
-        #expect(throws: (any Error).self) { try PlanBackup.verify(bytes, code: backup.recoveryCode) }
+        #expect(throws: (any Error).self) { try PlanBackup.open(bytes, code: backup.recoveryCode).plan }
     }
     plan.inventory.batches.append(plan.inventory.batches[0])
     #expect(throws: (any Error).self) { try PlanBackup(plan) }
@@ -110,7 +110,7 @@ extension Household {
     var next = Household()
     next.inventory.target = 7
     let backup = try PlanBackup(next)
-    #expect(session.update { $0 = try PlanBackup.verify(backup.file, code: backup.recoveryCode) })
+    #expect(session.update { $0 = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan })
     #expect(try store.read() == next)
     session.lock()
     #expect(!session.update { $0 = previous })
@@ -293,7 +293,7 @@ func `warning date includes expiry across local midnight`(_ identifier: String) 
     original.inventory.batches = [Batch(item: water, place: "Shelf", expires: nil, amount: 7)]
     let backup = try PlanBackup(original)
     try backup.file.write(to: file, options: .atomic)
-    let verified = try await PlanBackup.read(file, code: backup.recoveryCode)
+    let verified = try await PlanBackup.read(file, code: backup.recoveryCode).plan
     #expect(verified == original)
 
     let key = SymmetricKey(size: .bits256)

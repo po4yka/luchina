@@ -24,7 +24,7 @@ struct ExchangeView: View {
                 } header: {
                     Text(app.text("Trusted iPhones", table: "Exchange"))
                 } footer: {
-                    Text(app.text("Trusted iPhones exchange statuses, messages and the plan without internet. They never get your supplies, medicines or photos.", table: "Exchange"))
+                    Text(app.text("Trusted iPhones exchange statuses, messages and the plan without internet. They cannot read your supplies, medicines, photos or documents.", table: "Exchange"))
                 }
                 if plan.exchange?.active.isEmpty == false { NearbySection() }
                 Section {

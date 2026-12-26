@@ -1,12 +1,12 @@
 import SwiftUI
 import UniformTypeIdentifiers
 
-private struct BackupDocument: FileDocument {
+struct BackupDocument: FileDocument {
     static let readableContentTypes: [UTType] = [.data]
     let data: Data
     init(data: Data) { self.data = data }
     init(configuration: ReadConfiguration) throws {
-        guard let bytes = configuration.file.regularFileContents, bytes.count <= PlanBackup.limit else { throw VaultError.corrupted }
+        guard let bytes = configuration.file.regularFileContents, bytes.count <= PlanBackup.fileLimit else { throw VaultError.corrupted }
         data = bytes
     }
 
@@ -21,13 +21,13 @@ struct RecoveryView: View {
     @Environment(\.scenePhase) private var phase
     @State private var backup: PlanBackup?
     @State private var code = ""
-    @State private var candidate: Household?
+    @State private var candidate: PlanBackup.Content?
     @State private var exporting = false
     @State private var importing = false
     @State private var savedCode = false
-    @State private var confirming = false
     @State private var failed = false
     @State private var checking = false
+    @State private var creating = false
 
     var body: some View {
         Form {
@@ -40,9 +40,9 @@ struct RecoveryView: View {
                     Button(app.text("Cancel")) { clearExport() }
                 } else {
                     Button(app.text("Create backup"), systemImage: "lock.doc") {
-                        guard let plan = session.household else { return }
-                        do { backup = try PlanBackup(plan) } catch { failed = true }
-                    }
+                        createBackup()
+                    }.disabled(creating)
+                    if creating { ProgressView() }
                 }
             } footer: {
                 Text(app.text("The file includes the entire private plan. Keep its unique key separately. Anyone with both can read it. A lost key cannot be recovered."))
@@ -59,12 +59,14 @@ struct RecoveryView: View {
                 Text(app.text("Verification does not change this phone. Confirm only if you want to replace the entire plan."))
             }
             if let candidate {
-                Section {
-                    Text(app.text("People — \(candidate.people) · Pets — \(candidate.pets.count)"))
-                    LabeledContent(app.text("Medicine cabinet"), value: String(candidate.medicines.count))
-                    LabeledContent(app.text("Inventory"), value: String(candidate.inventory.batches.count))
-                    Button(app.text("Replace plan"), role: .destructive) { confirming = true }
-                    Button(app.text("Cancel")) { self.candidate = nil }
+                RestoreSection(content: candidate) { done in
+                    self.candidate = nil
+                    if done { clearExport() }
+                }
+            }
+            Section {
+                NavigationLink { FamilyRecoveryView() } label: {
+                    Label(app.text("Recovery with a family iPhone", table: "Recovery"), systemImage: "person.badge.key")
                 }
             }
         }
@@ -89,19 +91,23 @@ struct RecoveryView: View {
                 } catch { failed = true }
             }
         }
-        .confirmationDialog(app.text("Replace plan"), isPresented: $confirming, titleVisibility: .visible) {
-            Button(app.text("Replace plan"), role: .destructive) {
-                guard let candidate else { return }
-                if session.update({ $0 = candidate.restored(over: $0) }) {
-                    self.candidate = nil
-                    clearExport()
-                } else { failed = true }
-            }
-        }
         .alert(app.text("Backup or restore failed. The plan is unchanged."), isPresented: $failed) {
             Button(app.text("OK")) {}
         }
         .onDisappear { clearExport(); candidate = nil; code = "" }
+    }
+
+    private func createBackup() {
+        guard let plan = session.household else { return }
+        creating = true
+        Task {
+            defer { creating = false }
+            do {
+                let result = try await PlanBackup.make(plan, files: session.documentFiles())
+                guard session.household != nil else { return }
+                backup = result
+            } catch { failed = true }
+        }
     }
 
     private func clearExport() {
