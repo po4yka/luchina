@@ -33,16 +33,21 @@ final class AccessTests: XCTestCase {
             open(card, in: app)
             let next = app.buttons["guide.next"]
             XCTAssertTrue(next.appears(timeout: 8))
-            if locale != "setup" {
-                let call = app.links.firstMatch
-                XCTAssertTrue(call.exists && call.label.contains("112"))
-            }
+            // A touch during the push has no effect.
+            XCTAssertTrue(card.disappears(timeout: 4))
+            let call = app.descendants(matching: .any)["guide.call"].firstMatch
+            if locale != "setup" { XCTAssertTrue(call.isHittable && call.label.contains("112")) }
             attach(app, "CPR-\(locale)")
             for _ in 0 ..< 4 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
             XCTAssertTrue(rhythm.appears(timeout: 4))
             // The button must be on the first screen, also with large text.
             XCTAssertTrue(rhythm.isHittable && rhythm.frame.maxY < next.frame.minY, "\(locale) \(rhythm.frame)")
+            // Large text must also leave space for the instruction and the call.
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            let visible = min(instruction.frame.maxY, next.frame.minY) - instruction.frame.minY
+            XCTAssertGreaterThan(visible, app.frame.height * 0.2, "\(locale) \(instruction.frame)")
+            if locale != "setup" { XCTAssertTrue(call.isHittable) }
             rhythm.tap()
             XCTAssertTrue(rhythm.wait(for: \.label, toEqual: running, timeout: 4))
             attach(app, "Rhythm-\(locale)")
@@ -50,6 +55,52 @@ final class AccessTests: XCTestCase {
             for _ in 0 ..< 6 where !(disclaimer.exists && disclaimer.isHittable) { app.swipeUp(velocity: .slow) }
             XCTAssertTrue(disclaimer.isHittable)
             attach(app, "Source-\(locale)")
+            app.terminate()
+        }
+    }
+
+    /// A landscape screen has space for a few lines only. The instruction must be there without a scroll.
+    func testInstructionsFitInLandscape() {
+        continueAfterFailure = false
+        // A failure stops the test before a `defer`, and the next tests would start in landscape.
+        addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        // Kazakhstan has four emergency numbers.
+        for locale in ["en-GE", "ru-KZ"] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-showHiddenGuides"]
+            app.launch()
+            let urgent = app.buttons["public.urgent"].firstMatch
+            XCTAssertTrue(urgent.appears(timeout: 12))
+            urgent.tap()
+            // The adult CPR steps have the rhythm control. `open` only scrolls down, so keep the order of the list.
+            for (guide, steps) in [("cpr-adult", 8), ("asthma-attack", 6)] {
+                let card = app.buttons["guide.\(guide)"]
+                open(card, in: app)
+                let next = app.buttons["guide.next"]
+                let call = app.descendants(matching: .any)["guide.call"].firstMatch
+                XCTAssertTrue(next.appears(timeout: 8))
+                XCTAssertTrue(card.disappears(timeout: 4))
+                for step in 1 ... steps {
+                    let instruction = app.staticTexts["guide.instruction"].firstMatch
+                    XCTAssertTrue(instruction.appears(timeout: 4))
+                    attach(app, "Landscape-\(locale)-\(guide)-\(step)")
+                    // A long step can continue below. Two lines must be there.
+                    XCTAssertLessThanOrEqual(min(instruction.frame.maxY, instruction.frame.minY + 60), next.frame.minY, "\(locale) \(guide) \(step)")
+                    XCTAssertTrue(call.isHittable)
+                    if step < steps { next.tap() }
+                }
+                if locale == "ru-KZ", guide == "asthma-attack" {
+                    // Never touch a number.
+                    call.tap()
+                    for number in ["112", "101", "102", "103"] {
+                        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label BEGINSWITH %@", "Позвонить \(number) ")).firstMatch.appears(timeout: 4), number)
+                    }
+                    attach(app, "Call-menu")
+                } else {
+                    app.navigationBars.buttons.firstMatch.tap()
+                }
+            }
             app.terminate()
         }
     }
@@ -643,12 +694,132 @@ final class InventoryFlowTests: XCTestCase {
         toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         save()
         tap(app.buttons["cabinet.record"].firstMatch)
+        // The form loads the saved values. That is not a change, so Cancel does not ask.
+        tap(app.buttons["cabinet.edit"])
+        tap(app.buttons["editor.cancel"])
+        XCTAssertTrue(app.buttons["editor.save"].disappears())
         tap(app.buttons["cabinet.edit"])
         enterMedicineField("X", in: "medicine.generic")
         XCTAssertFalse(app.buttons["editor.save"].isEnabled)
         tap(app.buttons["editor.cancel"])
+        tap(app.buttons["editor.discard"].firstMatch)
         XCTAssertTrue(app.buttons["editor.save"].disappears())
         XCTAssertTrue(app.staticTexts["Label"].appears())
+    }
+
+    private func swipeFormDown() {
+        let bar = app.navigationBars.containing(.button, identifier: "editor.cancel").firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        bar.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
+    }
+
+    func testDraftAsksBeforeItCloses() {
+        openInventory()
+        let water = app.buttons["inventory.category.water"]
+        let save = app.buttons["editor.save"]
+        let discard = app.buttons["editor.discard"].firstMatch
+        tap(water)
+        XCTAssertTrue(save.appears())
+        let urgent = app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first { $0.frame.midY > app.frame.height / 2 }
+        XCTAssertGreaterThanOrEqual(urgent?.frame.height ?? 0, 44)
+        // An unchanged form closes without a question.
+        swipeFormDown()
+        XCTAssertTrue(save.disappears())
+
+        tap(water)
+        let field = app.descendants(matching: .any)["rate.person.0"].firstMatch
+        XCTAssertTrue(field.appears())
+        // The label above the field also starts the entry.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: -0.8)).tap()
+        field.typeText("2")
+        swipeFormDown()
+        XCTAssertFalse(save.disappears(timeout: 2))
+        XCTAssertEqual(field.value as? String, "2")
+        tap(app.buttons["editor.cancel"])
+        XCTAssertTrue(discard.appears())
+        // A touch outside the question keeps the draft.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        XCTAssertTrue(discard.disappears())
+        XCTAssertEqual(field.value as? String, "2")
+        tap(app.buttons["editor.cancel"])
+        XCTAssertTrue(discard.appears())
+        attach("Discard-cancel")
+        discard.tap()
+        XCTAssertTrue(save.disappears())
+        XCTAssertTrue(water.label.contains("Not set"))
+        // A save closes the form without a question.
+        tap(water)
+        enter("2", in: "rate.person.0")
+        self.save()
+        XCTAssertFalse(discard.exists)
+        // This form loads its values after it opens.
+        tap(water)
+        XCTAssertTrue(app.descendants(matching: .any)["batch.quantity"].firstMatch.appears())
+        swipeFormDown()
+        XCTAssertTrue(save.disappears())
+        // A lock closes the form and its question.
+        tap(water)
+        enter("6", in: "batch.quantity")
+        tap(app.buttons["editor.cancel"])
+        XCTAssertTrue(discard.appears())
+        app.sendToBackground()
+        app.activate()
+        XCTAssertTrue(app.buttons["now.mode"].appears())
+        XCTAssertFalse(discard.exists || save.exists)
+        tap(app.tabBars.buttons["Supplies"])
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
+    }
+
+    func testSummaryLinksOpenOneScreen() {
+        openInventory()
+        tap(app.buttons["inventory.category.water"])
+        enter("2", in: "rate.person.0")
+        save()
+        tap(app.buttons["inventory.category.water"])
+        enter("0", in: "batch.quantity")
+        save()
+        tap(app.buttons["cabinet.open"])
+        tap(app.buttons["cabinet.add"])
+        enter("Sample", in: "medicine.name")
+        enterMedicineField("0", in: "medicine.quantity")
+        save()
+        tap(app.tabBars.buttons["Now"])
+        for (link, title) in [("now.shopping", "Shopping list"), ("now.medicines", "Medicine cabinet")] {
+            tap(app.buttons[link])
+            XCTAssertTrue(app.navigationBars[title].appears())
+            attach(link)
+            back()
+            // One step back must show the summary again.
+            XCTAssertTrue(app.buttons[link].appears(), link)
+        }
+        tap(app.buttons["now.shopping"])
+        tap(app.buttons["purchase.suggestion"])
+        save()
+        XCTAssertGreaterThanOrEqual(app.buttons["purchase.toggle"].firstMatch.frame.height, 44)
+        attach("Purchase")
+    }
+
+    func testBatchRemovalAsksFirst() {
+        openInventory()
+        let water = app.buttons["inventory.category.water"]
+        tap(water)
+        enter("2", in: "rate.person.0")
+        save()
+        tap(water)
+        enter("6", in: "batch.quantity")
+        save()
+        XCTAssertFalse(water.label.contains("Add batch"))
+        tap(app.buttons["Items and history"])
+        tap(app.buttons.matching(NSPredicate(format: "label CONTAINS '6 L'")).firstMatch)
+        tap(app.buttons["item.remove"])
+        let confirm = app.buttons["item.confirmRemove"].firstMatch
+        XCTAssertTrue(confirm.appears())
+        attach("Batch-remove")
+        confirm.tap()
+        XCTAssertTrue(app.navigationBars["Items and history"].appears())
+        back()
+        // Without a batch the quantity is missing. It is not zero.
+        XCTAssertTrue(water.appears())
+        XCTAssertTrue(water.label.contains("Add batch"), water.label)
     }
 
     func testOutageShowsOnlySavedStorageNotes() {

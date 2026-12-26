@@ -88,6 +88,26 @@ struct NowView: View {
     @State private var battery = UIDevice.current.batteryLevel
 
     var body: some View {
+        // A timeline inside the list is one row for all its content, so it must be around the list.
+        TimelineView(.everyMinute) { tick in list(at: tick.date) }
+        .onAppear {
+            UIDevice.current.isBatteryMonitoringEnabled = true
+            battery = UIDevice.current.batteryLevel
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
+            battery = UIDevice.current.batteryLevel
+        }
+        .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
+        .sheet(item: $status, onDismiss: {
+            // With a trusted iPhone, the next step after saving is to select the recipient.
+            defer { saved = nil }
+            guard let plan = session.household, plan.exchange?.active.isEmpty == false else { return }
+            sending = plan.history.first { $0.id == saved }
+        }) { kind in CheckInEditor(kind: kind) { saved = $0 } }
+        .sheet(item: $sending) { SendReportView(id: $0.id) }
+    }
+
+    private func list(at date: Date) -> some View {
         List {
             Section {
                 modePicker
@@ -123,27 +143,26 @@ struct NowView: View {
                 }
             }
             if let plan = session.household, mode == .normal {
+                let report = plan.report(at: date)
+                let review = plan.reviewCategories(at: date).count + plan.inventory.batches.filter {
+                    $0.attention(at: date, interval: plan.inventory.reviewDays, app: app) != nil
+                }.count
+                let medicines = plan.medicines.filter { !$0.warnings(at: date, app: app).isEmpty }
+                // Each link needs its own row. A touch on a row opens all links in it.
                 Section {
-                    TimelineView(.everyMinute) { tick in
-                        let report = plan.report(at: tick.date)
-                        let review = plan.reviewCategories(at: tick.date).count + plan.inventory.batches.filter {
-                            $0.attention(at: tick.date, interval: plan.inventory.reviewDays, app: app) != nil
-                        }.count
-                        let medicines = plan.medicines.filter { !$0.warnings(at: tick.date, app: app).isEmpty }
-                        VStack(alignment: .leading, spacing: 10) {
-                            SupplySummary(report: report, target: plan.inventory.target)
-                            if review > 0 {
-                                Label(app.text("Needs attention") + " · " + String(review), systemImage: "exclamationmark.triangle")
-                            }
-                            if !medicines.isEmpty {
-                                NavigationLink { MedicineCabinet() } label: {
-                                    Label(app.text("Medicine cabinet") + " · " + String(medicines.count), systemImage: "exclamationmark.triangle")
-                                }
-                            }
-                            if !plan.inventory.shopping(report).isEmpty {
-                                NavigationLink(app.text("Shopping list")) { ShoppingView() }
-                            }
+                    VStack(alignment: .leading, spacing: 10) {
+                        SupplySummary(report: report, target: plan.inventory.target)
+                        if review > 0 {
+                            Label(app.text("Needs attention") + " · " + String(review), systemImage: "exclamationmark.triangle")
                         }
+                    }
+                    if !medicines.isEmpty {
+                        NavigationLink { MedicineCabinet() } label: {
+                            Label(app.text("Medicine cabinet") + " · " + String(medicines.count), systemImage: "exclamationmark.triangle")
+                        }.accessibilityIdentifier("now.medicines")
+                    }
+                    if !plan.inventory.shopping(report).isEmpty {
+                        NavigationLink(app.text("Shopping list")) { ShoppingView() }.accessibilityIdentifier("now.shopping")
                     }
                 }
             }
@@ -171,21 +190,6 @@ struct NowView: View {
                 }
             }
         }
-        .onAppear {
-            UIDevice.current.isBatteryMonitoringEnabled = true
-            battery = UIDevice.current.batteryLevel
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
-            battery = UIDevice.current.batteryLevel
-        }
-        .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
-        .sheet(item: $status, onDismiss: {
-            // With a trusted iPhone, the next step after saving is to select the recipient.
-            defer { saved = nil }
-            guard let plan = session.household, plan.exchange?.active.isEmpty == false else { return }
-            sending = plan.history.first { $0.id == saved }
-        }) { kind in CheckInEditor(kind: kind) { saved = $0 } }
-        .sheet(item: $sending) { SendReportView(id: $0.id) }
     }
 
     private var modePicker: some View {

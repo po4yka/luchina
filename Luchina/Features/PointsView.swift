@@ -79,8 +79,10 @@ private struct Diagram: View {
 
 struct PointList: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     let plan: Household
     @State private var draft: MeetingPoint?
+    @State private var failed = false
 
     private var nextKind: MeetingPoint.Kind? {
         MeetingPoint.Kind.allCases.first { kind in !plan.points.contains { $0.kind == kind } }
@@ -119,9 +121,12 @@ struct PointList: View {
             }
             .buttonStyle(.plain)
             .accessibilityHint(app.text("Edit meeting point"))
+            .accessibilityIdentifier("point.row")
+            .swipeRemoval { failed = !session.update { $0.points.removeAll { $0.id == point.id } } }
         }
         Button(app.text("Add point"), systemImage: "plus.circle.fill") { draft = MeetingPoint(name: "", kind: nextKind) }
             .sheet(item: $draft) { PointEditor(point: $0) }
+            .saveFailureAlert($failed)
     }
 }
 
@@ -131,6 +136,7 @@ private struct PointEditor: View {
     @State var point: MeetingPoint
     @State private var latitude = ""
     @State private var longitude = ""
+    @State private var loaded = false
 
     private var valid: Bool {
         guard !point.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return false }
@@ -140,8 +146,10 @@ private struct PointEditor: View {
     }
 
     var body: some View {
-        Editor(title: app.text("Meeting point"), valid: valid, save: save) {
-            EntryField(title: app.text("Meeting place"), prompt: app.text("Name or landmark"), text: $point.name)
+        Editor(title: app.text("Meeting point"), draft: loaded ? [point.name, point.kind, latitude, longitude] as [AnyHashable] : nil, valid: valid,
+               remove: session.household?.points.contains { $0.id == point.id } == true
+                   ? { session.update { $0.points.removeAll { $0.id == point.id } } } : nil, save: save) {
+            EntryField(title: app.text("Meeting place"), prompt: app.text("Name or landmark"), text: $point.name, fieldID: "point.name")
             Section {
                 Picker(app.text("Purpose", table: "Family"), selection: $point.kind) {
                     Text(app.text("Not set")).tag(MeetingPoint.Kind?.none)
@@ -159,6 +167,7 @@ private struct PointEditor: View {
                 Text(app.text("The diagram needs both coordinates. You can leave both fields empty."))
             }
         }.onAppear {
+            loaded = true
             latitude = point.latitude.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0 ... 15)).locale(app.locale)) } ?? ""
             longitude = point.longitude.map { $0.formatted(.number.grouping(.never).precision(.fractionLength(0 ... 15)).locale(app.locale)) } ?? ""
         }

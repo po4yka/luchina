@@ -1,6 +1,6 @@
 # Luchina development roadmap
 
-This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.5 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
+This plan adapts the 24 December 2026 brief for international households. The [specification](SPECIFICATION.md) defines the product. [Architecture](ARCHITECTURE.md) describes the implementation and its limits. Version 0.6 is in development. Keep the 0.2 exit checks open until evidence is available. A version number in the project does not indicate public release.
 
 The first release must help a person assess communication, contact family, estimate supplies and select a safe next action. Nearby services and preparation checks support those tasks. No account, purchase, model download or working server can be a condition for urgent access.
 
@@ -92,7 +92,7 @@ Follow 019–023 with 024–026, then connect purchases, reminders and views. Te
 
 These items do not block the 0.3 exit. Start with LUC-045 through LUC-049. Every tool must work in airplane mode without a download. Ask for a permission only when the user opens a tool that needs it. Explain what still works after a refusal. Check sensors, light and sound on a physical iPhone.
 
-Status on 26 December 2026: LUC-045 through LUC-049 and LUC-051 through LUC-054 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. LUC-050 is not started.
+Status on 26 December 2026: LUC-045 through LUC-055 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. LUC-056 and LUC-057 are not started.
 
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
@@ -147,6 +147,8 @@ Test two physical iPhones without internet. Disconnect and resume. Deliver event
 | LUC-058 | P1 | Exchange text messages between trusted family iPhones over Bluetooth or local Wi-Fi without internet. Use the system frameworks and open protocols in [Dependencies](DEPENDENCIES.md#system-frameworks). Show saved, sent, received and failed as separate states. Test two iPhones in airplane mode with these radios on. Android is not supported. |
 | LUC-059 | P0 | Send the Safe status to a selected trusted device from Now after confirmation. Show it as received only after that device acknowledges it. Keep the SMS path available. |
 
+Status on 26 December 2026: LUC-017, LUC-058 and LUC-059 are implemented. An exchange between two simulators passed before the last corrections, and the automated tests pass after them. Bluetooth and the camera on two physical iPhones, the behavior with locked phones for a day and the review of the translations by speakers are open.
+
 ## 0.7 — Connectivity and energy
 
 P0. Allow 3–4 weeks. Check path state, possible sign-in pages, DNS, TLS and several reviewed regional and external sites. Collect user reports about calls, SMS and card payments. Show host, time, evidence, uncertainty and a suggested action. Keep all network checks manual. Test controlled failures, redirects, cancellation and a restricted router.
@@ -157,7 +159,7 @@ Measure charge history, remaining time with uncertainty, external batteries and 
 
 P0. Allow 4–6 engineering weeks. Content production and the [medical content review](SPECIFICATION.md#medical-content-review) start in 0.2. Plan for 80 core guides, with additional local guides.
 
-Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The cards and the rhythm of LUC-061 through LUC-063 and the timer of LUC-064 are in the project, but the app hides them. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
+Status on 26 December 2026: the guide format, the approval rule and the withdrawal list are implemented. The guides for first aid (20), for children, older adults and pets (6) and for safer water are written. They include the cards of LUC-061 and LUC-063. The rhythm of LUC-062 and the timer of LUC-064 are in the project too. The other core guides are not in the project yet. The app hides all this content. Each one needs reviews of its current text by models from two vendors and the owner's decision. The review by the second vendor is open.
 
 | Topics | Target |
 | --- | ---: |
@@ -183,6 +185,8 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-064 | P2 | Add a timer for sheltering after a nuclear explosion. Use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
 | LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require human review of urgent phrases. Track these languages separately from the interface. |
 
+Status on 26 December 2026: LUC-065 is partial. The phrasebook has 31 phrases in 22 languages. The app hides the 21 urgent phrases until a person reviews each translation.
+
 ## 0.9 — Maps and travel
 
 P0. Allow 4–6 weeks. Use MapLibre Native, OpenStreetMap data in PMTiles files and Valhalla from the [dependency selection](DEPENDENCIES.md). Measure size, memory and battery cost on a device before adoption. Add a world overview, country and city downloads, offline address search, family points, manual markers, distance, compass, tracks and return paths. Include dated data for pharmacies, hospitals, water, transport, fuel and officially confirmed shelters.
@@ -198,6 +202,8 @@ Complete LUC-066 first. Maps, books and models all depend on it.
 | LUC-068 | P0 | Show and search hospitals, pharmacies, water and other places in a saved area. Show the distance and data date. Do not claim that a place is open or that water is safe to drink. |
 | LUC-069 | P0 | Find a route offline to a listed place, a meeting point or any point on the map. Support walking and driving. Report when no route exists or the saved area is too small. Compare sample routes with known roads. |
 | LUC-070 | P2 | Offer satellite images as a separate download with a capture date. Review the source, license, resolution and size before adding them. |
+
+Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067 through LUC-069 are in development.
 
 ## 0.10 — Recovery, documents and paper
 

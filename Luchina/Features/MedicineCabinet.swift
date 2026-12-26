@@ -176,7 +176,7 @@ private struct MedicineEditor: View {
 
     var body: some View {
         Editor(title: existing == nil ? app.text("Add medicine") : app.text("Edit and review"),
-               valid: candidate != nil, save: save) {
+               draft: loaded ? [draft, quantity, threshold] as [AnyHashable] : nil, valid: candidate != nil, save: save) {
             Section {
                 EntryField(title: app.text("Trade name"), prompt: app.text("Required"), text: $draft.name, fieldID: "medicine.name")
                 ownerPicker

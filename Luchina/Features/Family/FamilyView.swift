@@ -175,7 +175,7 @@ private struct PlanEditor: View {
     @State private var hadNote = false
 
     var body: some View {
-        Editor(title: app.text("Family plan"), save: {
+        Editor(title: app.text("Family plan"), draft: [city, note], save: {
             session.update { $0.city = city; $0.windowNote = note }
         }) {
             Section { EntryField(title: app.text("City"), prompt: app.text("City name"), text: $city) }
