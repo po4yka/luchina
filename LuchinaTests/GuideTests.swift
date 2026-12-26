@@ -376,7 +376,9 @@ private final class ClickRecorder: @unchecked Sendable {
     // Only the first start reached the audio before its stop.
     speaker.gate.signal()
     for _ in 0 ..< 100 where await speaker.silenced < 2 { try await Task.sleep(for: .milliseconds(20)) }
-    #expect(await speaker.silenced == 2 && speaker.plays.count == 1 && !speaker.sounding)
+    #expect(await speaker.silenced == 2)
+    #expect(await speaker.plays.count == 1)
+    #expect(await !speaker.sounding)
 
     rhythm.start(rate: 110)
     try await wait { rhythm.isSilent }
@@ -410,7 +412,8 @@ private final class ClickRecorder: @unchecked Sendable {
     try await wait { !rhythm.isSilent }
     #expect(rhythm.started == started)
     // The sound joins the first beat again, so it stays with the visible beat.
-    #expect(await speaker.plays.count == 3 && Set(speaker.plays).count == 1)
+    let plays = await speaker.plays
+    #expect(plays.count == 3 && Set(plays).count == 1)
     rhythm.stop()
     #expect(await speaker.silenced == 1)
     #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)

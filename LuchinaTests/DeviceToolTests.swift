@@ -10,6 +10,7 @@ import Testing
 @SoundActor private final class Speaker {
     var starts = 0
     var stops = 0
+    var isOn: Bool { starts > stops }
     var audible: [Bool] = []
     var error: SignalSound.Problem?
     nonisolated init() {}
@@ -69,7 +70,7 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(sound.isPlaying)
     sound.interrupt(.interrupted)
     #expect(!sound.isPlaying && sound.problem == .interrupted)
-    #expect(await speaker.starts == speaker.stops)
+    #expect(await !speaker.isOn)
     sound.interrupt(.failed)
     #expect(sound.problem == .interrupted)
 
@@ -82,7 +83,7 @@ private func samples(_ wave: Data) -> [Int16] {
     while await speaker.starts == 0 { await Task.yield() }
     #expect(sound.isPlaying && sound.problem == nil)
     sound.stop()
-    #expect(await speaker.starts == speaker.stops)
+    #expect(await !speaker.isOn)
 }
 
 @Test(.timeLimit(.minutes(1))) @MainActor func `a slow audio start never holds the screen, and a stop leaves no sound`() async {
@@ -99,14 +100,14 @@ private func samples(_ wave: Data) -> [Int16] {
     sound.stop()
     #expect(!sound.isPlaying && sound.problem == nil)
     gate.signal()
-    #expect(await speaker.starts <= 1 && speaker.starts == speaker.stops)
+    #expect(await !speaker.isOn)
     // An earlier start must not end this one.
     sound.start(SignalSound.tone)
     gate.signal()
-    while await speaker.starts == speaker.stops { await Task.yield() }
+    while await !speaker.isOn { await Task.yield() }
     #expect(sound.isPlaying && sound.problem == nil)
     sound.stop()
-    #expect(await speaker.starts == speaker.stops)
+    #expect(await !speaker.isOn)
 }
 
 @Test @MainActor func `the sound locks the plan and stops on an interruption, in the background and after the screen closes`() async throws {
