@@ -35,7 +35,7 @@ import Testing
             #expect(app.resources.contacts.isEmpty)
             #expect(Guide.catalog(app).count == GuideLibrary.bundled.guides.count)
             #expect(Guide.matching("112", in: app).isEmpty)
-            #expect(app.resources.probeHosts == ["www.wikipedia.org", "www.apple.com"])
+            #expect(app.resources.probeHosts == ["www.who.int", "www.apple.com"])
         }
         let georgia = AppLocale(language: language, region: "GE")
         #expect(georgia.resources.contacts.first?.number == "112")

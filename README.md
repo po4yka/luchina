@@ -82,17 +82,18 @@ The default destination is an iPhone 18 Pro Max simulator with iOS 27.3. Set the
 - **Books** — Open Now → Tools → Books to select a set of reference books for your storage limit and read them without internet. No book is available for download yet.
 - **Medical card** — Open Settings → Medical card to enter data that a helper can read without authentication. The card is off at first and separate from the plan.
 - **Guides** — Search the built-in guides or have the device read them aloud. Most emergency guides stay hidden until their review is complete. Speech needs a voice for the selected language. You can open **Urgent** during setup. Never make a test call to an emergency number.
-- **Network** — Start a check manually. If the network path permits, the app sends HTTPS `HEAD` requests to the [two sites for your region](docs/LOCALIZATION.md). The sites can see your IP address. The responses cannot establish the cause of a restriction or the physical location of a server. You report whether voice calls work.
+- **Network** — Start a check manually. The app sends at most five requests to the [reviewed sites](docs/CONNECTIVITY.md#hosts). The sites can see your IP address, and your network can see their names. The result cannot establish the cause of a restriction or the location of a server. You can report whether calls, SMS and card payments work.
+- **Energy** — See the charge history, the estimated time left and a daily budget with your external batteries. iOS gives only an approximate battery level.
 
 ## Data storage and limitations
 
-`Core/src/lib.rs` calculates how long supplies will last and interprets network checks. The app uses SwiftUI and Observation for the interface. Swift code handles storage and access to system APIs.
+The modules in `Core/src` calculate how long supplies and the battery will last, and interpret network checks. The app uses SwiftUI and Observation for the interface. Swift code handles storage and access to system APIs.
 
 Language, format, home and current countries, travel favorites and home zone are visible outside the protected plan. SwiftData stores one encrypted snapshot of the family plan and supplies in a local SQLite database. The app uses CryptoKit for AES-GCM encryption. The key stays in the device keychain and requires user presence. The app locks the private section when it enters the background. Cloud sync is off, and the app excludes the data directory from backups.
 
 **Keep a separate copy of your family plan.** The first successful save in this version writes snapshot format 6. Earlier versions of the app cannot open it. To save a copy, open Supplies → Backup and restore. Keep the recovery key separate from the exported file. The encrypted file contains the cabinet, the selected photos and the documents. The limits are 16 MiB for the plan and 100 MiB for the documents. Restore replaces the entire private plan after confirmation. A 0.3 backup has no cabinet. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover a lost key or a lost recovery code. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
-The prototype does not yet support separate DNS and captive portal checks, satellite images, a common search or AI models. Maps, routes, books and the download manager for signed packages work in the simulator with test packages, but no server and no production key exist. Thus no map and no book is available to users. Settings → Offline packages shows this state. Storage, recovery and data exchange have not undergone an external audit.
+The prototype does not yet support satellite images, a common search or AI models. Maps, routes, books and the download manager for signed packages work in the simulator with test packages, but no server and no production key exist. Thus no map and no book is available to users. Settings → Offline packages shows this state. Storage, recovery and data exchange have not undergone an external audit.
 
 ## License
 
