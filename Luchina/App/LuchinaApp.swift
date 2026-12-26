@@ -13,6 +13,9 @@ struct LuchinaApp: App {
 
     var body: some Scene {
         WindowGroup { RootView() }
+            // iOS starts the app for these sessions when it finishes or stops the downloads.
+            .backgroundTask(.urlSession(PackageStore.sessions[0])) { await PackageStore.shared.finishBackgroundWork(PackageStore.sessions[0]) }
+            .backgroundTask(.urlSession(PackageStore.sessions[1])) { await PackageStore.shared.finishBackgroundWork(PackageStore.sessions[1]) }
     }
 }
 
@@ -122,15 +125,13 @@ private struct MainTabs: View {
         // A tool can lock the plan without `lock()`.
         .onChange(of: session.household == nil) { _, locked in if locked { removeSharedFiles() } }
         .sheet(item: $resumed) { place in
-            if let guide = Guide.catalog(app).first(where: { $0.id == place.id }) {
-                NavigationStack {
-                    GuideView(guide: guide, place: place)
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
-                            }
+            NavigationStack {
+                GuideView(place: place)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Close"), systemImage: "xmark") { resumed = nil }.accessibilityIdentifier("public.close")
                         }
-                }
+                    }
             }
         }
         .onChange(of: app) {
@@ -148,9 +149,13 @@ private struct MainTabs: View {
                 interrupted = session.guide
                 resumed = nil
                 lock()
-            } else if next == .active, let place = interrupted {
-                interrupted = nil
-                resumed = place
+            } else if next == .active {
+                // A start before the first unlock of the iPhone cannot read the packages.
+                PackageStore.shared.refresh()
+                if let place = interrupted {
+                    interrupted = nil
+                    resumed = place
+                }
             }
         }
     }

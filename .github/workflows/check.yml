@@ -83,13 +83,6 @@ jobs:
           # Xcode adds its default devices at an unknown time, so a device name can match two devices.
           id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
           echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
-          xcrun simctl boot "$id"
-          # The app does not use these services. After the first start they use the processor for minutes and delay the UI tests.
-          for name in amsengagementd assistantd chronod finhealthd healthappd healthd hybridsearchd \
-            intelligenceflowd intelligenceplatformd nanotimekitcompaniond newsd ScreenTimeAgent searchd \
-            siriactionsd triald ValidUpdater; do
-            xcrun simctl spawn "$id" launchctl disable "user/foreground/com.apple.$name"
-          done
           xcrun simctl bootstatus "$id" -b
       - run: ./scripts/check-app.sh test
         env:

@@ -149,6 +149,12 @@ A report is current for the selected number of hours, 6 by default, and only unt
 
 [PaperPlan](../Luchina/Features/Family/PaperPlan.swift) builds an A4 document or cards of 85.6 × 54 mm on an A4 sheet. Only the values that the user selected reach the text. Long content continues on more cards and pages. The PDF stays in memory. The preview shows the same bytes that the user prints or shares.
 
+## Packages
+
+[Packages](PACKAGES.md) specifies the format, the checks and the recovery. `PackageManifest` contains the rules, and the signing tool compiles the same file. `PackageFolder` does each change on the disk and has no network code. `PackageTransfers` receives the events of the background sessions and moves each file. `PackageStore` holds the state for the screens and runs the actions for one package in order. The state on the disk is the source after a restart. The note `stopped.json` separates a pause or an error from an interrupted transfer.
+
+`GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.
@@ -208,7 +214,7 @@ The CPR rhythm also turns off Auto-Lock. A lock at the start could close the car
 
 ## Planned boundaries
 
-These interfaces describe work after the 0.5 family protocol. No remote package loader, family exchange or backup service exists in this build.
+These interfaces describe work after the 0.5 family protocol. No family exchange or backup service exists in this build.
 
 | Boundary | Design rule |
 | --- | --- |
@@ -216,7 +222,6 @@ These interfaces describe work after the 0.5 family protocol. No remote package 
 | Rust and UniFFI | Move independently testable domain rules into Rust as they appear. Split domain, readiness, family, events, sync, network, regions, content, search and FFI into workspace crates only as each gains real behavior. Keep the ABI small and typed. |
 | Protected data | Separate household records, event log and private attachments from public packages, maps, indexes, model files and preferences. Never put secrets in the package catalog. |
 | Device recovery | Extend local file recovery to trusted family devices. Keep the last durable plan if authentication, validation or storage fails. Test recovery without the source device. |
-| Content packages | Require a signed manifest and supported schema before loading external content. Track IDs, region, language, license, review, size, dependencies and revocation. Download in verified chunks, stage changes, block unauthorized rollback and keep a known good copy until activation succeeds. |
 
 ### Family identity and events
 
