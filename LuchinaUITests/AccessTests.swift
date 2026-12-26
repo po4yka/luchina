@@ -451,15 +451,13 @@ final class InventoryFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if element.exists && element.isHittable {
+        if element.appears(timeout: 6) && element.becomesHittable(timeout: 1) {
             element.tap()
             return
         }
-        if !(element.appears(timeout: 6) && element.wait(for: \.isHittable, toEqual: true, timeout: 1)) {
-            for _ in 0 ..< 3 {
-                app.swipeUp()
-                if element.exists && element.isHittable { break }
-            }
+        for _ in 0 ..< 3 {
+            app.swipeUp()
+            if element.exists && element.isHittable { break }
         }
         XCTAssertTrue(element.exists, file: file, line: line)
         XCTAssertTrue(element.isHittable, file: file, line: line)
@@ -572,10 +570,13 @@ final class InventoryFlowTests: XCTestCase {
         _ = keyboard.appears(timeout: 3)
         for _ in 0 ..< 8 {
             // The field can stay visible for a moment while the keyboard moves over it.
-            if field.exists && field.isHittable && !field.wait(for: \.isHittable, toEqual: false, timeout: 1) { break }
+            if field.exists && field.isHittable {
+                Thread.sleep(forTimeInterval: 0.5)
+                if field.isHittable { break }
+            }
             start.press(forDuration: 0.1, thenDragTo: end, withVelocity: .slow, thenHoldForDuration: 0.3)
         }
-        XCTAssertTrue(field.wait(for: \.isHittable, toEqual: true, timeout: 4), id)
+        XCTAssertTrue(field.becomesHittable(timeout: 4), id)
         field.tap()
         field.typeText(value)
     }
@@ -625,7 +626,7 @@ final class InventoryFlowTests: XCTestCase {
         let light = app.switches["light.steady"].firstMatch
         XCTAssertTrue(light.appears())
         light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
-        XCTAssertTrue(light.wait(for: \.isHittable, toEqual: true, timeout: 4))
+        XCTAssertTrue(light.becomesHittable(timeout: 4))
         XCTAssertEqual(light.value as? String, "1")
         tap(app.tabBars.buttons["Supplies"])
         XCTAssertTrue(app.buttons["private.unlock"].appears())
@@ -712,5 +713,15 @@ final class InventoryFlowTests: XCTestCase {
 extension XCUIElement {
     // The wait methods take a second even if the condition is already true.
     func appears(timeout: TimeInterval = 8) -> Bool { exists || waitForExistence(timeout: timeout) }
+    // wait(for: \.isHittable) fails the test if it reads an element while the screen moves.
+    func becomesHittable(timeout: TimeInterval) -> Bool {
+        let end = Date(timeIntervalSinceNow: timeout)
+        repeat {
+            if exists && isHittable { return true }
+            Thread.sleep(forTimeInterval: 0.2)
+        } while Date() < end
+        return false
+    }
+
     func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
 }
