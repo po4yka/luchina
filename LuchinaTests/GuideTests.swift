@@ -2,6 +2,7 @@ import AVFoundation
 import Foundation
 @testable import Luchina
 import SwiftUI
+import Synchronization
 import Testing
 
 private let noWithdrawals = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
@@ -259,7 +260,7 @@ private func beatDates(from start: Date) -> [Date] {
 /// Runs only on request because it needs two minutes and an audio output:
 /// `TEST_RUNNER_MEASURE_RHYTHM=1 xcodebuild ... -only-testing:LuchinaTests test`
 @Test(.enabled(if: ProcessInfo.processInfo.environment["MEASURE_RHYTHM"] != nil))
-@MainActor func `the live rhythm keeps its rate for two minutes`() async throws {
+@SoundActor func `the live rhythm keeps its rate for two minutes`() async throws {
     let sound = RhythmSound()
     let recorder = ClickRecorder()
     let start = CACurrentMediaTime() + 0.5
@@ -322,29 +323,92 @@ private final class ClickRecorder: @unchecked Sendable {
     #expect(!session.hidden)
 }
 
-@Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() {
+/// Replaces the audio hardware.
+@SoundActor private final class RhythmSpeaker {
     var plays: [TimeInterval] = []
     var fails = false
     var silenced = 0
-    let rhythm = Rhythm(play: { _, start in
+    var sounding = false
+    nonisolated let gate = DispatchSemaphore(value: 0)
+    /// The main actor reads this while the audio queue is blocked.
+    nonisolated let slowStarts = Mutex(0)
+    nonisolated init() {}
+
+    func set(fails: Bool) { self.fails = fails }
+
+    func play(_: Double, start: TimeInterval) throws {
         if fails { throw CocoaError(.featureUnsupported) }
         plays.append(start)
-    }, silence: { silenced += 1 })
+        sounding = true
+    }
+
+    func playSlowly(_ rate: Double, start: TimeInterval) throws {
+        slowStarts.withLock { $0 += 1 }
+        gate.wait()
+        try play(rate, start: start)
+    }
+
+    func stop() {
+        silenced += 1
+        sounding = false
+    }
+}
+
+@MainActor private func wait(_ condition: () -> Bool) async throws {
+    for _ in 0 ..< 150 where !condition() { try await Task.sleep(for: .milliseconds(20)) }
+    #expect(condition())
+}
+
+@Test(.timeLimit(.minutes(1))) @MainActor func `a slow audio start never holds the visible beat`() async throws {
+    let speaker = RhythmSpeaker()
+    let rhythm = Rhythm(play: speaker.playSlowly, silence: speaker.stop)
+    rhythm.start(rate: 110)
+    #expect(rhythm.started != nil && !rhythm.isSilent)
+    try await wait { speaker.slowStarts.withLock { $0 } == 1 }
+    let begin = ContinuousClock.now
+    rhythm.stop()
+    rhythm.start(rate: 110)
+    rhythm.stop()
+    #expect(rhythm.started == nil && ContinuousClock.now - begin < .milliseconds(500))
+    // Only the first start reached the audio before its stop.
+    speaker.gate.signal()
+    for _ in 0 ..< 100 where await speaker.silenced < 2 { try await Task.sleep(for: .milliseconds(20)) }
+    #expect(await speaker.silenced == 2 && speaker.plays.count == 1 && !speaker.sounding)
+
+    rhythm.start(rate: 110)
+    try await wait { rhythm.isSilent }
+    #expect(rhythm.started != nil)
+    speaker.gate.signal()
+    try await wait { !rhythm.isSilent }
+    #expect(await speaker.sounding)
+    rhythm.stop()
+    #expect(await !speaker.sounding)
+}
+
+@Test @MainActor func `an audio interruption keeps the visible beat and the sound returns`() async throws {
+    let speaker = RhythmSpeaker()
+    let rhythm = Rhythm(play: speaker.play, silence: speaker.stop)
     rhythm.resumeSound()
-    #expect(plays.isEmpty)
+    #expect(await speaker.plays.isEmpty)
     rhythm.start(rate: 110)
     let started = rhythm.started
-    #expect(started != nil && rhythm.hasSound && UIApplication.shared.isIdleTimerDisabled)
+    #expect(await speaker.sounding)
+    #expect(started != nil && !rhythm.isSilent && UIApplication.shared.isIdleTimerDisabled)
     rhythm.loseSound()
-    #expect(!rhythm.hasSound && rhythm.started == started)
-    fails = true
+    #expect(rhythm.isSilent && rhythm.started == started)
     rhythm.resumeSound()
-    #expect(!rhythm.hasSound && rhythm.started == started)
-    fails = false
+    try await wait { !rhythm.isSilent }
+    await speaker.set(fails: true)
     rhythm.resumeSound()
-    #expect(rhythm.hasSound && rhythm.started == started)
+    try await wait { rhythm.isSilent }
+    #expect(rhythm.started == started)
+    await speaker.set(fails: false)
+    rhythm.resumeSound()
+    try await wait { !rhythm.isSilent }
+    #expect(rhythm.started == started)
     // The sound joins the first beat again, so it stays with the visible beat.
-    #expect(plays.count == 2 && plays[0] == plays[1])
+    #expect(await speaker.plays.count == 3 && Set(speaker.plays).count == 1)
     rhythm.stop()
-    #expect(rhythm.started == nil && silenced == 1 && !UIApplication.shared.isIdleTimerDisabled)
+    #expect(await speaker.silenced == 1)
+    #expect(rhythm.started == nil && !UIApplication.shared.isIdleTimerDisabled)
 }
