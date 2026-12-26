@@ -17,7 +17,7 @@ A phrase is in the list if it meets all these criteria:
 - It is one short sentence without a number, a name, a diagnosis or a dose. The speaker can point at an object, a package, a map or a telephone number.
 - It is correct for any speaker as far as the language permits. One phrase for a son and one for a daughter replace a phrase for both, because the combined form was not clear in some languages.
 
-A phrase is urgent if a wrong translation can delay help or cause harm. The mark is for each phrase and not for each topic. For example, "Where can I get water?" is not urgent, and "Is this water safe to drink?" is urgent.
+A phrase is urgent if a wrong translation can delay help or cause harm. The mark is for each phrase and not for each topic. For example, "Where can I get water?" is not urgent, and "Is this water safe to drink?" is urgent. "Yes" and "No" are urgent because they can answer a question about health or danger. The phrases for a pharmacy, a telephone and a call to a number are urgent because the speaker can need them to get help.
 
 ## Files
 
@@ -32,9 +32,9 @@ The meaning on the screen is the same phrase in the interface language. Xcode co
 
 ## Checks and approval
 
-A back translation is done for each language except English, which is the source. A model translated the mixed and numbered phrases into English without the source text and marked each doubt. The record names the vendor and the model and keeps each finding with its resolution. The model that made the translations and the model that checked them are the same, so this check is weak. A last correction in Italian, Kazakh and Kyrgyz uses the proposal of the check and has no second check. This is not a human review.
+A back translation is done for each language except English, which is the source. A model translated the mixed and numbered phrases into English without the source text and marked each doubt. The record names the vendor and the model and keeps each finding with its resolution. The model that made the translations and the model that checked them are the same, so this check is weak. A second review by the same model corrected phrases in French, Italian, Russian, Belarusian, Kazakh and Uzbek. The last wording for an injured person in Russian, Belarusian and Kazakh has no second check. This is not a human review.
 
-The app shows an urgent phrase only if the record has the decision of a person for this exact content. The content code covers the index and the language file. A change of one of them hides the urgent phrases again. The screen shows a warning with all other phrases until the same review is complete.
+The app shows an urgent phrase only if the record has the decision of a person for this exact content. The content code covers the index and the language file. A change of one of them hides the urgent phrases again. The screen shows a warning with all other phrases until the same review is complete. The warning also stays if no person has checked the interface language, because its phrases show the meaning. English is the source and does not need this check.
 
 1. Send `docs/phrasebook/<code>.md` to a person who has the language as a first language or uses it at the level of a professional.
 2. Put the corrections in the language file and increase `version` if the earlier version was released. Run `python3 scripts/verify-phrases.py`. It gives the new content code. Put it in `content`, then run the script again with `--write`.

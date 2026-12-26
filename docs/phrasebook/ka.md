@@ -1,6 +1,6 @@
 # Georgian phrases (ka)
 
-Version 1, content code `522de259198d5b0e`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `df51eb76ce8cf2aa`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | ადამიანი დაშავებულია. | |
 | hospital | Where is the nearest hospital? |  | სად არის უახლოესი საავადმყოფო? | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | ეს წამალი მჭირდება. | |
+| pharmacy | Where is the nearest pharmacy? |  | სად არის უახლოესი აფთიაქი? | |
 | police | Please call the police. |  | გთხოვთ, გამოიძახეთ პოლიცია. | |
 | fire | There is a fire here. |  | აქ ხანძარია. | |
 | in-danger | I am in danger. | The speaker is in danger now. | საფრთხეში ვარ. | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | სად შემიძლია საფრთხისგან თავის შეფარება? | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | ჩემი ვაჟი დაიკარგა. | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | ჩემი ქალიშვილი დაიკარგა. | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | გთხოვთ, დარეკოთ ამ ნომერზე. | |
+| phone | May I use your phone? | It can be a call for help. | შეიძლება თქვენი ტელეფონით ვისარგებლო? | |
+| yes | Yes | Also the answer to a question about health or danger. | დიახ | |
+| no | No | Also the answer to a question about health or danger. | არა | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | სად არის უახლოესი აფთიაქი? | |
 | water | Where can I get water? |  | სად შემიძლია წყალი ვიშოვო? | |
 | night | Where can I spend the night? | A place to sleep. | სად შემიძლია ღამის გათევა? | |
 | place | How do I get to this place? | The speaker points at a map or an address. | როგორ მივიდე ამ ადგილას? | |
 | map | Please show me on the map. |  | გთხოვთ, რუკაზე მაჩვენოთ. | |
 | station | Where is the railway station? |  | სად არის რკინიგზის სადგური? | |
 | family | I am looking for my family. |  | ჩემს ოჯახს ვეძებ. | |
-| call-number | Please call this number. | The speaker shows a telephone number. | გთხოვთ, დარეკოთ ამ ნომერზე. | |
-| phone | May I use your phone? |  | შეიძლება თქვენი ტელეფონით ვისარგებლო? | |
 | language | I do not speak your language. |  | თქვენს ენაზე არ ვლაპარაკობ. | |
 | understand | I do not understand. |  | არ მესმის. | |
 | write | Please write it down. | The speaker did not understand the answer. | გთხოვთ, ეს დამიწეროთ. | |
-| yes | Yes |  | დიახ | |
-| no | No |  | არა | |
 | thanks | Thank you. |  | გმადლობთ. | |

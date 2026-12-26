@@ -1,6 +1,6 @@
 # Azerbaijani phrases (az)
 
-Version 1, content code `33b145af62ef27bc`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `7688f5c7d3e17377`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | Bir nəfər yaralanıb. | |
 | hospital | Where is the nearest hospital? |  | Ən yaxın xəstəxana haradadır? | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | Mənə bu dərman lazımdır. | |
+| pharmacy | Where is the nearest pharmacy? |  | Ən yaxın aptek haradadır? | |
 | police | Please call the police. |  | Zəhmət olmasa, polis çağırın. | |
 | fire | There is a fire here. |  | Burada yanğın var. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Mən təhlükədəyəm. | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | Təhlükədən qorunmaq üçün hara sığına bilərəm? | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | Oğlum itib. | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Qızım itib. | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Zəhmət olmasa, bu nömrəyə zəng edin. | |
+| phone | May I use your phone? | It can be a call for help. | Telefonunuzdan istifadə edə bilərəm? | |
+| yes | Yes | Also the answer to a question about health or danger. | Bəli | |
+| no | No | Also the answer to a question about health or danger. | Xeyr | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | Ən yaxın aptek haradadır? | |
 | water | Where can I get water? |  | Haradan su tapa bilərəm? | |
 | night | Where can I spend the night? | A place to sleep. | Harada gecələyə bilərəm? | |
 | place | How do I get to this place? | The speaker points at a map or an address. | Bu yerə necə gedə bilərəm? | |
 | map | Please show me on the map. |  | Zəhmət olmasa, xəritədə göstərin. | |
 | station | Where is the railway station? |  | Dəmir yolu vağzalı haradadır? | |
 | family | I am looking for my family. |  | Ailəmi axtarıram. | |
-| call-number | Please call this number. | The speaker shows a telephone number. | Zəhmət olmasa, bu nömrəyə zəng edin. | |
-| phone | May I use your phone? |  | Telefonunuzdan istifadə edə bilərəm? | |
 | language | I do not speak your language. |  | Mən sizin dilinizi bilmirəm. | |
 | understand | I do not understand. |  | Başa düşmürəm. | |
 | write | Please write it down. | The speaker did not understand the answer. | Zəhmət olmasa, bunu yazın. | |
-| yes | Yes |  | Bəli | |
-| no | No |  | Xeyr | |
 | thanks | Thank you. |  | Təşəkkür edirəm. | |

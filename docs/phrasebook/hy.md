@@ -1,6 +1,6 @@
 # Armenian phrases (hy)
 
-Version 1, content code `79bd80a3175f6a2d`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `d1773ebd511aa0a8`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | Այստեղ վիրավոր կա։ | |
 | hospital | Where is the nearest hospital? |  | Որտե՞ղ է մոտակա հիվանդանոցը։ | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | Ինձ պետք է այս դեղը։ | |
+| pharmacy | Where is the nearest pharmacy? |  | Որտե՞ղ է մոտակա դեղատունը։ | |
 | police | Please call the police. |  | Խնդրում եմ, ոստիկանություն կանչեք։ | |
 | fire | There is a fire here. |  | Այստեղ հրդեհ է։ | |
 | in-danger | I am in danger. | The speaker is in danger now. | Ես վտանգի մեջ եմ։ | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | Որտե՞ղ կարող եմ պատսպարվել վտանգից։ | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | Իմ որդին կորել է։ | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Իմ դուստրը կորել է։ | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Խնդրում եմ, զանգահարեք այս համարով։ | |
+| phone | May I use your phone? | It can be a call for help. | Կարո՞ղ եմ օգտվել ձեր հեռախոսից։ | |
+| yes | Yes | Also the answer to a question about health or danger. | Այո | |
+| no | No | Also the answer to a question about health or danger. | Ոչ | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | Որտե՞ղ է մոտակա դեղատունը։ | |
 | water | Where can I get water? |  | Որտեղի՞ց կարող եմ ջուր վերցնել։ | |
 | night | Where can I spend the night? | A place to sleep. | Որտե՞ղ կարող եմ գիշերել։ | |
 | place | How do I get to this place? | The speaker points at a map or an address. | Ինչպե՞ս հասնեմ այս վայրը։ | |
 | map | Please show me on the map. |  | Խնդրում եմ, ցույց տվեք քարտեզի վրա։ | |
 | station | Where is the railway station? |  | Որտե՞ղ է երկաթուղային կայարանը։ | |
 | family | I am looking for my family. |  | Ես փնտրում եմ իմ ընտանիքը։ | |
-| call-number | Please call this number. | The speaker shows a telephone number. | Խնդրում եմ, զանգահարեք այս համարով։ | |
-| phone | May I use your phone? |  | Կարո՞ղ եմ օգտվել ձեր հեռախոսից։ | |
 | language | I do not speak your language. |  | Ես չեմ խոսում ձեր լեզվով։ | |
 | understand | I do not understand. |  | Ես չեմ հասկանում։ | |
 | write | Please write it down. | The speaker did not understand the answer. | Խնդրում եմ, գրեք դա։ | |
-| yes | Yes |  | Այո | |
-| no | No |  | Ոչ | |
 | thanks | Thank you. |  | Շնորհակալություն։ | |

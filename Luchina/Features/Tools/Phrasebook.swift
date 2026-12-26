@@ -105,6 +105,11 @@ struct Phrasebook {
         texts[language.rawValue]?[phrase.id] ?? texts["en"]?[phrase.id] ?? phrase.id
     }
 
+    /// A person checked the phrase and also its meaning on the screen. English is the source of all translations.
+    func isChecked(_ language: String, for interface: AppLanguage) -> Bool {
+        reviewed.contains(language) && (interface == .english || reviewed.contains(interface.rawValue))
+    }
+
     /// The usual language of the current country, if the phrasebook has it.
     func suggestion(for app: AppLocale) -> String? {
         guard app.region != AppLocale.worldwide,

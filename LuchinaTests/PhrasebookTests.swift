@@ -44,6 +44,18 @@ private func review(_ language: String, by: String = "human", reviewer: String =
     #expect(Phrasebook(files: changed, reviews: ["ka": try review("ka")]).reviewed.isEmpty)
 }
 
+@Test func `phrases that can delay help or cause harm are urgent`() {
+    let visible = Phrasebook(files: files, reviews: [:]).phrases.filter { !$0.urgent }.map(\.id)
+    #expect(visible == ["water", "night", "place", "map", "station", "family", "language", "understand", "write", "thanks"])
+}
+
+@Test func `an unchecked meaning keeps the warning`() throws {
+    let one = Phrasebook(files: files, reviews: ["ka": try review("ka")])
+    #expect(one.isChecked("ka", for: .english) && !one.isChecked("ka", for: .german) && !one.isChecked("fr", for: .english))
+    let both = Phrasebook(files: files, reviews: ["ka": try review("ka"), "de": try review("de")])
+    #expect(both.isChecked("ka", for: .german))
+}
+
 @Test func `an invalid language file is left out`() {
     var changed = files
     changed["ka"] = Data(#"{"format":1,"language":"ka","phrases":{"yes":"დიახ"}}"#.utf8)

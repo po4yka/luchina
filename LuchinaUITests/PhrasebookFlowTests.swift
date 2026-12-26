@@ -42,7 +42,7 @@ final class PhrasebookFlowTests: XCTestCase {
         select("Georgian")
         XCTAssertTrue(text("phrases.hidden").waitForExistence(timeout: 8))
         XCTAssertTrue(text("phrases.unchecked").exists)
-        XCTAssertFalse(app.buttons["phrase.ambulance"].exists)
+        XCTAssertFalse(app.buttons["phrase.ambulance"].exists || app.buttons["phrase.pharmacy"].exists)
         capture("list")
         tap(app.buttons["phrase.water"])
         XCTAssertEqual(text("phrase.text").label, "სად შემიძლია წყალი ვიშოვო?")
@@ -52,8 +52,8 @@ final class PhrasebookFlowTests: XCTestCase {
         capture("card")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         select("Armenian")
-        tap(app.buttons["phrase.pharmacy"])
-        XCTAssertTrue(text("phrase.text").label.contains("դեղատունը"))
+        tap(app.buttons["phrase.station"])
+        XCTAssertTrue(text("phrase.text").label.contains("կայարանը"))
         capture("armenian")
     }
 
@@ -61,7 +61,7 @@ final class PhrasebookFlowTests: XCTestCase {
         for (locale, language) in [("ru-UZ", "uz"), ("ka-DE", "de")] {
             openPhrasebook(locale, large: true, arguments: ["-phrasebookLanguage", language])
             capture("large-list-\(locale)")
-            tap(app.buttons["phrase.pharmacy"])
+            tap(app.buttons["phrase.station"])
             XCTAssertTrue(text("phrase.text").waitForExistence(timeout: 8))
             capture("large-card-\(locale)")
             app.terminate()

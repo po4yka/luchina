@@ -1,6 +1,6 @@
 # Spanish phrases (es)
 
-Version 1, content code `bc6a7a8137fc092d`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `e1f5e6ef7dfa0459`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | Hay una persona herida. | |
 | hospital | Where is the nearest hospital? |  | ¿Dónde está el hospital más cercano? | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | Necesito este medicamento. | |
+| pharmacy | Where is the nearest pharmacy? |  | ¿Dónde está la farmacia más cercana? | |
 | police | Please call the police. |  | Por favor, llame a la policía. | |
 | fire | There is a fire here. |  | Hay un incendio aquí. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Estoy en peligro. | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | ¿Dónde puedo refugiarme del peligro? | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | Mi hijo ha desaparecido. | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Mi hija ha desaparecido. | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Por favor, llame a este número. | |
+| phone | May I use your phone? | It can be a call for help. | ¿Puedo usar su teléfono? | |
+| yes | Yes | Also the answer to a question about health or danger. | Sí | |
+| no | No | Also the answer to a question about health or danger. | No | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | ¿Dónde está la farmacia más cercana? | |
 | water | Where can I get water? |  | ¿Dónde puedo conseguir agua? | |
 | night | Where can I spend the night? | A place to sleep. | ¿Dónde puedo pasar la noche? | |
 | place | How do I get to this place? | The speaker points at a map or an address. | ¿Cómo llego a este lugar? | |
 | map | Please show me on the map. |  | Por favor, indíquemelo en el mapa. | |
 | station | Where is the railway station? |  | ¿Dónde está la estación de tren? | |
 | family | I am looking for my family. |  | Busco a mi familia. | |
-| call-number | Please call this number. | The speaker shows a telephone number. | Por favor, llame a este número. | |
-| phone | May I use your phone? |  | ¿Puedo usar su teléfono? | |
 | language | I do not speak your language. |  | No hablo su idioma. | |
 | understand | I do not understand. |  | No entiendo. | |
 | write | Please write it down. | The speaker did not understand the answer. | Por favor, escríbalo. | |
-| yes | Yes |  | Sí | |
-| no | No |  | No | |
 | thanks | Thank you. |  | Gracias. | |

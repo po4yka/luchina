@@ -1,6 +1,6 @@
 # Hungarian phrases (hu)
 
-Version 1, content code `95df8a20b94e95fb`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `0442c7a47c28aad8`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | Egy ember megsérült. | |
 | hospital | Where is the nearest hospital? |  | Hol van a legközelebbi kórház? | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | Erre a gyógyszerre van szükségem. | |
+| pharmacy | Where is the nearest pharmacy? |  | Hol van a legközelebbi gyógyszertár? | |
 | police | Please call the police. |  | Kérem, hívja a rendőrséget! | |
 | fire | There is a fire here. |  | Itt tűz van. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Veszélyben vagyok. | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | Hol kereshetek menedéket a veszély elől? | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | Eltűnt a fiam. | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Eltűnt a lányom. | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Kérem, hívja fel ezt a számot! | |
+| phone | May I use your phone? | It can be a call for help. | Használhatom a telefonját? | |
+| yes | Yes | Also the answer to a question about health or danger. | Igen | |
+| no | No | Also the answer to a question about health or danger. | Nem | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | Hol van a legközelebbi gyógyszertár? | |
 | water | Where can I get water? |  | Hol kaphatok vizet? | |
 | night | Where can I spend the night? | A place to sleep. | Hol tölthetem az éjszakát? | |
 | place | How do I get to this place? | The speaker points at a map or an address. | Hogyan jutok el erre a helyre? | |
 | map | Please show me on the map. |  | Kérem, mutassa meg a térképen! | |
 | station | Where is the railway station? |  | Hol van a vasútállomás? | |
 | family | I am looking for my family. |  | A családomat keresem. | |
-| call-number | Please call this number. | The speaker shows a telephone number. | Kérem, hívja fel ezt a számot! | |
-| phone | May I use your phone? |  | Használhatom a telefonját? | |
 | language | I do not speak your language. |  | Nem beszélem az önök nyelvét. | |
 | understand | I do not understand. |  | Nem értem. | |
 | write | Please write it down. | The speaker did not understand the answer. | Kérem, írja le! | |
-| yes | Yes |  | Igen | |
-| no | No |  | Nem | |
 | thanks | Thank you. |  | Köszönöm. | |

@@ -93,7 +93,7 @@ struct PhrasebookView: View {
                               systemImage: "eye.slash")
                             .accessibilityIdentifier("phrases.hidden")
                     }
-                    if !book.reviewed.contains(language) { UncheckedNote() }
+                    if !book.isChecked(language, for: app.language) { UncheckedNote() }
                 }
             }
             if let language {
@@ -104,7 +104,7 @@ struct PhrasebookView: View {
                             ForEach(phrases) { phrase in
                                 NavigationLink {
                                     PhraseCard(text: book.text(phrase, in: language) ?? "", meaning: book.meaning(phrase, for: app.language),
-                                               language: language, isReviewed: book.reviewed.contains(language))
+                                               language: language, isChecked: book.isChecked(language, for: app.language))
                                 } label: {
                                     Text(book.meaning(phrase, for: app.language)).frame(minHeight: 44)
                                 }.accessibilityIdentifier("phrase.\(phrase.id)")
@@ -157,7 +157,7 @@ struct PhraseCard: View {
     let text: String
     let meaning: String
     let language: String
-    let isReviewed: Bool
+    let isChecked: Bool
 
     static func direction(of language: String) -> LayoutDirection {
         Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
@@ -199,7 +199,7 @@ struct PhraseCard: View {
             }
             Section(app.text("Meaning", table: "Phrasebook")) {
                 Text(meaning)
-                if !isReviewed { UncheckedNote() }
+                if !isChecked { UncheckedNote() }
             }
         }
         .navigationBarTitleDisplayMode(.inline)

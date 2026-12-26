@@ -1,6 +1,6 @@
 # Portuguese (Portugal) phrases (pt)
 
-Version 1, content code `a7260f61c4567138`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `973ea343e6a0a4a1`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -15,6 +15,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | injured | A person is injured. | The person is here. The cause is not known. | Há uma pessoa ferida. | |
 | hospital | Where is the nearest hospital? |  | Onde fica o hospital mais próximo? | |
 | medicine | I need this medicine. | The speaker shows a package or a name. | Preciso deste medicamento. | |
+| pharmacy | Where is the nearest pharmacy? |  | Onde fica a farmácia mais próxima? | |
 | police | Please call the police. |  | Por favor, chame a polícia. | |
 | fire | There is a fire here. |  | Há um incêndio aqui. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Estou em perigo. | |
@@ -26,23 +27,22 @@ Return the table with the content code, the date, and one line about you, for ex
 | shelter | Where can I take shelter from danger? | Protection from an attack, a storm or another danger. Not a home for people without housing. | Onde me posso abrigar do perigo? | |
 | son | My son is missing. | The speaker cannot find a child. It must not mean that the child died. | O meu filho desapareceu. | |
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | A minha filha desapareceu. | |
+| call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Por favor, ligue para este número. | |
+| phone | May I use your phone? | It can be a call for help. | Posso usar o seu telefone? | |
+| yes | Yes | Also the answer to a question about health or danger. | Sim | |
+| no | No | Also the answer to a question about health or danger. | Não | |
 
 ## Other phrases
 
 | ID | Meaning | When | Phrase | OK or a better text |
 | --- | --- | --- | --- | --- |
-| pharmacy | Where is the nearest pharmacy? |  | Onde fica a farmácia mais próxima? | |
 | water | Where can I get water? |  | Onde posso arranjar água? | |
 | night | Where can I spend the night? | A place to sleep. | Onde posso passar a noite? | |
 | place | How do I get to this place? | The speaker points at a map or an address. | Como chego a este lugar? | |
 | map | Please show me on the map. |  | Por favor, mostre-me no mapa. | |
 | station | Where is the railway station? |  | Onde fica a estação de comboios? | |
 | family | I am looking for my family. |  | Procuro a minha família. | |
-| call-number | Please call this number. | The speaker shows a telephone number. | Por favor, ligue para este número. | |
-| phone | May I use your phone? |  | Posso usar o seu telefone? | |
 | language | I do not speak your language. |  | Não falo a sua língua. | |
 | understand | I do not understand. |  | Não compreendo. | |
 | write | Please write it down. | The speaker did not understand the answer. | Por favor, escreva isso. | |
-| yes | Yes |  | Sim | |
-| no | No |  | Não | |
 | thanks | Thank you. |  | Obrigado. | |

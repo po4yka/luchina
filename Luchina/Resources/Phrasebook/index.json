@@ -32,7 +32,7 @@
     {
       "id": "pharmacy",
       "topic": "medical",
-      "urgent": false
+      "urgent": true
     },
     {
       "id": "police",
@@ -131,13 +131,14 @@
     {
       "id": "call-number",
       "topic": "family",
-      "urgent": false,
-      "context": "The speaker shows a telephone number."
+      "urgent": true,
+      "context": "The speaker shows a telephone number. It can be a call for help."
     },
     {
       "id": "phone",
       "topic": "family",
-      "urgent": false
+      "urgent": true,
+      "context": "It can be a call for help."
     },
     {
       "id": "language",
@@ -158,12 +159,14 @@
     {
       "id": "yes",
       "topic": "communication",
-      "urgent": false
+      "urgent": true,
+      "context": "Also the answer to a question about health or danger."
     },
     {
       "id": "no",
       "topic": "communication",
-      "urgent": false
+      "urgent": true,
+      "context": "Also the answer to a question about health or danger."
     },
     {
       "id": "thanks",
