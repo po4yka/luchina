@@ -86,7 +86,7 @@ struct MembersView: View {
                 } header: {
                     Text(app.text("iPhones", table: "Family"))
                 } footer: {
-                    Text(app.text("This list identifies iPhones in the plan. It does not connect them.", table: "Family"))
+                    Text(app.text("This list identifies iPhones in the plan. Family → Trusted iPhones connects them.", table: "Family"))
                 }
             }
             .navigationTitle(app.text("Members, pets and groups", table: "Family"))
@@ -161,7 +161,7 @@ private struct MemberEditor: View {
                 Toggle(app.text("Agrees to share location", table: "Family"), isOn: $draft.sharesLocation)
                     .accessibilityIdentifier("member.location")
             } footer: {
-                Text(app.text("Off by default. This records a choice for a later version. The app does not read or share a location.", table: "Family"))
+                Text(app.text("Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.", table: "Family"))
             }
         }
     }
@@ -280,10 +280,16 @@ private struct DeviceEditor: View {
             }
         }) {
             EntryField(title: app.text("Name", table: "Family"), prompt: app.text("Optional"), text: $draft.name)
-            Picker(app.text("Owner"), selection: $draft.owner) {
-                Text(app.text("Not set")).tag(UUID?.none)
-                ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
-            }.pickerStyle(.navigationLink).accessibilityIdentifier("device.owner")
+            Section {
+                Picker(app.text("Owner"), selection: $draft.owner) {
+                    Text(app.text("Not set")).tag(UUID?.none)
+                    ForEach(plan.members) { Text(plan.name(of: $0.id, app)).tag(UUID?.some($0.id)) }
+                }.pickerStyle(.navigationLink).accessibilityIdentifier("device.owner")
+            } footer: {
+                if draft.id == plan.thisDevice, plan.exchange != nil {
+                    Text(app.text("Another owner starts without trusted iPhones. The app deletes the messages and unsent data of the earlier owner.", table: "Exchange"))
+                }
+            }
         }
     }
 }

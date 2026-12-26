@@ -186,6 +186,8 @@ final class FamilyFlowTests: XCTestCase {
                 capture("\(locale)-\(id)")
                 back()
             }
+            // The list is now at its end, and the search for an element only goes down.
+            app.swipeDown(velocity: .fast)
             tap(app.buttons["family.members"])
             tap(app.buttons["member.row"].firstMatch)
             XCTAssertTrue(app.buttons["public.urgent"].firstMatch.appears(timeout: 8))

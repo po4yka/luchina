@@ -83,6 +83,8 @@ struct NowView: View {
     @Binding var tab: SectionTab
     @Binding var mode: Mode
     @State private var status: StatusKind?
+    @State private var saved: UUID?
+    @State private var sending: CheckIn?
     @State private var battery = UIDevice.current.batteryLevel
 
     var body: some View {
@@ -100,11 +102,16 @@ struct NowView: View {
                         DetailLabel(title: current ? latest.kind.title(app) : app.text("Last report — \(latest.kind.title(app))", table: "Family"),
                                     detail: latest.textDetails(app, at: tick.date), symbol: "clock")
                     }
+                    ForEach(plan.exchange?.deliveries(of: latest.id) ?? []) { item in
+                        DeliveryLabel(item: item, prefix: plan.exchange?.peer(item.peer)?.person ?? "")
+                    }
+                    Button(app.text("Send the status", table: "Exchange"), systemImage: "paperplane") { sending = latest }
+                        .accessibilityIdentifier("now.send")
                 }
             } header: {
                 Text(app.text("My status"))
             } footer: {
-                Text(session.error.map(app.text) ?? app.text("Only this iPhone shows your status. You can send an SMS from Family."))
+                Text(session.error.map(app.text) ?? app.text("A status stays on this iPhone until you send it to a trusted iPhone or by SMS.", table: "Exchange"))
             }
 
             if mode == .blackout, let plan = session.household, plan.medicines.contains(where: \.hasStock) {
@@ -171,7 +178,13 @@ struct NowView: View {
             battery = UIDevice.current.batteryLevel
         }
         .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
-        .sheet(item: $status) { CheckInEditor(kind: $0) }
+        .sheet(item: $status, onDismiss: {
+            // With a trusted iPhone, the next step after saving is to select the recipient.
+            defer { saved = nil }
+            guard let plan = session.household, plan.exchange?.active.isEmpty == false else { return }
+            sending = plan.history.first { $0.id == saved }
+        }) { kind in CheckInEditor(kind: kind) { saved = $0 } }
+        .sheet(item: $sending) { SendReportView(id: $0.id) }
     }
 
     private var modePicker: some View {

@@ -10,7 +10,7 @@ Search by localized name or exact two-letter code. Swipe a country to save it fo
 
 | Setting | Behavior |
 | --- | --- |
-| Interface language | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian or Georgian for controls, status labels and the SMS draft. User text stays as entered. |
+| Interface language | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian or Georgian for controls, status labels and the SMS draft. The user can select another language for one SMS. The first choice is the language of the member. User text stays as entered. |
 | Current country | Emergency contacts and guide, proposed currency for new cash and the first manual probe host. |
 | Home country | A separate saved preference. It never overrides current emergency contacts. |
 | Guide language | Use English or Russian. Automatic follows these two interfaces and uses English for the other seven. Applies to guide titles, steps, search terms and the requested speech voice. |

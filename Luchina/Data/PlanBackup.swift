@@ -5,13 +5,15 @@ struct PlanBackup {
     private static let header = Data("Luchina.backup.1\n".utf8)
     static let limit = 16 * 1024 * 1024
     // Combined AES-GCM stores the 12-byte nonce and the 16-byte tag with the ciphertext.
-    static func fits(_ snapshot: Data) -> Bool { snapshot.count <= limit - header.count - 28 }
+    static func fits(_ snapshot: Data, reserve: Int = 0) -> Bool { snapshot.count <= limit - header.count - 28 - reserve }
 
     let file: Data
     let recoveryCode: String
 
     init(_ plan: Household) throws {
         guard plan.valid else { throw VaultError.corrupted }
+        var plan = plan
+        plan.exchange = nil
         let key = SymmetricKey(size: .bits256)
         let snapshot = try JSONEncoder().encode(PlanSnapshot(plan: plan))
         guard let payload = try AES.GCM.seal(snapshot, using: key, authenticating: Self.header).combined,

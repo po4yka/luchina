@@ -1,6 +1,8 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. No other library from this page is in the app. Add each one with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. Astronomy Engine is in the app since that date. Version 0.6 adds snow and ur. No other library from this page is in the app. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
+
+After a change of the Rust libraries, run `./scripts/collect-licenses.py`. It writes the license texts of all linked libraries to `Luchina/Resources/Licenses.txt`. The app shows them in Settings.
 
 ## Selected libraries
 
@@ -13,8 +15,8 @@ This page selects libraries for the [roadmap](ROADMAP.md). The versions and lice
 | Books in EPUB format | [Readium](https://github.com/readium/swift-toolkit) 3.11.1 | BSD-3-Clause | LUC-073 | Add it only if the catalog contains EPUB books. |
 | Search in guides and places | [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 | MIT | LUC-068, 075 | Runs in the Rust core. See the [language gaps](#language-gaps). |
 | Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
-| Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
-| Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | Restores the data when the camera misses some frames. |
+| Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | In the app since 0.6. Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
+| Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | In the app since 0.6. Restores the data when the camera misses some frames. The core checks the number of frames in a code before the library reads it, because the library reserves memory for that number. |
 | Sun, moon and planets | [Astronomy Engine](https://github.com/cosinekitty/astronomy) 2.1.19 | MIT | LUC-050, 055 | In the app. One C file in [Core/vendor/astronomy](../Core/vendor/astronomy). The last release was in 2023. See [Sky data](#sky-data). |
 | Page for a phone without the app | [FlyingFox](https://github.com/swhitty/FlyingFox) 0.29.0 | MIT | LUC-080 | Serves a local web page over Wi-Fi. |
 
@@ -35,7 +37,7 @@ Use the system before a library for this work.
 | --- | --- |
 | Light, sound, compass and pressure | AVFoundation, Core Location and Core Motion |
 | Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
-| Short messages nearby | Core Bluetooth. Keep the exchange in the foreground. |
+| Short messages nearby | Core Bluetooth and the Network framework over local Wi-Fi. Keep the exchange in the foreground. |
 | Large files nearby | Wi-Fi Aware on iPhone 12 and later. Use the Network framework over local Wi-Fi on other phones. |
 | Messages for an absent device | Sign with Ed25519 and encrypt for each device with HPKE (RFC 9180). CryptoKit provides both. |
 | Translation | Translation framework |
@@ -84,4 +86,4 @@ The project uses GPL-3.0-or-later with an [additional permission for App Store d
 
 A separate test project compiled Tantivy, snow, ur, zim and Astronomy Engine for iPhone and the ARM64 simulator. On a Mac, it found a Russian sentence by other word forms, completed an encrypted exchange and restored 3,000 bytes after the loss of every second QR frame.
 
-These checks do not cover a physical iPhone, app size, memory use, a build with all libraries together or Kiwix search in Russian and Georgian. Do each check before the related feature is accepted.
+These checks do not cover a physical iPhone, the app size with the other libraries, memory use, a build with all libraries together or Kiwix search in Russian and Georgian. Do each check before the related feature is accepted.

@@ -106,13 +106,21 @@ private struct MainTabs: View {
     @AppStorage(InventoryReminders.preference) private var reminders = false
     @State private var showSettings = false
     @Environment(\.scenePhase) private var phase
-    @State private var session = Session()
+    @State private var session: Session
+    @State private var nearby: Nearby
     @State private var tab = SectionTab.now
     @State private var mode = Mode.normal
     @State private var generation = 0
     @State private var network = NetworkCheck()
     @State private var interrupted: OpenGuide?
     @State private var resumed: OpenGuide?
+
+    init(save: @escaping (AppLocale) -> Void) {
+        self.save = save
+        let session = Session()
+        _session = State(initialValue: session)
+        _nearby = State(initialValue: Nearby(session: session))
+    }
 
     var body: some View {
         TabView(selection: $tab) {
@@ -164,7 +172,8 @@ private struct MainTabs: View {
             SettingsView(draft: app, firstRun: false, save: save)
         }
         // A tool can lock the plan without `lock()`.
-        .onChange(of: session.household == nil) { _, locked in if locked { removeSharedFiles() } }
+        .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles() } }
+        .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop() } }
         .sheet(item: $resumed) { place in
             NavigationStack {
                 GuideView(place: place)
@@ -182,6 +191,7 @@ private struct MainTabs: View {
         }
         .environment(session)
         .environment(network)
+        .environment(nearby)
         .overlay { if phase != .active { PrivacyCover() } }
         .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
@@ -222,6 +232,7 @@ private struct MainTabs: View {
         // Settings contains no private data and keeps its unsaved choice. No private panel can be above it.
         if !showSettings { closePaperPanels() }
         removeSharedFiles()
+        nearby.stop()
         session.lock()
         generation += 1
         tab = .now

@@ -135,6 +135,8 @@ struct Household: Codable, Equatable {
     var restoredDate: Date?
     var revision = PlanRevision()
     var confirmations: [PlanConfirmation] = []
+    /// Keys, trusted iPhones and messages. No value before the first use.
+    var exchange: Exchange?
 
     init() {
         let member = Member()

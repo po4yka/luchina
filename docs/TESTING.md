@@ -35,6 +35,9 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Regional tests](../LuchinaTests/RegionalTests.swift) | 360 country and language pairs, guide overrides, travel preferences, invalid resources, numeric and phone input, calendar dates, multiple balances and encrypted 0.1 migration |
 | [Inventory tests](../LuchinaTests/InventoryTests.swift) | Legacy precision, rate review, linked quantities, local digits, reminder dates, file recovery and rollback after a rejected save |
 | [Family tests](../LuchinaTests/FamilyTests.swift) | Migration from each earlier version, failed writes, unknown versions, size limit, IDs, clock changes in several zones, missed contacts, age of reports, confirmations and PDF content |
+| [Exchange rules](../Core/src/exchange.rs) | Property tests with random loss, copies and order of events, receipts in any order, plan versions, and random bytes. The files `link.rs` and `codes.rs` test the encrypted connection and missed frames. |
+| [Exchange tests](../LuchinaTests/ExchangeTests.swift) | Invitations, removal, delivery states, repeated and late events, damaged data, conflicts, a backup without keys, an exchange in 20-byte radio pieces with a broken connection, and an exchange over the local network |
+| [Exchange UI tests](../LuchinaUITests/ExchangeFlowTests.swift) | A status from Now to a selected iPhone, a message, removal, invitation and codes, and large text |
 | [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, the content code, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
 | [Package tests](../LuchinaTests/PackageTests.swift) | Unsafe manifests, signatures, memory use for a file of 1 GB, installation, damaged, wrong and older packages, free space, pause, a changed file, recovery at each step and offline withdrawal. A local HTTP server supplies the files. |
 | [Package UI tests](../LuchinaUITests/PackageFlowTests.swift) | The closed state in three languages, a background download that continues after the app ends, pause, a damaged file, missing space and an unavailable list |
@@ -100,6 +103,34 @@ For the date regression, use 8 January as the printed date. Check the list befor
 4. Confirm the plan, then change a meeting point. The confirmation must show the old version.
 5. Remove values from the PDF selection and compare the preview. Print the A4 plan and the wallet card at actual size. Measure a card. Ask a relative without the app to find the next contact, the meeting point and the next step.
 6. Repeat with English, Russian and Georgian at large text sizes. Check the locked and empty states.
+
+## Family exchange checks for 0.6
+
+### Two simulators
+
+Two simulators on one Mac use the local network of the Mac. A simulator has no Bluetooth and no camera. The debug launch argument `-simulateCodes` replaces the camera with a file.
+
+1. Install a debug build on two simulators. Launch both with `-isolatedInventoryTests -simulateCodes /tmp/luchina-codes.txt`.
+2. On the first simulator, enter a name for yourself, add a second member and open Family → Trusted iPhones → Invite a member. On the second, tap Scan a code → Simulate the camera → Trust this iPhone. On the first, tap Scan the answer → Simulate the camera → Trust this iPhone.
+3. Save Safe in Now on the first simulator and send it to the second person. Tap Connect nearby on both. The state must be Received only after the second simulator shows the report.
+4. Stop the exchange on the second simulator. Send a message. The state must not be Received. Start the exchange again and check that the message arrives once.
+
+### Two physical iPhones
+
+**No person has done these steps yet.** The automated tests check the Bluetooth framing without a radio. Use two iPhones with iOS 27.3 and synthetic data.
+
+1. Install the same build on both iPhones and set a passcode. Turn on airplane mode on both, then turn on Bluetooth only. Keep Wi-Fi off.
+2. Add each other with the camera as in the simulator steps. Refuse the camera first and check the explanation. Then allow it in the iPhone settings.
+3. On iPhone A, send Safe from Now. Tap Connect nearby on both. Allow Bluetooth. Check that iOS asks only at this time. Record the time until Received. Compare the report on iPhone B.
+4. Send the plan with 20 contacts and a message of 1000 characters. During the transfer, take iPhone B to another room until the connection ends. Come back. Each event must arrive once, and no state may be Received before iPhone B has the data.
+5. Turn Bluetooth off on iPhone B and send a message from iPhone A. After 45 seconds the state must be Failed. Turn Bluetooth on. The message must arrive without a second send.
+6. Lock iPhone A during a transfer. The exchange must stop and the lock screen must show no private data. Unlock, open the plan and connect again.
+7. Turn Bluetooth off and Wi-Fi on without a router. Repeat step 3 and allow the local network.
+8. Refuse Bluetooth and the local network. Check the explanation. Transfer a status and the plan with Show codes. Move the camera away during the series and continue. Then scan the code of the other iPhone and check Received.
+9. Leave both iPhones locked and apart for one day after a change of each plan. Then connect them. Both must show the conflict, and no part of a plan may change before the decision.
+10. Remove iPhone B on iPhone A. Send from both. Nothing may arrive. Repeat step 3 with a third iPhone nearby that runs Luchina without trust.
+
+Record the iPhone models, times and battery use. Check VoiceOver on the code, state and conflict screens.
 
 ## Tool checks
 

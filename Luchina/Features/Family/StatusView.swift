@@ -111,6 +111,7 @@ struct ReportView: View {
     @Environment(Session.self) private var session
     let id: UUID
     @State private var failed = false
+    @State private var sending = false
 
     var body: some View {
         if let plan = session.household, let report = plan.history.first(where: { $0.id == id }) {
@@ -128,6 +129,21 @@ struct ReportView: View {
                     LabeledContent(app.text("Received", table: "Family"),
                                    value: report.received.map(app.timestamp) ?? app.text("Not recorded", table: "Family"))
                     LabeledContent(app.text("Source", table: "Family"), value: report.source.title(app))
+                    if let peer = report.device.flatMap({ plan.exchange?.peer($0) }) {
+                        LabeledContent(app.text("Sent by the iPhone of", table: "Exchange"), value: peer.person)
+                    }
+                    if let location = report.location {
+                        LabeledContent(app.text("Location", table: "Exchange"), value: location.text + " ±" + String(Int(location.accuracy)) + " " + app.text("m", table: "Exchange"))
+                    }
+                }
+                Section {
+                    ForEach(plan.exchange?.deliveries(of: id) ?? []) { item in
+                        DeliveryLabel(item: item, prefix: plan.exchange?.peer(item.peer)?.person ?? "")
+                    }
+                    if report.source != .exchange {
+                        Button(app.text("Send the status", table: "Exchange"), systemImage: "paperplane") { sending = true }
+                            .accessibilityIdentifier("report.send")
+                    }
                 }
                 Section {
                     ForEach(report.acknowledgements, id: \.member) { item in
@@ -149,9 +165,10 @@ struct ReportView: View {
                 } header: {
                     Text(app.text("Acknowledgement", table: "Family"))
                 } footer: {
-                    Text(app.text("Record it only after the person confirms that they know this report. The app does not send or receive anything.", table: "Family"))
+                    Text(app.text("Record it only after the person confirms that they know this report. A receipt from a trusted iPhone is not an acknowledgement.", table: "Family"))
                 }
             }
+            .sheet(isPresented: $sending) { SendReportView(id: id) }
             .navigationTitle(app.text("Report", table: "Family"))
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .navigationBarTitleDisplayMode(.inline)
@@ -222,15 +239,23 @@ struct CheckInEditor: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let kind: StatusKind
+    var onSave: (UUID) -> Void = { _ in }
     @State private var place = ""
+    @State private var location: GeoPoint?
     @State private var owner: UUID?
 
     var body: some View {
         Editor(title: app.text("My status"), valid: kind != .moving || !place.trimmed.isEmpty, save: {
-            session.update { plan in
+            var report: UUID?
+            let saved = session.update { plan in
                 if plan.me == nil, let owner { plan.setOwner(owner) }
-                plan.history.append(CheckIn(kind: kind, place: place, created: .now, member: plan.me, author: plan.me, device: plan.thisDevice))
+                var entry = CheckIn(kind: kind, place: place, created: .now, member: plan.me, author: plan.me, device: plan.thisDevice)
+                entry.location = location
+                plan.history.append(entry)
+                report = entry.id
             }
+            if saved, let report { onSave(report) }
+            return saved
         }) {
             if kind == .help { EmergencyCall() }
             Section {
@@ -246,7 +271,10 @@ struct CheckInEditor: View {
                     }
                 }
             } footer: {
-                Text(app.text("This entry stays on this iPhone. It does not notify anyone. You can send an SMS from Family."))
+                Text(app.text("Saving does not notify anyone. After that, you can send the status to a trusted iPhone or prepare an SMS.", table: "Exchange"))
+            }
+            if let plan = session.household, plan.members.first(where: { $0.id == plan.me })?.sharesLocation == true {
+                LocationField(location: $location)
             }
             if let points = session.household?.points, !points.isEmpty {
                 Section(app.text("Meeting points")) {

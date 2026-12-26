@@ -13,7 +13,7 @@ struct Member: Identifiable, Codable, Equatable {
     var duties = ""
     /// Only these members count for household supplies.
     var sharesSupplies = true
-    /// A choice for the exchange in 0.6. Nothing reads a location now.
+    /// Lets the user of this iPhone add a location to their own status. It never leaves this iPhone and is not part of the agreement.
     var sharesLocation = false
 }
 
@@ -40,7 +40,7 @@ struct TrustedContact: Identifiable, Codable, Equatable {
     var valid: Bool { !name.trimmed.isEmpty || !phone.trimmed.isEmpty }
 }
 
-/// One installation. The ID contains no key and proves nothing until 0.6 adds device trust.
+/// One installation. The ID alone proves nothing. `Exchange` binds it to keys.
 struct Device: Identifiable, Codable, Equatable {
     var id = UUID()
     var name = ""
@@ -55,6 +55,8 @@ struct PlanRevision: Codable, Equatable {
     var id = UUID()
     var number = 1
     var date: Date?
+    /// The versions that this one replaced, newest first. The number is not unique across iPhones.
+    var ancestors: [UUID]?
 }
 
 struct PlanConfirmation: Identifiable, Codable, Equatable {
@@ -88,6 +90,7 @@ extension Household {
             let name = pets[index].name.trimmed
             return name.isEmpty ? app.text("Pet \(index + 1)", table: "Family") : name
         }
+        if let id, let peer = exchange?.peers.first(where: { $0.member == id }) { return peer.person }
         return id == nil ? app.text("Not set") : app.text("Former member", table: "Family")
     }
 
@@ -150,6 +153,8 @@ extension Household {
     func restored(over current: Household, at date: Date = .now) -> Household {
         var plan = self
         plan.restoredDate = date
+        // The new device ID gets new keys and counters. Trust starts again in person.
+        plan.exchange = nil
         var device = Device()
         var known: Set<UUID> = [current.thisDevice]
         while let earlier = current.devices.first(where: { !known.contains($0.id) && $0.successor.map(known.contains) == true }) {
@@ -177,30 +182,10 @@ extension Household {
 
     // MARK: Plan agreement
 
-    private func sameAgreement(as other: Household) -> Bool {
-        // A repeated save of the same point changes only its date.
-        func undated(_ points: [MeetingPoint]) -> [MeetingPoint] {
-            points.map { point in var point = point; point.updated = .distantPast; return point }
-        }
-        // Each iPhone sets these dates locally. They are not part of the agreement.
-        func undated(_ windows: [ContactWindow]) -> [ContactWindow] {
-            windows.map { window in
-                var window = window
-                window.agreed = .distantPast
-                window.joined = [:]
-                window.missed = [:]
-                return window
-            }
-        }
-        return city == other.city && members == other.members && pets == other.pets && groups == other.groups &&
-            contacts == other.contacts && undated(points) == undated(other.points) && undated(windows) == undated(other.windows) &&
-            windowNote == other.windowNote && rules == other.rules
-    }
-
     /// Restored plans have their own revision and keep it.
     mutating func updateRevision(from old: Household, at date: Date = .now) {
-        guard revision == old.revision, !sameAgreement(as: old) else { return }
-        revision = PlanRevision(number: old.revision.number + 1, date: date)
+        guard revision == old.revision, !Agreement(self).matches(Agreement(old)) else { return }
+        revision = PlanRevision(number: min(PlanRevision.last, old.revision.number + 1), date: date, ancestors: PlanRevision.ancestors(of: [old.revision.line]))
     }
 
     mutating func confirm(_ member: UUID, source: ReportSource, at date: Date = .now) {

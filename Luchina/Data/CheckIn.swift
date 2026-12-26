@@ -35,7 +35,7 @@ enum StatusKind: String, Codable, CaseIterable {
 }
 
 enum ReportSource: String, Codable, CaseIterable {
-    case device, call, message, inPerson, other, earlier
+    case device, call, message, inPerson, other, earlier, exchange
 
     static let external: [Self] = [.call, .message, .inPerson, .other]
 
@@ -47,6 +47,7 @@ enum ReportSource: String, Codable, CaseIterable {
         case .inPerson: app.text("In person", table: "Family")
         case .other: app.text("Another source", table: "Family")
         case .earlier: app.text("Saved by an earlier version", table: "Family")
+        case .exchange: app.text("Trusted iPhone", table: "Exchange")
         }
     }
 }
@@ -71,6 +72,9 @@ struct CheckIn: Identifiable, Codable, Equatable {
     var source = ReportSource.device
     /// When a report from another person reached this iPhone.
     var received: Date?
+    var location: GeoPoint?
+    /// The position among the reports of the sending iPhone, only for its user's own status. It does not depend on a clock.
+    var order: UInt64?
     private(set) var acknowledgements: [Acknowledgement] = []
 
     init(kind: StatusKind, place: String, created: Date, member: UUID? = nil, author: UUID? = nil,
@@ -93,9 +97,15 @@ struct CheckIn: Identifiable, Codable, Equatable {
         acknowledgements.append(Acknowledgement(member: member, date: date))
     }
 
+    mutating func replaceMember(_ old: UUID, with new: UUID) {
+        if member == old { member = new }
+        if author == old { author = new }
+        acknowledgements = acknowledgements.map { $0.member == old ? Acknowledgement(member: new, date: $0.date) : $0 }
+    }
+
     /// The recipient can be in another zone, so the time names its zone.
     func text(_ app: AppLocale, zone: TimeZone = .current) -> String {
-        [kind.title(app), place, app.timestamp(created) + " " + app.zoneOffset(zone, at: created)]
+        [kind.title(app), place, location?.text ?? "", app.timestamp(created) + " " + app.zoneOffset(zone, at: created)]
             .filter { !$0.isEmpty }.joined(separator: " · ")
     }
 }
@@ -129,6 +139,9 @@ extension Household {
     }
 
     func latest(_ reports: [CheckIn]) -> CheckIn? {
+        let newest = Dictionary(grouping: reports.filter { $0.order != nil }, by: \.device).mapValues { $0.compactMap(\.order).max() ?? 0 }
+        // The clock of the other iPhone can go back. Its later report still replaces the earlier one.
+        let reports = reports.filter { $0.order == nil || $0.order == newest[$0.device] }
         // This iPhone adds its own reports in order. Its clock can change between them.
         if reports.allSatisfy({ $0.received == nil }) { return reports.last }
         return reports.enumerated().max { ($0.element.time, $0.offset) < ($1.element.time, $1.offset) }?.element

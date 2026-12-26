@@ -126,28 +126,120 @@ The JPEG is limited to 1800 pixels on its longest side and 900 KiB. The importer
 
 ## Family protocol
 
-[Family.swift](../Luchina/Data/Family.swift) holds the identities for the exchange in 0.6. No key, invitation or transport exists now. An ID identifies a record. It does not prove who made the record.
+[Family.swift](../Luchina/Data/Family.swift) holds the identities. An ID identifies a record. It does not prove who made the record. The keys and the signatures of the [family exchange](#family-exchange) do that.
 
 | Record | Identity and ownership |
 | --- | --- |
-| Member | A random UUID. It never changes and a new person never receives it. The name, role, language, time zone, phone and responsibilities can change. `sharesLocation` is off by default and nothing reads it. |
+| Member | A random UUID. It never changes and a new person never receives it. The name, role, language, time zone, phone and responsibilities can change. `sharesLocation` is off by default. It enables the button that adds a location to my own report. The app never sends this choice. |
 | Pet | A random UUID with an optional caregiver |
 | Group | A random UUID and a list of member IDs. A member can belong to several groups. |
 | Device | A random UUID for one installation and an optional owner. A member can own several devices. `thisDevice` selects the record of this iPhone. |
-| Report | A random UUID, the member it describes, its author, the recording device, the source, creation and receipt. A report never changes. The app only adds acknowledgements. |
-| Plan revision | A random UUID, a number and a date. A confirmation refers to this UUID. |
+| Report | A random UUID, the member it describes, its author, the recording device, the source, creation, receipt, an optional location and the order from the sender. A report never changes. The app only adds acknowledgements. |
+| Plan revision | A random UUID, a number, a date and the UUIDs of up to 64 earlier versions. A confirmation refers to this UUID. |
 
-Removing a member clears each link to that member. Reports keep the old ID, and Family lists them under a former member. A restored plan always gets a new device ID, because a backup can be older than events from its device. If the current iPhone is in the backup, the new record keeps its owner and the old record gets a `replaced` date and the ID of its successor. The successor lets a second restore of the same backup find this iPhone. Otherwise the user selects the owner. A backup of version 3 or 4 names no iPhone, so its converted device record is not active. `restoredDate` marks the restore. The iPhone does not know the reports that came after the backup. Therefore earlier good news becomes unknown, and missed contacts count only from the restore. The exchange must use the device ID for its counters and must not reuse a replaced ID.
+Removing a member clears each link to that member. Reports keep the old ID, and Family lists them under a former member. A restored plan always gets a new device ID, because a backup can be older than events from its device. If the current iPhone is in the backup, the new record keeps its owner and the old record gets a `replaced` date and the ID of its successor. The successor lets a second restore of the same backup find this iPhone. Otherwise the user selects the owner. A backup of version 3 or 4 names no iPhone, so its converted device record is not active. `restoredDate` marks the restore. The iPhone does not know the reports that came after the backup. Therefore earlier good news becomes unknown, and missed contacts count only from the restore. The exchange uses the device ID for its counters and never reuses a replaced ID.
 
 A contact window stores a clock time, weekdays and one agreed IANA time zone. `next` uses the Gregorian calendar in that zone. The device zone and calendar do not change the result, so two phones with the same values get the same instant. A clock time that a clock change skips moves to the end of the gap. A repeated clock time uses its first occurrence. A list for each other member zone shows the local time and its changes for one year. The two phones must have the same time zone data. An unknown zone stays readable, but it gives no time.
 
 For each member, take the first window that starts after the last report from that member. The window is missed when it ends without a newer report. A report during the window counts, and also a report up to 15 minutes before its start. The tolerance is short, because a longer one hides a missed contact for longer. It is a constant and not part of the plan. Rules count hours from the end of the first missed window. The app only shows the step. A change of the schedule or the group starts a new count, but `missed` keeps a contact that is already missed until there is a newer report. An open window that keeps its start still counts. Only the removal of the contact time clears it. An earlier report does not count for that window. The window records when a person joins it later, and that person is not late for earlier times. The app shows no missed contact until the user selects who uses this iPhone, because the missing person could be the user.
 
-A report is current for the selected number of hours, 6 by default, and only until a missed window. After that, the state is Unknown and the last report shows its age. A request for help and a loss of contact stay visible with their age. The app never sets a loss of contact itself. For order and age, use the earlier of the creation and the receipt. Thus a wrong clock cannot make a report newer than its receipt. A creation time more than 5 minutes in the future is not current. Reports without a receipt time keep the order in which this iPhone saved them. Lists and details mark each report that does not describe the current state as an earlier report.
+A report is current for the selected number of hours, 6 by default, and only until a missed window. After that, the state is Unknown and the last report shows its age. A request for help and a loss of contact stay visible with their age. The app never sets a loss of contact itself. For order and age, use the earlier of the creation and the receipt. Thus a wrong clock cannot make a report newer than its receipt. A creation time more than 5 minutes in the future is not current. Reports without a receipt time keep the order in which this iPhone saved them. For the status of the user of a trusted iPhone, the order from that iPhone decides, because its clock can go back. Lists and details mark each report that does not describe the current state as an earlier report.
 
 `Session.update` makes a new plan revision when members, pets, groups, contacts, points, windows, rules or the city change. Reports, supplies and device records do not change it. An earlier confirmation then shows its old version number.
 
 [PaperPlan](../Luchina/Features/Family/PaperPlan.swift) builds an A4 document or cards of 85.6 × 54 mm on an A4 sheet. Only the values that the user selected reach the text. Long content continues on more cards and pages. The PDF stays in memory. The preview shows the same bytes that the user prints or shares.
+
+## Family exchange
+
+Two iPhones exchange reports, short messages and the plan without internet and without a server. The rules for events are in Rust: [exchange.rs](../Core/src/exchange.rs) for the format, order, receipts and plan versions, [link.rs](../Core/src/link.rs) for the live connection, and [codes.rs](../Core/src/codes.rs) for the QR series. [Exchange.swift](../Luchina/Data/Exchange.swift) stores the trust, the events and the keys in the encrypted plan. [Agreement.swift](../Luchina/Data/Agreement.swift) compares and joins plans.
+
+### Trust
+
+Each installation makes three key pairs with the first use of the exchange: Ed25519 to sign, X25519 to open data for an absent device, and X25519 for the live connection. One key never has two purposes.
+
+1. The host adds the guest as a member and shows an invitation as a QR code. It contains the device ID, the public keys and the name of the host, the member ID of the guest, a random token and an end time after 10 minutes. The key in the invitation signs the invitation.
+2. The guest checks the names and accepts. The iPhone of the guest shows an answer with its own ID and keys, the same token and a signature.
+3. The host scans the answer and confirms. The answer is valid only for the invitation on the screen and only until its end time. After one answer, the invitation closes.
+
+The security comes from the meeting: each person sees the screen of the other person. A signature in the invitation proves only that the code is complete and that its author has the key. The app has no other way to add a device. A known device ID with other keys is refused. The user must check it with the owner. After a restore, an iPhone has a new ID and new keys, so the family makes a new invitation.
+
+### Event schema
+
+An event goes from one device to one other device. A report to three iPhones makes three events with the same item ID. This gives each pair of devices its own sequence without intentional gaps, and one device never learns what another device received.
+
+| Field | Meaning |
+| --- | --- |
+| `LUE1` | Schema 1. Another value is refused without a change of the plan. |
+| ID | Random UUID of the event |
+| Sender, recipient | Device IDs. The recipient refuses an event for another device. |
+| Kind | Status, message, plan or withdrawn. A withdrawn event has no body and changes nothing. |
+| Counter | Position in the sequence from this sender to this recipient. The first is 1. |
+| Order | Lamport clock for this pair of iPhones. One iPhone cannot disturb the order with another one. An answer always has a higher order than the event that it answers. |
+| Creation | Milliseconds since 1970 from the clock of the sender. Only for display and for the age of a report. |
+| Body | JSON for the kind, at most 128 KiB |
+| Signature | Ed25519 over all earlier bytes |
+
+A status contains the report ID, state, place, creation, source, optional location, member and author. An empty member means the person who uses the sending iPhone, because two plans can have different IDs for one person. A status of that person also has its position among the reports of the sending iPhone. A plan contains the city, members, pets, groups, contacts, points, contact times and rules with the revision and its earlier UUIDs. It contains no supplies, medicines, reports, device records, keys, location choices or choices about who uses the supplies. The last two choices belong to each iPhone, and a plan from another iPhone does not change them. A person who is new in the plan uses the supplies until the user changes this.
+
+Schema 1 has no expiry and no relay. An old report changes to Unknown on the receiving iPhone by its age, so an expiry of the event would only hide the last known report. A device does not forward an event for a third device, and a report from a trusted iPhone cannot be sent again. Each person sends their own report to each iPhone.
+
+### Order and duplicates
+
+- Apply an event once. The receiver stores the counters that it applied: all up to a number, and up to 1024 separate ones after it. A repeated event changes nothing and gets the receipt again.
+- Events can arrive in any order. Messages sort by order, then sender, then counter, so both iPhones show the same list. The last position in the reports of the sending iPhone is the current status of its user. Thus an older status that the user sends later does not replace a newer one. For reports about other people, the time decides.
+- Refuse an event more than 1024 counters after the first gap, or more than 1,000,000 orders after the local clock. Thus one bad event cannot use the full range of numbers.
+- Nobody can change a stored report. A report with an ID that another source already uses gets a new ID. An event about the user of the receiving iPhone changes nothing, because only that person reports their own status. The sender also refuses to send such an event, so it never shows a receipt for it.
+
+### Receipts and delivery states
+
+A receipt (`LUR1`) is a signed copy of the counters that the receiver stored. It also shows the gaps, so the sender knows what to send again. Receipts can arrive late or in any order. The sender joins them and never removes a counter. A receipt for a counter that the sender did not use is refused.
+
+| State | Condition |
+| --- | --- |
+| Saved | The event is in the encrypted plan of the sender. |
+| Sent | iOS accepted the event for an open and authenticated connection. Showing a QR code does not set this state. |
+| Received | A signed receipt from the selected iPhone contains the counter. Nothing can change this state. |
+| Failed | The iPhone was not found in 45 seconds, the connection ended, or the user removed it before the event was sent. The event stays in the queue, and the next connection sends it. After a removal, only the user can send the item again. |
+
+A receipt comes from the iPhone, not from its user. It never makes an acknowledgement or a plan confirmation.
+
+### Conflicts
+
+Each plan version knows up to 64 earlier versions. The receiver compares the two versions.
+
+- **Same or older** — No change and no question. The missing record of an older plan cannot restore a deleted contact, so the app keeps no list of deleted records.
+- **Newer** — The app offers the plan and shows the differences. The user saves it or keeps the current plan.
+- **Conflict** — Both plans changed separately. The user selects one side for each part: people and contact times, trusted contacts, meeting points, and rules. The result is a new version that replaces both. The other iPhone then gets it as a newer plan.
+- **Same content with different IDs** — Two people made the same change. Both iPhones select the smaller UUID without a question. Confirmations stay valid.
+
+The app never replaces a part of the plan before the user saves the selection. A plan without the user of this iPhone cannot replace the people. A new installation with an empty plan gets the first plan as a newer one, and its user takes the member ID from the invitation.
+
+### Removal
+
+Removing a trusted iPhone ends the exchange in both directions on this iPhone. It refuses new events, receipts, codes and connections from the removed device, marks unsent events as failed and deletes open plan offers. It also replaces each event without a receipt with a withdrawn event. The withdrawn event has the same counter, so the sequence has no gap after a new invitation and nothing from the time before the removal goes out. Removing a member, or taking a plan without that member, also removes their iPhones. The removed iPhone keeps the copies that it already received. The removal is local. Each family member must remove the device, because schema 1 has no event that removes a device for others. A new invitation can add the same iPhone again. If another person starts to use an iPhone, that iPhone gets a new device ID and deletes its keys, trusted iPhones, waiting events and messages. Otherwise the others would read the new status as a status of the earlier user. Old reports without a member stay with the earlier user.
+
+### Transports
+
+Each transport moves the same signed bytes. Trust and content do not depend on it.
+
+- **QR codes** — A bundle has a receipt and the waiting events for one iPhone. HPKE (RFC 9180, X25519, SHA-256, ChaCha20-Poly1305) seals it for that iPhone. A series uses the `ur` format with redundant frames of 180 bytes, so the camera can miss frames and continue later. A bundle has at most 200,000 bytes and a series at most 1200 frames. Larger queues need several bundles or a live connection. The receiver shows a bundle with its receipt as the answer. If the receiver refuses an event of the bundle, the screen names its kind instead of the message that the data is saved.
+- **Live connection** — [Nearby.swift](../Luchina/Features/Exchange/Nearby.swift) runs only after the user starts it, only with an open plan and only in the foreground. Both iPhones search and accept connections at the same time through the small `Carrier` and `PacketLink` interfaces. [WiFiCarrier](../Luchina/Features/Exchange/WiFiCarrier.swift) uses the Network framework over local or direct Wi-Fi and never uses cellular data. [BluetoothCarrier](../Luchina/Features/Exchange/BluetoothCarrier.swift) uses one Core Bluetooth characteristic and cuts packets into pieces. The screen stays on while an iPhone is connected and for 45 seconds after the user starts a search or sends an item. Then the search continues, but the iPhone can lock itself. At most 8 incoming connections can wait for their first readable packet. A new one closes the oldest of them.
+- **Session keys** — Noise `IK_25519_ChaChaPoly_SHA256` protects each connection. The caller must know the key of the other iPhone, so it tries its trusted iPhones one after the other. The answering iPhone sends nothing private before the first readable packet, because a recorded first message can be repeated.
+- **SMS** — The text stays readable for a person without the app. It has no signature and no receipt, and the app never shows it as sent or received.
+
+### Limits
+
+| Value | Limit |
+| --- | --- |
+| Message | 1000 characters and 4000 bytes |
+| Place | 200 characters and 800 bytes |
+| Name in an invitation | 100 characters |
+| Packet | 256 KiB |
+| Waiting events, received messages and received reports for one iPhone | 2000 each |
+
+The complete plan must also fit in the 16 MiB snapshot. If an event does not fit, the saved plan stays as it was and the sender gets no receipt. Data from another iPhone cannot use the last 2 MiB, so the user can always save their own changes. An iPhone without a selected user refuses all events. When a new message or report arrives after the limit of 2000, the app deletes the oldest one from the same iPhone. It keeps the reports that give the last status of each member. The counters still know a deleted item, so a repeated delivery gets its receipt and does not bring the item back. The messages of a removed iPhone stay and use space.
+
+A backup contains the reports but no keys, trusted iPhones, messages or queues, because two iPhones must never use one identity.
 
 ## Packages
 
@@ -167,7 +259,7 @@ A report is current for the selected number of hours, 6 by default, and only unt
 
 The Rust arguments `local` and `foreign` refer to the first and second observations. The host names do not establish server location. Each observation can be true, false or unknown. `diagnose` uses the user's report about calls only when both probes fail. If any required evidence is missing, the result is inconclusive.
 
-[Family](../Luchina/Features/Family/FamilyView.swift) prepares text from my own report and presents the system message composer. The user controls the recipient and sending. The app has no incoming message channel.
+[SendReportView](../Luchina/Features/Exchange/SendReportView.swift) sends a saved report to one selected iPhone after a confirmation, or prepares a text for the system message composer. The user selects the SMS recipient and the language of the text and confirms in the composer. The language of a member is the first choice. The app cannot receive SMS. Only the [family exchange](#family-exchange) receives data.
 
 ## Tools
 
@@ -216,7 +308,7 @@ The audio session can block its thread for many seconds. Therefore the rhythm, t
 
 ## Planned boundaries
 
-These interfaces describe work after the 0.5 family protocol. No family exchange or backup service exists in this build.
+These interfaces describe work after the 0.6 family exchange. No backup service exists in this build.
 
 | Boundary | Design rule |
 | --- | --- |
@@ -225,12 +317,4 @@ These interfaces describe work after the 0.5 family protocol. No family exchange
 | Protected data | Separate household records, event log and private attachments from public packages, maps, indexes, model files and preferences. Never put secrets in the package catalog. |
 | Device recovery | Extend local file recovery to trusted family devices. Keep the last durable plan if authentication, validation or storage fails. Test recovery without the source device. |
 
-### Family identity and events
-
-[Family protocol](#family-protocol) describes the records that exist now. The rules below apply to the exchange in 0.6.
-
-A member has a stable ID independent of a display name, contact or country. A member may own several enrolled devices. Group membership grants explicit access to selected records. A person controls location sharing. Revoke a device for future exchange and explain the limits for copies already received. Use reviewed platform and library mechanisms.
-
-Record immutable event ID, schema, author, device, device counter, logical order, creation, receipt, optional expiry and authenticated content. Transport the same event by QR or foreground Bluetooth. Compare received counters, request gaps and apply each event once. Keep local creation, transport and recipient acknowledgement separate. Plain SMS remains a human-readable alternative.
-
-Resolve status by author and event order. Show conflicting plans, contacts and points for a human decision. Apply stock movements only once. Test duplicate, delayed, interrupted and out-of-order delivery before adding more transports. Never require background discovery or a relay for the local workflow.
+The [family exchange](#family-exchange) sends the whole plan to each trusted iPhone. Access for a group, a relay through a third iPhone and shared stock movements need a new event schema. Never require background discovery or a relay for the local workflow.

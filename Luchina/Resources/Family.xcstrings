@@ -355,6 +355,65 @@
         }
       }
     },
+    "A report up to %lld min before a contact time also counts for it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A report up to %lld min before a contact time also counts for it."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сообщение не раньше чем за %lld мин до времени связи тоже засчитывается."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Meldung bis zu %lld min vor einer Kontaktzeit zählt ebenfalls dafür."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un message reçu jusqu’à %lld min avant une heure de contact compte aussi pour celle-ci."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un informe hasta %lld min antes de una hora de contacto también cuenta para ella."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anche una segnalazione fino a %lld min prima di un orario di contatto vale per quell’orario."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiadomość do %lld min przed czasem kontaktu też się do niego liczy."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повідомлення не раніше ніж за %lld хв до часу зв’язку теж зараховується."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "დაკავშირების დრომდე არაუმეტეს %lld წუთით ადრე მიღებული შეტყობინებაც ითვლება."
+          }
+        }
+      }
+    },
     "A4 plan": {
       "extractionState": "manual",
       "localizations": {
@@ -5252,61 +5311,61 @@
         }
       }
     },
-    "Off by default. This records a choice for a later version. The app does not read or share a location.": {
+    "Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Off by default. This records a choice for a later version. The app does not read or share a location."
+            "value": "Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "По умолчанию выключено. Это выбор для будущей версии. Приложение не определяет местоположение и не делится им."
+            "value": "По умолчанию выключено. Позволяет добавить местоположение к своей отметке. Приложение определяет его, только когда вы нажимаете кнопку."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Standardmäßig aus. Dies speichert eine Entscheidung für eine spätere Version. Die App liest und teilt keinen Standort."
+            "value": "Standardmäßig aus. Damit kannst du deinem eigenen Status einen Standort hinzufügen. Die App liest ihn nur, wenn du auf die Taste tippst."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé par défaut. Ce choix servira à une version ultérieure. L’app ne lit ni ne partage de position."
+            "value": "Désactivé par défaut. Permet d’ajouter une position à votre propre statut. L’app ne la lit que lorsque vous touchez le bouton."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado por defecto. Guarda una elección para una versión posterior. La app no lee ni comparte la ubicación."
+            "value": "Desactivado por defecto. Permite añadir una ubicación a tu propio estado. La app solo la lee cuando tocas el botón."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Disattivato per impostazione predefinita. Registra una scelta per una versione futura. L’app non legge né condivide la posizione."
+            "value": "Disattivato per impostazione predefinita. Permette di aggiungere una posizione al tuo stato. L’app la legge solo quando tocchi il pulsante."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Domyślnie wyłączone. To wybór dla późniejszej wersji. Aplikacja nie odczytuje ani nie udostępnia lokalizacji."
+            "value": "Domyślnie wyłączone. Pozwala dodać lokalizację do własnego statusu. Aplikacja odczytuje ją tylko po stuknięciu przycisku."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Типово вимкнено. Це вибір для майбутньої версії. Застосунок не визначає місце перебування і не ділиться ним."
+            "value": "Типово вимкнено. Дає змогу додати місце перебування до власного статусу. Застосунок визначає його, лише коли ви натискаєте кнопку."
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ნაგულისხმევად გამორთულია. ეს არჩევანი მომავალი ვერსიისთვისაა. აპი მდებარეობას არ კითხულობს და არ აზიარებს."
+            "value": "ნაგულისხმევად გამორთულია. საშუალებას გაძლევთ, თქვენს სტატუსს მდებარეობა დაუმატოთ. აპი მას მხოლოდ ღილაკზე დაჭერისას კითხულობს."
           }
         }
       }
@@ -5425,65 +5484,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "ამ iPhone-ზე"
-          }
-        }
-      }
-    },
-    "Only reports that you entered on this iPhone. After %lld h or a missed contact, the state becomes unknown.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only reports that you entered on this iPhone. After %lld h or a missed contact, the state becomes unknown."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Только сообщения, введённые на этом iPhone. Через %lld ч или после пропущенной связи состояние становится неизвестным."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nur Meldungen, die Sie auf diesem iPhone eingetragen haben. Nach %lld h oder einem verpassten Kontakt wird der Status unbekannt."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uniquement les messages saisis sur cet iPhone. Après %lld h ou un contact manqué, l’état devient inconnu."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo los informes introducidos en este iPhone. Tras %lld h o un contacto perdido, el estado pasa a desconocido."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Solo le segnalazioni inserite su questo iPhone. Dopo %lld h o un contatto mancato, lo stato diventa sconosciuto."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tylko wiadomości wpisane na tym iPhonie. Po %lld h lub po braku kontaktu status staje się nieznany."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Лише повідомлення, введені на цьому iPhone. Через %lld год або після пропущеного зв’язку стан стає невідомим."
-          }
-        },
-        "ka": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "მხოლოდ ამ iPhone-ზე შეყვანილი შეტყობინებები. %lld სთ-ის ან გამოტოვებული კონტაქტის შემდეგ მდგომარეობა უცნობი ხდება."
           }
         }
       }
@@ -6668,61 +6668,61 @@
         }
       }
     },
-    "Record it only after the person confirms that they know this report. The app does not send or receive anything.": {
+    "Record it only after the person confirms that they know this report. A receipt from a trusted iPhone is not an acknowledgement.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Record it only after the person confirms that they know this report. The app does not send or receive anything."
+            "value": "Record it only after the person confirms that they know this report. A receipt from a trusted iPhone is not an acknowledgement."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Записывайте только после того, как человек подтвердил, что знает об этом сообщении. Приложение ничего не отправляет и не принимает."
+            "value": "Записывайте, только когда человек подтвердит, что знает об этой отметке. Квитанция с доверенного iPhone этого не заменяет."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tragen Sie dies erst ein, wenn die Person bestätigt, dass sie diese Meldung kennt. Die App sendet und empfängt nichts."
+            "value": "Trage sie erst ein, wenn die Person bestätigt, dass sie diese Meldung kennt. Eine Empfangsquittung von einem vertrauten iPhone ist keine Kenntnisnahme."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Notez-le seulement après que la personne confirme connaître ce message. L’app n’envoie et ne reçoit rien."
+            "value": "Notez-le seulement quand la personne confirme qu’elle connaît ce rapport. Le reçu d’un iPhone de confiance n’en tient pas lieu."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Regístrelo solo cuando la persona confirme que conoce este informe. La app no envía ni recibe nada."
+            "value": "Regístralo solo cuando la persona confirme que conoce este informe. El recibo de un iPhone de confianza no lo sustituye."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Registrala solo dopo che la persona conferma di conoscere questa segnalazione. L’app non invia e non riceve nulla."
+            "value": "Registrala solo dopo che la persona conferma di conoscere questa segnalazione. La ricevuta di un iPhone attendibile non la sostituisce."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Zapisz dopiero, gdy dana osoba potwierdzi, że zna tę wiadomość. Aplikacja niczego nie wysyła ani nie odbiera."
+            "value": "Zapisz je dopiero, gdy osoba potwierdzi, że zna to zgłoszenie. Pokwitowanie z zaufanego iPhone’a go nie zastępuje."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Записуйте лише після того, як людина підтвердила, що знає про це повідомлення. Застосунок нічого не надсилає і не отримує."
+            "value": "Записуйте, лише коли людина підтвердить, що знає про цю позначку. Квитанція з довіреного iPhone цього не замінює."
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ჩაწერეთ მხოლოდ მას შემდეგ, რაც ადამიანი დაადასტურებს, რომ ამ შეტყობინების შესახებ იცის. აპი არაფერს აგზავნის და არ იღებს."
+            "value": "ჩაწერეთ მხოლოდ მას შემდეგ, რაც ადამიანი დაადასტურებს, რომ ამ ჩანაწერის შესახებ იცის. სანდო iPhone-ის ქვითარი ამას არ ცვლის."
           }
         }
       }
@@ -6841,6 +6841,65 @@
           "stringUnit": {
             "state": "translated",
             "value": "შეტყობინებები"
+          }
+        }
+      }
+    },
+    "Reports from this iPhone and trusted iPhones. After %lld h or a missed contact, the state becomes unknown.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reports from this iPhone and trusted iPhones. After %lld h or a missed contact, the state becomes unknown."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отметки с этого и доверенных iPhone. Через %lld ч или после пропущенной связи состояние становится неизвестным."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldungen von diesem und von vertrauten iPhones. Nach %lld Std. oder einem verpassten Kontakt wird der Zustand unbekannt."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rapports de cet iPhone et des iPhone de confiance. Après %lld h ou un contact manqué, l’état devient inconnu."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Informes de este iPhone y de los iPhone de confianza. Tras %lld h o un contacto perdido, el estado pasa a ser desconocido."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Segnalazioni da questo iPhone e dagli iPhone attendibili. Dopo %lld h o un contatto mancato, lo stato diventa sconosciuto."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zgłoszenia z tego i z zaufanych iPhone’ów. Po %lld godz. lub po braku kontaktu stan staje się nieznany."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Позначки з цього та довірених iPhone. Через %lld год або після пропущеного зв’язку стан стає невідомим."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ჩანაწერები ამ iPhone-იდან და სანდო iPhone-ებიდან. %lld სთ-ის ან გამოტოვებული კავშირის შემდეგ მდგომარეობა უცნობი ხდება."
           }
         }
       }
@@ -7730,61 +7789,61 @@
         }
       }
     },
-    "This list identifies iPhones in the plan. It does not connect them.": {
+    "This list identifies iPhones in the plan. Family → Trusted iPhones connects them.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This list identifies iPhones in the plan. It does not connect them."
+            "value": "This list identifies iPhones in the plan. Family → Trusted iPhones connects them."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Список обозначает iPhone в плане. Он не связывает их между собой."
+            "value": "Список обозначает iPhone в плане. Связать их можно в разделе «Семья → Доверенные iPhone»."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diese Liste benennt iPhones im Plan. Sie verbindet sie nicht."
+            "value": "Diese Liste benennt iPhones im Plan. Verbinden kannst du sie unter „Familie → Vertraute iPhones“."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette liste identifie les iPhone du plan. Elle ne les connecte pas."
+            "value": "Cette liste identifie les iPhone du plan. Pour les connecter, ouvrez « Famille → iPhone de confiance »."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta lista identifica los iPhone del plan. No los conecta."
+            "value": "Esta lista identifica los iPhone del plan. Para conectarlos, abre «Familia → iPhone de confianza»."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Questo elenco identifica gli iPhone nel piano. Non li collega."
+            "value": "Questo elenco identifica gli iPhone nel piano. Per collegarli apri «Famiglia → iPhone attendibili»."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ta lista oznacza iPhone’y w planie. Nie łączy ich."
+            "value": "Ta lista oznacza iPhone’y w planie. Połączysz je w sekcji „Rodzina → Zaufane iPhone’y”."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Список позначає iPhone у плані. Він не з’єднує їх між собою."
+            "value": "Список позначає iPhone у плані. З’єднати їх можна в розділі «Сім’я → Довірені iPhone»."
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "ეს სია გეგმაში არსებულ iPhone-ებს აღნიშნავს. ის მათ არ აკავშირებს."
+            "value": "ეს სია გეგმაში არსებულ iPhone-ებს აღნიშნავს. მათი დაკავშირება შეგიძლიათ აქ: „ოჯახი → სანდო iPhone-ები“."
           }
         }
       }
@@ -8611,65 +8670,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone-ები"
-          }
-        }
-      }
-    },
-    "A report up to %lld min before a contact time also counts for it.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A report up to %lld min before a contact time also counts for it."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Сообщение не раньше чем за %lld мин до времени связи тоже засчитывается."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eine Meldung bis zu %lld min vor einer Kontaktzeit zählt ebenfalls dafür."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un message reçu jusqu’à %lld min avant une heure de contact compte aussi pour celle-ci."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un informe hasta %lld min antes de una hora de contacto también cuenta para ella."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anche una segnalazione fino a %lld min prima di un orario di contatto vale per quell’orario."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wiadomość do %lld min przed czasem kontaktu też się do niego liczy."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повідомлення не раніше ніж за %lld хв до часу зв’язку теж зараховується."
-          }
-        },
-        "ka": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "დაკავშირების დრომდე არაუმეტეს %lld წუთით ადრე მიღებული შეტყობინებაც ითვლება."
           }
         }
       }

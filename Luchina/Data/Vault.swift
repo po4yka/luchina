@@ -31,7 +31,18 @@ struct Vault {
         let (container, key) = try testStore.get()
         let context = ModelContext(container)
         context.autosaveEnabled = false
-        return Vault(context: context, key: key)
+        let vault = Vault(context: context, key: key)
+        if ProcessInfo.processInfo.arguments.contains("-trustedPeer"), try context.fetchCount(FetchDescriptor<EncryptedPlan>()) == 0 {
+            // A synthetic iPhone that is never near.
+            var plan = Household()
+            var member = Member()
+            member.name = "Ben"
+            plan.members.append(member)
+            plan.setOwner(plan.members[0].id)
+            try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: member.name), member: member.id, knowsMeAs: plan.members[0].id)
+            try vault.write(plan)
+        }
+        return vault
     }
     #endif
 
@@ -100,10 +111,10 @@ struct Vault {
         return rows.first
     }
 
-    func write(_ household: Household) throws {
+    func write(_ household: Household, reserve: Int = 0) throws {
         guard household.valid else { throw VaultError.corrupted }
         let data = try JSONEncoder().encode(PlanSnapshot(plan: household))
-        guard PlanBackup.fits(data) else { throw VaultError.tooLarge }
+        guard PlanBackup.fits(data, reserve: reserve) else { throw VaultError.tooLarge }
         guard let payload = try AES.GCM.seal(data, using: key).combined else { throw VaultError.corrupted }
         if let existing = try row() {
             existing.payload = payload
@@ -164,15 +175,17 @@ final class Session {
         error = nil
     }
 
+    /// `reserve` keeps space for the changes of the user when another iPhone sends data.
     @discardableResult
-    func update(_ edit: (inout Household) throws -> Void) -> Bool {
+    func update(reserve: Int = 0, _ edit: (inout Household) throws -> Void) -> Bool {
         guard let household, let vault else { return false }
         var next = household
         do {
             try edit(&next)
             next.updateExpectations(from: household)
             next.updateRevision(from: household)
-            try vault.write(next)
+            next.removePeers(after: household)
+            try vault.write(next, reserve: reserve)
             self.household = next
             return true
         } catch VaultError.tooLarge {
