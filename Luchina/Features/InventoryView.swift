@@ -58,8 +58,10 @@ struct BatchDetail: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
     let id: UUID
+    @Environment(\.dismiss) private var dismiss
     @State private var adjusting = false
     @State private var editing = false
+    @State private var failed = false
 
     var body: some View {
         if let inventory = session.household?.inventory, let batch = inventory.batches.first(where: { $0.id == id }) {
@@ -82,7 +84,11 @@ struct BatchDetail: View {
                         }.accessibilityIdentifier("movement.\(entry.kind.rawValue)")
                     }
                 }
+                RemoveButton {
+                    if session.update({ $0.inventory.batches.removeAll { $0.id == id } }) { dismiss() } else { failed = true }
+                }
             }
+            .saveFailureAlert($failed)
             .navigationTitle(batch.item.title(app))
             .sheet(isPresented: $adjusting) { WithdrawalEditor(batch: batch) }
             .sheet(isPresented: $editing) { ItemEditor(batch: batch) }
@@ -99,7 +105,7 @@ private struct WithdrawalEditor: View {
 
     var body: some View {
         let value = amount.stockNumber(app) ?? 0
-        Editor(title: batch.item.title(app), valid: value > 0 && value <= batch.amount, save: {
+        Editor(title: batch.item.title(app), draft: [kind, amount] as [AnyHashable], valid: value > 0 && value <= batch.amount, save: {
             session.update { plan in
                 guard let index = plan.inventory.batches.firstIndex(where: { $0.id == batch.id }) else { throw VaultError.corrupted }
                 try plan.inventory.batches[index].withdraw(kind, amount: value)
@@ -138,6 +144,11 @@ struct ItemEditor: View {
         return purchase == nil ? app.text("Add batch") : app.text("Add to inventory")
     }
 
+    private var removePurchase: (() -> Bool)? {
+        guard shopping, let row = session.household?.inventory.purchases.first(where: { $0.id == purchase?.id }) else { return nil }
+        return { session.update { $0.inventory.purchases.removeAll { $0.id == row.id } } }
+    }
+
     private var amount: Double? {
         if let batch { return batch.amount }
         if !shopping, let purchase { return purchase.amount }
@@ -150,7 +161,8 @@ struct ItemEditor: View {
     }
 
     var body: some View {
-        Editor(title: title, valid: valid, save: save) {
+        Editor(title: title, draft: loaded ? [item, place, (dated ? expiry : nil) as Date?, quantity, cost, currency] as [AnyHashable] : nil,
+               valid: valid, remove: removePurchase, save: save) {
             Section {
                 if batch == nil, purchase == nil || shopping && purchase?.linked == false {
                     Picker(app.text("Category"), selection: $item.group) {

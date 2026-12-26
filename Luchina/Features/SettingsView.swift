@@ -2,6 +2,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.appLocale) private var saved
     @State var draft: AppLocale
     @State private var network = NetworkCheck()
     let firstRun: Bool
@@ -110,9 +111,7 @@ struct SettingsView: View {
                 if firstRun {
                     ToolbarItem(placement: .topBarTrailing) { UrgentButton() }
                 } else {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(draft.text("Cancel"), systemImage: "xmark") { dismiss() }
-                    }
+                    ToolbarItem(placement: .cancellationAction) { CancelButton(changed: draft != saved) }
                     ToolbarItem(placement: .confirmationAction) {
                         Button(draft.text("Save"), systemImage: "checkmark") {
                             save(draft)
@@ -122,6 +121,7 @@ struct SettingsView: View {
                 }
             }
         }
+        .interactiveDismissDisabled(draft != saved)
         .environment(network)
         .onChange(of: draft) { network = NetworkCheck() }
         .environment(\.locale, draft.currentLocale)

@@ -155,7 +155,7 @@ private struct TargetEditor: View {
     @State var days: Int
 
     var body: some View {
-        Editor(title: app.text("Target"), save: { session.update { $0.inventory.target = days } }) {
+        Editor(title: app.text("Target"), draft: days, save: { session.update { $0.inventory.target = days } }) {
             ForEach([1, 3, 7, 14, 30], id: \.self) { value in
                 Button {
                     days = value
@@ -210,7 +210,7 @@ private struct RateEditor: View {
     }
 
     var body: some View {
-        Editor(title: kind.title(app), valid: values != nil, save: {
+        Editor(title: kind.title(app), draft: [separate, humans, animals] as [AnyHashable], valid: values != nil, save: {
             guard let values else { return false }
             return session.update {
                 let rates = zip(people + pets, values.people + values.pets).map { ConsumerRate(id: $0, value: $1) }
@@ -290,7 +290,8 @@ private struct StockEditor: View {
     }
 
     var body: some View {
-        Editor(title: kind.title(app), valid: entry != nil, save: save) {
+        Editor(title: kind.title(app), draft: loaded ? [amount, person, pet, (dated ? expiry : nil) as Date?, currency] as [AnyHashable] : nil,
+               valid: entry != nil, save: save) {
             if kind == .cash {
                 Section {
                     Picker(app.text("Currency"), selection: Binding(get: { currency }, set: { code in

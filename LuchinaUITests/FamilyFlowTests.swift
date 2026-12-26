@@ -176,6 +176,46 @@ final class FamilyFlowTests: XCTestCase {
         }
     }
 
+    func testRemovalAsksFirst() {
+        openFamily()
+        let confirm = app.buttons["item.confirmRemove"].firstMatch
+        let point = app.buttons["point.row"].firstMatch
+        for useSwipe in [false, true] {
+            tap(app.buttons["Add point"])
+            enter("Old oak", in: "point.name")
+            save()
+            XCTAssertTrue(point.appears(timeout: 8))
+            if useSwipe {
+                point.swipeLeft(velocity: .slow)
+                // A long swipe opens the question at once.
+                if !confirm.appears(timeout: 2) { app.buttons["Remove"].firstMatch.tap() }
+            } else {
+                tap(point)
+                tap(app.buttons["item.remove"])
+            }
+            XCTAssertTrue(confirm.appears(timeout: 8))
+            capture("point-remove-\(useSwipe)")
+            XCTAssertTrue(point.exists)
+            confirm.tap()
+            XCTAssertTrue(point.disappears(timeout: 8))
+        }
+        addMember("Ben")
+        tap(app.buttons["family.members"])
+        let members = app.buttons.matching(identifier: "member.row")
+        XCTAssertTrue(members.element(boundBy: 1).appears(timeout: 8))
+        tap(members.element(boundBy: 1))
+        tap(app.buttons["item.remove"])
+        XCTAssertTrue(confirm.appears(timeout: 8))
+        confirm.tap()
+        XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
+        XCTAssertEqual(members.count, 1)
+        // The estimate needs one person, so the last member has no such action.
+        tap(members.firstMatch)
+        XCTAssertTrue(app.buttons["editor.cancel"].appears(timeout: 8))
+        for _ in 0 ..< 3 { app.swipeUp() }
+        XCTAssertFalse(app.buttons["item.remove"].exists)
+    }
+
     func testFamilyScreensAtLargeText() {
         for locale in ["en-001", "ru-GE", "ka-GE"] {
             openFamily(locale, large: true)

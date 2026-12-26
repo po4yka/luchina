@@ -80,7 +80,7 @@ struct MemberStatusView: View {
             }
             .navigationTitle(plan.name(of: id, app))
             .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-            .sheet(isPresented: $adding) { ReportEditor(member: id, plan: plan) }
+            .sheet(isPresented: $adding) { ReportEditor(member: id, plan: plan, author: id) }
         }
     }
 }
@@ -194,10 +194,10 @@ private struct ReportEditor: View {
     @State private var place = ""
     @State private var created = Date.now
     @State private var source: ReportSource?
-    @State private var author: UUID?
+    @State var author: UUID?
 
     var body: some View {
-        Editor(title: plan.name(of: member, app), valid: kind != nil && (kind == .lost || source != nil), save: save) {
+        Editor(title: plan.name(of: member, app), draft: [kind, place, created, source, author] as [AnyHashable], valid: kind != nil && (kind == .lost || source != nil), save: save) {
             Section {
                 Picker(app.text("Status", table: "Family"), selection: $kind) {
                     ForEach(StatusKind.reported) { Text($0.memberTitle(app)).tag(StatusKind?.some($0)) }
@@ -221,7 +221,7 @@ private struct ReportEditor: View {
                     Text(app.text("Enter the time when the person gave this status, not the time when you heard it.", table: "Family"))
                 }
             }
-        }.onAppear { author = member }
+        }
     }
 
     private func save() -> Bool {
@@ -245,7 +245,7 @@ struct CheckInEditor: View {
     @State private var owner: UUID?
 
     var body: some View {
-        Editor(title: app.text("My status"), valid: kind != .moving || !place.trimmed.isEmpty, save: {
+        Editor(title: app.text("My status"), draft: [place, owner, location] as [AnyHashable], valid: kind != .moving || !place.trimmed.isEmpty, save: {
             var report: UUID?
             let saved = session.update { plan in
                 if plan.me == nil, let owner { plan.setOwner(owner) }
