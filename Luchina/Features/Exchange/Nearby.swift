@@ -220,7 +220,8 @@ final class Nearby {
         connections.append(connection)
         if caller { await sendReceipt(connection) }
         while running, let bytes = await packets.next(isolation: #isolation) {
-            guard let packet = connection.secure.decrypt(bytes: bytes) else { break }
+            // Stop drops the connection while this waits. A late packet must not hold off Auto-Lock again.
+            guard connections.contains(where: { $0 === connection }), let packet = connection.secure.decrypt(bytes: bytes) else { break }
             do {
                 let first = !connection.confirmed
                 connection.confirmed = true
@@ -237,6 +238,8 @@ final class Nearby {
         }
         limit.cancel()
         connection.link.close()
+        // A dropped connection says nothing about a new exchange.
+        guard connections.contains(where: { $0 === connection }) else { return }
         connections.removeAll { $0 === connection }
         // A connection without one readable packet says nothing about the other iPhone.
         if running, connection.confirmed, !isConnected(connection.peer) { fail(connection.peer) }
