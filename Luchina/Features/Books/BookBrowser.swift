@@ -84,6 +84,31 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }, true)
     """
 
+    /// A page of DevDocs keeps an empty column of 256 points for a list that its script would show. On an iPhone this leaves no space for the text.
+    /// Most books have only light colors. In the dark appearance such a page gets inverted colors, and its pictures keep their own colors. A page with its own dark colors does not change.
+    private static let style = """
+    const style = document.createElement('style')
+    style.textContent = `
+        pre { overflow-x: auto !important; max-width: 100% }
+        devdocs-navbar ~ ._container { margin-left: 0 !important }
+        @media screen and (prefers-color-scheme: dark) {
+            html.luchina-light { background: white; filter: invert(1) hue-rotate(180deg) }
+            html.luchina-light :is(img, video, svg image) { filter: invert(1) hue-rotate(180deg) }
+        }`
+    document.head?.append(style)
+    const dark = matchMedia('(prefers-color-scheme: dark)')
+    const invert = () => {
+        const root = document.documentElement
+        root.classList.remove('luchina-light')
+        const colors = [document.body, root].filter(Boolean).map(item => getComputedStyle(item).backgroundColor.match(/[\\d.]+/g).map(Number))
+        const color = colors.find(([, , , alpha = 1]) => alpha > 0.5)
+        const isLight = color ? color[0] + color[1] + color[2] > 382 : !getComputedStyle(root).colorScheme.includes('dark')
+        root.classList.toggle('luchina-light', isLight)
+    }
+    dark.addEventListener('change', invert)
+    invert()
+    """
+
     private static let types: Set = ["text/html", "application/xhtml+xml", "text/plain", "application/pdf"]
 
     @ObservationIgnored let view: WKWebView
@@ -151,6 +176,7 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         let content = view.configuration.userContentController
         content.removeAllUserScripts()
         content.addUserScript(WKUserScript(source: Self.links, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
+        content.addUserScript(WKUserScript(source: Self.style, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         view.evaluateJavaScript(script, in: nil, in: .defaultClient)
     }

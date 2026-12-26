@@ -101,7 +101,13 @@ private actor BookFile {
             return pages.filter { paths.insert($0.path).inserted }.map { BookHit(path: $0.path, title: $0.title) }
         }
         var failed = ObjCBool(false)
-        let titles = unique(archive.titles(matching: words, limit: 15, failed: &failed))
+        var titles = unique(archive.titles(matching: words, limit: 15, failed: &failed))
+        // A title must have all words. Without a text index, `git rebase --onto` would not find the page `git-rebase`.
+        var fewer = words.split(separator: " ")
+        while titles.isEmpty, !archive.searchesText, !failed.boolValue, fewer.count > 1 {
+            fewer.removeLast()
+            titles = unique(archive.titles(matching: fewer.joined(separator: " "), limit: 15, failed: &failed))
+        }
         let text = unique(archive.text(matching: words, limit: 30, failed: &failed), without: titles)
         return BookHits(titles: titles, text: text, failed: failed.boolValue)
     }

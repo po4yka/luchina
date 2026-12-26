@@ -12,6 +12,7 @@ extension Tool {
 
 private extension PackageManifest {
     var isBook: Bool { type == .book }
+    var isManual: Bool { isBook && BookSet.isManual(id) }
 }
 
 /// The offline library. It has no private data and works with a locked plan. It is not a part of Urgent.
@@ -24,17 +25,8 @@ struct BooksView: View {
             .sorted { $0.manifest.title(app).localizedStandardCompare($1.manifest.title(app)) == .orderedAscending }
         List {
             Section { ReferenceNotice() }
-            if !installed.isEmpty {
-                Section(app.text("On this iPhone", table: "Books")) {
-                    ForEach(installed) { package in
-                        NavigationLink { BookView(package: package) } label: {
-                            DetailLabel(title: package.manifest.title(app),
-                                        detail: (package.manifest.languages ?? []).map(app.bookLanguage).joined(separator: ", ") + " · " + package.manifest.published,
-                                        symbol: "book.closed")
-                        }.accessibilityIdentifier("book.\(package.id)")
-                    }
-                }
-            }
+            section(app.text("On this iPhone", table: "Books"), installed.filter { !$0.manifest.isManual }, symbol: "book.closed")
+            section(app.text("Software manuals", table: "Books"), installed.filter(\.manifest.isManual), symbol: "terminal")
             Section {
                 if store.trust.canDownload {
                     NavigationLink(app.text("Choose books", table: "Books")) { BookSetView(store: store) }.accessibilityIdentifier("books.choose")
@@ -52,6 +44,20 @@ struct BooksView: View {
         .navigationTitle(app.text("Books", table: "Books"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+    }
+
+    @ViewBuilder private func section(_ title: String, _ books: [InstalledPackage], symbol: String) -> some View {
+        if !books.isEmpty {
+            Section(title) {
+                ForEach(books) { package in
+                    NavigationLink { BookView(package: package) } label: {
+                        DetailLabel(title: package.manifest.title(app),
+                                    detail: (package.manifest.languages ?? []).map(app.bookLanguage).joined(separator: ", ") + " · " + package.manifest.published,
+                                    symbol: symbol)
+                    }.accessibilityIdentifier("book.\(package.id)")
+                }
+            }
+        }
     }
 }
 
@@ -73,6 +79,7 @@ struct BookSetView: View {
     let store: PackageStore
     @State private var language: String?
     @State private var limit: Int64 = 5
+    @State private var manuals = false
     /// The change of the user applies only to the language that was visible.
     @State private var changed: (language: String, books: Set<String>)?
 
@@ -84,8 +91,8 @@ struct BookSetView: View {
         let books = store.available.filter { $0.isBook && store.installed[$0.id] == nil && store.transfers[$0.id] == nil }
         let languages = Set(books.flatMap { $0.languages ?? [] }).sorted { app.bookLanguage($0).localizedStandardCompare(app.bookLanguage($1)) == .orderedAscending }
         let current = [language, app.language.rawValue, "en"].compactMap(\.self).first(where: languages.contains) ?? languages.first
-        let offers = books.filter { current != nil && $0.languages?.contains(current ?? "") == true }.sorted { ($0.title(app), $0.size) < ($1.title(app), $1.size) }
-        let selected = changed.flatMap { $0.language == current ? $0.books : nil } ?? BookSet.suggestion(offers, owned: owned, limit: limit * 1_000_000_000)
+        let offers = books.filter { current != nil && $0.languages?.contains(current ?? "") == true && (manuals || !$0.isManual) }.sorted { ($0.title(app), $0.size) < ($1.title(app), $1.size) }
+        let selected = changed.flatMap { $0.language == current ? $0.books : nil } ?? BookSet.suggestion(offers, owned: owned, manuals: manuals, limit: limit * 1_000_000_000)
         let chosen = offers.filter { selected.contains($0.id) }
         let total = chosen.reduce(0) { $0 + $1.size }
         let used = owned.reduce(0) { $0 + $1.size }
@@ -101,7 +108,7 @@ struct BookSetView: View {
                 switch store.check {
                 case .running: ProgressView(app.text("Checking…"))
                 case let .failed(error): DetailLabel(title: app.text("The list is not available", table: "Packages"), detail: PackagesView.message(error, app), symbol: "wifi.exclamationmark", color: .orange)
-                case .done where offers.isEmpty: Text(app.text("The list has no new books.", table: "Books")).foregroundStyle(.secondary)
+                case .done where books.isEmpty: Text(app.text("The list has no new books.", table: "Books")).foregroundStyle(.secondary)
                 case .none, .done: EmptyView()
                 }
                 if store.refused > 0 { Text(app.text("Refused because the signature or the content is not correct — \(store.refused)", table: "Packages")).foregroundStyle(.secondary) }
@@ -118,6 +125,17 @@ struct BookSetView: View {
                     if used > 0 { LabeledContent(app.text("On this iPhone", table: "Books"), value: app.bytes(used)) }
                 } footer: {
                     Text(app.text("Luchina suggests a set for this storage. It takes medicine and travel first and general knowledge last. You can change the set.", table: "Books"))
+                }
+                if books.contains(where: \.isManual) {
+                    Section {
+                        Toggle(app.text("Software manuals", table: "Books"), isOn: Binding(get: { manuals }, set: { manuals = $0; changed = nil })).accessibilityIdentifier("books.manuals")
+                    } footer: {
+                        if manuals, !offers.contains(where: \.isManual) {
+                            Text(app.text("There are no manuals in this language. Most manuals are in English. To see them, change the language of the books.", table: "Books")).accessibilityIdentifier("books.manuals.none")
+                        } else {
+                            Text(app.text("For programming and computer administration. The set includes them only if you turn this on.", table: "Books"))
+                        }
+                    }
                 }
                 ForEach(offers) { book in
                     Section {
