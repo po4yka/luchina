@@ -72,7 +72,7 @@ A reviewer who did not write the search made two sets of new queries in all nine
 
 | Set | Correct guide first, before the corrections | After the corrections |
 | --- | --- | --- |
-| First set, 104 queries. The corrections used it | 80 (77 %) | 96 (92 %) |
+| First set, 104 queries. The corrections used it | 80 (77 %) | 97 (93 %) |
 | Second set, 68 queries. It was measured before a change for it | 46 (68 %) | 65 (96 %) |
 
 In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 601 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
