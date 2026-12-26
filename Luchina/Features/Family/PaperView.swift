@@ -24,6 +24,13 @@ struct PaperView: View {
         _selection = State(initialValue: PaperSelection(plan, app: app))
     }
 
+    /// Without a selected contact or meeting point, the paper has no code.
+    private var canPrintCode: Bool {
+        var selection = selection
+        selection.code = true
+        return PaperPlan(plan: plan, selection: selection, format: format, app: app).codeText != nil
+    }
+
     var body: some View {
         Form {
             Section {
@@ -71,8 +78,10 @@ struct PaperView: View {
             Section {
                 Toggle(app.text("If there is no news"), isOn: $selection.rules)
                 Toggle(app.text("Responsibilities", table: "Family"), isOn: $selection.duties)
-                Toggle(app.text("QR code with contacts and meeting points", table: "Documents"), isOn: $selection.code)
-                    .accessibilityIdentifier("paper.code")
+                if canPrintCode {
+                    Toggle(app.text("QR code with contacts and meeting points", table: "Documents"), isOn: $selection.code)
+                        .accessibilityIdentifier("paper.code")
+                }
                 let paper = PaperPlan(plan: plan, selection: selection, format: format, app: app)
                 if !paper.codeIsComplete {
                     Label(app.text("The code has no space for all selected lines. Select fewer contacts or meeting points.", table: "Documents"), systemImage: "exclamationmark.triangle")

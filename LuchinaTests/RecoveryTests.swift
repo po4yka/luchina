@@ -358,7 +358,7 @@ private func document(_ name: String, _ pdf: DocumentPDF) -> FamilyDocument {
     @Test func `a copy goes over the encrypted connection`() async throws {
         let family = try await Family()
         _ = try add("Synthetic passport", to: family.ann)
-        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 800) })
+        #expect(family.ann.update { $0.windowNote = String(repeating: "Synthetic ", count: 6000) })
         let (left, right) = (TestCarrier(), TestCarrier())
         left.other = right
         let (a, b) = (Nearby(session: family.ann) { [left] }, Nearby(session: family.ben) { [right] })
