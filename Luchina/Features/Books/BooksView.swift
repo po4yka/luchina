@@ -91,7 +91,8 @@ struct BookSetView: View {
         let books = store.available.filter { $0.isBook && store.installed[$0.id] == nil && store.transfers[$0.id] == nil }
         let languages = Set(books.flatMap { $0.languages ?? [] }).sorted { app.bookLanguage($0).localizedStandardCompare(app.bookLanguage($1)) == .orderedAscending }
         let current = [language, app.language.rawValue, "en"].compactMap(\.self).first(where: languages.contains) ?? languages.first
-        let offers = books.filter { current != nil && $0.languages?.contains(current ?? "") == true && (manuals || !$0.isManual) }.sorted { ($0.title(app), $0.size) < ($1.title(app), $1.size) }
+        let all = books.filter { current != nil && $0.languages?.contains(current ?? "") == true }
+        let offers = all.filter { manuals || !$0.isManual }.sorted { ($0.title(app), $0.size) < ($1.title(app), $1.size) }
         let selected = changed.flatMap { $0.language == current ? $0.books : nil } ?? BookSet.suggestion(offers, owned: owned, manuals: manuals, limit: limit * 1_000_000_000)
         let chosen = offers.filter { selected.contains($0.id) }
         let total = chosen.reduce(0) { $0 + $1.size }
@@ -128,7 +129,13 @@ struct BookSetView: View {
                 }
                 if books.contains(where: \.isManual) {
                     Section {
-                        Toggle(app.text("Software manuals", table: "Books"), isOn: Binding(get: { manuals }, set: { manuals = $0; changed = nil })).accessibilityIdentifier("books.manuals")
+                        Toggle(app.text("Software manuals", table: "Books"), isOn: Binding(get: { manuals }, set: {
+                            manuals = $0
+                            // The books that the user selected stay.
+                            if $0, let own = changed, own.language == current {
+                                changed = (current, BookSet.addManuals(to: own.books, from: all, owned: owned, limit: limit * 1_000_000_000))
+                            }
+                        })).accessibilityIdentifier("books.manuals")
                     } footer: {
                         if manuals, !offers.contains(where: \.isManual) {
                             Text(app.text("There are no manuals in this language. Most manuals are in English. To see them, change the language of the books.", table: "Books")).accessibilityIdentifier("books.manuals.none")

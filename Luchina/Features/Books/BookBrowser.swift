@@ -85,27 +85,35 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     """
 
     /// A page of DevDocs keeps an empty column of 256 points for a list that its script would show. On an iPhone this leaves no space for the text.
-    /// Most books have only light colors. In the dark appearance such a page gets inverted colors, and its pictures keep their own colors. A page with its own dark colors does not change.
-    private static let style = """
+    private static let layout = """
     const style = document.createElement('style')
     style.textContent = `
         pre { overflow-x: auto !important; max-width: 100% }
-        devdocs-navbar ~ ._container { margin-left: 0 !important }
-        @media screen and (prefers-color-scheme: dark) {
-            html.luchina-light { background: white; filter: invert(1) hue-rotate(180deg) }
-            html.luchina-light :is(img, video, svg image) { filter: invert(1) hue-rotate(180deg) }
-        }`
+        devdocs-navbar ~ ._container { margin-left: 0 !important }`
     document.head?.append(style)
-    const dark = matchMedia('(prefers-color-scheme: dark)')
+    """
+
+    /// Most manuals have only light colors. In the dark appearance such a page gets inverted colors, and its pictures keep their own colors on a white background, because black lines on a transparent background would be invisible. A page with its own dark colors does not change.
+    /// Other books stay light: a label that lies on a picture, as on the maps of Wikipedia, would become white on a light picture.
+    private static let dark = """
+    const colors = document.createElement('style')
+    colors.textContent = `
+        @media screen and (prefers-color-scheme: dark) {
+            html.luchina-light { color-scheme: only light; background: white; filter: invert(1) hue-rotate(180deg) }
+            html.luchina-light :is(img, video) { background: white; filter: invert(1) hue-rotate(180deg) }
+        }`
+    document.head?.append(colors)
     const invert = () => {
         const root = document.documentElement
         root.classList.remove('luchina-light')
-        const colors = [document.body, root].filter(Boolean).map(item => getComputedStyle(item).backgroundColor.match(/[\\d.]+/g).map(Number))
-        const color = colors.find(([, , , alpha = 1]) => alpha > 0.5)
+        const colors = [document.body, root].filter(Boolean).map(item => getComputedStyle(item).backgroundColor)
+        // Other forms such as `oklch()` have other numbers. Such a page keeps its colors.
+        if (!colors.every(color => /^rgba?\\(/.test(color))) return
+        const color = colors.map(color => color.match(/[\\d.]+/g).map(Number)).find(([, , , alpha = 1]) => alpha > 0.5)
         const isLight = color ? color[0] + color[1] + color[2] > 382 : !getComputedStyle(root).colorScheme.includes('dark')
         root.classList.toggle('luchina-light', isLight)
     }
-    dark.addEventListener('change', invert)
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invert)
     invert()
     """
 
@@ -119,8 +127,10 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     @ObservationIgnored private var decision = 0
     @ObservationIgnored private var redirected = false
     @ObservationIgnored private var restarted = false
+    @ObservationIgnored private let isManual: Bool
 
-    init(resolve: @escaping @Sendable (String) async -> String?, load: @escaping @Sendable (String) async -> BookPage?) {
+    init(isManual: Bool = false, resolve: @escaping @Sendable (String) async -> String?, load: @escaping @Sendable (String) async -> BookPage?) {
+        self.isManual = isManual
         self.resolve = resolve
         let setup = WKWebViewConfiguration()
         // Nothing about the reading stays on the disk.
@@ -176,7 +186,8 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         let content = view.configuration.userContentController
         content.removeAllUserScripts()
         content.addUserScript(WKUserScript(source: Self.links, injectionTime: .atDocumentStart, forMainFrameOnly: false, in: .defaultClient))
-        content.addUserScript(WKUserScript(source: Self.style, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
+        content.addUserScript(WKUserScript(source: Self.layout, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
+        if isManual { content.addUserScript(WKUserScript(source: Self.dark, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient)) }
         content.addUserScript(WKUserScript(source: script, injectionTime: .atDocumentEnd, forMainFrameOnly: true, in: .defaultClient))
         view.evaluateJavaScript(script, in: nil, in: .defaultClient)
     }

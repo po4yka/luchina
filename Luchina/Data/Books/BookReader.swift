@@ -16,6 +16,8 @@ struct BookHit: Identifiable, Equatable, Sendable {
 struct BookHits: Equatable, Sendable {
     var titles: [BookHit] = []
     var text: [BookHit] = []
+    /// The words that the titles match, if no title has all words of the search.
+    var fewer: String?
     /// The search data is damaged. The hits can be incomplete.
     var failed = false
 }
@@ -103,12 +105,17 @@ private actor BookFile {
         var failed = ObjCBool(false)
         var titles = unique(archive.titles(matching: words, limit: 15, failed: &failed))
         // A title must have all words. Without a text index, `git rebase --onto` would not find the page `git-rebase`.
-        var fewer = words.split(separator: " ")
-        while titles.isEmpty, !archive.searchesText, !failed.boolValue, fewer.count > 1 {
-            fewer.removeLast()
-            titles = unique(archive.titles(matching: fewer.joined(separator: " "), limit: 15, failed: &failed))
+        var rest = words.split(separator: " ")
+        var fewer: String?
+        while titles.isEmpty, !archive.searchesText, !failed.boolValue, rest.count > 1 {
+            // A long search does not delay the next one.
+            guard number == last.withLock({ $0 }) else { return nil }
+            rest.removeLast()
+            let words = rest.joined(separator: " ")
+            titles = unique(archive.titles(matching: words, limit: 15, failed: &failed))
+            if !titles.isEmpty { fewer = words }
         }
         let text = unique(archive.text(matching: words, limit: 30, failed: &failed), without: titles)
-        return BookHits(titles: titles, text: text, failed: failed.boolValue)
+        return BookHits(titles: titles, text: text, fewer: fewer, failed: failed.boolValue)
     }
 }

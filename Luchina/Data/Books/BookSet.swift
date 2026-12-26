@@ -2,13 +2,10 @@ import Foundation
 
 /// Selects books for a storage limit. The ID of a book is `book.<topic>.<language>` with an optional edition, for example `book.wikipedia.ru.top-mini`. The topic of a software manual starts with `manual-`, for example `book.manual-git.en`.
 enum BookSet {
-    /// The order of the suggestion. Other topics come after these, and general knowledge is after them.
+    /// The order of the suggestion. Other topics come after these, and general knowledge is last.
     private static let first = ["wikimed", "wikivoyage", "medlineplus", "ifixit"]
 
-    private static func rank(_ topic: String) -> Int {
-        if topic.hasPrefix("manual-") { return .max }
-        return topic == "wikipedia" ? .max - 1 : first.firstIndex(of: topic) ?? first.count
-    }
+    private static func rank(_ topic: String) -> Int { topic == "wikipedia" ? .max : first.firstIndex(of: topic) ?? first.count }
 
     static func topic(_ id: String) -> String {
         let parts = id.split(separator: ".")
@@ -19,10 +16,20 @@ enum BookSet {
 
     /// First takes the smallest edition of each topic, so that a large book does not displace the others. Then uses the rest for larger editions.
     /// The limit includes the books that the user already has. A topic that the user has in the same language is not suggested again.
-    /// Software manuals do not help in an emergency. They are a part of the set only on request, and they come after all other books.
+    /// Software manuals do not help in an emergency. They are a part of the set only on request.
     static func suggestion(_ books: [PackageManifest], owned: [PackageManifest] = [], manuals: Bool = false, limit: Int64) -> Set<String> {
+        let reference = select(books.filter { !isManual($0.id) }, owned: owned, limit: limit)
+        return manuals ? addManuals(to: reference, from: books, owned: owned, limit: limit) : reference
+    }
+
+    /// Manuals get only the space that the selected books leave, so they never replace a book.
+    static func addManuals(to selected: Set<String>, from books: [PackageManifest], owned: [PackageManifest] = [], limit: Int64) -> Set<String> {
+        selected.union(select(books.filter { isManual($0.id) }, owned: owned + books.filter { selected.contains($0.id) }, limit: limit))
+    }
+
+    private static func select(_ books: [PackageManifest], owned: [PackageManifest], limit: Int64) -> Set<String> {
         let new = books.filter { book in
-            (manuals || !isManual(book.id)) && !owned.contains { topic($0.id) == topic(book.id) && !Set($0.languages ?? []).isDisjoint(with: book.languages ?? []) }
+            !owned.contains { topic($0.id) == topic(book.id) && !Set($0.languages ?? []).isDisjoint(with: book.languages ?? []) }
         }
         let editions = Dictionary(grouping: new) { topic($0.id) }.mapValues { $0.sorted { ($0.size, $0.id) < ($1.size, $1.id) } }
         let order = editions.keys.sorted { (rank($0), $0) < (rank($1), $1) }

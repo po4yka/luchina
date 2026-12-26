@@ -101,10 +101,17 @@ final class BookFlowTests: XCTestCase {
         XCTAssertTrue(app.switches["offer.book.wikivoyage.en"].waitForExistence(timeout: 10))
         let manual = app.switches["offer.book.manual-git.en"]
         XCTAssertFalse(manual.exists)
+        let travel = app.switches["offer.book.wikivoyage.en"]
+        tap(travel.switches.firstMatch)
+        XCTAssertEqual(travel.value as? String, "0")
+        if !app.switches["books.manuals"].isHittable { app.swipeDown() }
         // A tap in the middle of a row does not change its switch.
         tap(app.switches["books.manuals"].switches.firstMatch)
         XCTAssertTrue(manual.waitForExistence(timeout: 8))
         XCTAssertEqual(manual.value as? String, "1")
+        // The book that the user removed does not come back.
+        if !travel.exists { app.swipeUp() }
+        XCTAssertEqual(travel.value as? String, "0")
         capture("manuals")
         tap(app.buttons["books.download"])
         tap(app.buttons["book.book.manual-git.en"])
