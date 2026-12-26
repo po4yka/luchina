@@ -13,7 +13,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Packages | Public files in `Application Support/Packages`, outside backups. They are readable after the first unlock of the iPhone, also with a locked plan. The IDs can reveal a selected country or book. The signed description of a removed package stays, so an older version cannot replace it. The permission for mobile data is in the app preferences. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
 
-[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences, the free space, which the packages screen shows and checks before a download, and the time since boot, which the shelter timer uses to measure elapsed time.
+[Vault](../Luchina/Data/Vault.swift) creates the private directory with complete file protection, excludes it from backup and disables CloudKit for the store. Encryption covers the payload. File names, size, database structure and modification times can still reveal information. The [privacy manifest](../Luchina/Resources/PrivacyInfo.xcprivacy) declares access to the app's own preferences, the free space, which the packages screen shows and checks before a download, the time since boot, which the shelter timer uses to measure elapsed time, and the size of files in the app container, which the book library reads.
 
 ## Access and failure
 

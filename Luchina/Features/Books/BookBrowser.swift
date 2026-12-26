@@ -66,7 +66,9 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }
 
     /// WebKit also connects to the site of a link when the user taps it, before it asks the navigation delegate. A closed shadow tree hides its links, so the script cancels each tap and then does only what is permitted.
+    /// A long press on a link would start to drag its address.
     private static let links = """
+    addEventListener('dragstart', event => event.preventDefault(), true)
     addEventListener('click', event => {
         event.preventDefault()
         const item = event.composedPath().find(node => ['a', 'area', 'summary'].includes(node.localName))
@@ -82,7 +84,10 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }, true)
     """
 
+    private static let types: Set = ["text/html", "application/xhtml+xml", "text/plain", "application/pdf"]
+
     @ObservationIgnored let view: WKWebView
+    var page: String? { view.url.map(BookPages.path) }
     @ObservationIgnored private var isBlocked = false
     @ObservationIgnored private let resolve: @Sendable (String) async -> String?
     @ObservationIgnored private var observers: [NSKeyValueObservation] = []
@@ -98,6 +103,8 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         // One more barrier: a request that the page policy does not cover goes to a closed port of this iPhone.
         setup.websiteDataStore.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: 9))]
         setup.defaultWebpagePreferences.allowsContentJavaScript = false
+        // This check can ask a server about an address.
+        setup.preferences.isFraudulentWebsiteWarningEnabled = false
         setup.mediaTypesRequiringUserActionForPlayback = .all
         setup.setURLSchemeHandler(BookPages(load: load), forURLScheme: BookPages.scheme)
         view = WKWebView(frame: .zero, configuration: setup)
@@ -175,7 +182,9 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     }
 
     func webView(_: WKWebView, decidePolicyFor response: WKNavigationResponse) async -> WKNavigationResponsePolicy {
-        if response.canShowMIMEType { return .allow }
+        // The web view can also convert Office files and web archives. A book does not need them.
+        let type = response.response.mimeType ?? ""
+        if response.canShowMIMEType, type.hasPrefix("image/") || Self.types.contains(type) { return .allow }
         pageFailed = true
         return .cancel
     }

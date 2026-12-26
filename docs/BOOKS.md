@@ -50,7 +50,7 @@ The sizes are from the [Kiwix catalog](https://library.kiwix.org) on 26 December
 - **Build** — [fetch-corekiwix.sh](../scripts/fetch-corekiwix.sh) downloads CoreKiwix 15.0.0, compares a fixed SHA-256 hash and keeps the parts for iPhone and the ARM64 simulator in `.build/`. XcodeGen runs it before it writes the project. A build without internet works after the first download.
 - **Search** — The app searches the title index and the text index of the book. Titles come first. The text index knows the word forms of its language. A book without a text index says that only titles are searched.
 - **Text size** — Pages follow the text size of iOS. The app sets the CSS `zoom` of the page and gives a page without a viewport the width of the iPhone. With large text, a wide table scrolls horizontally.
-- **Private data** — The app does not save the reading history, the search text or the position. The web view keeps its data in memory only. The library closes when the app goes to the background.
+- **Private data** — The app does not save the reading history, the search text or the position. The web view keeps its data in memory only. The library closes when the app goes to the background. After an update of an open book, the reader opens the new edition at the same page.
 
 ## Untrusted content
 
@@ -60,14 +60,14 @@ A signature proves the origin of a book and not that its content is safe.
 | --- | --- |
 | A page asks for content from the network | The web view gets each page through the scheme `book:` with a content policy that permits only the same book. The navigation check cancels each other address. WebKit connects to a site for `preconnect` and for a tap on a link before these checks, and it does not use the proxy. A rule list blocks the first, and a script of the app stops the second. As one more barrier, the proxy of the web view is a closed port of the iPhone. |
 | A script in a page | Scripts of a page are off for all books. Only two short scripts of the app run, for the text size and for links. A book that needs scripts is not suitable for the catalog. |
-| A link to a site | The app shows the address as text. The user can copy it. |
+| A link to a site | The app shows the address as text. The user can copy it. A long press does not drag the address. If the user selects text, the menu of iOS offers Look Up, Translate and Share. These functions belong to iOS and can use the network. |
+| Another file format | The reader shows only HTML, plain text, images and PDF. It refuses the other formats that the web view can open, for example web archives and Office files. |
 | A damaged file | The library reports an error, and the app shows it. A page that is damaged or larger than 64 MB is not shown. |
-| A damaged search index | Xapian can search without an end in a damaged index. The search has its own queue and opens the file separately, so pages still open. After 10 seconds the app says that the search does not work correctly. It says the same after an error of the library. A search without an end uses processor time until the app ends, but one book never has more than one. |
-| An error in the memory handling of the library | The library is C++ code in the process of the app. An unknown error can end the app. The signature, the hash and `zimcheck` reduce this risk. They do not remove it. |
+| A damaged search index | Xapian can search without an end in a damaged index. The search has its own queue and opens the file separately, so pages and other books still open. After 10 seconds the app says that the search does not work correctly. It says the same after an error of the library. A search without an end uses processor time until the app ends, but one book never has more than one. |
+| An error in the memory handling of the library | The library is C++ code in the process of the app. An error can end the app. Xapian did this with a search index that had random damage at its start. Only a search opens the index, so the user can still read the pages after a new start. The signature, the hash and `zimcheck` reduce this risk. They do not remove it. |
 
 ## Limits
 
-- After an update of a book that is open, a search can fail until the user opens the book again.
 - The app does not show a page larger than 64 MB. The library can still unpack a larger block of a damaged book in memory, and iOS can then end the app.
 - The keyboard of iOS can learn words from the search. The app has no control of this.
 
@@ -92,6 +92,8 @@ Results of 26 December 2026 in the iPhone 17e simulator with iOS 27.3:
 | 74 openZIM test files | The app refused 52. It opened the other files and read them without a crash. |
 | App size, Release for iPhone, not signed | 20.3 MB before, 34.1 MB with the library. The compressed size increased from 9.2 MB to 15.2 MB. |
 
-On a Mac, the same library code read 4,500 files with random damage without a crash. In a further series, a damaged search index caused a search without an end, as the table above describes.
+On a Mac, the same library code read 4,500 files with random damage without a crash. In a further series, a damaged search index caused a search without an end, as the table above describes. In the simulator, 1,693 files with one changed byte in the text index gave one search without an end and no crash. During that search, a second book opened and found its pages. Damage at the start of an index ended the app.
+
+A review with real taps, long presses and drags in the simulator found no connection and no DNS request from a page. It included links, `dns-prefetch`, a video playlist with network addresses, a PDF with a link, SVG, XML and nested frames.
 
 Not checked: a physical iPhone, a book larger than 122 MB, a book in another language than Russian, and VoiceOver by hand.

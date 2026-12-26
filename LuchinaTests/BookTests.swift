@@ -84,6 +84,14 @@ private func use(_ url: URL) async -> Bool {
 
     @Test func refusesAMissingFile() async { #expect(await BookReader.open(URL(filePath: "/missing.zim")) == nil) }
 
+    @Test func readsPagesAfterTheFileIsDeleted() async throws {
+        let file = try damaged { _ in }
+        let reader = try #require(await BookReader.open(file))
+        try FileManager.default.removeItem(at: file)
+        #expect(await reader.page("Горное_озеро") != nil)
+        #expect(await reader.search("фонари") == BookHits(failed: true))
+    }
+
     /// The files of openZIM have no license for a copy in this repository. `docs/BOOKS.md` shows how to run this test.
     @Test(.enabled(if: ProcessInfo.processInfo.environment["ZIM_TEST_DATA"] != nil))
     func survivesTheOpenZIMFiles() async throws {
@@ -181,6 +189,8 @@ private func use(_ url: URL) async -> Bool {
         #expect(await value(browser.view, "location.href") == "book://page/a#x")
         #expect(browser.external == nil)
 
+        #expect(await value(browser.view, "String(document.getElementById('link').dispatchEvent(new DragEvent('dragstart', { bubbles: true, cancelable: true })))") == "false")
+
         _ = await value(browser.view, "document.getElementById('link').click()")
         try await wait { browser.external != nil }
         #expect(browser.external?.absoluteString == server.address + "/link")
@@ -201,6 +211,13 @@ private func use(_ url: URL) async -> Bool {
         browser.setTextSize(200)
         try await wait { ((try? await measure()) ?? usual) != usual }
         for (large, small) in zip(try await measure(), usual) { #expect(abs(large / small - 2) < 0.1, "\(small) \(large)") }
+    }
+
+    @Test(arguments: ["application/x-webarchive", "text/rtf", "text/xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"])
+    func refusesOtherFormats(type: String) async throws {
+        let browser = BookBrowser(resolve: { $0 }, load: { BookPage(path: $0, type: type, data: Data("x".utf8)) })
+        browser.open("a")
+        try await wait { browser.pageFailed }
     }
 
     @Test func showsTheContentOfTheBook() async throws {

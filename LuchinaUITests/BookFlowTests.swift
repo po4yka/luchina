@@ -18,8 +18,8 @@ final class BookFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["books.notice"].firstMatch.waitForExistence(timeout: 8))
     }
 
-    private func publish(_ server: PackageServer, _ id: String, _ data: Data, language: String = "ru") {
-        server.publish(TestPackage(id: id, type: "book", files: ["book.zim": data], changes: [
+    private func publish(_ server: PackageServer, _ id: String, _ data: Data, language: String = "ru", version: Int = 1) {
+        server.publish(TestPackage(id: id, version: version, type: "book", files: ["book.zim": data], changes: [
             "name": ["en": "Synthetic \(id)", "ru": "Учебная книга"], "languages": [language], "license": "CC-BY-SA-4.0", "attribution": "Test authors",
         ]))
     }
@@ -89,6 +89,39 @@ final class BookFlowTests: XCTestCase {
         tap(app.buttons["public.urgent"].firstMatch)
         XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
         XCTAssertFalse(text("Учебная книга").isHittable)
+    }
+
+    func testAnOpenBookContinuesAfterItsUpdate() throws {
+        let server = try PackageServer()
+        let id = "book.wikivoyage.en"
+        try publish(server, id, book(), language: "en")
+        open(server)
+        tap(app.buttons["books.choose"])
+        tap(app.buttons["books.check"])
+        tap(app.buttons["books.download"])
+        XCTAssertTrue(app.buttons["book.\(id)"].waitForExistence(timeout: 10))
+        try publish(server, id, book(), language: "en", version: 2)
+        let file = "/\(id)/2/book.zim"
+        server.hold(file, 1000)
+        tap(app.buttons["books.packages"])
+        tap(app.buttons["packages.check"])
+        // The installed version has the same identifier.
+        tap(app.buttons.matching(NSPredicate(format: "identifier == %@ AND label CONTAINS 'Update available'", "package.\(id)")).firstMatch)
+        tap(app.buttons["package.download"])
+        XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["book.\(id)"])
+        tap(app.webViews.links["Старое название"])
+        XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["book.back"].isEnabled)
+        server.hold(file, nil)
+        // The new edition has no reading history, but it shows the same page.
+        let reopened = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isEnabled == false"), object: app.buttons["book.back"])
+        XCTAssertEqual(XCTWaiter.wait(for: [reopened], timeout: 20), .completed)
+        XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))
+        tap(app.searchFields.firstMatch)
+        app.searchFields.firstMatch.typeText("фонари")
+        XCTAssertTrue(app.buttons["book.hit"].firstMatch.waitForExistence(timeout: 12))
     }
 
     func testDamagedBookShowsAnErrorAndTheAppContinues() throws {

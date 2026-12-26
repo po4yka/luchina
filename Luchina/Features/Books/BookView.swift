@@ -10,6 +10,7 @@ struct BookView: View {
     @Environment(\.appLocale) private var app
     let package: InstalledPackage
     @State private var phase = Phase.opening
+    @State private var opened: URL?
     @State private var query = ""
     @State private var hits: BookHits?
     @State private var isSlow = false
@@ -27,18 +28,23 @@ struct BookView: View {
                                        description: Text(app.text("The file is damaged or has an unknown format. Remove the book in Offline packages and download it again.", table: "Books")))
                     .accessibilityIdentifier("book.damaged")
             case let .open(reader, browser):
-                content(reader, browser)
+                content(reader, browser).id(ObjectIdentifier(browser))
             }
         }
         .navigationTitle(package.manifest.title(app))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-        .task {
-            guard case .opening = phase else { return }
+        // An update deletes the files of the earlier edition, also while the book is open.
+        .task(id: package.folder) {
+            let folder = package.folder
+            guard opened != folder else { return }
+            defer { opened = folder }
             guard let url = package.book, let reader = await BookReader.open(url) else { phase = .damaged; return }
+            var page: String?
+            if case let .open(_, earlier) = phase, let path = earlier.page { page = await reader.resolve(path) }
             let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
             browser.setTextSize(Int(textSize))
-            browser.open(reader.home)
+            browser.open(page ?? reader.home)
             phase = .open(reader, browser)
         }
     }
