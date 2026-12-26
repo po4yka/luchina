@@ -72,15 +72,14 @@ final class PackageTransfers: NSObject, URLSessionDownloadDelegate {
 
     func urlSession(_: URLSession, task: URLSessionTask, didCompleteWithError error: (any Error)?) {
         guard let error = error as NSError?, let file = PackageTask(task) else { return }
+        let isCancelled = error.domain == NSURLErrorDomain && error.code == NSURLErrorCancelled
+        // The app itself also cancels tasks. Only a stop by the system has a reason.
+        // `PackageStore` saves the data of its own stop. A second write here could keep a folder that a cancel deletes.
+        if isCancelled, error.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] == nil { return }
         if let data = error.userInfo[NSURLSessionDownloadTaskResumeData] as? Data {
             folder.saveResume(data, id: file.id, version: file.version, path: file.path)
         }
-        if error.domain == NSURLErrorDomain, error.code == NSURLErrorCancelled {
-            // The app itself also cancels tasks. Only a stop by the system has a reason.
-            if error.userInfo[NSURLErrorBackgroundTaskCancelledReasonKey] != nil { report.yield(.failed(file, nil)) }
-        } else {
-            report.yield(.failed(file, PackageError(transfer: error)))
-        }
+        report.yield(.failed(file, isCancelled ? nil : PackageError(transfer: error)))
     }
 
     func urlSessionDidFinishEvents(forBackgroundURLSession session: URLSession) {

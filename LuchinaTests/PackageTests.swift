@@ -522,7 +522,8 @@ private let part = "tiles/a.bin"
 
     @Test func `a package cannot show an app guide without an approval`() async throws {
         let test = try Fixture()
-        var guide = try #require(JSONSerialization.jsonObject(with: #require(GuideLibrary.bundledFiles["meeting-point"])) as? [String: Any])
+        let bundled = try #require(GuideLibrary.bundledFiles["meeting-point"])
+        var guide = try #require(JSONSerialization.jsonObject(with: bundled) as? [String: Any])
         guide["version"] = 2
         let file = try JSONSerialization.data(withJSONObject: guide)
         try await test.install(TestPackage(id: "guides", type: "guides", files: ["Guides/meeting-point.json": file]))
@@ -535,7 +536,10 @@ private let part = "tiles/a.bin"
         _ = try test.folder.stage(signed(package), for: "map.test")
         try FileManager.default.removeItem(at: test.root.appending(path: "Staging/map.test/1/Files"))
         test.restart()
-        try await test.install(package)
+        try await test.wait { test.store.transfers["map.test"]?.state == .paused }
+        test.server.publish(package)
+        test.store.start("map.test")
+        try await test.wait { !test.store.installed.isEmpty }
     }
 
     @Test func `a failed activation keeps the installed version and the withdrawals`() async throws {
@@ -563,28 +567,27 @@ private let part = "tiles/a.bin"
         test.server.hold(path, 2_000_000)
         await test.store.checkForPackages()
         test.store.start("map.test")
-        for (cellular, limit) in [(true, 4_000_000), (false, 5_000_000)] {
-            let before = Int64(limit == 4_000_000 ? 1_000_000 : 3_000_000)
+        // Progress events can stop before the held byte.
+        for (cellular, before, limit) in [(true, 1_000_000, 4_000_000), (false, 2_400_000, 5_000_000)] as [(Bool, Int64, Int)] {
             try await test.wait { test.store.transfers["map.test"]?.total ?? 0 > before }
             test.store.setCellular(cellular)
             // The last call for this package ends after the move.
             await test.store.start("map.test").value
             let tasks = await test.store.tasks()
             #expect(tasks.count == 1)
-            for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) {
-                #expect(request.allowsCellularAccess == cellular && request.allowsExpensiveNetworkAccess == cellular
-                    && request.allowsConstrainedNetworkAccess == cellular, "\(cellular)")
+            // The limit of the Wi-Fi session is in its configuration. A resumed request must not keep it in the other session.
+            for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) where cellular {
+                #expect(request.allowsCellularAccess && request.allowsExpensiveNetworkAccess && request.allowsConstrainedNetworkAccess)
             }
             test.server.hold(path, limit)
         }
         test.server.hold(path, nil)
         try await test.wait { !test.store.installed.isEmpty }
         #expect(try test.content() == data)
-        print("REQUESTS", test.server.requests)
         #expect(test.server.requests.last?.range ?? 0 > 0, "\(test.server.requests)")
     }
 
-    @Test(arguments: [false, true]) func `cancel and remove stop a background download`(remove: Bool) async throws {
+    @Test(arguments: [false, true, false, true, false, true]) func `cancel and remove stop a background download`(remove: Bool) async throws {
         let test = try Fixture(background: true)
         try await test.install(TestPackage(files: [part: bytes(100)]))
         test.server.publish(TestPackage(version: 2, files: [part: bytes(3_000_000), "b.bin": bytes(3_000_000)]))
@@ -598,6 +601,6 @@ private let part = "tiles/a.bin"
         test.server.hold("/map.test/2/b.bin", nil)
         #expect(await test.store.tasks().isEmpty)
         #expect(test.store.transfers.isEmpty && test.store.installed["map.test"]?.manifest.version == (remove ? nil : 1))
-        #expect(try FileManager.default.contentsOfDirectory(atPath: test.root.appending(path: "Staging").path).isEmpty)
+        #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.appending(path: "Staging").path) == [])
     }
 }
