@@ -13,19 +13,21 @@ final class RecoveryFlowTests: XCTestCase {
     }
 
     private func openFamily() {
-        tap(app.tabBars.buttons.element(boundBy: 1))
+        openTab(1)
         XCTAssertFalse(any("family.documents").exists || any("family.recovery").exists)
         tap(app.buttons["private.unlock"])
     }
 
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
+    private func openTab(_ index: Int) {
+        let tab = app.tabBars.buttons.element(boundBy: index)
+        XCTAssertTrue(tab.appears())
+        tab.tap()
+    }
+
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !(element.appears(timeout: 4) && element.isHittable) {
-            for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
-        }
-        // The list can still move after the last swipe.
-        XCTAssertTrue(element.becomesHittable(timeout: 3), "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 
@@ -209,7 +211,7 @@ final class RecoveryFlowTests: XCTestCase {
         addDocument("Synthetic")
         capture("documents-\(locale)")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap(app.tabBars.buttons.element(boundBy: 0))
+        openTab(0)
         openCardEditor()
         capture("card-\(locale)")
     }
