@@ -19,6 +19,7 @@ import SwiftUI
         .measure,
         .storm,
         .units,
+        .phrasebook,
         .shelter,
     ]
 }

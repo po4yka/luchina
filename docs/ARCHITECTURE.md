@@ -191,6 +191,8 @@ The calculations of the other tools are in Rust, one module for each tool. Each 
 
 A tool applies `runsWhileVisible` to stop its hardware and `keepsAwake` to hold off Auto-Lock while a signal, a sensor or a storm timer runs. `keepsAwake` also locks the private plan, as `managesLight` does. The Urgent sheet covers the stop button, so it stops the sound. A light signal continues. If the light or the sound of Morse code fails, the other output continues and the screen shows the problem.
 
+[Phrasebook](../Luchina/Features/Tools/Phrasebook.swift) reads one file for each language and hides the urgent phrases without a human review. [PhraseSpeaker](../Luchina/Features/Tools/PhrasebookView.swift) uses the playback audio category while it speaks and then restores the default category. See [Phrasebook](PHRASEBOOK.md) for the files and the review.
+
 The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
 
 ## Build boundaries

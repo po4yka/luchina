@@ -1,0 +1,36 @@
+{
+  "content": "c7b77f607196b6cb",
+  "backTranslation": {
+    "vendor": "Anthropic",
+    "model": "claude-opus-5-6",
+    "date": "2026-12-26",
+    "findings": [
+      {
+        "phrase": "fire",
+        "text": "(medium) 'Tu się pali' also reads as 'people smoke here', so it may not be taken as a fire alarm; better: Tu jest pożar.",
+        "resolution": "Kept. The first wording can also mean that people smoke here."
+      },
+      {
+        "phrase": "language",
+        "text": "(low) says 'this language', unclear which if the listener did not choose it; better: Nie mówię po polsku.",
+        "resolution": "Changed to: Nie mówię po polsku."
+      },
+      {
+        "phrase": "phone",
+        "text": "(low) does not say whose phone, can mean a public or any phone; better: Czy mogę skorzystać z Pana/Pani telefonu?",
+        "resolution": "Kept. A form with Pan or Pani needs the gender of the listener. The speaker shows the telephone or asks its owner."
+      },
+      {
+        "phrase": "injured",
+        "text": "(low) slightly stiff word order and noun phrase; better: Ktoś jest ranny.",
+        "resolution": "Changed to: Ktoś jest ranny."
+      },
+      {
+        "phrase": "fire",
+        "text": "(low) understandable but stiff as a cry of alarm; better: Tu się pali!",
+        "resolution": "Kept. The first wording can also mean that people smoke here."
+      }
+    ]
+  },
+  "review": null
+}
