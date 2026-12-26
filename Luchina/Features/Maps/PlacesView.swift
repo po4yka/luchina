@@ -146,9 +146,10 @@ extension MapModel.Origin {
 }
 
 /// Shows and changes the point that the distances start from.
-private struct OriginSection: View {
+struct OriginSection: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
+    var isRoute = false
 
     var body: some View {
         Section {
