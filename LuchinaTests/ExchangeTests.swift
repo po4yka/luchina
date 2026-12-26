@@ -527,6 +527,33 @@ private extension Household {
     }
 }
 
+/// One end of a connection that passes whole packets at once.
+@MainActor private final class DirectLink: PacketLink {
+    private let stream = PacketStream()
+    private var other: DirectLink?
+    /// Runs when a packet is here and nobody has read it.
+    var arrived: () -> Void = {}
+    var packets: AsyncStream<Data> { stream.packets }
+
+    static func pair() -> (DirectLink, DirectLink) {
+        let (here, there) = (DirectLink(), DirectLink())
+        here.other = there
+        there.other = here
+        return (here, there)
+    }
+
+    func send(_ packet: Data) async throws {
+        guard let other, other.stream.add(FrameBuffer.frame(packet)) else { throw LinkError.closed }
+        other.arrived()
+    }
+
+    func close() {
+        stream.finish()
+        other?.stream.finish()
+        other = nil
+    }
+}
+
 @Suite(.serialized) @MainActor struct NearbyTests {
     private func check(_ first: Session, _ second: Session, _ a: Nearby, _ b: Nearby) async throws {
         a.start()
@@ -640,6 +667,28 @@ private extension Household {
         #expect(a.peers[absent.device] == .searching)
         a.stop()
         b.stop()
+    }
+
+    @Test func `a packet that arrives just before Stop does not connect again`() async throws {
+        let (first, second) = try await sessions()
+        let (left, right) = (TestCarrier(), TestCarrier())
+        let (a, b) = (Nearby(session: first) { [left] }, Nearby(session: second) { [right] })
+        a.start()
+        b.start()
+        let (here, there) = DirectLink.pair()
+        left.onFound(NearbyDevice(id: "direct") { right.onAccept(there); return here })
+        try await wait { [first, second].allSatisfy { $0.household?.link.outgoing.allSatisfy { $0.state == .received } == true } }
+        #expect(b.peers.values.first == .connected)
+        there.arrived = { b.stop() }
+        let peer = try #require(first.household?.peer)
+        try first.exchange { try $0.sendMessage("Late", to: peer) }
+        a.flush()
+        try await wait { !b.running }
+        try await Task.sleep(for: .milliseconds(100))
+        // A peer in this list holds off Auto-Lock.
+        #expect(b.peers.isEmpty)
+        #expect(second.household?.link.messages.contains { $0.text == "Late" } == false)
+        a.stop()
     }
 
     @Test func `a lock stops a running exchange`() async throws {

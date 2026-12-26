@@ -225,7 +225,8 @@ final class Nearby {
         var packets = packets
         connections.append(connection)
         if caller { await sendReceipt(connection) }
-        while running, let bytes = await packets.next(isolation: #isolation) {
+        // The exchange can stop while this waits. A late packet must not hold off Auto-Lock again.
+        while running, let bytes = await packets.next(isolation: #isolation), running {
             guard let packet = connection.secure.decrypt(bytes: bytes) else { break }
             do {
                 let first = !connection.confirmed
