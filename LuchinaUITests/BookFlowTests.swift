@@ -1,0 +1,112 @@
+import XCTest
+
+/// The server runs in the test process and has a signed synthetic book.
+@MainActor
+final class BookFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
+        if let server {
+            app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
+        }
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        app.launch()
+        tap(app.descendants(matching: .any)["now.tools"].firstMatch)
+        tap(app.buttons["tool.books"])
+        XCTAssertTrue(app.descendants(matching: .any)["books.notice"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    private func publish(_ server: PackageServer, _ id: String, _ data: Data, language: String = "ru") {
+        server.publish(TestPackage(id: id, type: "book", files: ["book.zim": data], changes: [
+            "name": ["en": "Synthetic \(id)", "ru": "Учебная книга"], "languages": [language], "license": "CC-BY-SA-4.0", "attribution": "Test authors",
+        ]))
+    }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        // A list creates a row only when it is near the screen. Scroll soon.
+        if !element.waitForExistence(timeout: 2) || !element.isHittable {
+            for _ in 0 ..< 14 where !(element.exists && element.isHittable) { app.swipeUp() }
+        }
+        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    private func text(_ part: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
+    private func book() throws -> Data { try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "book", withExtension: "zim"))) }
+
+    func testChooseDownloadReadAndSearch() throws {
+        let server = try PackageServer()
+        try publish(server, "book.wikivoyage.ru", book())
+        try publish(server, "book.wikivoyage.en", book(), language: "en")
+        open(server, locale: "ru-GE")
+        tap(app.buttons["books.choose"])
+        tap(app.buttons["books.check"])
+        // The suggestion is for the language of the interface. The size, license, date and source are visible before the download.
+        let offer = app.switches["offer.book.wikivoyage.ru"]
+        XCTAssertTrue(offer.waitForExistence(timeout: 10))
+        XCTAssertEqual(offer.value as? String, "1")
+        XCTAssertFalse(app.switches["offer.book.wikivoyage.en"].exists)
+        for part in ["CC-BY-SA-4.0", "2026-12-26", "https://example.com/"] { XCTAssertTrue(text(part).waitForExistence(timeout: 4), part) }
+        capture("set")
+        tap(app.buttons["books.download"])
+        tap(app.buttons["book.book.wikivoyage.ru"])
+        XCTAssertTrue(app.descendants(matching: .any)["book.notice"].firstMatch.waitForExistence(timeout: 10))
+        // The book works without the server.
+        server.stop()
+        tap(app.webViews.links["Старое название"])
+        XCTAssertTrue(app.webViews.staticTexts["Горное озеро"].waitForExistence(timeout: 8))
+        capture("page")
+        tap(app.buttons["book.back"])
+        tap(app.webViews.links["Внешний адрес"])
+        XCTAssertTrue(text("https://example.com/page?q=1").waitForExistence(timeout: 8))
+        capture("address")
+        app.alerts.buttons.element(boundBy: 1).tap()
+        XCTAssertEqual(app.state, .runningForeground)
+        tap(app.searchFields.firstMatch)
+        app.searchFields.firstMatch.typeText("фонари")
+        let hit = app.buttons.matching(identifier: "book.hit").firstMatch
+        XCTAssertTrue(hit.waitForExistence(timeout: 12))
+        XCTAssertEqual(hit.label, "Старый маяк")
+        capture("search")
+        hit.tap()
+        XCTAssertTrue(app.webViews.staticTexts["Старый маяк"].waitForExistence(timeout: 8))
+        // Books are not a part of Urgent.
+        tap(app.buttons["public.urgent"].firstMatch)
+        XCTAssertTrue(app.buttons["public.close"].waitForExistence(timeout: 8))
+        XCTAssertFalse(text("Учебная книга").isHittable)
+    }
+
+    func testDamagedBookShowsAnErrorAndTheAppContinues() throws {
+        let server = try PackageServer()
+        try publish(server, "book.damaged.en", book().prefix(30000), language: "en")
+        open(server, large: true)
+        tap(app.buttons["books.choose"])
+        tap(app.buttons["books.check"])
+        tap(app.buttons["books.download"])
+        tap(app.buttons["book.book.damaged.en"])
+        XCTAssertTrue(app.descendants(matching: .any)["book.damaged"].firstMatch.waitForExistence(timeout: 10))
+        capture("damaged")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.descendants(matching: .any)["books.notice"].firstMatch.waitForExistence(timeout: 8))
+    }
+
+    func testReleaseStateIsClosedInGeorgian() {
+        open(nil, locale: "ka-GE", large: true)
+        XCTAssertFalse(app.buttons["books.choose"].exists)
+        for _ in 0 ..< 4 where !app.descendants(matching: .any)["books.closed"].firstMatch.exists { app.swipeUp() }
+        XCTAssertTrue(app.descendants(matching: .any)["books.closed"].firstMatch.exists)
+        capture("closed")
+    }
+}

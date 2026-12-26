@@ -78,6 +78,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 
 - A user starts the [network check](../Luchina/Features/NetworkView.swift). The [selected sites](LOCALIZATION.md) can observe the IP address and request metadata. The app sends HTTPS `HEAD` requests without household values, uses ephemeral sessions, disables cookie acceptance and refuses redirects. The request timeout is five seconds and the resource timeout is seven seconds per site.
 - A user checks for [packages](PACKAGES.md) or starts a download. The server can observe the IP address, the selected package and the time. The app sends no household values and no cookies. The app installs only files that a trusted key signed. The key list is empty now, so the app cannot start a request.
+- A [book](BOOKS.md#untrusted-content) cannot use the network. The app shows its links as plain text and does not save the pages or the search text.
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).

@@ -247,6 +247,8 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 `GuideLibrary` joins the bundled guides with installed guide updates and withdrawals. The guide list reads the library again when `PackageStore.guideRevision` changes.
 
+[Books](BOOKS.md) describes the offline library, its reader and the protection against untrusted pages.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.

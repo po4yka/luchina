@@ -1,0 +1,42 @@
+import Foundation
+
+/// Selects books for a storage limit. The ID of a book is `book.<topic>.<language>` with an optional edition, for example `book.wikipedia.ru.top-mini`.
+enum BookSet {
+    /// The order of the suggestion. Other topics come after these, and general knowledge is last.
+    private static let first = ["wikimed", "wikivoyage", "medlineplus", "ifixit"]
+
+    private static func rank(_ topic: String) -> Int { topic == "wikipedia" ? .max : first.firstIndex(of: topic) ?? first.count }
+
+    static func topic(_ id: String) -> String {
+        let parts = id.split(separator: ".")
+        return parts.count > 1 ? String(parts[1]) : id
+    }
+
+    /// First takes the smallest edition of each topic, so that a large book does not displace the others. Then uses the rest for larger editions.
+    /// The limit includes the books that the user already has. A topic that the user has in the same language is not suggested again.
+    static func suggestion(_ books: [PackageManifest], owned: [PackageManifest] = [], limit: Int64) -> Set<String> {
+        let new = books.filter { book in
+            !owned.contains { topic($0.id) == topic(book.id) && !Set($0.languages ?? []).isDisjoint(with: book.languages ?? []) }
+        }
+        let editions = Dictionary(grouping: new) { topic($0.id) }.mapValues { $0.sorted { ($0.size, $0.id) < ($1.size, $1.id) } }
+        let order = editions.keys.sorted { (rank($0), $0) < (rank($1), $1) }
+        var left = limit - owned.reduce(0) { $0 + $1.size }
+        var chosen: [String: PackageManifest] = [:]
+        for topic in order {
+            guard let book = editions[topic]?.first, book.size <= left else { continue }
+            chosen[topic] = book
+            left -= book.size
+        }
+        for topic in order {
+            guard let book = chosen[topic], let larger = editions[topic]?.last(where: { $0.size - book.size <= left }) else { continue }
+            chosen[topic] = larger
+            left -= larger.size - book.size
+        }
+        return Set(chosen.values.map(\.id))
+    }
+}
+
+extension InstalledPackage {
+    /// The file of the book, or nil if the package has none.
+    var book: URL? { manifest.files.first { $0.path.hasSuffix(".zim") }.flatMap { url($0.path) } }
+}
