@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "id": "after-earthquake",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "house.slash.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "nwstsnow": {
+      "title": "During a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "eqready": {
+      "title": "Earthquakes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/earthquakes",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "tsunamiready": {
+      "title": "Tsunamis",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/tsunamis",
+      "region": "US",
+      "published": "2026-05-11",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdceqduring": {
+      "title": "Safety Guidelines: During an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdceqafter": {
+      "title": "Safety Guidelines: After an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "explosions": {
+      "title": "Explosions",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/explosions",
+      "region": "US",
+      "published": "2025-07-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "After an earthquake",
+    "ru": "После землетрясения"
+  },
+  "scope": {
+    "en": "For the first minutes and hours after the shaking stops.",
+    "ru": "Для первых минут и часов после толчков."
+  },
+  "terms": {
+    "en": "earthquake aftershock tsunami damaged building coast sea",
+    "ru": "землетрясение повторные толчки афтершок цунами трещины повреждённый дом море"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are on a low coast, go to high ground or as far from the water as possible as soon as you can move safely. Do not wait for a tsunami warning. If you can, walk quickly: a car can get stuck in traffic.",
+        "ru": "Если вы на низком берегу, уходите на возвышенность или как можно дальше от воды, как только сможете безопасно двигаться. Не ждите предупреждения о цунами. Если можете, идите быстрым шагом: машина может застрять в пробке."
+      },
+      "support": [
+        {
+          "source": "nwstsnow",
+          "passage": "+ Respond to a Tsunami Warning"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "tsunamiready",
+          "passage": "Survive DURING"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are near the shore, drop, cover, and hold on until the shaking stops."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not go back to the coast until officials say that it is safe. The first wave may not be the last or the largest, and the danger can last for days.",
+        "ru": "Не возвращайтесь к берегу, пока власти не скажут, что это безопасно. Первая волна может быть не последней и не самой большой, а опасность может сохраняться несколько дней."
+      },
+      "support": [
+        {
+          "source": "nwstsnow",
+          "passage": "+ Stay Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check if you are hurt. Then help the people near you. If someone is badly hurt, call the emergency number.",
+        "ru": "Проверьте, не ранены ли вы. Потом помогите тем, кто рядом. Если кто-то тяжело ранен, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the building is damaged or makes unusual noises, go out and move away from it. Do not go back until officials allow it.",
+        "ru": "Если дом повреждён или слышен необычный шум, выйдите и отойдите подальше. Не возвращайтесь, пока власти не разрешат."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Outside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not light a flame and do not touch switches until you are sure that gas does not leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove indoors.",
+        "ru": "Не зажигайте огонь и не трогайте выключатели, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь в помещении генератором, мангалом или походной плиткой."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Prevent carbon monoxide poisoning."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Expect new shaking. Each time drop to your hands and knees, cover your head and neck and hold on.",
+        "ru": "Ждите повторных толчков. Каждый раз опускайтесь на четвереньки, закрывайте голову и шею и держитесь за опору."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from fallen wires and damaged buildings. Do not go in.",
+        "ru": "Держитесь подальше от упавших проводов и повреждённых зданий. Не заходите внутрь."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Outside the home"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If people are trapped under rubble, tell the rescuers where they are. Do not try to move heavy rubble: it can shift and hurt them and you.",
+        "ru": "Если люди под завалом, сообщите спасателям, где они. Не пытайтесь двигать тяжёлые обломки: они могут сместиться и ранить пострадавших и вас."
+      },
+      "support": [
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave phone calls for emergencies. Send your family a text message.",
+        "ru": "Звоните только в экстренных случаях. Близким отправьте сообщение."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Listen to officials. Until they say that tap water is safe, use the card “Warning about tap water”.",
+        "ru": "Слушайте сообщения властей. Пока они не скажут, что вода из-под крана безопасна, действуйте по карточке «Предупреждение о воде из-под крана»."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Inside the home"
+        }
+      ]
+    }
+  ]
+}

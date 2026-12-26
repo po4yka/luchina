@@ -24,6 +24,14 @@ struct DetailLabel: View {
     }
 }
 
+extension View {
+    /// The label of a menu in a list row. A menu accepts a tap only on its label, so the label must fill the row.
+    /// A menu centers its text. At large text sizes the list puts the icon in the first line, and centered text then loses letters.
+    func menuRow() -> some View {
+        multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+    }
+}
+
 struct EntryField: View {
     let title: String
     let prompt: String
@@ -46,13 +54,6 @@ struct EntryField: View {
         }.padding(.vertical, 3)
             .contentShape(.rect)
             .onTapGesture { focused = true }
-    }
-}
-
-extension Binding where Value == Bool {
-    /// A system dialog is above the privacy cover. A dialog with private names closes while the app is not active.
-    func whileActive(_ phase: ScenePhase) -> Binding<Bool> {
-        Binding(get: { wrappedValue && phase == .active }, set: { if phase == .active { wrappedValue = $0 } })
     }
 }
 

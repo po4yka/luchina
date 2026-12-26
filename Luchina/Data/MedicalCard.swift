@@ -27,49 +27,35 @@ final class MedicalCardStore {
     private(set) var card: MedicalCard?
     /// The file exists but is not readable. The user can delete it.
     private(set) var damaged = false
-    private let folder: URL
-    private var file: URL { folder.appending(path: "Card.json", directoryHint: .notDirectory) }
+    private let file: LocalFile<MedicalCard>
 
     init(folder: URL? = nil) {
-        #if DEBUG && targetEnvironment(simulator)
-        if folder == nil, Vault.usesTestStore {
-            // Each interface test starts without a card and does not change the card of this simulator.
-            self.folder = URL.cachesDirectory.appending(path: "TestMedicalCard", directoryHint: .isDirectory)
-            try? FileManager.default.removeItem(at: self.folder)
-            return
-        }
-        #endif
-        self.folder = folder ?? URL.applicationSupportDirectory.appending(path: "MedicalCard", directoryHint: .isDirectory)
+        let name = "Card.json"
+        file = folder.map { LocalFile(folder: $0, file: name) } ?? LocalFile("MedicalCard", file: name)
         load()
     }
 
     func load() {
         do {
-            card = try JSONDecoder().decode(MedicalCard.self, from: Data(contentsOf: file))
+            card = try file.read()
             damaged = false
         } catch {
-            card = nil
             // Text that is still on this iPhone must not look like a card that is off.
-            damaged = FileManager.default.fileExists(atPath: file.path(percentEncoded: false))
+            card = nil
+            damaged = true
         }
     }
 
     /// Turns the card on or changes it.
     func save(_ card: MedicalCard) throws {
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.complete])
-        // An atomic write replaces the file and its flags, so the folder has the flag.
-        var place = folder
-        var flags = URLResourceValues()
-        flags.isExcludedFromBackup = true
-        try place.setResourceValues(flags)
-        try JSONEncoder().encode(card).write(to: file, options: [.atomic, .completeFileProtection])
+        try file.write(card)
         self.card = card
         damaged = false
     }
 
     /// Turns the card off and deletes all its data.
     func delete() throws {
-        if FileManager.default.fileExists(atPath: folder.path(percentEncoded: false)) { try FileManager.default.removeItem(at: folder) }
+        try file.delete()
         card = nil
         damaged = false
     }

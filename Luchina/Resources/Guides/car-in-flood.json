@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "car-in-flood",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.rear.waves.up.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "cdcfloodwater": {
+      "title": "Safety Guidelines: Floodwater",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "beflood": {
+      "title": "Flooding",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Car in flood water",
+    "ru": "Машина попала в наводнение"
+  },
+  "scope": {
+    "en": "For people in a car when water is on the road or around the car.",
+    "ru": "Для тех, кто в машине, когда вода на дороге или вокруг машины."
+  },
+  "terms": {
+    "en": "car flood water road stuck vehicle driving",
+    "ru": "машина автомобиль наводнение вода на дороге заглох тонет поток затопило дорогу"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If water covers the road ahead, stop and turn around. Never drive into it.",
+        "ru": "Если дорога впереди под водой, остановитесь и развернитесь. Никогда не въезжайте в воду."
+      },
+      "support": [
+        {
+          "source": "cdcfloodwater",
+          "passage": "Don't drive in flooded areas."
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        },
+        {
+          "source": "lfbflood",
+          "passage": "Driving in flood waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the car stops in water, unfasten all the seat belts.",
+        "ru": "Если машина заглохла в воде, отстегните все ремни безопасности."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the water does not flow fast and dry ground is near, get everybody out at once and go to a safe place.",
+        "ru": "Если течение слабое, а сухое место рядом, сразу выведите всех и уходите в безопасное место."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If fast water surrounds the car, or you cannot get to dry ground safely, stay in the car, but if water rises inside it, get onto the roof.",
+        "ru": "Если вокруг быстрый поток или до сухого места безопасно не дойти, оставайтесь в машине, но если вода поднимается внутри, выбирайтесь на крышу."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        },
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number and do what the operator says.",
+        "ru": "Звоните в экстренную службу и делайте, что скажет оператор."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn on all the lights and the hazard lights. Sound the horn and shout for help.",
+        "ru": "Включите все фары и аварийную сигнализацию. Сигнальте и зовите на помощь."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "If your vehicle gets caught in flood waters"
+        }
+      ]
+    }
+  ]
+}

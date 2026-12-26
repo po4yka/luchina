@@ -33,6 +33,7 @@ def load(name):
 
 
 def check_regions(catalog):
+    register = (ROOT.parent / "docs" / "CONNECTIVITY.md").read_text(encoding="utf-8")
     require(catalog["version"] == 1, "Unknown regional data version")
     date.fromisoformat(catalog["checked"])
     expected = {"001": "world", **dict.fromkeys(EU, "eu"), **{c: c for c in OTHER}}
@@ -43,6 +44,12 @@ def check_regions(catalog):
     for code, profile in profiles.items():
         if code == "world":
             continue
+        # Each check sends one request to each site, so keep the number small.
+        probes = profile["probes"]
+        require(1 <= len(set(probes)) == len(probes) <= 2, f"{code} needs one or two different sites")
+        for host in probes:
+            require(re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", host), f"{code} has an invalid site {host}")
+            require(f"`{host}`" in register, f"Record the review of {host} in docs/CONNECTIVITY.md")
         source = urlsplit(profile["emergencySource"])
         require(source.scheme == "https" and source.hostname, f"{code} needs an HTTPS source")
         require(set(profile["instructions"]) == GUIDES, f"{code} has missing guide translations")
