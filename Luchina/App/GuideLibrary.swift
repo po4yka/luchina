@@ -211,23 +211,24 @@ struct GuideLibrary {
         let list: GuideWithdrawals
         do {
             let bundled = try GuideWithdrawals.read(withdrawals)
-            list = try packages?.savedWithdrawals().map { try bundled.adding(.read($0)) } ?? bundled
+            list = try packages?.savedWithdrawals().map(bundled.adding) ?? bundled
         } catch {
             guides = []
             self.withdrawals = GuideWithdrawals(format: 1, withdrawn: [])
             return
         }
 
-        func visible(_ id: String, _ data: Data, _ review: Data?) -> GuideDocument? {
+        func visible(_ id: String, _ data: Data, _ review: Data?, bundled: Bool) -> GuideDocument? {
             guard let guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
             let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
             let approved = review?.approves(GuideReview.content(data)) == true
-            return approved || (!guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
+            // A package can change the text of an app guide, so it always needs a record.
+            return approved || (bundled && !guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
         }
 
-        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, reviews[$1.key]) }
+        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, reviews[$1.key], bundled: true) }
         for (id, file) in packages.map(Self.updates) ?? [] {
-            guard let guide = visible(id, file.guide, file.review), guide.version > found[id]?.version ?? 0,
+            guard let guide = visible(id, file.guide, file.review, bundled: false), guide.version > found[id]?.version ?? 0,
                   guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
             found[id] = guide
         }

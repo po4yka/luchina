@@ -17,11 +17,11 @@ private let part = "tiles/a.bin"
     let folder: PackageFolder
     private(set) var store: PackageStore
 
-    init(space: Int64? = nil) throws {
+    init(space: Int64? = nil, background: Bool = false) throws {
         settings = try #require(UserDefaults(suiteName: root.lastPathComponent))
         server = try PackageServer()
         folder = PackageFolder(root: root, trust: PackageTrust(keys: [TestPackage.publicKey], server: URL(string: server.address)))
-        store = Self.store(folder, settings, space)
+        store = Self.store(folder, settings, space, background)
     }
 
     isolated deinit {
@@ -30,10 +30,10 @@ private let part = "tiles/a.bin"
         try? FileManager.default.removeItem(at: root)
     }
 
-    static func store(_ folder: PackageFolder, _ settings: UserDefaults, _ space: Int64? = nil) -> PackageStore {
+    static func store(_ folder: PackageFolder, _ settings: UserDefaults, _ space: Int64? = nil, _ background: Bool = false) -> PackageStore {
         var free: (@Sendable () -> Int64)?
         if let space { free = { space } }
-        return PackageStore(folder: folder, settings: settings, space: free, configuration: { _ in URLSessionConfiguration.default })
+        return PackageStore(folder: folder, settings: settings, space: free, configuration: { background ? .background(withIdentifier: $0) : .default })
     }
 
     /// The state that a new start of the app finds.
@@ -162,7 +162,7 @@ private let part = "tiles/a.bin"
         #expect(!test.store.installed.isEmpty)
         await test.store.remove("map.test").value
         #expect(test.store.installed.isEmpty)
-        #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.path).sorted() == ["Installed", "Staging"])
+        #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.path).sorted() == ["Installed", "Staging", "Versions", "Versions/map.test.json"])
     }
 
     @Test func `the check starts no download and shows only trusted packages`() async throws {
@@ -387,7 +387,7 @@ private let part = "tiles/a.bin"
         test.restart()
         #expect(guides(test)["meeting-point"] == nil)
         // An unreadable list must not show a guide that it can withdraw.
-        try Data("{".utf8).write(to: test.folder.withdrawalList)
+        for url in test.folder.withdrawalLists { try Data("{".utf8).write(to: url) }
         #expect(guides(test).isEmpty)
     }
 
@@ -396,17 +396,17 @@ private let part = "tiles/a.bin"
         try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("meeting-point", [1])]))
         try await test.install(TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": list("share-status", [1])]))
         #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == nil)
-        // After the removal of the package, a server can offer the first version again.
+        // A later list without these entries, after the removal of the package.
         await test.store.remove("guides").value
         test.server.set("/catalog.json", nil)
-        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list("other", [1])]))
+        try await test.install(TestPackage(id: "guides", version: 3, type: "guides", files: ["withdrawals.json": list("other", [1])]))
         #expect(guides(test)["meeting-point"] == nil && guides(test)["share-status"] == nil)
         // An invalid list stops the update.
-        test.server.publish(TestPackage(id: "guides", version: 3, type: "guides", files: ["withdrawals.json": Data("{}".utf8)]))
+        test.server.publish(TestPackage(id: "guides", version: 4, type: "guides", files: ["withdrawals.json": Data("{}".utf8)]))
         await test.store.checkForPackages()
         test.store.start("guides")
         try await test.fails(.invalid, "guides")
-        #expect(test.store.installed["guides"]?.manifest.version == 1)
+        #expect(test.store.installed["guides"]?.manifest.version == 3)
     }
 
     @Test func `a corrected guide replaces the withdrawn version and still needs an approval`() async throws {
@@ -417,11 +417,18 @@ private let part = "tiles/a.bin"
             guide["version"] = 2
             return try JSONSerialization.data(withJSONObject: guide)
         }
+        let corrected = try update("meeting-point")
+        let code = GuideReview.content(corrected)
+        let review = try JSONSerialization.data(withJSONObject: [
+            "content": code, "checks": ["Anthropic", "OpenAI"].map { ["vendor": $0, "content": code, "findings": []] as [String: Any] },
+            "decision": ["result": "approved", "by": "owner", "content": code],
+        ] as [String: Any])
         try await test.install(TestPackage(id: "guides", type: "guides", files: [
-            "withdrawals.json": list("meeting-point", [1]), "Guides/meeting-point.json": update("meeting-point"), "Guides/burns.json": update("burns"),
+            "withdrawals.json": list("meeting-point", [1]), "Guides/meeting-point.json": corrected, "Reviews/meeting-point.json": review,
+            "Guides/burns.json": update("burns"), "Reviews/burns.json": review,
         ]))
         #expect(guides(test)["meeting-point"] == 2)
-        // The bundled record does not cover the new text, and the package has no record.
+        // The bundled record does not cover the new text, and the record in the package is for another text.
         #expect(guides(test)["burns"] != 2)
         // The app checks the hash of a guide file each time.
         try Data("{}".utf8).write(to: #require(test.store.installed["guides"]?.url("Guides/meeting-point.json")))
@@ -467,5 +474,130 @@ private let part = "tiles/a.bin"
         let place = OpenGuide(guide: guide, step: guide.steps.count - 1)
         // The view reads the steps from the place and not from the library.
         #expect(place.guide.steps.map(\.text) == guide.steps.map(\.text) && place.id == guide.id)
+    }
+}
+
+/// Each test repeats a defect that the review of the package manager found or examined.
+@Suite(.serialized) @MainActor struct PackageReviewTests {
+    private func signed(_ package: TestPackage) throws -> SignedPackage {
+        try JSONDecoder().decode(SignedPackage.self, from: JSONEncoder().encode(package.signed()))
+    }
+
+    private func withdrawals(_ id: String) -> Data { Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8) }
+
+    private func library(_ test: Fixture) -> GuideLibrary {
+        GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
+                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
+    }
+
+    @Test func `a removed package does not return in an older version`() async throws {
+        let test = try Fixture()
+        try await test.install(TestPackage(version: 2, files: [part: bytes(100)]))
+        await test.store.remove("map.test").value
+        test.restart()
+        test.server.publish(TestPackage(version: 1, files: [part: bytes(100, 7)]))
+        await test.store.checkForPackages()
+        #expect(test.store.available.isEmpty)
+        await test.store.start("map.test").value
+        #expect(test.store.transfers["map.test"]?.state == .failed(.notNewer))
+        #expect(test.store.installed.isEmpty)
+        // The same version can return.
+        try await test.install(TestPackage(version: 2, files: [part: bytes(100)]))
+    }
+
+    @Test func `one damaged withdrawal file hides no other guide and loses no entry`() async throws {
+        let test = try Fixture()
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": withdrawals("meeting-point")]))
+        let files = FileManager.default
+        for name in try files.contentsOfDirectory(atPath: test.root.path) where name.hasPrefix("Withdrawals") {
+            let url = test.root.appending(path: name)
+            let good = try Data(contentsOf: url)
+            for damaged in [Data(), Data("{".utf8), nil] {
+                if let damaged { try damaged.write(to: url) } else { try files.removeItem(at: url) }
+                #expect(library(test).guides.map(\.id) == ["share-status"], "\(name)")
+            }
+            try good.write(to: url)
+        }
+    }
+
+    @Test func `a package cannot show an app guide without an approval`() async throws {
+        let test = try Fixture()
+        var guide = try #require(JSONSerialization.jsonObject(with: #require(GuideLibrary.bundledFiles["meeting-point"])) as? [String: Any])
+        guide["version"] = 2
+        let file = try JSONSerialization.data(withJSONObject: guide)
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["Guides/meeting-point.json": file]))
+        #expect(library(test).guides.first { $0.id == "meeting-point" }?.version == 1)
+    }
+
+    @Test func `a download continues after an interrupted cancel removed the folders`() async throws {
+        let test = try Fixture()
+        let package = TestPackage(files: [part: bytes(1000)])
+        _ = try test.folder.stage(signed(package), for: "map.test")
+        try FileManager.default.removeItem(at: test.root.appending(path: "Staging/map.test/1/Files"))
+        test.restart()
+        try await test.install(package)
+    }
+
+    @Test func `a failed activation keeps the installed version and the withdrawals`() async throws {
+        let test = try Fixture()
+        try await test.install(TestPackage(id: "guides", type: "guides", files: ["a.json": bytes(10)]))
+        let installed = test.root.appending(path: "Installed/guides").path
+        try FileManager.default.setAttributes([.posixPermissions: 0o500], ofItemAtPath: installed)
+        test.server.publish(TestPackage(id: "guides", version: 2, type: "guides", files: ["withdrawals.json": withdrawals("meeting-point")]))
+        await test.store.checkForPackages()
+        test.store.start("guides")
+        try await test.fails(.storage, "guides")
+        try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: installed)
+        #expect(test.store.installed["guides"]?.manifest.version == 1)
+        #expect(library(test).guides.map(\.id) == ["share-status"])
+        test.store.start("guides")
+        try await test.wait { test.store.installed["guides"]?.manifest.version == 2 }
+    }
+
+    /// iOS transfers these files in another process, as in the app.
+    @Test func `a background download moves between the sessions with its received part`() async throws {
+        let test = try Fixture(background: true)
+        let path = "/map.test/1/\(part)"
+        let data = bytes(6_000_000)
+        test.server.publish(TestPackage(files: [part: data]))
+        test.server.hold(path, 2_000_000)
+        await test.store.checkForPackages()
+        test.store.start("map.test")
+        for (cellular, limit) in [(true, 4_000_000), (false, 5_000_000)] {
+            let before = Int64(limit == 4_000_000 ? 1_000_000 : 3_000_000)
+            try await test.wait { test.store.transfers["map.test"]?.total ?? 0 > before }
+            test.store.setCellular(cellular)
+            // The last call for this package ends after the move.
+            await test.store.start("map.test").value
+            let tasks = await test.store.tasks()
+            #expect(tasks.count == 1)
+            for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) {
+                #expect(request.allowsCellularAccess == cellular && request.allowsExpensiveNetworkAccess == cellular
+                    && request.allowsConstrainedNetworkAccess == cellular, "\(cellular)")
+            }
+            test.server.hold(path, limit)
+        }
+        test.server.hold(path, nil)
+        try await test.wait { !test.store.installed.isEmpty }
+        #expect(try test.content() == data)
+        print("REQUESTS", test.server.requests)
+        #expect(test.server.requests.last?.range ?? 0 > 0, "\(test.server.requests)")
+    }
+
+    @Test(arguments: [false, true]) func `cancel and remove stop a background download`(remove: Bool) async throws {
+        let test = try Fixture(background: true)
+        try await test.install(TestPackage(files: [part: bytes(100)]))
+        test.server.publish(TestPackage(version: 2, files: [part: bytes(3_000_000), "b.bin": bytes(3_000_000)]))
+        test.server.hold("/map.test/2/\(part)", 1_500_000)
+        test.server.hold("/map.test/2/b.bin", 1_500_000)
+        await test.store.checkForPackages()
+        test.store.start("map.test")
+        try await test.wait { test.store.transfers["map.test"]?.total ?? 0 > 1_000_000 }
+        await (remove ? test.store.remove("map.test") : test.store.cancel("map.test")).value
+        test.server.hold("/map.test/2/\(part)", nil)
+        test.server.hold("/map.test/2/b.bin", nil)
+        #expect(await test.store.tasks().isEmpty)
+        #expect(test.store.transfers.isEmpty && test.store.installed["map.test"]?.manifest.version == (remove ? nil : 1))
+        #expect(try FileManager.default.contentsOfDirectory(atPath: test.root.appending(path: "Staging").path).isEmpty)
     }
 }

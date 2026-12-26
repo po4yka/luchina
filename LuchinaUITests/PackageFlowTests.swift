@@ -85,6 +85,31 @@ final class PackageFlowTests: XCTestCase {
         XCTAssertTrue(installed.waitForNonExistence(timeout: 8))
     }
 
+    /// One file finishes while the app does not run, and the other one still loads at the next start.
+    func testFinishedFileDoesNotLoadAgainAfterRestart() throws {
+        let server = try PackageServer()
+        let (one, two) = ("/map.test/1/a.bin", "/map.test/1/b.bin")
+        server.publish(TestPackage(files: ["a.bin": Data(count: 3_000_000), "b.bin": Data(count: 3_000_000)]))
+        server.hold(one, 1_000_000)
+        server.hold(two, 1_000_000)
+        open(server)
+        download("map.test")
+        XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 8))
+        expectation(for: NSPredicate { _, _ in server.requests.count == 3 }, evaluatedWith: nil)
+        waitForExpectations(timeout: 15)
+        app.terminate()
+        server.hold(one, nil)
+        expectation(for: NSPredicate { _, _ in server.sent.contains(one) }, evaluatedWith: nil)
+        waitForExpectations(timeout: 15)
+        app.launch()
+        openPackages()
+        XCTAssertTrue(app.buttons["transfer.pause"].waitForExistence(timeout: 15))
+        server.hold(two, nil)
+        XCTAssertTrue(app.buttons["package.map.test"].waitForExistence(timeout: 30), app.debugDescription)
+        XCTAssertEqual(server.requests.count { $0.path == one }, 1, "\(server.requests)")
+        XCTAssertTrue(server.requests.filter { $0.path == two }.dropFirst().allSatisfy { $0.range != nil }, "\(server.requests)")
+    }
+
     func testPauseAndDamagedFile() throws {
         let server = try PackageServer()
         server.publish(TestPackage(files: ["a.bin": Data(count: 3_000_000)]))

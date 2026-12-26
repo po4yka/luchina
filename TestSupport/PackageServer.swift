@@ -45,6 +45,7 @@ final class PackageServer: Sendable {
         var files: [String: Data] = [:]
         var holds: [String: Int] = [:]
         var requests: [Request] = []
+        var sent: Set<String> = []
         var catalog: [String: [String: String]] = [:]
     }
 
@@ -73,6 +74,8 @@ final class PackageServer: Sendable {
 
     var address: String { "http://127.0.0.1:\(listener.port?.rawValue ?? 0)" }
     var requests: [Request] { state.withLock { $0.requests } }
+    /// Files that the server sent to the last byte.
+    var sent: Set<String> { state.withLock { $0.sent } }
 
     /// Publishes the files and replaces the entry in the catalog.
     func publish(_ package: TestPackage, as id: String? = nil, key: Curve25519.Signing.PrivateKey = TestPackage.key) {
@@ -141,7 +144,7 @@ final class PackageServer: Sendable {
         }
         connection.send(content: data[from ..< end], completion: .contentProcessed { [self] error in
             if error != nil { return connection.cancel() }
-            if end == data.count { finish(connection) } else { body(connection, path, data, end) }
+            if end == data.count { state.withLock { _ = $0.sent.insert(path) }; finish(connection) } else { body(connection, path, data, end) }
         })
     }
 

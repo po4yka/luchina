@@ -15,7 +15,7 @@ The app hides a guide until the owner approves it. The list, search and speech g
 
 The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. The app and the verifier calculate the code independently. After any change of these files, the old checks and the old decision do not count. Put interface text that is not on a card in another catalog.
 
-The guides `meeting-point` and `share-status` explain the app and are exempt. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
+The guides `meeting-point` and `share-status` explain the app. Their bundled versions are exempt. A version from a package needs a review record. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
 
 ## Add a guide
 

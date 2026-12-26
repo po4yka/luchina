@@ -45,6 +45,8 @@ final class PackageStore {
     @ObservationIgnored private let settings: UserDefaults
     @ObservationIgnored private let space: @Sendable () -> Int64
     @ObservationIgnored private var sessions: [URLSession] = []
+    /// The highest version that was installed, also after a removal.
+    @ObservationIgnored private var last: [String: Int] = [:]
     @ObservationIgnored private var catalog: [String: SignedPackage] = [:]
     @ObservationIgnored private var work: [String: Task<Void, Never>] = [:]
     /// Files that continue from saved data. The data can be unusable, so one new attempt is permitted.
@@ -128,6 +130,7 @@ final class PackageStore {
                     refused += 1
                 }
             }
+            last = offers.keys.reduce(into: [:]) { $0[$1] = folder.lastVersion($1) }
             check = .done
         } catch {
             check = .failed(error)
@@ -155,9 +158,9 @@ final class PackageStore {
         return catalog
     }
 
-    /// Packages that are new or have a higher version than the installed one.
+    /// Packages that are new or have a higher version than the installed one. An older version than a removed one is not available.
     var available: [PackageManifest] {
-        offers.values.filter { $0.version > installed[$0.id]?.manifest.version ?? 0 && $0.version > transfers[$0.id]?.manifest.version ?? 0 }
+        offers.values.filter { $0.version >= last[$0.id] ?? 0 && $0.version > installed[$0.id]?.manifest.version ?? 0 && $0.version > transfers[$0.id]?.manifest.version ?? 0 }
     }
 
     // MARK: Actions
@@ -277,7 +280,7 @@ final class PackageStore {
         task.resume()
     }
 
-    private func tasks() async -> [URLSessionTask] {
+    func tasks() async -> [URLSessionTask] {
         var all: [URLSessionTask] = []
         for session in sessions { all += await session.allTasks }
         return all
@@ -285,13 +288,14 @@ final class PackageStore {
 
     /// Stops the tasks and keeps the received parts.
     private func halt(_ id: String) async {
+        // First, so an event that arrives now cannot start one of these files again.
+        resumed = resumed.filter { !$0.hasPrefix(id + "/") }
         for task in await tasks() {
             guard let file = PackageTask(task), file.id == id else { continue }
             if let data = await (task as? URLSessionDownloadTask)?.cancelByProducingResumeData() {
                 folder.saveResume(data, id: id, version: file.version, path: file.path)
             }
         }
-        resumed = resumed.filter { !$0.hasPrefix(id + "/") }
     }
 
     private func stop(_ id: String, _ error: PackageError?) async {

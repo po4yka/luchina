@@ -75,22 +75,23 @@ Format 1 has no dependencies. A package must work without other packages. A depe
 The app does these steps in this order. A failure at any step keeps the installed version.
 
 1. Check the signature of the manifest with each trusted key. Only then read the manifest and check each rule above.
-2. Refuse a manifest for another ID, for a later app, or with a version that is not higher than the installed version.
+2. Refuse a manifest for another ID, for a later app, or with a version that is not higher than the installed version. Refuse a version that is lower than the version memory.
 3. Compare the size with the free space. Keep 200 MB free.
 4. Download each file to `Staging/<id>/<version>/Files/`. Stop if a file is larger than its declared size.
 5. Read each file in parts of 1 MiB and compare the size and the SHA-256 hash. Delete a file that is not correct, so the next attempt downloads only this file.
 6. For guide updates, save the withdrawals.
-7. Rename the staged folder to `Installed/<id>/<version>`. The file system does this in one step.
-8. Delete the earlier version and the rest of the staged files.
+7. Save the signed manifest as `Versions/<id>.json`. It is the version memory.
+8. Rename the staged folder to `Installed/<id>/<version>`. The file system does this in one step.
+9. Delete the earlier version and the rest of the staged files.
 
 | Interruption | State at the next start |
 | --- | --- |
-| Before step 7 | The earlier version is active. The staged files stay. The app follows a transfer that still runs, or repeats step 5 if all files are there. Without a running transfer, the package is paused and the user continues it. |
-| Between steps 7 and 8 | The highest version with a correct signature is active. The app deletes the other versions that it does not need. |
+| Before step 8 | The earlier version is active. The staged files stay. The app follows a transfer that still runs, or repeats step 5 if all files are there. Without a running transfer, the package is paused and the user continues it. |
+| Between steps 8 and 9 | The highest version with a correct signature is active. The app deletes the other versions that it does not need. |
 
 The app checks the signature and the file sizes again when it reads an installed package. It checks the hash of guide files each time. It does not calculate the hash of a large file again, because this takes too long at start. If an installed package is not readable, the app shows an error and deletes nothing. The user can remove it.
 
-The app does not remember the version of a removed package. After the removal, it accepts an older signed version, as on a new iPhone. The withdrawals of guides stay in effect.
+The version memory stays after the removal of a package. The app then accepts the same version or a higher one, but not an older one. Without this rule, a changed catalog could give the user an old map or an old guide with a known error. The memory is a signed manifest and not a number. If the app no longer trusts its key, the app ignores it, so a stolen key cannot block later packages. A new installation of the app has no memory. The withdrawals of guides also stay in effect.
 
 The files are in `Application Support/Packages`. This folder is not in backups. The protection class is `completeUntilFirstUserAuthentication`, so a download can finish on a locked iPhone. After a restart, the files are readable only after the first unlock of the iPhone. They never depend on the lock of the plan. The withdrawal list has no protection class because it must always be readable.
 
@@ -103,9 +104,9 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 
 ## Guide updates and withdrawal
 
-A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest version of a guide that passes the same approval rules as a bundled guide. A guide can use only illustrations that are in the app.
+A package of the type `guides` can contain `Guides/<id>.json`, `Reviews/<id>.json` and `withdrawals.json`. The formats are the same as in [Guides](GUIDES.md). The app shows the highest version of a guide that passes the same approval rules as a bundled guide. In a package, `meeting-point` and `share-status` also need a review record. A guide can use only illustrations that are in the app.
 
-`withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json`. The app only adds entries to this file and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. If the saved list exists but is not readable, the app hides all guides from files, as it does for the bundled list.
+`withdrawals.json` has the format of [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app adds its entries to `Packages/Withdrawals.json` and to a second copy, `Withdrawals-copy.json`. It uses the entries of both files. The app only adds entries to these files and never removes one. Therefore an older list, the removal of the package or a restart cannot show a withdrawn version again. To correct a wrong withdrawal, publish the guide with a higher version. One damaged copy has no effect. If no copy is readable, the app hides all guides from files, as it does for the bundled list, and keeps the emergency call. Only a new installation of the app corrects this state.
 
 If a guide is open at the time of its withdrawal, the app replaces its steps with a warning and stops the speech and the rhythm. The emergency call stays on the screen. An update without a withdrawal does not change an open guide.
 

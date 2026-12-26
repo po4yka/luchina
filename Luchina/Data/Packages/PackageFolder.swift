@@ -70,7 +70,9 @@ struct PackageFolder: Sendable {
     private var files: FileManager { .default }
     private var installedRoot: URL { root.appending(path: "Installed") }
     private var stagingRoot: URL { root.appending(path: "Staging") }
-    var withdrawalList: URL { root.appending(path: "Withdrawals.json") }
+    private var versionsRoot: URL { root.appending(path: "Versions") }
+    /// Two copies, because one damaged file must not hide all guides.
+    var withdrawalLists: [URL] { ["Withdrawals.json", "Withdrawals-copy.json"].map { root.appending(path: $0) } }
 
     private func staged(_ id: String, _ version: Int) -> URL { stagingRoot.appending(path: "\(id)/\(version)") }
     func stagedFile(_ id: String, _ version: Int, _ path: String) -> URL { staged(id, version).appending(path: "Files/" + path) }
@@ -82,7 +84,7 @@ struct PackageFolder: Sendable {
     private func names(_ folder: URL) -> [String] { (try? files.contentsOfDirectory(atPath: folder.path)) ?? [] }
 
     func prepare() throws {
-        for folder in [installedRoot, stagingRoot] {
+        for folder in [installedRoot, stagingRoot, versionsRoot] {
             try files.createDirectory(at: folder, withIntermediateDirectories: true, attributes: [
                 .protectionKey: FileProtectionType.completeUntilFirstUserAuthentication,
             ])
@@ -123,9 +125,17 @@ struct PackageFolder: Sendable {
         if files.fileExists(atPath: folder.path) { try files.removeItem(at: folder) }
     }
 
-    private func open(_ folder: URL) throws -> PackageManifest {
-        try JSONDecoder().decode(SignedPackage.self, from: Data(contentsOf: folder.appending(path: "package.json")))
-            .open(keys: trust.keys, app: trust.app)
+    /// The highest version that was on this iPhone, also after its removal. The signature stays with it,
+    /// so a version from a key that the app no longer trusts cannot block later packages.
+    func lastVersion(_ id: String) -> Int? {
+        guard let manifest = try? read(versionsRoot.appending(path: id + ".json")), manifest.id == id else { return nil }
+        return manifest.version
+    }
+
+    private func open(_ folder: URL) throws -> PackageManifest { try read(folder.appending(path: "package.json")) }
+
+    private func read(_ file: URL) throws -> PackageManifest {
+        try JSONDecoder().decode(SignedPackage.self, from: Data(contentsOf: file)).open(keys: trust.keys, app: trust.app)
     }
 
     private func size(_ url: URL) -> Int64? {
@@ -141,11 +151,13 @@ struct PackageFolder: Sendable {
         let manifest = try package.open(keys: trust.keys, app: trust.app)
         try check(manifest, for: id)
         let folder = staged(id, manifest.version)
-        if stagedPackage(id) != package {
-            try discard(id)
-            for file in manifest.files {
-                try files.createDirectory(at: stagedFile(id, manifest.version, file.path).deletingLastPathComponent(), withIntermediateDirectories: true)
-            }
+        let isNew = stagedPackage(id) != package
+        if isNew { try discard(id) }
+        // An interrupted `discard` can leave the description without the folders.
+        for file in manifest.files {
+            try files.createDirectory(at: stagedFile(id, manifest.version, file.path).deletingLastPathComponent(), withIntermediateDirectories: true)
+        }
+        if isNew {
             // This file is last: without it, the staged folder is not valid.
             try JSONEncoder().encode(package).write(to: folder.appending(path: "package.json"), options: .atomic)
         }
@@ -155,6 +167,7 @@ struct PackageFolder: Sendable {
     private func check(_ manifest: PackageManifest, for id: String) throws(PackageError) {
         guard manifest.id == id else { throw .otherPackage }
         if let current = installed(id), current.manifest.version >= manifest.version { throw .notNewer }
+        if let last = lastVersion(id), last > manifest.version { throw .notNewer }
     }
 
     func stagedPackage(_ id: String) -> SignedPackage? {
@@ -252,6 +265,7 @@ struct PackageFolder: Sendable {
         if damaged { throw PackageError.damaged }
         try synchronize(staged(id, manifest.version).appending(path: "package.json"))
         if manifest.type == .guides { try addWithdrawals(manifest) }
+        try JSONEncoder().encode(package).write(to: versionsRoot.appending(path: id + ".json"), options: .atomic)
         try activate(manifest)
         // An unreadable version can have a higher number, for example after the removal of a key.
         let folder = installedRoot.appending(path: id)
@@ -273,13 +287,26 @@ struct PackageFolder: Sendable {
         let data = try Data(contentsOf: stagedFile(manifest.id, manifest.version, "withdrawals.json"))
         guard let added = try? GuideWithdrawals.read(data) else { throw PackageError.invalid }
         // An unreadable saved list stops the installation. A new list without its entries would show withdrawn guides.
-        let saved = try savedWithdrawals().map(GuideWithdrawals.read) ?? GuideWithdrawals(format: 1, withdrawn: [])
-        try JSONEncoder().encode(saved.adding(added)).write(to: withdrawalList, options: [.atomic, .noFileProtection])
+        let list = try JSONEncoder().encode(savedWithdrawals()?.adding(added) ?? added)
+        for url in withdrawalLists { try list.write(to: url, options: [.atomic, .noFileProtection]) }
     }
 
-    /// Nil if no signed update withdrew a guide. An error if a list exists but is not readable.
-    func savedWithdrawals() throws -> Data? {
-        do { return try Data(contentsOf: withdrawalList) } catch CocoaError.fileReadNoSuchFile { return nil }
+    /// Nil if no signed update withdrew a guide. An error if a list exists but no copy is readable.
+    func savedWithdrawals() throws -> GuideWithdrawals? {
+        var list: GuideWithdrawals?
+        var failure: (any Error)?
+        for url in withdrawalLists {
+            do {
+                let copy = try GuideWithdrawals.read(Data(contentsOf: url))
+                list = list?.adding(copy) ?? copy
+            } catch CocoaError.fileReadNoSuchFile {
+                continue
+            } catch {
+                failure = error
+            }
+        }
+        if list == nil, let failure { throw failure }
+        return list
     }
 
     private func activate(_ manifest: PackageManifest) throws {
