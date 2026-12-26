@@ -146,8 +146,8 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     ("severe-bleeding", ["above-min": 5, "above-max": 7]),
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
-    ("burns", ["cooling": 20, "window": 3, "child": 5]),
-    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 6, "strength-high": 8.25, "volume": 1,
+    ("burns", ["cooling": 20, "window": 3, "child": 5, "rinse": 1]),
+    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
@@ -156,7 +156,10 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
 }
 
 @Test func `rendered text has values in the format of the guide language`() throws {
-    let water = try GuideDocument.load(#require(GuideLibrary.bundledFiles["safer-water"]), id: "safer-water")
+    // No bundled value has a decimal part now.
+    let file = try #require(GuideLibrary.bundledFiles["safer-water"])
+    let text = String(decoding: file, as: UTF8.self)
+    let water = try GuideDocument.load(Data(text.replacingOccurrences(of: "\"amount\": 9,", with: "\"amount\": 8.25,").utf8), id: "safer-water")
     let russian = Guide(water, .russian).steps.map(\.text).joined()
     let english = Guide(water, .english).steps.map(\.text).joined()
     #expect(russian.contains("8,25%") && russian.contains("1000 м"))
