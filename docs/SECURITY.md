@@ -7,7 +7,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 | Data | Storage and lifetime |
 | --- | --- |
 | Languages, formats, home and current country, travel favorites and home zone | App preferences under `appLocale`. Available before authentication. These choices can reveal travel preferences. The private directory's backup exclusion does not cover these preferences. |
-| Household | One versioned JSON snapshot including members, contacts, reports, device IDs and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
+| Household | One versioned JSON snapshot including members, contacts, reports, messages, device IDs, trusted iPhones, the private keys of the exchange and balances, sealed with AES-GCM in the SwiftData row `EncryptedPlan.payload`. The database is in `Application Support/Private/Plan.store`. |
 | Encryption key | A random 256-bit symmetric key. The Keychain item uses the app bundle identifier as its service and `plan.v1` as its account. Access requires user presence and `kSecAttrAccessibleWhenPasscodeSetThisDeviceOnly`. |
 | Shelter timer | The time since the explosion, clock readings and the reminder choice are in the app preferences under `shelterTimer`. They are available before authentication and can enter a device backup. They contain no household data or location. The user deletes them with Stop the timer. |
 | Mode and network results | In memory. The app discards results when the selected language or region changes. |
@@ -25,7 +25,7 @@ See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgradin
 
 ### Simulator test isolation
 
-Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication.
+Only a Debug simulator build accepts `-isolatedInventoryTests`. That mode uses an empty in-memory SwiftData container and a temporary key for the life of the test app process. Lock drops the session. Unlock reads a new context in the same test container. This mode cannot open the private database or read the device key. It does not schedule reminders. Device builds and Release builds exclude the test store. These tests do not verify device authentication. With `-trustedPeer`, the test store starts with a synthetic trusted iPhone. With `-simulateCodes <file>`, a Debug simulator build writes the text of its QR codes to that file and can read it as the camera of a second simulator. Use only synthetic data with it.
 
 ## Medicine labels
 
@@ -37,11 +37,31 @@ The app reads codes and text locally. It never opens a scanned URL or sends labe
 
 A member record can contain the data of another person. Ask that person before you enter it. The choice to share a location is off by default. It is only a note for a later version. The app does not request a location for it and stores no position of a member.
 
-Member and device IDs are random. They contain no name, phone number or hardware identifier. They are not keys and give no access. All reports about other people come from the user of this iPhone. The app cannot verify them. An acknowledgement or a plan confirmation is also only a local record. It does not show delivery.
+Member and device IDs are random. They contain no name, phone number or hardware identifier. They are not keys and give no access. The user of this iPhone enters some reports about other people. The app cannot verify them. A report from a trusted iPhone has a checked signature. This proves the iPhone, not the person who held it. An acknowledgement or a plan confirmation is only a local record. It does not show delivery.
+
+## Family exchange
+
+The [protocol](ARCHITECTURE.md#family-exchange) has no server. The app sends data only to an iPhone that the user trusted in person, and only after the user sends a status, a message or the plan.
+
+| Threat | Protection | What remains |
+| --- | --- | --- |
+| A stranger near the family records Bluetooth or Wi-Fi | Noise encrypts each connection with temporary keys. The app uses no name, no ID and no fixed value of the device in its advertisement. A bundle of codes is sealed for one iPhone. | The stranger can see that some iPhone uses Luchina, the time and the amount of data. An observer who later gets the keys of the receiving iPhone can open recorded codes and recognize the calling iPhone in a recorded connection. |
+| A stranger sends data or repeats recorded data | Unknown devices get no answer. Each event has a signature, a recipient and a counter. A repeated event changes nothing. | The stranger can disturb the radio and stop the delivery. The sender then sees Failed or no receipt. |
+| Damaged or very large data | The app checks the size before it reads the data, then the signature, then each value. A rejected event leaves the plan unchanged. | A new version of the event schema needs an app update on both iPhones. |
+| Another person shows a false invitation | The app adds a device only from the camera, shows the names and asks for a confirmation. | The app cannot recognize a person. The user must see the code on the screen of the correct person. |
+| A trusted iPhone is lost, or its user becomes hostile | Remove the iPhone on each family iPhone. New data does not go to it and its data is refused. Its user cannot send the own status of another person, change stored reports or replace the plan without a decision. | It keeps the plan, the reports and the messages that it already received. Until the removal it can send false reports about itself, and reports about others with the source that it states, such as a phone call. The details show the iPhone that sent the report. If the finder can unlock the plan, change the meeting points and contact times. |
+| A person can open this iPhone and its plan | Device authentication, the encrypted plan and the lock in the background | A person with the passcode can read the plan and send as its owner. |
+| A copy of a backup | A backup has no keys and no trusted iPhones. | It has the reports that arrived before the backup. |
+
+A receipt proves that the trusted iPhone stored the event. It does not prove that a person read it. The app shows Sent when iOS accepted the data for an open connection.
+
+The keys exist only inside the encrypted snapshot and in memory while the plan is open. Locking the plan stops the search, closes the connections and hides the messages. iOS asks for the camera, Bluetooth and local network only after the user taps Scan a code, Connect nearby or Send. After a refusal, the other radio, the codes and SMS continue to work.
+
+The exchange uses CryptoKit and the `snow` library. No independent person reviewed this protocol or its implementation. Get such a review before you rely on it against a capable attacker.
 
 ## Location and motion
 
-Only the compass uses the location, and only while its screen is open. The app keeps the position in memory. It does not save or send it. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
+The compass uses the location only while its screen is open. It keeps the position in memory and does not save or send it. A user can also add a location to their own status. This needs a choice in the member record and a tap for each status. The app reads the location once and saves the coordinates, accuracy and time in the encrypted plan. They go to the iPhone or the SMS that the user selects for this status. It does not use it to select a country. The pressure tool saves readings with their times in the app preferences. It ignores readings older than 24 hours and deletes them when it saves the next one. They contain no position, but they show when the tool was open. They are outside the encrypted plan and a device backup can include them. The user can delete them on the screen. The height and slope tool saves nothing. If the user refuses a permission, the magnetic compass and all the other tools still work.
 
 ## User-controlled backups and reminders
 
@@ -56,7 +76,8 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A user starts the [network check](../Luchina/Features/NetworkView.swift). The [selected sites](LOCALIZATION.md) can observe the IP address and request metadata. The app sends HTTPS `HEAD` requests without household values, uses ephemeral sessions, disables cookie acceptance and refuses redirects. The request timeout is five seconds and the resource timeout is seven seconds per site.
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
-- The system message composer receives a plain text status, an optional place and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
+- A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).
+- The system message composer receives a plain text status, an optional place, optional coordinates and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
 - The user can print or share a PDF of the family plan. The user selects the contacts, points, times and numbers and sees the final document first. The file and the paper are not encrypted. Anyone who gets them can read them. The share sheet writes a copy to the temporary folder of the app. The app deletes the files in this folder when the plan locks and when the app starts. A printer, a print service or the target app can keep a copy. The PDF contains no supplies, medicines, reports or city.
 - Reading a guide aloud can reveal it to people nearby. The app does not read the private plan through this action.
 

@@ -50,7 +50,7 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 
 ## Family protocol in 0.5
 
-[The 0.5 work](ROADMAP.md#05--family-protocol) and LUC-016 apply. The exchange between phones starts in 0.6.
+[The 0.5 work](ROADMAP.md#05--family-protocol) and LUC-016 apply.
 
 - **FAM-01** — Keep members, pets, groups, trusted contacts and iPhones as records with stable IDs. Let each member have a role, language, time zone, phone and responsibilities. Leave unknown values empty. Keep the location choice off by default. Count only members who use the household supplies in the estimate.
 - **FAM-02** — Support a primary, an alternate and an out-of-town meeting point. Do not assign a purpose to an earlier point.
@@ -59,6 +59,18 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 - **FAM-05** — Record a confirmation of one plan version. A change of the agreed plan needs a new confirmation. State that the record is local.
 - **FAM-06** — Create an A4 plan and a wallet card. Let the user select contacts, meeting points, times and local numbers and see the document before export or printing. Exclude supplies, medicines and reports. Support a document language that differs from the interface.
 - **FAM-07** — Open every earlier plan without loss. Keep text that the app cannot convert visible. Link rates only with a certain match. Let only the user link a medicine to a member or a pet. See [the conversion](ARCHITECTURE.md#family-fields-in-version-5).
+
+## Offline family exchange in 0.6
+
+[The 0.6 work](ROADMAP.md) and LUC-017, LUC-058 and LUC-059 apply. See [the protocol](ARCHITECTURE.md#family-exchange) and [the threats](SECURITY.md#family-exchange).
+
+- **EXC-01** — Add an iPhone only through an invitation and an answer that two people scan in person. Let the user remove an iPhone. State that a removed iPhone keeps its copies.
+- **EXC-02** — Sign each event for one recipient. Accept events late, repeated and in any order with one result. A rejected event or a failed save must not change the plan.
+- **EXC-03** — Transfer a status, a message and the plan with QR codes. Continue after missed frames. The user can always use codes if a radio is off or refused.
+- **EXC-04** — Exchange the same events over local Wi-Fi and Bluetooth in the foreground. Start only after a user action.
+- **EXC-05** — Show saved, sent, received and failed for each recipient. Show received only after a receipt from that iPhone. A receipt is not an acknowledgement by a person.
+- **EXC-06** — Send a status from Now to one selected iPhone after a confirmation. Keep SMS, with the language of the recipient and an optional location. The user selects the recipient and confirms.
+- **EXC-07** — Show each conflict between plans and let the user select the side for each part. Replace nothing silently.
 
 ## Seven core capabilities for 1.0
 
