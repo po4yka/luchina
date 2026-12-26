@@ -51,7 +51,7 @@ The data is from the [Kiwix catalog](https://library.kiwix.org) on 26 December 2
 | Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | No | [GFDL-1.3-or-later](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
 | ArchWiki, `archlinux_en_all_maxi` | `book.manual-linux.en` | English | 2026-10-21 | 38.3 MB | Yes | [GFDL-1.3-or-later](https://wiki.archlinux.org/title/ArchWiki:Copyrights) | The best text for Linux administration for its size. Most of it applies to other distributions too. |
 
-The four manuals need 45.3 MB together. Publish them first.
+The four manuals need 45.2 MB together. Publish them first.
 
 The next candidates are larger. They need a check with the real file first, because they use another page format:
 
