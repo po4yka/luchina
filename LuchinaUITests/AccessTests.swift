@@ -174,17 +174,26 @@ final class AccessTests: XCTestCase {
     }
 
     func testLockedShelterTimerSurvivesRelaunch() {
+        let arguments = ["-showUnapprovedShelter", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
+        // Each language after the first finds the timer of the previous launch, so three launches check two relaunches.
         for locale in ["en-001", "ru-GE", "ka-GE"] {
-            let arguments = ["-showUnapprovedShelter", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"]
-            var app = openTools(locale, arguments: arguments)
+            let app = openTools(locale, arguments: arguments)
             open("tool.shelter", in: app)
+            let start = app.buttons["shelter.start"]
             let stop = app.buttons["shelter.stop"]
-            if app.buttons["shelter.start"].waitForExistence(timeout: 8) {
-                attach(app, "Shelter-start-\(locale)")
-                open("shelter.start", in: app)
-            }
             let elapsed = app.descendants(matching: .any)["shelter.elapsed"].firstMatch
-            XCTAssertTrue(elapsed.waitForExistence(timeout: 8))
+            if locale == "en-001" {
+                // An earlier failed run can leave a timer.
+                if !start.appears() { stopTimer(stop, in: app) }
+            } else {
+                XCTAssertTrue(elapsed.appears())
+                XCTAssertFalse(start.exists)
+                stopTimer(stop, in: app)
+            }
+            XCTAssertTrue(start.appears())
+            attach(app, "Shelter-start-\(locale)")
+            start.tap()
+            XCTAssertTrue(elapsed.appears())
             attach(app, "Shelter-\(locale)")
             if locale == "en-001" {
                 for warning in ["Follow local authorities and official broadcasts over this app.",
@@ -192,20 +201,18 @@ final class AccessTests: XCTestCase {
                     XCTAssertTrue(app.staticTexts[warning].exists, warning)
                 }
             }
-            app.terminate()
-
-            app = openTools(locale, arguments: arguments)
-            open("tool.shelter", in: app)
-            XCTAssertTrue(elapsed.waitForExistence(timeout: 8))
-            XCTAssertFalse(app.buttons["shelter.start"].exists)
-            for _ in 0 ..< 8 where !(stop.exists && stop.isHittable) { app.swipeUp(velocity: .slow) }
-            stop.tap()
-            let confirm = app.buttons["shelter.stop.confirm"].firstMatch
-            XCTAssertTrue(confirm.waitForExistence(timeout: 8))
-            confirm.tap()
-            XCTAssertTrue(stop.waitForNonExistence(timeout: 8))
+            if locale == "ka-GE" { stopTimer(stop, in: app) }
             app.terminate()
         }
+    }
+
+    private func stopTimer(_ stop: XCUIElement, in app: XCUIApplication) {
+        reveal(stop, in: app).tap()
+        let confirm = app.buttons["shelter.stop.confirm"].firstMatch
+        XCTAssertTrue(confirm.appears())
+        confirm.tap()
+        XCTAssertTrue(stop.disappears())
+        for _ in 0 ..< 3 where !app.buttons["shelter.start"].isHittable { app.swipeDown() }
     }
 
     private func open(_ identifier: String, in app: XCUIApplication) {
