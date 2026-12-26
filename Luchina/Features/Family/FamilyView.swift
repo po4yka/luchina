@@ -54,6 +54,9 @@ struct FamilyView: View {
                 NavigationLink { ExchangeView() } label: {
                     Label(app.text("Trusted iPhones", table: "Exchange"), systemImage: "iphone.badge.checkmark")
                 }.accessibilityIdentifier("family.exchange")
+                NavigationLink { FamilyRecoveryView() } label: {
+                    Label(app.text("Recovery with a family iPhone", table: "Recovery"), systemImage: "person.badge.key")
+                }.accessibilityIdentifier("family.recovery")
                 ForEach(plan.exchange?.active ?? []) { peer in
                     NavigationLink { ThreadView(id: peer.id) } label: {
                         Label(app.text("Messages with \(peer.person)", table: "Exchange"), systemImage: "bubble.left.and.bubble.right")
@@ -90,6 +93,9 @@ struct FamilyView: View {
                 NavigationLink { ContactsView() } label: {
                     Label(app.text("Trusted contacts", table: "Family"), systemImage: "person.crop.circle")
                 }.accessibilityIdentifier("family.contacts")
+                NavigationLink { DocumentsView() } label: {
+                    Label(app.text("Documents", table: "Documents"), systemImage: "doc.on.doc")
+                }.accessibilityIdentifier("family.documents")
                 NavigationLink { AgreementView() } label: {
                     DetailLabel(title: app.text("Plan confirmation", table: "Family"),
                                 detail: app.text("Plan version \(plan.revision.number)", table: "Family"), symbol: "checkmark.seal")

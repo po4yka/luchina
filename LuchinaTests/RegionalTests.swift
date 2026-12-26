@@ -139,7 +139,7 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     #expect(plan.cash(in: "GEL")?.expires == ExpirationDay(Date(timeIntervalSinceReferenceDate: 0)))
     try store.write(plan)
     let opened = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 5)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 6)
     #expect(try store.read() == plan)
     let unknown = try #require(AES.GCM.seal(Data(#"{"version":999}"#.utf8), using: key).combined)
     row.payload = unknown

@@ -36,7 +36,7 @@ private let english = AppLocale(language: .english, region: "001")
     #expect(plan.report(at: sampleDate).known.first?.days == 12)
     let backup = try PlanBackup(plan)
     #expect(backup.file.range(of: Data(item.owner.utf8)) == nil)
-    #expect(try PlanBackup.verify(backup.file, code: backup.recoveryCode) == plan)
+    #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan == plan)
     plan.medicines.append(item)
     #expect(!plan.valid)
     #expect(throws: VaultError.self) { try PlanBackup(plan) }
@@ -135,12 +135,12 @@ private let english = AppLocale(language: .english, region: "001")
     let exportKey = SymmetricKey(size: .bits256)
     let box = try #require(AES.GCM.seal(old, using: exportKey, authenticating: header).combined)
     let code = exportKey.withUnsafeBytes { Data($0).base64EncodedString() }
-    #expect(try PlanBackup.verify(header + box, code: code).inventory == plan.inventory)
+    #expect(try PlanBackup.open(header + box, code: code).plan.inventory == plan.inventory)
     plan.medicines = [Medicine(name: "New")]
     try store.write(plan)
     #expect(try store.read() == plan)
     let newBytes = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: store.key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 5)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 6)
     let saved = row.payload
     plan.medicines[0].instructions = String(repeating: "X", count: PlanBackup.limit)
     #expect(throws: VaultError.tooLarge) { try store.write(plan) }
@@ -184,7 +184,7 @@ private let english = AppLocale(language: .english, region: "001")
     plan.medicines = [item]
     let backup = try PlanBackup(plan)
     #expect(backup.file.range(of: photo.jpeg) == nil)
-    #expect(try PlanBackup.verify(backup.file, code: backup.recoveryCode) == plan)
+    #expect(try PlanBackup.open(backup.file, code: backup.recoveryCode).plan == plan)
     item.photos.append(photo)
     #expect(!item.valid)
     let bad = try JSONSerialization.data(withJSONObject: ["id": UUID().uuidString, "jpeg": "AAAB"])

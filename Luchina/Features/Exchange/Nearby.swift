@@ -43,6 +43,7 @@ final class Nearby {
         // The search continues without a result, but the iPhone can then lock itself.
         didSet { KeepAwake.set(peers.values.contains { $0 != .notFound }, for: self) }
     }
+    let copies: CopyExchange
     @ObservationIgnored private let session: Session
     @ObservationIgnored private let makeCarriers: () -> [any Carrier]
     @ObservationIgnored private let patience: Duration
@@ -60,6 +61,8 @@ final class Nearby {
         let link: any PacketLink
         let secure: SecureLink
         var written: Set<UUID> = []
+        /// The recovery copies that this connection offered.
+        var offered: Set<UUID> = []
         /// A copied first message proves nothing. Only a readable packet shows that the peer is there.
         var confirmed = false
 
@@ -72,6 +75,7 @@ final class Nearby {
 
     init(session: Session, patience: Duration = .seconds(45), carriers: @escaping () -> [any Carrier] = { [WiFiCarrier(), BluetoothCarrier()] }) {
         self.session = session
+        copies = CopyExchange(session: session)
         self.patience = patience
         makeCarriers = carriers
     }
@@ -104,6 +108,8 @@ final class Nearby {
     }
 
     func stop() {
+        // A lock removes the copies from memory. The Stop button keeps the parts for the next connection.
+        if session.household == nil { copies.reset() } else { copies.pause() }
         guard running else { return }
         giveUp()
         running = false
@@ -228,7 +234,9 @@ final class Nearby {
                 unproven.removeAll { $0 === connection.link }
                 limit.cancel()
                 peers[connection.peer] = .connected
-                if try session.ingest(packet, from: connection.peer) || first && !caller { await sendReceipt(connection) }
+                if CopyPacket.isCopy(packet) {
+                    if let answer = try copies.answer(packet, from: connection.peer) { await transmit(answer, connection) }
+                } else if try session.ingest(packet, from: connection.peer) || first && !caller { await sendReceipt(connection) }
             } catch ExchangeError.removedDevice, ExchangeError.unknownDevice, ExchangeError.notSaved {
                 break
             } catch {
@@ -241,8 +249,23 @@ final class Nearby {
         // A dropped connection says nothing about a new exchange.
         guard connections.contains(where: { $0 === connection }) else { return }
         connections.removeAll { $0 === connection }
-        // A connection without one readable packet says nothing about the other iPhone.
-        if running, connection.confirmed, !isConnected(connection.peer) { fail(connection.peer) }
+        guard running, connection.confirmed else { return }
+        if isConnected(connection.peer) {
+            // The lost connection can have carried the copy. The other one starts the offer again.
+            for other in connections where other.peer == connection.peer {
+                other.offered = []
+                run { [weak self] in await self?.send(other) }
+            }
+        } else {
+            copies.pause(connection.peer)
+            fail(connection.peer)
+        }
+    }
+
+    private func transmit(_ packet: Data, _ connection: Connection) async {
+        guard let bytes = connection.secure.encrypt(message: packet), (try? await connection.link.send(bytes)) != nil else {
+            return connection.link.close()
+        }
     }
 
     private func sendReceipt(_ connection: Connection) async {
@@ -253,6 +276,9 @@ final class Nearby {
 
     private func send(_ connection: Connection) async {
         guard connection.confirmed else { return }
+        if let offer = copies.offer(for: connection.peer), connection.offered.insert(offer.copy).inserted {
+            await transmit(offer.packet, connection)
+        }
         while let exchange = session.household?.exchange, exchange.peer(connection.peer)?.removed == nil,
               let item = exchange.pending(for: connection.peer).first(where: { !connection.written.contains($0.id) }), let packet = item.bytes {
             connection.written.insert(item.id)

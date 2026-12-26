@@ -497,6 +497,8 @@ extension Household {
         exchange?.peers[index].removed = date
         exchange?.offers.removeAll { $0.peer == id }
         exchange?.withdraw(for: id, at: date)
+        // A later trust needs a new decision to keep copies.
+        recovery?.accepts.remove(id)
     }
 
     /// The iPhones of a person who left the plan are no longer trusted.
@@ -519,6 +521,7 @@ extension Household {
             devices.append(device)
             thisDevice = device.id
             exchange = nil
+            recovery?.accepts = []
         }
         let left = Set(old.members.map(\.id)).subtracting(members.map(\.id))
         for peer in exchange?.active ?? [] where left.contains(peer.member) { removePeer(peer.id, at: date) }

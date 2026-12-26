@@ -64,7 +64,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         try vault.write(plan)
         #expect(try Vault(context: vault.context, key: vault.key).read() == plan)
         let saved = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: vault.key)
-        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 5)
+        #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 6)
     }
 
     @Test func `empty contact fields do not create records`() throws {
@@ -92,7 +92,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
     }
 
     @Test(arguments: [
-        #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
+        #"{"version":7,"plan":{}}"#, #"{"version":6,"plan":{}}"#, #"{"version":0,"plan":{}}"#, #"{"version":5,"plan":{"city":"Test"}}"#, #"{"version":5}"#, "[]", "",
     ]) @MainActor func `unreadable plans stay unchanged`(_ text: String) async throws {
         let vault = try store(Data(text.utf8))
         let row = try #require(vault.context.fetch(FetchDescriptor<EncryptedPlan>()).first)
@@ -149,7 +149,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let key = SymmetricKey(size: .bits256)
         let bytes = legacyPlan(version: version, people: 2, window: "18:00", fields: version == 4 ? supplies() + "," + cabinet : supplies())
         let box = try #require(AES.GCM.seal(bytes, using: key, authenticating: header).combined)
-        let verified = try PlanBackup.verify(header + box, code: key.withUnsafeBytes { Data($0).base64EncodedString() })
+        let verified = try PlanBackup.open(header + box, code: key.withUnsafeBytes { Data($0).base64EncodedString() }).plan
         #expect(verified.windowNote == "18:00")
         let current = Household()
         let restored = verified.restored(over: current)
@@ -207,7 +207,7 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         let saved = try #require(session.household)
         let backup = try PlanBackup(saved)
         #expect(session.update { $0.city = "After" })
-        let verified = try PlanBackup.verify(backup.file, code: backup.recoveryCode)
+        let verified = try PlanBackup.open(backup.file, code: backup.recoveryCode).plan
         #expect(session.update { $0 = verified.restored(over: $0) })
         let restored = try #require(session.household)
         #expect(restored.city == "Before" && restored.me == saved.me && restored.thisDevice != saved.thisDevice)
