@@ -136,6 +136,10 @@ struct MapCanvas: UIViewRepresentable {
                 case let .show(point): map.setCenter(point, zoomLevel: max(map.zoomLevel, 15.5), animated: !UIAccessibility.isReduceMotionEnabled)
                 case let .fit(line):
                     map.setVisibleCoordinates(line, count: UInt(line.count), edgePadding: .init(top: 60, left: 40, bottom: 60, right: 80), animated: !UIAccessibility.isReduceMotionEnabled)
+                case .area:
+                    // An animation would show the earlier position.
+                    let header = next.area.header
+                    map.setCenter(header.center, zoomLevel: header.zoomToFit(width: map.bounds.width, height: map.bounds.height), animated: false)
                 case let .zoom(steps): map.setZoomLevel(map.zoomLevel + steps, animated: !UIAccessibility.isReduceMotionEnabled)
                 }
             }
