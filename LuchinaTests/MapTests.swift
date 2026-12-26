@@ -260,9 +260,13 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
         let style = try MapStyle.json(tiles: area.tiles, glyphs: MapGlyphs.prepare(), language: .russian, isDark: false)
         let before = ClosedMapNetwork.refused.withLock { $0 }
         let watcher = Watcher()
-        let map = try await show(style, watcher) { _ in watcher.isDrawn }
+        func count(_ layer: String, in map: MLNMapView) -> Int { map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: [layer]).count }
+        // The library can place the names after the first complete drawing.
+        let map = try await show(style, watcher) { map in
+            watcher.isDrawn && count("minor", in: map) > 0 && count("buildings", in: map) > 0 && count("street-names", in: map) > 0
+        }
         #expect(watcher.isDrawn && watcher.failure == nil)
-        func count(_ layer: String) -> Int { map.visibleFeatures(in: map.bounds, styleLayerIdentifiers: [layer]).count }
+        func count(_ layer: String) -> Int { count(layer, in: map) }
         #expect(count("minor") > 0 && count("buildings") > 0)
         // A name is visible only if the letters are correct.
         #expect(count("street-names") > 0)

@@ -38,7 +38,8 @@ struct SystemToolView: View {
 /// Shows the function that the system asked for. The first setup also uses it, because public functions need no plan.
 struct SystemRequests: ViewModifier {
     /// Closes the other screens, because the function must be visible.
-    var prepare: () -> Void = {}
+    var prepare: (PublicFunction) -> Void = { _ in }
+    var urgentClosed: () -> Void = {}
     /// Before the setup there is no map.
     var openPlace: ((PlaceKind) -> Void)?
     @Environment(\.appLocale) private var app
@@ -50,18 +51,29 @@ struct SystemRequests: ViewModifier {
     @State private var urgent = false
     @State private var question: UIWindow?
     @State private var opening: Task<Void, Never>?
+    /// The app started or came back, and the user had no time to type or to start a rhythm.
+    @State private var isFresh = true
 
     func body(content: Content) -> some View {
         content
             .sheet(item: $tool) { item in SystemToolView(shortcut: item) { tool = nil }.environment(current) }
             .urgentGuides(isPresented: $urgent)
+            .onChange(of: urgent) { _, isOpen in if !isOpen { urgentClosed() } }
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
             .onChange(of: FunctionRequests.shared.next, initial: true) { _, target in if let target { open(target) } }
+            // The system can send the request before or after the app becomes active.
+            .task(id: phase) {
+                guard phase == .active else { return }
+                try? await Task.sleep(for: .seconds(5))
+                if !Task.isCancelled { isFresh = false }
+            }
             // A request must not open a function minutes later.
             .onChange(of: phase) { _, next in
                 if next == .background {
                     closeQuestion()
                     opening?.cancel()
+                    isFresh = true
+                    (tool, urgent) = (nil, false)
                     FunctionRequests.shared.next = nil
                 }
             }
@@ -85,12 +97,14 @@ struct SystemRequests: ViewModifier {
         closeQuestion()
         // The guides are already open and a rhythm can run.
         if target == .urgent, urgent || current.urgent { return }
-        if isBusy { ask(target) } else { show(target) }
+        // The background already closed the plan and each running rhythm. In an emergency, a question costs time.
+        let needsNoQuestion = target == .urgent && isFresh && current.household == nil
+        if isBusy, !needsNoQuestion { ask(target) } else { show(target) }
     }
 
     private func show(_ target: PublicFunction) {
         (tool, urgent) = (nil, false)
-        prepare()
+        prepare(target)
         opening?.cancel()
         opening = Task {
             // SwiftUI drops a new sheet while the old screens close.

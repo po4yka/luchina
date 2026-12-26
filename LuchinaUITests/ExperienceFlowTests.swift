@@ -55,6 +55,30 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["No saved map"].appears(timeout: 12))
     }
 
+    /// The urgent widget on the lock screen brings the app back. The background already closed the plan, so there is no question.
+    func testUrgentRequestAfterTheBackgroundHasNoQuestion() {
+        launch("en-GE", arguments: ["-showHiddenGuides"])
+        app.navigationBars.buttons["Settings"].tap()
+        XCTAssertTrue(app.navigationBars["Settings"].appears())
+        app.sendToBackground()
+        app.activate()
+        request("urgent")
+        XCTAssertTrue(app.buttons["public.close"].appears(timeout: 12))
+        XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Settings"].exists)
+
+        // Here the request arrives before the app is active. The guides replace the step that returns after a call.
+        tap(app.buttons["guide.burns"].firstMatch)
+        app.buttons["guide.next"].tap()
+        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears())
+        app.sendToBackground()
+        request("urgent")
+        app.activate()
+        XCTAssertTrue(app.navigationBars["Urgent"].appears(timeout: 12))
+        XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Step 2 of 6"].exists)
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
+    }
+
     /// The search shows a record of the plan above the tabs, and its field can contain a name.
     func testASystemRequestClosesARecordFromTheSearch() throws {
         launch("en-001", arguments: ["-trustedPeer", "-simulateLight"])

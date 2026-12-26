@@ -89,7 +89,11 @@ Each screen that opens from Now has Urgent. The rhythm for CPR hides the plan. T
 
 One widget, one control and one action open six public functions: the urgent guides, the light, the compass, water, hospital and phrases. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
 
-An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. The function replaces the open screens and locks the plan. If the plan, a guide or a sheet is open at that time, the app asks first, because unsaved text and a running rhythm would be lost. This occurs only if the app stayed in the foreground, for example with Control Center. If the urgent guides are already open, a request for them changes nothing. A request does not stay when the app goes to the background.
+An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. The function replaces the open screens and locks the plan. If the plan, a guide or a sheet is open at that time, the app asks first, because unsaved text and a running rhythm would be lost. This occurs if the app stayed in the foreground, for example with Control Center. It can also occur after a return from the background, if Settings, the tour or a guide is open again. If the urgent guides are already open, a request for them changes nothing.
+
+A request for the urgent guides that starts the app or brings it back shows no question, because the background already closed the plan and stopped each rhythm. An unsaved choice in Settings is lost. If a guide returned after a call, the urgent guides replace it, and its step opens again when the user closes them. This rule applies until five seconds after the app becomes active, because the system can send the request before or after that moment.
+
+A request does not stay when the app goes to the background.
 
 The app registers no URL scheme, so only its own widgets can send a link. It accepts only the six exact links.
 

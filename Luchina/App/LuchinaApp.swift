@@ -126,6 +126,8 @@ private struct MainTabs: View {
     @State private var map = MapModel()
     @State private var interrupted: OpenGuide?
     @State private var resumed: OpenGuide?
+    /// The returned guide that a request for Urgent replaced. It opens again after Urgent closes.
+    @State private var replaced: OpenGuide?
 
     init(save: @escaping (AppLocale) -> Void) {
         self.save = save
@@ -204,7 +206,7 @@ private struct MainTabs: View {
                     }
             }
         }
-        .modifier(SystemRequests(prepare: closeForRequest, openPlace: open))
+        .modifier(SystemRequests(prepare: closeForRequest, urgentClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
@@ -219,7 +221,8 @@ private struct MainTabs: View {
         .onChange(of: phase) { _, next in
             if next == .background {
                 // A guide can tell the user to call, so show the same step after the call.
-                interrupted = session.guide
+                interrupted = session.guide ?? replaced
+                replaced = nil
                 resumed = nil
                 lock()
             } else if next == .active {
@@ -249,7 +252,8 @@ private struct MainTabs: View {
     }
 
     /// The function must be visible, so the app closes the other screens, as it does in the background.
-    private func closeForRequest() {
+    private func closeForRequest(_ target: PublicFunction) {
+        replaced = target == .urgent ? interrupted ?? (resumed == nil ? nil : session.guide ?? resumed) : nil
         (showSettings, tour, interrupted, resumed) = (false, false, nil, nil)
         lock()
     }
