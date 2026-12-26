@@ -14,7 +14,8 @@ LANGUAGES = {"en", "ru"}
 INTERFACE_LANGUAGES = ("de", "en", "es", "fr", "it", "ka", "pl", "ru", "uk")
 VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 APP_GUIDES = {"meeting-point", "share-status"}  # The same exemption is in GuideLibrary.swift.
-UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count"}
+UNITS = {"second", "minute", "hour", "year", "per-minute", "cm", "metre", "kilogram", "litre", "drop", "percent", "count",
+         "day", "month", "celsius", "teaspoon", "mmol-per-litre", "mg-per-decilitre"}
 FIELDS = {"format", "id", "version", "urgency", "medical", "symbol", "license", "updated", "sources",
           "values", "title", "scope", "terms", "steps"}
 
@@ -75,6 +76,7 @@ def check_value(guide, key, value):
     quoted = {float(number.replace(",", "")) for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", value["quote"])}
     words = value["quote"].lower().split()
     quoted |= {float(number) for number, word in enumerate(("one", "two", "three", "four", "five"), 1) if word in words}
+    quoted |= {0.5} if "half" in words else set()
     if "within" in value:
         low, high = value["within"]
         require({low, high} <= quoted and low <= value["amount"] <= high, f"{name} is outside the quoted range")

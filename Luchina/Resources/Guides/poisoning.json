@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "poisoning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "pills.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "acid": {
+      "title": "Acid and chemical burns",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/acid-and-chemical-burns/",
+      "region": "GB",
+      "published": "2024-06-05",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "poison": {
+      "title": "Poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/poisoning/",
+      "region": "GB",
+      "published": "2025-06-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "battery": {
+      "title": "Button batteries campaign: how to stay safe",
+      "publisher": "UK Office for Product Safety and Standards",
+      "url": "https://www.gov.uk/government/news/button-batteries-campaign-how-to-stay-safe",
+      "region": "GB",
+      "published": "2019-06-27",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "eye": {
+      "title": "Eye injuries",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/eye-injuries/",
+      "region": "GB",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "rinse": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "acid",
+      "quote": "pour lots of water over it for about 1 hour"
+    }
+  },
+  "title": {
+    "en": "Poisoning",
+    "ru": "Отравление"
+  },
+  "scope": {
+    "en": "For a person who swallowed, touched or breathed in something harmful: medicines, cleaning products, plants, mushrooms, pesticides or a button battery.",
+    "ru": "Для человека, который проглотил, вдохнул опасное вещество или прикоснулся к нему: лекарства, бытовая химия, растения, грибы, пестициды, батарейка-таблетка."
+  },
+  "terms": {
+    "en": "poison poisoning swallowed overdose pills bleach detergent mushrooms plant pesticide button battery alcohol opioid",
+    "ru": "отравление яд проглотил выпил таблетки передозировка хлорка отбеливатель моющее грибы растение пестицид батарейка алкоголь уксус"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Make sure that the place is safe for you. Then call the emergency number or go to hospital at once, even if there are no signs yet. Signs can start hours or days later. The poisoned person must not drive.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Затем сразу звоните в экстренную службу или отправляйтесь в больницу, даже если признаков ещё нет. Они могут появиться через часы или дни. Пострадавшему нельзя садиться за руль."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "poison",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not make the person vomit. Do not give anything to eat or drink.",
+        "ru": "Не вызывайте рвоту. Не давайте ничего есть и пить."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you're waiting for medical help: Don't"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a child may have swallowed a button battery, go to hospital at once or call the emergency number, even without signs. The battery can burn a hole in the throat. Take the packaging or the device with you if you can. Give no food or drink.",
+        "ru": "Если ребёнок мог проглотить батарейку-таблетку, сразу поезжайте в больницу или звоните в экстренную службу, даже если признаков нет. Батарейка может прожечь горло насквозь. Если можете, возьмите с собой упаковку или устройство. Не давайте есть и пить."
+      },
+      "support": [
+        {
+          "source": "battery",
+          "passage": "If your child swallows a button battery"
+        },
+        {
+          "source": "battery",
+          "passage": "Introduction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. If the person is awake, keep talking and keep checking the breathing.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Если человек в сознании, говорите с ним и постоянно проверяйте дыхание."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you're waiting for medical help: Do"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look for the packaging, bottle, medicine or plant and take it to the hospital. If the person vomits, put some of the vomit in a container for the medical team.",
+        "ru": "Найдите упаковку, бутылку, лекарство или растение и возьмите с собой в больницу. Если человека вырвало, соберите немного рвоты в ёмкость для медиков."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you're waiting for medical help: Do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a chemical is on the skin, protect your hands with gloves if you can. Take off clothing with the chemical on it and brush off dry chemicals. Rinse the skin with a lot of cool or lukewarm water for about {rinse} hour. Put no cream on it.",
+        "ru": "Если химическое вещество попало на кожу, по возможности наденьте перчатки. Снимите загрязнённую одежду и стряхните сухое вещество. Промывайте кожу большим количеством прохладной или чуть тёплой воды около {rinse} часа. Не наносите кремы."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a chemical is in the eye, use the card “Eye injury or chemical in the eye”.",
+        "ru": "Если вещество попало в глаз, действуйте по карточке «Травма глаза или химия в глазу»."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Go to A&E or call 999 if"
+        }
+      ]
+    }
+  ]
+}

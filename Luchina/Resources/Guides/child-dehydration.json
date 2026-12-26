@@ -1,0 +1,212 @@
+{
+  "format": 1,
+  "id": "child-dehydration",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.child",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "dv": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "dehyd": {
+      "title": "Dehydration",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/dehydration/",
+      "region": "GB",
+      "published": "2026-05-01",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "child": {
+      "amount": 5,
+      "unit": "year",
+      "source": "dv",
+      "quote": "a child under 5 years has signs of dehydration"
+    },
+    "infant": {
+      "amount": 12,
+      "unit": "month",
+      "source": "dv",
+      "quote": "you're worried about a baby under 12 months"
+    },
+    "boil": {
+      "amount": 6,
+      "unit": "month",
+      "source": "dehyd",
+      "quote": "if your baby is under 6 months, then boil the water"
+    },
+    "stop": {
+      "amount": 12,
+      "unit": "year",
+      "source": "dv",
+      "quote": "do not give children under 12 medicine to stop diarrhoea"
+    },
+    "aspirin": {
+      "amount": 16,
+      "unit": "year",
+      "source": "dv",
+      "quote": "do not give aspirin to children under 16"
+    },
+    "diarrhoea": {
+      "amount": 7,
+      "unit": "day",
+      "source": "dv",
+      "quote": "diarrhoea for more than 7 days"
+    },
+    "vomiting": {
+      "amount": 2,
+      "unit": "day",
+      "source": "dv",
+      "quote": "vomiting for more than 2 days"
+    }
+  },
+  "title": {
+    "en": "Diarrhoea and vomiting: young child",
+    "ru": "Понос и рвота у маленького ребёнка"
+  },
+  "scope": {
+    "en": "For infants and for children under {child} years.",
+    "ru": "Для младенцев и детей младше {child} лет."
+  },
+  "terms": {
+    "en": "child baby infant toddler diarrhoea diarrhea vomiting dehydration nappy diaper soft spot fontanelle rehydration",
+    "ru": "ребёнок младенец грудничок малыш понос диарея рвота обезвоживание подгузник родничок регидратация"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number if the child is hard to wake, confused or does not respond as usual, breathes fast or with difficulty, or has cold, blotchy, pale, blue or grey skin. Also call for green vomit, blood in the vomit, a stiff neck or possible poisoning.",
+        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, он сбит с толку или реагирует не как обычно, дышит часто или с трудом, кожа холодная, пятнистая, бледная, синяя или серая. Также звоните при зелёной рвоте, крови в рвоте, если шея не сгибается или возможно отравление."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "dv",
+          "passage": "Call 999 or go to A&E if you or your child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently if there are few wet nappies, no tears, sunken eyes, a sunken soft spot on the head, or the child is drowsy. Get help also if the child stops feeding or cannot keep fluid down.",
+        "ru": "Срочно обратитесь за медицинской помощью, если мокрых подгузников мало, ребёнок плачет без слёз, запали глаза или родничок либо ребёнок вялый и сонный. Обратитесь и тогда, когда ребёнок перестал есть или жидкость не удерживается."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "Ask for an urgent GP appointment or get help from NHS 111 if"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Symptoms of dehydration"
+        },
+        {
+          "source": "dv",
+          "passage": "Call 111 now if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help urgently if you are worried about an infant under {infant} months, if there is blood in the diarrhoea, or if diarrhoea lasts more than {diarrhoea} days or vomiting more than {vomiting} days.",
+        "ru": "Срочно обратитесь за медицинской помощью, если вас беспокоит состояние младенца до {infant} месяцев, в поносе есть кровь, понос длится больше {diarrhoea} дней или рвота больше {vomiting} дней."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Call 111 now if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Continue to breastfeed or bottle-feed. Give small feeds more often. Never make formula weaker: use the usual amount of powder and water.",
+        "ru": "Продолжайте кормить грудью или из бутылочки. Кормите чаще и понемногу. Никогда не разводите смесь слабее: берите обычное количество порошка и воды."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child has formula or solid food, also give small sips of water between feeds. For an infant under {boil} months, boil the water first and let it cool.",
+        "ru": "Если ребёнок получает смесь или твёрдую пищу, между кормлениями давайте ещё и воду маленькими глотками. Для младенца до {boil} месяцев сначала вскипятите воду и дайте ей остыть."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have oral rehydration powder that is suitable for the child’s age, mix it exactly as the packet says. Give small sips regularly.",
+        "ru": "Если есть порошок для регидратации, который подходит ребёнку по возрасту, разведите его точно по инструкции на пакете. Регулярно давайте маленькими глотками."
+      },
+      "support": [
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated"
+        },
+        {
+          "source": "dehyd",
+          "passage": "A pharmacist can help with dehydration"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not give fruit juice or fizzy drinks. Do not give medicine that stops diarrhoea to a child under {stop} years. Do not give aspirin to a child under {aspirin} years.",
+        "ru": "Не давайте фруктовый сок и газировку. Не давайте лекарства, которые останавливают понос, детям младше {stop} лет. Не давайте аспирин детям младше {aspirin} лет."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself: Don't"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Keeping your child hydrated: Don't"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands with soap often, and wash dirty clothing and bedding separately.",
+        "ru": "Часто мойте руки с мылом, а испачканные одежду и постельное бельё стирайте отдельно."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        }
+      ]
+    }
+  ]
+}

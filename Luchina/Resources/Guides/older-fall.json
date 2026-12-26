@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "id": "older-fall",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.fall",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "falls": {
+      "title": "Falls",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/falls/",
+      "region": "GB",
+      "published": "2025-03-06",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "move": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "falls",
+      "quote": "change position about every 30 minutes"
+    }
+  },
+  "title": {
+    "en": "Fall of an older adult",
+    "ru": "Упал пожилой человек"
+  },
+  "scope": {
+    "en": "For an older person who fell at home, and for the person who helps.",
+    "ru": "Для пожилого человека, который упал дома, и для того, кто ему помогает."
+  },
+  "terms": {
+    "en": "fall older elderly fell floor get up hip grandmother grandfather alone",
+    "ru": "упал упала падение пожилой старик бабушка дедушка не может встать пол бедро шейка бедра один дома"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay calm and do not hurry to get up. Take a couple of minutes to check for pain and injuries.",
+        "ru": "Сохраняйте спокойствие и не спешите вставать. Подождите пару минут и проверьте, нет ли боли и травм."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "What to do if you fall"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number if the head, back, neck or hip can be injured, or if the person cannot get up. If the person does not respond, use the card “Unconscious but breathing” or start CPR.",
+        "ru": "Звоните в экстренную службу, если могли пострадать голова, спина, шея или тазобедренный сустав либо человек не может встать. Если человек не реагирует, действуйте по карточке «Без сознания, но дышит» или начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you help, do not lift the person yourself. Keep the person warm and comfortable. Help carefully only if the person can get up.",
+        "ru": "Если вы помогаете, не поднимайте человека сами. Укройте его и устройте удобнее. Осторожно помогайте, только если он может встать."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "Call 999 if: If someone else has fallen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you fell, are not injured and can get up: roll onto your side, then push up onto your hands and knees. Crawl to heavy furniture that does not move and hold it.",
+        "ru": "Если вы упали, но не ранены и можете встать: повернитесь на бок, затем, опираясь на руки, встаньте на четвереньки. Доползите до тяжёлой устойчивой мебели и возьмитесь за неё."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you feel able to get up"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put one foot flat on the floor. Stand up slowly and hold the furniture. Then sit down and rest.",
+        "ru": "Поставьте одну ногу на пол всей стопой. Медленно встаньте, держась за мебель. Затем сядьте и отдохните."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you feel able to get up"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get up, use a phone or an alarm. If you cannot reach them, shout, or bang on the wall or the floor. Cover yourself with anything that you can reach: a coat, a towel, a rug.",
+        "ru": "Если встать не получается, воспользуйтесь телефоном или тревожной кнопкой. Если до них не дотянуться, кричите, стучите в стену или в пол. Укройтесь всем, до чего можете дотянуться: пальто, полотенцем, ковриком."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you do not feel able to get up"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While you wait, gently move the arms and legs and change position about every {move} minutes. If the neck or back can be injured, keep still.",
+        "ru": "Пока ждёте, осторожно двигайте руками и ногами и меняйте положение примерно каждые {move} минут. Если могли пострадать шея или спина, не двигайтесь."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you do not feel able to get up"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ],
+      "timer": "move"
+    },
+    {
+      "text": {
+        "en": "After every fall, see a doctor, even without an injury. Get medical advice urgently if there is pain or the person feels unwell.",
+        "ru": "После любого падения обратитесь к врачу, даже если травмы нет. Срочно обратитесь за медицинской помощью, если есть боль или человеку нехорошо."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "See a GP if"
+        },
+        {
+          "source": "falls",
+          "passage": "Get help from NHS 111 if"
+        }
+      ]
+    }
+  ]
+}
