@@ -16,8 +16,8 @@ from pathlib import Path
 LANGUAGES = "en ru de fr es it pl uk ka".split()
 # The first match wins. The app has a title for each kind.
 KINDS = [
-    ("hospital", {("amenity", "hospital"), ("healthcare", "hospital")}),
-    ("clinic", {("amenity", "clinic"), ("amenity", "doctors"), ("healthcare", "clinic"), ("healthcare", "doctor"), ("healthcare", "centre")}),
+    ("hospital", {("amenity", "hospital")}),
+    ("clinic", {("amenity", "clinic"), ("amenity", "doctors"), ("healthcare", "hospital"), ("healthcare", "clinic"), ("healthcare", "doctor"), ("healthcare", "centre")}),
     ("pharmacy", {("amenity", "pharmacy"), ("healthcare", "pharmacy")}),
     ("water", {("amenity", "drinking_water"), ("amenity", "water_point"), ("man_made", "water_tap"), ("man_made", "water_well"), ("natural", "spring")}),
     ("police", {("amenity", "police")}),
@@ -29,6 +29,11 @@ KINDS = [
 WATER = {"water_well": "well", "spring": "spring"}
 DUPLICATE_METERS = 200
 MAX_BLOB = 32 << 20
+# The app refuses an archive with a larger packed tile, and it unpacks a tile without a limit.
+MAX_TILE = 2 << 20
+MAX_UNPACKED_TILE = 8 << 20
+# The library of the app reads these values from the metadata and not from the header.
+REFUSED_METADATA = {"tiles", "bounds", "center", "minzoom", "maxzoom", "scheme", "encoding"}
 
 
 # MARK: OpenStreetMap PBF, https://wiki.openstreetmap.org/wiki/PBF_Format
@@ -126,6 +131,8 @@ def groups(data):
 def kind_of(tags):
     if tags.get("access") in ("private", "no") or tags.get("disused") == "yes" or tags.get("abandoned") == "yes":
         return None
+    if tags.get("opening_hours", "").strip().lower() in ("closed", "off"):
+        return None
     return next((name for name, pairs in KINDS if any(tags.get(key) == value for key, value in pairs)), None)
 
 
@@ -190,6 +197,44 @@ def read_nodes(job, wanted):
     return places, positions
 
 
+# MARK: PMTiles, https://github.com/protomaps/PMTiles/blob/main/spec/v3/spec.md
+
+def unpack(data, limit):
+    stream = zlib.decompressobj(31)
+    result = stream.decompress(data, limit)
+    if not stream.eof:
+        raise ValueError("A block of the tile archive is damaged or too large")
+    return result
+
+def check_tiles(path):
+    """Unpacks each tile and returns the date of the OpenStreetMap data in the archive."""
+    with open(path, "rb") as file:
+        def read(start, size):
+            file.seek(start)
+            return file.read(size)
+        root, root_size, meta, meta_size, leaves, _, tiles, _ = struct.unpack("<8Q", read(8, 64))
+        metadata = json.loads(unpack(read(meta, meta_size), MAX_BLOB))
+        if found := REFUSED_METADATA & metadata.keys():
+            raise ValueError(f"The app refuses the metadata {', '.join(sorted(found))}")
+        directories, seen = [(root, root_size)], set()
+        while directories:
+            data = unpack(read(*directories.pop()), MAX_BLOB)
+            count, i = varint(data, 0)
+            values = packed(data[i:])
+            runs, sizes, starts = (values[count * part:count * (part + 1)] for part in (1, 2, 3))
+            end = 0
+            for run, size, start in zip(runs, sizes, starts):
+                start = start - 1 if start else end
+                end = start + size
+                if run == 0:
+                    directories.append((leaves + start, size))
+                elif start not in seen:
+                    seen.add(start)
+                    if size > MAX_TILE:
+                        raise ValueError("A tile is too large for the app")
+                    unpack(read(tiles + start, size), MAX_UNPACKED_TILE)
+    return metadata.get("planetiler:osm:osmosisreplicationtime", "")[:10] or "an unknown date"
+
 # MARK: Places
 
 def distance(a, b):
@@ -199,7 +244,11 @@ def distance(a, b):
 
 
 def entry(prefix, number, tags, point):
-    result = {"id": f"{prefix}{number}", "kind": kind_of(tags), "lon": round(point[0], 6), "lat": round(point[1], 6)}
+    kind = kind_of(tags)
+    # A hospital point without a name can be a first-aid post, so its type is uncertain.
+    if kind == "hospital" and prefix == "n" and not tags.get("name", "").strip() and tags.get("emergency") != "yes":
+        kind = "clinic"
+    result = {"id": f"{prefix}{number}", "kind": kind, "lon": round(point[0], 6), "lat": round(point[1], 6)}
     # The position of an outline is its middle and not the entrance.
     if prefix != "n":
         result["area"] = True
@@ -212,7 +261,7 @@ def entry(prefix, number, tags, point):
         result["address"] = " ".join(filter(None, [street, tags.get("addr:housenumber", "").strip()]))
     if result["kind"] == "water":
         result["water"] = WATER.get(tags.get("man_made")) or WATER.get(tags.get("natural")) or "tap"
-        if tags.get("drinking_water") == "no":
+        if "no" in (tags.get("drinking_water"), tags.get("drinking_water:legal")):
             result["notForDrinking"] = True
     return result
 
@@ -300,9 +349,12 @@ def main():
     (work / "places.json").write_text(json.dumps(places, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     subprocess.run(["pmtiles", "extract", options.tiles, work / "map.pmtiles", "--bbox=" + ",".join(map(str, options.box)),
                     f"--maxzoom={options.maxzoom}"], check=True)
+    tiles_date = check_tiles(work / "map.pmtiles")
     work.rename(options.output)
     counts = {name: sum(place["kind"] == name for place in places["places"]) for name, _ in KINDS}
-    print(f"Data of {places['date']}:", ", ".join(f"{name} {count}" for name, count in counts.items()))
+    print(f"{options.tiles}: data of {tiles_date}")
+    print(f"{options.osm}: data of {places['date']}")
+    print("Places:", ", ".join(f"{name} {count}" for name, count in counts.items()))
 
 
 if __name__ == "__main__":

@@ -1,5 +1,6 @@
 """Check the OpenStreetMap reader of the map tool with a small synthetic file."""
 
+import gzip
 import importlib.util
 import struct
 import tempfile
@@ -103,6 +104,40 @@ class MapToolTests(unittest.TestCase):
             "w20": {"id": "w20", "kind": "hospital", "lon": 1.1, "lat": 42.2, "area": True, "name": "Way"},
             "r30": {"id": "r30", "kind": "police", "lon": 1.1, "lat": 42.0, "area": True},
         })
+
+    def test_an_uncertain_place_is_not_a_hospital(self):
+        file = File()
+        tags = [
+            {"amenity": "hospital", "healthcare": "hospital"},
+            {"healthcare": "hospital", "healthcare:speciality": "reiki", "name": "Reiki"},
+            {"amenity": "clinic", "healthcare": "hospital", "name": "Clinic"},
+            {"amenity": "hospital", "name": "Closed", "opening_hours": "closed"},
+            {"amenity": "hospital", "emergency": "yes"},
+            {"amenity": "hospital", "name": "Named"},
+            {"natural": "spring", "drinking_water": "yes", "drinking_water:legal": "no"},
+        ]
+        result = self.places(file.dense([(i + 1, 1.0, 42 + i / 100, item) for i, item in enumerate(tags)]), file=file)
+        self.assertEqual([place["kind"] for place in result["places"]], ["clinic", "clinic", "clinic", "hospital", "hospital", "water"])
+        self.assertTrue(result["places"][-1]["notForDrinking"])
+
+    def archive(self, tile, metadata=b"{}"):
+        parts = [gzip.compress(packed([1, 5, 1, len(tile), 1])), gzip.compress(metadata), b"", tile]
+        header, start = b"PMTiles\x03", 127
+        for part in parts:
+            header += struct.pack("<2Q", start, len(part))
+            start += len(part)
+        return header.ljust(127, b"\0") + b"".join(parts)
+
+    def test_checks_each_tile(self):
+        date = b'{"planetiler:osm:osmosisreplicationtime":"2026-12-25T04:00:00Z"}'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "map.pmtiles"
+            path.write_bytes(self.archive(gzip.compress(b"tile"), date))
+            self.assertEqual(tool.check_tiles(path), "2026-12-25")
+            for tile, metadata in [(gzip.compress(bytes(9 << 20)), b"{}"), (gzip.compress(b"tile")[:-9], b"{}"), (gzip.compress(b"tile"), b'{"tiles":["https://example.invalid"]}')]:
+                path.write_bytes(self.archive(tile, metadata))
+                with self.assertRaises(ValueError):
+                    tool.check_tiles(path)
 
     def test_keeps_one_of_an_outline_and_its_point(self):
         file = File()
