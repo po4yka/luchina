@@ -4,6 +4,7 @@ mod link;
 mod measure;
 mod morse;
 mod pressure;
+mod search;
 mod sky;
 mod storm;
 mod units;

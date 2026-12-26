@@ -46,6 +46,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Package tests](../LuchinaTests/PackageTests.swift) | Unsafe manifests, signatures, memory use for a file of 1 GB, installation, damaged, wrong and older packages, free space, pause, a changed file, recovery at each step and offline withdrawal. A local HTTP server supplies the files. |
 | [Package UI tests](../LuchinaUITests/PackageFlowTests.swift) | The closed state in three languages, a background download that continues after the app ends, pause, a damaged file, missing space and an unavailable list |
 | [Book tests](../LuchinaTests/BookTests.swift) and [book UI tests](../LuchinaUITests/BookFlowTests.swift) | See [Books](BOOKS.md#checks). |
+| [Search tests](../LuchinaTests/SearchTests.swift) and [search UI tests](../LuchinaUITests/SearchFlowTests.swift) | See [Search](SEARCH.md#checks). |
 | [Route tests](../LuchinaTests/RouteTests.swift) | Routes in Andorra against known roads, one reason for each failure, and a damaged file. |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, hidden urgent phrases, suggested language, direction, fonts and voices |

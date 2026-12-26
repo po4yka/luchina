@@ -1,0 +1,99 @@
+# Search
+
+One field in Guides and in Urgent searches the guides, the unlocked plan, the saved maps and the installed books. The search works without internet, with a locked plan, and with no map or book installed. It implements LUC-075.
+
+## Order and labels
+
+The results are in sections. The order is fixed:
+
+1. The emergency numbers of the region.
+2. Guides. An urgent guide that matches the text well is before all other guides. An urgent guide with a much weaker match than another guide keeps the normal order.
+3. Your plan. Only while the plan is unlocked.
+4. Map places. One section for each saved map, with the area in the header. The footer gives the date of the data, the attribution and a note that the data does not show if a place is open.
+5. Reference material. Each page has a label with the book and its date. A permanent notice says that Luchina did not review the books and that they are not instructions for an emergency.
+
+Books are always last. If no guide matches, the app says that there are no results in the guides, and the notice above the books stays. The search does not show a distance to a place, because it does not know the position of the user. A place opens on its map. Its details show a distance from the middle of the visible map until the user selects a position there. This map is separate from the map tab, which keeps its area and its route.
+
+## Guides and urgent terms
+
+The search reads only the guides that the user can open. A hidden or withdrawn guide is not in the index, so the app shows neither its title nor a count.
+
+In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results.
+
+[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them only for the other seven languages. An urgent guide needs `names` in all nine languages. The tests find a missing entry. An entry can be in the file before its guide is in the app.
+
+The search uses the words in the language of the interface, in the language of the guides and in English.
+
+## Ranking
+
+[search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
+
+- It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
+- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
+- It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
+- A rare word has more weight than a frequent one. A name has more weight than a term, and a term has more weight than the text of the guide.
+- A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
+
+The index has no files. The app makes it again when the language or the set of guides changes.
+
+## Private data
+
+The app makes the list of private records from the unlocked plan for each search. It finds people, pets, contacts, meeting points, medicines, supplies and documents by their text fields. It does not search the content of a document. The app does not write the text, the index or the results to a file or a log, and it keeps no recent searches.
+
+The records disappear when the plan is locked or hidden, and also while the app is not active, so that the app switcher does not show them. A record that is open asks for the identity after a lock. It does not close itself, because a guide can be above it. A lock closes the search and removes the text. Only a guide with a rhythm hides the plan without a lock, and then the text stays.
+
+## Maps and books
+
+The app reads the list of places of each saved map at the first search and removes it from memory when the field is empty. It shows at most 10 places for each map. The best name is first. Then come the places of a kind that matches the text, for example all water points for "water". `SearchTerms.json` has the words for each kind with the prefix `place.`. The search in books uses the index in the book, as [Books](BOOKS.md) describes, and shows at most 10 pages for each book.
+
+A damaged list of places or a damaged book gets its own message. The other sources continue. A book that gives no answer in 10 seconds also gets the message. The app keeps the places of all saved maps in memory while the field has a text. The search starts 150 ms after the last letter and does not block the interface. One letter searches only the guides.
+
+## Decision: no Tantivy
+
+The project compared Tantivy 0.27.0 with a small search in Rust. A test library for the ARM64 simulator, built for release and without symbols, had 324,688 bytes without Tantivy and 5,184,480 bytes with it. Tantivy adds 4.86 MB.
+
+| Criterion | Tantivy | Small search |
+| --- | --- | --- |
+| Size in the test library | 4.86 MB more | A part of the Luchina core |
+| Word forms | English, Russian, German, French, Spanish, Italian. Not Polish, Ukrainian or Georgian | One general rule for all nine languages |
+| Transliteration and urgent order | Need own code | Included |
+| Large sets of text | Good | Not made for them |
+
+The guides are about 50 short texts. The books have their own index, and the places have their own search. Thus Tantivy gives no benefit that is worth its size. Compare it again if the app must search thousands of its own texts.
+
+## Control set
+
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 675 queries: 466 urgent texts, 82 other texts and 127 texts that have no guide. Each language has between 47 and 57 urgent texts with spelling errors, other word forms and other writing systems.
+
+The first measurement used 126 new urgent queries, 14 for each language, before any change for them. The matching guide was first for 114 of them (90.5 %). With only the approved guides, the emergency call was first for 120 (95.2 %). After that, the queries became a part of the control set, and the terms were corrected. All 466 urgent texts now have the correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
+
+Limits of the control set:
+
+- One author wrote the terms and the queries. No native speaker or independent person checked them.
+- The [specification](SPECIFICATION.md) requires 200 questions for each language. The set does not have them, so the release targets are not measured.
+- 12 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
+
+## Measurements
+
+A debug build measured these times in the iPhone Air simulator on a Mac that also ran other builds. They are not times of an iPhone.
+
+| Source | Data | First use | One search |
+| --- | --- | --- | --- |
+| Guides | All 51 guides, Russian | 21 ms | 0.4 ms median, 1.1 ms maximum |
+| Places | Andorra, 320 places, 31 KB | 3 ms | 1 to 4 ms |
+| Places | The same places 200 times, 64,000 places, 6.5 MB | 474 ms | 31 to 116 ms |
+| Book | Russian Wikivoyage, 122 MB | 12 to 108 ms | 1 to 28 ms |
+
+The pause of 150 ms after the last letter comes in addition. The guides and the plan are searched on the main thread. All other work is on other threads.
+
+The memory of the test process grew from 126.3 MB to 143.2 MB. The 64,000 places used 16.6 MB of this. The guides, the places of Andorra and the book used less than 1 MB together.
+
+The search adds 67 KB to the Luchina core. The project linked the release core for the ARM64 simulator with and without the search, removed the unused code and the symbols, and compared the files. The search words add 108 KB before compression. The size of the Swift code and of the complete release app was not measured.
+
+## Checks
+
+| Check | Content |
+| --- | --- |
+| Rust tests in [search.rs](../Core/src/search.rs) | Order, spelling errors, word forms, writing systems and random input |
+| [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, hidden guides, the plan after a lock, and damaged or missing sources |
+| [Search UI tests](../LuchinaUITests/SearchFlowTests.swift) | All public sources with a locked plan, and a private record that disappears after a lock |

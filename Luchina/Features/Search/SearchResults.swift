@@ -1,0 +1,181 @@
+import SwiftUI
+
+/// The screen of a result. The content is a part of the value, because the row can disappear while the screen is open.
+enum SearchTarget: Hashable, Identifiable {
+    case guide(Guide)
+    case record(PlanRecord.Target)
+    case place(InstalledPackage, Place)
+    case page(InstalledPackage, BookHit)
+
+    var id: String {
+        switch self {
+        case let .guide(guide): "guide \(guide.id) \(guide.version) \(guide.title)"
+        case let .record(target): "record \(target)"
+        case let .place(package, place): "place \(package.folder.path) \(place.id)"
+        case let .page(package, hit): "page \(package.folder.path) \(hit.id)"
+        }
+    }
+
+    static func == (a: Self, b: Self) -> Bool { a.id == b.id }
+    func hash(into hasher: inout Hasher) { hasher.combine(id) }
+}
+
+struct SearchTargetView: View {
+    let target: SearchTarget
+    var body: some View {
+        switch target {
+        case let .guide(guide): GuideView(guide: guide)
+        case let .record(record): PlanRecordView(target: record)
+        case let .place(package, place): FoundPlace(package: current(package), place: place)
+        case let .page(package, hit): BookView(package: current(package), page: hit.path)
+        }
+    }
+
+    /// An update deletes the files of the earlier edition.
+    private func current(_ package: InstalledPackage) -> InstalledPackage { PackageStore.shared.installed[package.id] ?? package }
+}
+
+/// The results below the guides. Each section names its source. Books are last, because nobody reviewed them.
+struct SearchResults: View {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
+    let words: String
+    let sources: SearchSources
+
+    var body: some View {
+        if let session, words.count > 1 {
+            plan(session)
+            ForEach(sources.places) { places($0) }
+            if sources.isReadingPlaces { ProgressView(app.text("Map places", table: "Search")).frame(maxWidth: .infinity) }
+        }
+        if !sources.books.isEmpty { books }
+    }
+
+    @ViewBuilder private func plan(_ session: Session) -> some View {
+        if let plan = session.searchable {
+            // The app switcher keeps an image of an inactive screen.
+            let records = phase == .active ? PlanRecord.find(words, in: plan, app) : []
+            if !records.isEmpty {
+                Section(app.text("Your plan", table: "Search")) {
+                    ForEach(records) { record in
+                        NavigationLink(value: SearchTarget.record(record.target)) {
+                            DetailLabel(title: record.title, detail: record.group, symbol: record.symbol)
+                        }
+                        .accessibilityIdentifier("search.plan")
+                    }
+                }
+            }
+        } else {
+            Section(app.text("Your plan", table: "Search")) {
+                Label(app.text("The plan is locked. The search does not include it.", table: "Search"), systemImage: "lock.fill")
+                    .foregroundStyle(.secondary).accessibilityIdentifier("search.locked")
+            }
+        }
+    }
+
+    private func places(_ result: SearchSources.Places) -> some View {
+        let manifest = result.package.manifest
+        return Section {
+            if result.isDamaged {
+                DetailLabel(title: app.text("The list of places cannot be opened", table: "Maps"),
+                            detail: app.text("Remove this map and download it again.", table: "Maps"), symbol: "exclamationmark.triangle.fill", color: .orange)
+                    .accessibilityIdentifier("search.places.damaged")
+            } else if result.hits.isEmpty {
+                Text(app.text("Nothing found in the data of this map.", table: "Maps")).foregroundStyle(.secondary)
+            }
+            ForEach(result.hits) { place in
+                NavigationLink(value: SearchTarget.place(result.package, place)) {
+                    DetailLabel(title: place.title(app), detail: detail(place), symbol: place.kind.symbol, color: Color(uiColor: place.kind.color))
+                }
+                .accessibilityIdentifier("search.place.\(place.id)")
+            }
+        } header: {
+            Text(app.text("Map places · \(manifest.title(app))", table: "Search"))
+        } footer: {
+            if !result.hits.isEmpty {
+                Text((result.isCut ? app.text("The list shows only a part of the places. Write more words, or open the map.", table: "Search") + " " : "")
+                    + (result.date.map { app.text("Data of \(app.day($0))", table: "Maps") + ". " } ?? "")
+                    + app.text("The data does not show if a place is open or still exists.", table: "Maps") + " " + manifest.attribution)
+                    .accessibilityIdentifier("search.places.note")
+            }
+        }
+    }
+
+    private func detail(_ place: Place) -> String {
+        [place.kind.single(app), place.notForDrinking == true ? app.text("Not for drinking", table: "Maps") : nil, place.address]
+            .compactMap(\.self).joined(separator: " · ")
+    }
+
+    private var books: some View {
+        Section {
+            Label(app.text("Luchina did not review the books. Do not use them as instructions in an emergency.", table: "Search"), systemImage: "exclamationmark.triangle.fill")
+                .font(.subheadline).accessibilityIdentifier("search.books.note")
+            ForEach(sources.books) { book in
+                let source = app.text("Book · \(book.package.manifest.title(app)) · \(app.day(book.package.manifest.published))", table: "Search")
+                ForEach(book.hits) { hit in
+                    NavigationLink(value: SearchTarget.page(book.package, hit)) {
+                        DetailLabel(title: hit.title, detail: source, symbol: "book.closed", color: .secondary)
+                    }
+                    .accessibilityIdentifier("search.page")
+                }
+                switch book.state {
+                case .searching:
+                    HStack { ProgressView(); Text(source).foregroundStyle(.secondary) }
+                case .damaged:
+                    DetailLabel(title: app.text("The search in this book does not work", table: "Search"), detail: source, symbol: "exclamationmark.triangle.fill", color: .orange)
+                        .accessibilityIdentifier("search.book.damaged")
+                case .found:
+                    if book.hits.isEmpty { DetailLabel(title: app.text("No results"), detail: source, symbol: "book.closed", color: .secondary) }
+                }
+            }
+        } header: {
+            Text(app.text("Reference material", table: "Books"))
+        }
+    }
+}
+
+/// The map of the place with its details above, as in the map tab. The map screen also finds the routes.
+private struct FoundPlace: View {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    let package: InstalledPackage
+    let place: Place
+    // The map of the map tab keeps its area and its route.
+    @State private var model = MapModel(settings: UserDefaults(suiteName: "search-map") ?? .standard)
+    @State private var isReady = false
+    @State private var showsPlace = false
+
+    var body: some View {
+        Group {
+            if isReady { MapScreen(model: model) } else { ProgressView(app.text("Opening the map…", table: "Maps")) }
+        }
+        .navigationTitle(package.manifest.title(app))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .task {
+            guard !isReady else { return }
+            await model.open([package], select: package.id)
+            guard !Task.isCancelled else { return }
+            isReady = true
+            guard model.area != nil else { return }
+            model.selected = place
+            showsPlace = true
+        }
+        .sheet(isPresented: $showsPlace) {
+            if let area = model.area {
+                NavigationStack {
+                    PlaceView(model: model, area: area, place: place) { showsPlace = false }
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(app.text("Close"), systemImage: "xmark") { showsPlace = false }.accessibilityIdentifier("places.close")
+                            }
+                        }
+                }
+                .overlay { if phase != .active { PrivacyCover() } }
+                .presentationDetents([.medium, .large])
+            }
+        }
+    }
+}
