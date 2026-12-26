@@ -66,7 +66,7 @@ A later change of the content hides the guide in the app, and the verifier fails
 
 ## Withdraw a guide
 
-Add the ID, versions, date and reason to [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app hides these versions without a connection. A corrected guide needs a higher version. If the list is not readable, the app hides all guides from files and keeps the emergency call. The app only reads the bundled list now. The package manager adds signed delivery.
+Add the ID, versions, date and reason to [GuideWithdrawals.json](../Luchina/Resources/GuideWithdrawals.json). The app hides these versions without a connection. A corrected guide needs a higher version. If the list is not readable, the app hides all guides from files and keeps the emergency call. A signed package can also withdraw a version. The app keeps this withdrawal offline. See [Guide updates and withdrawal](PACKAGES.md#guide-updates-and-withdrawal).
 
 ```json
 { "id": "burns", "versions": [1], "date": "2026-12-26", "reason": "Wrong cooling time" }
