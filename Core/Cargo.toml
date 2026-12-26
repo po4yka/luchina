@@ -17,3 +17,6 @@ bindings = ["uniffi/cli", "uniffi/cargo-metadata"]
 
 [dependencies]
 uniffi = { version = "0.33.0", default-features = false, features = ["macro-scaffolding"] }
+
+[build-dependencies]
+cc = "=1.13.0"

@@ -15,6 +15,7 @@ import SwiftUI
         .whistle,
         .morse,
         .compass,
+        .sky,
         .pressure,
         .measure,
         .storm,
