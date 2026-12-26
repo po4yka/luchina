@@ -18,7 +18,7 @@ A book is a package of the type `book` with one `.zim` file. The format did not 
 | Cost | The owner must publish each new edition. Storage has a [low price](PACKAGES.md#recommended-hosting) and transfer is free. |
 | Alternative | The server could answer with a redirect to a Kiwix mirror, because the hash in the manifest protects the content. Kiwix deletes earlier editions, so a signed manifest would stop working after some months. Use this only for books that are too large for the server. |
 
-The ID of a book is `book.<topic>.<language>` with an optional edition, for example `book.wikivoyage.ru` or `book.wikipedia.ru.top-mini`. The suggestion reads the topic from it. `languages` is optional in the package format, but a book needs it: the app does not show a book without a language. Use the two-letter code. `published` is the date of the ZIM file. `license`, `attribution` and `source` are the values that the user sees before the download.
+The ID of a book is `book.<topic>.<language>` with an optional edition, for example `book.wikivoyage.ru` or `book.wikipedia.ru.top-mini`. The suggestion reads the topic from it. `languages` is optional in the package format, but a book needs it: the app does not show a book without a language. Use the two-letter code. The topic of a software manual starts with `manual-`, for example `book.manual-git.en`. `published` is the date of the ZIM file. `license`, `attribution` and `source` are the values that the user sees before the download.
 
 ### Prepare a book
 
@@ -29,7 +29,73 @@ The ID of a book is `book.<topic>.<language>` with an optional edition, for exam
 
 ## Suggested set
 
-The user selects the language of the books and a storage limit from 1 to 100 GB. The language is independent of the interface. It starts with the interface language, then English. [BookSet](../Luchina/Data/Books/BookSet.swift) first takes the smallest edition of each topic that fits. Then it uses the rest of the storage for larger editions. The order of the topics is `wikimed`, `wikivoyage`, `medlineplus`, `ifixit`, then all others, and `wikipedia` is last. The limit includes the books that are on the iPhone or in the download. The app does not suggest a topic that the user already has in the same language. The user can change each item. The screen shows the size, date, language, license and source of each book, the total size and the free space. The download button is off if the set does not leave 200 MB free. The package manager checks the space again and uses only Wi-Fi unless the user permits mobile data.
+The user selects the language of the books and a storage limit from 1 to 100 GB. The language is independent of the interface. It starts with the interface language, then English. [BookSet](../Luchina/Data/Books/BookSet.swift) first takes the smallest edition of each topic that fits. Then it uses the rest of the storage for larger editions. The order of the topics is `wikimed`, `wikivoyage`, `medlineplus`, `ifixit`, then all others, and `wikipedia` is after them. The limit includes the books that are on the iPhone or in the download. The app does not suggest a topic that the user already has in the same language. The user can change each item. The screen shows the size, date, language, license and source of each book, the total size and the free space. The download button is off if the set does not leave 200 MB free. The package manager checks the space again and uses only Wi-Fi unless the user permits mobile data.
+
+## Software manuals
+
+A manual for programming or for the administration of computers does not help in an emergency. So the catalog keeps manuals apart from the reference books. The app recognizes them by the topic in the ID, and the package format did not change.
+
+- The screen for the selection does not show manuals, and the suggested set does not include them. If the catalog has manuals, the user can turn on **Software manuals**. Then the manuals in the selected language are visible, and the suggestion gives them only the space that the other books leave. The switch does not change the books that the user selected.
+- Most manuals exist only in English. If there is no manual in the selected language, the screen tells the user to change the language of the books.
+- The library shows the installed manuals in their own section. The size, date, language, license and source are visible as for the other books.
+- Offline packages is the technical list of all packages. It also shows the manuals, but it suggests nothing.
+
+### Selected manuals
+
+The data is from the [Kiwix catalog](https://library.kiwix.org) on 26 December 2026. The licenses are from the sources that the table names. No file was downloaded, so the content of the files is not checked.
+
+| Manual | ID | Language | Date | Size | Index for the text | License | Reason |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Git, `devdocs_en_git` | `book.manual-git.en` | English | 2026-10-02 | 1.6 MB | No | GPL-2.0-only, [stated by Git](https://github.com/git/git/blob/master/COPYING) and [by DevDocs](https://github.com/freeCodeCamp/devdocs/blob/main/lib/docs/scrapers/git.rb) | The full reference of all commands |
+| Python, `devdocs_en_python` | `book.manual-python.en` | English | 2026-10-31 | 4.8 MB | No | [PSF-2.0](https://docs.python.org/3/license.html), code examples also 0BSD | The language and its standard library |
+| Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | No | [GFDL-1.3-or-later](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
+| ArchWiki, `archlinux_en_all_maxi` | `book.manual-linux.en` | English | 2026-10-21 | 38.3 MB | Yes | [GFDL-1.3-or-later](https://wiki.archlinux.org/title/ArchWiki:Copyrights) | The best text for Linux administration for its size. Most of it applies to other distributions too. |
+
+The four manuals need 45.2 MB together. Publish them first.
+
+The next candidates are larger. They need a check with the real file first, because they use another page format:
+
+| Manual | Language | Date | Size | Index for the text | License |
+| --- | --- | --- | --- | --- | --- |
+| Unix & Linux Stack Exchange, `unix.stackexchange.com_en_all` | English | 2026-10-19 | 1.3 GB | Yes | [CC BY-SA 2.5, 3.0 and 4.0](https://stackoverflow.com/help/licensing) by the date of each text |
+| Server Fault, `serverfault.com_en_all` | English | 2026-10-19 | 1.6 GB | Yes | The same |
+| Stack Overflow in Russian, `ru.stackoverflow.com_mul_all` | Russian | 2026-10-19 | 2.7 GB | Yes | [CC BY-SA](https://ru.stackoverflow.com/help/licensing), the version by the date of each text |
+| Stack Overflow in Spanish, `es.stackoverflow.com_mul_all` | Spanish | 2026-10-19 | 1.4 GB | Yes | [CC BY-SA](https://es.stackoverflow.com/help/licensing), the version by the date of each text |
+| Gentoo Wiki, `gentoo_en_all_maxi` | English | 2026-07-03 | 96 MB | Yes | [CC BY-SA 4.0](https://wiki.gentoo.org). It has much of the same content as ArchWiki. |
+
+DevDocs has 243 manuals in the catalog, all in English and without an index for the text. PostgreSQL (2.6 MB), SQLite (3.5 MB), nginx (0.8 MB) and Rust (6.2 MB) have a clear license and can follow on request. The catalog has no selected manual in German, French, Italian, Polish, Ukrainian or Georgian.
+
+### Duties of the owner for a hosted copy
+
+These are the duties that the license texts name. A lawyer has not checked them.
+
+- **All** — Host the file from Kiwix without a change. Put the authors, the license and the address of the original in `attribution`, `license` and `source`. Do not suggest that a project supports Luchina.
+- **Git, GPL-2.0-only** — The pages are a generated form of the AsciiDoc files of Git, so section 3 of the license applies. Put these files on the same server as the book, as easy to download as the book, and for as long as the book is there. A link to the site of another project is not sufficient.
+  1. The complete source archive of the same Git version, for example `git-2.98.0.tar.xz` from kernel.org. It contains the AsciiDoc files and the scripts that make the pages.
+  2. The source of the converters in the versions that made the file: DevDocs with its scraper for Git, and the openZIM tool for DevDocs. The license includes the scripts that control the generation.
+  3. The file `COPYING` of Git with the license text.
+  4. A short text with the copyright notice of Git, the Git version, and the statement that DevDocs and Kiwix changed the format of the pages, with the date.
+
+  Put the addresses of these files in `attribution`. The scraper of DevDocs names the Git version (2.98.0 on 26 December 2026), but the ZIM file is from 2 October 2026. Find the version of the scraper on that date. If the version stays unknown, do not publish this manual.
+- **Python, PSF-2.0** — Keep the license text and the copyright notice of the Python Software Foundation.
+- **Bash and ArchWiki, GFDL** — The footer of ArchWiki names version 1.3 or later. Its disclaimer page names only 1.3. Supply the license text and the copyright notices with the copy. Do not use technical protection against copies. The signature of a package does not prevent a copy.
+- **Stack Exchange, CC BY-SA** — Name each author and link to the question. Check that the pages of the ZIM file do this.
+- **License texts** — A DevDocs book contains only the license of DevDocs itself in `licenses.txt`. It does not contain the license text of the manual. The package format permits one file for a book, so the server must have the license texts, and the attribution must have their address.
+
+### Rejected manuals
+
+| Manual | Reason |
+| --- | --- |
+| Linux man pages of DevDocs, 29.6 MB | Unclear license. The source of DevDocs has only `...` in place of the license. Each man page has its own license. |
+| ManKier, 183 MB | The same problem: a collection of man pages, and no license for the collection was found. |
+| Python documentation from docs.python.org, 3.8 GB | The DevDocs manual has the same reference in 4.8 MB. |
+| freeCodeCamp, 11–12 MB, also in German, Spanish, Italian and Ukrainian | The [learning resources](https://github.com/freeCodeCamp/freeCodeCamp#license) have a copyright and no free license. |
+| Wiki of ubuntuusers in German, 37–159 MB | The edition is from 2017, and the [license](https://ubuntuusers.de/lizenz/) CC BY-NC-SA does not permit commercial use. |
+| Documentation of Ubuntu in French, 1.3 GB | The license page did not open for this check. The file is large for its topic. |
+| OpenWrt, MDN and PHP, 33–588 MB | They are copies of web sites from the tool Zimit. Such pages can need scripts, and the reader runs none. PHP is from 2024. |
+| Docker of DevDocs, 1.8 MB | The DevDocs source describes version 20.10 and a copyright of 2019. It is too old. |
+| Alpine Linux Wiki, 3.2 MB | The site refused the check of its license. ArchWiki has more content. |
+| Video courses, for example `coreyms_en_git-tutorials` | They contain videos and not a manual. |
 
 ## Evaluated books
 
@@ -48,8 +114,10 @@ The sizes are from the [Kiwix catalog](https://library.kiwix.org) on 26 December
 
 - **Library** — [BookReader](../Luchina/Data/Books/BookReader.swift) is the only interface to a book. Only it uses [ZimArchive](../Luchina/Data/Books/ZimArchive.h), and only `ZimArchive.mm` uses CoreKiwix. To remove the library, replace these files. The app links libzim, Xapian, ICU, Zstandard, zlib and liblzma from CoreKiwix. It does not link the server or the download code of libkiwix.
 - **Build** — [fetch-corekiwix.sh](../scripts/fetch-corekiwix.sh) downloads CoreKiwix 15.0.0, compares a fixed SHA-256 hash and keeps the parts for iPhone and the ARM64 simulator in `.build/`. XcodeGen runs it before it writes the project. A build without internet works after the first download.
-- **Search** — The app searches the title index and the text index of the book. Titles come first. The text index knows the word forms of its language. A book without a text index says that only titles are searched.
+- **Search** — The app searches the title index and the text index of the book. Titles come first. The text index knows the word forms of its language. A book without a text index says that only titles are searched. In such a book, the app removes words from the end of the search until a title has all of them, so `git rebase --onto` finds the page `git-rebase`. A line above the results shows the words that the titles match. The search ignores the case and reads signs such as `.` and `+` as spaces: `Path` and `path` give the same result, `os.path` finds the title `os.path`, and `C++` finds the same titles as `C`.
 - **Text size** — Pages follow the text size of iOS. The app sets the CSS `zoom` of the page and gives a page without a viewport the width of the iPhone. With large text, a wide table scrolls horizontally.
+- **Code and tables** — A long line of code scrolls in its own block and does not wrap. The user can select and copy code. The pages of DevDocs keep an empty column for a list that their script shows. The reader removes this column, because it has two thirds of the width of an iPhone. The list is not available, so a user opens a page from the first page, from a link or from the search. The first pages of Git, Python and Bash on DevDocs have links to their chapters.
+- **Dark appearance** — Most manuals have only light pages. In the dark appearance the app inverts the colors of such a page. Its pictures keep their colors and get a white background, because black lines on a transparent background would be invisible. A page that has its own dark colors, or colors in a form other than `rgb()`, does not change. The other books stay light: Wikipedia puts labels on pictures, and an inverted label on a picture that is not inverted is not readable.
 - **Private data** — The app does not save the reading history, the search text or the position. The web view keeps its data in memory only. The library closes when the app goes to the background. After an update of an open book, the reader opens the new edition at the same page.
 
 ## Untrusted content
@@ -73,9 +141,9 @@ A signature proves the origin of a book and not that its content is safe.
 
 ## Checks
 
-[BookTests](../LuchinaTests/BookTests.swift) and [BookFlowTests](../LuchinaUITests/BookFlowTests.swift) use a synthetic Russian book of 61 KB. [book-fixture.cpp](../scripts/book-fixture.cpp) writes it. One test opens a page with many network addresses in a usual web view and in the reader. The local server gets requests from the first one and no connection from the second one.
+[BookTests](../LuchinaTests/BookTests.swift) and [BookFlowTests](../LuchinaUITests/BookFlowTests.swift) use a synthetic Russian book of 61 KB. [book-fixture.cpp](../scripts/book-fixture.cpp) writes it. They also use a synthetic English manual of 36 KB with the page structure of DevDocs. [manual-fixture.cpp](../scripts/manual-fixture.cpp) writes it in a simulator. The content is always the same, but each new file has another random identifier. One test opens a page with many network addresses in a usual web view and in the reader. The local server gets requests from the first one and no connection from the second one.
 
-Two tests need files that are not in the repository. The [openZIM test files](https://github.com/openzim/zim-testing-suite) have no license that permits a copy here.
+Three tests need files that are not in the repository. `TEST_RUNNER_ZIM_MANUAL` is the path of a real manual. The test prints the search results, checks the width of the text and has the same form as the command below. The [openZIM test files](https://github.com/openzim/zim-testing-suite) have no license that permits a copy here.
 
 ```sh
 TEST_RUNNER_ZIM_TEST_DATA=/path/to/zim-testing-suite TEST_RUNNER_ZIM_BOOK=/path/to/wikivoyage_ru_all_nopic.zim \
@@ -96,4 +164,6 @@ On a Mac, the same library code read 4,500 files with random damage without a cr
 
 A review with real taps, long presses and drags in the simulator found no connection and no DNS request from a page. It included links, `dns-prefetch`, a video playlist with network addresses, a PDF with a link, SVG, XML and nested frames.
 
-Not checked: a physical iPhone, a book larger than 122 MB, a book in another language than Russian, and VoiceOver by hand.
+The tests of software manuals use the synthetic manual. They check code that scrolls in its block, wide tables, links between pages, the dark appearance, the text size of 300% and a copy of code to another field. One page of the Git manual and the style of DevDocs were also read from the DevDocs site and put into a book that is not in the repository. Its text used the width of the iPhone, and the search for `git rebase --onto` found its page.
+
+Not checked: a physical iPhone, a book larger than 122 MB, a real file of a software manual, and VoiceOver by hand.

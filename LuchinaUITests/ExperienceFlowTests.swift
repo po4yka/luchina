@@ -1,0 +1,146 @@
+import XCTest
+
+@MainActor
+final class ExperienceFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func launch(_ locale: String, large: Bool = false, arguments: [String] = []) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        app.launch()
+    }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    /// Each step has a way out, and Urgent opens above the tour and returns to it.
+    func testTourKeepsUrgentAndSkipOnEachStep() {
+        launch("ru-GE", large: true, arguments: ["-showTour"])
+        XCTAssertTrue(any("tour.title").appears(timeout: 12))
+        tap(app.buttons["public.urgent"].firstMatch)
+        XCTAssertTrue(app.buttons["public.close"].appears())
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["public.close"].disappears())
+        var steps = 1
+        while app.buttons["tour.next"].exists, steps < 10 {
+            XCTAssertTrue(app.buttons["tour.skip"].isHittable && app.buttons["public.urgent"].firstMatch.isHittable, "\(steps)")
+            capture("Tour-\(steps)")
+            // A scrolled step must not hide the title of the next step.
+            app.swipeUp()
+            app.buttons["tour.next"].tap()
+            XCTAssertGreaterThan(any("tour.title").frame.minY, app.buttons["public.urgent"].firstMatch.frame.maxY)
+            steps += 1
+        }
+        XCTAssertGreaterThanOrEqual(steps, 5)
+        // The last step opens the optional setup without a household entry.
+        app.buttons["tour.setup"].tap()
+        XCTAssertTrue(any("prepare.household").appears())
+        capture("Preparation")
+        back()
+        app.buttons["Настройки"].firstMatch.tap()
+        tap(any("settings.tour"))
+        XCTAssertTrue(app.buttons["tour.skip"].appears())
+        app.buttons["tour.skip"].tap()
+        XCTAssertTrue(any("settings.tour").appears())
+    }
+
+    /// A locked plan shows only public lines in the mode that the user selected. The simple view keeps Urgent and asks to unlock for the plan.
+    func testLockedModeAndSimpleView() {
+        launch("en-GE", arguments: ["-showHiddenGuides"])
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+        app.buttons["now.declineNext"].tap()
+        XCTAssertTrue(app.buttons["now.next"].disappears())
+        app.buttons["now.mode"].tap()
+        tap(app.buttons["Evacuation"])
+        XCTAssertTrue(app.buttons["now.next"].appears())
+        XCTAssertTrue(app.reach(app.buttons["now.unlock"]))
+        capture("Evacuation-locked")
+        for id in ["now.gathering", "now.route", "now.documents", "now.things", "now.member"] { XCTAssertFalse(any(id).exists, id) }
+        tap(app.buttons["now.simple"])
+        XCTAssertTrue(any("simple.call").appears())
+        capture("Simple")
+        any("simple.point").tap()
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
+        app.buttons["private.unlock"].tap()
+        XCTAssertTrue(app.buttons["private.unlock"].disappears())
+        // The end of a guide with a rhythm locks the plan. Urgent must stay open above the private screen.
+        tap(app.buttons["public.urgent"].firstMatch)
+        tap(app.buttons["guide.cpr-adult"])
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
+        back()
+        XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 3))
+        capture("Urgent-after-rhythm")
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["private.unlock"].appears())
+        back()
+        tap(any("simple.urgent"))
+        XCTAssertTrue(app.navigationBars["Urgent"].appears())
+        // The rhythm hides the plan. It must not cover its own guide.
+        tap(app.buttons["guide.cpr-adult"])
+        for _ in 0 ..< 12 where !app.buttons["guide.rhythm"].exists { app.buttons["guide.next"].tap() }
+        tap(app.buttons["guide.rhythm"])
+        XCTAssertTrue(app.buttons["guide.rhythm"].wait(for: \.label, toEqual: "Stop the rhythm", timeout: 4))
+        capture("Simple-rhythm")
+        tap(app.buttons["guide.rhythm"])
+        back()
+        app.buttons["public.close"].tap()
+        XCTAssertTrue(app.buttons["public.close"].disappears())
+        tap(any("simple.off"))
+        tap(app.buttons["now.mode"])
+        XCTAssertTrue(app.buttons["Evacuation"].appears())
+    }
+
+    /// The buttons on Now open the map, also before the user opened its tab.
+    func testMapFunctionsOpenFromNow() throws {
+        let server = try PackageServer()
+        func sample(_ name: String, _ type: String) throws -> Data {
+            try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
+        }
+        server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json")],
+                                   changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
+        let arguments = ["-packageTest", "ui-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
+        launch("de-DE", arguments: arguments)
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+        XCTAssertFalse(app.buttons["shortcut.water"].exists)
+        app.tabBars.buttons.element(boundBy: 3).tap()
+        for id in ["map.packages", "packages.check", "package.map.andorra", "package.download"] { tap(app.buttons[id]) }
+        // The map can replace the screen of the packages, or stay below it.
+        if !app.buttons["map.places"].appears(timeout: 30) { back() }
+        XCTAssertTrue(app.buttons["map.places"].appears())
+        server.stop()
+        // After a new start, the map is not open.
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["now.mode"].appears(timeout: 12))
+        tap(app.buttons["shortcut.hospital"])
+        tap(app.buttons["place.w194554955"])
+        capture("Hospital-from-Now")
+        tap(app.buttons["place.show"])
+        XCTAssertTrue(any("map.drawn").appears(timeout: 30))
+        capture("Hospital-on-map")
+        // Another screen above the map must not stay between the map and the list.
+        tap(app.buttons["map.options"])
+        XCTAssertTrue(app.buttons["map.points"].appears())
+        app.tabBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["shortcut.water"])
+        XCTAssertTrue(any("places.water.warning").appears())
+        app.buttons["places.close"].tap()
+        XCTAssertTrue(app.buttons["map.places"].appears() && !app.buttons["map.points"].exists)
+    }
+}

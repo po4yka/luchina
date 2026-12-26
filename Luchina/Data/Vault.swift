@@ -169,6 +169,8 @@ final class Session {
     var reminderFailed = false
     /// Private screens stay covered until the session is locked.
     private(set) var hidden = false
+    /// The urgent guides are open. A lock can remove the screen below them and close them, so it waits.
+    var urgent = false { didSet { leaveGuide() } }
     /// The open public guide. It has no private data and stays after the lock.
     var guide: OpenGuide?
     private var generation = 0
@@ -181,7 +183,8 @@ final class Session {
         let request = generation
         do {
             let store = try await open(app)
-            guard request == generation else { return }
+            // The change from the locked screen to the plan would close the urgent guides.
+            guard request == generation, !urgent else { return }
             household = try store.read()
             vault = store
         } catch let error as LAError where [.userCancel, .systemCancel, .appCancel].contains(error.code) {
@@ -197,9 +200,13 @@ final class Session {
     /// Covers the plan without closing the screens above it.
     func hide() { hidden = true }
 
+    /// Locks a hidden plan after the last public screen above it closes.
+    func leaveGuide() { if hidden, !urgent { lock() } }
+
     func lock() {
         generation += 1
         hidden = false
+        urgent = false
         household = nil
         vault = nil
         error = nil

@@ -90,7 +90,14 @@ final class CompassSensor: NSObject, @MainActor CLLocationManagerDelegate {
     }
 
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
-        if let last = locations.last(where: { $0.horizontalAccuracy >= 0 }) { location = last }
+        guard let last = locations.last(where: { $0.horizontalAccuracy >= 0 }) else { return }
+        location = last
+        // Low power mode reduces the accuracy after the first good position. The updates continue, because the screen must not show an old position as the present one, and true north needs them.
+        if !ProcessInfo.processInfo.isLowPowerModeEnabled {
+            if manager.desiredAccuracy != kCLLocationAccuracyBest { manager.desiredAccuracy = kCLLocationAccuracyBest }
+        } else if last.horizontalAccuracy <= 50, last.timestamp.timeIntervalSinceNow > -15 {
+            manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
+        }
     }
 
     func locationManager(_ manager: CLLocationManager, didFailWithError error: any Error) {

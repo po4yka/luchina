@@ -92,7 +92,10 @@ struct RootView: View {
                 .environment(\.appLocale, app)
                 .environment(\.locale, app.currentLocale)
         case .setup:
-            SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
+            SettingsView(draft: .suggested, firstRun: true) {
+                PublicSettings.store.set(true, forKey: PublicSettings.tourPending)
+                identifier = $0.identifier
+            }
         case .waiting:
             // Nobody sees this screen, because the iPhone is locked.
             Color(uiColor: .systemGroupedBackground)
@@ -109,7 +112,10 @@ private struct MainTabs: View {
     @State private var session: Session
     @State private var nearby: Nearby
     @State private var tab = SectionTab.now
-    @State private var mode = Mode.normal
+    // Only the user changes the mode, so it stays after a restart.
+    @AppStorage(PublicSettings.mode, store: PublicSettings.store) private var mode = Mode.normal
+    @AppStorage(PublicSettings.tourPending, store: PublicSettings.store) private var tour = false
+    @State private var now = NowState()
     @State private var generation = 0
     @State private var network = NetworkCheck()
     @State private var map = MapModel()
@@ -147,7 +153,7 @@ private struct MainTabs: View {
                             }
                     }
                     // A tool can lock the plan without a full reset. Drop private screens in the other tabs.
-                    .id(item.isPrivate && session.household != nil)
+                    .id(item == .map ? map.openings : item.isPrivate && session.household != nil ? 1 : 0)
                     // Knowledge has no private data and can show the running rhythm.
                     .overlay { if session.hidden, item != .knowledge { PrivacyCover() } }
                 }
@@ -172,6 +178,14 @@ private struct MainTabs: View {
         .sheet(isPresented: $showSettings) {
             SettingsView(draft: app, firstRun: false, save: save)
         }
+        .sheet(isPresented: $tour) {
+            NavigationStack {
+                TourView { setup in
+                    tour = false
+                    if setup { now.destination = .preparation }
+                }
+            }
+        }
         // A tool can lock the plan without `lock()`.
         .onChange(of: session.household == nil) { _, locked in if locked { nearby.stop(); removeSharedFiles(); map.forgetPrivateRoute() } }
         .onChange(of: session.hidden) { _, hidden in if hidden { nearby.stop(); map.forgetPrivateRoute() } }
@@ -194,6 +208,7 @@ private struct MainTabs: View {
         .environment(network)
         .environment(nearby)
         .overlay { if phase != .active { PrivacyCover() } }
+        .modifier(SceneCover())
         .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
             if next == .background {
@@ -215,7 +230,7 @@ private struct MainTabs: View {
 
     @ViewBuilder private func content(_ item: SectionTab) -> some View {
         switch item {
-        case .now: NowView(tab: $tab, mode: $mode)
+        case .now: NowView(tab: $tab, mode: $mode, now: now, map: map)
         case .knowledge: KnowledgeView()
         case .map: MapScreen(model: map)
         case .family, .stocks:
@@ -228,13 +243,37 @@ private struct MainTabs: View {
     }
 
     private func lock() {
-        // Settings contains no data of the plan and keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
-        if !showSettings { closePaperPanels() }
+        // Settings and the tour contain no data of the plan. Settings keeps its unsaved choice. The medical card removes its own unsaved text. No private panel can be above it.
+        if !showSettings, !tour { closePaperPanels() }
         removeSharedFiles()
         nearby.stop()
         session.lock()
         generation += 1
+        now.destination = nil
         tab = .now
+    }
+}
+
+/// Dialogs, menus and system sheets are above each SwiftUI overlay. A separate window covers them and closes nothing, so typed text stays.
+private struct SceneCover: ViewModifier {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    @State private var window: UIWindow?
+
+    func body(content: Content) -> some View {
+        content.onChange(of: phase) { _, next in
+            guard next != .active else {
+                window?.isHidden = true
+                window = nil
+                return
+            }
+            guard window == nil, let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first else { return }
+            let cover = UIWindow(windowScene: scene)
+            cover.windowLevel = .alert + 1
+            cover.rootViewController = UIHostingController(rootView: PrivacyCover().environment(\.appLocale, app))
+            cover.isHidden = false
+            window = cover
+        }
     }
 }
 

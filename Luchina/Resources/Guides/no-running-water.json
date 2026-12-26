@@ -1,0 +1,237 @@
+{
+  "format": 1,
+  "id": "no-running-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "spigot.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "waterready": {
+      "title": "Water",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/water",
+      "region": "US",
+      "published": "2021-02-22",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "dohwater": {
+      "title": "Water Sources",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/tsz/node/6453",
+      "region": "US",
+      "published": "2012-07-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcwatersafe": {
+      "title": "How to Make Water Safe in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/index.html",
+      "region": "US",
+      "published": "2026-12-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "dohtoilet": {
+      "title": "Toilet Use During an Emergency",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/node/5926",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "No running water",
+    "ru": "Нет воды в кране"
+  },
+  "scope": {
+    "en": "For the first hours and days without a water supply at home.",
+    "ru": "Для первых часов и дней, когда дома нет воды."
+  },
+  "terms": {
+    "en": "no water tap dry outage water main find water",
+    "ru": "нет воды отключили воду кран авария водопровод где взять воду"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Find out from your water company or local officials when the water returns and where you can collect water.",
+        "ru": "Узнайте в водоканале или у местных властей, когда дадут воду и где её можно набрать."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use bottled water and other safe water only for drinking, cooking and washing hands.",
+        "ru": "Бутилированную и другую безопасную воду тратьте только на питьё, готовку и мытьё рук."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not limit how much you drink unless officials tell you to. Drink as much as you need today and look for more for tomorrow.",
+        "ru": "Не экономьте на питье. Экономьте, только если так велят власти. Пейте сегодня столько, сколько нужно, и ищите воду на завтра."
+      },
+      "support": [
+        {
+          "source": "waterready",
+          "passage": "Water Tips"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look for clean water at home: ice cubes made from clean water, liquid from canned fruit and vegetables, water in the tank of a tap water heater.",
+        "ru": "Поищите чистую воду дома. Подойдут лёд из чистой воды, жидкость из банок с консервированными фруктами и овощами, вода из бака водонагревателя (бойлера)."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you drain the water heater, turn off its electricity or gas. Drain the water into a clean container. If you use a hose, boil the water as the card “Make water safer” shows.",
+        "ru": "Прежде чем сливать воду из водонагревателя, отключите его от электричества или газа. Сливайте воду в чистую ёмкость. Если сливали через шланг, прокипятите воду, как сказано в карточке «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "dohwater",
+          "passage": "What are some alternative sources of water inside your home?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never use water from radiators or from the boiler of the heating system, not even for washing.",
+        "ru": "Никогда не берите воду из батарей и отопительного котла, даже для мытья."
+      },
+      "support": [
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You can also use water from the toilet tank, not from the bowl, if it is clear and no toilet cleaner was in the tank.",
+        "ru": "Можно взять воду и из бачка унитаза (не из чаши), если она прозрачная и в бачок не клали чистящее средство."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drink rainwater and water from a river, a lake or a spring only after the treatment on the card “Make water safer”. Do not take water that is dark, smells or has solid material in it. If fuel or chemicals may be in the water, do not drink it and do not wash in it: treatment does not help.",
+        "ru": "Дождевую воду и воду из реки, озера или родника пейте только после обработки, как в карточке «Как сделать воду безопаснее». Не берите тёмную воду, воду с запахом или с твёрдыми частицами. Если в воду могли попасть топливо или химия, не пейте её и не мойтесь ею: обработка не поможет."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Outside the home"
+        },
+        {
+          "source": "dohwater",
+          "passage": "What are water sources to be avoided?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not drink water from a swimming pool. You can use it to clean and to wash.",
+        "ru": "Не пейте воду из бассейна. Она годится только для уборки и мытья."
+      },
+      "support": [
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For the toilet, use the card “Toilet without running water”. For a baby, use the card “Feed an infant without safe water”.",
+        "ru": "Если не работает туалет, действуйте по карточке «Туалет без воды». Если дома младенец, действуйте по карточке «Как кормить младенца без безопасной воды»."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        },
+        {
+          "source": "dohtoilet",
+          "passage": "If my toilet doesn't work, how do I go to the bathroom?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Some neighbours may need help. Ask if they have water and offer to bring it.",
+        "ru": "Узнайте, есть ли вода у соседей, которым может быть нужна помощь, и предложите принести воды."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take during a water outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the water returns and has a colour, run the cold tap for a while. If the colour stays, ask the water company. Before you drink it, ask if the water is safe.",
+        "ru": "Если после включения идёт вода с необычным цветом, откройте холодный кран и дайте ей стечь. Если цвет не пропал, обратитесь в водоканал. Прежде чем пить, узнайте, безопасна ли вода."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take after a water outage"
+        },
+        {
+          "source": "cdcwatersafe",
+          "passage": "Overview"
+        }
+      ]
+    }
+  ]
+}

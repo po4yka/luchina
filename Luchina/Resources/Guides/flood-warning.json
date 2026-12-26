@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "flood-warning",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cloud.heavyrain.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "floodready": {
+      "title": "Floods",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/floods",
+      "region": "US",
+      "published": "2026-12-14",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "beflood": {
+      "title": "Flooding",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/flooding/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "lfbflood": {
+      "title": "Flood water is coming into my home",
+      "publisher": "London Fire Brigade",
+      "url": "https://www.london-fire.gov.uk/safety/flooding/flooding-advice/flood-water-is-coming-into-my-home",
+      "region": "GB",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcfloodwater": {
+      "title": "Safety Guidelines: Floodwater",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Flood warning",
+    "ru": "Угроза наводнения"
+  },
+  "scope": {
+    "en": "For the time when officials expect a flood, but the water has not reached your home.",
+    "ru": "Когда власти ждут наводнения, но вода ещё не дошла до дома."
+  },
+  "terms": {
+    "en": "flood warning river rain water rises prepare",
+    "ru": "наводнение паводок потоп предупреждение река поднимается ливень подтопление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If officials tell you to leave, leave at once. Use the card “Evacuation”.",
+        "ru": "Если власти велят уходить, уходите сразу. Действуйте по карточке «Эвакуация»."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow official messages on the radio or the phone.",
+        "ru": "Следите за официальными сообщениями по радио и в телефоне."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Move people and pets first to a higher floor or higher ground. Move the car and important things only if there is still time and no water on the way.",
+        "ru": "Сначала переведите людей и животных на верхний этаж или на возвышенность. Машину и вещи убирайте, только если ещё есть время и на пути нет воды."
+      },
+      "support": [
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        },
+        {
+          "source": "floodready",
+          "passage": "If you are under a flood warning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off the gas, electricity and water if you can do it safely. Never touch an electrical switch while you stand in water.",
+        "ru": "Отключите газ, электричество и воду, если это можно сделать безопасно. Никогда не трогайте щиток и выключатели, стоя в воде."
+      },
+      "support": [
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        },
+        {
+          "source": "lfbflood",
+          "passage": "What should I do if water is coming into my home?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put medicines, documents in a waterproof bag, a torch, water and warm waterproof clothes near the door. The card “Emergency bag” has the full list.",
+        "ru": "Положите у выхода лекарства, документы в непромокаемом пакете, фонарик, воду и тёплую непромокаемую одежду. Полный список есть в карточке «Тревожный чемоданчик»."
+      },
+      "support": [
+        {
+          "source": "beflood",
+          "passage": "Actions you can take to prepare if you live in an area at risk of flooding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not walk, swim or drive through flood water, even if it looks shallow. Turn around and find another way.",
+        "ru": "Не ходите, не плавайте и не ездите по затопленным местам, даже если кажется, что там мелко. Развернитесь и найдите другой путь."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "If you are under a flood warning"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take after a flood"
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "Turn around, don't drown!"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not drive around barriers on the road. Stay off bridges over fast water.",
+        "ru": "Не объезжайте заграждения на дороге. Не выходите и не выезжайте на мосты над быстрым потоком."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If water comes into the home, use the card “Flood water in the home”.",
+        "ru": "Если вода пошла в дом, действуйте по карточке «Вода заливает дом»."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "If you are under a flood warning"
+        }
+      ]
+    }
+  ]
+}

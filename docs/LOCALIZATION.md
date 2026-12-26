@@ -11,7 +11,7 @@ Search by localized name or exact two-letter code. Swipe a country to save it fo
 | Setting | Behavior |
 | --- | --- |
 | Interface language | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian or Georgian for controls, status labels and the SMS draft. The user can select another language for one SMS. The first choice is the language of the member. User text stays as entered. |
-| Current country | Emergency contacts and guide, proposed currency for new cash and the first manual probe host. |
+| Current country | Emergency contacts and guide, proposed currency for new cash and the regional sites of the network check. |
 | Home country | A separate saved preference. It never overrides current emergency contacts. |
 | Guide language | Use English or Russian. Automatic follows these two interfaces and uses English for the other seven. Applies to guide titles, steps, search terms and the requested speech voice. |
 | Number and date formats | Use the interface language with the current country by default. A format override selects the typical locale for that region. |
@@ -30,7 +30,7 @@ The interface and camera permission text have nine localizations. Keep package c
 
 ## Regional data
 
-[Regions.json](../Luchina/Resources/Regions.json) maps countries to profiles. See [country support](COUNTRY_SUPPORT.md) for the list and evidence. The second manual probe is always `www.apple.com`. The first site is `www.tsu.ge` in Georgia, `www.msu.ru` in Russia and `www.wikipedia.org` elsewhere. Site responses do not establish server location.
+[Regions.json](../Luchina/Resources/Regions.json) maps countries to profiles. See [country support](COUNTRY_SUPPORT.md) for the list and evidence. See the [host register](CONNECTIVITY.md#hosts) for the sites of the network check.
 
 ## String catalogs
 
