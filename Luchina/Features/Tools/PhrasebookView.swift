@@ -71,6 +71,27 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     }
 }
 
+/// A picker stays open if the user selects the language that the app suggests.
+private struct LanguageList: View {
+    let codes: [String]
+    let name: (String) -> String
+    let selection: String?
+    let select: (String) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        List(codes, id: \.self) { code in
+            Button { select(code); dismiss() } label: {
+                HStack {
+                    Text(name(code))
+                    Spacer()
+                    if selection == code { Image(systemName: "checkmark") }
+                }
+            }.accessibilityAddTraits(selection == code ? .isSelected : [])
+        }
+    }
+}
+
 struct PhrasebookView: View {
     @Environment(\.appLocale) private var app
     @AppStorage("phrasebookLanguage") private var saved = ""
@@ -81,11 +102,10 @@ struct PhrasebookView: View {
     var body: some View {
         List {
             Section {
-                Picker(app.text("Language of the other person", table: "Phrasebook"), selection: Binding { language ?? "" } set: { saved = $0 }) {
-                    if language == nil { Text(app.text("Select", table: "Phrasebook")).tag("") }
-                    ForEach(book.available, id: \.self) { Text(name($0)).tag($0) }
+                NavigationLink { languages } label: {
+                    LabeledContent(app.text("Language of the other person", table: "Phrasebook"),
+                                   value: language.map(name) ?? app.text("Select", table: "Phrasebook"))
                 }
-                .pickerStyle(.navigationLink)
                 .accessibilityIdentifier("phrases.language")
                 if let language {
                     if book.hidesUrgent(language) {
@@ -117,6 +137,11 @@ struct PhrasebookView: View {
         .navigationTitle(app.text("Phrasebook", table: "Phrasebook"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+    }
+
+    private var languages: some View {
+        LanguageList(codes: book.available, name: name, selection: language) { saved = $0 }
+            .navigationTitle(app.text("Language of the other person", table: "Phrasebook"))
     }
 
     private func name(_ code: String) -> String {
