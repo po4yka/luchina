@@ -71,7 +71,7 @@ struct MapCanvas: UIViewRepresentable {
         map.showsScale = true
         map.allowsTilting = false
         let header = area.header
-        map.minimumZoomLevel = Double(max(0, min(header.zooms.lowerBound, 22)))
+        map.minimumZoomLevel = Double(min(header.zooms.lowerBound, 19))
         map.maximumZoomLevel = 19
         // The view has no size yet, so the library cannot fit the area.
         map.setCenter(model.center ?? header.center, zoomLevel: model.zoom ?? header.zoomToFit(width: 320, height: 480), animated: false)

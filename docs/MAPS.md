@@ -25,17 +25,19 @@ A map is a [package](PACKAGES.md) of the type `map`. The date in `published` is 
 
 `id` is the type and the number of the OpenStreetMap object. `area` means that the position is the middle of an outline and not the entrance. A water point also has `water` (`tap`, `spring` or `well`) and `notForDrinking` if the data says so. The app ignores a place with an unknown `kind` or a wrong position. If this file is damaged, the map still opens and the list shows an error.
 
+Before the map opens, the app checks each directory of the archive and the metadata: all lengths must be in the file, a packed tile has a maximum of 2 MB, and the metadata cannot contain an address of tiles. If a check fails, the app shows that the file is damaged. The app does not unpack all tiles, so the signature and the check of the script protect against a tile that is very large after unpacking.
+
 ## Make a package
 
-You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area.
+You need `pmtiles`, Python 3, an OpenStreetMap extract, for example from [Geofabrik](https://download.geofabrik.de), and a [Protomaps build](https://maps.protomaps.com/builds/). `--tiles` accepts a file or an HTTPS address. With an address, `pmtiles` downloads only the selected area. The OpenStreetMap extract must cover the complete box. An extract of one country has no places on the other side of the border, but the tiles show that area.
 
 ```sh
 ./scripts/build-map.py --osm andorra-latest.osm.pbf --tiles 20261225.pmtiles --box 1.40,42.42,1.79,42.66 files/
 ```
 
-Then write the manifest and [sign the package](PACKAGES.md#create-a-key-and-sign). Use the license `ODbL-1.0`, the attribution `© OpenStreetMap contributors` and the source `https://www.openstreetmap.org/copyright`. The script prints the number of places of each kind. Compare it with the previous version before you sign.
+Then write the manifest and [sign the package](PACKAGES.md#create-a-key-and-sign). Set `published` to the older one of the two dates that the script prints. Use the license `ODbL-1.0`, the attribution `© OpenStreetMap contributors` and the source `https://www.openstreetmap.org/copyright`. The script unpacks each tile and stops if a tile is damaged, larger than 2 MB, or larger than 8 MB after unpacking. It prints the date of each input and the number of places of each kind. Compare it with the previous version before you sign.
 
-The script leaves out places with the access `private` or `no` and places that are marked as disused or abandoned. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. A large country was not tested.
+The script leaves out places with the access `private` or `no` and places that are marked as closed, disused or abandoned. A place is a hospital only with the tag `amenity=hospital`. A hospital point without a name and without `emergency=yes` is in the list of clinics, because the data does not show what it is. In the data of Andorra, 11 places have a hospital tag. The rules keep four of them. The others are six points without a name and a Reiki practice. If a place has an outline and a point with the same name within 200 m, the script removes the point. Two points or two outlines with the same name stay, because they can be two places. The reader is plain Python and uses all processor cores. Andorra (3.5 MB) takes less than one second. A large country was not tested.
 
 | Area | `map.pmtiles` | `places.json` | Places |
 | --- | --- | --- | --- |
@@ -74,7 +76,7 @@ The road tiles have a fixed grid, so they can cover more than the map. The app r
 
 Distances are in a straight line. They start from the center of the visible map, from a point that the user holds on the map, from a selected place, or from the position of the iPhone. The app reads the position once after a tap on My position, and shows its time and accuracy. It does not save or send the position. If the user refuses the permission, all other start points work.
 
-The app never says that a place is open or that water is safe. Each list shows the data date. Each water point has a warning, and a mark in the data that the water is not for drinking has its own warning.
+The app never says that a place is open or that water is safe. Each list shows the data date. A list of hospitals tells the user that a small clinic can be marked as a hospital. The app also says that a nearer place can be outside the map. Each water point has a warning, and a mark in the data that the water is not for drinking has its own warning.
 
 The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map.
 
@@ -114,5 +116,6 @@ The first map also stores 1.7 MB of drawn letters in the caches folder.
 - The search looks at the name, the street and the type of the listed places. It does not find each street or address.
 - The search reads all places. The app refuses a list with more than 100,000 places and tells the user that the list cannot be opened.
 - A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
+- A search of 100,000 places took less than 0.1 seconds and the first load took 1.5 to 2.5 seconds on a Mac with an M-series processor. An old iPhone can need two to three times as long. This is an estimate.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

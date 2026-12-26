@@ -68,6 +68,7 @@ private struct PlaceList: View {
     var body: some View {
         List {
             if kind == .water { WaterWarning() }
+            if kind == .hospital { HospitalNote() }
             OriginSection(model: model)
             HitRows(model: model, area: area, kind: kind, search: "", close: close)
         }
@@ -133,24 +134,25 @@ private struct HitRows: View {
     }
 }
 
-/// Shows and changes the point that the distances start from.
-struct OriginSection: View {
-    @Environment(\.appLocale) private var app
-    let model: MapModel
-    var isRoute = false
-
-    private var text: String {
-        switch model.origin {
+extension MapModel.Origin {
+    @MainActor func text(_ app: AppLocale) -> String {
+        switch self {
         case .center: app.text("The center of the visible map", table: "Maps")
         case .point: app.text("The point that you selected", table: "Maps")
         case let .device(point):
             app.text("Your position at \(app.timestamp(point.date)), accuracy ±\(app.decimal(point.accuracy)) m", table: "Maps")
         }
     }
+}
+
+/// Shows and changes the point that the distances start from.
+private struct OriginSection: View {
+    @Environment(\.appLocale) private var app
+    let model: MapModel
 
     var body: some View {
         Section {
-            Text(text).accessibilityIdentifier("places.origin")
+            Text(model.origin.text(app)).accessibilityIdentifier("places.origin")
             if model.isOutside {
                 Label(app.text("Your position is outside this map.", table: "Maps"), systemImage: "exclamationmark.triangle.fill")
             }
@@ -171,7 +173,9 @@ struct OriginSection: View {
         } header: {
             Text(isRoute ? app.text("Route from", table: "Maps") : app.text("Distances from", table: "Maps"))
         } footer: {
-            if !isRoute { Text(app.text("Distances are in a straight line. The way on foot or by car is longer.", table: "Maps")) }
+            if !isRoute {
+                Text(app.text("Distances are in a straight line. The way on foot or by car is longer.", table: "Maps") + " " + app.text("A nearer place can be outside this map.", table: "Maps"))
+            }
         }
     }
 }
@@ -183,6 +187,16 @@ private struct WaterWarning: View {
                     detail: app.text("A tap, a well or a spring can be dry or polluted. Treat the water before you drink it, unless officials confirm that it is safe.", table: "Maps"),
                     symbol: "exclamationmark.triangle.fill", color: .orange)
             .accessibilityIdentifier("places.water.warning")
+    }
+}
+
+private struct HospitalNote: View {
+    @Environment(\.appLocale) private var app
+    var body: some View {
+        DetailLabel(title: app.text("The map does not know what a hospital can treat", table: "Maps"),
+                    detail: app.text("Volunteers select the type. A small clinic can be marked as a hospital, and some hospitals do not accept emergencies.", table: "Maps"),
+                    symbol: "exclamationmark.triangle.fill", color: .orange)
+            .accessibilityIdentifier("places.hospital.note")
     }
 }
 
@@ -205,6 +219,7 @@ struct PlaceView: View {
 
     var body: some View {
         List {
+            if place.kind == .hospital { HospitalNote() }
             if place.kind == .water {
                 if place.notForDrinking == true {
                     DetailLabel(title: app.text("Not for drinking", table: "Maps"), detail: app.text("The data marks this water as not for drinking.", table: "Maps"),
