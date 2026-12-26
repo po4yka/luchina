@@ -1,0 +1,104 @@
+import CoreLocation
+import Foundation
+@testable import Luchina
+import Testing
+
+private func point(_ latitude: Double, _ longitude: Double) -> CLLocationCoordinate2D { .init(latitude: latitude, longitude: longitude) }
+
+private let capital = point(42.5063, 1.5218)
+private let escaldes = point(42.5086, 1.5394)
+private let encamp = point(42.5347, 1.5801)
+
+/// The road tiles of Andorra from `scripts/build-routes.py`.
+private func tiles() throws -> Data { try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data }
+
+/// The engine is one for the app, so the tests use it one after the other.
+@Suite(.serialized) struct RouteTests {
+    private func file(_ data: Data) throws -> URL {
+        let url = URL.temporaryDirectory.appending(path: "routes \(UUID().uuidString).tar")
+        try data.write(to: url)
+        return url
+    }
+
+    /// The road from the capital to Encamp and on to Pas de la Casa is the CG-2. Its two parts have about 7 km and 21 km.
+    @Test func routesFollowKnownRoads() async throws {
+        let url = try file(tiles())
+        defer { try? FileManager.default.removeItem(at: url) }
+        let walk = try await RouteEngine.shared.route(in: url, from: capital, to: escaldes, by: .walking)
+        #expect((1500 ... 1900).contains(walk.meters) && (15 * 60 ... 25 * 60).contains(walk.seconds))
+        #expect(walk.steps.contains { $0.streets.contains("Avinguda Carlemany") })
+        #expect(walk.steps.first?.turn == .start && walk.steps.last?.turn == .end)
+        #expect(walk.startGap < 20 && walk.endGap < 20)
+        // The line on the map starts and ends at the points and has the length of the route.
+        #expect(try #require(walk.line.first).meters(to: capital) < 20 && #require(walk.line.last).meters(to: escaldes) < 20)
+        let length = zip(walk.line, walk.line.dropFirst()).map { $0.meters(to: $1) }.reduce(0, +)
+        #expect(abs(length - walk.meters) < 50)
+        let drive = try await RouteEngine.shared.route(in: url, from: capital, to: encamp, by: .driving)
+        #expect((6000 ... 7500).contains(drive.meters) && drive.seconds < 15 * 60)
+        let pass = try await RouteEngine.shared.route(in: url, from: encamp, to: point(42.5424, 1.7335), by: .driving)
+        #expect((21000 ... 25000).contains(pass.meters))
+        #expect(pass.steps.contains { $0.streets.contains("CG-2") })
+        // The sum of the steps is the length of the route, also with the roundabouts.
+        #expect(abs(pass.steps.map(\.meters).reduce(0, +) - pass.meters) < 100)
+        #expect(pass.steps.contains { if case .roundabout(_?) = $0.turn { true } else { false } })
+        await RouteEngine.shared.close()
+    }
+
+    /// An address in the setup could start a request for road tiles or for statistics.
+    @Test func setupHasNoServer() throws {
+        let data = try JSONEncoder().encode(RouteEngine.setup(URL(filePath: "/a b/routes.tar")))
+        let setup = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let files = try #require(setup["mjolnir"] as? [String: Any])
+        #expect(files["tile_extract"] as? String == "/a b/routes.tar" && files["tile_url"] == nil)
+        #expect((setup["statsd"] as? [String: Any])?["host"] == nil)
+        #expect(!String(decoding: data, as: UTF8.self).contains("http:") && !String(decoding: data, as: UTF8.self).contains("https:"))
+    }
+
+    @Test func eachFailureHasItsOwnReason() async throws {
+        let url = try file(tiles())
+        defer { try? FileManager.default.removeItem(at: url) }
+        let mountain = point(42.592, 1.445)
+        await #expect(throws: RouteError.noRoute) { try await RouteEngine.shared.route(in: url, from: capital, to: mountain, by: .walking) }
+        await #expect(throws: RouteError.noRoad) { try await RouteEngine.shared.route(in: url, from: capital, to: mountain, by: .driving) }
+        await #expect(throws: RouteError.samePoint) { try await RouteEngine.shared.route(in: url, from: capital, to: capital, by: .walking) }
+        for data in [Data(), Data(count: 4096), Data("a".utf8)] {
+            let damaged = try file(data)
+            await #expect(throws: RouteError.failed) { try await RouteEngine.shared.route(in: damaged, from: capital, to: escaldes, by: .walking) }
+            try FileManager.default.removeItem(at: damaged)
+        }
+        await RouteEngine.shared.close()
+    }
+
+    @Test @MainActor func modelFindsAndForgetsARoute() async throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        await model.open([try package(["routes.tar": tiles()])])
+        model.center = capital
+        model.go(to: Destination(name: "Escaldes", coordinate: escaldes))
+        // The start does not move with the map.
+        #expect(model.origin == .point(capital))
+        await model.findRoute()
+        guard case let .found(route) = model.route else { Issue.record("No route"); return }
+        #expect(route.meters > 1000)
+        // Encamp is in the road data, but it is not in the saved map.
+        model.go(to: Destination(name: nil, coordinate: encamp))
+        await model.findRoute()
+        if case .failed(.outside) = model.route {} else { Issue.record("The end is outside the map") }
+        // A route to the selected point starts from the middle of the map.
+        model.origin = .point(escaldes)
+        model.go(to: Destination(name: nil, coordinate: escaldes))
+        #expect(model.origin == .point(capital))
+        model.removeRoute()
+        #expect(model.routeQuery == nil)
+        await model.open([])
+        #expect(model.destination == nil)
+    }
+
+    @Test func linesAreDecoded() {
+        // The example of the format with six decimal places.
+        #expect(RouteEngine.points("_izlhA~rlgdF_{geC~ywl@_kwzCn`{nI").map { [$0.latitude, $0.longitude] } == [[38.5, -120.2], [40.7, -120.95], [43.252, -126.453]])
+        #expect(RouteEngine.points("").isEmpty && RouteEngine.points("_").isEmpty && RouteEngine.points("\u{1}~~~~~~~~~~~~~~~~").isEmpty)
+    }
+}

@@ -1,10 +1,15 @@
 import SwiftUI
 
 struct PointsView: View {
+    let plan: Household
+    var body: some View { List { PointSections(plan: plan) } }
+}
+
+struct PointSections: View {
     @Environment(\.appLocale) private var app
     let plan: Household
     var body: some View {
-        List {
+        Group {
             Section {
                 let places = plan.points.filter { $0.latitude != nil && $0.longitude != nil }
                 if places.isEmpty {
