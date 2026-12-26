@@ -1,0 +1,177 @@
+{
+  "format": 1,
+  "phrases": [
+    {
+      "id": "ambulance",
+      "topic": "medical",
+      "urgent": true,
+      "context": "To a stranger or by telephone."
+    },
+    {
+      "id": "doctor",
+      "topic": "medical",
+      "urgent": true
+    },
+    {
+      "id": "injured",
+      "topic": "medical",
+      "urgent": true,
+      "context": "The person is here. The cause is not known."
+    },
+    {
+      "id": "hospital",
+      "topic": "medical",
+      "urgent": true
+    },
+    {
+      "id": "medicine",
+      "topic": "medical",
+      "urgent": true,
+      "context": "The speaker shows a package or a name."
+    },
+    {
+      "id": "pharmacy",
+      "topic": "medical",
+      "urgent": true
+    },
+    {
+      "id": "police",
+      "topic": "danger",
+      "urgent": true
+    },
+    {
+      "id": "fire",
+      "topic": "danger",
+      "urgent": true
+    },
+    {
+      "id": "in-danger",
+      "topic": "danger",
+      "urgent": true,
+      "context": "The speaker is in danger now."
+    },
+    {
+      "id": "danger-here",
+      "topic": "danger",
+      "urgent": true
+    },
+    {
+      "id": "exit",
+      "topic": "danger",
+      "urgent": true,
+      "context": "The way out of a building."
+    },
+    {
+      "id": "allergy-severe",
+      "topic": "allergies",
+      "urgent": true
+    },
+    {
+      "id": "allergy-this",
+      "topic": "allergies",
+      "urgent": true,
+      "context": "The speaker points at food, a medicine or a written word."
+    },
+    {
+      "id": "water",
+      "topic": "water",
+      "urgent": false
+    },
+    {
+      "id": "water-safe",
+      "topic": "water",
+      "urgent": true,
+      "context": "The speaker points at a tap, a well or a container."
+    },
+    {
+      "id": "shelter",
+      "topic": "shelter",
+      "urgent": true,
+      "context": "Protection from an attack, a storm or another danger. Not a home for people without housing."
+    },
+    {
+      "id": "night",
+      "topic": "shelter",
+      "urgent": false,
+      "context": "A place to sleep."
+    },
+    {
+      "id": "place",
+      "topic": "way",
+      "urgent": false,
+      "context": "The speaker points at a map or an address."
+    },
+    {
+      "id": "map",
+      "topic": "way",
+      "urgent": false
+    },
+    {
+      "id": "station",
+      "topic": "way",
+      "urgent": false
+    },
+    {
+      "id": "son",
+      "topic": "family",
+      "urgent": true,
+      "context": "The speaker cannot find a child. It must not mean that the child died."
+    },
+    {
+      "id": "daughter",
+      "topic": "family",
+      "urgent": true,
+      "context": "The speaker cannot find a child. It must not mean that the child died."
+    },
+    {
+      "id": "family",
+      "topic": "family",
+      "urgent": false
+    },
+    {
+      "id": "call-number",
+      "topic": "family",
+      "urgent": true,
+      "context": "The speaker shows a telephone number. It can be a call for help."
+    },
+    {
+      "id": "phone",
+      "topic": "family",
+      "urgent": true,
+      "context": "It can be a call for help."
+    },
+    {
+      "id": "language",
+      "topic": "communication",
+      "urgent": false
+    },
+    {
+      "id": "understand",
+      "topic": "communication",
+      "urgent": false
+    },
+    {
+      "id": "write",
+      "topic": "communication",
+      "urgent": false,
+      "context": "The speaker did not understand the answer."
+    },
+    {
+      "id": "yes",
+      "topic": "communication",
+      "urgent": true,
+      "context": "Also the answer to a question about health or danger."
+    },
+    {
+      "id": "no",
+      "topic": "communication",
+      "urgent": true,
+      "context": "Also the answer to a question about health or danger."
+    },
+    {
+      "id": "thanks",
+      "topic": "communication",
+      "urgent": false
+    }
+  ]
+}

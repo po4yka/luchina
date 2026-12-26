@@ -56,6 +56,12 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(abs(Int(values.last ?? .max)) < 4000)
 }
 
+@Test func `the app does not ask for the microphone`() {
+    // The camera text proves that this is the information of the app.
+    #expect(Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil)
+    #expect(Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") == nil)
+}
+
 @Test @MainActor func `an interruption stops the sound and does not start it again`() async throws {
     let speaker = Speaker()
     let sound = SignalSound(play: speaker.play)

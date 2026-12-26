@@ -95,6 +95,7 @@ final class SignalSound {
             try session.setActive(true)
             // The user can stop the sound while the session starts.
             try Task.checkCancellation()
+            // iOS can select the speaker only in a category that also records. The app does not ask for the microphone.
             if usesExternalOutput { throw Problem.externalOutput }
             let player = try AVAudioPlayer(data: sound)
             player.numberOfLoops = -1
@@ -187,7 +188,7 @@ struct SoundProblem: View {
         switch problem {
         case .failed: app.text("Could not play the sound. Try again.", table: "Whistle")
         case .interrupted: app.text("Another app or a call interrupted the sound. Start it again.", table: "Whistle")
-        case .externalOutput: app.text("Disconnect headphones and other audio devices. The signal uses only the iPhone speaker.", table: "Whistle")
+        case .externalOutput: app.text("The signal uses only the iPhone speaker. Unplug the headphones or turn off Bluetooth in Settings. Then start the signal again.", table: "Whistle")
         }
     }
 }
