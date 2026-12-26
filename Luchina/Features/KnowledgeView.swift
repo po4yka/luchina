@@ -90,6 +90,8 @@ struct KnowledgeView: View {
     @Environment(\.appLocale) private var app
     @State private var query = ""
     var body: some View {
+        // A signed update can withdraw a guide while this list is open.
+        let _ = PackageStore.shared.guideRevision
         List {
             EmergencyCall()
             Section {
@@ -151,10 +153,14 @@ struct EmergencyCall: View {
 }
 
 /// The place of the reader in a guide. A call sends the app to the background, which rebuilds all screens.
+/// It keeps the content, because a signed update can change or withdraw the guide while it is open.
 struct OpenGuide: Identifiable, Equatable {
-    let id: String
+    let guide: Guide
     var step = 0
     var timers: [Int: Date] = [:]
+    var id: String { guide.id }
+
+    static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
 }
 
 struct GuideView: View {
@@ -162,16 +168,17 @@ struct GuideView: View {
     @Environment(\.dismiss) private var dismiss
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
-    let guide: Guide
     @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
     @AccessibilityFocusState private var reading: Bool
+    private var guide: Guide { place.guide }
     private var step: Int { place.step }
 
-    init(guide: Guide, place: OpenGuide? = nil) {
-        self.guide = guide
-        _place = State(initialValue: place ?? OpenGuide(id: guide.id))
+    init(guide: Guide) { self.init(place: OpenGuide(guide: guide)) }
+
+    init(place: OpenGuide) {
+        _place = State(initialValue: place)
     }
 
     var body: some View {

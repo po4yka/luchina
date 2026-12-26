@@ -85,8 +85,8 @@ The app does these steps in this order. A failure at any step keeps the installe
 
 | Interruption | State at the next start |
 | --- | --- |
-| Before step 7 | The earlier version is active. The staged files stay. The app continues with the missing files or repeats step 5. |
-| Between steps 7 and 8 | The highest version with a correct signature is active. The app deletes the lower versions. |
+| Before step 7 | The earlier version is active. The staged files stay. The app follows a transfer that still runs, or repeats step 5 if all files are there. Without a running transfer, the package is paused and the user continues it. |
+| Between steps 7 and 8 | The highest version with a correct signature is active. The app deletes the other versions that it does not need. |
 
 The app checks the signature and the file sizes again when it reads an installed package. It checks the hash of guide files each time. It does not calculate the hash of a large file again, because this takes too long at start. If an installed package is not readable, the app shows an error and deletes nothing. The user can remove it.
 

@@ -1,5 +1,7 @@
 import CryptoKit
 import Foundation
+import Synchronization
+import UIKit
 
 /// One bundled guide file. `docs/GUIDES.md` describes each field.
 struct GuideDocument: Decodable {
@@ -170,14 +172,26 @@ struct GuideLibrary {
 
     let guides: [GuideDocument]
 
-    static let bundled: GuideLibrary = {
-        #if DEBUG
-        let showHidden = ProcessInfo.processInfo.arguments.contains("-showHiddenGuides")
-        #else
-        let showHidden = false
-        #endif
-        return GuideLibrary(files: bundledFiles, reviews: bundledReviews, withdrawals: bundledWithdrawals, showHidden: showHidden)
-    }()
+    private static let current = Mutex<GuideLibrary?>(nil)
+
+    /// The bundled guides with the installed guide updates and withdrawals.
+    static var bundled: GuideLibrary {
+        current.withLock { library in
+            if let library { return library }
+            #if DEBUG
+            let showHidden = ProcessInfo.processInfo.arguments.contains("-showHiddenGuides")
+            #else
+            let showHidden = false
+            #endif
+            let loaded = GuideLibrary(files: bundledFiles, reviews: bundledReviews, withdrawals: bundledWithdrawals,
+                                      packages: .main, showHidden: showHidden)
+            library = loaded
+            return loaded
+        }
+    }
+
+    /// Call this after a change of the installed guide updates.
+    static func reload() { current.withLock { $0 = nil } }
 
     static var bundledFiles: [String: Data] { read("Guides") }
     static var bundledReviews: [String: Data] { read("Guides/Reviews") }
@@ -192,27 +206,40 @@ struct GuideLibrary {
     }
 
     /// An invalid guide is left out. Without a valid withdrawal list, no guide from a file is shown.
-    init(files: [String: Data], reviews: [String: Data] = [:], withdrawals: Data, showHidden: Bool = false) {
-        guard let list = try? JSONDecoder().decode(Withdrawals.self, from: withdrawals), list.format == 1 else {
+    init(files: [String: Data], reviews: [String: Data] = [:], withdrawals: Data, packages: PackageFolder? = nil, showHidden: Bool = false) {
+        let list: GuideWithdrawals
+        do {
+            let bundled = try GuideWithdrawals.read(withdrawals)
+            list = try packages?.savedWithdrawals().map { try bundled.adding(.read($0)) } ?? bundled
+        } catch {
             guides = []
             return
         }
-        guides = files.compactMap { id, data in
-            guard let guide = try? GuideDocument.load(data, id: id),
-                  !list.withdrawn.contains(where: { $0.id == id && $0.versions.contains(guide.version) }) else { return nil }
-            let review = reviews[id].flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
+
+        func visible(_ id: String, _ data: Data, _ review: Data?) -> GuideDocument? {
+            guard let guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
+            let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
             let approved = review?.approves(GuideReview.content(data)) == true
             return approved || (!guide.medical && Self.appGuides.contains(id)) || showHidden ? guide : nil
         }
+
+        var found = files.reduce(into: [String: GuideDocument]()) { $0[$1.key] = visible($1.key, $1.value, reviews[$1.key]) }
+        for (id, file) in packages.map(Self.updates) ?? [] {
+            guard let guide = visible(id, file.guide, file.review), guide.version > found[id]?.version ?? 0,
+                  guide.steps.allSatisfy({ $0.illustration.map { UIImage(named: $0.name) != nil } ?? true }) else { continue }
+            found[id] = guide
+        }
+        guides = Array(found.values)
     }
 
-    private struct Withdrawals: Decodable {
-        struct Entry: Decodable {
-            let id: String
-            let versions: [Int]
+    private static func updates(_ folder: PackageFolder) -> [(id: String, file: (guide: Data, review: Data?))] {
+        folder.installed().packages.values.filter { $0.manifest.type == .guides }.flatMap { package in
+            let files = Dictionary(uniqueKeysWithValues: package.manifest.files.map { ($0.path, $0) })
+            return files.keys.compactMap { path -> (id: String, file: (guide: Data, review: Data?))? in
+                guard let id = path.wholeMatch(of: /Guides\/([a-z0-9\-]+)\.json/).map({ String($0.output.1) }),
+                      let guide = files[path].flatMap({ folder.data(package, $0) }) else { return nil }
+                return (id, (guide, files["Reviews/\(id).json"].flatMap { folder.data(package, $0) }))
+            }
         }
-
-        let format: Int
-        let withdrawn: [Entry]
     }
 }

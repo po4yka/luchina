@@ -1,0 +1,21 @@
+import Foundation
+
+/// The keys and the server that a release accepts. `docs/PACKAGES.md` describes how the owner changes them.
+struct PackageTrust: Sendable {
+    /// Base64 of the public Ed25519 keys. Without a key, the app refuses every package.
+    static let keys: [String] = []
+    /// The HTTPS address of the folder that contains `catalog.json`.
+    static let server: URL? = nil
+
+    let keys: [Data]
+    let server: URL?
+    let app: String
+
+    init(keys: [String] = Self.keys, server: URL? = Self.server, app: String? = nil) {
+        self.keys = keys.compactMap { Data(base64Encoded: $0) }
+        self.server = server
+        self.app = app ?? Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+    }
+
+    var canDownload: Bool { !keys.isEmpty && server != nil }
+}
