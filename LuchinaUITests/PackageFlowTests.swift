@@ -18,7 +18,8 @@ final class PackageFlowTests: XCTestCase {
     }
 
     private func openPackages() {
-        tap(app.navigationBars.buttons.matching(NSPredicate(format: "identifier == 'gearshape' OR label IN {'Settings', 'Настройки', 'პარამეტრები'}")).firstMatch)
+        // Settings is the first button. Its label depends on the language.
+        tap(app.navigationBars.buttons.element(boundBy: 0))
         tap(app.buttons["settings.packages"])
     }
 
@@ -40,7 +41,7 @@ final class PackageFlowTests: XCTestCase {
     private func download(_ id: String) {
         tap(app.buttons["packages.check"])
         tap(app.buttons["package.\(id)"])
-        XCTAssertTrue(app.staticTexts["CC0-1.0"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS 'CC0-1.0'")).firstMatch.waitForExistence(timeout: 8))
         capture("detail")
         tap(app.buttons["package.download"])
     }

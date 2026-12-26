@@ -271,7 +271,8 @@ private let part = "tiles/a.bin"
         try await test.install(TestPackage(version: 3, files: [part: bytes(200)]))
     }
 
-    @Test func `unusable resume data starts the file again`() async throws {
+    @Test(arguments: ["damaged", "<plist version=\"1.0\"><dict/></plist>"])
+    func `unusable resume data starts the file again`(text: String) async throws {
         let test = try Fixture()
         let package = TestPackage(files: [part: bytes(1000)])
         test.server.publish(package)
@@ -279,7 +280,7 @@ private let part = "tiles/a.bin"
         await test.store.checkForPackages()
         await test.store.start("map.test").value
         await test.store.pause("map.test").value
-        test.folder.saveResume(Data("damaged".utf8), id: "map.test", version: 1, path: part)
+        test.folder.saveResume(Data(text.utf8), id: "map.test", version: 1, path: part)
         test.server.hold("/map.test/1/\(part)", nil)
         test.store.start("map.test")
         try await test.wait { !test.store.installed.isEmpty }

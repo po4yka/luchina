@@ -225,7 +225,10 @@ struct PackageFolder: Sendable {
     func takeResume(id: String, version: Int, path: String) -> Data? {
         let url = resumeFile(id, version, path)
         defer { try? files.removeItem(at: url) }
-        return try? Data(contentsOf: url)
+        // URLSession raises an exception, which ends the app, if the data is not a property list with a dictionary.
+        guard let data = try? Data(contentsOf: url),
+              (try? PropertyListSerialization.propertyList(from: data, format: nil)) is [String: Any] else { return nil }
+        return data
     }
 
     // MARK: Installation
