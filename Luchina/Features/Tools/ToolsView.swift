@@ -22,6 +22,7 @@ import SwiftUI
         .units,
         .phrasebook,
         .shelter,
+        .books,
     ]
 }
 

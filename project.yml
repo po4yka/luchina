@@ -6,6 +6,8 @@ options:
   developmentLanguage: en
   createIntermediateGroups: true
   defaultConfig: Debug
+  # Gets the pinned CoreKiwix build if .build does not contain it.
+  preGenCommand: ./scripts/fetch-corekiwix.sh
 configs:
   Debug: debug
   Beta: release
@@ -47,12 +49,16 @@ targets:
     dependencies:
       - framework: .build/LuchinaCore.xcframework
         embed: false
+      - framework: .build/CoreKiwix.xcframework
+        embed: false
+      - sdk: libc++.tbd
       - package: MapLibre
       - package: RouteLibrary
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina
+        SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h
         # The build adds the other keys. A list of Bonjour services has no build setting.
         INFOPLIST_FILE: Luchina/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Luchina
@@ -93,7 +99,7 @@ targets:
   LuchinaUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [LuchinaUITests, TestSupport]
+    sources: [LuchinaUITests, TestSupport, LuchinaTests/Fixtures]
     dependencies:
       - target: Luchina
     settings:
