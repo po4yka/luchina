@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "food-after-power-cut",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "fork.knife",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodchart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "botsigns": {
+      "title": "Botulism",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/botulism/",
+      "region": "GB",
+      "published": "2026-03-04",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "foodafter",
+      "quote": "after 4 hours without power or without a cold source like ice"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    }
+  },
+  "title": {
+    "en": "Food after a power cut",
+    "ru": "Еда после отключения электричества"
+  },
+  "scope": {
+    "en": "To decide which food to throw away when the power is back.",
+    "ru": "Как решить, какую еду выбросить, когда снова есть электричество."
+  },
+  "terms": {
+    "en": "food fridge freezer power cut spoiled throw away thawed refreeze",
+    "ru": "еда продукты холодильник морозильник испортились выбросить разморозилось заморозить снова отключение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never taste food to check it. Food can make you ill even if it looks and smells normal. If it looks or smells unusual, or if you are not sure, throw it away.",
+        "ru": "Никогда не пробуйте еду, чтобы проверить её. Отравиться можно и едой, которая нормально выглядит и пахнет. Если вид или запах необычный или вы сомневаетесь, выбросьте."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a flood"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From the fridge: if it had no power and no ice for {fridge} hours or more, throw away meat, sausage, fish, seafood, eggs, milk, yoghurt, soft cheese, cooked food, and cut fruit and vegetables.",
+        "ru": "Из холодильника: если он был без электричества и льда {fridge} часа или дольше, выбросьте мясо, колбасу, рыбу, морепродукты, яйца, молоко, йогурт, мягкий сыр, готовую еду, нарезанные овощи и фрукты."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also throw away this food, from the fridge, the freezer or a cool box, if it was warmer than {cold} °C ({cold-f} °F) for {warm} hours or more, and in great heat after {heat} hour. Cooking does not make it safe.",
+        "ru": "Выбросьте такую еду из холодильника, морозильника или сумки-холодильника и тогда, когда она {warm} часа или дольше была теплее {cold} °C ({cold-f} °F), а в сильную жару уже через {heat} час. Варка и жарка не сделают её безопасной."
+      },
+      "support": [
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        },
+        {
+          "source": "outage",
+          "passage": "Returning After A Power Outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You can keep hard cheese, butter, bread, whole fruit and vegetables, jam and mustard.",
+        "ru": "Можно оставить твёрдый сыр, сливочное масло, хлеб, целые овощи и фрукты, варенье и горчицу."
+      },
+      "support": [
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From the freezer: you can freeze or cook food again if it still has ice crystals or is at {cold} °C ({cold-f} °F) or below. Throw away ice cream and frozen yoghurt.",
+        "ru": "Из морозильника: продукты можно снова заморозить или приготовить, если в них ещё есть кристаллы льда или они не теплее {cold} °C ({cold-f} °F). Мороженое и замороженный йогурт выбросьте."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Frozen Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away an open package of infant formula from the fridge.",
+        "ru": "Выбросьте открытую детскую смесь, которая стояла в холодильнике."
+      },
+      "support": [
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone gets vomiting or diarrhoea after the food, use the card “Diarrhoea, vomiting and dehydration”. If someone sees double or blurred, has drooping eyelids or weak muscles, or finds it hard to speak, swallow or breathe, call the emergency number at once.",
+        "ru": "Если после еды началась рвота или понос, действуйте по карточке «Понос, рвота и обезвоживание». Если у человека двоится или расплывается в глазах, опускаются веки, слабеют мышцы или ему трудно говорить, глотать или дышать, сразу звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "About Foodborne Illness"
+        },
+        {
+          "source": "botsigns",
+          "passage": "The symptoms of botulism can include:"
+        },
+        {
+          "source": "botsigns",
+          "passage": "Immediate action required"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "format": 1,
+  "id": "trapped-by-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "window.casement",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Trapped by a fire",
+    "ru": "Пожар отрезал выход"
+  },
+  "scope": {
+    "en": "For when fire or smoke blocks every way out of the building.",
+    "ru": "Когда огонь или дым закрыли все пути из здания."
+  },
+  "terms": {
+    "en": "trapped fire smoke blocked exit window rescue cannot get out",
+    "ru": "пожар отрезал выход дым заблокированы окно спасение не могу выйти огонь на лестнице"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get everyone into one room, if possible with a window and a phone. Close the door.",
+        "ru": "Соберите всех в одной комнате, лучше с окном и телефоном. Закройте дверь."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "escape",
+          "passage": "If you can’t escape:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Close the gap below the door with bedding. Cover the other cracks around the door and the air vents with cloth or tape.",
+        "ru": "Заткните щель под дверью одеялом или постельным бельём. Остальные щели вокруг двери и вентиляцию закройте тканью или скотчем."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number. Say exactly where you are and that you cannot get out.",
+        "ru": "Звоните в экстренную службу. Точно скажите, где вы, и что выйти не можете."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Open the window and shout “Fire, help!”. Signal with a light-coloured cloth or a torch.",
+        "ru": "Откройте окно и кричите: «Пожар, помогите!» Подавайте сигналы светлой тканью или фонариком."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In smoke, stay low, where the air is clearer. Do not let children hide from the fire or from the firefighters.",
+        "ru": "Если в комнате дым, держитесь ниже: там воздух чище. Не давайте детям прятаться от огня и от пожарных."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "escape",
+          "passage": "If you have young children"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are two or more floors above the ground floor, do not jump. Wait for the rescuers.",
+        "ru": "С третьего этажа и выше не прыгайте. Ждите спасателей."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you can’t escape:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only on the ground floor or one floor above it, you may be able to get out through the window. Throw bedding down to soften the fall. Lower yourself carefully, do not jump.",
+        "ru": "Только с первого или второго этажа иногда можно выбраться через окно. Сбросьте вниз постель, чтобы смягчить падение. Спускайтесь осторожно, не прыгайте."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must get out through this window and it does not open, break the glass in a bottom corner. Cover the sharp edges with a towel or a blanket.",
+        "ru": "Если нужно выбираться через это окно, а оно не открывается, разбейте стекло в нижнем углу. Острые края накройте полотенцем или одеялом."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your escape is blocked"
+        }
+      ]
+    }
+  ]
+}

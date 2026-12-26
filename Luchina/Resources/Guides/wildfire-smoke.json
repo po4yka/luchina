@@ -1,0 +1,216 @@
+{
+  "format": 1,
+  "id": "wildfire-smoke",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "smoke.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "wildfire": {
+      "title": "Wildfires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/wildfires",
+      "region": "US",
+      "published": "2026-11-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "smokeair": {
+      "title": "Wildfires and Indoor Air Quality",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/emergencies-iaq/wildfires-and-indoor-air-quality-iaq",
+      "region": "US",
+      "published": "2026-12-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "breath": {
+      "title": "Shortness of breath",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/shortness-of-breath/",
+      "region": "GB",
+      "published": "2024-01-30",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "smoke": {
+      "title": "Safety Guidelines: Wildfires and Wildfire Smoke",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/wildfires/safety/how-to-safely-stay-safe-during-a-wildfire.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "wildfire",
+      "quote": "Use an N95 mask to protect yourself from smoke inhalation"
+    },
+    "child": {
+      "amount": 2,
+      "unit": "year",
+      "source": "smoke",
+      "quote": "Children ages 2 years and older can wear respirators and masks"
+    }
+  },
+  "title": {
+    "en": "Wildfire smoke",
+    "ru": "Дым от лесного пожара"
+  },
+  "scope": {
+    "en": "For smoke outdoors from a forest, grass or peat fire. For a fire in the building, use the card “Fire at home”.",
+    "ru": "Когда на улице дым от лесного, степного или торфяного пожара. Если горит само здание, действуйте по карточке «Пожар дома»."
+  },
+  "terms": {
+    "en": "wildfire smoke forest fire peat smog air quality respirator haze",
+    "ru": "дым лесной пожар торфяной смог гарь качество воздуха респиратор задымление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the authorities tell you to leave, or the fire is very close to your home, leave at once. If you cannot leave, call the emergency number, say where you are and turn on the lights.",
+        "ru": "Если власти велят покинуть дом или огонь совсем близко, уходите сразу. Если уйти нельзя, звоните в экстренную службу, скажите, где вы, и включите свет."
+      },
+      "support": [
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        },
+        {
+          "source": "smokeair",
+          "passage": "If there is an active fire in your area and it is very close to your house"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number if someone gasps or cannot speak, is suddenly confused, has a tight or heavy chest, or if their lips or skin turn very pale, blue or grey (on dark skin, look at the palms). Also call if a child struggles to breathe or becomes floppy. For asthma, use the card “Asthma attack”.",
+        "ru": "Звоните в экстренную службу, если человек задыхается или не может говорить, внезапно стал путаться, чувствует тяжесть или сдавление в груди либо его губы или кожа сильно побледнели, посинели или посерели (на тёмной коже смотрите на ладони). Звоните и тогда, когда ребёнку тяжело дышать или он обмяк. При астме действуйте по карточке «Приступ астмы»."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "smoke",
+          "passage": "Pay attention to health symptoms."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help if symptoms are new or become worse. Take special care of children, older people, pregnant women and people with heart, lung or kidney disease or diabetes.",
+        "ru": "Обратитесь за медицинской помощью, если симптомы появились или усилились. Особенно берегите детей, пожилых, беременных и людей с диабетом или болезнями сердца, лёгких и почек."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "Pay attention to health symptoms."
+        },
+        {
+          "source": "smoke",
+          "passage": "Protect yourself from smoke"
+        },
+        {
+          "source": "smokeair",
+          "passage": "What Can I Do During a Wildfire Smoke Event to Reduce My Family's Exposure to Smoke Indoors?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay inside and close the windows and doors.",
+        "ru": "Оставайтесь в помещении, закройте окна и двери."
+      },
+      "support": [
+        {
+          "source": "smokeair",
+          "passage": "Keep windows and doors closed"
+        },
+        {
+          "source": "smoke",
+          "passage": "Stay inside if authorities tell you to do so."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose one room that you can close off from the outdoor air. If you have an air cleaner, use it there. Set the air conditioner to recirculate or close its outdoor air intake. If you cannot close the intake of a window air conditioner, do not use it.",
+        "ru": "Выберите одну комнату, которую можно закрыть от наружного воздуха. Если есть очиститель воздуха, включите его там. Переведите кондиционер в режим рециркуляции или закройте забор наружного воздуха. Если у оконного кондиционера его закрыть нельзя, не включайте кондиционер."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "Keep smoke outside."
+        },
+        {
+          "source": "smokeair",
+          "passage": "Reduce the smoke that enters your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not make more smoke and dust indoors: do not smoke, burn candles or wood, cook on the stove or use a vacuum cleaner.",
+        "ru": "Не создавайте дома лишний дым и пыль: не курите, не жгите свечи и дрова, не готовьте на плите и не пылесосьте."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "Keep smoke outside."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must go outside, wear a respirator that fits tightly, for example an N{mask} respirator. Respirators are not for children below {child} years of age.",
+        "ru": "Если нужно выйти, наденьте плотно прилегающий респиратор, например класса N{mask}. Респираторы не подходят детям младше {child} лет."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "If you have to go outside, wear a respirator."
+        },
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it becomes too hot inside with closed windows, go to a cooler place with less smoke.",
+        "ru": "Если с закрытыми окнами становится слишком жарко, перейдите туда, где прохладнее и меньше дыма."
+      },
+      "support": [
+        {
+          "source": "smokeair",
+          "passage": "Keep windows and doors closed"
+        },
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the air outside becomes better, even for a short time, open the windows and air the home.",
+        "ru": "Когда воздух на улице станет чище, даже ненадолго, откройте окна и проветрите дом."
+      },
+      "support": [
+        {
+          "source": "smokeair",
+          "passage": "Reduce the smoke that enters your home"
+        }
+      ]
+    }
+  ]
+}

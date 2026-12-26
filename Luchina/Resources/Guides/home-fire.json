@@ -1,0 +1,223 @@
+{
+  "format": 1,
+  "id": "home-fire",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.run",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "escape": {
+      "title": "Escape",
+      "publisher": "Fire Kills, UK Government",
+      "url": "https://firekills.campaign.gov.uk/escape/",
+      "region": "GB",
+      "published": "2026-03-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "plan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "escape": {
+      "amount": 2,
+      "unit": "minute",
+      "source": "plan",
+      "quote": "less than 2 minutes to escape a home fire once the smoke alarm sounds"
+    }
+  },
+  "title": {
+    "en": "Fire at home",
+    "ru": "Пожар дома"
+  },
+  "scope": {
+    "en": "For fire or smoke in your home. For a fire in another part of the building, follow the fire plan of your building.",
+    "ru": "Если огонь или дым у вас дома. Если горит в другой части здания, действуйте по плану эвакуации здания."
+  },
+  "terms": {
+    "en": "fire smoke house flat burning alarm evacuate escape flames",
+    "ru": "пожар огонь дым горит дом квартира эвакуация датчик дыма сигнализация возгорание"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get everyone out now. Do not collect things and do not look for the fire. If you cannot reach someone, get out and tell the emergency service where they are. After the smoke alarm sounds, you can have less than {escape} minutes to get out.",
+        "ru": "Сразу выводите всех на улицу. Не собирайте вещи и не ищите, где горит. Если до кого-то не добраться, выходите и скажите экстренной службе, где этот человек. После сигнала датчика дыма на выход может остаться меньше {escape} минут."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
+          "source": "plan",
+          "passage": "Did you know:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In smoke, crawl low, below the smoke, where the air is clearer. Cover your nose and mouth with a cloth if you can.",
+        "ru": "В дыму двигайтесь ползком: внизу воздух чище. Если можете, прикройте нос и рот тканью."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke:"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you open a door, touch it with the back of your hand. If it is warm, or if smoke comes around it, keep it closed and use another way out. Open other doors slowly and be ready to shut them.",
+        "ru": "Прежде чем открыть дверь, коснитесь её тыльной стороной ладони. Если дверь тёплая или из щелей идёт дым, не открывайте её, ищите другой выход. Остальные двери открывайте медленно, чтобы успеть закрыть."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you’re escaping through smoke:"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Close the doors behind you. Use the stairs, never the lift.",
+        "ru": "Закрывайте за собой двери. Выходите по лестнице, никогда не пользуйтесь лифтом."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        },
+        {
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette"
+        },
+        {
+          "source": "plan",
+          "passage": "High-rise residents"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get out, use the card “Trapped by a fire”. If your clothes catch fire, use the card “Clothes on fire”.",
+        "ru": "Если выйти нельзя, действуйте по карточке «Пожар отрезал выход». Если загорелась одежда, действуйте по карточке «Горит одежда»."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you can’t escape:"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if your clothes catch fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When you are outside, call the emergency number at once. Do not assume that someone else has called. If a person or an animal is still inside, say where.",
+        "ru": "Как только вышли, сразу звоните в экстренную службу. Не думайте, что кто-то уже позвонил. Если внутри остались люди или животные, скажите, где они."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay out and keep away from the building. Do not go back for people, animals or things. Tell the firefighters at once if someone is missing.",
+        "ru": "Не заходите обратно ни за людьми, ни за животными, ни за вещами. Держитесь подальше от здания. Если кого-то не хватает, сразу скажите пожарным."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Get medical help for each person who breathed smoke.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Всем, кто надышался дымом, нужна медицинская помощь."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        }
+      ]
+    }
+  ]
+}

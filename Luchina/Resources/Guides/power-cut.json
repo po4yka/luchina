@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "power-cut",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "flashlight.on.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "devices": {
+      "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/medical-devices/emergency-situations-medical-devices/fda-offers-tips-about-medical-devices-and-natural-disasters",
+      "region": "US",
+      "published": "2024-04-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "candle": {
+      "title": "Candle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/candle/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "electric": {
+      "title": "What to Do to Protect Yourself From Electrical Hazards",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/response/what-to-do-protect-yourself-from-electrical-hazards.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Power cut",
+    "ru": "Отключили электричество"
+  },
+  "scope": {
+    "en": "For the first hours without electricity at home.",
+    "ru": "Для первых часов без электричества дома."
+  },
+  "terms": {
+    "en": "power cut outage blackout electricity no light torch",
+    "ru": "отключили электричество нет света блэкаут свет пропал авария фонарик электроснабжение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If someone needs a medical device that uses electricity, start with the card “Medical devices without power”.",
+        "ru": "Если кому-то нужен медицинский прибор, которому нужно электричество, начните с карточки «Медицинские приборы и лекарства без электричества»."
+      },
+      "support": [
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        },
+        {
+          "source": "outage",
+          "passage": "Know Your Medical Needs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a torch, not candles. Save the phone battery: do not use the phone as a torch.",
+        "ru": "Светите фонариком, а не свечами. Берегите заряд телефона: не используйте его как фонарик."
+      },
+      "support": [
+        {
+          "source": "candle",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off irons, ovens, heaters and fryers. Unplug the television and computers: a power surge can damage them.",
+        "ru": "Выключите утюг, плиту, духовку, обогреватели и фритюрницу. Выньте из розеток телевизор и компьютеры: скачок напряжения может их повредить."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "outage",
+          "passage": "Power Outage Tips"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the fridge and the freezer closed. Use the card “Fridge and freezer without power”.",
+        "ru": "Не открывайте холодильник и морозильник. Действуйте по карточке «Холодильник без электричества»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never use a grill, a camping stove or a generator indoors. Do not heat the home with a gas cooker or an oven. If someone gets a headache or feels dizzy or sick near a flame or an engine, use the card “Carbon monoxide”.",
+        "ru": "Никогда не пользуйтесь в доме мангалом, туристической горелкой или генератором. Не обогревайте дом газовой плитой или духовкой. Если рядом с огнём или двигателем у кого-то заболела или закружилась голова или его тошнит, действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from power lines. If a line is on the ground, use the card “Fallen power line”.",
+        "ru": "Держитесь подальше от линий электропередачи. Если провод лежит на земле, действуйте по карточке «Упала линия электропередачи»."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report the power cut to the electricity company. Follow the news on a radio with batteries.",
+        "ru": "Сообщите об отключении в электросетевую компанию. Следите за новостями по радио на батарейках."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep warm with blankets and several layers of clothes. If it is very cold or very hot, go to a public place that has power.",
+        "ru": "Грейтесь одеялами и несколькими слоями одежды. В сильный холод или жару идите в общественное место, где есть электричество."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "outage",
+          "passage": "How to Protect Yourself During A Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check on your neighbours, first on older people, families with small children and people who are ill.",
+        "ru": "Узнайте, как дела у соседей, прежде всего у пожилых, семей с маленькими детьми и больных."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    }
+  ]
+}

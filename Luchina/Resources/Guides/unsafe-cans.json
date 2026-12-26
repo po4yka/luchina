@@ -1,0 +1,215 @@
+{
+  "format": 1,
+  "id": "unsafe-cans",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "exclamationmark.triangle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "botsigns": {
+      "title": "Botulism",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/botulism/",
+      "region": "GB",
+      "published": "2026-03-04",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "botsymptoms": {
+      "title": "Symptoms of Botulism",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/botulism/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2024-04-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "botulism": {
+      "title": "Botulism Prevention",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/botulism/prevention/index.html",
+      "region": "US",
+      "published": "2026-12-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodafter": {
+      "title": "Keep Food Safe After a Disaster or Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html",
+      "region": "US",
+      "published": "2025-11-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "botwho": {
+      "title": "Botulism",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/botulism",
+      "region": "001",
+      "published": "2023-09-25",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "boil": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "botulism",
+      "quote": "Boil some foods for 10 minutes before eating them."
+    },
+    "honey": {
+      "amount": 1,
+      "unit": "year",
+      "source": "botulism",
+      "quote": "a child who is younger than 1 year old"
+    }
+  },
+  "title": {
+    "en": "Unsafe canned food and botulism",
+    "ru": "Опасные консервы и ботулизм"
+  },
+  "scope": {
+    "en": "For cans, jars and home-made preserves, and for a person who feels ill after them.",
+    "ru": "О банках, консервах и домашних заготовках и о том, что делать, если после них стало плохо."
+  },
+  "terms": {
+    "en": "botulism cans jars preserves canned swollen mushrooms home-made double vision",
+    "ru": "ботулизм консервы банка вздулась закрутки заготовки грибы домашние двоится в глазах отравление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number at once if someone sees double or blurred, has drooping eyelids or weak muscles, cannot move a part of the body, or finds it hard to speak, swallow or breathe. Do not wait: botulism can stop the breathing.",
+        "ru": "Сразу звоните в экстренную службу, если у человека двоится или расплывается в глазах, опускаются веки, слабеют мышцы, не двигается часть тела или ему трудно говорить, глотать или дышать. Не ждите: ботулизм может остановить дыхание."
+      },
+      "support": [
+        {
+          "source": "botsigns",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "botsigns",
+          "passage": "The symptoms of botulism can include:"
+        },
+        {
+          "source": "botsymptoms",
+          "passage": "When to seek emergency help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also call if a baby or a small child is limp or floppy, has a weak or unusual cry, feeds badly or is very sleepy.",
+        "ru": "Звоните и в том случае, если младенец или маленький ребёнок обмяк, плачет слабо или необычно, плохо ест или стал очень сонным."
+      },
+      "support": [
+        {
+          "source": "botsigns",
+          "passage": "In babies and young children, symptoms may also include:"
+        },
+        {
+          "source": "botsigns",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never taste food that you do not trust. You cannot see, smell or taste this poison, and a very small amount can kill.",
+        "ru": "Никогда не пробуйте подозрительную еду. Этот яд нельзя увидеть, почувствовать по запаху или на вкус, а убить может даже крошечное количество."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat from a can or a jar that is swollen, open, leaking or damaged, or that sprays liquid or foam when you open it. Do not eat food that is discoloured, mouldy or smells bad. Throw it away.",
+        "ru": "Не ешьте из банки, которая вздулась, открыта, течёт или повреждена или из которой при открывании брызнула жидкость или пена. Не ешьте еду, которая изменила цвет, заплесневела или плохо пахнет. Выбросьте всё это."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Throw away these foods"
+        },
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat home-made preserves if you do not know that they were made safely. The highest risk is in vegetables, mushrooms, meat and fish.",
+        "ru": "Не ешьте домашние заготовки, если не знаете, что их сделали безопасно. Больше всего риска в овощах, грибах, мясе и рыбе."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "botwho",
+          "passage": "Foodborne botulism"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Boil home-made preserves of vegetables, tomatoes, mushrooms, meat or fish for {boil} minutes before you eat them. High in the mountains, boil longer. Boiling does not make a swollen or damaged can safe to use.",
+        "ru": "Домашние заготовки из овощей, помидоров, грибов, мяса или рыбы кипятите {boil} минут, прежде чем есть. Высоко в горах кипятите дольше. Вздутую или повреждённую банку кипячением не спасти."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        }
+      ],
+      "timer": "boil"
+    },
+    {
+      "text": {
+        "en": "After you open a can or a jar, keep the food in the fridge.",
+        "ru": "Открытые консервы и заготовки держите в холодильнике."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never give honey to a child below {honey} year of age.",
+        "ru": "Никогда не давайте мёд ребёнку младше {honey} года."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Infant botulism"
+        }
+      ]
+    }
+  ]
+}

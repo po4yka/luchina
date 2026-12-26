@@ -1,0 +1,246 @@
+{
+  "format": 1,
+  "id": "cook-without-power",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "cooktop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "foodstock": {
+      "title": "Food",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/food",
+      "region": "US",
+      "published": "2026-03-12",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "outage": {
+      "title": "Power Outages",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/power-outages",
+      "region": "US",
+      "published": "2026-06-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cuts": {
+      "title": "Power cuts",
+      "publisher": "Scottish Fire and Rescue Service",
+      "url": "https://www.firescotland.gov.uk/at-home/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-28",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pan": {
+      "title": "Cooking Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/cooking/",
+      "region": "US",
+      "published": "2026-09-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodchart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "outage",
+      "quote": "at least 20 feet away from windows"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    }
+  },
+  "title": {
+    "en": "Cook without power",
+    "ru": "Как готовить без электричества"
+  },
+  "scope": {
+    "en": "To eat safely when the cooker does not work.",
+    "ru": "Как безопасно поесть, когда плита не работает."
+  },
+  "terms": {
+    "en": "cook food grill camping stove power cut warm meal",
+    "ru": "готовить еда мангал горелка туристическая плитка нет света разогреть консервы"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you can, eat food that needs no cooking. You can eat factory-made canned food cold.",
+        "ru": "Если можно, ешьте то, что не нужно готовить. Заводские консервы можно есть холодными."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Cooking"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take to prepare for a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a grill or a camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows. Never use it in a home, a vehicle, a garage, a shed or a tent.",
+        "ru": "Мангал и туристическую горелку зажигайте только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, гараже, сарае или палатке."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Change a gas cartridge only outdoors, away from flames and sparks.",
+        "ru": "Меняйте газовый картридж только на улице, вдали от огня и искр."
+      },
+      "support": [
+        {
+          "source": "cuts",
+          "passage": "Cooking"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay near the flame. Keep children away. Keep a lid near the pan. If the pan catches fire, use the card “Kitchen fire”.",
+        "ru": "Не отходите от огня. Не подпускайте детей. Держите рядом крышку. Если еда загорелась, действуйте по карточке «Пожар на кухне»."
+      },
+      "support": [
+        {
+          "source": "pan",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "fires",
+          "passage": "Keeping Children Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you heat food in a can, remove the label, wash and disinfect the can, and open it.",
+        "ru": "Прежде чем греть еду в банке, снимите этикетку, вымойте и обеззаразьте банку и откройте её."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Cooking"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cook meat, fish and eggs from the fridge or freezer only if they stayed at {cold} °C ({cold-f} °F) or below. Then cook them completely. If you are not sure, use the card “Food after a power cut”.",
+        "ru": "Мясо, рыбу и яйца из холодильника или морозильника готовьте, только если они оставались не теплее {cold} °C ({cold-f} °F). Готовьте их до полной готовности. Если не уверены, действуйте по карточке «Еда после отключения электричества»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If anyone gets a headache or feels dizzy or sick near a flame, go into the fresh air at once and use the card “Carbon monoxide”.",
+        "ru": "Если рядом с огнём у кого-то заболела или закружилась голова или его тошнит, сразу выйдите на свежий воздух и действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "id": "carbon-monoxide",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "carbon.monoxide.cloud.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Carbon monoxide",
+    "ru": "Угарный газ"
+  },
+  "scope": {
+    "en": "For the sound of a carbon monoxide alarm, or for headache, dizziness, nausea, weakness or confusion near a stove, a boiler, a generator or a grill.",
+    "ru": "Когда сработал датчик угарного газа или рядом с печью, котлом, генератором или мангалом появились головная боль, головокружение, тошнота, слабость или спутанность сознания."
+  },
+  "terms": {
+    "en": "carbon monoxide co alarm poisoning headache stove boiler generator fumes",
+    "ru": "угарный газ отравление датчик печь котёл генератор угорел голова болит тошнит колонка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Take everyone outside into the fresh air at once. This gas has no smell. Do not look for the source.",
+        "ru": "Сразу выведите всех на свежий воздух. Угарный газ не пахнет. Не ищите, откуда он идёт."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When you are outside, call the emergency number.",
+        "ru": "Как только вышли, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell them at once if someone finds it hard to breathe, is suddenly confused, feels weak, has pain in the chest or muscles, or lost consciousness.",
+        "ru": "Сразу скажите, если кто-то с трудом дышит, внезапно стал путаться, ослаб или терял сознание, если у него болит грудь или болят мышцы."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not go back into the building, even if the alarm stops or you feel better.",
+        "ru": "Не возвращайтесь в здание, даже если датчик замолчал или вам стало лучше."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Each person who feels ill needs medical advice as soon as possible, even if they feel better outside. Do not drive yourself to the hospital.",
+        "ru": "Каждому, кому было плохо, как можно скорее нужна консультация врача, даже если на улице стало легче. Не садитесь за руль, чтобы ехать в больницу."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go back only after a specialist has found and corrected the problem. Before that, do not use the stove, the boiler or another appliance that burns fuel.",
+        "ru": "Возвращайтесь только после того, как специалист найдёт и устранит причину. До этого не пользуйтесь печью, котлом и другими приборами, которые сжигают топливо."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    }
+  ]
+}
