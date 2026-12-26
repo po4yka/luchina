@@ -166,8 +166,7 @@ final class FamilyFlowTests: XCTestCase {
             }
             XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
             capture("before-lock-\(id)-\(action ?? "alone")")
-            XCUIDevice.shared.press(.home)
-            XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
+            app.sendToBackground()
             app.activate()
             XCTAssertTrue(app.tabBars.buttons["Family"].appears(timeout: 8))
             capture("after-lock-\(id)-\(action ?? "alone")")

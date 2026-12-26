@@ -40,6 +40,8 @@ final class PhrasebookFlowTests: XCTestCase {
     func testLockedPhrasebookHidesUrgentPhrases() {
         openPhrasebook("en-GE")
         select("Georgian")
+        // The list must also close if the language is already selected, for example the suggested one.
+        select("Georgian")
         XCTAssertTrue(text("phrases.hidden").waitForExistence(timeout: 8))
         XCTAssertTrue(text("phrases.unchecked").exists)
         XCTAssertFalse(app.buttons["phrase.ambulance"].exists || app.buttons["phrase.pharmacy"].exists)
