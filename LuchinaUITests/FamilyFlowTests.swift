@@ -15,7 +15,7 @@ final class FamilyFlowTests: XCTestCase {
     }
 
     private func find(_ element: XCUIElement) {
-        if element.waitForExistence(timeout: 4), element.isHittable { return }
+        if element.appears(timeout: 4), element.isHittable { return }
         for _ in 0 ..< 12 {
             app.swipeUp()
             if element.exists, element.isHittable { return }
@@ -38,7 +38,7 @@ final class FamilyFlowTests: XCTestCase {
         let button = app.buttons["editor.save"]
         XCTAssertTrue(button.isEnabled)
         button.tap()
-        XCTAssertTrue(button.waitForNonExistence(timeout: 8))
+        XCTAssertTrue(button.disappears(timeout: 8))
     }
 
     private func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
@@ -64,7 +64,7 @@ final class FamilyFlowTests: XCTestCase {
         addMember("Ben")
         app.swipeDown(velocity: .fast)
         let member = app.buttons["family.member"].firstMatch
-        XCTAssertTrue(member.waitForExistence(timeout: 8))
+        XCTAssertTrue(member.appears(timeout: 8))
         XCTAssertTrue(member.label.contains("Ben — Unknown"))
         tap(member)
         tap(app.buttons["status.report"])
@@ -75,13 +75,13 @@ final class FamilyFlowTests: XCTestCase {
         tap(app.buttons["Phone call"])
         save()
         tap(app.buttons["status.entry"].firstMatch)
-        XCTAssertTrue(app.staticTexts["Source, Phone call"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["Source, Phone call"].appears(timeout: 8))
         XCTAssertTrue(app.staticTexts["No acknowledgement"].exists)
         for label in ["Age", "Author", "Created", "Received", "Source"] { XCTAssertTrue(app.staticTexts[label].exists, label) }
         capture("report")
         tap(app.buttons["report.acknowledge"])
         tap(app.buttons["Person 1"])
-        XCTAssertTrue(app.staticTexts["No acknowledgement"].waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["No acknowledgement"].disappears(timeout: 8))
     }
 
     func testContactTimeConfirmationAndPaper() {
@@ -98,25 +98,25 @@ final class FamilyFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["family.next"].firstMatch.label.contains("Evening"))
         tap(app.buttons["family.agreement"])
         tap(app.buttons["agreement.confirm"])
-        XCTAssertTrue(app.buttons["agreement.confirm"].waitForNonExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["agreement.confirm"].disappears(timeout: 8))
         back()
         tap(app.buttons["family.paper"])
         capture("paper-options")
         tap(app.buttons["paper.preview"])
-        XCTAssertTrue(app.buttons["paper.print"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["paper.print"].appears(timeout: 8))
         XCTAssertTrue(app.buttons["paper.print"].isHittable && app.buttons["paper.share"].isHittable)
         capture("paper-preview")
         back()
         tap(app.buttons["paper.format"])
         tap(app.buttons["Wallet card"])
         tap(app.buttons["paper.preview"])
-        XCTAssertTrue(app.buttons["paper.print"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["paper.print"].appears(timeout: 8))
         capture("wallet-preview")
         back()
         back()
         tap(app.buttons["Lock"].firstMatch)
         tap(app.tabBars.buttons["Family"])
-        XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["family.paper"].exists)
     }
 
@@ -132,18 +132,18 @@ final class FamilyFlowTests: XCTestCase {
                 tap(app.buttons["family.paper"])
                 tap(app.buttons["paper.preview"])
             }
-            XCTAssertTrue(screen.waitForExistence(timeout: 8))
+            XCTAssertTrue(screen.appears(timeout: 8))
             app.buttons.matching(identifier: "public.urgent").allElementsBoundByIndex.first(where: \.isHittable)?.tap()
             tap(app.buttons["guide.cpr-adult"].firstMatch)
             let rhythm = app.buttons["guide.rhythm"]
-            for _ in 0 ..< 8 where !rhythm.waitForExistence(timeout: 1) { app.buttons["guide.next"].tap() }
+            for _ in 0 ..< 8 where !rhythm.appears(timeout: 1) { app.buttons["guide.next"].tap() }
             tap(rhythm)
-            XCTAssertTrue(app.buttons["Stop the rhythm"].waitForExistence(timeout: 4))
+            XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             capture("rhythm-over-\(start)")
             app.navigationBars.buttons.firstMatch.tap()
-            XCTAssertTrue(screen.waitForNonExistence(timeout: 8))
+            XCTAssertTrue(screen.disappears(timeout: 8))
             tap(app.tabBars.buttons["Family"])
-            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
             capture("after-rhythm-\(start)")
         }
     }
@@ -159,21 +159,21 @@ final class FamilyFlowTests: XCTestCase {
             tap(app.buttons["paper.preview"])
             tap(app.buttons[id])
             if let action {
-                XCTAssertTrue(share.waitForExistence(timeout: 15), app.debugDescription)
+                XCTAssertTrue(share.appears(timeout: 15), app.debugDescription)
                 let row = app.cells[action].firstMatch
-                if !row.waitForExistence(timeout: 5) || !row.isHittable { share.swipeUp() }
+                if !row.appears(timeout: 5) || !row.isHittable { share.swipeUp() }
                 row.tap()
             }
-            XCTAssertTrue(panel.waitForExistence(timeout: 15), app.debugDescription)
+            XCTAssertTrue(panel.appears(timeout: 15), app.debugDescription)
             capture("before-lock-\(id)-\(action ?? "alone")")
             XCUIDevice.shared.press(.home)
             XCTAssertTrue(app.wait(for: .runningBackground, timeout: 10) || app.state == .runningBackgroundSuspended)
             app.activate()
-            XCTAssertTrue(app.tabBars.buttons["Family"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.tabBars.buttons["Family"].appears(timeout: 8))
             capture("after-lock-\(id)-\(action ?? "alone")")
             XCTAssertFalse(panel.exists || share.exists)
             tap(app.tabBars.buttons["Family"])
-            XCTAssertTrue(app.buttons["private.unlock"].waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         }
     }
 
@@ -183,13 +183,13 @@ final class FamilyFlowTests: XCTestCase {
             capture("\(locale)-family-top")
             for id in ["family.windows", "family.members", "family.contacts", "family.agreement", "family.paper"] {
                 tap(app.buttons[id])
-                XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 8))
+                XCTAssertTrue(app.navigationBars.firstMatch.appears(timeout: 8))
                 capture("\(locale)-\(id)")
                 back()
             }
             tap(app.buttons["family.members"])
             tap(app.buttons["member.row"].firstMatch)
-            XCTAssertTrue(app.buttons["public.urgent"].firstMatch.waitForExistence(timeout: 8))
+            XCTAssertTrue(app.buttons["public.urgent"].firstMatch.appears(timeout: 8))
             capture("\(locale)-member")
             app.buttons["editor.cancel"].tap()
             app.terminate()
