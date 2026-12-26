@@ -2,6 +2,7 @@ import CryptoKit
 import Foundation
 @testable import Luchina
 import Testing
+import UIKit
 
 private func bytes(_ count: Int, _ seed: UInt8 = 1) -> Data {
     Data((0 ..< count).map { UInt8(truncatingIfNeeded: $0 &* 31 &+ $0 >> 8) &+ seed })
@@ -16,6 +17,7 @@ private let part = "tiles/a.bin"
     let server: PackageServer
     let folder: PackageFolder
     private(set) var store: PackageStore
+    private var sent = 0
 
     init(space: Int64? = nil, background: Bool = false) throws {
         settings = try #require(UserDefaults(suiteName: root.lastPathComponent))
@@ -61,6 +63,15 @@ private let part = "tiles/a.bin"
             let inTime = ContinuousClock.now < end
             try #require(inTime, "\(store.transfers)", sourceLocation: location)
             try await Task.sleep(for: .milliseconds(20))
+        }
+    }
+
+    /// iOS reports the progress of a background session rarely, so the server must continue to send until the report.
+    func feed(_ paths: [String], until total: Int64, location: SourceLocation = #_sourceLocation) async throws {
+        try await wait(location: location) {
+            sent += 10_000
+            paths.forEach { server.hold($0, sent) }
+            return store.transfers["map.test"]?.total ?? 0 > total
         }
     }
 
@@ -490,6 +501,29 @@ private let part = "tiles/a.bin"
                      withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
     }
 
+    @Test func `a start before the first unlock never opens the setup`() {
+        let saved = AppLocale(language: .english, region: "GE")
+        #expect(StartScreen(identifier: "", isReadable: false) == .waiting)
+        #expect(StartScreen(identifier: "", isReadable: true) == .setup)
+        for isReadable in [false, true] { #expect(StartScreen(identifier: saved.identifier, isReadable: isReadable) == .main(saved)) }
+    }
+
+    @Test(arguments: [UIApplication.protectedDataDidBecomeAvailableNotification, UIApplication.didBecomeActiveNotification], ["", "saved"])
+    func `the wait for the first unlock always ends`(event: Notification.Name, value: String) throws {
+        let name = UUID().uuidString
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let center = NotificationCenter()
+        let saved = SavedSelection(isReadable: false, center: center, settings: settings)
+        let app = AppLocale(language: .english, region: "GE")
+        if !value.isEmpty { settings.set(app.identifier, forKey: "appLocale") }
+        #expect(StartScreen(identifier: saved.identifier, isReadable: saved.isReadable) == .waiting)
+        center.post(name: event, object: nil)
+        #expect(StartScreen(identifier: saved.identifier, isReadable: saved.isReadable) == (value.isEmpty ? .setup : .main(app)))
+        // A normal start does not wait.
+        #expect(SavedSelection(isReadable: true, center: center, settings: settings).isReadable)
+    }
+
     @Test func `a removed package does not return in an older version`() async throws {
         let test = try Fixture()
         try await test.install(TestPackage(version: 2, files: [part: bytes(100)]))
@@ -564,12 +598,11 @@ private let part = "tiles/a.bin"
         let path = "/map.test/1/\(part)"
         let data = bytes(6_000_000)
         test.server.publish(TestPackage(files: [part: data]))
-        test.server.hold(path, 2_000_000)
+        test.server.hold(path, 1)
         await test.store.checkForPackages()
         test.store.start("map.test")
-        // Progress events can stop before the held byte.
-        for (cellular, before, limit) in [(true, 1_000_000, 4_000_000), (false, 2_400_000, 5_000_000)] as [(Bool, Int64, Int)] {
-            try await test.wait { test.store.transfers["map.test"]?.total ?? 0 > before }
+        for (cellular, received) in [(true, 1_000_000), (false, 2_000_000)] as [(Bool, Int64)] {
+            try await test.feed([path], until: received)
             test.store.setCellular(cellular)
             // The last call for this package ends after the move.
             await test.store.start("map.test").value
@@ -579,26 +612,27 @@ private let part = "tiles/a.bin"
             for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) where cellular {
                 #expect(request.allowsCellularAccess && request.allowsExpensiveNetworkAccess && request.allowsConstrainedNetworkAccess)
             }
-            test.server.hold(path, limit)
         }
         test.server.hold(path, nil)
         try await test.wait { !test.store.installed.isEmpty }
         #expect(try test.content() == data)
-        #expect(test.server.requests.last?.range ?? 0 > 0, "\(test.server.requests)")
+        // Each new request asks only for the rest of the file, so no received part loads again.
+        let starts = test.server.requests.filter { $0.path == path }.map { $0.range ?? 0 }
+        #expect(starts.first == 0 && starts.count >= 3 && starts.dropFirst().allSatisfy { $0 > 0 } && starts == starts.sorted(), "\(starts)")
+        #expect(starts.last ?? 0 >= 1_000_000, "\(starts)")
     }
 
     @Test(arguments: [false, true, false, true, false, true]) func `cancel and remove stop a background download`(remove: Bool) async throws {
         let test = try Fixture(background: true)
         try await test.install(TestPackage(files: [part: bytes(100)]))
         test.server.publish(TestPackage(version: 2, files: [part: bytes(3_000_000), "b.bin": bytes(3_000_000)]))
-        test.server.hold("/map.test/2/\(part)", 1_500_000)
-        test.server.hold("/map.test/2/b.bin", 1_500_000)
+        let paths = ["/map.test/2/\(part)", "/map.test/2/b.bin"]
+        paths.forEach { test.server.hold($0, 1) }
         await test.store.checkForPackages()
         test.store.start("map.test")
-        try await test.wait { test.store.transfers["map.test"]?.total ?? 0 > 1_000_000 }
+        try await test.feed(paths, until: 1_000_000)
         await (remove ? test.store.remove("map.test") : test.store.cancel("map.test")).value
-        test.server.hold("/map.test/2/\(part)", nil)
-        test.server.hold("/map.test/2/b.bin", nil)
+        paths.forEach { test.server.hold($0, nil) }
         #expect(await test.store.tasks().isEmpty)
         #expect(test.store.transfers.isEmpty && test.store.installed["map.test"]?.manifest.version == (remove ? nil : 1))
         #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.appending(path: "Staging").path) == [])
