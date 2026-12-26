@@ -155,7 +155,7 @@ struct LocationField: View {
         }
     }
 
-    private static func read() async -> GeoPoint? {
+    static func read() async -> GeoPoint? {
         let permission = CLServiceSession(authorization: .whenInUse)
         defer { permission.invalidate() }
         return await withTaskGroup(of: GeoPoint?.self) { group in
