@@ -216,7 +216,7 @@ The app never replaces a part of the plan before the user saves the selection. A
 
 ### Removal
 
-Removing a trusted iPhone ends the exchange in both directions on this iPhone. It refuses new events, receipts, codes and connections from the removed device, marks unsent events as failed and deletes open plan offers. Removing a member, or taking a plan without that member, also removes their iPhones. The removed iPhone keeps the copies that it already received. The removal is local. Each family member must remove the device, because schema 1 has no event that removes a device for others. A new invitation can add the same iPhone again.
+Removing a trusted iPhone ends the exchange in both directions on this iPhone. It refuses new events, receipts, codes and connections from the removed device, marks unsent events as failed and deletes open plan offers. Removing a member, or taking a plan without that member, also removes their iPhones. The removed iPhone keeps the copies that it already received. The removal is local. Each family member must remove the device, because schema 1 has no event that removes a device for others. A new invitation can add the same iPhone again. If another person starts to use an iPhone, that iPhone removes all its trusted iPhones, because the others would read the new status as a status of the earlier user.
 
 ### Transports
 
@@ -237,7 +237,7 @@ Each transport moves the same signed bytes. Trust and content do not depend on i
 | Packet | 256 KiB |
 | Waiting events, received messages and received reports for one iPhone | 2000 each |
 
-The complete plan must also fit in the 16 MiB snapshot. If an event does not fit, the saved plan stays as it was and the sender gets no receipt. Data from another iPhone cannot use the last 2 MiB, so the user can always save their own changes. An iPhone without a selected user refuses all events. The limit of 2000 has no automatic cleanup in schema 1.
+The complete plan must also fit in the 16 MiB snapshot. If an event does not fit, the saved plan stays as it was and the sender gets no receipt. Data from another iPhone cannot use the last 2 MiB, so the user can always save their own changes. An iPhone without a selected user refuses all events. The limit of 2000 has no automatic cleanup in schema 1. The messages of a removed iPhone stay and use space.
 
 A backup contains the reports but no keys, trusted iPhones, messages or queues, because two iPhones must never use one identity.
 

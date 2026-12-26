@@ -1,6 +1,6 @@
 # Dependencies and project license
 
-This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. No library from this page was in the app on that date. Version 0.6 adds snow and ur. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size.
+This page selects libraries for the [roadmap](ROADMAP.md). The versions and licenses were checked on 25 December 2026. The owner approved the selected libraries on 26 December 2026. No library from this page was in the app on that date. Version 0.6 adds snow and ur. Add each other library with the first feature that uses it. Pin its version, add its license text to the app and measure the change in app size. Version 0.6 with these two libraries and the family exchange adds 3.3 MB to the unsigned Release app for iPhone, from 14.6 MB to 17.9 MB. The compressed app grows by 0.9 MB, from 7.8 MB to 8.6 MB.
 
 After a change of the Rust libraries, run `./scripts/collect-licenses.py`. It writes the license texts of all linked libraries to `Luchina/Resources/Licenses.txt`. The app shows them in Settings.
 
@@ -77,4 +77,4 @@ The project uses GPL-3.0-or-later with an [additional permission for App Store d
 
 A separate test project compiled Tantivy, snow, ur, zim and Astronomy Engine for iPhone and the ARM64 simulator. On a Mac, it found a Russian sentence by other word forms, completed an encrypted exchange and restored 3,000 bytes after the loss of every second QR frame.
 
-These checks do not cover a physical iPhone, app size, memory use, a build with all libraries together or Kiwix search in Russian and Georgian. Do each check before the related feature is accepted.
+These checks do not cover a physical iPhone, the app size with the other libraries, memory use, a build with all libraries together or Kiwix search in Russian and Georgian. Do each check before the related feature is accepted.

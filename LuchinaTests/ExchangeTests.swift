@@ -243,6 +243,32 @@ private extension Household {
         #expect(ben == saved)
     }
 
+    @Test func `the trust ends when another person starts to use this iPhone`() throws {
+        let (ann, _) = try family()
+        var changed = ann
+        changed.setOwner(ann.members[1].id)
+        changed.removePeers(after: ann)
+        #expect(changed.link.active.isEmpty)
+        var empty = ann
+        empty.devices[0].owner = nil
+        empty.removePeers(after: ann)
+        #expect(empty.link.active.isEmpty)
+        // The same person with another ID keeps the trust.
+        var renamed = ann
+        renamed.replaceMember(ann.me!, with: UUID())
+        renamed.removePeers(after: ann)
+        #expect(renamed.me != ann.me && renamed.link.active.count == 1)
+    }
+
+    @Test func `a receipt from codes counts without the events`() throws {
+        var (ann, ben) = try family()
+        try ann.sendMessage("One", to: ann.peer)
+        try ben.receive(from: ann)
+        try ben.sendMessage("Two", to: ben.peer)
+        _ = try ann.openBundle(ben.bundle(for: ben.peer), receiptOnly: true)
+        #expect(ann.link.outgoing.map(\.state) == [.received] && ann.link.messages.count == 1)
+    }
+
     @Test func `another person cannot take my member record`() throws {
         var (ann, ben) = try family()
         let card = ann.link.peers[0]
@@ -349,7 +375,7 @@ private extension Household {
         #expect(ben.members.map(\.sharesLocation) == [false, true] && ben.inventory.target != 9)
         #expect(ann.link.outgoing.last?.state == .received)
         // A saved offer cannot be used again.
-        #expect(throws: ExchangeError.damaged) { try ben.resolve(offer, taking: Set(PlanPart.allCases)) }
+        #expect(throws: ExchangeError.planReplaced) { try ben.resolve(offer, taking: Set(PlanPart.allCases)) }
         // The user of the other iPhone can need the same plan again.
         try ann.sendPlan(to: ann.peer)
         #expect(ann.link.outgoing.last?.state == .saved)

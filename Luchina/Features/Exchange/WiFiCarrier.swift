@@ -24,6 +24,7 @@ import Network
         tcp.keepaliveIdle = 5
         tcp.keepaliveInterval = 3
         tcp.keepaliveCount = 3
+        tcp.connectionDropTime = 15
         let value = NWParameters(tls: nil, tcp: tcp)
         value.includePeerToPeer = true
         value.prohibitedInterfaceTypes = [.cellular]

@@ -14,6 +14,7 @@ extension ExchangeError {
         case .tooMuch: app.text("The text is too long or too many items wait for this iPhone.", table: "Exchange")
         case .notSaved: app.text("Changes were not saved. Check available storage and try again.")
         case .ownerMissing: app.text("First select in Family who uses this iPhone.", table: "Exchange")
+        case .planReplaced: app.text("A newer plan replaced this one. Open the new one.", table: "Exchange")
         case .planWithoutMe: app.text("You are not in the other plan. Ask for a new invitation.", table: "Exchange")
         }
     }

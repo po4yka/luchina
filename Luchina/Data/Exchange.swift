@@ -9,6 +9,8 @@ enum ExchangeError: Error {
     /// A known device shows other keys. Remove it and trust it again.
     case changedKeys
     case tooMuch, notSaved, ownerMissing, planWithoutMe
+    /// A newer plan arrived while the user compared this one.
+    case planReplaced
 }
 
 extension UUID {
@@ -412,7 +414,7 @@ extension Household {
     static func isBundle(_ data: Data) -> Bool { data.starts(with: bundleMagic) }
 
     /// Stores each valid event. An event from a later version of the app stays without a receipt. The result is the sender.
-    mutating func openBundle(_ data: Data, at date: Date = .now) throws -> UUID {
+    mutating func openBundle(_ data: Data, receiptOnly: Bool = false, at date: Date = .now) throws -> UUID {
         guard let exchange, data.count > 36, Self.isBundle(data) else { throw ExchangeError.damaged }
         let body = data.dropFirst(4)
         guard var recipient = try? HPKE.Recipient(privateKey: exchange.keys.sealingKey(), ciphersuite: .Curve25519_SHA256_ChachaPoly,
@@ -424,7 +426,7 @@ extension Household {
               let sender = UUID(data: receipt.sender), buffer.isEmpty else { throw ExchangeError.damaged }
         var next = self
         _ = try next.ingest(first, from: sender, at: date)
-        for packet in packets.dropFirst() { _ = try? next.ingest(packet, from: sender, at: date) }
+        for packet in packets.dropFirst() where !receiptOnly { _ = try? next.ingest(packet, from: sender, at: date) }
         self = next
         return sender
     }
@@ -441,7 +443,12 @@ extension Household {
     }
 
     /// The iPhones of a person who left the plan are no longer trusted.
+    /// The trust also ends if another person starts to use this iPhone. The others would read their status as mine.
     mutating func removePeers(after old: Household, at date: Date = .now) {
+        // A person who only gets another member ID stays the same person. The old ID is then not in the plan.
+        if let owner = old.me, me != owner, me == nil || members.contains(where: { $0.id == owner }) {
+            for peer in exchange?.active ?? [] { removePeer(peer.id, at: date) }
+        }
         let left = Set(old.members.map(\.id)).subtracting(members.map(\.id))
         for peer in exchange?.active ?? [] where left.contains(peer.member) { removePeer(peer.id, at: date) }
     }

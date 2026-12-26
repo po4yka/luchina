@@ -137,7 +137,7 @@ extension Household {
 
     /// Takes the selected parts. The plan that remains replaces both earlier plans.
     mutating func resolve(_ offer: PlanOffer, taking parts: Set<PlanPart>, at date: Date = .now) throws {
-        guard openOffers.contains(offer) else { throw ExchangeError.damaged }
+        guard openOffers.contains(offer) else { throw ExchangeError.planReplaced }
         let other = offer.agreement
         let mine = Agreement(self)
         let relation = relation(to: other)
@@ -185,10 +185,11 @@ extension Household {
     }
 
     /// The same person can have another ID in the plan of the person who sent the invitation.
-    private mutating func replaceMember(_ old: UUID, with new: UUID) {
+    mutating func replaceMember(_ old: UUID, with new: UUID) {
         for index in history.indices { history[index].replaceMember(old, with: new) }
         inventory.individual = inventory.individual.mapValues { use in
             var use = use
+            if use.rates.contains(where: { $0.id == old }) { use.rates.removeAll { $0.id == new } }
             use.rates = use.rates.map { $0.id == old ? ConsumerRate(id: new, value: $0.value) : $0 }
             return use
         }

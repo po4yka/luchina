@@ -234,6 +234,7 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
     private let queue = SendQueue()
     private var waiting: CheckedContinuation<Void, any Error>?
     private var closed = false
+    private var ended = false
     var packets: AsyncStream<Data> { stream.packets }
 
     init(write: @escaping (Data) -> Bool?, size: @escaping () -> Int) {
@@ -247,6 +248,7 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
     }
 
     func ready() {
+        if closed { end() }
         waiting?.resume()
         waiting = nil
     }
@@ -269,7 +271,12 @@ extension BluetoothCarrier: @MainActor CBPeripheralManagerDelegate {
         waiting?.resume(throwing: LinkError.closed)
         waiting = nil
         stream.finish()
-        // This side cannot end the connection. A packet without content is not valid, so the other side closes.
-        _ = write(Data(count: 4))
+        end()
+    }
+
+    /// This side cannot end the connection. A packet without content is not valid, so the other side closes.
+    private func end() {
+        guard !ended else { return }
+        ended = write(Data(count: 4)) != false
     }
 }

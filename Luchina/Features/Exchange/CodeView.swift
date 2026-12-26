@@ -290,7 +290,7 @@ struct ScanView: View {
             return .invited(value)
         }
         if let value = try InvitationAnswer.read(data, for: invitation) { return .answered(value) }
-        let peer = try session.exchange(incoming: true) { try $0.openBundle(data) }
+        let peer = try session.openBundle(data)
         guard let receipt = try session.household?.bundle(for: peer) else { throw ExchangeError.notSaved }
         return .stored(peer, receipt)
     }

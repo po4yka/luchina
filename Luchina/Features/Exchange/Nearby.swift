@@ -1,10 +1,10 @@
 import SwiftUI
 
 extension Session {
-    /// Stores one packet from a trusted iPhone. Damaged data never reaches the saved plan.
     /// Other iPhones cannot use the last part of the space for the plan.
     private static let reserve = 2 * 1024 * 1024
 
+    /// Stores one packet from a trusted iPhone. Damaged data never reaches the saved plan.
     func ingest(_ packet: Data, from peer: UUID) throws -> Bool {
         guard var plan = household else { throw ExchangeError.notSaved }
         let old = plan
@@ -19,6 +19,16 @@ extension Session {
         let result = try edit(&plan)
         guard update(reserve: incoming ? Self.reserve : 0, { $0 = plan }) else { throw ExchangeError.notSaved }
         return result
+    }
+
+    /// If the events do not fit, the receipt still shows which of my events arrived.
+    func openBundle(_ data: Data) throws -> UUID {
+        do {
+            return try exchange(incoming: true) { try $0.openBundle(data) }
+        } catch ExchangeError.notSaved {
+            _ = try exchange { try $0.openBundle(data, receiptOnly: true) }
+            throw ExchangeError.notSaved
+        }
     }
 }
 
