@@ -895,7 +895,7 @@ extension XCUIApplication {
     func reach(_ element: XCUIElement) -> Bool {
         _ = element.appears(timeout: 4)
         for swipes in 0 ... 12 {
-            if swipes > 0 { swipeUp() }
+            if swipes > 0 { scrollDown() }
             // The list still moves after XCTest reports that the app is idle.
             let end = Date(timeIntervalSinceNow: 5)
             var frame = CGRect.null
@@ -903,6 +903,15 @@ extension XCUIApplication {
             if element.exists, element.isHittable, !isCovered(element) { return true }
         }
         return false
+    }
+
+    /// On a small iPhone, a swipe starts on the keyboard and the list does not move. Then drag above the keyboard.
+    private func scrollDown() {
+        let keyboard = keyboards.firstMatch
+        guard keyboard.exists else { return swipeUp() }
+        let top = coordinate(withNormalizedOffset: .zero), height = keyboard.frame.minY
+        top.withOffset(CGVector(dx: frame.midX, dy: height * 0.8))
+            .press(forDuration: 0.05, thenDragTo: top.withOffset(CGVector(dx: frame.midX, dy: height * 0.3)))
     }
 
     /// XCTest reports a row behind the floating tab bar or the keyboard as hittable, but the bar or the keyboard gets the tap.
