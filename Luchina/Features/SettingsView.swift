@@ -103,6 +103,7 @@ struct SettingsView: View {
                     }
                 } else {
                     Section {
+                        NavigationLink(draft.text("Tour", table: "Experience")) { SettingsTour() }.accessibilityIdentifier("settings.tour")
                         NavigationLink(draft.text("Licenses of libraries")) { LicensesView().navigationTitle(draft.text("Licenses of libraries")) }
                     }
                 }
@@ -129,6 +130,12 @@ struct SettingsView: View {
         .environment(\.locale, draft.currentLocale)
         .environment(\.appLocale, draft)
     }
+}
+
+/// The tour from Settings. It returns to Settings.
+private struct SettingsTour: View {
+    @Environment(\.dismiss) private var dismiss
+    var body: some View { TourView(close: { _ in dismiss() }, offersSetup: false) }
 }
 
 private struct RegionPicker: View {

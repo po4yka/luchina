@@ -1,0 +1,86 @@
+# Preparedness experience
+
+This document describes the modes, the shortcuts, the tour, the optional setup, the readiness check and the simple view. The code is in `Luchina/Features/Experience/` and `Luchina/Features/NowView.swift`.
+
+## Modes
+
+The user selects one of five modes on Now. The app never changes the mode. The mode stays after a restart, because a reset would be a change that the user did not make. The [specification](SPECIFICATION.md#modes-and-interaction) has the table of the priorities, and `Mode.priorities` contains the same table.
+
+| Mode | Lines with a locked plan | Lines that need the plan |
+| --- | --- | --- |
+| Normal | Readiness check, package updates | Review of supplies, medicines and documents, plans to check |
+| Preparation | Battery, offline packages | Next contact time, cash, plan confirmation |
+| No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
+| Power outage | Battery, guides | Water, food, medicine storage |
+| Evacuation | Guides | Meeting point, expected people, route, documents, things to take |
+
+- With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.
+- The line for package updates shows only if the build can download packages.
+- The app shows a guide only if the guide library has it. A guide without a complete review stays hidden, so a mode can have no guide lines.
+- The route needs a meeting point with coordinates and a saved map with data for routes.
+- The battery line shows the level and the state of the charge. It does not show if iOS does not give the level.
+
+## Suggestions
+
+- Each mode has one suggested action. "Not now" hides it until the user selects a mode again or starts the app again.
+- The app suggests "No internet" only if the user started a network check and neither site responded. An inconclusive check gives no suggestion. "Not now" hides the suggestion for this check. Power outage and Evacuation get no such suggestion.
+- "Not now" for "Get ready" hides the invitation on Now. The readiness check keeps the link.
+
+## Quick access
+
+Now has buttons for light, compass, water, hospital and phrases. Each button also works with a locked plan.
+
+| Button | Condition |
+| --- | --- |
+| Light | The iPhone has a flash |
+| Compass | The iPhone has a heading sensor |
+| Phrases | The phrasebook has an available language |
+| Water, Hospital | An installed map has a list of places. If the map is open, its list must contain a place of this kind |
+
+A button for places opens the map that the user selected last. The list shows the distance from the center of the map, a selected point or a position that the user requested. The app does not start location services from Now.
+
+## Tour
+
+The tour starts after the first setup. Each step has Skip and Urgent. The last step has a button for the optional setup. The tour is also in Settings. An update of the app does not start the tour. The step for maps shows only if the build can download packages or a map is installed.
+
+## Optional setup
+
+"Get ready" has six steps in any order: household members, a contact in another region, the first meeting point, the package size, a second iPhone and an offline rehearsal. With a locked plan, the steps of the plan show "Locked" and not "Not done".
+
+The package size is a budget from the [storage targets](SPECIFICATION.md#content-and-storage-targets). It changes only the storage line of the readiness check. It downloads nothing.
+
+The rehearsal is a list of steps. The user can finish it only if all steps are marked and iOS reports no connection. The app cannot check that the user did a step. The rehearsal starts no network request.
+
+## Readiness check
+
+Each line shows its evidence or "Unknown". The check reads only the iPhone and does not prove that the household is ready.
+
+| Line | Evidence | Needs attention |
+| --- | --- | --- |
+| Supplies | Categories with an estimate and items for review | A missing category or an item for review |
+| Voice for guides | An installed voice for the guide language | No voice |
+| Voices for phrases | Languages with an installed voice | Never, because iOS has no voice for some languages |
+| Saved maps | Name and publication date | No map, if the build can download packages |
+| Free storage | The value from iOS | Less than the remaining budget and a reserve of 200 MB |
+| Backup | The time when this iPhone saved the last file | Older than the review interval, or the agreed plan changed later |
+| Exchange | The last contact with a trusted iPhone | No contact, or older than the review interval |
+| Offline rehearsal | The time of the last rehearsal | Never |
+| Not available now | Tools, SMS, downloads and guides without a complete review | Never |
+
+The review interval is the one that the user selected for the supplies. With a locked plan it is 30 days. A date in the future shows as unknown, because the clock was wrong.
+
+The app records the date of a backup when iOS confirms the export. It does not know if the file still exists. A backup from a version before 0.11 shows as unknown.
+
+## Simple view
+
+The simple view shows the mode, the two status buttons, a call to a trusted person, the meeting point and the urgent guides in large rows. The user turns it on and off on Now.
+
+A status is a local record. The user selects the recipient and confirms each message. A call uses a `tel:` link, and iOS asks before it starts the call. The app calls nobody without the user.
+
+## Data
+
+The mode, the tour, the simple view, the package size, the rehearsal and the date of the last backup are in `UserDefaults`. They contain no part of the plan. The plan format has no change.
+
+## Open checks
+
+Check the battery states, the voices, the free storage, the light, the compass and the question before a call on a physical iPhone. The simulator does not have these functions or simulates them.

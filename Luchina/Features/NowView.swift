@@ -1,6 +1,7 @@
+import Combine
 import SwiftUI
 
-enum Mode: Hashable, CaseIterable {
+enum Mode: String, Hashable, CaseIterable {
     case normal, preparing, offline, blackout, evacuating
 
     func title(_ app: AppLocale) -> String {
@@ -82,20 +83,35 @@ struct NowView: View {
     @Environment(NetworkCheck.self) private var network
     @Binding var tab: SectionTab
     @Binding var mode: Mode
+    @Bindable var now: NowState
+    let map: MapModel
+    @AppStorage(PublicSettings.simpleView, store: PublicSettings.store) private var simple = false
+    @AppStorage(PublicSettings.preparationHidden, store: PublicSettings.store) private var preparationHidden = false
     @State private var status: StatusKind?
     @State private var saved: UUID?
     @State private var sending: CheckIn?
-    @State private var battery = UIDevice.current.batteryLevel
+    @State private var battery = BatteryState.current
 
     var body: some View {
         // A timeline inside the list is one row for all its content, so it must be around the list.
         TimelineView(.everyMinute) { tick in list(at: tick.date) }
         .onAppear {
             UIDevice.current.isBatteryMonitoringEnabled = true
-            battery = UIDevice.current.batteryLevel
+            battery = .current
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
-            battery = UIDevice.current.batteryLevel
+        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)
+            .merge(with: NotificationCenter.default.publisher(for: UIDevice.batteryStateDidChangeNotification)).receive(on: RunLoop.main)) { _ in battery = .current }
+        .onChange(of: mode) { now.declinedAction = nil }
+        .navigationDestination(item: $now.destination) { place in
+            switch place {
+            case let .shortcut(item):
+                ShortcutScreen(shortcut: item, map: map) {
+                    now.destination = nil
+                    tab = .map
+                }
+            case .readiness: ReadinessView()
+            case .preparation: PreparationView()
+            }
         }
         .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
         .sheet(item: $status, onDismiss: {
@@ -112,6 +128,7 @@ struct NowView: View {
             Section {
                 modePicker
             }
+            suggestion
 
             Section {
                 statusButton(.safe)
@@ -134,60 +151,76 @@ struct NowView: View {
                 Text(session.error.map(app.text) ?? app.text("A status stays on this iPhone until you send it to a trusted iPhone or by SMS.", table: "Exchange"))
             }
 
-            MedicalCardLink()
-            if mode == .blackout, let plan = session.household, plan.medicines.contains(where: \.hasStock) {
-                Section {
-                    NavigationLink { MedicineCabinet(outage: true) } label: {
-                        Label(app.text("Check medicine storage"), systemImage: "pills")
-                    }.accessibilityIdentifier("cabinet.outage")
+            if simple {
+                SimpleSections(simple: $simple)
+            } else {
+                fullSections(at: date)
+            }
+        }
+    }
+
+    @ViewBuilder private func fullSections(at date: Date) -> some View {
+        MedicalCardLink()
+        ShortcutSection(map: map) { now.destination = .shortcut($0) }
+        ModeSection(tab: $tab, mode: mode, map: map, battery: battery, date: date)
+        if mode == .normal { invitation }
+        if let plan = session.household, mode == .normal {
+            let report = plan.report(at: date)
+            let medicines = plan.medicines.filter { !$0.warnings(at: date, app: app).isEmpty }
+            // Each link needs its own row. A touch on a row opens all links in it.
+            Section {
+                SupplySummary(report: report, target: plan.inventory.target)
+                if !medicines.isEmpty {
+                    NavigationLink { MedicineCabinet() } label: {
+                        Label(app.text("Medicine cabinet") + " · " + String(medicines.count), systemImage: "exclamationmark.triangle")
+                    }.accessibilityIdentifier("now.medicines")
+                }
+                if !plan.inventory.shopping(report).isEmpty {
+                    NavigationLink(app.text("Shopping list")) { ShoppingView() }.accessibilityIdentifier("now.shopping")
                 }
             }
-            if let plan = session.household, mode == .normal {
-                let report = plan.report(at: date)
-                let review = plan.reviewCategories(at: date).count + plan.inventory.batches.filter {
-                    $0.attention(at: date, interval: plan.inventory.reviewDays, app: app) != nil
-                }.count
-                let medicines = plan.medicines.filter { !$0.warnings(at: date, app: app).isEmpty }
-                // Each link needs its own row. A touch on a row opens all links in it.
-                Section {
-                    VStack(alignment: .leading, spacing: 10) {
-                        SupplySummary(report: report, target: plan.inventory.target)
-                        if review > 0 {
-                            Label(app.text("Needs attention") + " · " + String(review), systemImage: "exclamationmark.triangle")
-                        }
-                    }
-                    if !medicines.isEmpty {
-                        NavigationLink { MedicineCabinet() } label: {
-                            Label(app.text("Medicine cabinet") + " · " + String(medicines.count), systemImage: "exclamationmark.triangle")
-                        }.accessibilityIdentifier("now.medicines")
-                    }
-                    if !plan.inventory.shopping(report).isEmpty {
-                        NavigationLink(app.text("Shopping list")) { ShoppingView() }.accessibilityIdentifier("now.shopping")
-                    }
-                }
+        }
+        Section(app.text("Overview")) {
+            NavigationLink {
+                NetworkView()
+            } label: {
+                DetailLabel(title: app.text("Communication"), detail: network.detail(app), symbol: "antenna.radiowaves.left.and.right", color: .indigo)
             }
-            Section(app.text("Overview")) {
-                NavigationLink {
-                    NetworkView()
-                } label: {
-                    DetailLabel(title: app.text("Communication"), detail: networkDetail, symbol: "antenna.radiowaves.left.and.right", color: .indigo)
-                }
-                NavigationLink { ToolsView() } label: {
-                    DetailLabel(title: app.text("Tools", table: "Tools"),
-                                detail: app.text("Work offline and without the family plan", table: "Tools"),
-                                symbol: "wrench.and.screwdriver.fill", color: .teal)
-                }.accessibilityIdentifier("now.tools")
-                TimelineView(.everyMinute) { time in
-                    overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
-                }
-                overviewButton(.family, detail: familySummary, color: .purple)
-                if battery >= 0 {
-                    LabeledContent {
-                        Text(battery, format: .percent.precision(.fractionLength(0))).monospacedDigit()
-                    } label: {
-                        Label(app.text("iPhone battery"), systemImage: batteryIcon)
-                    }
-                }
+            TimelineView(.everyMinute) { time in
+                overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
+            }
+            overviewButton(.family, detail: familySummary, color: .purple)
+            if !mode.priorities.contains(.battery), let text = battery.text(app) {
+                DetailLabel(title: app.text("iPhone battery"), detail: text, symbol: battery.symbol, color: battery.isLow ? .red : .green)
+            }
+            Button(app.text("Simple view", table: "Experience"), systemImage: "rectangle.compress.vertical") { simple = true }
+                .accessibilityIdentifier("now.simple")
+        }
+    }
+
+    /// The optional setup. After "Not now" it stays available in the readiness check.
+    @ViewBuilder private var invitation: some View {
+        let level = PublicSettings.store.string(forKey: PublicSettings.storageLevel).flatMap(StorageLevel.init)
+        let rehearsal = PublicSettings.date(PublicSettings.rehearsalDate)
+        if !preparationHidden, PreparationStep.allCases.contains(where: { $0.isDone(plan: session.household, level: level, rehearsal: rehearsal) != true }) {
+            Section {
+                NavigationLink { PreparationView() } label: {
+                    DetailLabel(title: app.text("Get ready", table: "Experience"),
+                                detail: app.text("Household, contacts, meeting point, package size, second iPhone and rehearsal", table: "Experience"), symbol: "figure.2.and.child.holdinghands")
+                }.accessibilityIdentifier("now.prepare")
+                Button(app.text("Not now", table: "Experience")) { preparationHidden = true }.accessibilityIdentifier("prepare.decline")
+            }
+        }
+    }
+
+    /// Only the user changes the mode. The check gives the evidence.
+    @ViewBuilder private var suggestion: some View {
+        if let date = network.checkedAt, now.declinedCheck != date, mode.suggestsOffline(local: network.local, foreign: network.foreign) {
+            Section {
+                DetailLabel(title: app.text("Neither site responded", table: "Experience"), detail: app.timestamp(date) + " · " + app.text("The cause is not known.", table: "Experience"),
+                            symbol: "wifi.slash", color: .orange)
+                Button(app.text("Change the mode to No internet", table: "Experience")) { mode = .offline }.accessibilityIdentifier("suggestion.accept")
+                Button(app.text("Not now", table: "Experience")) { now.declinedCheck = date }.accessibilityIdentifier("suggestion.decline")
             }
         }
     }
@@ -214,9 +247,14 @@ struct NowView: View {
             .accessibilityIdentifier("now.mode")
             .accessibilityLabel(app.text("Mode"))
             .accessibilityValue(mode.title(app))
-            Button { tab = mode.next(app).tab } label: {
-                Text(mode.next(app).title).frame(minHeight: 44)
-            }.buttonStyle(.borderless)
+            if !simple, now.declinedAction != mode {
+                Button { tab = mode.next(app).tab } label: {
+                    Text(mode.next(app).title).frame(minHeight: 44)
+                }.buttonStyle(.borderless).accessibilityIdentifier("now.next")
+                Button { now.declinedAction = mode } label: {
+                    Text(app.text("Not now", table: "Experience")).font(.subheadline).frame(minHeight: 44)
+                }.buttonStyle(.borderless).tint(.secondary).accessibilityIdentifier("now.declineNext")
+            }
         }
         .multilineTextAlignment(.center)
         .padding(.top, 10)
@@ -254,12 +292,6 @@ struct NowView: View {
         }.buttonStyle(.plain)
     }
 
-    private var networkDetail: String {
-        if network.running { return app.text("Checking network…") }
-        guard let date = network.checkedAt else { return app.text("Check network") }
-        return network.summary(app) + " · " + app.timestamp(date)
-    }
-
     private func stockSummary(at date: Date) -> String {
         guard let report = session.household?.report(at: date) else { return app.text("Supply estimate") }
         if let days = report.minimum { return app.text("Supplies for \(Int(days)) d") }
@@ -268,16 +300,14 @@ struct NowView: View {
 
     private var familySummary: String {
         guard let plan = session.household else { return app.text("Plan and meeting points") }
-        return (plan.points.first { $0.kind == .primary } ?? plan.points.first)?.name ?? app.text("Set a meeting point")
+        return plan.firstPoint?.name ?? app.text("Set a meeting point")
     }
+}
 
-    private var batteryIcon: String {
-        switch battery {
-        case ..<0.15: "battery.0percent"
-        case ..<0.4: "battery.25percent"
-        case ..<0.65: "battery.50percent"
-        case ..<0.9: "battery.75percent"
-        default: "battery.100percent"
-        }
+extension NetworkCheck {
+    func detail(_ app: AppLocale) -> String {
+        if running { return app.text("Checking network…") }
+        guard let checkedAt else { return app.text("Check network") }
+        return summary(app) + " · " + app.timestamp(checkedAt)
     }
 }
