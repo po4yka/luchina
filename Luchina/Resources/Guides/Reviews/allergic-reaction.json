@@ -1,5 +1,48 @@
 {
-  "content": "bbc7f6bc9fe6e8b3",
-  "checks": [],
+  "content": "03c42317f70dd2a3",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "bbc7f6bc9fe6e8b3",
+      "findings": [
+        {
+          "text": "Step 1, both, major: the danger signs of a child (limp, does not respond as usual) and fast or noisy breathing are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, major: no instruction for a person who does not respond but breathes normally.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, ru, minor: 'человек слабеет' does not mean 'faintness'.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "03c42317f70dd2a3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "03c42317f70dd2a3",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }

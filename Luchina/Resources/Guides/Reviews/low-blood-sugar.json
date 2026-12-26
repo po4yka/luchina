@@ -1,5 +1,40 @@
 {
-  "content": "006fed383d6a2169",
-  "checks": [],
+  "content": "4bd539e67d3ce4da",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "006fed383d6a2169",
+      "findings": [
+        {
+          "text": "Step 3, both, major: a reader without a meter can wait, but the NHS treats the signs alone.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "4bd539e67d3ce4da",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "4bd539e67d3ce4da",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }

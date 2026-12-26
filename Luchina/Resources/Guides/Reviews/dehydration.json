@@ -1,5 +1,48 @@
 {
-  "content": "5dadc6ee3e268384",
-  "checks": [],
+  "content": "53c059fd6c45bc31",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "5dadc6ee3e268384",
+      "findings": [
+        {
+          "text": "Step 4, both, major: without powder, sugar and salt, a reader has only a ban on juice and other drinks. WHO says that any drink is then better than none.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: vomit like coffee grounds is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, major, uncertain: the WHO page says 'teaspoon' without 'level'. A heaped spoon gives too much salt. I found 'level' only in sources that are not official.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "53c059fd6c45bc31",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "53c059fd6c45bc31",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }

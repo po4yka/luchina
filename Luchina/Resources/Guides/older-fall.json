@@ -25,6 +25,15 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fracture": {
+      "title": "Fractures",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
+      "region": "AU",
+      "published": "2024-10-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -50,20 +59,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay calm and do not hurry to get up. Take a couple of minutes to check for pain and injuries.",
-        "ru": "Сохраняйте спокойствие и не спешите вставать. Подождите пару минут и проверьте, нет ли боли и травм."
-      },
-      "support": [
-        {
-          "source": "falls",
-          "passage": "What to do if you fall"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Call the emergency number if the head, back, neck or hip can be injured, or if the person cannot get up. If the person does not respond, use the card “Unconscious but breathing” or start CPR.",
-        "ru": "Звоните в экстренную службу, если могли пострадать голова, спина, шея или тазобедренный сустав либо человек не может встать. Если человек не реагирует, действуйте по карточке «Без сознания, но дышит» или начинайте СЛР."
+        "en": "If the person does not respond, call the emergency number. If the person breathes normally, use the card “Unconscious but breathing”. If not, start CPR. Also call if the head, back, neck or hip can be injured, or if the person cannot get up.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу. Если он дышит нормально, действуйте по карточке «Без сознания, но дышит». Если нет, начинайте СЛР. Также звоните, если могли пострадать голова, спина, шея или тазобедренный сустав либо человек не может встать."
       },
       "support": [
         {
@@ -77,6 +74,18 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you fell, stay calm and do not hurry to get up. Take a couple of minutes to check for pain and injuries.",
+        "ru": "Если упали вы, сохраняйте спокойствие и не спешите вставать. Подождите пару минут и проверьте, нет ли боли и травм."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "What to do if you fall"
         }
       ]
     },
@@ -130,8 +139,8 @@
     },
     {
       "text": {
-        "en": "While you wait, gently move the arms and legs and change position about every {move} minutes. If the neck or back can be injured, keep still.",
-        "ru": "Пока ждёте, осторожно двигайте руками и ногами и меняйте положение примерно каждые {move} минут. Если могли пострадать шея или спина, не двигайтесь."
+        "en": "While you wait, gently move the arms and legs and change position about every {move} minutes. If the neck, back, hip or a leg can be injured, keep still.",
+        "ru": "Пока ждёте, осторожно двигайте руками и ногами и меняйте положение примерно каждые {move} минут. Если могли пострадать шея, спина, тазобедренный сустав или нога, не двигайтесь."
       },
       "support": [
         {
@@ -141,6 +150,10 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "fracture",
+          "passage": "What should I do while waiting for the ambulance?"
         }
       ],
       "timer": "move"

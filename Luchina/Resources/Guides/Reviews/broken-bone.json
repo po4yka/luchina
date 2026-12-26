@@ -1,5 +1,40 @@
 {
-  "content": "2c51f8aa5a3ba0d9",
-  "checks": [],
+  "content": "94c85126b35a4c51",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "2c51f8aa5a3ba0d9",
+      "findings": [
+        {
+          "text": "Step 1, both, major: nothing about a serious accident or an injury of the head, neck or back, where the person must not be moved.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "94c85126b35a4c51",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "94c85126b35a4c51",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }

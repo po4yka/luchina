@@ -1,5 +1,40 @@
 {
-  "content": "eefe6fd8ac38d165",
-  "checks": [],
+  "content": "633413495a1a6912",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "eefe6fd8ac38d165",
+      "findings": [
+        {
+          "text": "Step 1, both, major: no interest in feeding or normal activities is an emergency sign, but it was only in the list for medical advice.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "633413495a1a6912",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-26",
+      "content": "633413495a1a6912",
+      "findings": [
+        {
+          "text": "This check did not run. The model has a usage limit until 2026-12-27. Replace this entry with the result of the check.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }
