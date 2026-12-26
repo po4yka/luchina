@@ -87,7 +87,6 @@ struct TourView: View {
             }
             .controlSize(.large).padding().background(.bar)
         }
-        .navigationTitle(app.text("Tour", table: "Experience"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             if !isLast {
