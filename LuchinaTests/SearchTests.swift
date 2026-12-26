@@ -72,14 +72,45 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
         let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
-        // An entry can arrive before its guide.
-        #expect(Set(terms.keys).isSuperset(of: GuideLibrary.bundledFiles.keys) && terms["emergency-call"] != nil)
+        let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") })
+        #expect(guides.symmetricDifference(GuideLibrary.bundledFiles.keys) == ["emergency-call"])
+        #expect(Set(terms.keys).subtracting(guides) == Set(PlaceKind.allCases.map { "place." + $0.rawValue }))
         for (id, words) in terms {
             // The guide itself has terms in English and Russian. An urgent guide needs a name in each language.
             let isUrgent = GuideLibrary.urgentOrder.contains(id)
             for language in languages {
                 let fields = words[language]
                 #expect(fields?["names"]?.trimmed.isEmpty == false || !isUrgent && (fields?["terms"]?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func theControlSetNamesOnlyKnownGuides(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language)
+        let named = Set((queries.urgent + queries.other).flatMap { $0[1].split(separator: "|").map(String.init) })
+        #expect(named.subtracting(GuideLibrary.bundledFiles.keys).subtracting(["emergency-call"]).isEmpty)
+    }
+
+    /// The guide for an adult is never before the guide for a child or an infant.
+    @Test(arguments: [(AppLanguage.english, "child", "baby"), (.russian, "ребёнок", "младенец"), (.german, "Kind", "Säugling"), (.french, "enfant", "bébé"), (.spanish, "niño", "bebé"),
+                      (.italian, "bambino", "neonato"), (.polish, "dziecko", "niemowlę"), (.ukrainian, "дитина", "немовля"), (.georgian, "ბავშვი", "ჩვილი")])
+    func aChildNeverGetsTheGuideForAnAdult(_ language: AppLanguage, _ child: String, _ baby: String) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for query in try Queries.load(language).urgent {
+            let answers = query[1].split(separator: "|")
+            if answers.contains("cpr-adult") {
+                for word in [child, baby] {
+                    let found = search.find(word + " " + query[0]).map(\.id)
+                    if let adult = found.firstIndex(of: "cpr-adult") {
+                        #expect(found.firstIndex(of: "cpr-child") ?? .max < adult, "\(word) \(query)")
+                    }
+                }
+            }
+            if answers.contains("choking") {
+                let found = search.find(baby + " " + query[0]).map(\.id)
+                let first = try #require(found.firstIndex(of: "choking-infant"), "\(query)")
+                #expect(first < found.firstIndex(of: "choking") ?? .max, "\(query)")
             }
         }
     }
@@ -169,6 +200,9 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         let books = try await search("фонари", packages)
         #expect(books.books.first { $0.package.manifest.size < 100 }?.state == .damaged)
         #expect(books.books.first { $0.package.manifest.size > 100 }?.hits.map(\.title) == ["Старый маяк"])
+        // A manual without a text index names the words that its titles match.
+        let manual = try #require(await search("sample rebase --onto main", [book(sample("manual", "zim"))]).books.first)
+        #expect(manual.fewer == "sample rebase" && !manual.hits.isEmpty)
     }
 
     /// The kind in another word form and in another writing system.
@@ -177,7 +211,7 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         #expect(try !SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).isEmpty)
     }
 
-    @Test(arguments: [("water", AppLanguage.english), ("Wasser", .german), ("вода", .russian), ("font", .english)])
+    @Test(arguments: [("water", AppLanguage.english), ("Wasser", .german), ("вода", .russian), ("eau", .french), ("agua", .spanish), ("acqua", .italian), ("woda", .polish), ("вода", .ukrainian), ("წყალი", .georgian), ("font", .english)])
     func waterThatIsNotForDrinkingIsLast(_ text: String, _ language: AppLanguage) throws {
         let found = try SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).map { $0.notForDrinking == true }
         let safe = try #require(found.lastIndex(of: false)), unsafe = try #require(found.firstIndex(of: true))

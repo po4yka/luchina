@@ -17,6 +17,8 @@ final class SearchSources {
         enum State: Equatable { case searching, found, damaged }
         let package: InstalledPackage
         var hits: [BookHit] = []
+        /// The words that the titles match, if no title has all of them.
+        var fewer: String?
         var state = State.searching
         var id: String { package.id }
     }
@@ -95,6 +97,7 @@ final class SearchSources {
         func finish(_ hits: BookHits?) {
             guard number == self.number, let index = books.firstIndex(where: { $0.id == package.id }) else { return }
             books[index].hits = Array(((hits?.titles ?? []) + (hits?.text ?? [])).prefix(Self.limit))
+            books[index].fewer = hits?.fewer
             books[index].state = hits?.failed == false ? .found : .damaged
         }
         var reader = readers[package.folder]

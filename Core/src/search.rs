@@ -2,7 +2,7 @@
 //!
 //! Each word becomes a key in Latin letters. A word in Cyrillic, Georgian or Latin letters then has almost the same key.
 
-use std::collections::HashSet;
+use std::{collections::HashSet, sync::LazyLock};
 
 /// The input order is the order of entries with the same result.
 #[derive(Clone, uniffi::Record)]
@@ -32,10 +32,28 @@ const STOP: &[&str] = &[
     // Russian and Ukrainian
     "bez bi chto diak do dlia esli est ego ee eto i iak iakso ia ie iz kak koli mene mi mne moi na ne net ni nema o ot pid po pod pri pro pri s sho sto to ti u v vid vin vona vse z za ze zi delat robiti shcho sho",
     // German, French, Spanish, Italian, Polish
-    "al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
+    "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
     // Georgian
     "da ar ra rogor ras tu aris aks",
+    // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
+    "high hohe hoher hohes haute alta alto высокая высокий висока wysoka very much more severe strong heavy heavily suddenly has had очень сильно сильный сильная сильное сейчас срочно много дуже сильна сильний сильне зараз терміново багато",
+    "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
 ];
+
+/// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
+const BABY: &str = "baby babies newborn infant toddler младенец младенцу младенца грудничок новорожденный малыш малышу немовля немовляті малюк säugling baby neugeborenes kleinkind bébé nourrisson bebé lactante neonato lattante niemowlę niemowlak noworodek ჩვილი ჩვილს ახალშობილი";
+const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сыну сынок дочь дочка дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
+const PAIN: &str = "pain pains hurt hurts ache aching боль боли болит болят біль болю болить schmerz schmerzen douleur douleurs mal dolor duele dolores dolore dolori male ból bóle boli ტკივილი მტკივა სტკივა";
+const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
+/// Together with a negation, these words tell that a person needs resuscitation.
+const BREATH: &str = "breathing breathe breath breathes дышит дышат дыхания дихає дихання atmet atmung respire respiration respira respiración respiro oddycha oddechu სუნთქავს სუნთქვა pulse пульс пульса пульсу puls pouls pulso polso tętna პულსი";
+const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
+/// These also stand after the word.
+const NOT_AFTER: &str = "nicht pas plus нет немає";
+/// "Cannot breathe" is a different subject, because the person is conscious.
+const CAN: &str = "can kann";
+/// The other words of a query about a child tell the subject.
+const PERSON: f32 = 0.5;
 
 fn fold(letter: char, out: &mut String) {
     let latin = match letter {
@@ -56,8 +74,7 @@ fn fold(letter: char, out: &mut String) {
         'в' | 'ვ' => "v",
         'г' | 'ґ' | 'გ' | 'ღ' => "g",
         'д' | 'დ' => "d",
-        'е' | 'ё' | 'э' | 'ე' => "e",
-        'є' => "ie",
+        'е' | 'ё' | 'є' | 'э' | 'ე' => "e",
         'ж' | 'з' | 'ზ' | 'ჟ' => "z",
         'и' | 'й' | 'і' | 'ї' | 'ы' | 'ი' | 'ჯ' => "i",
         'к' | 'კ' | 'ქ' | 'ყ' => "k",
@@ -102,6 +119,10 @@ const SOUNDS: [(&str, &str); 14] = [
     ("q", "k"),
 ];
 
+/// The short words before an apostrophe in French and Italian.
+const ELISIONS: &[&str] = &[
+    "l", "d", "j", "m", "t", "s", "n", "c", "qu", "un", "all", "dell", "nell", "sull",
+];
 /// The letters "ä", "ö" and "ü" on a keyboard that does not have them.
 const UMLAUTS: [(&str, &str); 3] = [("ae", "a"), ("oe", "o"), ("ue", "u")];
 
@@ -121,11 +142,21 @@ fn key(word: &str, is_latin: bool) -> Vec<char> {
 }
 
 fn keys(text: &str) -> Vec<Vec<char>> {
+    words(text).into_iter().map(|word| word.0).collect()
+}
+
+/// The keys, and if the word has only Latin letters.
+fn words(text: &str) -> Vec<(Vec<char>, bool)> {
     let mut words = Vec::new();
     let mut word = String::new();
     let mut is_latin = true;
     for letter in text.chars().flat_map(char::to_lowercase).chain([' ']) {
         match letter {
+            // "L'eau" has the word "eau".
+            '\'' | '’' if is_latin && ELISIONS.contains(&word.as_str()) => {
+                words.push((key(&word, true), true));
+                word.clear();
+            }
             // Accents as separate characters, and the signs inside a word.
             '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | '`' | '´' => {}
             _ if letter.is_alphanumeric() => {
@@ -134,13 +165,83 @@ fn keys(text: &str) -> Vec<Vec<char>> {
             }
             _ if word.is_empty() => {}
             _ => {
-                words.push(key(&word, is_latin));
+                words.push((key(&word, is_latin), is_latin));
                 word.clear();
                 is_latin = true;
             }
         }
     }
     words
+}
+
+/// The meanings that all languages share.
+const IS_BABY: char = 'b';
+const IS_CHILD: char = 'c';
+const IS_PAIN: char = 'p';
+const IS_SMELL: char = 's';
+const NO_BREATH: char = 'n';
+
+type Word = (Vec<char>, bool);
+
+struct Meanings {
+    groups: Vec<(char, Vec<Word>)>,
+    breath: Vec<Word>,
+    not: Vec<Word>,
+    not_after: Vec<Word>,
+    can: Vec<Word>,
+}
+
+static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
+    groups: vec![
+        (IS_BABY, words(BABY)),
+        (IS_CHILD, words(CHILD)),
+        (IS_PAIN, words(PAIN)),
+        (IS_SMELL, words(SMELL)),
+    ],
+    breath: words(BREATH),
+    not: words(NOT),
+    not_after: words(NOT_AFTER),
+    can: words(CAN),
+});
+
+impl Meanings {
+    /// The meanings of each word. A short word must have the same writing system: "сын" is a child, and "sin" is "without".
+    fn find(&self, words: &[Word]) -> Vec<Vec<char>> {
+        let is_in = |index: Option<usize>, group: &[Word]| {
+            index
+                .and_then(|index| words.get(index))
+                .is_some_and(|word| {
+                    group.iter().any(|known| {
+                        known == word
+                            || word.0.len() == 4 && known.0 == word.0
+                            || word.0.len() > 4
+                                && known.0.len() > 4
+                                && quality(&word.0, &known.0, false, false) > 0.
+                    })
+                })
+        };
+        (0..words.len())
+            .map(|index| {
+                let is_meant = |group: &[Word]| is_in(Some(index), group);
+                let mut found: Vec<char> = self
+                    .groups
+                    .iter()
+                    .filter(|(_, group)| is_meant(group))
+                    .map(|group| group.0)
+                    .collect();
+                // A baby is a child, but not the other way round.
+                if found.contains(&IS_BABY) && !found.contains(&IS_CHILD) {
+                    found.push(IS_CHILD);
+                }
+                let is_not = is_in(index.checked_sub(1), &self.not)
+                    && !is_in(index.checked_sub(2), &self.can);
+                if is_meant(&self.breath) && (is_not || is_in(Some(index + 1), &self.not_after)) {
+                    found.push(NO_BREATH);
+                }
+                found
+            })
+            .collect()
+    }
 }
 
 /// Changes that make `a` equal to `b` or to a start of `b` with at most `rest` more letters.
@@ -212,6 +313,10 @@ fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     if shorter == 4 && longer != 5 {
         return 0.;
     }
+    // Do not compare each letter of a very long word.
+    if longer - shorter > allowed + 3 {
+        return 0.;
+    }
     // A word can have an error and another ending.
     let ending = if shorter > 5 { 3 } else { 0 };
     if distance(query, word, ending) <= allowed || distance(word, query, ending) <= allowed {
@@ -220,16 +325,33 @@ fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     0.
 }
 
+struct Part {
+    words: Vec<Vec<char>>,
+    meanings: Vec<char>,
+}
+
+impl Part {
+    fn new(text: &str) -> Self {
+        let words = words(text);
+        let meanings = MEANINGS.find(&words).concat();
+        let mut words: Vec<Vec<char>> = words.into_iter().map(|word| word.0).collect();
+        words.sort_unstable();
+        words.dedup();
+        Self { words, meanings }
+    }
+}
+
 struct Card {
     id: String,
-    title: Vec<Vec<char>>,
-    names: Vec<Vec<char>>,
-    terms: Vec<Vec<char>>,
+    title: Part,
+    names: Part,
+    terms: Part,
     text: Vec<Vec<char>>,
     urgent: bool,
     general: bool,
 }
 
+#[derive(Default)]
 struct Match {
     /// The match in the names, the title or the terms.
     subject: f32,
@@ -238,7 +360,21 @@ struct Match {
 }
 
 impl Card {
-    fn find(&self, word: &[char], typing: bool) -> Match {
+    /// A word, a meaning, or both for a word that has this meaning.
+    fn find(&self, word: Option<&[char]>, meaning: Option<char>, typing: bool) -> Match {
+        let mut found = word.map_or_else(Match::default, |word| self.find_word(word, typing));
+        if let Some(meaning) = meaning {
+            // A meaning has the same value in the names and in the terms.
+            let has = |part: &Part| part.meanings.contains(&meaning);
+            let is_same = has(&self.title) || has(&self.names) || has(&self.terms);
+            found.is_title |= has(&self.title);
+            found.subject = if is_same { 1. } else { found.subject.min(1.) };
+            found.score = if is_same { 1. } else { found.score.min(1.) };
+        }
+        found
+    }
+
+    fn find_word(&self, word: &[char], typing: bool) -> Match {
         let best = |words: &[Vec<char>], typos| {
             words
                 .iter()
@@ -247,9 +383,9 @@ impl Card {
         };
         // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
-        let title = level(best(&self.title, true));
-        let names = level(best(&self.names, true)) * NAME;
-        let subject = title.max(names).max(level(best(&self.terms, true)));
+        let title = level(best(&self.title.words, true));
+        let names = level(best(&self.names.words, true)) * NAME;
+        let subject = title.max(names).max(level(best(&self.terms.words, true)));
         let score = if subject > 0. {
             subject
         } else {
@@ -273,22 +409,21 @@ pub struct SearchIndex {
 impl SearchIndex {
     #[uniffi::constructor]
     pub fn new(entries: Vec<SearchEntry>) -> Self {
-        let unique = |text: &str| {
-            let mut words = keys(text);
-            words.sort_unstable();
-            words.dedup();
-            words
-        };
         let cards = entries
             .into_iter()
-            .map(|entry| Card {
-                title: unique(&entry.title),
-                names: unique(&entry.names),
-                terms: unique(&entry.terms),
-                text: unique(&entry.text),
-                id: entry.id,
-                urgent: entry.urgent,
-                general: entry.general,
+            .map(|entry| {
+                let mut text = keys(&entry.text);
+                text.sort_unstable();
+                text.dedup();
+                Card {
+                    title: Part::new(&entry.title),
+                    names: Part::new(&entry.names),
+                    terms: Part::new(&entry.terms),
+                    text,
+                    id: entry.id,
+                    urgent: entry.urgent,
+                    general: entry.general,
+                }
             })
             .collect();
         let stop = STOP.iter().flat_map(|words| keys(words)).collect();
@@ -299,36 +434,55 @@ impl SearchIndex {
     pub fn search(&self, query: &str) -> Vec<String> {
         let query: String = query.chars().take(QUERY_LIMIT).collect();
         let typing = query.chars().next_back().is_some_and(char::is_alphanumeric);
-        let mut words = keys(&query);
-        let last = words.last().cloned();
-        if !words.iter().all(|word| self.stop.contains(word)) {
-            words.retain(|word| !self.stop.contains(word));
+        let all = words(&query);
+        let only_stop = all.iter().all(|word| self.stop.contains(&word.0));
+        let last = all.last().map(|word| &word.0[..]);
+        let mut terms: Vec<(Option<&[char]>, Option<char>)> = Vec::new();
+        for (word, meanings) in all.iter().zip(MEANINGS.find(&all)) {
+            let is_used = only_stop || !self.stop.contains(&word.0) || !meanings.is_empty();
+            let word = is_used.then_some(&word.0[..]);
+            // "Not breathing" is more than "breathing", so it is a term of its own.
+            let same = meanings
+                .first()
+                .copied()
+                .filter(|&meaning| meaning != NO_BREATH);
+            // The start of a longer word can look like a word with a meaning, for example "son" in "Sonja".
+            let word = word.filter(|_| same.is_none() || typing && word == last);
+            if is_used {
+                terms.push((word, same));
+            }
+            let others = meanings.iter().skip(usize::from(same.is_some()));
+            terms.extend(others.map(|&meaning| (None, Some(meaning))));
         }
         let mut subject = vec![0f32; self.cards.len()];
         let mut score = vec![0f32; self.cards.len()];
         let mut found = vec![0f32; self.cards.len()];
         let mut in_title = vec![0; self.cards.len()];
+        let mut has_topic = vec![false; self.cards.len()];
         let (mut total, mut known) = (0., 0);
-        for word in &words {
-            let typing = typing && Some(word) == last.as_ref();
+        for (word, meaning) in terms {
+            let typing = typing && word == last;
             let matches: Vec<Match> = self
                 .cards
                 .iter()
-                .map(|card| card.find(word, typing))
+                .map(|card| card.find(word, meaning, typing))
                 .collect();
             let count = matches.iter().filter(|m| m.score > 0.).count();
             if count == 0 {
                 continue;
             }
             // A rare word tells more about the subject.
-            let weight = (1. + self.cards.len() as f32 / count as f32).ln();
+            let is_person = matches!(meaning, Some(IS_BABY | IS_CHILD));
+            let weight = (1. + self.cards.len() as f32 / count as f32).ln()
+                * if is_person { PERSON } else { 1. };
             total += weight;
             known += 1;
             for (index, m) in matches.iter().enumerate() {
-                subject[index] += weight * m.subject;
+                subject[index] += if is_person { 0. } else { weight * m.subject };
                 score[index] += weight * m.score;
                 found[index] += if m.score > 0. { weight } else { 0. };
                 in_title[index] += usize::from(m.is_title);
+                has_topic[index] |= !is_person && m.subject > 0.;
             }
         }
         // The complete query is the title.
@@ -346,7 +500,9 @@ impl SearchIndex {
             .filter(|&index| score[index] > 0.)
             .filter_map(|index| {
                 let card = &self.cards[index];
-                let is_urgent = (card.urgent || card.general) && subject[index] > 0.;
+                // The word "child" alone does not tell which urgent guide is the right one.
+                let is_urgent =
+                    card.general && score[index] > 0. || card.urgent && has_topic[index];
                 // An entry with the name of the subject comes before an urgent entry with only a term.
                 let level = if is_urgent && subject[index] >= best * 0.85 {
                     u8::from(card.general)
@@ -496,6 +652,102 @@ mod tests {
         assert_eq!(
             keys("п’ять п'ять"),
             [key("piat", false), key("piat", false)]
+        );
+    }
+
+    /// The recovery position is only for a person who breathes.
+    #[test]
+    fn a_person_who_does_not_breathe_needs_resuscitation() {
+        let adult = "resuscitation not breathing unconscious не дышит без сознания atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente";
+        let mut recovery = entry(
+            "recovery",
+            "Recovery position",
+            "breathing дышит atmet respire respira",
+            true,
+        );
+        recovery.names = "unconscious сознания bewusstlos inconscient inconsciente".into();
+        let index = SearchIndex::new(vec![
+            entry("call", "Call", "help", true),
+            entry("adult", "CPR for an adult", adult, true),
+            entry(
+                "child",
+                "CPR for a child or an infant",
+                &format!("{adult} baby"),
+                true,
+            ),
+            recovery,
+        ]);
+        let first = |query: &str| index.search(query)[0].clone();
+        for query in [
+            "unconscious not breathing",
+            "без сознания не дышит",
+            "bewusstlos atmet nicht",
+            "bewusstlos und atmet nicht mehr",
+            "inconscient il ne respire plus",
+            "inconsciente no respira",
+        ] {
+            assert_eq!(first(query), "adult", "{query}");
+        }
+        for query in [
+            "unconscious breathing",
+            "без сознания но дышит",
+            "bewusstlos aber atmet",
+            "inconscient mais respire",
+            "inconsciente pero respira",
+        ] {
+            assert_eq!(first(query), "recovery", "{query}");
+        }
+        for query in [
+            "kid not breathing",
+            "ребенок не дышит",
+            "сын не дышит",
+            "säugling atmet nicht",
+            "enfant ne respire pas",
+            "bebe no respira",
+            "ჩვილი no respira",
+        ] {
+            assert_eq!(first(query), "child", "{query}");
+        }
+        // "Without" in Spanish has the same letters as "son" in Russian.
+        assert_eq!(first("inconsciente sin respirar"), "adult");
+    }
+
+    #[test]
+    fn a_child_alone_does_not_tell_the_subject() {
+        let index = SearchIndex::new(vec![
+            entry("call", "Call", "help child", true),
+            entry("child", "CPR for a child", "resuscitation", true),
+        ]);
+        assert_eq!(index.search("kid swallowed something"), ["call", "child"]);
+        // The user can still write the name "Sonja".
+        let names = SearchIndex::new(vec![entry("a", "Sonja", "", false)]);
+        assert_eq!(names.search("son"), ["a"]);
+    }
+
+    #[test]
+    fn a_short_word_before_an_apostrophe_is_a_word_of_its_own() {
+        assert_eq!(keys("l'eau dell’acqua"), keys("l eau dell acqua"));
+        assert_eq!(keys("can't п'ять").len(), 2);
+    }
+
+    #[test]
+    fn unusual_and_very_long_texts_are_safe() {
+        let index = index();
+        for query in [
+            "щ".repeat(100_000),
+            "\u{301}".repeat(500),
+            "👨‍👩‍👧".repeat(100),
+            "a\u{301}".repeat(300),
+            "'".repeat(300),
+            "l'".repeat(300),
+            "abc дефг აბგ ".repeat(100),
+        ] {
+            index.search(&query);
+        }
+        // Only the first letters count.
+        assert_eq!(
+            index.search(&format!("пожар{}кровь", " ".repeat(QUERY_LIMIT))),
+            ["fire", "call"]
         );
     }
 

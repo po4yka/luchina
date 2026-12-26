@@ -141,6 +141,9 @@ struct SearchResults: View {
                 .font(.subheadline).accessibilityIdentifier("search.books.note")
             ForEach(sources.books) { book in
                 let source = app.text("Book · \(book.package.manifest.title(app)) · \(app.day(book.package.manifest.published))", table: "Search")
+                if let words = book.fewer {
+                    Text(app.text("No title has all the words. These titles match: \(words)", table: "Books")).font(.subheadline).foregroundStyle(.secondary)
+                }
                 ForEach(book.hits) { hit in
                     NavigationLink(value: SearchTarget.page(book.package, hit)) {
                         DetailLabel(title: hit.title, detail: source, symbol: "book.closed", color: .secondary)

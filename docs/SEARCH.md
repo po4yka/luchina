@@ -20,7 +20,7 @@ The search reads only the guides that the user can open. The title and the text 
 
 In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
 
-[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them only for the other seven languages. An urgent guide needs `names` in all nine languages. The tests find a missing entry. An entry can be in the file before its guide is in the app.
+[SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
 
@@ -31,7 +31,10 @@ The search uses the words in the language of the interface, in the language of t
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
 - It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
-- A rare word has more weight than a frequent one. A name has more weight than a term, and a term has more weight than the text of the guide.
+- It splits a French or Italian article from its word, so "l'eau" finds "eau".
+- Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious.
+- The guides for a child and for an infant have all the words of the guide for an adult. Thus a text about a child never gives the guide for an adult first. The word "son" can also be about an adult. The guide for a child is first then, and its title tells this.
+- A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
 
 The index has no files. The app makes it again when the language or the set of guides changes.
@@ -44,9 +47,9 @@ The records disappear when the plan is locked or hidden, and also while the app 
 
 ## Maps and books
 
-The app reads the list of places of each saved map at the first search and removes it from memory when the field is empty. It shows at most 10 places for each map. The best name is first. Then come the places of a kind that matches the text, for example a pharmacy for "medicines". Water that is not for drinking is always last, and results with water show a warning. `SearchTerms.json` has the words for each kind with the prefix `place.`. The search in books uses the index in the book, as [Books](BOOKS.md) describes, and shows at most 10 pages for each book.
+The app reads the list of places of each saved map at the first search and removes it from memory when the field is empty. It shows at most 10 places for each map. The best name is first. Then come the places of a kind that matches the text, for example a pharmacy for "medicines". Water that is not for drinking is always last, and results with water show a warning. `SearchTerms.json` has the words for each kind with the prefix `place.`. The search in books uses the index in the book, as [Books](BOOKS.md) describes, and shows at most 10 pages for each book. If no title of a manual has all the words, a line shows the words that the titles match.
 
-A damaged list of places or a damaged book gets its own message. The other sources continue. A book that gives no answer in 10 seconds also gets the message. The app keeps the places of all saved maps in memory while the field has a text. The search in maps and books starts 150 ms after the last letter and does not block the interface. One letter searches only the guides.
+A damaged list of places or a damaged book gets its own message. The other sources continue. A book that gives no answer in 10 seconds also gets the message. If a damaged index keeps the library busy without an end, nothing can stop it: one processor core stays busy until iOS suspends or closes the app. Later searches in this book wait in its own queue and do not start more work. The other books, the maps, the guides and the plan continue. The app keeps the places of all saved maps in memory while the field has a text. The search in maps and books starts 150 ms after the last letter and does not block the interface. One letter searches only the guides.
 
 ## Decision: no Tantivy
 
@@ -59,19 +62,26 @@ The project compared Tantivy 0.27.0 with a small search in Rust. A test library 
 | Transliteration and urgent order | Need own code | Included |
 | Large sets of text | Good | Not made for them |
 
-The guides are about 50 short texts. The books have their own index, and the places have their own search. Thus Tantivy gives no benefit that is worth its size. Compare it again if the app must search thousands of its own texts.
+The guides are about 80 short texts. The books have their own index, and the places have their own search. Thus Tantivy gives no benefit that is worth its size. Compare it again if the app must search thousands of its own texts.
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 675 queries: 466 urgent texts, 82 other texts and 127 texts that have no guide. Each language has between 47 and 57 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 823 queries: 601 urgent texts, 95 other texts and 127 texts that have no guide. Each language has between 63 and 75 urgent texts with spelling errors, other word forms and other writing systems.
 
-The first measurement used 126 new urgent queries, 14 for each language, before any change for them. The matching guide was first for 114 of them (90.5 %). With only the approved guides, the emergency call was first for 120 (95.2 %). After that, the queries became a part of the control set, and the terms were corrected. All 466 urgent texts now have the correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
+A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
+
+| Set | Correct guide first, before the corrections | After the corrections |
+| --- | --- | --- |
+| First set, 104 queries. The corrections used it | 80 (77 %) | 96 (92 %) |
+| Second set, 68 queries. It was measured before a change for it | 46 (68 %) | 65 (96 %) |
+
+In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 601 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
 
 Limits of the control set:
 
-- One author wrote the terms and the queries. No native speaker or independent person checked them.
+- Two authors wrote the queries. No native speaker checked them.
 - The [specification](SPECIFICATION.md) requires 200 questions for each language. The set does not have them, so the release targets are not measured.
-- 12 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
+- 18 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
 
 ## Measurements
 
