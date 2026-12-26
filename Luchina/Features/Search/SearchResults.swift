@@ -35,6 +35,27 @@ struct SearchTargetView: View {
     private func current(_ package: InstalledPackage) -> InstalledPackage { PackageStore.shared.installed[package.id] ?? package }
 }
 
+/// Records and the map can show private data on more screens than the first one. A separate stack puts one cover above all of them.
+struct SearchCover: View {
+    @Environment(\.appLocale) private var app
+    @Environment(\.scenePhase) private var phase
+    @Environment(\.dismiss) private var dismiss
+    @Environment(Session.self) private var session
+    let target: SearchTarget
+
+    var body: some View {
+        NavigationStack {
+            SearchTargetView(target: target)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(app.text("Close"), systemImage: "xmark") { dismiss() }.accessibilityIdentifier("search.close")
+                    }
+                }
+        }
+        .overlay { if session.hidden || phase != .active { PrivacyCover() } }
+    }
+}
+
 /// The results below the guides. Each section names its source. Books are last, because nobody reviewed them.
 struct SearchResults: View {
     @Environment(\.appLocale) private var app
@@ -43,6 +64,7 @@ struct SearchResults: View {
     @Environment(Session.self) private var session: Session?
     let words: String
     let sources: SearchSources
+    let open: (SearchTarget) -> Void
 
     var body: some View {
         if let session, words.count > 1 {
@@ -60,10 +82,10 @@ struct SearchResults: View {
             if !records.isEmpty {
                 Section(app.text("Your plan", table: "Search")) {
                     ForEach(records) { record in
-                        NavigationLink(value: SearchTarget.record(record.target)) {
+                        Button { open(.record(record.target)) } label: {
                             DetailLabel(title: record.title, detail: record.group, symbol: record.symbol)
                         }
-                        .accessibilityIdentifier("search.plan")
+                        .tint(.primary).accessibilityIdentifier("search.plan")
                     }
                 }
             }
@@ -85,11 +107,16 @@ struct SearchResults: View {
             } else if result.hits.isEmpty {
                 Text(app.text("Nothing found in the data of this map.", table: "Maps")).foregroundStyle(.secondary)
             }
+            if result.hits.contains(where: { $0.kind == .water }) {
+                DetailLabel(title: app.text("The map does not know if water is safe", table: "Maps"),
+                            detail: app.text("A tap, a well or a spring can be dry or polluted. Treat the water before you drink it, unless officials confirm that it is safe.", table: "Maps"),
+                            symbol: "exclamationmark.triangle.fill", color: .orange)
+            }
             ForEach(result.hits) { place in
-                NavigationLink(value: SearchTarget.place(result.package, place)) {
+                Button { open(.place(result.package, place)) } label: {
                     DetailLabel(title: place.title(app), detail: detail(place), symbol: place.kind.symbol, color: Color(uiColor: place.kind.color))
                 }
-                .accessibilityIdentifier("search.place.\(place.id)")
+                .tint(.primary).accessibilityIdentifier("search.place.\(place.id)")
             }
         } header: {
             Text(app.text("Map places · \(manifest.title(app))", table: "Search"))
@@ -142,16 +169,21 @@ private struct FoundPlace: View {
     @Environment(\.scenePhase) private var phase
     let package: InstalledPackage
     let place: Place
-    // The map of the map tab keeps its area and its route.
-    @State private var model = MapModel(settings: UserDefaults(suiteName: "search-map") ?? .standard)
+    @State private var model: MapModel
     @State private var isReady = false
     @State private var showsPlace = false
+
+    init(package: InstalledPackage, place: Place) {
+        (self.package, self.place) = (package, place)
+        // The map tab keeps its area and its route. Two of these screens can be open, so each map has its own saved selection.
+        _model = State(initialValue: MapModel(settings: UserDefaults(suiteName: "search-" + package.id) ?? .standard))
+    }
 
     var body: some View {
         Group {
             if isReady { MapScreen(model: model) } else { ProgressView(app.text("Opening the map…", table: "Maps")) }
         }
-        .navigationTitle(package.manifest.title(app))
+        .navigationTitle((model.area?.manifest ?? package.manifest).title(app))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .task {
@@ -160,7 +192,7 @@ private struct FoundPlace: View {
             guard !Task.isCancelled else { return }
             isReady = true
             guard model.area != nil else { return }
-            model.selected = place
+            model.show(place)
             showsPlace = true
         }
         .sheet(isPresented: $showsPlace) {

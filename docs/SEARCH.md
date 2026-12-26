@@ -16,9 +16,9 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 ## Guides and urgent terms
 
-The search reads only the guides that the user can open. A hidden or withdrawn guide is not in the index, so the app shows neither its title nor a count.
+The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
-In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results.
+In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
 
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them only for the other seven languages. An urgent guide needs `names` in all nine languages. The tests find a missing entry. An entry can be in the file before its guide is in the app.
 
@@ -40,13 +40,13 @@ The index has no files. The app makes it again when the language or the set of g
 
 The app makes the list of private records from the unlocked plan for each search. It finds people, pets, contacts, meeting points, medicines, supplies and documents by their text fields. It does not search the content of a document. The app does not write the text, the index or the results to a file or a log, and it keeps no recent searches.
 
-The records disappear when the plan is locked or hidden, and also while the app is not active, so that the app switcher does not show them. A record that is open asks for the identity after a lock. It does not close itself, because a guide can be above it. A lock closes the search and removes the text. Only a guide with a rhythm hides the plan without a lock, and then the text stays.
+The records disappear when the plan is locked or hidden, and also while the app is not active, so that the app switcher does not show them. A record that is open asks for the identity after a lock. It does not close itself, because a guide can be above it. A lock closes the search and removes the text. Only a guide with a rhythm hides the plan without a lock, and then the text stays. Records and map places open above the tab in their own stack, so that one cover hides all screens of that stack while the plan is hidden or the app is not active.
 
 ## Maps and books
 
-The app reads the list of places of each saved map at the first search and removes it from memory when the field is empty. It shows at most 10 places for each map. The best name is first. Then come the places of a kind that matches the text, for example all water points for "water". `SearchTerms.json` has the words for each kind with the prefix `place.`. The search in books uses the index in the book, as [Books](BOOKS.md) describes, and shows at most 10 pages for each book.
+The app reads the list of places of each saved map at the first search and removes it from memory when the field is empty. It shows at most 10 places for each map. The best name is first. Then come the places of a kind that matches the text, for example a pharmacy for "medicines". Water that is not for drinking is always last, and results with water show a warning. `SearchTerms.json` has the words for each kind with the prefix `place.`. The search in books uses the index in the book, as [Books](BOOKS.md) describes, and shows at most 10 pages for each book.
 
-A damaged list of places or a damaged book gets its own message. The other sources continue. A book that gives no answer in 10 seconds also gets the message. The app keeps the places of all saved maps in memory while the field has a text. The search starts 150 ms after the last letter and does not block the interface. One letter searches only the guides.
+A damaged list of places or a damaged book gets its own message. The other sources continue. A book that gives no answer in 10 seconds also gets the message. The app keeps the places of all saved maps in memory while the field has a text. The search in maps and books starts 150 ms after the last letter and does not block the interface. One letter searches only the guides.
 
 ## Decision: no Tantivy
 

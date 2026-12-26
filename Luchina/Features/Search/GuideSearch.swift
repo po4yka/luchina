@@ -21,7 +21,7 @@ struct SearchTerms {
     }
 }
 
-/// Searches the guides that the user can open. A hidden or withdrawn guide is not in the index.
+/// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch {
     private let guides: [String: Guide]
     private let index: SearchIndex
@@ -53,8 +53,11 @@ struct GuideSearch {
     }
 
     func find(_ text: String) -> [Guide] {
+        let found = index.search(query: text)
+        // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
+        if found.first == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
         var shown = Set<String>()
-        return index.search(query: text).filter { shown.insert($0).inserted }.compactMap { guides[$0] }
+        return found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
     }
 }
 

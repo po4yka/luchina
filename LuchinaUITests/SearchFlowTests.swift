@@ -95,6 +95,12 @@ final class SearchFlowTests: XCTestCase {
         search("ben")
         XCTAssertTrue(app.reach(any("search.plan")))
         capture("record")
+        tap(any("search.plan"))
+        // The cover of the record keeps the way to the emergency guides.
+        tap(app.buttons["public.urgent"].firstMatch)
+        tap(any("public.close"))
+        capture("record-open")
+        tap(any("search.close"))
         app.sendToBackground()
         app.activate()
         // The lock closes the screen and removes the text.

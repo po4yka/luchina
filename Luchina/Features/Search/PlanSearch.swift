@@ -64,7 +64,6 @@ extension Session {
 /// Opens the screen of a record. After a lock it asks for the identity, and it does not close a screen above it.
 struct PlanRecordView: View {
     @Environment(\.appLocale) private var app
-    @Environment(\.scenePhase) private var phase
     @Environment(Session.self) private var session
     let target: PlanRecord.Target
 
@@ -85,6 +84,5 @@ struct PlanRecordView: View {
                 UnlockView(tab: .family)
             }
         }
-        .overlay { if session.hidden || phase != .active { PrivacyCover() } }
     }
 }

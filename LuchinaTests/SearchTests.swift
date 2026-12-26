@@ -87,6 +87,15 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test func aRegionWithoutNumbersShowsNoEmergencyCall() {
         #expect(!GuideSearch(app(.english, "001"), library: complete).find("heart attack").contains { $0.id == "emergency-call" })
     }
+
+    /// Without a number to call, no guide is better than a guide for another person or another injury.
+    @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
+        for query in try Queries.load(.english).urgent {
+            let hidden = Set(query[1].split(separator: "|").map(String.init))
+            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+            #expect(GuideSearch(app(.english, "001"), library: library).find(query[0]).isEmpty, "\(query)")
+        }
+    }
 }
 
 @MainActor private func openSession() async throws -> Session {
@@ -166,6 +175,23 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
     @Test(arguments: [("воду", AppLanguage.russian), ("apteka", .russian), ("бензин", .ukrainian), ("agua", .spanish), ("წყალი", .georgian), ("petrol", .english), ("Trinkwasser", .german), ("médicaments", .french), ("acqua", .italian), ("lekarz", .polish)])
     func findsPlacesByTheirKind(_ text: String, _ language: AppLanguage) throws {
         #expect(try !SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).isEmpty)
+    }
+
+    @Test(arguments: [("water", AppLanguage.english), ("Wasser", .german), ("вода", .russian), ("font", .english)])
+    func waterThatIsNotForDrinkingIsLast(_ text: String, _ language: AppLanguage) throws {
+        let found = try SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).map { $0.notForDrinking == true }
+        let safe = try #require(found.lastIndex(of: false)), unsafe = try #require(found.firstIndex(of: true))
+        #expect(safe < unsafe)
+    }
+
+    @Test func aRepeatedDownloadRepairsTheSource() async throws {
+        let sources = SearchSources(), damaged = try package(["places.json": Data("{".utf8)])
+        let query = SearchSources.Query(words: "meritxell", packages: [damaged], app: app(.english))
+        await sources.search(query)
+        #expect(sources.places.first?.isDamaged == true)
+        try sample("andorra-places", "json").write(to: #require(damaged.url("places.json")))
+        await sources.search(query)
+        #expect(sources.places.first?.isDamaged == false)
     }
 
     @Test func worksWithoutMapsAndBooks() async throws {

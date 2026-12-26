@@ -96,6 +96,7 @@ struct KnowledgeView: View {
     @State private var query = ""
     @State private var cache = GuideSearchCache()
     @State private var sources = SearchSources()
+    @State private var opened: SearchTarget?
 
     private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
 
@@ -128,7 +129,7 @@ struct KnowledgeView: View {
             } header: {
                 Text(app.text("Offline guides"))
             }
-            if !words.isEmpty { SearchResults(words: words, sources: sources) }
+            if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
         // A correction can replace the name of a place or a person.
@@ -138,6 +139,7 @@ struct KnowledgeView: View {
         }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
+        .fullScreenCover(item: $opened) { SearchCover(target: $0) }
     }
 }
 
