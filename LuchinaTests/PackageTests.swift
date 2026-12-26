@@ -31,7 +31,9 @@ private let part = "tiles/a.bin"
     }
 
     static func store(_ folder: PackageFolder, _ settings: UserDefaults, _ space: Int64? = nil) -> PackageStore {
-        PackageStore(folder: folder, settings: settings, space: space.map { value in { value } }) { _ in .default }
+        var free: (@Sendable () -> Int64)?
+        if let space { free = { space } }
+        return PackageStore(folder: folder, settings: settings, space: free, configuration: { _ in URLSessionConfiguration.default })
     }
 
     /// The state that a new start of the app finds.
@@ -56,7 +58,8 @@ private let part = "tiles/a.bin"
     func wait(_ limit: Duration = .seconds(20), location: SourceLocation = #_sourceLocation, _ condition: () -> Bool) async throws {
         let end = ContinuousClock.now + limit
         while !condition() {
-            try #require(ContinuousClock.now < end, "\(store.transfers)", sourceLocation: location)
+            let inTime = ContinuousClock.now < end
+            try #require(inTime, "\(store.transfers)", sourceLocation: location)
             try await Task.sleep(for: .milliseconds(20))
         }
     }
@@ -404,7 +407,8 @@ private let part = "tiles/a.bin"
     @Test func `a corrected guide replaces the withdrawn version and still needs an approval`() async throws {
         let test = try Fixture()
         func update(_ id: String) throws -> Data {
-            var guide = try #require(JSONSerialization.jsonObject(with: #require(GuideLibrary.bundledFiles[id])) as? [String: Any])
+            let file = try #require(GuideLibrary.bundledFiles[id])
+            var guide = try #require(JSONSerialization.jsonObject(with: file) as? [String: Any])
             guide["version"] = 2
             return try JSONSerialization.data(withJSONObject: guide)
         }
