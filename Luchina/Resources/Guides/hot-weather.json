@@ -1,0 +1,286 @@
+{
+  "format": 1,
+  "id": "hot-weather",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "sun.max.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "whoheat": {
+      "title": "Heat and health",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health",
+      "region": "001",
+      "published": "2026-07-31",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "heatready": {
+      "title": "Extreme Heat",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/heat",
+      "region": "US",
+      "published": "2026-07-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nhshot": {
+      "title": "Heatwave: how to cope in hot weather",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/",
+      "region": "GB",
+      "published": "2026-06-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcheatabout": {
+      "title": "About Heat and Your Health",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/heat-health/about/index.html",
+      "region": "US",
+      "published": "2026-07-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "fan": {
+      "amount": 35,
+      "unit": "celsius",
+      "source": "nhshot",
+      "quote": "Electric fans can help if the temperature is below 35 degrees"
+    },
+    "low": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "whoheat",
+      "quote": "Spend 2–3 hours during the day in a cool place"
+    },
+    "high": {
+      "amount": 3,
+      "unit": "hour",
+      "source": "whoheat",
+      "quote": "Spend 2–3 hours during the day in a cool place"
+    }
+  },
+  "title": {
+    "en": "Extreme heat",
+    "ru": "Сильная жара"
+  },
+  "scope": {
+    "en": "For hot days, also when there is no electricity.",
+    "ru": "Для жарких дней, в том числе без электричества."
+  },
+  "terms": {
+    "en": "heat heatwave hot weather fan cool home older baby",
+    "ru": "жара зной духота вентилятор кондиционер охладить квартиру пожилые младенец"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Never leave a child, another person or an animal in a parked car, not even for a short time.",
+        "ru": "Никогда не оставляйте ребёнка, другого человека или животное в припаркованной машине, даже ненадолго."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Protect infants and children"
+        },
+        {
+          "source": "heatready",
+          "passage": "During Extreme Heat"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If somebody becomes ill in the heat, use the card “Heatstroke and heat exhaustion”.",
+        "ru": "Если кому-то стало плохо на жаре, действуйте по карточке «Тепловой удар и перегрев»."
+      },
+      "support": [
+        {
+          "source": "nhshot",
+          "passage": "Watch out for signs of heat-related illness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drink water often. Avoid alcohol.",
+        "ru": "Часто пейте воду. Не пейте алкоголь."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Keep your body cool and hydrated"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wet your skin or clothes, or take a cool shower. Wear light, loose clothes.",
+        "ru": "Смачивайте кожу или одежду, принимайте прохладный душ. Носите лёгкую свободную одежду."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Keep your body cool and hydrated"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While it is hotter outside than inside, close the windows and curtains. When it is cooler outside, for example at night, open the windows.",
+        "ru": "Пока на улице жарче, чем дома, держите окна и шторы закрытыми. Когда на улице прохладнее, например ночью, открывайте окна."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Keep your home cool"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off lights and appliances that give heat. Use the oven less.",
+        "ru": "Выключите свет и приборы, которые греются. Реже включайте духовку."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Keep your home cool"
+        },
+        {
+          "source": "heatready",
+          "passage": "During Extreme Heat"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not use a fan if the room is at {fan} °C or hotter: it can heat the body.",
+        "ru": "Не включайте вентилятор, если в комнате {fan} °C или жарче: он может усилить перегрев."
+      },
+      "support": [
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        },
+        {
+          "source": "whoheat",
+          "passage": "Keep your home cool"
+        },
+        {
+          "source": "cdcheatabout",
+          "passage": "Stay Cool"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot cool the home, spend {low}–{high} hours a day in a cool place, for example a library or a shopping centre.",
+        "ru": "Если дома не удаётся охладиться, проводите {low}–{high} часа в день в прохладном месте, например в библиотеке или торговом центре."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Stay out of the heat"
+        },
+        {
+          "source": "heatready",
+          "passage": "Before Extreme Heat"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay out of the sun and do no hard work in the hottest part of the day.",
+        "ru": "В самое жаркое время дня не выходите на солнце и не делайте тяжёлую работу."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Stay out of the heat"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not cover a pram with a dry cloth: it gets hotter inside. Use a thin wet cloth and wet it again when it dries. Dress a child in light, loose clothes.",
+        "ru": "Не накрывайте детскую коляску сухой тканью: внутри станет ещё жарче. Возьмите тонкую влажную ткань и смачивайте её снова, когда высохнет. Одевайте ребёнка в лёгкую свободную одежду."
+      },
+      "support": [
+        {
+          "source": "whoheat",
+          "passage": "Protect infants and children"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check regularly on older people, people who are ill or pregnant, families with small children and people who live alone.",
+        "ru": "Регулярно узнавайте, как дела у пожилых, больных, беременных, семей с маленькими детьми и тех, кто живёт один."
+      },
+      "support": [
+        {
+          "source": "nhshot",
+          "passage": "Who's most at risk?"
+        },
+        {
+          "source": "cdcheatabout",
+          "passage": "For Those at High Risk"
+        },
+        {
+          "source": "whoheat",
+          "passage": "Keep your body cool and hydrated"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not stop or change your medicines on your own. Ask a doctor how to take and store them in the heat.",
+        "ru": "Не отменяйте и не меняйте лекарства сами. Спросите врача, как принимать и хранить их в жару."
+      },
+      "support": [
+        {
+          "source": "cdcheatabout",
+          "passage": "Know the Symptoms"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give pets water and shade.",
+        "ru": "Обеспечьте животным воду и тень."
+      },
+      "support": [
+        {
+          "source": "heatready",
+          "passage": "During Extreme Heat"
+        }
+      ]
+    }
+  ]
+}

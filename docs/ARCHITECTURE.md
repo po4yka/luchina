@@ -1,6 +1,6 @@
 # Luchina architecture
 
-Luchina runs on one iPhone with iOS 27.3. SwiftUI owns the interface and navigation. Swift connects to iOS services and owns persistent state. Two pure Rust functions calculate supply coverage and interpret connectivity observations. The app has no server component.
+Luchina runs on one iPhone with iOS 27.3. SwiftUI owns the interface and navigation. Swift connects to iOS services and owns persistent state. Pure Rust functions calculate supply coverage and interpret connectivity observations. The app has no server component.
 
 This document describes the 0.5 development build. See the [specification](SPECIFICATION.md) for product requirements and the [roadmap](ROADMAP.md) for planned milestones.
 
@@ -67,7 +67,7 @@ flowchart TD
 
 The [country table](../Luchina/Resources/Regions.json) contains a schema version, a common review date, a country-to-profile map and a profile dictionary. Version 1 maps 27 explicit codes to a common EU profile, twelve to individual profiles and 001 to the general profile. A country outside the map resolves to general resources. A missing or invalid catalog falls back to the general guides without call targets. The bundle is the only accepted distribution channel in 0.4.
 
-Each regional profile lists ordered service and number pairs, the source URL, steps per guide language and an optional first probe host. Store dial strings as text. Keep separate numbers for mobile and landline instructions. The view constructs call links only from validated mobile entries. The app has no automatic dialing path. See the [source register](COUNTRY_SUPPORT.md).
+Each regional profile lists ordered service and number pairs, the source URL, steps per guide language and up to two sites for the network check. Store dial strings as text. Keep separate numbers for mobile and landline instructions. The view constructs call links only from validated mobile entries. The app has no automatic dialing path. See the [source register](COUNTRY_SUPPORT.md).
 
 The interface locale controls labels. The optional format override changes displayed dates and quantities. Nine interface languages share each string catalog. A feature can have its own catalog, as [Languages and regions](LOCALIZATION.md#string-catalogs) describes. Only English and Russian are eligible for guides. General and medical guides come from [one file per guide](GUIDES.md). `GuideLibrary` hides each guide whose exact content the owner has not approved. Use English when the interface has no reviewed guide and the user has no override. The guide selection controls text, search and speech. The active country controls the profile and default currency. Saved destinations, home zone and home country never silently change those values. No setting modifies the private plan. The legacy preference combines language and country. Extended state uses a `v2:` prefix and JSON under the same key. A validation failure returns to setup.
 
@@ -251,6 +251,8 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Books](BOOKS.md) describes the offline library, its reader and the protection against untrusted pages.
 
+[Search](SEARCH.md) describes the search in guides, the plan, maps and books.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.
@@ -259,9 +261,7 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 ## Communication
 
-[NetworkCheck](../Luchina/Features/NetworkView.swift) observes the first network path after a user starts a check. It skips the requests if the path is unavailable or ultra-constrained. Otherwise it checks two hosts in sequence. Leaving the screen cancels the task.
-
-The Rust arguments `local` and `foreign` refer to the first and second observations. The host names do not establish server location. Each observation can be true, false or unknown. `diagnose` uses the user's report about calls only when both probes fail. If any required evidence is missing, the result is inconclusive.
+[Network check and energy](CONNECTIVITY.md) describes the checks, the hosts, the conclusions, the battery estimate and the storage of these values.
 
 [SendReportView](../Luchina/Features/Exchange/SendReportView.swift) sends a saved report to one selected iPhone after a confirmation, or prepares a text for the system message composer. The user selects the SMS recipient and the language of the text and confirms in the composer. The language of a member is the first choice. The app cannot receive SMS. Only the [family exchange](#family-exchange) receives data.
 

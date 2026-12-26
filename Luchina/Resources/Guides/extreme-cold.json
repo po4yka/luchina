@@ -1,0 +1,200 @@
+{
+  "format": 1,
+  "id": "extreme-cold",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "wind.snow",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "winterready": {
+      "title": "Winter Weather",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/winter-weather",
+      "region": "US",
+      "published": "2026-11-03",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "infant": {
+      "amount": 1,
+      "unit": "year",
+      "source": "cdcstranded",
+      "quote": "Infants less than one year old should never sleep in a cold room"
+    }
+  },
+  "title": {
+    "en": "Extreme cold",
+    "ru": "Сильный мороз"
+  },
+  "scope": {
+    "en": "For days of hard frost or a snowstorm, at home and outside.",
+    "ru": "Для дней с сильным морозом или метелью, дома и на улице."
+  },
+  "terms": {
+    "en": "cold frost winter storm baby older pipes freeze",
+    "ru": "мороз холод метель зима младенец пожилые трубы замёрзли отопление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay indoors if you can. Keep each trip outside short.",
+        "ru": "По возможности не выходите. На улице бывайте недолго."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Outdoors"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If somebody shivers, speaks unclearly or is confused, use the card “Hypothermia”. If the skin is white or numb, use the card “Frostbite”.",
+        "ru": "Если появились дрожь, невнятная речь или спутанность сознания, действуйте по карточке «Переохлаждение». Если кожа побелела или онемела, действуйте по карточке «Обморожение»."
+      },
+      "support": [
+        {
+          "source": "winterready",
+          "passage": "Learn the signs of, and basic treatments for, frostbite and hypothermia."
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Frostbite and hypothermia"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A baby under {infant} year must not sleep in a cold room. Dress the baby in warm sleep clothes, without pillows and soft blankets. If you cannot keep the home warm, take the baby to a warm place.",
+        "ru": "Младенец до {infant} года не должен спать в холодной комнате. Наденьте на него тёплую одежду для сна, но не кладите рядом подушки и мягкие одеяла. Если дом не прогреть, отвезите ребёнка туда, где тепло."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Babies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In an emergency, warm the baby with your own body. Do not fall asleep in a position where you can roll onto the baby.",
+        "ru": "В крайнем случае грейте младенца своим телом. Не засыпайте в положении, в котором можете навалиться на ребёнка."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Babies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check often on older people: is their home warm? Their bodies often make less heat.",
+        "ru": "Чаще проверяйте, тепло ли дома у пожилых. Их организм часто вырабатывает меньше тепла."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Older Adults"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never heat the home with a cooker, an oven, a barbecue, a camp stove or a generator: carbon monoxide can kill. If there is no heating, use the card “Light and heat without power”.",
+        "ru": "Никогда не обогревайте дом плитой, духовкой, мангалом, походной плиткой или генератором: угарный газ смертелен. Если нет отопления, действуйте по карточке «Свет и тепло без электричества»."
+      },
+      "support": [
+        {
+          "source": "winterready",
+          "passage": "Stay Safe During Winter Weather"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Keep in mind"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "Use generators and other appliances safely."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outside, wear a hat, a scarf over the mouth, mittens, waterproof boots and several loose layers.",
+        "ru": "На улицу наденьте шапку, шарф, который закрывает рот, варежки, непромокаемую обувь и несколько слоёв свободной одежды."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Adults and children should wear:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep your clothes dry. If you shiver all the time, go indoors.",
+        "ru": "Следите, чтобы одежда была сухой. Если дрожь не проходит, идите в тепло."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Additional Tips:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not overwork yourself when you clear snow: the cold already loads the heart.",
+        "ru": "Не перетруждайтесь, когда чистите снег: холод и так нагружает сердце."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Avoid exerting yourself, and stay safe during cleanup."
+        },
+        {
+          "source": "winterready",
+          "passage": "Stay Safe During Winter Weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not drink alcohol to get warm: the body loses heat faster. Eat and drink something warm.",
+        "ru": "Не грейтесь алкоголем: с ним организм быстрее теряет тепло. Ешьте и пейте тёплое."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Eat well-balanced meals, and avoid alcoholic or caffeinated drinks."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "So that the pipes do not freeze, let the taps drip and open the cupboards under the sinks. Never thaw a pipe with a flame.",
+        "ru": "Чтобы трубы не замёрзли, приоткройте краны так, чтобы вода капала, и откройте шкафчики под раковинами. Никогда не отогревайте трубу огнём."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "Keep a water supply."
+        }
+      ]
+    }
+  ]
+}
