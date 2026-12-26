@@ -73,6 +73,8 @@ final class PackageFlowTests: XCTestCase {
         app.terminate()
         let before = server.requests.count
         server.hold("/map.test/1/a.bin", nil)
+        // iOS starts the app for the finished download, but without the arguments of the test. End that process first.
+        if app.wait(for: .runningBackground, timeout: 15) { app.terminate() }
         app.launch()
         openPackages()
         let installed = app.buttons["package.map.test"]

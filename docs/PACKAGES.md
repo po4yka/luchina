@@ -100,6 +100,7 @@ The files are in `Application Support/Packages`. This folder is not in backups. 
 - Two background `URLSession` sessions transfer the files. One never uses mobile data, a personal hotspot or a network in Low Data Mode. The other can use them. The user selects the second one with Use mobile data. The app moves active downloads to the other session when this choice changes.
 - The transfer continues when the user leaves the app or the system ends it. If the user closes the app in the app switcher, iOS stops the transfer. The app then shows it as paused.
 - Pause keeps the received part of each file. If the file on the server changed, the server sends the full file again. The hash check then accepts or refuses it.
+- iOS can start the app in the background when a download finishes. If this occurs before the first unlock after a restart, the saved language and region are not readable. The app then waits and reads them again after the unlock. It does not open the setup, because the setup would replace them.
 - The app asks for the catalog only when the user taps Check for packages.
 
 ## Guide updates and withdrawal
@@ -158,7 +159,7 @@ These points are open. The owner must complete them before a release can accept 
 
 - Create the production key and add the public key to `PackageTrust.keys`.
 - Select the hosting and set `PackageTrust.server` to its HTTPS address.
-- Test a background download, Wi-Fi only, mobile data and a restart on an iPhone.
+- Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
 ### Recommended hosting
 

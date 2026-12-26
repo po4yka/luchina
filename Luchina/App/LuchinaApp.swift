@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 
 @main
@@ -45,16 +46,56 @@ enum SectionTab: Hashable, CaseIterable, Identifiable {
     }
 }
 
+enum StartScreen: Equatable {
+    case main(AppLocale), setup, waiting
+
+    /// iOS can start the app for a download before the first unlock after a restart. The saved selection is then not readable.
+    /// That is not a first run: the setup would replace the saved selection.
+    init(identifier: String, isReadable: Bool) {
+        self = AppLocale(identifier: identifier).map(Self.main) ?? (isReadable ? .setup : .waiting)
+    }
+}
+
+/// Knows if the saved settings are readable. The first unlock and the start of the use both end the wait.
+@Observable @MainActor
+final class SavedSelection {
+    private(set) var isReadable: Bool
+    /// The value after the wait. `AppStorage` can still have the empty value of the start.
+    private(set) var identifier = ""
+    @ObservationIgnored private var unlock: AnyCancellable?
+
+    init(isReadable: Bool = UIApplication.shared.isProtectedDataAvailable, center: NotificationCenter = .default, settings: UserDefaults = .standard) {
+        self.isReadable = isReadable
+        guard !isReadable else { return }
+        // UIKit posts both on the main thread.
+        unlock = center.publisher(for: UIApplication.protectedDataDidBecomeAvailableNotification)
+            .merge(with: center.publisher(for: UIApplication.didBecomeActiveNotification))
+            .first()
+            .sink { [weak self] _ in
+                MainActor.assumeIsolated {
+                    CFPreferencesAppSynchronize(kCFPreferencesCurrentApplication)
+                    self?.identifier = settings.string(forKey: "appLocale") ?? ""
+                    self?.isReadable = true
+                }
+            }
+    }
+}
+
 struct RootView: View {
     @AppStorage("appLocale") private var identifier = ""
+    @State private var saved = SavedSelection()
 
     var body: some View {
-        if let app = AppLocale(identifier: identifier) {
+        switch StartScreen(identifier: identifier.isEmpty ? saved.identifier : identifier, isReadable: saved.isReadable) {
+        case let .main(app):
             MainTabs { identifier = $0.identifier }
                 .environment(\.appLocale, app)
                 .environment(\.locale, app.currentLocale)
-        } else {
+        case .setup:
             SettingsView(draft: .suggested, firstRun: true) { identifier = $0.identifier }
+        case .waiting:
+            // Nobody sees this screen, because the iPhone is locked.
+            Color(uiColor: .systemGroupedBackground)
         }
     }
 }
