@@ -1,7 +1,7 @@
 import Foundation
 
 /// A label on a package identifies a day, without a time or UTC offset.
-struct ExpirationDay: Codable, Equatable {
+struct ExpirationDay: Codable, Hashable {
     let year: Int
     let month: Int
     let day: Int

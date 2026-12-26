@@ -231,7 +231,10 @@ private let cabinet = #""cabinetData":[{"id":"00000000-0000-0000-0000-0000000000
         plan.save(second)
         #expect(plan.medicines[0].owner == "Benjamin")
         #expect(plan.valid)
+        #expect(plan.canRemove(second))
         plan.removeMember(second.id)
+        // The supply estimate needs one person. A member without household supplies can always go.
+        #expect(!plan.canRemove(plan.members[0]) && plan.canRemove(Member(sharesSupplies: false)))
         plan.removeGroup(plan.groups[0].id)
         #expect(plan.valid && plan.confirmations.isEmpty && plan.pets[0].caregiver == nil && plan.windows[0].group == nil)
         #expect(plan.medicines[0].ownerID == nil && plan.medicines[0].owner == "Benjamin")

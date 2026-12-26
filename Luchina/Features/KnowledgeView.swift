@@ -152,8 +152,33 @@ struct EmergencyCall: View {
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(app.text("Call \(contact.number) · \(contact.service.title(app)) · \(app.regionName(app.region))"))
+                .accessibilityLabel(app.callTitle(contact))
             }
+        }
+    }
+}
+
+private extension AppLocale {
+    func callTitle(_ contact: EmergencyContact) -> String {
+        text("Call \(contact.number) · \(contact.service.title(self)) · \(regionName(region))")
+    }
+}
+
+/// Keeps the call on the screen in all steps. Rows above the instruction push it off a short screen.
+private struct CallItem: View {
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        let contacts = app.resources.contacts
+        if contacts.count == 1, let contact = contacts.first, let url = URL(string: "tel:\(contact.number)") {
+            Link(destination: url) { Label(contact.number, systemImage: "phone.fill").labelStyle(.titleAndIcon) }
+                .tint(.red).accessibilityLabel(app.callTitle(contact)).accessibilityIdentifier("guide.call")
+        } else if !contacts.isEmpty {
+            Menu(app.text("Emergency services"), systemImage: "phone.fill") {
+                ForEach(contacts) { contact in
+                    if let url = URL(string: "tel:\(contact.number)") { Link(app.callTitle(contact), destination: url) }
+                }
+            }.tint(.red).accessibilityIdentifier("guide.call")
         }
     }
 }
@@ -172,6 +197,7 @@ struct OpenGuide: Identifiable, Equatable {
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.verticalSizeClass) private var verticalSize
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
@@ -210,6 +236,7 @@ struct GuideView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn ? guide.title : app.text("Step \(step + 1) of \(guide.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
         .onChange(of: step) {
             speaker.stopSpeaking(at: .immediate)
             if guide.steps[step].rhythm == nil { rhythm.stop() }
@@ -234,10 +261,9 @@ struct GuideView: View {
 
     private var instructions: some View {
         List {
-            EmergencyCall()
             Section {
-                // Large text must not push the rhythm off the first screen.
-                if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
+                // Large text must not push the rhythm off the first screen. A landscape screen is too short for both.
+                if verticalSize != .compact { rhythmControl }
                 VStack(alignment: .leading, spacing: 16) {
                     Text(guide.title).font(.headline).foregroundStyle(.secondary)
                     // The first step shows who the card is for. Later the action comes first.
@@ -248,12 +274,14 @@ struct GuideView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
                         .accessibilityFocused($reading)
+                        .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
                     if step > 0 { scope }
                 }
                 .padding(.vertical, 8)
+                if verticalSize == .compact { rhythmControl }
                 if let length = guide.steps[step].timer {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
@@ -283,7 +311,12 @@ struct GuideView: View {
                     }
                 }
             }
+            EmergencyCall()
         }
+    }
+
+    @ViewBuilder private var rhythmControl: some View {
+        if let rate = guide.steps[step].rhythm { RhythmControl(rhythm: rhythm, rate: rate) }
     }
 
     @ViewBuilder private var scope: some View {

@@ -29,11 +29,9 @@ struct MembersView: View {
                             DetailLabel(title: plan.name(of: item.id, app), detail: details(item, plan), symbol: "person.fill", color: .purple)
                         }
                         .buttonStyle(.plain).accessibilityIdentifier("member.row")
-                        .deleteDisabled(item.sharesSupplies && plan.people == 1)
-                    }
-                    .onDelete { rows in
-                        let ids = rows.map { plan.members[$0].id }
-                        failed = !session.update { plan in ids.forEach { plan.removeMember($0) } }
+                        .swipeRemoval(plan.canRemove(item) ? {
+                            failed = !session.update { $0.removeMember(item.id) }
+                        } : nil)
                     }
                     if plan.members.count < 99 {
                         Button(app.text("Add member", table: "Family"), systemImage: "plus.circle.fill") { member = Member() }
@@ -47,10 +45,7 @@ struct MembersView: View {
                                         detail: item.caregiver.map { plan.name(of: $0, app) } ?? app.text("No caregiver", table: "Family"),
                                         symbol: "pawprint.fill", color: .brown)
                         }.buttonStyle(.plain)
-                    }
-                    .onDelete { rows in
-                        let ids = rows.map { plan.pets[$0].id }
-                        failed = !session.update { plan in ids.forEach { plan.removePet($0) } }
+                        .swipeRemoval { failed = !session.update { $0.removePet(item.id) } }
                     }
                     if plan.pets.count < 99 {
                         Button(app.text("Add pet", table: "Family"), systemImage: "plus.circle.fill") { pet = Pet() }
@@ -63,10 +58,7 @@ struct MembersView: View {
                             DetailLabel(title: item.name, detail: item.members.map { plan.name(of: $0, app) }.joined(separator: ", "),
                                         symbol: "person.3.fill", color: .blue)
                         }.buttonStyle(.plain)
-                    }
-                    .onDelete { rows in
-                        let ids = rows.map { plan.groups[$0].id }
-                        failed = !session.update { plan in ids.forEach { plan.removeGroup($0) } }
+                        .swipeRemoval { failed = !session.update { $0.removeGroup(item.id) } }
                     }
                     Button(app.text("Add group", table: "Family"), systemImage: "plus.circle.fill") { group = FamilyGroup() }
                         .accessibilityIdentifier("group.add")
@@ -130,7 +122,8 @@ private struct MemberEditor: View {
     private var lastConsumer: Bool { !plan.members.contains { $0.id != draft.id && $0.sharesSupplies } }
 
     var body: some View {
-        Editor(title: app.text("Member", table: "Family"), valid: draft.phone.contactPhone != nil && (draft.sharesSupplies || !lastConsumer), save: {
+        Editor(title: app.text("Member", table: "Family"), draft: draft,
+               valid: draft.phone.contactPhone != nil && (draft.sharesSupplies || !lastConsumer), remove: remove, save: {
             session.update { $0.save(cleaned) }
         }) {
             Section {
@@ -164,6 +157,11 @@ private struct MemberEditor: View {
                 Text(app.text("Off by default. For your own record, this lets you add a location to a status. The app reads it only when you tap the button.", table: "Family"))
             }
         }
+    }
+
+    private var remove: (() -> Bool)? {
+        guard let saved = plan.members.first(where: { $0.id == draft.id }), plan.canRemove(saved) else { return nil }
+        return { session.update { $0.removeMember(saved.id) } }
     }
 
     private var cleaned: Member {
@@ -223,7 +221,8 @@ private struct PetEditor: View {
     let plan: Household
 
     var body: some View {
-        Editor(title: app.text("Pet", table: "Family"), save: {
+        Editor(title: app.text("Pet", table: "Family"), draft: draft,
+               remove: plan.pets.contains { $0.id == draft.id } ? { session.update { $0.removePet(draft.id) } } : nil, save: {
             draft.name = draft.name.trimmed
             return session.update { $0.save(draft) }
         }) {
@@ -244,7 +243,9 @@ private struct GroupEditor: View {
     let plan: Household
 
     var body: some View {
-        Editor(title: app.text("Group", table: "Family"), valid: !draft.name.trimmed.isEmpty && !draft.members.isEmpty, save: {
+        Editor(title: app.text("Group", table: "Family"), draft: [draft.name, Set(draft.members)] as [AnyHashable],
+               valid: !draft.name.trimmed.isEmpty && !draft.members.isEmpty,
+               remove: plan.groups.contains { $0.id == draft.id } ? { session.update { $0.removeGroup(draft.id) } } : nil, save: {
             session.update { plan in
                 if let index = plan.groups.firstIndex(where: { $0.id == draft.id }) { plan.groups[index] = draft }
                 else { plan.groups.append(draft) }
@@ -273,7 +274,7 @@ private struct DeviceEditor: View {
     let plan: Household
 
     var body: some View {
-        Editor(title: "iPhone", save: {
+        Editor(title: "iPhone", draft: draft, save: {
             session.update { plan in
                 guard let index = plan.devices.firstIndex(where: { $0.id == draft.id }) else { throw VaultError.corrupted }
                 plan.devices[index] = draft
