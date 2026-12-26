@@ -164,6 +164,7 @@ struct TileHeader: Equatable, Sendable {
 struct SavedArea: Identifiable, Sendable {
     static let tilesPath = "map.pmtiles"
     static let placesPath = "places.json"
+    static let routesPath = "routes.tar"
 
     let manifest: PackageManifest
     let tiles: URL
@@ -171,6 +172,8 @@ struct SavedArea: Identifiable, Sendable {
     let places: PlaceIndex
     /// The map opens without the list of places if this file is damaged.
     let placesFailed: Bool
+    /// The road tiles of Valhalla. A map can have none.
+    let routes: URL?
 
     var id: String { "\(manifest.id)/\(manifest.version)" }
 
@@ -182,6 +185,7 @@ struct SavedArea: Identifiable, Sendable {
         header = try TileHeader(start, size: Int(file.seekToEnd()))
         manifest = package.manifest
         self.tiles = tiles
+        routes = package.url(Self.routesPath)
         if let url = package.url(Self.placesPath) {
             let entry = package.manifest.files.first { $0.path == Self.placesPath }
             let index = (entry?.size ?? 0) <= PlaceIndex.sizeLimit ? try? PlaceIndex(Data(contentsOf: url)) : nil

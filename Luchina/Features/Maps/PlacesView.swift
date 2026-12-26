@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PlacesView: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     let model: MapModel
     let area: SavedArea
     let close: () -> Void
@@ -19,6 +20,20 @@ struct PlacesView: View {
             if area.placesFailed {
                 // An empty list would say that the area has no such places.
             } else if search.isEmpty {
+                if case let .point(point) = model.origin {
+                    RouteLink(model: model, area: area, destination: Destination(name: nil, coordinate: point),
+                              title: app.text("Route to the selected point", table: "Maps"), close: close)
+                        .accessibilityIdentifier("places.route")
+                }
+                let pins = MapPin.visible(in: session)
+                if !pins.isEmpty {
+                    Section(app.text("Meeting points")) {
+                        ForEach(pins.indices, id: \.self) { index in
+                            RouteLink(model: model, area: area, destination: Destination(name: pins[index].name, coordinate: pins[index].coordinate, isPrivate: true),
+                                      title: pins[index].name, close: close)
+                        }
+                    }
+                }
                 Section {
                     ForEach(PlaceKind.allCases, id: \.self) { kind in
                         if let hit = nearest[kind] {
@@ -119,9 +134,10 @@ private struct HitRows: View {
 }
 
 /// Shows and changes the point that the distances start from.
-private struct OriginSection: View {
+struct OriginSection: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
+    var isRoute = false
 
     private var text: String {
         switch model.origin {
@@ -146,12 +162,16 @@ private struct OriginSection: View {
                     .accessibilityIdentifier("places.denied")
             }
             if model.origin != .center {
-                Button(app.text("Use the center of the map", table: "Maps"), systemImage: "scope") { model.origin = .center }
+                Button(app.text("Use the center of the map", table: "Maps"), systemImage: "scope") {
+                    // The start of a route stays at its point.
+                    model.origin = .center
+                    if isRoute { model.origin = .point(model.start) }
+                }
             }
         } header: {
-            Text(app.text("Distances from", table: "Maps"))
+            Text(isRoute ? app.text("Route from", table: "Maps") : app.text("Distances from", table: "Maps"))
         } footer: {
-            Text(app.text("Distances are in a straight line. The way on foot or by car is longer.", table: "Maps"))
+            if !isRoute { Text(app.text("Distances are in a straight line. The way on foot or by car is longer.", table: "Maps")) }
         }
     }
 }
@@ -205,6 +225,9 @@ struct PlaceView: View {
             }
             OriginSection(model: model)
             Section {
+                RouteLink(model: model, area: area, destination: Destination(name: place.title(app), coordinate: place.coordinate),
+                          title: app.text("Route to this place", table: "Maps"), close: close)
+                    .accessibilityIdentifier("place.route")
                 Button(app.text("Show on the map", table: "Maps"), systemImage: "map") {
                     model.show(place)
                     close()

@@ -10,6 +10,7 @@ A map is a [package](PACKAGES.md) of the type `map`. The date in `published` is 
 | --- | --- |
 | `map.pmtiles` | Required. A PMTiles 3 archive with vector tiles in the [Protomaps schema](https://docs.protomaps.com/basemaps/layers) 4, compressed with gzip. |
 | `places.json` | Optional. Hospitals, clinics, pharmacies, water points, police, fire stations, fuel, food shops and transport from OpenStreetMap. |
+| `routes.tar` | Optional. The road tiles of [Valhalla](https://github.com/valhalla/valhalla) 3. Without this file, the map has no routes and tells the user the reason. |
 
 ```json
 {
@@ -40,6 +41,28 @@ The script leaves out places with the access `private` or `no` and places that a
 | --- | --- | --- | --- |
 | Andorra, zoom 0–15 | 8.7 MB | 30 KB | 309 |
 
+### Road tiles
+
+`build-map.py` does not make `routes.tar`. Use [build-routes.py](../scripts/build-routes.py) with the same OpenStreetMap file, so that the dates agree:
+
+```bash
+./scripts/build-routes.py --osm andorra-latest.osm.pbf --tool pyvalhalla-3.9.3-cp312-abi3-macosx_15_0_arm64.whl routes.tar
+```
+
+The tool is the builder in [pyvalhalla 3.9.3](https://pypi.org/project/pyvalhalla/3.9.3/) (MIT, 26 MB). The script checks its SHA-256 `6dd2f5178fceef31a0b0cdfb905243a1603dfbd9f6e77f598507f97fd0eb134f` and downloads nothing. The tool is not in the app and not in the repository. It works without a network. Andorra takes about 16 seconds and gives 3.1 MB. The same input gives the same file.
+
+valhalla-mobile 0.6.6 contains Valhalla 3.9.2. The five changes between 3.9.2 and 3.9.3 do not touch the tile format, and the library compares only the first number of the version.
+
+The script uses no file for country borders, time zones and heights, because each of them needs a separate download. The effects on the routes are:
+
+- The builder assumes traffic on the right side. Do not publish routes for a country with traffic on the left side without the file for borders.
+- The rules that a country has for unmarked roads are not applied, for example the default access on foot. Only the marks in the data count.
+- A border crossing adds no time.
+- A restriction for some hours of the day is not applied.
+- Slopes do not change the time or the choice of the route.
+
+The road tiles have a fixed grid, so they can cover more than the map. The app refuses a start or an end outside the map.
+
 ## Display
 
 - [MapLibre Native](DEPENDENCIES.md) 7.1.0 draws the map. [MapStyle.json](../Luchina/Resources/MapStyle.json) contains the layers, and [MapStyle.swift](../Luchina/Features/Maps/MapStyle.swift) adds the colors, the language of the names and the addresses of the files.
@@ -55,16 +78,34 @@ The app never says that a place is open or that water is safe. Each list shows t
 
 The meeting points are on the map only while the plan is unlocked. After a lock, the app removes them from the map.
 
+## Routes
+
+[RouteEngine](../Luchina/Data/Routes.swift) finds a route on foot or by car on the iPhone. The end is a listed place, a selected point on the map, or a meeting point of the unlocked plan. The start is the same point that the distances use, and it does not move when the user moves the map. After a lock, the app removes a route to a meeting point.
+
+| Case | Message |
+| --- | --- |
+| The start or the end is outside the saved map | Download a larger map, or select another point. |
+| No road within 1 km of the start or the end | The data has no road or path there. |
+| The roads do not connect the points | A way can exist outside the saved area. |
+| More than 250 km on foot or 5000 km by car | The distance is too long. |
+| `routes.tar` is damaged | Remove the map and download it again. |
+
+If the nearest road is 50 m or more from the start or the end, the app shows this distance. The time has no stops and no traffic. Each route has a warning that the app does not know about closed roads, damage or danger.
+
+The tests compare routes with known roads: about 1.7 km on foot from the capital to Escaldes, 6.7 km by car to Encamp, and 21 km by car from Encamp to Pas de la Casa on the CG-2.
+
+The setup of the engine has no address of a server. A check of the network functions of the process during six pairs of points found only the local socket of the system log.
+
 ## Size and memory
 
 These values are from 26 December 2026. The app size is a Release build for iPhone without a signature. The memory is a Debug build in the iPhone Air simulator with the sample area from `TestSupport/Map/`. A physical iPhone can give other values.
 
-| Value | Without maps | With maps |
-| --- | --- | --- |
-| App on the iPhone | 20.3 MB | 29.4 MB |
-| Compressed app | 9.3 MB | 12.8 MB |
-| Memory on the Now tab | – | 43 MB |
-| Memory with the open map | – | 50 MB, and 56 MB after two zoom steps |
+| Value | Without maps | With maps | With maps and routes |
+| --- | --- | --- | --- |
+| App on the iPhone | 20.3 MB | 29.4 MB | 43.8 MB |
+| Compressed app | 9.3 MB | 12.8 MB | 16.3 MB |
+| Memory on the Now tab | – | 43 MB | Not measured |
+| Memory with the open map | – | 50 MB, and 56 MB after two zoom steps | Not measured |
 
 The first map also stores 1.7 MB of drawn letters in the caches folder.
 
@@ -72,5 +113,6 @@ The first map also stores 1.7 MB of drawn letters in the caches folder.
 
 - The search looks at the name, the street and the type of the listed places. It does not find each street or address.
 - The search reads all places. The app refuses a list with more than 100,000 places and tells the user that the list cannot be opened.
+- A route has no live position, no spoken directions and no traffic. The app finds one route and no alternatives.
 - Two saved maps do not show at the same time.
 - VoiceOver cannot read the drawn map. The list of places gives the same places with distance and direction.

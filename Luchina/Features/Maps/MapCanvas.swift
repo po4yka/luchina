@@ -55,6 +55,8 @@ struct MapCanvas: UIViewRepresentable {
     let glyphs: String?
     let model: MapModel
     let pins: [MapPin]
+    let destination: Destination?
+    let line: [CLLocationCoordinate2D]
     let onSelect: (Place) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
@@ -97,7 +99,7 @@ struct MapCanvas: UIViewRepresentable {
         private var view: MapCanvas
         private var look: Look
         private var command: MapModel.Command?
-        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?)?
+        private var shown: (pins: [MapPin], origin: MapModel.Origin, selected: Place?, destination: Destination?, length: Int, mode: RouteMode)?
 
         init(_ view: MapCanvas) {
             self.view = view
@@ -132,6 +134,8 @@ struct MapCanvas: UIViewRepresentable {
                 self.command = command
                 switch command.action {
                 case let .show(point): map.setCenter(point, zoomLevel: max(map.zoomLevel, 15.5), animated: !UIAccessibility.isReduceMotionEnabled)
+                case let .fit(line):
+                    map.setVisibleCoordinates(line, count: UInt(line.count), edgePadding: .init(top: 60, left: 40, bottom: 60, right: 80), animated: !UIAccessibility.isReduceMotionEnabled)
                 case let .zoom(steps): map.setZoomLevel(map.zoomLevel + steps, animated: !UIAccessibility.isReduceMotionEnabled)
                 }
             }
@@ -142,6 +146,7 @@ struct MapCanvas: UIViewRepresentable {
         func mapView(_ map: MLNMapView, didFinishLoading style: MLNStyle) {
             for kind in PlaceKind.allCases { style.setImage(Self.icon(kind.symbol, kind.color), forName: kind.rawValue) }
             style.setImage(Self.icon("flag.fill", .systemBlue), forName: "meeting-point")
+            style.setImage(Self.icon("flag.checkered", .black), forName: "route-end")
             (style.source(withIdentifier: "places") as? MLNShapeSource)?.shape = MLNShapeCollectionFeature(shapes: view.area.places.places.map(feature))
             shown = nil
             drawPlan(style)
@@ -162,7 +167,16 @@ struct MapCanvas: UIViewRepresentable {
             }
             if shown == nil || shown?.origin != model.origin { set("origin", Self.shapes(model.origin)) }
             if shown == nil || shown?.selected != model.selected { set("selected", model.selected.map { [feature($0)] } ?? []) }
-            shown = (view.pins, model.origin, model.selected)
+            if shown == nil || shown?.destination != view.destination || shown?.length != view.line.count || shown?.mode != model.mode {
+                var line = view.line
+                let end = view.destination.map { destination in
+                    let point = MLNPointFeature()
+                    point.coordinate = destination.coordinate
+                    return point
+                }
+                set("route", (line.count > 1 ? [MLNPolylineFeature(coordinates: &line, count: UInt(line.count))] : []) + (end.map { [$0] } ?? []))
+            }
+            shown = (view.pins, model.origin, model.selected, view.destination, view.line.count, model.mode)
         }
 
         private func feature(_ place: Place) -> MLNPointFeature {
