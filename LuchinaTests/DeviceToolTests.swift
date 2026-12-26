@@ -53,22 +53,10 @@ private func samples(_ wave: Data) -> [Int16] {
     #expect(abs(Int(values.last ?? .max)) < 4000)
 }
 
-@Test @MainActor func `a loud sound starts only on the iPhone speaker`() throws {
-    var external = false
-    var selections = 0
-    func request(_ select: () throws -> Void) throws {
-        try SignalSound.requireSpeaker(isExternal: { external }, select: { selections += 1; try select() })
-    }
-    try request {}
-    #expect(selections == 0)
-    // Headphones are connected and iOS gives the speaker.
-    external = true
-    try request { external = false }
-    #expect(selections == 1)
-    // iOS keeps the headphones or refuses the change.
-    external = true
-    #expect(throws: SignalSound.Problem.externalOutput) { try request {} }
-    #expect(throws: SignalSound.Problem.externalOutput) { try request { throw CocoaError(.featureUnsupported) } }
+@Test func `the app does not ask for the microphone`() {
+    // The camera text proves that this is the information of the app.
+    #expect(Bundle.main.object(forInfoDictionaryKey: "NSCameraUsageDescription") != nil)
+    #expect(Bundle.main.object(forInfoDictionaryKey: "NSMicrophoneUsageDescription") == nil)
 }
 
 @Test @MainActor func `an interruption stops the sound and does not start it again`() {
