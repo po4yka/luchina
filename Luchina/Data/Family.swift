@@ -125,6 +125,9 @@ extension Household {
         for index in medicines.indices where medicines[index].ownerID == id { medicines[index].owner = name }
     }
 
+    /// The supply estimate needs one person or more.
+    func canRemove(_ member: Member) -> Bool { !member.sharesSupplies || people > 1 }
+
     mutating func removeMember(_ id: UUID) {
         members.removeAll { $0.id == id }
         for index in pets.indices where pets[index].caregiver == id { pets[index].caregiver = nil }

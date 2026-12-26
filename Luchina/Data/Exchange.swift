@@ -231,7 +231,7 @@ struct Exchange: Codable, Equatable {
 
 // MARK: Event content
 
-struct GeoPoint: Codable, Equatable {
+struct GeoPoint: Codable, Hashable {
     let latitude: Double
     let longitude: Double
     /// Metres.

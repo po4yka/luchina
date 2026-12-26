@@ -67,30 +67,28 @@ struct ShoppingView: View {
     }
 
     private func purchaseRow(_ row: Purchase, saved: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+        VStack(alignment: .leading, spacing: 0) {
             Button { editing = row } label: {
                 let detail = app.quantity(row.amount) + " " + row.item.unit.title(app)
                 DetailLabel(title: row.item.title(app), detail: detail + (saved ? "" : " · " + app.text("Shortfall")),
                             symbol: row.bought ? "checkmark.circle.fill" : "cart", color: row.bought ? .green : .blue)
             }.accessibilityIdentifier(saved ? "purchase.saved" : "purchase.suggestion")
-            Button(row.bought ? app.text("Undo purchase") : app.text("Mark as bought")) {
+            Button {
                 failed = !session.update { plan in
                     var changed = row
                     changed.bought.toggle()
                     plan.inventory.purchases.removeAll { $0.id == row.id }
                     plan.inventory.purchases.append(changed)
                 }
-            }
+            } label: {
+                Text(row.bought ? app.text("Undo purchase") : app.text("Mark as bought")).frame(minHeight: 44).contentShape(.rect)
+            }.accessibilityIdentifier("purchase.toggle")
             if row.bought {
-                Button(app.text("Add to inventory")) { receiving = row }
+                Button { receiving = row } label: { Text(app.text("Add to inventory")).frame(minHeight: 44).contentShape(.rect) }
             }
         }.buttonStyle(.borderless)
-            .swipeActions {
-                if saved {
-                    Button(app.text("Remove"), role: .destructive) {
-                        failed = !session.update { $0.inventory.purchases.removeAll { $0.id == row.id } }
-                    }
-                }
-            }
+            .swipeRemoval(saved ? {
+                failed = !session.update { $0.inventory.purchases.removeAll { $0.id == row.id } }
+            } : nil)
     }
 }

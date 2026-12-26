@@ -102,7 +102,7 @@ private struct LabelReview: View {
     @State private var copied = false
 
     var body: some View {
-        Editor(title: app.text("Read label"), valid: keep || copied, save: {
+        Editor(title: app.text("Read label"), draft: [draft, keep] as [AnyHashable], valid: keep || copied, save: {
             if keep, let photo { draft.photos.append(photo) }
             commit(draft)
             return true

@@ -23,9 +23,9 @@ Use five stable tabs with one `NavigationStack` per tab inside the system `TabVi
 | Guides | Regional information, search and offline steps | Open a guide and follow one step at a time |
 | Communication | Check state, time, site responses and the user's observation about calls | Start a check |
 
-Use `NavigationLink` for a detail view and system disclosure indicators. Change the selected tab for a cross-tab action. Present Urgent in a sheet so that the user can return to an unfinished form. Place sourced mobile actions above the steps. Label each service and preserve leading zeros. Keep landline instructions separate. Include the region in the visible and spoken labels.
+Use `NavigationLink` for a detail view and system disclosure indicators. Change the selected tab for a cross-tab action. Present Urgent in a sheet so that the user can return to an unfinished form. Keep the call in the toolbar of each step, so that it stays on the screen. Put the sourced mobile numbers below the instruction, because rows above it push it off a landscape screen. Label each service and preserve leading zeros. Keep landline instructions separate. Include the region in the visible and spoken labels.
 
-Use a sheet with Cancel and Save for an edit. Keep the system appearance of authentication and message composition.
+Give each link in a list its own row. Use a sheet with Cancel and Save for an edit. If the draft changed, ask before Cancel closes the sheet, and do not let a swipe close it. Keep the system appearance of authentication and message composition.
 
 ## Visual rules
 
