@@ -280,7 +280,7 @@ struct PackageFolder: Sendable {
     private func checkTiles(_ manifest: PackageManifest) throws {
         let (path, tiles): (String, TileHeader.Tiles)
         switch manifest.type {
-        case .map: (path, tiles) = (SavedArea.tilesPath, .vector)
+        case .map: (path, tiles) = (TileCheck.mapPath, .vector)
         case .images: (path, tiles) = (SavedImages.tilesPath, .webP)
         default: return
         }
