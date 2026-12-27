@@ -451,6 +451,24 @@ private let part = "tiles/a.bin"
 }
 
 @Suite(.serialized) @MainActor struct PackageRecoveryTests {
+    @Test(arguments: [("map", "map.pmtiles", "andorra", "andorra-images"), ("images", "images.pmtiles", "andorra-images", "andorra")])
+    func `an update with refused tiles keeps the installed version`(type: String, path: String, good: String, bad: String) async throws {
+        let test = try Fixture()
+        let tiles = try sample(good, "pmtiles")
+        try await test.install(TestPackage(type: type, files: [path: tiles]))
+        // The signature and the hashes are correct, but the tiles have the other type or no file.
+        for (version, files) in [(2, [path: try sample(bad, "pmtiles")]), (3, ["other.pmtiles": tiles])] {
+            test.server.publish(TestPackage(version: version, type: type, files: files))
+            await test.store.checkForPackages()
+            // Without the wait, the failure of the version before ends the test too early.
+            await test.store.start("map.test").value
+            try await test.fails(.invalid)
+            #expect(test.store.transfers["map.test"]?.manifest.version == version)
+            #expect(test.store.installed["map.test"]?.manifest.version == 1)
+            #expect(try test.content("map.test", path) == tiles)
+        }
+    }
+
     @Test func `a broken staged update never removes the installed version`() async throws {
         let test = try Fixture()
         try await test.install(TestPackage(files: [part: bytes(100)]))
