@@ -31,7 +31,11 @@ final class DiscreetFlowTests: XCTestCase {
         let field = app.searchFields.firstMatch
         XCTAssertTrue(field.appears() && field.becomesHittable(timeout: 6))
         field.tap()
-        field.typeText(word + "\n")
+        // Text that comes while the keyboard still opens can leave a keyboard without a field on the screen.
+        Thread.sleep(forTimeInterval: 2)
+        field.typeText(word)
+        Thread.sleep(forTimeInterval: 1)
+        field.typeText("\n")
     }
 
     private func checkStart(file: StaticString = #filePath, line: UInt = #line) {
