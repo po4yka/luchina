@@ -67,7 +67,13 @@ final class MapModel {
     private static let areaKey = "mapArea"
     private static let imagesKey = "mapImages"
     private var savedImages: [SavedImages] = []
-    var showsImages: Bool { didSet { settings.set(showsImages, forKey: Self.imagesKey) } }
+    var showsImages: Bool {
+        didSet {
+            settings.set(showsImages, forKey: Self.imagesKey)
+            // The map draws again and reports a new failure.
+            drawingFailed = false
+        }
+    }
 
     init(settings: UserDefaults = .standard) {
         self.settings = settings
@@ -76,10 +82,11 @@ final class MapModel {
 
     var area: SavedArea? { if case let .ready(area, _) = state { area } else { nil } }
 
-    /// The images of this area, also if the map does not show them. The smallest box wins, and then the latest date.
+    /// The images of this area, also if the map does not show them. The package that covers most of the area wins, and then the latest date.
     var areaImages: SavedImages? {
-        guard let center = area?.header.center else { return nil }
-        return savedImages.first { $0.header.contains(center) }
+        guard let header = area?.header else { return nil }
+        return savedImages.map { ($0, $0.header.overlap(header)) }.filter { $0.1 > 0 }
+            .max { ($0.1, $0.0.manifest.published, $0.0.manifest.id) < ($1.1, $1.0.manifest.published, $1.0.manifest.id) }?.0
     }
 
     var images: SavedImages? { showsImages ? areaImages : nil }
@@ -87,12 +94,12 @@ final class MapModel {
     /// Opens the packages with images. A damaged package has no effect on the map.
     func openImages(_ packages: [InstalledPackage]) async {
         let found = await Task.detached(priority: .userInitiated) {
-            packages.compactMap { try? SavedImages($0) }.sorted {
-                let (a, b) = ($0.header.degrees, $1.header.degrees)
-                return a == b ? ($0.manifest.published, $0.manifest.id) > ($1.manifest.published, $1.manifest.id) : a < b
-            }
+            packages.compactMap { try? SavedImages($0) }
         }.value
-        if !Task.isCancelled { savedImages = found }
+        guard !Task.isCancelled else { return }
+        let earlier = images
+        savedImages = found
+        if images != earlier { drawingFailed = false }
     }
 
     var start: CLLocationCoordinate2D {

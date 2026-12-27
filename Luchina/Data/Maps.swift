@@ -173,8 +173,10 @@ struct TileHeader: Equatable, Sendable {
 
     var center: CLLocationCoordinate2D { .init(latitude: (south + north) / 2, longitude: (west + east) / 2) }
 
-    /// The size of the box in square degrees.
-    var degrees: Double { (east - west) * (north - south) }
+    /// The area that both boxes contain, in square degrees.
+    func overlap(_ other: Self) -> Double {
+        max(0, min(east, other.east) - max(west, other.west)) * max(0, min(north, other.north) - max(south, other.south))
+    }
 
     /// The zoom level that shows the complete area in a view. The world has a width of 512 points at level 0.
     func zoomToFit(width: Double, height: Double) -> Double {

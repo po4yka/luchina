@@ -14,7 +14,7 @@ final class MapFlowTests: XCTestCase {
         func sample(_ name: String, _ type: String) throws -> Data {
             try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
         }
-        server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
+        server.publish(TestPackage(id: "map.andorra", type: "map", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
                                                            "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data],
                                    changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
         if images {
@@ -24,7 +24,7 @@ final class MapFlowTests: XCTestCase {
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-showHiddenGuides", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
-        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", images ? "UICTContentSizeCategoryAccessibilityXXXL" : "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         app.openTab(3)
         XCTAssertTrue(element("map.empty").waitForExistence(timeout: 8))
@@ -46,7 +46,12 @@ final class MapFlowTests: XCTestCase {
         // The map opens in the tab as soon as the package is installed.
         XCTAssertTrue(app.buttons["map.places"].waitForExistence(timeout: 30) || back(), app.debugDescription)
         XCTAssertTrue(element("map.drawn").waitForExistence(timeout: 30), app.debugDescription)
-        if images { XCTAssertTrue(app.buttons["map.images"].waitForExistence(timeout: 30), app.debugDescription) }
+        if images {
+            // With large text, the switch is in the options.
+            if large { tap(app.buttons["map.options"]) }
+            XCTAssertTrue(app.reach(large ? app.switches["map.options.images"] : app.buttons["map.images"]), app.debugDescription)
+            if large { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        }
         // The next steps have no server.
         server.stop()
     }
@@ -73,17 +78,37 @@ final class MapFlowTests: XCTestCase {
     private func checkImages(_ locale: String, large: Bool = false) throws {
         try open(locale, large: large, images: true)
         XCTAssertFalse(element("map.images.attribution").exists)
-        tap(app.buttons["map.images"])
-        XCTAssertTrue(app.buttons["map.images"].isSelected)
+        toggleImages(large)
         // The source and the date of the images are always visible with the images.
         let text = element("map.images.attribution")
         XCTAssertTrue(text.waitForExistence(timeout: 5))
         XCTAssertTrue(text.label.contains("Copernicus") && text.label.contains("2026"), text.label)
         XCTAssertFalse(element("map.notice").exists)
         capture("images-\(locale)")
-        // The text must leave space for the button that hides the images.
-        tap(app.buttons["map.images"])
-        XCTAssertFalse(text.exists)
+        if large {
+            tap(app.buttons["map.places"])
+            tap(app.buttons["places.hospital"])
+            tap(app.buttons["place.w194554955"])
+            tap(app.buttons["place.route"])
+            tap(app.buttons["route.show"])
+            XCTAssertTrue(app.buttons["map.route"].waitForExistence(timeout: 8))
+            capture("images-route-\(locale)")
+            // The two texts and the route leave space for the map and its buttons.
+            XCTAssertGreaterThanOrEqual(app.buttons["map.zoomIn"].frame.minY, app.navigationBars.firstMatch.frame.maxY)
+            XCTAssertLessThanOrEqual(app.buttons["map.zoomOut"].frame.maxY, app.buttons["map.route"].frame.minY)
+        }
+        toggleImages(large)
+        XCTAssertTrue(text.waitForNonExistence(timeout: 5))
+    }
+
+    private func toggleImages(_ large: Bool) {
+        guard large else { return tap(app.buttons["map.images"]) }
+        tap(app.buttons["map.options"])
+        let toggle = app.switches["map.options.images"]
+        XCTAssertTrue(app.reach(toggle))
+        // The row is a switch that contains the switch itself.
+        (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).tap()
+        app.navigationBars.buttons.element(boundBy: 0).tap()
     }
 
     func testShowsSatelliteImages() throws { try checkImages("en-001") }

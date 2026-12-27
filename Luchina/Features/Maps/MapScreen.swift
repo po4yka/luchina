@@ -15,6 +15,7 @@ struct MapScreen: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(Session.self) private var session
     let model: MapModel
     var store = PackageStore.shared
@@ -141,7 +142,8 @@ struct MapScreen: View {
 
     private var zoomButtons: some View {
         VStack(spacing: 12) {
-            if model.areaImages != nil {
+            // At accessibility sizes, the map has no space for a third button. The options have the switch.
+            if model.areaImages != nil, !textSize.isAccessibilitySize {
                 Button(app.text("Satellite images", table: "Maps"), systemImage: model.showsImages ? "photo.fill" : "photo") {
                     model.showsImages.toggle()
                 }
@@ -205,13 +207,14 @@ struct MapScreen: View {
             Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                // Two sources below the map need space. The options show both in the full text size.
+                .dynamicTypeSize(...(model.images == nil ? .accessibility5 : .accessibility1))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("map.attribution")
             if let images = model.images?.manifest {
                 Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    // The map and its buttons need space. The options show the source in the full text size.
                     .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("map.images.attribution")
@@ -266,7 +269,7 @@ private struct MapButton: ButtonStyle {
 struct MapOptions: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
-    let model: MapModel
+    @Bindable var model: MapModel
     let packages: [InstalledPackage]
 
     var body: some View {
@@ -308,7 +311,8 @@ struct MapOptions: View {
                 }
             }
             if let images = model.areaImages?.manifest {
-                Section(app.text("Satellite images", table: "Maps")) {
+                Section {
+                    Toggle(app.text("Satellite images", table: "Maps"), isOn: $model.showsImages).accessibilityIdentifier("map.options.images")
                     Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
                     LabeledContent(app.text("License", table: "Packages"), value: images.license)
                     Link(app.text("Source", table: "Packages"), destination: images.source)

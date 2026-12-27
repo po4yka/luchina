@@ -23,7 +23,7 @@ func package(id: String = "map.andorra", _ changes: [String: Data] = [:], region
     for (path, data) in files { try data.write(to: folder.appending(path: "Files/" + path)) }
     var fields: [String: any Sendable] = ["license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors"]
     if let regions { fields["regions"] = regions }
-    let manifest = try PackageManifest.read(TestPackage(id: id, files: files, changes: fields).manifest, app: "9.0.0")
+    let manifest = try PackageManifest.read(TestPackage(id: id, type: "map", files: files, changes: fields).manifest, app: "9.0.0")
     return InstalledPackage(manifest: manifest, folder: folder)
 }
 
@@ -232,6 +232,12 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
         #expect(layers.prefix(place).contains("water") && layers.prefix(place).contains("green"))
         #expect(layers.suffix(from: place).contains("minor") && layers.suffix(from: place).contains("route") && layers.suffix(from: place).contains("places"))
         #expect(!text.contains("http"))
+        // The paths have a light edge, and the ground of an airport does not cover its image.
+        #expect(layers.firstIndex(of: "paths-casing").map { $0 + 1 } == layers.firstIndex(of: "paths"))
+        #expect(!text.contains("aerodrome"))
+        // The dark streets have too little contrast on the images.
+        let dark = try MapStyle.json(tiles: URL(filePath: "/map.pmtiles"), glyphs: glyphs, images: URL(filePath: "/images.pmtiles"), language: .english, isDark: true)
+        #expect(!dark.contains("#4b5057"))
     }
 }
 
@@ -383,6 +389,35 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
         #expect(count("points") == 0 && count("places") > 0)
     }
 
+    /// The canvas, and not only the style, uses the choice of the user.
+    @Test func canvasShowsAndHidesTheImages() async throws {
+        let name = "map-\(UUID().uuidString)"
+        let settings = try #require(UserDefaults(suiteName: name))
+        defer { settings.removePersistentDomain(forName: name) }
+        let model = MapModel(settings: settings)
+        model.showsImages = true
+        await model.open([try package()])
+        await model.openImages([try images()])
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: Host(model: model).environment(Session()))
+        window.isHidden = false
+        defer { window.isHidden = true }
+        func find(_ view: UIView) -> MLNMapView? { view as? MLNMapView ?? view.subviews.lazy.compactMap(find).first }
+        /// `nil` until the style is complete.
+        func hasImages() -> Bool? {
+            guard let style = window.rootViewController.flatMap({ find($0.view) })?.style, style.layer(withIdentifier: "water") != nil else { return nil }
+            return style.layer(withIdentifier: "images") != nil
+        }
+        for shows in [true, false, true] {
+            model.showsImages = shows
+            let end = ContinuousClock.now + .seconds(20)
+            while hasImages() != shows, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+            #expect(hasImages() == shows)
+        }
+        #expect(!model.drawingFailed)
+    }
+
     /// Proves that the check above sees a request, and that the request does not reach a server.
     @Test func requestIsRefusedAndCounted() async throws {
         let server = try PackageServer()
@@ -483,19 +518,34 @@ private func images(id: String = "images.andorra", _ data: Data? = nil, date: St
     #expect(model.areaImages?.manifest.id == "images.andorra" && model.images == nil)
     model.showsImages = true
     #expect(model.images != nil && MapModel(settings: settings).showsImages)
-    // The archive says that it covers only a part of the world far from the map.
-    var other = try sample("andorra-images", "pmtiles")
-    for (offset, degrees) in [(102, 44.0), (106, 41.0), (110, 45.0), (114, 42.0)] {
-        withUnsafeBytes(of: Int32(degrees * 1e7).littleEndian) { other.replaceSubrange(offset ..< offset + 4, with: $0) }
+    func box(_ id: String, _ values: [Double], date: String = "2026-03-31") throws -> InstalledPackage {
+        var data = try sample("andorra-images", "pmtiles")
+        for (index, degrees) in values.enumerated() {
+            withUnsafeBytes(of: Int32(degrees * 1e7).littleEndian) { data.replaceSubrange(102 + 4 * index ..< 106 + 4 * index, with: $0) }
+        }
+        return try images(id: id, data, date: date)
     }
-    await model.openImages([try images(id: "images.b", other)])
+    let far = try box("images.far", [44, 41, 45, 42])
+    model.drawingFailed = true
+    await model.openImages([far])
     #expect(model.areaImages == nil && model.images == nil)
-    // The smallest box wins, and then the latest date.
-    var large = try sample("andorra-images", "pmtiles")
-    withUnsafeBytes(of: Int32(-5e7).littleEndian) { large.replaceSubrange(102 ..< 106, with: $0) }
-    await model.openImages([try images(id: "images.a", large), try images(id: "images.b", date: "2025-06-30"), try images(id: "images.c", date: "2026-06-30"),
-                            try images(id: "images.d", date: "2024-06-30")])
-    #expect(model.images?.manifest.id == "images.c")
+    #expect(!model.drawingFailed, "The message belongs to the images that are gone")
+    // The map is between 1.51 and 1.54 east. A box beside its middle is better than no images.
+    let edge = try box("images.edge", [1.4, 42.4, 1.515, 42.6])
+    await model.openImages([far, edge])
+    #expect(model.images?.manifest.id == "images.edge")
+    // The box that covers most of the map wins against a small one at its middle.
+    let middle = try box("images.middle", [1.52, 42.505, 1.53, 42.51], date: "2026-09-30")
+    let country = try box("images.country", [1, 42, 2, 43])
+    await model.openImages([middle, country, edge])
+    #expect(model.images?.manifest.id == "images.country")
+    // Two boxes cover the complete map, so the size of the rest has no effect and the later date wins.
+    await model.openImages([try box("images.new", [0.9, 42, 2.1, 43], date: "2026-06-30"), country])
+    #expect(model.images?.manifest.id == "images.new")
+    model.drawingFailed = true
+    model.showsImages = false
+    #expect(!model.drawingFailed && model.images == nil)
+    model.showsImages = true
     await model.openImages([])
     #expect(model.images == nil)
 }
