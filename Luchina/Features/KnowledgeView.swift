@@ -97,6 +97,8 @@ struct KnowledgeView: View {
     @State private var cache = GuideSearchCache()
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
 
     private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
 
@@ -106,6 +108,15 @@ struct KnowledgeView: View {
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
             EmergencyCall()
+            // Urgent shows only what helps at once.
+            if let session, !session.urgent {
+                Section {
+                    NavigationLink(value: SearchTarget.question(words)) {
+                        DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")
+                    }
+                    .accessibilityIdentifier("answers.open")
+                }
+            }
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)

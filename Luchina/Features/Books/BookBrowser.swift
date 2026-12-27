@@ -129,6 +129,8 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     @ObservationIgnored private var decision = 0
     @ObservationIgnored private var redirected = false
     @ObservationIgnored private var restarted = false
+    /// The text to show after the next load.
+    @ObservationIgnored private var passage: String?
     @ObservationIgnored private let isManual: Bool
 
     init(isManual: Bool = false, resolve: @escaping @Sendable (String) async -> String?, load: @escaping @Sendable (String) async -> BookPage?) {
@@ -163,8 +165,10 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         }
     }
 
-    func open(_ path: String) {
+    /// Selects the passage and scrolls to it. If the page does not have this text, it stays at its start.
+    func open(_ path: String, passage: String? = nil) {
         guard let url = BookPages.url(path) else { return }
+        self.passage = passage
         if isBlocked { view.load(URLRequest(url: url)); return }
         Task {
             guard let rules = try? await Self.rules.value else { pageFailed = true; return }
@@ -226,6 +230,21 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         if response.canShowMIMEType, type.hasPrefix("image/") || Self.types.contains(type) { return .allow }
         pageFailed = true
         return .cancel
+    }
+
+    func webView(_ view: WKWebView, didFinish _: WKNavigation?) {
+        guard let passage else { return }
+        self.passage = nil
+        // The passage has no reference marks and one space between words, so the page needs the same form.
+        let script = """
+        const plain = text => text.replace(/\\[\\d+\\]|\\u00ad/g, '').replace(/\\s+/g, ' ')
+        let found = document.body
+        if (!found || !plain(found.textContent).includes(passage)) return
+        for (let next = found; next; next = [...found.children].find(node => plain(node.textContent).includes(passage))) found = next
+        getSelection().selectAllChildren(found)
+        found.scrollIntoView({ block: 'start' })
+        """
+        Task { _ = try? await view.callAsyncJavaScript(script, arguments: ["passage": passage], in: nil, contentWorld: .defaultClient) }
     }
 
     func webView(_: WKWebView, didFailProvisionalNavigation _: WKNavigation?, withError error: any Error) { fail(error) }

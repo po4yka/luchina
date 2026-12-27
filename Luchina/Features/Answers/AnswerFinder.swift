@@ -1,0 +1,184 @@
+import Foundation
+
+/// A part of a guide or a book, with a link to its exact place.
+struct AnswerPassage: Identifiable, Equatable {
+    let target: SearchTarget
+    let title: String
+    let section: String
+    /// Other words for the subject. The user does not see them.
+    var terms = ""
+    let text: String
+    /// The date of the source as `YYYY-MM-DD`.
+    let date: String?
+    /// A model can use this text. Reviewed instructions and medical books are only for reading.
+    let isForModel: Bool
+    var isEnough = false
+    var id: String { target.id + " " + text }
+
+    var isGuide: Bool { if case .step = target { true } else { false } }
+
+    var input: Passage { Passage(context: title + " " + section, terms: terms, text: text) }
+
+    /// A source without a new edition for two years.
+    func isOld(at now: Date = .now) -> Bool {
+        guard let date, let day = try? Date(date, strategy: .iso8601.year().month().day()) else { return false }
+        return now.timeIntervalSince(day) > 2 * 365 * 86400
+    }
+
+    static func == (a: Self, b: Self) -> Bool { a.id == b.id && a.isEnough == b.isEnough }
+}
+
+/// Finds the passages for a question in the visible guides and the installed books. It keeps nothing on the disk and does not read the plan.
+@Observable @MainActor
+final class AnswerFinder {
+    struct Result {
+        let question: String
+        /// The guide or the call that must be first. The app then generates no text.
+        var urgent: Guide?
+        /// Also true if the region has no number and no guide has an approval.
+        var isUrgent = false
+        var needsReview = false
+        var passages: [AnswerPassage] = []
+        /// Books that gave no answer.
+        var damaged: [InstalledPackage] = []
+
+        var isEnough: Bool { passages.contains(where: \.isEnough) }
+        /// The evidence for a generated text.
+        var evidence: [AnswerPassage] {
+            isUrgent || needsReview ? [] : Array(passages.filter { $0.isEnough && $0.isForModel }.prefix(4))
+        }
+    }
+
+    nonisolated static let limit = 5
+    private nonisolated static let pageLimit = 6
+
+    private(set) var result: Result?
+    private(set) var isSearching = false
+    private let timeout: Duration
+    @ObservationIgnored private var number = 0
+
+    init(timeout: Duration = .seconds(10)) { self.timeout = timeout }
+
+    /// A new question replaces an earlier one.
+    func ask(_ text: String, app: AppLocale, library: GuideLibrary = .bundled, packages: [InstalledPackage]) async {
+        let question = String(text.trimmed.prefix(BookReader.queryLimit))
+        number += 1
+        let number = number
+        (result, isSearching) = (nil, !question.isEmpty)
+        guard !question.isEmpty else { return }
+        let found = await Task.detached(priority: .userInitiated) { () -> (Guide?, Bool, Bool, [AnswerPassage]) in
+            let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
+            let first = search.find(question).first
+            // Without a number to call, the first guide of an urgent text can be missing.
+            let isUrgent = subjects.isUrgent(question)
+            return (isUrgent && first?.urgency == .immediate ? first : nil, isUrgent, subjects.needsReview(question), Self.steps(Guide.catalog(app, library: library), app))
+        }.value
+        guard number == self.number else { return }
+        var next = Result(question: question, urgent: found.0, isUrgent: found.1, needsReview: found.2)
+        // Each book has its own time limit. A damaged index can keep the library busy forever, and nothing can stop it.
+        let books = packages.filter { $0.manifest.type == .book }.sorted { $0.id < $1.id }
+        var fromBooks: [AnswerPassage] = []
+        let answers = books.map { book in (book, Self.limited(timeout) { await Self.passages(question, in: book, app) }) }
+        await withTaskCancellationHandler {
+            for (book, answer) in answers {
+                if let passages = await answer.value { fromBooks += passages } else { next.damaged.append(book) }
+            }
+        } onCancel: { answers.forEach { $0.1.cancel() } }
+        guard number == self.number else { return }
+        let all = found.3 + fromBooks
+        next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
+        guard number == self.number else { return }
+        (result, isSearching) = (next, false)
+    }
+
+    func clear() {
+        number += 1
+        (result, isSearching) = (nil, false)
+    }
+
+    /// Reviewed guides are before books, and passages with enough evidence are before all others.
+    nonisolated static func rank(_ question: String, _ all: [AnswerPassage]) -> [AnswerPassage] {
+        let ranked = rankPassages(question: question, passages: all.map(\.input)).map { item in
+            var passage = all[Int(item.index)]
+            passage.isEnough = item.isEnough
+            return passage
+        }
+        var known = Set<String>()
+        let ordered = ranked.filter { $0.isEnough && $0.isGuide } + ranked.filter { $0.isEnough && !$0.isGuide } + ranked.filter { !$0.isEnough }
+        return Array(ordered.filter { known.insert($0.text).inserted }.prefix(limit))
+    }
+
+    nonisolated static func steps(_ guides: [Guide], _ app: AppLocale) -> [AnswerPassage] {
+        let languages = [app.language, app.guides.language].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
+        return guides.flatMap { guide in
+            let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
+            return guide.steps.enumerated().map { index, step in
+                AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: terms, text: step.text,
+                              date: guide.updated ?? guide.sources.first?.checked, isForModel: !guide.medical && guide.urgency != .immediate)
+            }
+        }
+    }
+
+    /// `nil` if the book is damaged.
+    private nonisolated static func passages(_ question: String, in book: InstalledPackage, _ app: AppLocale) async -> [AnswerPassage]? {
+        guard let url = book.book, let reader = await BookReader.open(url) else { return nil }
+        var pages: [BookHit] = []
+        for query in queries(questionWords(question: question)) {
+            // Without an answer, a newer search in this book replaced this one, for example the last one of an earlier question.
+            var answer = await reader.search(query)
+            for _ in 0 ..< 3 where answer == nil && !Task.isCancelled { answer = await reader.search(query) }
+            guard !Task.isCancelled else { return [] }
+            guard let hits = answer else { continue }
+            guard !hits.failed else { return nil }
+            for hit in hits.titles.prefix(3) + hits.text.prefix(pageLimit) where !pages.contains(where: { $0.path == hit.path }) { pages.append(hit) }
+            if pages.count >= pageLimit { break }
+        }
+        var found: [AnswerPassage] = []
+        let isForModel = !BookSet.isMedical(book.id)
+        for hit in pages.prefix(pageLimit) {
+            guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
+            found += pagePassages(html: page.data).map { part in
+                AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
+                              date: book.manifest.published, isForModel: isForModel)
+            }
+        }
+        // The best of this book are sufficient for the common order.
+        return rankPassages(question: question, passages: found.map(\.input)).prefix(20).map { item in
+            let passage = found[Int(item.index)]
+            guard isAboutHealth(text: passage.text) || addressesAModel(text: passage.text) else { return passage }
+            return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, isForModel: false)
+        }
+    }
+
+    /// The index of a book finds only pages with all words. A question has more words than its answer, so each next text has fewer.
+    nonisolated static func queries(_ words: [String]) -> [String] {
+        let words = Array(words.prefix(6))
+        var all = [words.joined(separator: " ")]
+        if words.count > 2 { all += words.indices.map { skip in words.indices.filter { $0 != skip }.map { words[$0] }.joined(separator: " ") } }
+        if words.count > 1 { all += words.sorted { $0.count > $1.count }.prefix(4) }
+        return all.filter { !$0.isEmpty }
+    }
+
+    /// The start of the passage, because the reader finds only a text without a break.
+    private nonisolated static func start(_ text: String) -> String {
+        // The core puts the text before a list in front of each item.
+        let item = text.split(separator: ": ", maxSplits: 1).last.map(String.init) ?? text
+        let text = item.count < 10 ? text : item
+        guard text.count > 60 else { return text }
+        let part = text.prefix(60)
+        return String(part.lastIndex(of: " ").map { part[..<$0] } ?? part)
+    }
+
+    /// The work continues without its result after the time limit.
+    private nonisolated static func limited<Value: Sendable>(_ time: Duration, _ work: @escaping @Sendable () async -> Value?) -> Task<Value?, Never> {
+        let (results, report) = AsyncStream.makeStream(of: Value?.self)
+        let task = Task { report.yield(await work()) }
+        return Task {
+            defer { task.cancel() }
+            let clock = Task { try? await Task.sleep(for: time); report.yield(nil) }
+            defer { clock.cancel(); report.finish() }
+            for await value in results { return value }
+            return nil
+        }
+    }
+}

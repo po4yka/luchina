@@ -26,7 +26,7 @@ const FORM: f32 = 0.9;
 const TYPO: f32 = 0.6;
 
 /// Words without a subject. They are keys, not spellings.
-const STOP: &[&str] = &[
+pub(crate) const STOP: &[&str] = &[
     // English
     "a an and are at but by can cannot cant do does for from get has have he her him his how i in is it me my no not of off on or our out she the they this to up was we what when with without you your",
     // Russian and Ukrainian
@@ -47,7 +47,7 @@ const PAIN: &str = "pain pains hurt hurts ache aching боль боли боли
 const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
 /// Together with a negation, these words tell that a person needs resuscitation.
 const BREATH: &str = "breathing breathe breath breathes дышит дышат дыхания дихає дихання atmet atmung respire respiration respira respiración respiro oddycha oddechu სუნთქავს სუნთქვა pulse пульс пульса пульсу puls pouls pulso polso tętna პულსი";
-const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
+pub(crate) const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
 /// These also stand after the word.
 const NOT_AFTER: &str = "nicht pas plus нет немає";
 /// "Cannot breathe" is a different subject, because the person is conscious.
@@ -141,14 +141,14 @@ fn key(word: &str, is_latin: bool) -> Vec<char> {
     key
 }
 
-fn keys(text: &str) -> Vec<Vec<char>> {
+pub(crate) fn keys(text: &str) -> Vec<Vec<char>> {
     words(text).into_iter().map(|word| word.0).collect()
 }
 
 /// The key, the written word without accents, and if it has only Latin letters.
-type Word = (Vec<char>, String, bool);
+pub(crate) type Word = (Vec<char>, String, bool);
 
-fn words(text: &str) -> Vec<Word> {
+pub(crate) fn words(text: &str) -> Vec<Word> {
     let mut words = Vec::new();
     let mut word = String::new();
     let mut is_latin = true;
@@ -264,7 +264,7 @@ fn distance(a: &[char], b: &[char], rest: usize) -> usize {
 }
 
 /// How well a word of the query agrees with a word of an entry. Zero means that it does not.
-fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
+pub(crate) fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     if query == word {
         return 1.;
     }
@@ -354,6 +354,7 @@ struct Match {
     /// The match in the names, the title or the terms.
     subject: f32,
     is_title: bool,
+    is_name: bool,
     score: f32,
 }
 
@@ -366,6 +367,7 @@ impl Card {
             let has = |part: &Part| part.meanings.contains(&meaning);
             let is_same = has(&self.title) || has(&self.names) || has(&self.terms);
             found.is_title |= has(&self.title);
+            found.is_name |= has(&self.title) || has(&self.names);
             found.subject = if is_same { 1. } else { found.subject.min(1.) };
             found.score = if is_same { 1. } else { found.score.min(1.) };
         }
@@ -381,8 +383,9 @@ impl Card {
         };
         // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
-        let title = level(best(&self.title.words, true));
-        let names = level(best(&self.names.words, true)) * NAME;
+        let (in_title, in_names) = (best(&self.title.words, true), best(&self.names.words, true));
+        let title = level(in_title);
+        let names = level(in_names) * NAME;
         let subject = title.max(names).max(level(best(&self.terms.words, true)));
         let score = if subject > 0. {
             subject
@@ -392,9 +395,21 @@ impl Card {
         Match {
             subject,
             is_title: title > 0.,
+            // "Cheese" is near to "chest", so a spelling error alone is not a name.
+            is_name: in_title.max(in_names) > TYPO,
             score,
         }
     }
+}
+
+/// A subject of a complete text.
+#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+pub struct TextSubject {
+    pub id: String,
+    /// A word of the text is in the names of the subject, and not only in its other terms.
+    pub is_name: bool,
+    /// The part of the words that belong to the subject.
+    pub share: f32,
 }
 
 #[derive(uniffi::Object)]
@@ -426,6 +441,45 @@ impl SearchIndex {
             .collect();
         let stop = STOP.iter().flat_map(|words| keys(words)).collect();
         Self { cards, stop }
+    }
+
+    /// The subjects of a complete sentence. `search` is for a person who still writes: it also finds the start of a word and each word in the text of a card.
+    pub fn subjects(&self, text: &str) -> Vec<TextSubject> {
+        let text: String = text.chars().take(QUERY_LIMIT).collect();
+        let all = words(&text);
+        let terms: Vec<(&Word, Vec<char>)> = all
+            .iter()
+            .zip(MEANINGS.find(&all))
+            .filter(|(word, meanings)| {
+                !meanings.is_empty()
+                    || !self.stop.contains(&word.0) && !crate::answers::is_question_word(&word.0)
+            })
+            .collect();
+        let mut found = Vec::new();
+        for card in self.cards.iter().filter(|card| !card.general) {
+            let (mut count, mut is_name) = (0, false);
+            for (word, meanings) in &terms {
+                let mut matches: Vec<Match> = meanings
+                    .iter()
+                    // A child is not a subject.
+                    .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
+                    .map(|&meaning| card.find(None, Some(meaning), false))
+                    .collect();
+                if meanings.is_empty() {
+                    matches.push(card.find(Some(&word.0), None, false));
+                }
+                count += usize::from(matches.iter().any(|m| m.subject > 0.));
+                is_name |= matches.iter().any(|m| m.subject > 0. && m.is_name);
+            }
+            if count > 0 {
+                found.push(TextSubject {
+                    id: card.id.clone(),
+                    is_name,
+                    share: count as f32 / terms.len() as f32,
+                });
+            }
+        }
+        found
     }
 
     /// The IDs of the entries, best first. The last word can be incomplete.
@@ -611,6 +665,37 @@ mod tests {
                 "{query}"
             );
         }
+    }
+
+    #[test]
+    fn a_complete_sentence_has_only_its_own_subjects() {
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "bleeding кровотечение".into(),
+                ..entry("bleeding", "Bleeding", "blood кровь рана", true)
+            },
+            SearchEntry {
+                names: "car snow".into(),
+                ..entry("snow", "Car in snow", "winter медицина", true)
+            },
+        ]);
+        let ids = |text: &str| -> Vec<(String, bool, bool)> {
+            index
+                .subjects(text)
+                .into_iter()
+                .map(|s| (s.id, s.is_name, s.share >= 0.5))
+                .collect()
+        };
+        assert_eq!(
+            ids("My brother fell from the roof and he is bleeding"),
+            [("bleeding".to_string(), true, false)]
+        );
+        assert_eq!(
+            ids("When does the ferry run in winter?"),
+            [("snow".to_string(), false, false)]
+        );
+        // Not the start of "медицина".
+        assert!(ids("Где купить мёд").is_empty() && ids("").is_empty());
     }
 
     #[test]

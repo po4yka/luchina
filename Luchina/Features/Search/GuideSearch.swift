@@ -22,7 +22,7 @@ struct SearchTerms {
 }
 
 /// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
-struct GuideSearch {
+struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
 
@@ -52,6 +52,11 @@ struct GuideSearch {
         })
     }
 
+    /// The subjects of a complete text. The emergency call is not a subject.
+    func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
+        index.subjects(text: text).compactMap { subject in guides[subject.id].map { ($0, subject) } }
+    }
+
     func find(_ text: String) -> [Guide] {
         let found = index.search(query: text)
         // The best match is a hidden urgent guide and there is no number to call. A similar guide can be wrong, for example for a baby.
@@ -59,6 +64,28 @@ struct GuideSearch {
         var shown = Set<String>()
         return found.filter { shown.insert($0).inserted }.compactMap { guides[$0] }
     }
+}
+
+/// Tells which subject a text has, also if its guide waits for a review. Use the result only to decide what the app must not write. Never show it.
+struct SubjectCheck: Sendable {
+    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    /// Half of the words. One common word, for example "winter", is not a subject.
+    private static let share: Float = 0.5
+    private let search: GuideSearch
+
+    init(_ app: AppLocale) { search = GuideSearch(app, library: Self.guides) }
+
+    /// The index reads only a short text, so a long one has several parts.
+    private func parts(_ text: String) -> [String] {
+        text.split(whereSeparator: { ".!?;\n".contains($0) }).flatMap { sentence in
+            stride(from: 0, to: sentence.count, by: 150).map { String(sentence.dropFirst($0).prefix(200)) }
+        }
+    }
+
+    func isUrgent(_ text: String) -> Bool { parts(text).contains { search.subjects($0).contains { $0.guide.urgency == .immediate && ($0.subject.isName || $0.subject.share >= Self.share) } } }
+
+    /// A subject that needs a review of its medical and safety content.
+    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && ($0.subject.isName || $0.subject.share >= Self.share) } } }
 }
 
 /// Finds the kinds of places for a text, also with another word form or writing system.

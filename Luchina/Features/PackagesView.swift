@@ -228,6 +228,14 @@ private struct PackageDetail: View {
             Section {
                 LabeledContent(app.text("Size", table: "Packages"), value: app.bytes(manifest.size))
                 LabeledContent(app.text("Free space", table: "Packages"), value: app.bytes(store.freeSpace))
+                if let memory = manifest.memory {
+                    Text(app.text("Supported devices: an iPhone with at least \(memory) GB of memory.", table: "Answers")).accessibilityIdentifier("package.memory")
+                    if !AnswerModels.isSupported(manifest) {
+                        Label(app.text("This iPhone does not have enough memory for the language model.", table: "Answers"), systemImage: "exclamationmark.triangle")
+                            .accessibilityIdentifier("package.unsupported")
+                    }
+                    Text(app.text("The search, the guides and the emergency numbers work without a language model.", table: "Answers")).foregroundStyle(.secondary)
+                }
                 if installed {
                     Label(app.text("Installed. Works offline.", table: "Packages"), systemImage: "checkmark.circle.fill")
                     Button(app.text("Remove"), systemImage: "trash", role: .destructive) {
@@ -238,7 +246,9 @@ private struct PackageDetail: View {
                     Button(store.cellular ? app.text("Download with Wi-Fi or mobile data", table: "Packages") : app.text("Download with Wi-Fi", table: "Packages"), systemImage: "arrow.down.circle") {
                         store.start(manifest.id)
                         dismiss()
-                    }.accessibilityIdentifier("package.download")
+                    }
+                    .disabled(manifest.type == .model && !AnswerModels.isSupported(manifest))
+                    .accessibilityIdentifier("package.download")
                 }
             }
         }

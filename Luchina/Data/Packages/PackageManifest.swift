@@ -33,6 +33,8 @@ struct PackageManifest: Codable, Equatable, Sendable {
     let attribution: String
     let source: URL
     let size: Int64
+    /// Only for a model: the memory in gigabytes that the iPhone must have.
+    let memory: Int?
     let files: [File]
 
     /// Read first. A later format can change all other fields.
@@ -74,6 +76,7 @@ struct PackageManifest: Codable, Equatable, Sendable {
               (languages ?? []).allSatisfy({ $0.wholeMatch(of: /[a-z]{2,3}/) != nil }),
               (regions ?? []).allSatisfy({ $0.wholeMatch(of: /[A-Z]{2}/) != nil }),
               !license.isEmpty, !attribution.isEmpty, source.scheme == "https", source.host != nil,
+              type == .model ? (1 ... 64).contains(memory ?? 0) : memory == nil,
               (1 ... 1000).contains(files.count) else { return false }
         let limit: Int64 = 1_000_000_000_000
         guard files.allSatisfy({
