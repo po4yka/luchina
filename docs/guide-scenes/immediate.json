@@ -1,18 +1,18 @@
 {
   "after-earthquake": {
     "version": 1,
-    "content": "5adcb4a4bb2d86ad",
+    "content": "0e1c5d479ba691b2",
     "steps": [
-      ["terrain", "When movement is safe, footpaths rise from the low coast or lead inland past traffic without a warning delay.", "Rotate the coastline to distinguish a climb from a route inland past stopped cars."],
-      ["terrain", "More waves reach the coast while the return path stays closed pending official clearance.", "Advance past the first wave and check that the return route stays closed without official clearance."],
-      ["pair", "A figure checks for injury before moving to help a neighbour. The serious injury branch opens the emergency call.", "Pause before help begins and identify whose injuries the first person checks first."],
-      ["home", "A crack or sound marker triggers an exit path that stays closed to return pending official permission.", "Compare a visible crack with noise alone. Both exit routes must stay closed to reentry."],
-      ["decision", "Flames and switches stay blocked while a leak is possible. Gas odor reveals the gas guide. Outdoor appliances stay outside.", "Look through the walls to locate the outdoor equipment and check that the indoor switch stays untouched."],
-      ["body", "At each new tremor the figure drops to hands and knees, covers the head and neck and holds on.", "Replay a second tremor and check head cover and grip from the side."],
-      ["terrain", "A street route bends away from fallen wires and damaged buildings. Entrances stay blocked.", "Trace the street detour from above and locate the blocked entrance and wire."],
-      ["communication", "A cutaway aligns the trapped figure under the rubble with the location reported to rescuers. Heavy debris stays fixed.", "Hide the roof to compare the reported location with the trapped figure below stationary debris."],
-      ["communication", "The family contact moves to the text panel. The call panel remains for emergencies.", "Switch from family news to an emergency and compare the draft with the call option."],
-      ["decision", "A tap remains blocked through the official updates. The water guide stays open until the safety notice changes.", "Advance the bulletin sequence and check that only official clearance ends the tap water warning."]
+      ["terrain", "Once movement is safe, paths from a low coast or tsunami zone rise to high ground or lead away from the water. A walking route passes stationary traffic without waiting for a warning.", "Rotate the coast to distinguish the climb from the inland route. Check that safe movement, not an alert, opens both exits."],
+      ["terrain", "Later waves can be larger than the first. The return route remains closed through successive days until official clearance.", "Advance beyond the first wave and a quiet interval. Identify the only event that reopens the coast and danger zone."],
+      ["home", "Damage or unusual sounds lead the figure out and away from the building. Return stays blocked until officials permit it.", "Hide the visible damage and replay the noise branch. Follow the figure beyond the exit and check the return barrier."],
+      ["body", "Each new tremor brings the figure to hands and knees with head and neck covered and a grip held until shaking stops.", "Replay a second tremor from the side. Inspect head and neck cover and the grip before and after the last movement."],
+      ["pair", "The figure checks for injury before helping nearby people if able. Serious injury reveals the emergency call.", "Pause before assistance begins. Check whose injuries appear first and compare the branches for ability to help and serious injury."],
+      ["decision", "A possible gas leak blocks flames, switches and appliances. Gas smell reveals the gas guide. A separate outdoor view shows the generator, barbecue and camp stove beyond the guide clearance from openings.", "Cut away the home, basement and garage. Check that all three devices remain outdoors and measure the gap to windows, doors and vents against the guide."],
+      ["terrain", "A street route bends away from fallen wires and damaged buildings. Entrances to damaged buildings stay blocked.", "Trace the detour from above. Rotate to see the fallen wire and verify that the route never enters the damaged building."],
+      ["communication", "A witness reports the trapped people’s location through the emergency call. Debris stays undisturbed. The trapped person’s view opens the rubble guide.", "Compare the location on the call panel with the cutaway below the rubble. Switch viewpoints and identify the branch without digging."],
+      ["communication", "The family contact opens a text draft. The call panel stays reserved for emergencies.", "Switch between family news and an emergency. Compare the recipient and channel without a delivery confirmation."],
+      ["decision", "The tap water warning guide stays available during official updates until officials confirm the water is safe.", "Scrub past an unrelated bulletin. Identify which official notice ends the warning sequence."]
     ]
   },
   "allergic-reaction": {
@@ -54,14 +54,14 @@
   },
   "car-in-flood": {
     "version": 1,
-    "content": "375af63e9cc5e13e",
+    "content": "7a2c74cd85388ea0",
     "steps": [
       ["terrain", "The car stops before the flooded road and turns back on dry ground.", "Use the overhead view to check all wheels during the turn against the water edge."],
-      ["equipment", "The cabin opens in section when the car stalls in water. Each belt latch releases.", "Lift the roof and pause on the rear seats to verify that each buckle releases."],
-      ["terrain", "In slow water with dry ground nearby, all passengers move out toward that ground.", "Compare near and distant dry ground at the same low flow. Locate the branch that allows departure."],
-      ["decision", "Fast flow or an unsafe exit keeps everyone inside. A rising interior waterline shifts the destination to the roof.", "Move the interior waterline while holding the outside current fixed. Identify what changes the destination."],
-      ["communication", "The view stays inside the stranded car as the caller switches from reporting the emergency to listening to the operator.", "Trace the call sequence from the vehicle to the listening phase without a rescue confirmation."],
-      ["equipment", "Lights and hazard indicators activate, then horn and voice markers expand from the car.", "Rotate around the car to distinguish steady lights, flashing indicators and the two sound sources."]
+      ["equipment", "A cutaway reveals all belt latches releasing when the car stops in water.", "Lift the roof and pause on the rear seats to verify that each buckle releases."],
+      ["terrain", "Only slow or still water and a safe path to dry ground let everyone leave at once for a safe place.", "Keep dry ground nearby and the current slow. Block the path and check that nobody leaves."],
+      ["decision", "Fast water or an unsafe route to dry ground keeps everyone inside. Rising water inside the car changes the destination to the roof.", "Raise the interior waterline without changing the outside current. Check when the roof route appears."],
+      ["communication", "The stranded group stays in view as the emergency caller switches from reporting to listening to the operator.", "Compare the call on dry ground with the blocked exit branch. Neither shows a confirmed rescue."],
+      ["equipment", "Only when the group cannot leave the car do all lights and hazard indicators activate, followed by the horn and calls for help.", "Block the exit and orbit the car to distinguish steady lights, flashing indicators, horn and voice."]
     ]
   },
   "carbon-monoxide": {
@@ -79,20 +79,20 @@
   },
   "chemical-release": {
     "version": 1,
-    "content": "efb4897ff2e2199f",
+    "content": "d982473606370767",
     "steps": [
-      ["terrain", "Wind arrows point toward the source as the route leads away to clean air. A blocked escape reveals the nearest building.", "Rotate the map and compare the wind direction with the escape path. Block that path to locate shelter."],
+      ["terrain", "Wind arrows point from the figure toward the source. The fastest route to clean air leads away. A blocked escape reveals the nearest building.", "Rotate the map and compare the wind direction with the escape path. Block that path to locate shelter."],
       ["decision", "The same house shows exits opening or occupants sheltering in place as the official radio instruction changes.", "Switch official orders and check whether the same doorway leads out or closes behind the group."],
-      ["home", "A route avoids the indoor hazard. If blocked, a distant closed room comes into focus.", "Close the route that avoids the spill and locate the distant room through the floor plan."],
-      ["equipment", "Car windows and vents close, cooling and heating stop, then the nearest building comes into view.", "Open the dashboard cutaway and inspect vent and fan positions before the view leaves the car."],
+      ["home", "An exit route avoids the indoor hazard. If no such route exists, the view moves to the farthest accessible closed room.", "Block the last clear exit and compare room positions with the hazard on the floor plan."],
+      ["equipment", "Car windows and vents close, cooling and heating stop, then the occupants enter the nearest building.", "Open the dashboard cutaway and inspect vent and fan positions before the occupants leave the car."],
       ["home", "On the shelter branch, people and pets move inside before all doors and windows close and lock.", "Track the last pet through the doorway and check the lock sequence."],
-      ["home", "The cutaway tracks fans, cooling, hood and air heating stopping, then vents and chimney damper closing.", "Trace each air path in the cutaway and locate the damper separate from the fan controls."],
-      ["home", "A phone, medicines and water move to a high interior room with few or no windows.", "Remove the outer walls and compare window count and floor height across candidate rooms."],
+      ["home", "The cutaway shows fans, air conditioning, the cooker hood and warm air heating stopping. Vents and the chimney damper then close.", "Trace the warm air duct and hood separately. Pause at shutdown and inspect the damper and vents."],
+      ["home", "The group takes the phone, medicines and water to an interior room as high as possible with few or no windows. The door closes.", "Remove the outer walls to compare floor height and window count. Check the door after the group enters."],
       ["home", "Only an official instruction reveals tape and sheeting or wet towels along door, window and vent gaps.", "Toggle the official sealing instruction and inspect which openings receive covers."],
       ["decision", "With possible gas entry, the view shows shallow breaths through a cloth. Possibly exposed food and drink stay blocked.", "Select possible gas entry and compare the cloth position at the face with the blocked food path."],
-      ["supplies", "After exposure, garments separate from a mannequin into a sealed bag. Overhead garments split and stay clear of the face.", "Rotate the mannequin and check that the split fabric clears the face before bag closure."],
-      ["body", "Glasses and lenses move aside. Focus follows hand washing, eye rinsing, then gentle washing and rinsing of face and hair.", "Scrub from glasses removal to eye rinsing and locate the handwashing step in between."],
-      ["body", "The view compares routes to care for a person with the listed exposure signs. Unsafe access blocks movement.", "Compare an unsafe route with a clear one and check when the care path becomes accessible."],
+      ["supplies", "After chemical contact, clothes, watch, jewellery and other items in contact with the body go into a plastic bag. Overhead garments split clear of the face. The bag closes tightly.", "Orbit the mannequin to track wrist items and split fabric into the bag. Pause before sealing to check the face stayed clear."],
+      ["body", "Glasses and lenses come off. Soapy handwashing precedes eye rinsing and gentle washing and rinsing of face and hair. Glasses stay off until clean. Helpers wash hands and bare skin immediately.", "Rewind to the handwash before the eyes. Compare the helper view for exposed skin and check that unclean glasses remain off."],
+      ["body", "The listed symptoms or direct chemical contact open a path to medical help as soon as it is safe. Neither path requires an odour.", "Remove the odour and symptoms but keep direct contact. Check that the care route opens as soon as access is safe."],
       ["home", "Indoor shelter stays closed even for a helper until an official clearance appears.", "Select the helper and check that a request from outside cannot open the route before clearance."]
     ]
   },
@@ -183,18 +183,18 @@
   },
   "earthquake": {
     "version": 1,
-    "content": "6c73c3adbf4ceb0f",
+    "content": "8d2d6e0ca5e3e7e6",
     "steps": [
-      ["body", "The figure drops to hands and knees in place. Running paths to other rooms and outdoors stay blocked.", "Check the floor from above. The hands and knees should land in the starting room."],
-      ["home", "The figure crawls under a strong table or, without one, to an inner wall away from windows. Arms cover head and neck.", "Remove the table and compare the route to the interior wall with the window positions."],
-      ["body", "The grip follows the moving table until shaking stops. Without a table both arms stay over head and neck.", "Track the hand against a moving table leg. Hide the table and inspect both arms over the neck."],
-      ["body", "The figure stays in bed, turns face down and covers head and neck with a pillow.", "Rotate beside the bed and check pillow coverage after the figure turns face down."],
-      ["equipment", "Wheelchair or walker wheels lock before the forward bend. Arms, a book or a pillow cover head and neck.", "Zoom in on the wheel locks and pause before the torso bends forward."],
-      ["body", "If the floor is out of reach, the figure sits on a chair or bed and shields head and neck.", "Disable the floor route and compare head and neck coverage on the bed and chair."],
-      ["home", "A cutaway traces blocked standing areas at the doorway, windows, cupboards and shelves. The route to the lift stays closed.", "Peel back the ceiling and trace where blocked standing areas overlap the room entrances."],
-      ["terrain", "An outdoor path ends low in open ground clear of buildings, trees and wires. Entry stays blocked.", "Rotate the outdoor view to check the final low position relative to wires and trees."],
-      ["terrain", "The car stops clear of structures and wires. The brake engages. A fallen wire keeps occupants inside until specialist removal.", "Place a fallen wire on the stopped car and follow the occupants until specialist removal."],
-      ["terrain", "When shaking stops, the next guide appears. On the coastal map the route rises immediately to high ground.", "Switch to the coastal map and locate the uphill turn as shaking ends."]
+      ["body", "The building guidance remains in view. The figure drops to hands and knees in place or stays in bed if already there. Routes to other rooms and outdoors remain blocked.", "Switch the starting point from the floor to the bed. Verify that neither figure runs through the doorway."],
+      ["home", "One arm covers the head and neck before the figure crawls under a nearby strong table or, without one, to an inner wall away from windows.", "Pause before the first crawl to inspect the covering arm. Remove the table and trace the alternate route relative to the windows."],
+      ["body", "One hand grips the table and the figure moves with it until the shaking stops. Without a table both arms cover the head and neck.", "Track the hand and body against the moving table leg. Switch to the wall view and inspect both arms over the head and neck."],
+      ["body", "The figure remains in bed, turns face down and covers the head and neck with a pillow until the shaking ends.", "Rotate beside the bed and keep the pillow and neck in view as the shaking continues. Check that the figure stays on the bed."],
+      ["equipment", "Wheelchair or walker wheels lock first. With a walker the figure lowers as far as possible. Both figures bend forward and shield the head and neck with arms, a book or a pillow until shaking stops.", "Zoom in on the wheel locks, then compare the lowering motion with the seated branch. Check the cover throughout the tremor."],
+      ["body", "When the floor is out of reach, the figure sits on a chair or bed and covers the head and neck until shaking stops.", "Compare the chair and bed from the side. Verify that the seated posture and cover last through the final movement."],
+      ["home", "A room cutaway shows the doorway and the spaces near windows, cupboards and shelves as blocked standing areas. The lift route is closed.", "Remove the ceiling and trace the boundaries around the doorway, glass and furniture. Check the separate lift barrier."],
+      ["terrain", "An outdoor route stays outside and reaches open ground clear of buildings, trees and wires. The figure stays low with the head and neck covered until the shaking ends.", "Inspect the route from above, then rotate to ground level to check the final covered posture throughout the remaining tremor."],
+      ["terrain", "The car pulls over when safe, clear of buildings, bridges and wires. The parking brake engages and occupants stay inside through the shaking. A fallen wire keeps them inside until specialist removal.", "Compare the stopped car with and without a fallen wire. At the end of shaking check whether the specialist has cleared the wire."],
+      ["terrain", "Near the sea or in a tsunami zone, the route rises or leads away from water once shaking stops and movement is safe. No warning is required. The after-earthquake guide follows.", "End the shaking while movement remains unsafe. Reopen the route and check that both exits appear before the next guide without an alert delay."]
     ]
   },
   "electric-shock": {
@@ -212,17 +212,17 @@
   },
   "flood-at-home": {
     "version": 1,
-    "content": "b3be29ce5eabd1ee",
+    "content": "edf76575fafb1818",
     "steps": [
-      ["communication", "The danger branch connects the caller to the operator's instructions. An official departure order opens the route out.", "Switch between immediate danger and an official departure order. Identify which opens the exit."],
-      ["home", "When rising water blocks the exit, the group, children, pets and phone move to the highest floor.", "Remove the roof and follow the child, pet and phone to the highest floor above the rising water."],
+      ["communication", "Danger brings an emergency call and operator instructions. An official order starts immediate departure. Routes through water stay blocked on foot, by swimming and by car.", "Change the travel mode after an official order. Verify that no route crosses the floodwater."],
+      ["home", "When the group cannot leave the building, everyone moves to the highest floor with children, pets and the phone.", "Block the exit without raising the water. Remove the roof and track the child, pet and phone to the top floor."],
       ["home", "A rising waterline cuts off the stairs. The attic with no other exit stays blocked.", "Rotate the attic cutaway and locate the missing second exit beyond the flooded stairs."],
       ["home", "Only when other routes close does the roof appear as a destination with a help signal.", "Block the last alternative and locate the help signal relative to the roof edge."],
-      ["home", "Gas, power and water controls come into focus only with safe access from dry ground.", "Raise the water across the approach to the controls and verify that shutoff access disappears."],
-      ["equipment", "Wet switches or appliances and water underfoot each block a reaching hand.", "Compare a wet switch on dry ground with a dry switch over water. Both stop the reach."],
-      ["terrain", "Only a safe route or rescuer opens the exit. Walking and swimming through flood water stay blocked over hidden hazards.", "Hide the water surface and locate obstacles under the blocked crossing."],
-      ["terrain", "The figure stays on dry safe ground. Rescue markers move toward greater danger without an arrival estimate.", "Compare rescue destinations from above. Check that the waiting figure stays on dry ground without an arrival countdown."],
-      ["hand", "Children and pets stay clear of flood water. Skin contact reveals soap and washing of hands and exposed areas.", "Select skin exposure and trace the wash area while the child and pet remain beyond the waterline."]
+      ["home", "Gas, power and water controls appear only with safe access from a dry place. The route back down to water stays closed.", "Move the controls below the group beside floodwater. Check that the stairs down stay blocked."],
+      ["equipment", "Wet switches and appliances block hand contact. Standing in water also blocks contact with dry equipment.", "Compare a wet switch on dry ground with a dry appliance while standing in water. Both stop the reach."],
+      ["terrain", "Only a safe route opens the exit. A cutaway shows shallow fast water, holes, sharp objects and a fallen wire along a blocked crossing.", "Hide the water surface to locate hidden hazards. Check that even the shallow crossing stays closed."],
+      ["terrain", "After the call, the group waits in a safe dry place. Rescue routes lead first to people in greater danger without an arrival estimate.", "Trace the call to the waiting place. Compare rescue destinations while the group stays on dry ground."],
+      ["hand", "Children and pets stay clear of floodwater. Skin contact brings soap and clean water to the affected area and hands.", "Select skin exposure and trace the clean water supply to both wash areas away from the floodwater."]
     ]
   },
   "gas-cylinder": {
@@ -281,16 +281,16 @@
   },
   "heatstroke": {
     "version": 1,
-    "content": "db8a1c6ded5af018",
+    "content": "943da2c6167879c9",
     "steps": [
-      ["body", "Separate examples show a single warning sign at a time. Dry and damp hot skin lead to the same emergency call.", "Compare damp and dry hot skin as the only sign. Both views must show the same emergency option."],
+      ["body", "The view isolates each listed sign, including poor coordination, shortness of breath and hot skin whether dry or damp. Any single sign reveals the emergency call.", "Select poor coordination alone, then shortness of breath alone. Compare the immediate call path with each hot skin example."],
+      ["decision", "Unconsciousness with normal breathing reveals the recovery guide. Abnormal breathing reveals age-specific CPR. Both paths show the report to emergency services.", "Switch breathing in the unconscious example and check that the guide changes before the move to shade. Locate the emergency report on both paths."],
       ["terrain", "A helper and figure move from direct heat into shade or a cool indoor space.", "Orbit the shade boundary and check where both figures stop relative to the heat source."],
       ["supplies", "Unnecessary layers, including the jacket and socks, move away from the figure.", "Rotate toward the feet after the jacket moves aside and check which layers remain."],
-      ["equipment", "The view follows water and hand fanning, then shows cloth between cold packs and the neck or armpits. The room temperature limit blocks the electric fan.", "Inspect the cloth layer beneath a pack and compare hand fanning with the disabled electric fan at the limit."],
+      ["equipment", "The view pairs cool water with hand fanning and shows cloth between the cold packs and the armpits or neck. At or above the room temperature limit the electric fan stays off.", "Inspect the cloth layer under a pack, then set the room at the limit and above it. Check that hand fanning remains distinct from the blocked electric fan."],
       ["decision", "With heatstroke signs, the drink stays blocked. A cool wet sheet or continued cooling remains visible while help is pending.", "Switch between the wet sheet and ongoing cooling. Verify that neither view offers a drink."],
-      ["supplies", "Only the heat exhaustion branch without heatstroke signs reveals water or a sports drink.", "Add one heatstroke sign to the exhaustion example and check that both drink choices disappear."],
-      ["pair", "The helper stays nearby. Vomiting or deterioration opens the emergency and heatstroke path immediately. No improvement also opens it after the rest and cooling interval.", "Select vomiting before the rest interval ends and check for an immediate branch change."],
-      ["decision", "Unconsciousness brings the breathing check and emergency contact forward. The result highlights the recovery or age-specific CPR guide.", "Change breathing in the unconscious view and compare the recovery path with age-specific CPR."]
+      ["supplies", "Only possible heat exhaustion without any heatstroke sign reveals water in small sips or a sports drink as an alternative.", "Pause between small sips, then add a single heatstroke sign. Check that both drink choices disappear."],
+      ["pair", "The helper stays nearby. Vomiting or deterioration opens the emergency and heatstroke path at once. Remaining unwell after the rest and cooling interval opens the same path.", "Compare vomiting before the interval ends with remaining unwell at its end. Check when each branch reveals the emergency call."]
     ]
   },
   "home-fire": {
@@ -309,17 +309,17 @@
   },
   "hypothermia": {
     "version": 1,
-    "content": "d7dae4a48ea86bc9",
+    "content": "d4b78cfeea710722",
     "steps": [
-      ["body", "Cold exposure examples show the listed warnings separately. Any single warning or loss of response opens an emergency call.", "Select a single cold exposure warning and compare the call path with the no-response branch."],
-      ["decision", "The breathing check separates recovery and age-specific CPR views. Warmth stays visible and the CPR path marks response or help as endpoints.", "Rewind the breathing check and locate where the two care paths separate while the cover stays in place."],
-      ["body", "An infant view separates cold or bright red cold skin, limpness, unusual quietness or sleepiness and refusal to feed. Each case opens an emergency call.", "Switch to the infant view and compare refusal to feed alone with the cold skin example."],
-      ["pair", "The helper moves the person gently from wind into a sheltered area or indoors.", "Rotate around the shelter and identify where the assisted path leaves the wind."],
+      ["body", "The cold exposure view isolates the listed signs, including persistent shivering and drowsiness. Any single sign or lack of response reveals the emergency call.", "Compare drowsiness alone with persistent shivering and lack of response. Check that all three examples show the same call option."],
+      ["decision", "In the absence of a response, normal breathing reveals the recovery guide. Abnormal breathing reveals age-specific CPR regardless of appearance. Warmth stays visible until a response or medical help arrives.", "Switch breathing only in the unresponsive view. Trace the CPR path to either endpoint and check that appearance alone never ends it."],
+      ["body", "The infant view separates cold skin, limpness, unusual quietness with sleepiness, refusal to feed and bright red cold skin. Each case reveals the emergency call.", "Compare refusal to feed alone with unusual quietness and sleepiness together. Locate the call option in each view."],
+      ["pair", "The helper moves the person promptly and gently to a warm room. Only when no warm room is available does the route lead to shelter from wind.", "Remove the warm room from the example and rotate around the alternate shelter. Locate where the assisted path leaves the wind."],
       ["supplies", "Wet clothing moves aside. Blankets, a sleeping bag or dry towels cover the figure and head.", "Compare the blanket and sleeping bag views from above. Check the head after the wet layers leave."],
-      ["pair", "With distant help, the dry blanket cutaway shows body contact and the initial warming areas at chest, neck, head and groin.", "Select distant help and use the blanket cutaway to locate the first warming areas."],
+      ["pair", "Only when help is far away does a dry blanket cutaway show body contact and the first warming areas at chest, neck, head and groin.", "Select distant help and use the blanket cutaway to locate the first warming areas."],
       ["decision", "Only full alertness reveals a warm drink without alcohol and a sweet food.", "Reduce alertness in the example and check that both food and drink disappear together."],
-      ["supplies", "The view blocks a hot bath, hot water bottle, heat lamp and alcohol. Hands stop before rubbing limbs.", "Inspect the gaps between the limbs, the helper's hands and each blocked heat source."],
-      ["pair", "The helper remains close and speaks to the person at intervals without assuming a response.", "Advance the conversation and check that the helper stays beside the figure between prompts."]
+      ["supplies", "A hot bath, hot water bottle, heat lamp and alcohol remain blocked. Hands stop before rubbing arms, legs, hands or feet.", "Inspect the gaps between the limbs, the helper's hands and each blocked heat source."],
+      ["pair", "The helper stays close and talks to the person without implying a response.", "Advance the conversation and check that the helper stays beside the figure between prompts."]
     ]
   },
   "low-blood-sugar": {
@@ -441,15 +441,16 @@
   },
   "trapped-under-rubble": {
     "version": 1,
-    "content": "a1a338d1face1767",
+    "content": "7949d66bc6b83795",
     "steps": [
-      ["body", "Cloth or clothing moves over the nose and mouth while dust remains visible in the surrounding space.", "Rotate the head view and verify that the cloth spans both nose and mouth."],
-      ["equipment", "A barrier closes over the matches and lighter before ignition under the rubble.", "Inspect the confined space after selecting either ignition source and verify that neither produces a flame."],
-      ["communication", "An available phone reveals an emergency call followed by a text draft with a location marker.", "Follow the phone sequence from the call to the location draft. Check that delivery stays unknown."],
-      ["hand", "A hand taps a pipe, wall or other hard surface. Sound markers spread without a rescue confirmation.", "Compare the hand contact on a pipe and a wall. Neither sound cue should confirm a rescue."],
-      ["equipment", "An available whistle or flashlight moves into view and emits a sound or light marker.", "Select each available tool and trace where the sound or light originates under the debris."],
-      ["decision", "Only the absence of other signals reveals a shout cue beside the dust warning.", "Restore an alternative signal and verify that the shout option disappears while dust remains visible."],
-      ["body", "The camera moves around the still figure while abrupt movement paths stay blocked beneath debris.", "Orbit the gap beneath the debris and check that only the camera changes position."]
+      ["body", "Cloth or clothing covers the mouth and nose in the dusty space. The view also draws attention to shielding the eyes without specifying equipment.", "Rotate around the face to inspect the nose and mouth from the side and identify the eye area that also needs protection."],
+      ["equipment", "Matches, a lighter and other flames stay blocked in the confined space beneath the rubble.", "Select each ignition source and inspect the dark space from the side. Verify that none produces a flame."],
+      ["body", "The trapped person checks for injury. The heavy bleeding branch opens the severe bleeding guide.", "Compare the injury check with and without heavy bleeding. Locate where the linked guide enters the sequence."],
+      ["communication", "An available phone shows an emergency call and a separate family text draft with the location. A failed call leaves the draft available.", "Compare the call and text recipients. Interrupt the call and check that the location stays in the draft without any delivery confirmation."],
+      ["hand", "A hand taps a pipe, a wall or another hard part of the building. Sound spreads from the contact point without a rescue confirmation.", "Compare the pipe and wall in section view. Pause where the hand touches each surface and locate the origin of the signal."],
+      ["equipment", "An available whistle or flashlight produces a sound or light signal from the person’s position under the debris.", "Switch between available tools. Trace the origin of each signal and check that removing a tool also removes its signal."],
+      ["decision", "Only the absence of other ways to signal reveals the shout option beside the dust warning.", "Restore an alternative signal. Check that shouting is no longer shown as an option while dust remains visible."],
+      ["body", "The trapped figure waits without abrupt movements. Renewed shaking brings the head and neck under cover until it stops.", "Replay the waiting interval with a second tremor. Rotate through the gap to check the change in head and neck cover and its duration."]
     ]
   }
 }

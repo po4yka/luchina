@@ -40,6 +40,7 @@
 		1C67ECF3CDA3706331C2EF60 /* book.zim in Resources */ = {isa = PBXBuildFile; fileRef = 00C1C3C93B9A31A61592D5AC /* book.zim */; };
 		1C8FBC6D54994270DD39513B /* Guides.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 52F1B9603EBD68BB1E2EF45E /* Guides.xcstrings */; };
 		1D90D8E99A6A63A2FADC233B /* MedicineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE69395A08C3411F467C1991 /* MedicineTests.swift */; };
+		1F673F9E4CC147D337709E56 /* Helplines.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 0F3E074237FFEFD252AE5246 /* Helplines.xcstrings */; };
 		20A8157EB9D05592064955CC /* PublicSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 469A05832B8AA168A49EDDF6 /* PublicSettings.swift */; };
 		20AE347879A8DB1374ABD4C1 /* Recovery.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 8AC7B6535660166D7B5ECC8B /* Recovery.xcstrings */; };
 		211931E3CB40E02DD58965E6 /* Shelter.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = A3C8AB88CF100948C0FD62FF /* Shelter.xcstrings */; };
@@ -122,6 +123,7 @@
 		698F184A9B4F27954EAECE5C /* FamilyRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71E48C57EADF77789AEC82C6 /* FamilyRecoveryView.swift */; };
 		6F3ACCE5718EB17CFA923552 /* PackageServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AB419B13A99F159E8681954 /* PackageServer.swift */; };
 		704E37A43D9EDC458067850C /* BookTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F565952B2BCAE2D07DE27780 /* BookTests.swift */; };
+		70D01CD87ECE1AD343BDD708 /* HelplineSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = B114F28223052BF1F1775EDB /* HelplineSection.swift */; };
 		71A181862A0B1CA70AC0B4E5 /* PlanSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = D730FFD055AE0A32AD847FEA /* PlanSearch.swift */; };
 		71ED7D14CAF2DAF9BC47B810 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 833CA50630D57DD4BE9BF956 /* PrivacyInfo.xcprivacy */; };
 		722D012578879E4CD48C6153 /* MapFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24009026BB7777EFE86D09E1 /* MapFlowTests.swift */; };
@@ -307,6 +309,7 @@
 		09118B20639BD032FF6ED22A /* Sky.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Sky.xcstrings; sourceTree = "<group>"; };
 		0D3747FC05C0748D0B729CF5 /* CoreKiwix.xcframework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; name = CoreKiwix.xcframework; path = .build/CoreKiwix.xcframework; sourceTree = "<group>"; };
 		0DCDF0DB94D5BDC361001A62 /* Units.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Units.xcstrings; sourceTree = "<group>"; };
+		0F3E074237FFEFD252AE5246 /* Helplines.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Helplines.xcstrings; sourceTree = "<group>"; };
 		0F82B57A94B91624962A6272 /* ExchangeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeView.swift; sourceTree = "<group>"; };
 		1099E8175802055B9B4AC15C /* MedicalCard.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = MedicalCard.xcstrings; sourceTree = "<group>"; };
 		1241A7E1C521A0DFE4887E74 /* PackageFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageFlowTests.swift; sourceTree = "<group>"; };
@@ -460,6 +463,7 @@
 		AC8654B1EA8F7E49A71A8F8C /* ToolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolTests.swift; sourceTree = "<group>"; };
 		AD01DE9D10E4A042FFD32B49 /* Readiness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Readiness.swift; sourceTree = "<group>"; };
 		AFECFA3F813BF9C96B2BB4B1 /* LegacyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegacyPlan.swift; sourceTree = "<group>"; };
+		B114F28223052BF1F1775EDB /* HelplineSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelplineSection.swift; sourceTree = "<group>"; };
 		B1778A4BAFC35F9EA559285E /* CheckIn.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CheckIn.swift; sourceTree = "<group>"; };
 		B28EAF735FF522B32875A87C /* Guides */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Guides; path = Luchina/Resources/Guides; sourceTree = SOURCE_ROOT; };
 		B3FD1EAA443C0EF59ABCB184 /* PhrasebookFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhrasebookFlowTests.swift; sourceTree = "<group>"; };
@@ -568,6 +572,7 @@
 				52F1B9603EBD68BB1E2EF45E /* Guides.xcstrings */,
 				C991C73D461BD6F288BB41B1 /* GuideScenes.json */,
 				79378D8873D5D7A5C4357492 /* GuideWithdrawals.json */,
+				0F3E074237FFEFD252AE5246 /* Helplines.xcstrings */,
 				16E3B726D30910DFAC4626CA /* InfoPlist.xcstrings */,
 				25895DE789EBDD96A0907E1A /* Licenses.txt */,
 				D49DC40C2FCCB8AF346153C5 /* Light.xcstrings */,
@@ -745,6 +750,7 @@
 		7A7452F74A7922427BD9B4DF /* Features */ = {
 			isa = PBXGroup;
 			children = (
+				B114F28223052BF1F1775EDB /* HelplineSection.swift */,
 				C60D076507FA7215F9BE3663 /* InventoryView.swift */,
 				C6ED94762A98BF330EFE8EB2 /* KnowledgeView.swift */,
 				283584FFE87CF6190AFF8F4D /* MedicineCabinet.swift */,
@@ -1213,6 +1219,7 @@
 				462F87A3B41A420C8F10272E /* GuideWithdrawals.json in Resources */,
 				2DB80FA47075E3C9C2703679 /* Guides in Resources */,
 				1C8FBC6D54994270DD39513B /* Guides.xcstrings in Resources */,
+				1F673F9E4CC147D337709E56 /* Helplines.xcstrings in Resources */,
 				E8D6D5D234360886001A1092 /* InfoPlist.xcstrings in Resources */,
 				CFE0A635F0AB44AE534489FD /* Licenses.txt in Resources */,
 				D3103567DB2DE0ABD8B8FB33 /* Light.xcstrings in Resources */,
@@ -1299,6 +1306,7 @@
 				34829A353B24B15946CEC472 /* FamilyView.swift in Sources */,
 				2F47C1CFD409E31BAF856882 /* GuideLibrary.swift in Sources */,
 				87051CE7847254D64207CD79 /* GuideSearch.swift in Sources */,
+				70D01CD87ECE1AD343BDD708 /* HelplineSection.swift in Sources */,
 				87695209E00A347C199017D2 /* Household.swift in Sources */,
 				43AEA6070ADFC5A574894753 /* HumanScenes.swift in Sources */,
 				FB8EE80603F2728816B8392E /* InstrumentScenes.swift in Sources */,

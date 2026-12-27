@@ -332,6 +332,7 @@ struct GuideView: View {
                 }
             }
             EmergencyCall()
+            HelplineSection(guide: guide.id)
         }
     }
 
