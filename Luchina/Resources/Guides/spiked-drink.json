@@ -62,15 +62,6 @@
       "published": "2025-08-04",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
-    },
-    "avonspiking": {
-      "title": "Spiking guidance",
-      "publisher": "Avon and Somerset Police",
-      "url": "https://www.avonandsomerset.police.uk/victims-witnesses-and-offenders/spiking-guidance/",
-      "region": "GB",
-      "published": "2026-12-27",
-      "checked": "2026-12-27",
-      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -93,13 +84,29 @@
   },
   "scope": {
     "en": "If you think that someone put alcohol or a drug into your drink or gave you a drug in another way. Also for a person who helps.",
-    "ru": "Если вам кажется, что вам в напиток добавили алкоголь или наркотик либо ввели что-то другим способом. Подойдёт и тому, кто помогает."
+    "ru": "Если вам кажется, что вам в напиток добавили алкоголь, лекарство или наркотик либо дали вещество другим способом. Также для тех, кто помогает."
   },
   "terms": {
     "en": "spiked drink drugged date rape drug roofie bar club party dizzy woman women",
     "ru": "подмешали подсыпали в напиток клофелин опоили наркотик бар клуб вечеринка плохо женщина женщине"
   },
   "steps": [
+    {
+      "text": {
+        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, откройте карточку «СЛР взрослому» или карточку «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
     {
       "text": {
         "en": "Do not drink any more of it. Go to a person whom you trust or to the staff, and say what you suspect.",
@@ -118,8 +125,8 @@
     },
     {
       "text": {
-        "en": "Get medical help as soon as possible if you feel unwell. Signs are confusion, vomiting, hallucinations, poor balance or vision, difficulty with speech and loss of memory. Call the emergency number if they are strong or get worse.",
-        "ru": "Если вам плохо, как можно скорее обратитесь за медицинской помощью. Признаки: спутанность сознания, рвота, галлюцинации, плохая координация или зрение, трудно говорить, провалы в памяти. Если они сильные или нарастают, звоните в экстренную службу."
+        "en": "Get medical help as soon as possible if you feel unwell. Signs are confusion, vomiting, hallucinations, poor balance or vision, difficulty with speech and loss of memory. Call the emergency number if a person is very sleepy, breathes slowly or irregularly, or gets worse.",
+        "ru": "Если вам плохо, как можно скорее обратитесь за медицинской помощью. Признаки: спутанность сознания, рвота, галлюцинации, плохая координация или зрение, затруднённая речь, провалы в памяти. Звоните в экстренную службу, если человек очень сонный, дышит медленно или неровно или ему становится хуже."
       },
       "support": [
         {
@@ -131,14 +138,18 @@
           "passage": "Get medical help"
         },
         {
+          "source": "rcuk",
+          "passage": "Opiate/Opioid poisoning"
+        },
+        {
           "source": "southwark",
-          "passage": "Help collect evidence"
+          "passage": "Keep them safe"
         }
       ]
     },
     {
       "text": {
-        "en": "If you help another person, stay with this person and call for medical help. The person is possibly not able to make decisions.",
+        "en": "If you help another person, stay with this person and call for medical help. The person may not be able to make decisions.",
         "ru": "Если вы помогаете другому, оставайтесь рядом и вызовите медицинскую помощь. Человек может быть не в состоянии принимать решения."
       },
       "support": [
@@ -150,29 +161,13 @@
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, use the card “CPR for an adult”.",
-        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, откройте карточку «СЛР взрослому»."
+        "en": "Do not leave alone or with a person whom you do not know well. If you are well enough to go home, ask a person whom you trust to take you.",
+        "ru": "Не уходите в одиночку или с малознакомым человеком. Если самочувствие позволяет ехать домой, попросите того, кому доверяете, проводить вас."
       },
       "support": [
         {
-          "source": "rcuk",
-          "passage": "Recovery position"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Cardiac arrest"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not leave with a person whom you just met. Ask a person whom you trust to take you home.",
-        "ru": "Не уходите с тем, с кем только что познакомились. Попросите того, кому доверяете, проводить вас домой."
-      },
-      "support": [
-        {
-          "source": "avonspiking",
-          "passage": "How to stay safe from spiking"
+          "source": "southwark",
+          "passage": "Keep them safe"
         },
         {
           "source": "spiking",
@@ -182,8 +177,8 @@
     },
     {
       "text": {
-        "en": "Stay with a responsible adult for at least {watch} hours. Do not drink alcohol. Get medical help again if you feel worse, become drowsy or behave in an unusual way.",
-        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь. Снова обратитесь за помощью, если вам хуже, вы сонные или ведёте себя необычно."
+        "en": "Stay with a responsible adult for at least {watch} hours. Do not drink alcohol and do not take drugs that a doctor did not prescribe. Get medical help again if you feel worse, or if the person with you sees that you are drowsy or behave in an unusual way.",
+        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь, не принимайте наркотики и лекарства без назначения врача. Снова обратитесь за медицинской помощью, если вам стало хуже или если тот, кто рядом, замечает у вас сонливость или необычное поведение."
       },
       "support": [
         {
@@ -194,8 +189,8 @@
     },
     {
       "text": {
-        "en": "If you can, keep the drink with its glass or bottle and cover it. Give it to the police.",
-        "ru": "Если можете, сохраните напиток вместе со стаканом или бутылкой и накройте его. Отдайте его полиции."
+        "en": "If you can, keep the drink with its glass or bottle and cover it. Give it to the police if you report this.",
+        "ru": "Если можете, сохраните напиток вместе со стаканом или бутылкой и накройте его. Отдайте его полиции, если будете заявлять."
       },
       "support": [
         {
@@ -206,8 +201,8 @@
     },
     {
       "text": {
-        "en": "If you want to report this, do it as soon as possible and ask the police about a test. Some drugs leave the body in less than {trace} hours. You can also report it later. It is not your fault.",
-        "ru": "Если хотите заявить об этом, сделайте это как можно скорее и спросите полицию об анализе. Некоторые вещества выходят из организма меньше чем за {trace} часов. Заявить можно и позже. Это не ваша вина."
+        "en": "If you want to report this, do it as soon as possible. Ask the police or a doctor about a test. Some drugs leave the body in less than {trace} hours, others stay longer, so ask also later. It is not your fault.",
+        "ru": "Если хотите заявить об этом, сделайте это как можно скорее. Спросите полицию или врача об анализе. Некоторые вещества выходят из организма меньше чем за {trace} часов, другие остаются дольше, поэтому спросите и позже. Это не ваша вина."
       },
       "support": [
         {
@@ -221,6 +216,10 @@
         {
           "source": "spiking",
           "passage": "If you’ve been spiked"
+        },
+        {
+          "source": "southwark",
+          "passage": "Help collect evidence"
         }
       ]
     },

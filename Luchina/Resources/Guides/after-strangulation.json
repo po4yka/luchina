@@ -32,7 +32,7 @@
       "publisher": "Gloucestershire Hospitals NHS Foundation Trust",
       "url": "https://www.gloshospitals.nhs.uk/about-us/news-media/press-releases-statements/non-fatal-strangulation-there-is-no-safe-way-to-strangle/",
       "region": "GB",
-      "published": "2026-12-27",
+      "published": "2026-09-15",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
     },
@@ -53,16 +53,32 @@
       "published": "2025-10-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "drive": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ifas",
+      "quote": "Do not drive for the first 24 hours."
+    }
+  },
   "title": {
     "en": "Pressure on the neck",
     "ru": "Сдавили шею"
   },
   "scope": {
-    "en": "If someone squeezed your neck with hands, an arm or an object. Also if this happened some days ago.",
-    "ru": "Если вам сдавили шею руками, предплечьем или каким-то предметом. Подойдёт и если это было несколько дней назад."
+    "en": "If someone squeezed your neck with hands, an arm or an object. Also if this happened days, weeks or longer ago.",
+    "ru": "Если вам сдавили шею руками, предплечьем или каким-то предметом. В том числе если это было несколько дней, недель или больше назад."
   },
   "terms": {
     "en": "strangled strangulation choked by someone hands on throat neck squeezed chokehold woman women",
@@ -71,8 +87,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is not normal, start CPR with the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно ненормальное, начинайте СЛР по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, start CPR with the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, начинайте СЛР по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
@@ -82,18 +98,42 @@
         {
           "source": "abls",
           "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number or go to a hospital at once if it is difficult to breathe or swallow, your voice changed, your neck or tongue is swollen, you are confused or weak, or you are pregnant. Do this also if you fainted, even for a short time, or if a headache or dizziness does not stop.",
-        "ru": "Сразу звоните в экстренную службу или поезжайте в больницу, если трудно дышать или глотать, изменился голос, отекла шея или язык, есть спутанность сознания или слабость либо вы беременны. Сделайте это и тогда, когда вы теряли сознание, даже ненадолго, или не проходит головная боль либо головокружение."
+        "en": "Call the emergency number at once if one side of the face droops, an arm is weak or speech is unclear. These can be signs of a stroke. Call also if it is difficult to breathe.",
+        "ru": "Сразу звоните в экстренную службу, если перекосило лицо, ослабла рука или речь стала неразборчивой. Это могут быть признаки инсульта. Звоните и тогда, когда трудно дышать."
+      },
+      "support": [
+        {
+          "source": "ifas",
+          "passage": "General advice"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the first few days"
+        },
+        {
+          "source": "glos",
+          "passage": "When to seek help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go to a hospital at once if it is difficult to swallow, your voice changed, your neck or tongue is swollen, you are confused or weak, or a headache or dizziness does not stop. Do this also if you fainted, even for a short time, if you wet or soiled yourself, or if you are pregnant. Do not drive for the first {drive} hours.",
+        "ru": "Сразу обратитесь в больницу, если трудно глотать, изменился голос, отекла шея или язык, есть спутанность сознания или слабость, не проходит головная боль или головокружение. Сделайте это и в том случае, если вы теряли сознание, даже ненадолго, если непроизвольно обмочились или испачкались либо если вы беременны. Не садитесь за руль в первые {drive} часа."
       },
       "support": [
         {
           "source": "glos",
-          "passage": "Cultural context and awareness: when to seek urgent care"
+          "passage": "When to seek help"
         },
         {
           "source": "medsac",
@@ -101,7 +141,15 @@
         },
         {
           "source": "ifas",
+          "passage": "When to seek help?"
+        },
+        {
+          "source": "ifas",
           "passage": "In the first few days"
+        },
+        {
+          "source": "ifas",
+          "passage": "General advice"
         }
       ]
     },
@@ -127,8 +175,8 @@
     },
     {
       "text": {
-        "en": "Tell the doctor that someone squeezed your neck. Say if you fainted or if you wet or soiled yourself. This last sign can mean that the brain did not get enough oxygen. It is no reason for shame.",
-        "ru": "Скажите врачу, что вам сдавили шею. Скажите, если теряли сознание или если было непроизвольное мочеиспускание или стул. Последнее может означать, что мозгу не хватало кислорода. Стыдиться этого не нужно."
+        "en": "Tell the doctor that someone squeezed your neck. Say if you fainted or if you wet or soiled yourself. This can mean that the brain did not get enough oxygen. It is no reason for shame.",
+        "ru": "Скажите врачу, что вам сдавили шею. Скажите, если теряли сознание или если непроизвольно обмочились или испачкались. Это может означать, что мозгу не хватало кислорода. Стыдиться этого не нужно."
       },
       "support": [
         {
@@ -137,19 +185,27 @@
         },
         {
           "source": "glos",
-          "passage": "Cultural context and awareness: when to seek urgent care"
+          "passage": "When to seek help"
         }
       ]
     },
     {
       "text": {
-        "en": "Symptoms can start hours or days later. If they start or become worse, get medical help at once, also if a doctor already saw you.",
-        "ru": "Симптомы могут появиться через часы или дни. Если они появились или усилились, сразу обратитесь за помощью, даже если врач вас уже осматривал."
+        "en": "Symptoms can start hours, days or weeks later, and sometimes months later. If they start or become worse, get medical help at once, also if a doctor already saw you.",
+        "ru": "Симптомы могут появиться через часы, дни или недели, а иногда и через месяцы. Если они появились или усилились, сразу обратитесь за медицинской помощью, даже если врач вас уже осматривал."
       },
       "support": [
         {
           "source": "ifas",
           "passage": "In the first few days"
+        },
+        {
+          "source": "ifas",
+          "passage": "In the following weeks or months"
+        },
+        {
+          "source": "medsac",
+          "passage": "Getting medical attention"
         },
         {
           "source": "glos",
@@ -175,10 +231,14 @@
     },
     {
       "text": {
-        "en": "A person who did this can do it again, and the next time can be fatal. You are not to blame. Ask the police or a support service for help. You can see a doctor also if you are not sure about the police.",
-        "ru": "Тот, кто это сделал, может сделать это снова, и следующий раз может закончиться смертью. Вы не виноваты. Обратитесь за помощью в полицию или службу поддержки. К врачу можно идти, даже если вы не решили, обращаться ли в полицию."
+        "en": "A person who did this is likely to do it again, and the next time can be fatal. You are not to blame. Ask the police or a support service for help. You can see a doctor also if you are not sure about the police.",
+        "ru": "Тот, кто это сделал, скорее всего, сделает это снова, и следующий раз может закончиться смертью. Вы не виноваты. Обратитесь за помощью в полицию или службу поддержки. К врачу можно идти, даже если вы не решили, обращаться ли в полицию."
       },
       "support": [
+        {
+          "source": "ifas",
+          "passage": "Safeguarding"
+        },
         {
           "source": "ifas",
           "passage": "When to seek help?"
