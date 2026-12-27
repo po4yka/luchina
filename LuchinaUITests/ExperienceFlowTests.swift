@@ -192,6 +192,7 @@ final class ExperienceFlowTests: XCTestCase {
         tap(app.buttons["guide.rhythm"])
         XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
         back()
+        XCTAssertTrue(app.buttons["public.close"].appears())
         XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 3))
         capture("Urgent-after-rhythm")
         app.buttons["public.close"].tap()
