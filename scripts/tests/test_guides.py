@@ -66,6 +66,12 @@ class GuideTests(unittest.TestCase):
         codes = {verifier["digest"](guide, text) for guide in (b"a", b"b") for text in (around, around + b"x")}
         self.assertEqual(len(codes), 4)
 
+    def test_discreet_is_an_optional_boolean(self):
+        for value in (True, False):
+            verifier["check_guide"](self.guide | {"discreet": value}, "burns")
+        for value in ("true", 1, None):
+            self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
+
     def test_a_card_can_only_name_a_visible_card(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child")}
         verifier["check_references"](guides, set(guides))

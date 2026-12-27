@@ -51,6 +51,8 @@ struct GuideDocument: Decodable {
     let version: Int
     let urgency: Urgency
     let medical: Bool
+    /// Another person who picks up the phone must not see this guide.
+    let discreet: Bool?
     let symbol: String
     let license: String
     let updated: String

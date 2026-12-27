@@ -30,6 +30,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | --- | --- |
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
+| `discreet` | Optional. `true` for a guide that another person must not find on the phone, for example about violence at home. An absent field means `false`. |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |

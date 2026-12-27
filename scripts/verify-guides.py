@@ -124,7 +124,9 @@ def check_references(guides, approved):
 
 def check_guide(guide, stem, resources=RESOURCES):
     name = guide.get("id")
-    require(set(guide) == FIELDS, f"{stem} has missing or unknown fields: {set(guide) ^ FIELDS}")
+    fields = set(guide) - {"discreet"}
+    require(fields == FIELDS, f"{stem} has missing or unknown fields: {fields ^ FIELDS}")
+    require(isinstance(guide.get("discreet", False), bool), f"{stem} needs true or false in discreet")
     require(guide["format"] == 1 and name == stem and re.fullmatch(r"[a-z]+(-[a-z]+)*", name), f"{stem} has a wrong format or ID")
     require(isinstance(guide["version"], int) and guide["version"] > 0, f"{name} needs a version")
     require(guide["urgency"] in {"immediate", "soon", "plan"}, f"{name} has an unknown urgency")

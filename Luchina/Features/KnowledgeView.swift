@@ -28,6 +28,7 @@ struct Guide: Identifiable {
     var scope: String?
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
+    var discreet = false
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -73,6 +74,7 @@ extension Guide {
         scope = guide.scope.map { guide.render($0, language) }
         urgency = guide.urgency
         medical = guide.medical
+        discreet = guide.discreet ?? false
         license = guide.license
         updated = guide.updated
         version = guide.version
