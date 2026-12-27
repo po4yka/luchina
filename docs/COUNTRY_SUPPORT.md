@@ -40,6 +40,30 @@ National alternatives, text access and separately coded territories require indi
 | UZ | Uzbekistan | 112 to report an emergency. | [Ministry of Emergency Situations](https://gov.uz/ru/fvv/news/view/163002) |
 | 001 | Worldwide | Two general guides. No emergency call link or suggested currency. | Product fallback |
 
+## Helplines
+
+A guide shows the helplines of the selected region that name this guide. The lines come after the emergency numbers in a separate section. They are never emergency contacts, and the emergency call menu does not contain them. If other regions have a line for the guide and the selected region has none, the app says so. It shows the hours and the languages only if a source gives them. A line that is not open 24 hours must have hours. Sources checked on 2026-12-27.
+
+| Code | Number | Who it helps | Source and limits |
+| --- | --- | --- | --- |
+| eu | 116 000 | Missing children and their families | [European Commission](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/rights-child/combating-violence-against-children-and-ensuring-child-protection_en): operational in all 27 EU countries. The page gives no hours. [Missing Children Europe](https://missingchildreneurope.eu/hotline-116-000/) lists an operator in each of them. |
+| AZ | 152 | People affected by human trafficking | [Ministry of Internal Affairs](https://mia.gov.az/en/menu/153/). The page gives no hours. |
+| GE | 116 006 | Violence against women and domestic violence | [112 Georgia](https://112.gov.ge/?page_id=7650&lang=en): 24 hours, free, anonymous. Georgian, English, Russian, Azerbaijani, Turkish, Armenian, Arabic and Persian. The page does not name human trafficking. [UK travel advice](https://www.gov.uk/guidance/information-for-uk-nationals-affected-by-domestic-abuse-in-georgia) also names sexual violence. |
+| KG | 5200 | Domestic violence | [Ministry of Labour, Social Security and Migration](https://mlsp.gov.kg/ru/2026/12/01/v-bishkeke-obsudili-rol-smi-v-protivodejstvii-gendernomu-nasiliyu/): free and confidential. The page gives no hours. The [half-year report](https://mlsp.gov.kg/ru/2026/07/27/bolee-34-tysyachi-obrashhenij-po-voprosam-nasiliya-postupilo-na-telefon-doveriya-5200-s-nachala-goda/) also counts calls about stalking. |
+| KZ | 111 | Family matters, and the rights of women and children | [Government portal](https://www.gov.kz/situations/677/1457?lang=ru): 24 hours, in Kazakh and Russian. |
+| MD | 0 8008 8008 | Domestic violence, and violence against women and girls | [National agency against violence](https://anpcv.gov.md/en/asistenta.html): free, 24 hours. The specialized service covers domestic and sexual violence. |
+| MD | 116 111 | Children and parents who need support | Same page: free, 24 hours. Protection from all forms of violence, also online. |
+| MD | 0 800 77777 | People affected by human trafficking | Same page: free, 8:00 to 20:00 each day. Advice about safe migration. |
+| RU | 8 800 2000 122 | Children and parents who need support | [Fund for children in difficult situations](https://fond-detyam.ru/detskiy-telefon-doveriya/): free, psychological support in 87 regions, 24 hours in 82 of them. This line does not specialize in violence. |
+| UA | 1547 | Domestic violence and human trafficking | [Government contact center](https://1547.ukc.gov.ua). The page gives no hours. A [ministry text from 2023](https://www.kmu.gov.ua/news/yakshcho-vy-postrazhdaly-vid-domashnoho-nasylstva-abo-staly-ioho-svidkom-telefonuite-na-hariachu-liniiu-15-47) gives 24 hours, but it is too old to show. |
+| UZ | 1146 | Domestic violence and human trafficking | [National Agency for Social Protection](https://ihma.uz/en/contact/boglanish). [Decree UP-146](https://lex.uz/en/docs/8371302) adds human trafficking from 2026-09-01. A [note to the law](https://lex.uz/acts/4494712) gives 24 hours. |
+
+Armenia, Belarus, Tajikistan and Turkmenistan have no line. Armenia publishes a different number for each regional center. The Belarus sources have no date and name no responsible national authority. Reports about 1313 in Tajikistan disagree. No number of an authority was found for Turkmenistan. The number 860 in Azerbaijan needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022. Do not add these numbers without a current source.
+
+A line names a guide only if a source confirms help in that case. Guides about kidnapping for ransom, a street attack, strangulation, a spiked drink or a safer meeting have no line.
+
+To add a line, record it here and in `HELPLINES` in `scripts/verify-regions.py`.
+
 ## Review before distribution
 
 Review the source and the exact written and spoken wording for each country and language. Confirm leading zeros on screen, in the link and in speech. Document conflicts and withhold disputed claims. Do not promise coverage, an answer in a particular language or successful dispatch. Check carrier and territory limits again before release. The source check does not replace independent local review, a native speaker or a medical professional.

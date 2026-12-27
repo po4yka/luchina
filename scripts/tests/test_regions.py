@@ -35,6 +35,14 @@ class RegionalDataTests(unittest.TestCase):
         self.catalog["profiles"]["eu"]["instructions"]["ru"][0] = "999"
         self.reject("omits a call target")
 
+    def test_helpline_changes_need_review(self):
+        self.catalog["profiles"]["GE"]["helplines"][0]["number"] = "116 007"
+        self.reject("helpline that needs review")
+
+    def test_helpline_guides_are_known(self):
+        self.catalog["profiles"]["GE"]["helplines"][0]["guides"] = ["danger-at-hom"]
+        self.reject("unknown guide")
+
     def test_duplicate_identifier(self):
         with self.assertRaisesRegex(ValueError, "Duplicate key"):
             verifier["unique"]([("DE", "eu"), ("DE", "world")])

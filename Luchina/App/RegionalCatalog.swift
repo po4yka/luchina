@@ -26,6 +26,11 @@ struct RegionalCatalog: Decodable {
         return catalog
     }
 
+    /// Guides that have a helpline in at least one region. The other regions tell the user that they have none.
+    var helplineGuides: Set<String> {
+        Set(profiles.values.flatMap { $0.helplines ?? [] }.flatMap(\.guides))
+    }
+
     func resources(for code: String) -> RegionalResources {
         profiles[countries[code] ?? "world"] ?? .general
     }
@@ -51,14 +56,80 @@ struct EmergencyContact: Decodable, Identifiable {
     var id: String { number }
 }
 
+/// A support line for the listed guides. It is never an emergency contact.
+struct Helpline: Decodable, Identifiable {
+    enum Audience: String, Decodable {
+        case missingChild, domesticViolence, women, trafficking, family, children
+
+        func title(_ app: AppLocale) -> String {
+            switch self {
+            case .missingChild: app.text("Missing children and their families", table: "Helplines")
+            case .domesticViolence: app.text("People who face domestic violence", table: "Helplines")
+            case .women: app.text("Women and girls who face violence", table: "Helplines")
+            case .trafficking: app.text("People affected by human trafficking", table: "Helplines")
+            case .family: app.text("Family matters, and the rights of women and children", table: "Helplines")
+            case .children: app.text("Children and parents who need support", table: "Helplines")
+            }
+        }
+    }
+
+    /// The number as the source prints it, with spaces.
+    let number: String
+    let audience: [Audience]
+    /// A guide that is not installed has no effect.
+    let guides: [String]
+    let source: URL
+    let checked: String
+    /// "24", "regional" or local hours for each day such as "08:00–20:00". Nil if the source gives no hours.
+    let hours: String?
+    /// Language codes. Nil if the source gives no languages.
+    let languages: [String]?
+
+    var id: String { number }
+    var digits: String { number.filter { $0 != " " } }
+    /// VoiceOver reads "116 000" as two numbers, so give it single digits.
+    var spoken: String { digits.map(String.init).joined(separator: " ") }
+    var host: String { source.host ?? "" }
+
+    var valid: Bool {
+        number.wholeMatch(of: /[0-9]+( [0-9]+)*/) != nil && (3 ... 12).contains(digits.count)
+            && !audience.isEmpty && !guides.isEmpty && guides.allSatisfy { !$0.isEmpty }
+            && source.scheme == "https" && !host.isEmpty
+            && (try? Date(checked, strategy: .iso8601.year().month().day())) != nil
+            && hours.map { $0.wholeMatch(of: /24|regional|[0-2][0-9]:[0-5][0-9]–[0-2][0-9]:[0-5][0-9]/) != nil } ?? true
+            && languages.map { !$0.isEmpty && $0.allSatisfy { $0.wholeMatch(of: /[a-z]{2}/) != nil } } ?? true
+    }
+
+    /// Who the line helps, its hours and its languages.
+    func details(_ app: AppLocale) -> String {
+        var lines = audience.map { $0.title(app) }
+        switch hours {
+        case nil: break
+        case "24": lines.append(app.text("Open 24 hours a day", table: "Helplines"))
+        case "regional": lines.append(app.text("The hours depend on the part of the country", table: "Helplines"))
+        case let hours?: lines.append(app.text("Open every day, \(hours)", table: "Helplines"))
+        }
+        if let languages {
+            let names = languages.map { app.currentLocale.localizedString(forLanguageCode: $0) ?? $0 }.joined(separator: ", ")
+            lines.append(app.text("Languages: \(names)", table: "Helplines"))
+        }
+        return lines.joined(separator: "\n")
+    }
+}
+
 struct RegionalResources: Decodable {
     let contacts: [EmergencyContact]
     let emergencySource: URL?
     let instructions: [String: [String]]?
     /// Sites in the country for the manual network check.
     let probes: [String]?
+    let helplines: [Helpline]?
 
-    static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil)
+    static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil, helplines: nil)
+
+    func helplines(for guide: String) -> [Helpline] {
+        helplines?.filter { $0.guides.contains(guide) } ?? []
+    }
 
     /// Sites that people use in many countries. `docs/CONNECTIVITY.md` gives the reasons for each site.
     static let internationalProbes = ["www.who.int", "www.apple.com"]
@@ -67,7 +138,9 @@ struct RegionalResources: Decodable {
         let hosts = (probes ?? []) + Self.internationalProbes
         guard Set(hosts).count == hosts.count, hosts.count <= 4,
               hosts.allSatisfy({ $0.wholeMatch(of: /[a-z0-9-]+(\.[a-z0-9-]+)+/) != nil }) else { return false }
-        if contacts.isEmpty { return emergencySource == nil && instructions == nil }
+        if contacts.isEmpty { return emergencySource == nil && instructions == nil && helplines == nil }
+        let lines = helplines ?? [], targets = contacts.map(\.number) + lines.map(\.digits)
+        guard lines.allSatisfy(\.valid), Set(targets).count == targets.count else { return false }
         guard emergencySource?.scheme == "https", emergencySource?.host != nil,
               Set(contacts.map(\.number)).count == contacts.count,
               contacts.allSatisfy({ $0.number.wholeMatch(of: /[0-9]{2,6}/) != nil })

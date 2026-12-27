@@ -13,6 +13,20 @@ GUIDES = {"en", "ru"}
 LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
 OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
+# Each number and audience needs a source review. `docs/COUNTRY_SUPPORT.md` records it.
+HELPLINES = {
+    "eu": {"116 000": ["missingChild"]},
+    "GE": {"116 006": ["domesticViolence", "women"]},
+    "RU": {"8 800 2000 122": ["children"]},
+    "AZ": {"152": ["trafficking"]},
+    "KZ": {"111": ["family"]},
+    "KG": {"5200": ["domesticViolence"]},
+    "UZ": {"1146": ["domesticViolence", "trafficking"]},
+    "UA": {"1547": ["domesticViolence", "trafficking"]},
+    "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
+}
+HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
+                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "being-tracked"}
 
 
 def require(condition, message):
@@ -67,6 +81,14 @@ def check_regions(catalog):
         require(contacts and len(numbers) == len(contacts), f"{code} needs distinct contacts")
         for contact in contacts:
             require(re.fullmatch(r"[0-9]{2,6}", contact["number"]), f"{code} has unsafe digits")
+        helplines = profile.get("helplines", [])
+        require({line["number"]: line["audience"] for line in helplines} == HELPLINES.get(code, {}),
+                f"{code} has a helpline that needs review")
+        for line in helplines:
+            require(line["number"].replace(" ", "") not in numbers, f"{code} lists a helpline as an emergency number")
+            require(line["guides"] and set(line["guides"]) <= HELPLINE_GUIDES, f"{code} has a helpline for an unknown guide")
+            require(urlsplit(line["source"]).scheme == "https", f"{code} needs an HTTPS helpline source")
+            date.fromisoformat(line["checked"])
         for language, steps in profile["instructions"].items():
             require(steps and all(step.strip() for step in steps), f"{code}/{language} has an empty step")
             listed = set(re.findall(r"\b[0-9]+\b", " ".join(steps)))

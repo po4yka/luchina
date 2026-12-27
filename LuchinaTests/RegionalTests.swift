@@ -73,6 +73,68 @@ func `regional coverage`(language: AppLanguage, country: String) throws {
     }
 }
 
+private func catalog(helplines: String?) throws -> RegionalCatalog {
+    let instructions = #"{"en": ["Call 112."], "ru": ["Звоните 112."]}"#
+    let extra = helplines.map { #", "helplines": \#($0)"# } ?? ""
+    return try RegionalCatalog.load(Data(#"""
+    {"version": 1, "checked": "2026-12-27", "countries": {"001": "world", "XA": "XA"}, "profiles": {
+      "world": {"contacts": []},
+      "XA": {"contacts": [{"service": "emergency", "number": "112"}], "emergencySource": "https://example.org",
+             "instructions": \#(instructions)\#(extra)}
+    }}
+    """#.utf8))
+}
+
+private let line = #"{"number": "116 000", "audience": ["missingChild"], "guides": ["synthetic"], "source": "https://example.org/line", "checked": "2026-12-27", "hours": "08:00–20:00", "languages": ["en", "ru"]}"#
+
+@Test func `helplines belong to their guides and stay apart from emergency contacts`() throws {
+    let resources = try catalog(helplines: "[\(line)]").resources(for: "XA")
+    let found = try #require(resources.helplines(for: "synthetic").first)
+    #expect(found.digits == "116000")
+    #expect(found.spoken == "1 1 6 0 0 0")
+    #expect(found.audience == [.missingChild])
+    #expect(found.source.absoluteString == "https://example.org/line")
+    #expect(found.checked == "2026-12-27")
+    let details = found.details(AppLocale(language: .english, region: "GE"))
+    #expect(details == "Missing children and their families\nOpen every day, 08:00–20:00\nLanguages: English, Russian")
+    #expect(resources.helplines(for: "other").isEmpty)
+    #expect(resources.contacts.map(\.number) == ["112"])
+    #expect(try catalog(helplines: "[\(line)]").helplineGuides == ["synthetic"])
+    let without = try catalog(helplines: nil)
+    #expect(without.helplineGuides.isEmpty)
+    #expect(without.resources(for: "XA").helplines(for: "synthetic").isEmpty)
+    #expect(without.resources(for: "001").helplines(for: "synthetic").isEmpty)
+}
+
+@Test(arguments: [
+    ("116 000", "112"), ("116 000", "116#000"), ("116 000", "+116 000"), ("116 000", "11"), ("missingChild", "unknown"),
+    (#"["missingChild"]"#, "[]"), (#"["synthetic"]"#, "[]"), ("https:", "http:"), ("2026-12-27", "soon"),
+    ("08:00–20:00", "daytime"), (#"["en", "ru"]"#, "[]"),
+])
+func `invalid helplines reject the catalog`(old: String, new: String) {
+    #expect(throws: (any Error).self) { try catalog(helplines: "[\(line.replacingOccurrences(of: old, with: new))]") }
+    #expect(throws: (any Error).self) { try catalog(helplines: "[\(line), \(line)]") }
+}
+
+@Test func `bundled helplines never become emergency contacts`() throws {
+    let bundled = try #require(RegionalCatalog.bundled)
+    #expect(Set(bundled.profiles.filter { $0.value.helplines != nil }.keys) == ["eu", "GE", "RU", "AZ", "KZ", "KG", "UZ", "UA", "MD"])
+    for (code, profile) in bundled.profiles {
+        let app = AppLocale(language: .english, region: code == "eu" ? "DE" : code == "world" ? "001" : code)
+        for line in profile.helplines ?? [] {
+            #expect(!profile.contacts.contains { $0.number == line.digits })
+            // The emergency call guide must not offer the number.
+            #expect(Guide.catalog(app).first?.steps.contains { $0.text.contains(line.number) } == false)
+        }
+    }
+    for language in AppLanguage.allCases {
+        let app = AppLocale(language: language, region: "GE")
+        #expect(app.resources.helplines(for: "danger-at-home").first?.details(app).isEmpty == false)
+        #expect(app.resources.helplines(for: "missing-child").isEmpty)
+        #expect(AppLocale(language: language, region: "PL").resources.helplines(for: "missing-child").map(\.digits) == ["116000"])
+    }
+}
+
 @Test func `international input`() {
     let en = Locale(identifier: "en-US")
     let de = Locale(identifier: "de-DE")
