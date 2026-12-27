@@ -1,9 +1,9 @@
 {
-  "content": "892a7f2b8c3b5cf8",
+  "content": "26cb1da873f1b381",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6",
-    "date": "2026-12-26",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "date": "2026-12-27",
     "findings": [
       {
         "phrase": "shelter",
@@ -14,6 +14,11 @@
         "phrase": "place",
         "text": "(low) 'op deze plek' is slightly less idiomatic for a destination; better: Hoe kom ik op deze locatie? / Hoe kom ik hier? (when pointing)",
         "resolution": "Changed to: Hoe kom ik op deze locatie?"
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) 'achtervolgt' suggests an active chase; alternative: Iemand volgt me.",
+        "resolution": "Not changed: the alternative can mean a follower on a social network."
       }
     ]
   },
