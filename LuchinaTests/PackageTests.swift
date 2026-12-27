@@ -53,6 +53,9 @@ private let part = "tiles/a.bin"
         #expect(store.transfers[package.id] == nil)
     }
 
+    /// A cancelled task stays in the list of its session for a moment.
+    func runningTasks() async -> [URLSessionTask] { await store.tasks().filter { ![.canceling, .completed].contains($0.state) } }
+
     func content(_ id: String = "map.test", _ path: String = part) throws -> Data {
         try Data(contentsOf: #require(store.installed[id]?.url(path)))
     }
@@ -606,7 +609,7 @@ private let part = "tiles/a.bin"
             test.store.setCellular(cellular)
             // The last call for this package ends after the move.
             await test.store.start("map.test").value
-            let tasks = await test.store.tasks()
+            let tasks = await test.runningTasks()
             #expect(tasks.count == 1)
             // The limit of the Wi-Fi session is in its configuration. A resumed request must not keep it in the other session.
             for request in tasks.flatMap({ [$0.originalRequest, $0.currentRequest] }).compactMap(\.self) where cellular {
@@ -633,7 +636,7 @@ private let part = "tiles/a.bin"
         try await test.feed(paths, until: 1_000_000)
         await (remove ? test.store.remove("map.test") : test.store.cancel("map.test")).value
         paths.forEach { test.server.hold($0, nil) }
-        #expect(await test.store.tasks().isEmpty)
+        #expect(await test.runningTasks().isEmpty)
         #expect(test.store.transfers.isEmpty && test.store.installed["map.test"]?.manifest.version == (remove ? nil : 1))
         #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.appending(path: "Staging").path) == [])
     }
