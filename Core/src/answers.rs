@@ -2,9 +2,9 @@
 //!
 //! The text of a book is untrusted data. `docs/ANSWERS.md` describes the rules and their limits.
 
-use std::{collections::HashSet, sync::LazyLock};
+use std::{collections::HashSet, rc::Rc, sync::LazyLock};
 
-use crate::search::{STOP, Word, keys, quality, words};
+use crate::search::{STOP, TYPO, Word, distance, keys, quality, words};
 
 /// A paragraph, a list item or a row of a table, with the last heading before it.
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
@@ -33,7 +33,8 @@ pub struct RankedPassage {
 const PAGE_LIMIT: usize = 4 << 20;
 const PASSAGE_LIMIT: usize = 2000;
 /// A heading, or the text before a list.
-const LEAD_LIMIT: usize = 200;
+const LEAD_LIMIT: usize = 300;
+const SECTION_LIMIT: usize = 200;
 const TEXT_LIMIT: usize = 700;
 /// The part of the question that a passage must contain, measured by the weight of the words.
 const ENOUGH: f32 = 0.7;
@@ -209,6 +210,62 @@ fn after<'a>(text: &'a str, end: &str) -> &'a str {
         .map_or("", |index| &text[index + end.len()..])
 }
 
+/// Old pages write letters with accents and fractions as names.
+const LETTERS: &[(&str, char)] = &[
+    ("agrave", 'à'),
+    ("aacute", 'á'),
+    ("acirc", 'â'),
+    ("atilde", 'ã'),
+    ("auml", 'ä'),
+    ("aring", 'å'),
+    ("aelig", 'æ'),
+    ("ccedil", 'ç'),
+    ("egrave", 'è'),
+    ("eacute", 'é'),
+    ("ecirc", 'ê'),
+    ("euml", 'ë'),
+    ("igrave", 'ì'),
+    ("iacute", 'í'),
+    ("icirc", 'î'),
+    ("iuml", 'ï'),
+    ("ntilde", 'ñ'),
+    ("ograve", 'ò'),
+    ("oacute", 'ó'),
+    ("ocirc", 'ô'),
+    ("otilde", 'õ'),
+    ("ouml", 'ö'),
+    ("oslash", 'ø'),
+    ("oelig", 'œ'),
+    ("szlig", 'ß'),
+    ("ugrave", 'ù'),
+    ("uacute", 'ú'),
+    ("ucirc", 'û'),
+    ("uuml", 'ü'),
+    ("Agrave", 'À'),
+    ("Aacute", 'Á'),
+    ("Acirc", 'Â'),
+    ("Auml", 'Ä'),
+    ("Ccedil", 'Ç'),
+    ("Egrave", 'È'),
+    ("Eacute", 'É'),
+    ("Ecirc", 'Ê'),
+    ("Iacute", 'Í'),
+    ("Ntilde", 'Ñ'),
+    ("Oacute", 'Ó'),
+    ("Ocirc", 'Ô'),
+    ("Ouml", 'Ö'),
+    ("Uacute", 'Ú'),
+    ("Uuml", 'Ü'),
+    ("frac12", '½'),
+    ("frac14", '¼'),
+    ("frac34", '¾'),
+    ("euro", '€'),
+    ("sup2", '²'),
+    ("sup3", '³'),
+    ("plusmn", '±'),
+    ("micro", 'µ'),
+];
+
 /// `text` starts with `&`. An unknown name stays as it is.
 fn entity(text: &str) -> Option<(char, usize)> {
     let end = text.char_indices().take(12).find(|&(_, c)| c == ';')?.0;
@@ -240,7 +297,8 @@ fn entity(text: &str) -> Option<(char, usize)> {
             "times" => '×',
             "minus" => '−',
             "shy" => '\u{ad}',
-            _ => return None,
+            "frasl" => '⁄',
+            _ => LETTERS.iter().find(|known| known.0 == name)?.1,
         }
     };
     Some((letter, end + 1))
@@ -289,8 +347,17 @@ fn sentences(text: &str) -> Vec<&str> {
         let end = index + letter.len_utf8();
         let mut next = text[end..].chars();
         let is_space = next.next().is_some_and(char::is_whitespace);
+        // "Mr. Smith" is not the end of a sentence. A sentence that is too long is safe, a part of one is not.
+        let word = text[start..index]
+            .rsplit(|c: char| !c.is_alphanumeric())
+            .next()
+            .unwrap_or("");
+        let is_short = letter == '.'
+            && word.chars().count() < 4
+            && word.chars().next().is_some_and(char::is_uppercase);
         // "approx. 5" is not the end of a sentence.
         if is_space
+            && !is_short
             && next
                 .next()
                 .is_some_and(|c| !c.is_lowercase() && !c.is_numeric())
@@ -304,39 +371,141 @@ fn sentences(text: &str) -> Vec<&str> {
     found
 }
 
-/// `lead` is the text before a list, such as "Never do this:". Without it, an item can have the opposite meaning.
-fn add(found: &mut Vec<PagePassage>, section: &str, lead: &mut String, block: &mut String) {
-    let mut text = clean(&std::mem::take(block));
-    if text.ends_with(':') {
-        *lead = text.chars().take(LEAD_LIMIT).collect();
-    } else if !lead.is_empty() && !text.is_empty() {
-        text = format!("{lead} {text}");
+/// The passages of a page and the texts that change the meaning of the next ones.
+#[derive(Default)]
+struct Page {
+    found: Vec<PagePassage>,
+    section: String,
+    /// The text before each open list, such as "Never do this:", together with the texts of the outer lists. Without it, an item can have the opposite meaning. `None` is too long, and its items are not in the result.
+    lists: Vec<Option<Rc<str>>>,
+    /// The last block ends with a colon.
+    is_open: bool,
+    /// The blocks after such a text outside a list go into the same passage, because the page does not show where its meaning ends.
+    is_joined: bool,
+}
+
+impl Page {
+    fn lead(&self) -> Option<Rc<str>> {
+        self.lists.last().cloned().unwrap_or(Some("".into()))
     }
-    let mut part = String::new();
-    let mut push = |part: &mut String| {
-        if part.chars().filter(|c| c.is_alphanumeric()).count() > 2 && found.len() < PASSAGE_LIMIT {
-            found.push(PagePassage {
-                section: section.into(),
+
+    fn open_list(&mut self) {
+        let lead = self.lead().and_then(|outer| {
+            let own = match self.found.last() {
+                Some(part) if self.is_open => part.text.as_str(),
+                _ => return Some(outer),
+            };
+            // The passage already has the text of the outer lists.
+            if own.chars().count() <= LEAD_LIMIT {
+                return Some(own.into());
+            }
+            // The last sentence of a long paragraph is sufficient if no other text belongs to it.
+            let last = sentences(own)
+                .pop()
+                .filter(|_| outer.is_empty() && !self.is_joined);
+            last.filter(|part| part.chars().count() <= LEAD_LIMIT)
+                .map(Into::into)
+        });
+        self.lists.push(lead);
+        (self.is_open, self.is_joined) = (false, false);
+    }
+
+    fn close_list(&mut self) {
+        self.lists.pop();
+        (self.is_open, self.is_joined) = (false, false);
+    }
+
+    fn start(&mut self, section: String) {
+        self.section = section;
+        self.lists.clear();
+        (self.is_open, self.is_joined) = (false, false);
+    }
+
+    fn push(&mut self, part: &mut String) {
+        if part.chars().filter(|c| c.is_alphanumeric()).count() > 2
+            && self.found.len() < PASSAGE_LIMIT
+        {
+            self.found.push(PagePassage {
+                section: self.section.clone(),
                 text: std::mem::take(part),
             });
         }
         part.clear();
-    };
-    for sentence in sentences(&text) {
-        if !part.is_empty() && part.len() + sentence.len() > TEXT_LIMIT * 2 {
-            push(&mut part);
-        }
-        if !part.is_empty() {
-            part.push(' ');
-        }
-        // A text without sentences can have any length.
-        part.extend(sentence.chars().take(TEXT_LIMIT * 2));
     }
-    push(&mut part);
+
+    fn add(&mut self, block: &mut String) {
+        let mut text = clean(&std::mem::take(block));
+        if text.is_empty() {
+            return;
+        }
+        let Some(lead) = self.lead() else { return };
+        let is_open = text.ends_with(':');
+        if (self.is_open || self.is_joined)
+            && let Some(last) = self.found.last_mut()
+            && last.text.len() + text.len() <= TEXT_LIMIT * 2
+        {
+            last.text.push(' ');
+            last.text.push_str(&text);
+            (self.is_open, self.is_joined) = (is_open, true);
+            return;
+        }
+        if !lead.is_empty() {
+            text = format!("{lead} {text}");
+        }
+        let count = self.found.len();
+        let mut part = String::new();
+        for sentence in sentences(&text) {
+            if !part.is_empty() && part.len() + sentence.len() > TEXT_LIMIT * 2 {
+                self.push(&mut part);
+            }
+            if !part.is_empty() {
+                part.push(' ');
+            }
+            // A text without sentences can have any length.
+            let mut letters = sentence.chars();
+            part.extend(letters.by_ref().take(TEXT_LIMIT * 2));
+            if letters.next().is_some() {
+                part.push('…');
+            }
+        }
+        self.push(&mut part);
+        (self.is_open, self.is_joined) = (is_open && self.found.len() > count, false);
+    }
 }
 
-fn is_lead(found: &[PagePassage]) -> bool {
-    found.last().is_some_and(|part| part.text.ends_with(':'))
+/// The text of a block. "10<sup>5</sup>" is not 105, and "1<sup>1</sup>/<sub>2</sub>" is not 11/2.
+#[derive(Default)]
+struct Block {
+    text: String,
+    sign: Option<char>,
+}
+
+impl Block {
+    fn push(&mut self, text: &str) {
+        let Some(first) = text.chars().next() else {
+            return;
+        };
+        if let Some(sign) = self.sign.take()
+            && first.is_numeric()
+            && self.text.ends_with(char::is_numeric)
+        {
+            self.text.push(sign);
+        }
+        self.text.push_str(text);
+    }
+
+    /// `rest` is the page after the tag `sup` or `sub`.
+    fn script(&mut self, tag: &str, is_end: bool, rest: &str) {
+        let near: String = rest.chars().take(40).collect();
+        let is_fraction = near
+            .split_once("</sup>")
+            .is_some_and(|(_, next)| next.starts_with(['/', '⁄']) || next.starts_with("&frasl;"));
+        self.sign = Some(if tag == "sup" && !is_end && !is_fraction {
+            '^'
+        } else {
+            ' '
+        });
+    }
 }
 
 /// The passages of an HTML page in their order. Hidden text and scripts are not in the result.
@@ -344,28 +513,25 @@ fn is_lead(found: &[PagePassage]) -> bool {
 pub fn page_passages(html: Vec<u8>) -> Vec<PagePassage> {
     let html = String::from_utf8_lossy(&html[..html.len().min(PAGE_LIMIT)]);
     let mut rest: &str = &html;
-    let mut found = Vec::new();
-    let (mut section, mut lead, mut block) = (String::new(), String::new(), String::new());
-    // The number of open lists.
-    let mut lists = 0_usize;
+    let (mut page, mut block) = (Page::default(), Block::default());
     let mut heading: Option<String> = None;
     // The name of the skipped element and the number of open elements with this name.
     let mut skipped: Option<(String, usize)> = None;
     while !rest.is_empty() {
         let Some(start) = rest.find(['<', '&']) else {
             if skipped.is_none() {
-                block.push_str(rest);
+                block.push(rest);
             }
             break;
         };
         if skipped.is_none() {
-            block.push_str(&rest[..start]);
+            block.push(&rest[..start]);
         }
         rest = &rest[start..];
         if rest.starts_with('&') {
             let (letter, length) = entity(rest).unwrap_or(('&', 1));
             if skipped.is_none() {
-                block.push(letter);
+                block.push(letter.encode_utf8(&mut [0; 4]));
             }
             rest = &rest[length..];
             continue;
@@ -380,7 +546,7 @@ pub fn page_passages(html: Vec<u8>) -> Vec<PagePassage> {
         }
         let Some(tag) = tag(rest) else {
             if skipped.is_none() {
-                block.push('<');
+                block.push("<");
             }
             rest = &rest[1..];
             continue;
@@ -421,39 +587,30 @@ pub fn page_passages(html: Vec<u8>) -> Vec<PagePassage> {
         if HEADINGS.contains(&name) {
             if tag.is_end {
                 if heading.take().is_some() {
-                    section = clean(&std::mem::take(&mut block))
-                        .chars()
-                        .take(LEAD_LIMIT)
-                        .collect();
-                    lead.clear();
+                    let section = clean(&std::mem::take(&mut block.text));
+                    page.start(section.chars().take(SECTION_LIMIT).collect());
                 }
             } else {
-                add(&mut found, &section, &mut lead, &mut block);
+                page.add(&mut block.text);
                 heading = Some(tag.name);
             }
         } else if name == "td" || name == "th" {
-            block.push(' ');
+            block.text.push(' ');
+        } else if name == "sup" || name == "sub" {
+            block.script(name, tag.is_end, rest);
         } else if BLOCKS.contains(&name) && heading.is_none() {
-            let has_text = !block.trim().is_empty();
-            add(&mut found, &section, &mut lead, &mut block);
-            // The text after a list does not belong to its lead.
-            if has_text && lists == 0 && !lead.is_empty() && !is_lead(&found) {
-                lead.clear();
-            }
+            page.add(&mut block.text);
             if name == "ul" || name == "ol" {
-                lists = if tag.is_end {
-                    lists.saturating_sub(1)
+                if tag.is_end {
+                    page.close_list();
                 } else {
-                    lists + 1
-                };
-                if lists == 0 {
-                    lead.clear();
+                    page.open_list();
                 }
             }
         }
     }
-    add(&mut found, &section, &mut lead, &mut block);
-    found
+    page.add(&mut block.text);
+    page.found
 }
 
 // MARK: Questions
@@ -488,6 +645,29 @@ fn best(word: &[char], text: &[Vec<char>], typos: bool) -> f32 {
         .fold(0., f32::max)
 }
 
+/// Austria is not Australia: for the evidence, a word cannot have a spelling error and another ending, or more letters before the same ending.
+fn is_same(word: &[char], text: &[Vec<char>]) -> bool {
+    text.iter().any(|other| {
+        let common = word.iter().zip(other).take_while(|(a, b)| a == b).count();
+        let (a, b) = (&word[common..], &other[common..]);
+        if a.len().min(b.len()) > 0
+            && a.len().abs_diff(b.len()) > 1
+            && (a.ends_with(b) || b.ends_with(a))
+        {
+            return false;
+        }
+        let value = quality(word, other, false, true);
+        value > TYPO
+            || value > 0.
+                && distance(word, other, 0)
+                    <= if word.len().min(other.len()) < 9 {
+                        1
+                    } else {
+                        2
+                    }
+    })
+}
+
 /// The passages with a word of the question, best first. The input order decides between equal passages.
 #[uniffi::export]
 pub fn rank_passages(question: &str, passages: Vec<Passage>) -> Vec<RankedPassage> {
@@ -499,12 +679,19 @@ pub fn rank_passages(question: &str, passages: Vec<Passage>) -> Vec<RankedPassag
         return Vec::new();
     }
     // The values of each word: in the text, in the title, and in the best sentence.
+    let mut covered: Vec<Vec<bool>> = Vec::new();
     let values: Vec<(Vec<f32>, Vec<f32>, f32)> = passages
         .iter()
         .map(|passage| {
             let (text, context) = (
                 keys(&passage.text),
                 keys(&format!("{} {}", passage.context, passage.terms)),
+            );
+            covered.push(
+                asked
+                    .iter()
+                    .map(|w| is_same(w, &text) || is_same(w, &context))
+                    .collect(),
             );
             let of = |all: &[Vec<char>]| asked.iter().map(|w| best(w, all, true)).collect();
             let (in_text, in_context): (Vec<f32>, Vec<f32>) = (of(&text), of(&context));
@@ -525,6 +712,9 @@ pub fn rank_passages(question: &str, passages: Vec<Passage>) -> Vec<RankedPassag
             1. + ((passages.len() + 1) as f32 / (count + 1) as f32).ln()
         })
         .collect();
+    // "Can I take a bicycle on the ferry?" has no answer if no passage names a bicycle.
+    let is_missing = |i: usize| values.iter().all(|v| v.0[i].max(v.1[i]) == 0.);
+    let is_complete = !(0..asked.len()).any(is_missing);
     let total: f32 = weights.iter().sum();
     let mut found: Vec<(f32, RankedPassage)> = values
         .iter()
@@ -535,13 +725,13 @@ pub fn rank_passages(question: &str, passages: Vec<Passage>) -> Vec<RankedPassag
                 (0..asked.len()).map(|i| weights[i] * value(i)).sum::<f32>() / total
             };
             let score = sum(&|i| text[i].max(context[i] * CONTEXT)) + 0.2 * sentence;
-            let coverage = sum(&|i| f32::from(text[i].max(context[i]) > 0.));
+            let coverage = sum(&|i| f32::from(covered[index][i]));
             let numbers = asked.iter().enumerate().all(|(i, word)| {
                 !word.iter().any(|c| c.is_numeric()) || text[i].max(context[i]) > 0.
             });
             let ranked = RankedPassage {
                 index: index as u32,
-                is_enough: coverage >= ENOUGH && numbers,
+                is_enough: is_complete && coverage >= ENOUGH && numbers,
             };
             (score, ranked)
         })
@@ -637,7 +827,12 @@ pub fn supports(question: &str, statement: &str, passages: Vec<Passage>) -> bool
     passages.iter().any(|passage| {
         let text = clean(&passage.text);
         let parts: Vec<String> = sentences(&text).into_iter().map(plain).collect();
-        (0..parts.len()).any(|start| {
+        // A sentence after "Never do this:" can have the opposite meaning without this text.
+        let first = parts
+            .iter()
+            .position(|part| part.contains(": "))
+            .unwrap_or(parts.len());
+        (0..parts.len().min(first + 1)).any(|start| {
             let mut joined = String::new();
             parts[start..].iter().any(|part| {
                 if joined.len() > wanted.len() {
@@ -729,7 +924,9 @@ mod tests {
                 .all(|p| p.1.len() <= TEXT_LIMIT * 2 + 1 && p.1.ends_with('.'))
         );
         let word = format!("<p>{}</p>", "ж".repeat(100_000));
-        assert_eq!(texts(&word)[0].1.chars().count(), TEXT_LIMIT * 2);
+        // The mark tells that the text is not complete.
+        let text = &texts(&word)[0].1;
+        assert!(text.chars().count() == TEXT_LIMIT * 2 + 1 && text.ends_with('…'));
     }
 
     #[test]
@@ -875,8 +1072,114 @@ mod tests {
         );
         let source = vec![passage("Ice", &all[1])];
         assert!(!supports("Can I cross the ice?", "Cross the ice.", source));
-        let after = texts("<p>Note:</p><p>First.</p><p>Second text.</p>");
-        assert_eq!(after[2].1, "Second text.");
+    }
+
+    #[test]
+    fn a_text_before_other_blocks_stays_with_them() {
+        let only =
+            |html: &str| -> Vec<String> { texts(html).into_iter().map(|part| part.1).collect() };
+        // The page does not show where the meaning ends, so the blocks are one passage.
+        let all = only(
+            "<p>Never do this:</p><p>Cross the ice.</p><p>Swim at night.</p><h2>Boats</h2><p>Rent one.</p>",
+        );
+        assert_eq!(
+            all,
+            ["Never do this: Cross the ice. Swim at night.", "Rent one."]
+        );
+        let source = vec![passage("Ice", &all[0])];
+        assert!(!supports("Can I swim at night?", "Swim at night.", source));
+        // An inner list has its own text, and the outer list continues without it.
+        for end in ["</ul></li>", "</ul>"] {
+            let all = only(&format!(
+                "<ul><li>Do not:<ul><li>swim</li>{end}<li>Wear a life jacket.</li></ul>"
+            ));
+            assert_eq!(all, ["Do not:", "Do not: swim", "Wear a life jacket."]);
+        }
+        let all = only(
+            "<p>On the lake:</p><ul><li>Do not:<ul><li>swim</li></ul></li><li>Wear a life jacket.</li></ul>",
+        );
+        assert_eq!(
+            all[2..],
+            [
+                "On the lake: Do not: swim",
+                "On the lake: Wear a life jacket."
+            ]
+        );
+        // Without the end of the inner list, the text before it is unknown. It is safer to keep it.
+        let all = only(
+            "<ul><li>Do not:<ul><li>swim</li><li>Wear a life jacket.</li></ul><h2>Next</h2><p>Free text.</p>",
+        );
+        assert_eq!(all.last().unwrap(), "Free text.");
+    }
+
+    #[test]
+    fn small_numbers_and_named_letters_keep_their_value() {
+        let one = |html: &str| texts(html).remove(0).1;
+        assert_eq!(one("<p>About 10<sup>5</sup> birds</p>"), "About 10^5 birds");
+        assert_eq!(
+            one("<p>Add 1<sup>1</sup>/<sub>2</sub> cups</p>"),
+            "Add 1 1/2 cups"
+        );
+        assert_eq!(
+            one("<p>Built in 1990<sup><a>[1]</a></sup> of H<sub>2</sub>O</p>"),
+            "Built in 1990 of H2O"
+        );
+        assert_eq!(one("<p>Caf&eacute; &frac12; km</p>"), "Café ½ km");
+        assert!(one(&format!("<p>{}</p>", "a ".repeat(3000))).ends_with('…'));
+    }
+
+    #[test]
+    fn a_word_that_no_passage_has_stays_without_an_answer() {
+        let passages = vec![Passage {
+            context: "Ferry".into(),
+            terms: String::new(),
+            text: "In winter the ferry leaves the north pier every Saturday morning.".into(),
+        }];
+        let is_enough = |question: &str| {
+            rank_passages(question, passages.clone())
+                .iter()
+                .any(|p| p.is_enough)
+        };
+        assert!(is_enough(
+            "Does the ferry leave the north pier on Saturday morning in winter?"
+        ));
+        assert!(!is_enough(
+            "Does the ferry leave the north pier on Saturday morning in winter with a bicycle?"
+        ));
+    }
+
+    #[test]
+    fn a_similar_name_is_not_evidence() {
+        let is_enough = |question: &str, text: &str| {
+            rank_passages(question, vec![passage("", text)])
+                .first()
+                .is_some_and(|item| item.is_enough)
+        };
+        assert!(!is_enough(
+            "What is the capital of Austria?",
+            "The capital of Australia is Canberra."
+        ));
+        assert!(!is_enough(
+            "Какая столица Австрии?",
+            "Столица Австралии — Канберра."
+        ));
+        assert!(is_enough(
+            "What is the capitol of Austria?",
+            "The capital of Austria is Vienna."
+        ));
+    }
+
+    #[test]
+    fn a_part_of_a_sentence_after_an_abbreviation_has_no_support() {
+        let source = vec![passage(
+            "Ferry",
+            "It is not true that Mr. Smith owns the ferry. It is red.",
+        )];
+        assert!(!supports(
+            "Who owns the ferry?",
+            "Smith owns the ferry.",
+            source
+        ));
     }
 
     #[test]
@@ -888,8 +1191,10 @@ mod tests {
             "a".repeat(1 << 20),
             "<p>text</p>".repeat(PASSAGE_LIMIT)
         );
+        let lists = "<ul><li>a b c:".repeat(PAGE_LIMIT / 14);
+        assert!(page_passages(lists.into_bytes()).len() <= PASSAGE_LIMIT);
         let found = page_passages(html.into_bytes());
-        assert!(found.iter().all(|part| part.section.len() <= LEAD_LIMIT));
+        assert!(found.iter().all(|part| part.section.len() <= SECTION_LIMIT));
         assert!(start.elapsed().as_secs() < 5);
     }
 

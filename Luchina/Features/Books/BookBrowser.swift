@@ -235,12 +235,13 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
     func webView(_ view: WKWebView, didFinish _: WKNavigation?) {
         guard let passage else { return }
         self.passage = nil
-        // The passage has no reference marks and one space between words, so the page needs the same form.
+        // The app adds spaces and signs between the parts of a page, for example between the cells of a table, so compare only the other characters.
         let script = """
-        const plain = text => text.replace(/\\[\\d+\\]|\\u00ad/g, '').replace(/\\s+/g, ' ')
+        const plain = text => text.replace(/\\[\\d+\\]|[\\s\\u00ad\\u200b-\\u200f\\u2060-\\u206f\\ufeff^]/g, '')
+        const wanted = plain(passage)
         let found = document.body
-        if (!found || !plain(found.textContent).includes(passage)) return
-        for (let next = found; next; next = [...found.children].find(node => plain(node.textContent).includes(passage))) found = next
+        if (!found || !plain(found.textContent).includes(wanted)) return
+        for (let next = found; next; next = [...found.children].find(node => plain(node.textContent).includes(wanted))) found = next
         getSelection().selectAllChildren(found)
         found.scrollIntoView({ block: 'start' })
         """

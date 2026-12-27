@@ -88,10 +88,11 @@ struct PackagesView: View {
             case .none, .done:
                 EmptyView()
             }
-            ForEach(sorted(store.available)) { manifest in
+            let available = AnswerModels.usable(store.available)
+            ForEach(sorted(available)) { manifest in
                 link(manifest, detail: store.installed[manifest.id] == nil ? app.text("Available", table: "Packages") : app.text("Update available", table: "Packages"), symbol: "arrow.down.circle", color: .blue)
             }
-            if store.check == .done, store.available.isEmpty {
+            if store.check == .done, available.isEmpty {
                 Text(app.text("There are no new packages.", table: "Packages")).foregroundStyle(.secondary)
             }
             if store.refused > 0 {

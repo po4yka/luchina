@@ -1,6 +1,6 @@
 # Translation
 
-The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS. It implements LUC-078.
+The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS. LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
 
 ## Behavior
 
@@ -22,7 +22,7 @@ iOS does not support Georgian. The phrasebook has Georgian phrases.
 
 ## Tested pairs
 
-On 27 December 2026, a Mac with macOS 27.3 translated one text of two sentences in each of the 56 directions between English, Russian, German, French, Spanish, Italian, Polish and Ukrainian. Each direction gave a complete text. The first use of a pair needed up to 5 seconds, and most others about 1 second. This is a test of the function, not of the quality: no speaker of the languages checked the results. All 16 directions with Georgian have the state "not supported".
+On 27 December 2026, a Mac with macOS 27.3 translated one text of two sentences in each of the 56 directions between English, Russian, German, French, Spanish, Italian, Polish and Ukrainian. Each direction gave a complete text. The first use of a pair needed up to 5 seconds, and most others about 1 second. No script or log of this test is in the repository. This is a test of the function, not of the quality: no speaker of the languages checked the results. All 16 directions with Georgian have the state "not supported".
 
 The iOS 27.3 simulator (iPhone 18 Pro) cannot translate. It reports Russian to English as not supported, although the same pair works on the Mac. The app then shows "No translation for this pair" and the phrasebook, which is the correct result for this state. The language download, the translation, large text with a real translation and the speech need a check on a physical iPhone. This check is open.
 
@@ -30,4 +30,4 @@ A physical iPhone, the download of a language, and the translation in airplane m
 
 ## Checks
 
-[TranslationTests](../LuchinaTests/TranslationTests.swift) covers the states, the urgent texts and the errors with a replacement for iOS. One test asks iOS about Georgian. [AnswerFlowTests](../LuchinaUITests/AnswerFlowTests.swift) opens the screen for an unsupported pair and in Russian.
+[TranslationTests](../LuchinaTests/TranslationTests.swift) covers the states, the urgent texts and the errors with a replacement for iOS. One test asks iOS about Georgian. The simulator supports no pair, so the test does not run there. [AnswerFlowTests](../LuchinaUITests/AnswerFlowTests.swift) opens the screen for an unsupported pair and in Russian. A stand-in in debug builds shows the screen of a result with its label, and an urgent text on this screen.

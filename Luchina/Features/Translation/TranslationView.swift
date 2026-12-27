@@ -29,6 +29,11 @@ final class Translator {
         }
     }
 
+    #if DEBUG
+    /// NOT A TRANSLATION. The simulator cannot translate, so a UI test uses this to show the screen of a result.
+    static let standIn = System(status: { _, _ in .ready }, translate: { text, _, target in "[\(target)] \(text)" })
+    #endif
+
     static let limit = 1000
 
     private nonisolated static func status(_ source: String, _ target: String) async -> Pair {
@@ -50,7 +55,14 @@ final class Translator {
     @ObservationIgnored private var number = 0
     @ObservationIgnored private var checks = 0
 
-    init(system: System = System()) { self.system = system }
+    init(system: System? = nil) {
+        #if DEBUG
+        let isTest = ProcessInfo.processInfo.arguments.contains("-translationStandIn")
+        self.system = system ?? (isTest ? Self.standIn : System())
+        #else
+        self.system = system ?? System()
+        #endif
+    }
 
     func check(_ source: String, _ target: String) async {
         clear()
@@ -141,15 +153,19 @@ struct TranslationView: View {
         }
         .task(id: source + " " + target) { failed = false; await translator.check(source, target) }
         .onChange(of: text) { translator.clear() }
-        .onDisappear { work?.cancel() }
+        .onDisappear {
+            work?.cancel()
+            if translator.output == .working { translator.clear() }
+        }
         // iOS shows its own question before the download.
         .translationTask(download) { session in
             do {
                 try await session.prepareTranslation()
                 failed = false
             } catch { failed = !(error is CancellationError) }
-            download = nil
+            // A changed configuration can stop this task, so the check is first.
             await translator.check(source, target)
+            download = nil
         }
     }
 
@@ -169,10 +185,10 @@ struct TranslationView: View {
                 work?.cancel()
                 work = Task {
                     await translator.translate(text, from: source, to: target, app: app)
-                    let message: String? = switch translator.output {
-                    case let .done(result): result
-                    case .urgent: app.text("The app does not translate urgent texts", table: "Translation")
-                    case .failed: app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")
+                    let message: AttributedString? = switch translator.output {
+                    case let .done(result): AttributedString(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation") + " ") + TranslatedText.spoken(result, language: target)
+                    case .urgent: AttributedString(app.text("The app does not translate urgent texts", table: "Translation"))
+                    case .failed: AttributedString(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation"))
                     case .none, .working: nil
                     }
                     if let message, !Task.isCancelled { AccessibilityNotification.Announcement(message).post() }
@@ -243,7 +259,7 @@ private struct TranslatedText: View {
     let language: String
 
     /// VoiceOver reads the text with a voice for its language.
-    private var spoken: AttributedString {
+    static func spoken(_ text: String, language: String) -> AttributedString {
         var value = AttributedString(text)
         value.languageIdentifier = language
         return value
@@ -253,7 +269,7 @@ private struct TranslatedText: View {
         Section {
             Label(app.text("Machine translation. No person checked it. It can contain errors.", table: "Translation"), systemImage: "exclamationmark.triangle")
                 .font(.subheadline).accessibilityIdentifier("translation.label")
-            Text(spoken)
+            Text(Self.spoken(text, language: language))
                 .font(.system(size: size, weight: .bold))
                 .typesettingLanguage(.init(identifier: language))
                 .frame(maxWidth: .infinity, alignment: .leading)

@@ -1,5 +1,20 @@
 import SwiftUI
 
+/// The languages in which the measured answers reach all four targets of `docs/SPECIFICATION.md`. A release shows the screen only for them.
+enum AnswerRelease {
+    static let languages: Set<AppLanguage> = []
+
+    static let isDebug: Bool = {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }()
+
+    static func isAvailable(_ language: AppLanguage, isDebug: Bool = isDebug) -> Bool { isDebug || languages.contains(language) }
+}
+
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app
@@ -11,6 +26,7 @@ struct AnswersView: View {
     @State private var asking: Task<Void, Never>?
     /// The question of the result on the screen.
     @State private var asked: String?
+    @State private var showsUrgent = false
     @FocusState private var isEditing: Bool
 
     /// The text belongs to one result.
@@ -21,7 +37,10 @@ struct AnswersView: View {
     }
 
     private var packages: [InstalledPackage] { store.installed.values.sorted { $0.id < $1.id } }
-    private var model: InstalledPackage? { packages.first { $0.manifest.type == .model && AnswerModels.isSupported($0.manifest) } ?? packages.first { $0.manifest.type == .model } }
+    private var model: InstalledPackage? {
+        guard AnswerModels.canRun else { return nil }
+        return packages.first { $0.manifest.type == .model && AnswerModels.isSupported($0.manifest) } ?? packages.first { $0.manifest.type == .model }
+    }
 
     var body: some View {
         List {
@@ -33,9 +52,11 @@ struct AnswersView: View {
                     .onSubmit(ask)
                     .onChange(of: question) {
                         // A field with several lines gives a line feed for the Return key.
-                        if question.contains("\n") { question = question.replacing("\n", with: " ").trimmed; ask() }
+                        let isReturn = question.contains("\n")
+                        if isReturn { question = question.replacing("\n", with: " ").trimmed }
                         // The app uses only this part, so the user must see where it ends.
                         if question.count > BookReader.queryLimit { question = String(question.prefix(BookReader.queryLimit)) }
+                        if isReturn { ask() }
                         if let asked, asked != question.trimmed { clear() }
                     }
                     .accessibilityIdentifier("answers.question")
@@ -45,9 +66,12 @@ struct AnswersView: View {
             } footer: {
                 Text(app.text("The app searches the visible guides and your books on this iPhone. It does not use your plan and does not save the question.", table: "Answers"))
             }
-            if finder.isSearching { ProgressView(app.text("Searching…", table: "Answers")).frame(maxWidth: .infinity) }
             if let result = finder.result {
-                if result.isUrgent { urgent(result.urgent) }
+                if result.isUrgent { urgent(result.urgent) } else { danger(result.danger) }
+            }
+            if finder.isSearching {
+                ProgressView(app.text("Searching…", table: "Answers")).frame(maxWidth: .infinity)
+            } else if let result = finder.result {
                 if !result.evidence.isEmpty { generated(result) }
                 passages(result)
             }
@@ -56,7 +80,12 @@ struct AnswersView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
-        .onDisappear(perform: host.release)
+        .onChange(of: finder.result?.isUrgent == true) { if $1 { announce(app.text("Do this first", table: "Answers")) } }
+        .onDisappear {
+            host.release()
+            // The task of the screen asks again when the user returns.
+            if finder.isSearching { clear() }
+        }
         // A signed update can withdraw a guide or remove a book of the result.
         .onChange(of: store.guideRevision) { clear() }
         .onChange(of: store.installed) { clear() }
@@ -78,15 +107,14 @@ struct AnswersView: View {
         asking = Task {
             await finder.ask(question, app: app, packages: packages)
             guard let result = finder.result, !Task.isCancelled else { return }
-            announce(headline(result))
+            if !result.isUrgent { announce(headline(result)) }
         }
     }
 
     private func announce(_ text: String) { AccessibilityNotification.Announcement(text).post() }
 
     private func headline(_ result: AnswerFinder.Result) -> String {
-        result.isUrgent ? app.text("Do this first", table: "Answers")
-            : result.isEnough ? app.text("Best passages", table: "Answers") : app.text("No answer found", table: "Answers")
+        result.isEnough ? app.text("Best passages", table: "Answers") : app.text("No answer found", table: "Answers")
     }
 
     private func urgent(_ guide: Guide?) -> some View {
@@ -100,19 +128,38 @@ struct AnswersView: View {
         }
     }
 
+    /// A question in other words can be an emergency that the app does not find.
+    private func danger(_ guides: [Guide]) -> some View {
+        Section(app.text("In danger now?", table: "Answers")) {
+            ForEach(guides, id: \.id) { guide in
+                NavigationLink(value: SearchTarget.guide(guide)) { Label(guide.title, systemImage: guide.icon) }
+                    .accessibilityIdentifier("answers.danger")
+            }
+            Button(app.text("Urgent guides", table: "Experience"), systemImage: "list.bullet") { showsUrgent = true }
+                .accessibilityIdentifier("answers.danger.all")
+                .urgentGuides(isPresented: $showsUrgent)
+        }
+    }
+
     // MARK: Passages
 
     @ViewBuilder private func passages(_ result: AnswerFinder.Result) -> some View {
         Section {
             if !result.isEnough {
                 DetailLabel(title: app.text("No answer found", table: "Answers"),
-                            detail: result.passages.isEmpty ? app.text("The guides and your books have no text about this.", table: "Answers")
+                            detail: result.passages.isEmpty ? app.text("The app found no text about this. Try other words.", table: "Answers")
                                 : app.text("These passages are the nearest ones. They do not contain all parts of your question.", table: "Answers"),
                             symbol: "questionmark.circle", color: .secondary)
                     .accessibilityIdentifier("answers.none")
+                ForEach(result.guides, id: \.id) { guide in
+                    NavigationLink(value: SearchTarget.guide(guide)) {
+                        DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon)
+                    }
+                    .accessibilityIdentifier("answers.guide")
+                }
             }
             if result.needsReview {
-                DetailLabel(title: app.text("The app does not write its own text about this", table: "Answers"),
+                DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
                             detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
                             symbol: "hand.raised", color: .orange)
                     .accessibilityIdentifier("answers.review")
@@ -128,6 +175,10 @@ struct AnswersView: View {
             ForEach(result.damaged, id: \.id) { book in
                 DetailLabel(title: app.text("The search in this book does not work", table: "Search"), detail: book.manifest.title(app), symbol: "exclamationmark.triangle.fill", color: .orange)
                     .accessibilityIdentifier("answers.damaged")
+            }
+            ForEach(result.slow, id: \.id) { book in
+                DetailLabel(title: app.text("The search in this book took too long", table: "Answers"), detail: book.manifest.title(app), symbol: "clock.badge.exclamationmark", color: .orange)
+                    .accessibilityIdentifier("answers.slow")
             }
         } header: {
             Text(result.isEnough ? app.text("Best passages", table: "Answers") : app.text("Nearest passages", table: "Answers"))
@@ -229,11 +280,13 @@ struct AnswersView: View {
 
 private struct PassageRow: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.dynamicTypeSize) private var typeSize
     let passage: AnswerPassage
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text(passage.text).lineLimit(8)
+            // A step of a guide must not lose its condition.
+            Text(passage.text).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
             Label(passage.origin(app), systemImage: passage.isGuide ? "list.number" : "book.closed").font(.footnote).foregroundStyle(.secondary)
             if passage.isOld() {
                 Label(app.text("This source is more than two years old. Its facts can be out of date.", table: "Answers"), systemImage: "clock.badge.exclamationmark").font(.footnote)

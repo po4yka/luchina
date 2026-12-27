@@ -23,7 +23,7 @@ const QUERY_LIMIT: usize = 200;
 const NAME: f32 = 1.2;
 const TEXT: f32 = 0.35;
 const FORM: f32 = 0.9;
-const TYPO: f32 = 0.6;
+pub(crate) const TYPO: f32 = 0.6;
 
 /// Words without a subject. They are keys, not spellings.
 pub(crate) const STOP: &[&str] = &[
@@ -52,6 +52,32 @@ pub(crate) const NOT: &str = "not no isnt stopped without не нет без п�
 const NOT_AFTER: &str = "nicht pas plus нет немає";
 /// "Cannot breathe" is a different subject, because the person is conscious.
 const CAN: &str = "can kann";
+/// Words for a state in which a person needs help at once, also in the past. One of them is a subject, however long the sentence is.
+const STATES: [&str; 8] = [
+    "unconscious unresponsive fainted faint collapsed сознания сознание обморок обмороке непритомний непритомна непритомність знепритомнів знепритомніла свідомість свідомості bewusstlos bewusstlose ohnmächtig ohnmacht inconscient inconsciente connaissance conocimiento conoscenza évanoui évanouie évanouissement desmayó desmayado desmayada desmayo incosciente svenuto svenuta svenimento sensi nieprzytomny nieprzytomna przytomność przytomności zemdlał zemdlała omdlenie უგონოდ გონება",
+    "choking choked choke подавился подавилась поперхнулся поперхнулась задыхается вдавився вдавилася вдавилась похлинувся похлинулася задихається verschluckt ersticken erstickt étouffe étouffé étouffée étouffement atragantó atraganta atragantado atragantada atragantamiento ahoga ahogando ahogó soffoca soffocando soffocato soffocamento zakrztusił zakrztusiła krztusi dusi dusił dusiła dławi zadławił zadławiła udławił udławiła გადასცდა იხრჩობა",
+    "bleeding bleeds bled кровотечение кровоточит истекает кровотеча кровоточить blutet blutete blutung verblutet saigne saignait saignement hémorragie sangra sangrando sangrado hemorragia sanguina sanguinando sanguinamento emorragia krwawi krwawił krwawiła krwawienie krwotok სისხლდენა",
+    "poisoned poisoning overdose отравился отравилась отравление передозировка отруївся отруїлася отруєння vergiftet vergiftung überdosis empoisonné empoisonnée empoisonnement intoxication intoxiqué surdose envenenado envenenada envenenamiento intoxicado intoxicada intoxicación sobredosis avvelenato avvelenata avvelenamento intossicato intossicata intossicazione zatruł zatruła zatrucie przedawkował przedawkowała przedawkowanie მოიწამლა მოწამვლა",
+    "seizure seizures convulsion convulsions судороги судорог припадок судоми krampfanfall krämpfe convulsión convulsiones convulsioni drgawki drgawek კრუნჩხვა გულყრა",
+    "electrocuted electrocution stromschlag électrocuté électrocutée électrisé électrisée electrocutado electrocutada electrocutó folgorato folgorata folgorazione poraził porażenie",
+    "fire burning flames пожар пожара горит загорелся загорелась загорелось огонь пожежа пожежу горить загорівся загорілася вогонь feuer brand brennt flammen feu incendie flammes brûle fuego incendio llamas arde ardiendo fuoco fiamme brucia pożar ogień pali płonie ხანძარი ცეცხლი იწვის",
+    "stroke инсульт інсульт schlaganfall avc ictus udar ინსულტი",
+];
+/// More forms of `BREATH`, only for a complete sentence: "stopped breathing", "cannot breathe".
+const BREATHED: &str = "breathed дышать дышал дышала дихати дихав дихала atmen atmete geatmet respirer respirait respirar respiraba respirare respirava oddychać oddychał oddychała სუნთქავდა";
+const STOPPED: &str = "stops cannot cant перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
+/// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
+const EVERYDAY: [&str; 9] = [
+    "after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
+    "kitchen pan frying cooking oil кухня кухни кухне кухню сковорода сковороду масло кухні сковороди олія олію küche pfanne öl cuisine poêle huile cocina sartén aceite cucina padella olio kuchnia kuchni kuchnię patelnia patelnię olej სამზარეულო სამზარეულოში სამზარეულოსთვის ტაფა ზეთი",
+    "house home building дом дома доме дому здание здания здании будинок будинку будинки будівля будівлі haus hause gebäude maison bâtiment casa edificio dom domu budynek budynku სახლი სახლში სახლის შენობა შენობის",
+    "car машина машины машине машину автомобиль автомобиля машини машині авто auto wagen voiture coche macchina samochód samochodu samochodem samochodzie მანქანა მანქანის მანქანით",
+    "water вода воды воде воду води воді wasser eau l'eau agua acqua l'acqua nell'acqua woda wody wodę wodzie წყალი წყლის წყალში",
+    "power electricity electric line wire cable электричество электричества электричеством линия линии провод провода електрика електрику електрики лінія лінії дріт strom stromleitung leitung électricité l'électricité d'électricité électrique ligne câble electricidad eléctrica línea cable elettricità elettrica linea cavo prąd prądu linia linii kabel დენი დენის ხაზი ხაზის",
+    "battery lithium phone charge charger телефон телефона зарядить зарядка зарядити заряджання handy telefon laden aufladen téléphone recharger charger móvil teléfono cargar telefono ricaricare caricare telefonu naładować ładowarka ტელეფონი დავტენო დატენვა батарея батареи батарею батарейка батарейку батарейки аккумулятор аккумулятора батарейки акумулятор акумулятора batterie batterien akku pile batería pila batteria bateria baterii baterię akumulator akumulatora ბატარეა ელემენტი აკუმულატორი",
+    "gas cylinder bottle газ газа газовый баллон баллона газу газовий балон балона gasflasche flasche gaz bouteille bombona botella bombola bottiglia butla butlę butelka გაზი გაზის ბალონი",
+    "clothes sugar одежда одежду одежды сахар сахара одяг одягу цукор цукру kleidung zucker vêtements sucre ropa azúcar vestiti zucchero ubranie ubrania cukier cukru ტანსაცმელი შაქარი",
+];
 /// The other words of a query about a child tell the subject.
 const PERSON: f32 = 0.5;
 
@@ -160,6 +186,8 @@ pub(crate) fn words(text: &str) -> Vec<Word> {
             }
             // Accents as separate characters, and the signs inside a word.
             '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | '`' | '´' => {}
+            // A copied text can have invisible characters in a word.
+            '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}'..='\u{206f}' | '\u{feff}' => {}
             _ if letter.is_alphanumeric() => {
                 is_latin &= letter < '\u{250}';
                 fold(letter, &mut word);
@@ -187,6 +215,46 @@ struct Meanings {
     not: Vec<Word>,
     not_after: Vec<Word>,
     can: Vec<Word>,
+}
+
+/// The words of `subjects`.
+struct Vocabulary {
+    states: Vec<Vec<Word>>,
+    everyday: Vec<Vec<Word>>,
+    breath: Vec<Word>,
+    stopped: Vec<Word>,
+}
+
+static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
+    states: STATES.iter().map(|group| words(group)).collect(),
+    everyday: EVERYDAY.iter().map(|group| words(group)).collect(),
+    breath: words(&format!("{BREATH} {BREATHED}")),
+    stopped: words(&format!("{NOT} {STOPPED}")),
+});
+
+/// The word or another form of it, but no spelling error.
+fn is_in(group: &[Word], word: &Word) -> bool {
+    let is_same = |known: &Word| {
+        let is_long = word.0.len() > 4 && known.0.len() > 4;
+        known == word || is_long && quality(&word.0, &known.0, false, false) > TYPO
+    };
+    group.iter().any(is_same)
+}
+
+impl Vocabulary {
+    /// "Does not breathe", "stopped breathing", "cannot breathe": the other word is near and can be on both sides.
+    fn has_no_breath(&self, words: &[Word], index: usize) -> bool {
+        let near = &words[index.saturating_sub(3)..words.len().min(index + 3)];
+        is_in(&self.breath, &words[index]) && near.iter().any(|word| is_in(&self.stopped, word))
+    }
+
+    fn state(&self, word: &Word) -> Option<usize> {
+        self.states.iter().position(|group| is_in(group, word))
+    }
+
+    fn everyday(&self, word: &Word) -> Option<usize> {
+        self.everyday.iter().position(|group| is_in(group, word))
+    }
 }
 
 static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
@@ -243,7 +311,7 @@ impl Meanings {
 }
 
 /// Changes that make `a` equal to `b` or to a start of `b` with at most `rest` more letters.
-fn distance(a: &[char], b: &[char], rest: usize) -> usize {
+pub(crate) fn distance(a: &[char], b: &[char], rest: usize) -> usize {
     let mut before: Vec<usize> = Vec::new();
     let mut last: Vec<usize> = (0..=b.len()).collect();
     for i in 1..=a.len() {
@@ -344,6 +412,8 @@ struct Card {
     title: Part,
     names: Part,
     terms: Part,
+    /// The groups of `STATES` in the names.
+    states: Vec<usize>,
     text: Vec<Vec<char>>,
     urgent: bool,
     general: bool,
@@ -406,10 +476,8 @@ impl Card {
 #[derive(Clone, Debug, PartialEq, uniffi::Record)]
 pub struct TextSubject {
     pub id: String,
-    /// A word of the text is in the names of the subject, and not only in its other terms.
-    pub is_name: bool,
-    /// The part of the words that belong to the subject.
-    pub share: f32,
+    /// Two words of the text belong to the subject, or one word that names it and is not in other guides.
+    pub is_certain: bool,
 }
 
 #[derive(uniffi::Object)]
@@ -428,7 +496,12 @@ impl SearchIndex {
                 let mut text = keys(&entry.text);
                 text.sort_unstable();
                 text.dedup();
+                let names = words(&entry.names);
                 Card {
+                    states: names
+                        .iter()
+                        .filter_map(|word| VOCABULARY.state(word))
+                        .collect(),
                     title: Part::new(&entry.title),
                     names: Part::new(&entry.names),
                     terms: Part::new(&entry.terms),
@@ -449,35 +522,90 @@ impl SearchIndex {
         let all = words(&text);
         let terms: Vec<(&Word, Vec<char>)> = all
             .iter()
+            .enumerate()
             .zip(MEANINGS.find(&all))
+            .map(|((index, word), mut meanings)| {
+                if !meanings.contains(&NO_BREATH) && VOCABULARY.has_no_breath(&all, index) {
+                    meanings.push(NO_BREATH);
+                }
+                (word, meanings)
+            })
             .filter(|(word, meanings)| {
                 !meanings.is_empty()
                     || !self.stop.contains(&word.0) && !crate::answers::is_question_word(&word.0)
             })
             .collect();
-        let mut found = Vec::new();
-        for card in self.cards.iter().filter(|card| !card.general) {
-            let (mut count, mut is_name) = (0, false);
-            for (word, meanings) in &terms {
-                let mut matches: Vec<Match> = meanings
-                    .iter()
-                    // A child is not a subject.
-                    .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
-                    .map(|&meaning| card.find(None, Some(meaning), false))
-                    .collect();
-                if meanings.is_empty() {
-                    matches.push(card.find(Some(&word.0), None, false));
+        let cards: Vec<&Card> = self.cards.iter().filter(|card| !card.general).collect();
+        // For each word, the value for each card: no match, a match, or a match in the name.
+        let matches: Vec<Vec<(bool, bool)>> = terms
+            .iter()
+            .map(|(word, meanings)| {
+                let find = |card: &&Card| {
+                    if meanings.is_empty() {
+                        let found = card.find(Some(&word.0), None, false);
+                        return (found.subject > 0., found.is_name);
+                    }
+                    let found: Vec<Match> = meanings
+                        .iter()
+                        // A child is not a subject.
+                        .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
+                        .map(|&meaning| card.find(None, Some(meaning), false))
+                        .filter(|found| found.subject > 0.)
+                        .collect();
+                    // A person without breath is always the subject.
+                    let is_name = found.iter().any(|m| m.is_name) || meanings.contains(&NO_BREATH);
+                    (!found.is_empty(), !found.is_empty() && is_name)
+                };
+                cards.iter().map(find).collect()
+            })
+            .collect();
+        // "Water" and "house" are in the names of urgent guides and in many others, so one of them is not a subject.
+        let others: Vec<usize> = terms
+            .iter()
+            .zip(&matches)
+            .map(|((_, meanings), row)| {
+                if meanings.contains(&NO_BREATH) {
+                    return 0;
                 }
-                count += usize::from(matches.iter().any(|m| m.subject > 0.));
-                is_name |= matches.iter().any(|m| m.subject > 0. && m.is_name);
+                let others = cards.iter().zip(row);
+                others
+                    .filter(|(card, found)| !card.urgent && found.0)
+                    .count()
+            })
+            .collect();
+        let states: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.state(t.0)).collect();
+        let everyday: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.everyday(t.0)).collect();
+        let mut found = Vec::new();
+        for (index, card) in cards.iter().enumerate() {
+            let used: Vec<usize> = (0..terms.len()).filter(|&t| matches[t][index].0).collect();
+            let has_state = states
+                .iter()
+                .flatten()
+                .any(|state| card.states.contains(state));
+            if used.is_empty() && !has_state {
+                continue;
             }
-            if count > 0 {
-                found.push(TextSubject {
-                    id: card.id.clone(),
-                    is_name,
-                    share: count as f32 / terms.len() as f32,
-                });
-            }
+            // For an urgent guide, ordinary things need another word that is not one of them.
+            let (things, strong): (Vec<usize>, Vec<usize>) = used
+                .iter()
+                .partition(|&&t| card.urgent && everyday[t].is_some());
+            let mut named: Vec<Option<usize>> = things
+                .iter()
+                .filter(|&&t| matches[t][index].1 && everyday[t] != Some(0))
+                .map(|&t| everyday[t])
+                .collect();
+            named.sort_unstable();
+            named.dedup();
+            let is_strong = |&t: &usize| {
+                matches[t][index].1 && others[t] < 2 || others[t] == 0 && terms.len() == 2
+            };
+            found.push(TextSubject {
+                id: card.id.clone(),
+                is_certain: has_state
+                    || named.len() > 1
+                    || !strong.is_empty() && (used.len() > 1 || used.len() == terms.len())
+                    || strong.iter().any(is_strong),
+            });
         }
         found
     }
@@ -668,6 +796,43 @@ mod tests {
     }
 
     #[test]
+    fn a_state_is_urgent_and_an_ordinary_thing_is_not() {
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "cooking pan fire kitchen".into(),
+                ..entry("pan", "Cooking fire", "", true)
+            },
+            SearchEntry {
+                names: "car in water".into(),
+                ..entry("flood", "Car in a flood", "", true)
+            },
+            SearchEntry {
+                names: "unconscious".into(),
+                ..entry("faint", "Recovery position", "", true)
+            },
+            entry("breath", "Resuscitation", "not breathing", true),
+        ]);
+        let is_certain = |text: &str| index.subjects(text).iter().any(|s| s.is_certain);
+        for text in [
+            "Where can I buy a pan for the kitchen?",
+            "Where can I get water?",
+            "How much is a car on the ferry?",
+            "She breathes well after the long walk",
+        ] {
+            assert!(!is_certain(text), "{text}");
+        }
+        for text in [
+            "Our car is in the water near the bridge",
+            "My aunt fainted this morning in the kitchen of the neighbours",
+            "On the beach my sister suddenly stopped breathing",
+            "Meine Schwester hat am Strand plötzlich aufgehört zu atmen",
+            "Mia sorella ha smesso di respirare in spiaggia",
+        ] {
+            assert!(is_certain(text), "{text}");
+        }
+    }
+
+    #[test]
     fn a_complete_sentence_has_only_its_own_subjects() {
         let index = SearchIndex::new(vec![
             SearchEntry {
@@ -679,23 +844,46 @@ mod tests {
                 ..entry("snow", "Car in snow", "winter медицина", true)
             },
         ]);
-        let ids = |text: &str| -> Vec<(String, bool, bool)> {
+        let ids = |text: &str| -> Vec<(String, bool)> {
             index
                 .subjects(text)
                 .into_iter()
-                .map(|s| (s.id, s.is_name, s.share >= 0.5))
+                .map(|s| (s.id, s.is_certain))
                 .collect()
         };
         assert_eq!(
             ids("My brother fell from the roof and he is bleeding"),
-            [("bleeding".to_string(), true, false)]
+            [("bleeding".to_string(), true)]
         );
         assert_eq!(
             ids("When does the ferry run in winter?"),
-            [("snow".to_string(), false, false)]
+            [("snow".to_string(), false)]
         );
         // Not the start of "медицина".
         assert!(ids("Где купить мёд").is_empty() && ids("").is_empty());
+        // The general word "car" is also in other guides. With a second word, the subject is certain.
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "car water sinking".into(),
+                ..entry("flood", "Car in a flood", "", true)
+            },
+            entry("snow", "Snow", "car", false),
+            entry("fuel", "Fuel", "car", false),
+            entry("breath", "Resuscitation", "not breathing", true),
+        ]);
+        let is_certain = |text: &str| {
+            index
+                .subjects(text)
+                .iter()
+                .any(|s| s.id != "snow" && s.id != "fuel" && s.is_certain)
+        };
+        assert!(!is_certain(
+            "How much does it cost to take a car on the ferry?"
+        ));
+        assert!(is_certain("The car is sinking near the ferry"));
+        assert!(is_certain(
+            "My grandfather fell in the bathroom near the door and he is not breathing"
+        ));
     }
 
     #[test]

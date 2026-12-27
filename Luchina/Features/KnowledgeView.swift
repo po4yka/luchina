@@ -109,7 +109,7 @@ struct KnowledgeView: View {
         List {
             EmergencyCall()
             // Urgent shows only what helps at once.
-            if let session, !session.urgent {
+            if let session, !session.urgent, AnswerRelease.isAvailable(app.language) {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")

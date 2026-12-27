@@ -145,6 +145,15 @@ final class AnswerModelHost {
 }
 
 enum AnswerModels {
+    /// Without a library, a release offers no model and no generated text.
+    static let canRun: Bool = {
+        #if DEBUG
+        true
+        #else
+        false
+        #endif
+    }()
+
     /// Selects the library for the files of the package. No library is in this version, so it runs no real model.
     static let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { package in
         #if DEBUG
@@ -153,9 +162,12 @@ enum AnswerModels {
         throw AnswerModelError.unknownFormat
     }
 
+    /// The packages that this version can use.
+    static func usable(_ packages: [PackageManifest], canRun: Bool = canRun) -> [PackageManifest] { packages.filter { canRun || $0.type != .model } }
+
     /// iOS reports a little less memory than the iPhone has.
-    static func isSupported(_ model: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory) -> Bool {
-        (Double(memory) / Double(1 << 30)).rounded(.up) >= Double(model.memory ?? .max)
+    static func isSupported(_ model: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory, canRun: Bool = canRun) -> Bool {
+        canRun && (Double(memory) / Double(1 << 30)).rounded(.up) >= Double(model.memory ?? .max)
     }
 }
 

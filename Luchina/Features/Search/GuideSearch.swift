@@ -68,9 +68,8 @@ struct GuideSearch: Sendable {
 
 /// Tells which subject a text has, also if its guide waits for a review. Use the result only to decide what the app must not write. Never show it.
 struct SubjectCheck: Sendable {
-    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
-    /// Half of the words. One common word, for example "winter", is not a subject.
-    private static let share: Float = 0.5
+    /// A withdrawn guide is still a dangerous subject.
+    private static let guides = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: Data(#"{"format":1,"withdrawn":[]}"#.utf8), showHidden: true)
     private let search: GuideSearch
 
     init(_ app: AppLocale) { search = GuideSearch(app, library: Self.guides) }
@@ -82,10 +81,13 @@ struct SubjectCheck: Sendable {
         }
     }
 
-    func isUrgent(_ text: String) -> Bool { parts(text).contains { search.subjects($0).contains { $0.guide.urgency == .immediate && ($0.subject.isName || $0.subject.share >= Self.share) } } }
+    func isUrgent(_ text: String) -> Bool { parts(text).contains { search.subjects($0).contains { $0.guide.urgency == .immediate && $0.subject.isCertain } } }
+
+    /// The guides about the subject of the text.
+    func certain(_ text: String) -> Set<String> { Set(parts(text).flatMap { search.subjects($0) }.filter { $0.subject.isCertain }.map { $0.guide.id }) }
 
     /// A subject that needs a review of its medical and safety content.
-    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && ($0.subject.isName || $0.subject.share >= Self.share) } } }
+    func needsReview(_ text: String) -> Bool { isAboutHealth(text: text) || isUrgent(text) || parts(text).contains { search.subjects($0).contains { $0.guide.medical && $0.subject.isCertain } } }
 }
 
 /// Finds the kinds of places for a text, also with another word form or writing system.

@@ -39,11 +39,20 @@ final class AnswerFinder {
         var isUrgent = false
         var needsReview = false
         var passages: [AnswerPassage] = []
+        /// Guides that the normal search finds. They can help if no passage is an answer.
+        var guides: [Guide] = []
+        /// The best urgent guides of the normal search. The check of the words can miss an emergency, so each question shows them.
+        var danger: [Guide] = []
         /// Books that gave no answer.
         var damaged: [InstalledPackage] = []
+        /// Books that needed more time than the limit.
+        var slow: [InstalledPackage] = []
 
-        var isEnough: Bool { passages.contains(where: \.isEnough) }
-        /// The evidence for a generated text.
+        /// The first passage is a step of a guide about the subject of the question.
+        var hasGuide = false
+
+        var isEnough: Bool { hasGuide || passages.contains(where: \.isEnough) }
+        /// The evidence for a generated text. The subject of a guide is not sufficient here.
         var evidence: [AnswerPassage] {
             isUrgent || needsReview ? [] : Array(passages.filter { $0.isEnough && $0.isForModel }.prefix(4))
         }
@@ -51,6 +60,8 @@ final class AnswerFinder {
 
     nonisolated static let limit = 5
     private nonisolated static let pageLimit = 6
+    /// For one book. It limits the work for a hostile page, because nothing can stop the ranking.
+    private nonisolated static let passageLimit = 2000
 
     private(set) var result: Result?
     private(set) var isSearching = false
@@ -66,28 +77,37 @@ final class AnswerFinder {
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
-        let found = await Task.detached(priority: .userInitiated) { () -> (Guide?, Bool, Bool, [AnswerPassage]) in
+        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
-            let first = search.find(question).first
+            let guides = search.find(question), first = guides.first
             // Without a number to call, the first guide of an urgent text can be missing.
             let isUrgent = subjects.isUrgent(question)
-            return (isUrgent && first?.urgency == .immediate ? first : nil, isUrgent, subjects.needsReview(question), Self.steps(Guide.catalog(app, library: library), app))
+            let result = Result(question: question, urgent: isUrgent && first?.urgency == .immediate ? first : nil, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
+                                guides: Array(guides.filter { $0.urgency != .immediate }.prefix(3)), danger: Array(guides.filter { $0.urgency == .immediate }.prefix(2)))
+            return (result, Self.steps(Guide.catalog(app, library: library), app), subjects.certain(question))
         }.value
         guard number == self.number else { return }
-        var next = Result(question: question, urgent: found.0, isUrgent: found.1, needsReview: found.2)
+        var next = found.0
+        // The urgent guides and the call do not wait for the books.
+        result = next
         // Each book has its own time limit. A damaged index can keep the library busy forever, and nothing can stop it.
         let books = packages.filter { $0.manifest.type == .book }.sorted { $0.id < $1.id }
         var fromBooks: [AnswerPassage] = []
         let answers = books.map { book in (book, Self.limited(timeout) { await Self.passages(question, in: book, app) }) }
         await withTaskCancellationHandler {
             for (book, answer) in answers {
-                if let passages = await answer.value { fromBooks += passages } else { next.damaged.append(book) }
+                switch await answer.value {
+                case let .some(.some(passages)): fromBooks += passages
+                case .some(.none): next.damaged.append(book)
+                case .none: next.slow.append(book)
+                }
             }
         } onCancel: { answers.forEach { $0.1.cancel() } }
         guard number == self.number else { return }
-        let all = found.3 + fromBooks
+        let all = found.1 + fromBooks
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
+        if case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
         (result, isSearching) = (next, false)
     }
 
@@ -136,16 +156,20 @@ final class AnswerFinder {
         var found: [AnswerPassage] = []
         let isForModel = !BookSet.isMedical(book.id)
         for hit in pages.prefix(pageLimit) {
+            guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
-            found += pagePassages(html: page.data).map { part in
+            found += pagePassages(html: page.data).prefix(passageLimit - found.count).map { part in
                 AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
                               date: book.manifest.published, isForModel: isForModel)
             }
         }
+        guard !Task.isCancelled else { return [] }
         // The best of this book are sufficient for the common order.
         return rankPassages(question: question, passages: found.map(\.input)).prefix(20).map { item in
             let passage = found[Int(item.index)]
-            guard isAboutHealth(text: passage.text) || addressesAModel(text: passage.text) else { return passage }
+            // The title can have the only word about health, for example the name of a medicine.
+            let all = [passage.title, passage.section, passage.text].joined(separator: ". ")
+            guard isAboutHealth(text: all) || addressesAModel(text: all) else { return passage }
             return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, isForModel: false)
         }
     }
@@ -170,7 +194,7 @@ final class AnswerFinder {
     }
 
     /// The work continues without its result after the time limit.
-    private nonisolated static func limited<Value: Sendable>(_ time: Duration, _ work: @escaping @Sendable () async -> Value?) -> Task<Value?, Never> {
+    private nonisolated static func limited<Value: Sendable>(_ time: Duration, _ work: @escaping @Sendable () async -> Value) -> Task<Value?, Never> {
         let (results, report) = AsyncStream.makeStream(of: Value?.self)
         let task = Task { report.yield(await work()) }
         return Task {

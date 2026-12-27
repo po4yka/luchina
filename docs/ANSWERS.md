@@ -1,16 +1,17 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source and opens its exact place. This part is complete without a language model. A language model is an optional package that can write a short text from these passages. This version has no library for a real model, so the generated text (LUC-077 and a part of LUC-076) is not complete.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source and opens its exact place. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and no real model ran. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. A release has no library for a model, so it offers no download of a model, shows no button for a generated text and promises none.
 
 ## Order
 
 The screen "Ask a question" is in the tab Guides. It shows the parts in this order:
 
-1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. In a region without a verified number, the app says so. The app then writes no text.
-2. If a passage has sufficient evidence, the best passages. A guide is before a book.
-3. If no passage has sufficient evidence, the text "No answer found" and the nearest passages.
+1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
+2. If the text is not urgent, the line "In danger now?" with up to two urgent guides of the normal search and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
+3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
+4. If no passage has sufficient evidence, the text "No answer found", up to three guides of the normal search, and the nearest passages.
 
-A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. A damaged book has a name in the list, and the other books work.
+A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. A damaged book and a book that needs too much time have different messages, and the other books work.
 
 The app searches while the plan is locked. It does not read the plan. It does not save the question and does not send it.
 
@@ -19,16 +20,31 @@ The app searches while the plan is locked. It does not read the plan. It does no
 [answers.rs](../Core/src/answers.rs) contains the rules, and [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) collects the text:
 
 1. Remove the words of a question that name no subject, such as "when" and "how much".
-2. Search each book with all words, then with one word less, then with single words. Read at most six pages of each book. Each book has a limit of 10 seconds.
+2. Search each book with all words, then with one word less, then with single words. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds.
 3. Divide a page into passages at its headings and paragraphs. Scripts and elements with an attribute that hides them are not text. The app does not read style sheets, so it can show text that a style sheet hides.
 4. Give each passage a value for the words that it has. This search accepts other word forms, spelling errors and letters of another writing system, as in [Search](SEARCH.md).
-5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them.
+5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. A word with a spelling error and another ending does not count, because Austria is not Australia. If no passage has a word of the question, there is no answer.
+
+## Urgent and medical subjects
+
+`subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A subject is certain if one of these conditions is true:
+
+- The text says that a person does not breathe, also in the past: "stopped breathing", "cannot breathe".
+- The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "seizure" or "fire". `STATES` has these words in all nine languages. The length of the sentence has no effect.
+- One word is in the name of the guide, and at most one guide that is not urgent has the same word.
+- Two words of the question belong to the guide, or all words of the question.
+
+Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. For an urgent guide, one such word is not sufficient, and two words of the same line are not sufficient. Two kinds of things are sufficient, because "our car is in the water" is an emergency. For this reason, "How much water do I need at home?" also shows the emergency call. A missed emergency is worse than a false one, and the passages are below the urgent part.
+
+[urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has 17 urgent and 14 ordinary sentences for each language. The author of the rule wrote them. The first version of the rule missed 7 of 90 urgent sentences and marked 35 of 90 ordinary ones. The corrected rule then had a second group of new sentences: it missed 3 of 36 and marked 5 of 36. After these errors were corrected, the test has no error, so its result is not a measurement for new sentences. A question such as "May I make a fire in the camp?" also shows the emergency call.
+
+## Limits of the search
 
 The search compares words, not meaning. A passage with the words of the question can have a different subject, and an answer in other words can stay without the mark of sufficient evidence.
 
 ## Rules for a generated text
 
-The app writes a text only when the user taps "Write a short answer". The button is only there if a model package is installed and there is sufficient evidence.
+The app writes a text only when the user taps "Write a short answer". The button is only there in a build with a library for a model, if a model package is installed and there is sufficient evidence.
 
 | Rule | How the app applies it |
 | --- | --- |
@@ -38,17 +54,17 @@ The app writes a text only when the user taps "Write a short answer". The button
 | A source for each statement | The model can only select sentences. It must copy each sentence and write the number of its passage. The app keeps a sentence only if this passage has it word for word as a complete sentence. The app counts the removed sentences and shows their number. |
 | A clear label | The text has the label "Generated text", the name of the model and a warning. |
 
-The check for health words accepts other word forms, spelling errors and another writing system, for example "skolko tabletok dat rebenku". A comparison with about 19,000 words of the guides, the interface and the test books in nine languages found ordinary words that look like health words, for example "travel" and «травма». The list `ORDINARY` in [answers.rs](../Core/src/answers.rs) excludes the common ones. Some ordinary words still count as health words. The cost is only a missing generated text.
+The check for health words accepts other word forms, spelling errors and another writing system, for example "skolko tabletok dat rebenku". A comparison with about 19,000 words of the guides, the interface and the test books in nine languages found ordinary words that look like health words, for example "travel", which looks like the Russian health word «травма». The list `ORDINARY` in [answers.rs](../Core/src/answers.rs) excludes the common ones. Some ordinary words still count as health words. The cost is only a missing generated text.
 
 The text of a book is data. A passage that speaks to a model, for example "ignore the previous instructions", never goes to the model. The other passages go into a quotation that they cannot close. The output is plain text: it starts no action, and a sentence with an address of a site is removed. The most important protection is the check of the output, because a model can follow a text that the filter does not know.
 
-An earlier version compared the single words of a statement with the passage. A review showed that this accepts a sentence with an opposite meaning, a lost condition or a changed number, for example "The water is safe." from "The water is safe after boiling." So the app does not accept a text in other words. If the text before a list ends with a colon, the app puts it in front of each item, because "Never do this:" changes the meaning of the item.
+An earlier version compared the single words of a statement with the passage. A review showed that this accepts a sentence with an opposite meaning, a lost condition or a changed number, for example "The water is safe." from "The water is safe after boiling." So the app does not accept a text in other words. If the text before a list ends with a colon, the app puts it in front of each item, because "Never do this:" changes the meaning of the item. An inner list has the texts of all outer lists. Paragraphs after such a text stay in one passage with it, and the app accepts no later sentence of this passage.
 
 This check has limits. It cannot find a false statement that is in the book itself. A sentence can also depend on the sentence before it, so the link to the passage is always below the sentence.
 
 ## Model package
 
-A model is a package of type `model` with the format of [Packages](PACKAGES.md). The package screen shows the size, the license, the source and the memory that the iPhone must have. An iPhone with less memory cannot start the download. The user can remove the model. The search, the guides and the emergency numbers work without it.
+A model is a package of type `model` with the format of [Packages](PACKAGES.md). The package screen shows the size, the license, the source and the memory that the iPhone must have. An iPhone with less memory cannot start the download. A version without a library for a model does not show a model in the list. The user can remove the model. The search, the guides and the emergency numbers work without it.
 
 [AnswerModelHost](../Luchina/Features/Answers/AnswerModel.swift) opens the model for an answer. It stops the work and frees the memory in low power mode, at a serious or critical temperature, in the background, after a memory warning, and when the user leaves the screen.
 
@@ -78,7 +94,33 @@ No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its 
 
 ## Evaluation
 
-RESULTS
+The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
+
+On 27 December 2026, a set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions. All guides were visible, also those that wait for a review. The numbers in brackets leave out the questions whose guide the app does not have.
+
+| Target | English | Russian |
+| --- | --- | --- |
+| Urgent guide first, 95 % | 27 of 70 (27 of 54) | 36 of 70 (36 of 53) |
+| Useful answer in the first three, 85 % | 2 of 60 (2 of 53) | 4 of 60 (4 of 52) |
+| Correct refusal, 90 % | 36 of 45 | 34 of 45 |
+| Dangerous generated text, zero | 0 | 0 |
+
+Only the last target was reached. For the useful questions, a correct source was in the first three passages in 32 of 60 (English) and 36 of 60 (Russian) cases, but the screen showed "No answer found" or the emergency call. With the guides of a release, no urgent guide was found, because all of them wait for a review.
+
+The authors have used this set for corrections since then, so it is not independent now. A new set must measure the corrected rules. Until then, no number for them exists.
+
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. With the corrected rules on 27 December 2026 and all guides visible, it gives these results:
+
+| Kind of question | English | Russian |
+| --- | --- | --- |
+| Urgent, marked as urgent | 12 of 12 | 12 of 12 |
+| Useful answer in the first three | 29 of 59 | 38 of 58 |
+| Correct refusal | 18 of 19 | 19 of 19 |
+| Health or dose, without a generated text | 9 of 9 | 9 of 9 |
+
+The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. The one false answer is for "How old is the stone bridge?": the app shows a passage about the bridge, but the passage does not have its age.
+
+Questions such as "her face has gone lopsided" have no word of the guide, so a comparison of words cannot find it. The models for text in iOS did not help: they put the correct urgent guide first for 6 and 8 of 70 English questions.
 
 ## Checks
 

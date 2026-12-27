@@ -60,8 +60,11 @@ private let app = AppLocale(language: .english, region: "US")
     }
 
     /// iOS 27.3 has no Georgian. If this changes, `docs/TRANSLATION.md` must change too.
-    @Test func iOSHasNoGeorgian() async {
+    @Test func iOSHasNoGeorgian() async throws {
         let translator = Translator()
+        // The simulator supports no pair at all, so its answer about Georgian has no value.
+        await translator.check("en", "de")
+        guard translator.pair != .unsupported else { try Test.cancel("iOS cannot translate here") }
         await translator.check("en", "ka")
         #expect(translator.pair == .unsupported)
     }
