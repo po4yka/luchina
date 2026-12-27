@@ -44,7 +44,6 @@ HELPLINES = {
     "SE": {"116 016": ["women"]},
     "GE": {"116 006": ["domesticViolence", "women"]},
     "RU": {"8 800 2000 122": ["children"]},
-    "BG": {"0800 18 676": ["violence"]},
     "AM": {"099 887808": ["shelter"]},
     "AZ": {"152": ["trafficking"], "116 111": ["women"]},
     "KZ": {"111": ["family"]},
