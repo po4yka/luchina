@@ -96,19 +96,23 @@
     {
       "text": {
         "en": "Get medical help immediately if a person at high altitude feels very unwell, is confused, loses balance or coordination, sees or hears things that are not real, is short of breath at rest, has a cough or coughs up frothy or bloody spit, is very sleepy or difficult to wake, or has blue or grey skin, lips, tongue or nails. On brown or black skin, look at the palms and the soles of the feet.",
-        "ru": "Немедленно обратитесь за медицинской помощью, если на высоте человеку очень плохо, он теряет равновесие или координацию, плохо понимает, что происходит, видит или слышит то, чего нет, задыхается даже в покое, кашляет, откашливает пенистую или кровавую мокроту, он очень сонный, его трудно разбудить либо у него посинели или посерели кожа, губы, язык или ногти. На смуглой и тёмной коже смотрите на ладони и ступни."
+        "ru": "Немедленно обратитесь за медицинской помощью, если на высоте человеку очень плохо, он теряет равновесие или координацию, плохо понимает, что происходит, видит или слышит то, чего нет, испытывает одышку даже в покое, кашляет, откашливает пенистую или кровавую мокроту, он очень сонный, его трудно разбудить либо у него посинели или посерели кожа, губы, язык или ногти. На смуглой и тёмной коже смотрите на ладони и ступни."
       },
       "support": [
         {
           "source": "nhsalt",
           "passage": "Urgent advice: Get medical help immediately if:"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "feel short of breath, even when resting"
         }
       ]
     },
     {
       "text": {
         "en": "With any of these signs, go down at once if you can do it safely, about {down} to {down-end} metres lower. Do not wait on the mountain for help or for the morning.",
-        "ru": "При любом из этих признаков сразу спускайтесь примерно на {down}–{down-end} метров ниже, если путь безопасен. Не ждите на высоте помощи или утра."
+        "ru": "При любом из этих признаков сразу спускайтесь примерно на {down}–{down-end} метров ниже, если это можно сделать безопасно. Не ждите на высоте помощи или утра."
       },
       "support": [
         {
@@ -119,8 +123,8 @@
     },
     {
       "text": {
-        "en": "Altitude sickness is possible above about {high} metres. It usually starts {start} to {start-end} hours after you get there: headache, no appetite, nausea or vomiting, tiredness, dizziness, poor sleep.",
-        "ru": "Горная болезнь обычно возможна на высоте более {high} метров. Обычно она начинается через {start}–{start-end} часов после подъёма: болит и кружится голова, нет аппетита, тошнит или рвёт, появляется сильная усталость, плохо спится."
+        "en": "Altitude sickness usually happens above {high} metres. It usually starts {start} to {start-end} hours after you get there: headache, no appetite, nausea or vomiting, tiredness, dizziness, poor sleep.",
+        "ru": "Горная болезнь обычно бывает на высоте более {high} метров. Обычно она начинается через {start}–{start-end} часов после подъёма: болит и кружится голова, нет аппетита, тошнит или рвёт, появляется сильная усталость, плохо спится."
       },
       "support": [
         {
@@ -130,18 +134,26 @@
         {
           "source": "nhsalt",
           "passage": "Symptoms of altitude sickness"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "usually more than 2,500 metres above sea level"
         }
       ]
     },
     {
       "text": {
-        "en": "Tell the people with you that you feel ill. Rest at the same altitude. Do not go higher until all signs are gone.",
-        "ru": "Скажите спутникам, что вам плохо. Отдыхайте на той же высоте. Не поднимайтесь выше, пока не пройдут все признаки."
+        "en": "Tell the people with you that you feel ill. If there are no emergency signs, rest at the same altitude. Do not go higher until all signs are gone.",
+        "ru": "Скажите спутникам, что вам плохо. Если опасных признаков нет, отдыхайте на той же высоте. Не поднимайтесь выше, пока не пройдут все признаки."
       },
       "support": [
         {
           "source": "nhsalt",
           "passage": "What to do if you get altitude sickness"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "rest at the same altitude until you feel better"
         }
       ]
     },
@@ -159,13 +171,17 @@
     },
     {
       "text": {
-        "en": "To prevent it, go up slowly: first spend a few days below {high} metres. At {sleep-from} metres or higher, try not to sleep more than {sleep} metres higher than the night before, and rest for a day at the same altitude every {rest} to {rest-end} days. Drink enough water and do not drink alcohol.",
-        "ru": "Чтобы не заболеть, поднимайтесь медленно: сначала проведите несколько дней ниже {high} метров. На высоте {sleep-from} метров и больше старайтесь ночевать не больше чем на {sleep} метров выше, чем прошлой ночью, и каждые {rest}–{rest-end} дня отдыхайте день на той же высоте. Пейте достаточно воды и не пейте алкоголь."
+        "en": "To lower the risk, go up slowly: first spend a few days below {high} metres. At {sleep-from} metres or higher, try not to sleep more than {sleep} metres higher than the night before, and rest for a day at the same altitude every {rest} to {rest-end} days. Drink enough water and do not drink alcohol.",
+        "ru": "Чтобы снизить риск, поднимайтесь медленно: сначала проведите несколько дней ниже {high} метров. На высоте {sleep-from} метров и больше старайтесь ночевать не больше чем на {sleep} метров выше, чем прошлой ночью, и каждые {rest}–{rest-end} дня отдыхайте день на той же высоте. Пейте достаточно воды и не пейте алкоголь."
       },
       "support": [
         {
           "source": "nhsalt",
           "passage": "How to reduce your risk of altitude sickness"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "There are some things you can do to help reduce your risk of getting altitude sickness"
         }
       ]
     }

@@ -70,8 +70,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not leave a fire that still burns, smokes or feels hot. Embers can start a wildfire after you go. If possible, first let the wood burn down to ashes.",
-        "ru": "Не уходите, пока костёр горит, дымит или остаётся горячим. После вашего ухода от углей может начаться лесной пожар. Если можно, сначала дайте дровам прогореть до золы."
+        "en": "Do not leave or go to sleep while the fire still burns, smokes or feels hot. Embers can start a wildfire after you go. If possible, first let the wood burn down to ashes.",
+        "ru": "Не уходите и не ложитесь спать, пока костёр горит, дымит или остаётся горячим. После вашего ухода от углей может начаться лесной пожар. Если можно, сначала дайте дровам прогореть до золы."
       },
       "support": [
         {
@@ -81,6 +81,10 @@
         {
           "source": "abfire",
           "passage": "Winter campfires"
+        },
+        {
+          "source": "npsfire",
+          "passage": "if your campfire is too hot to touch, don’t leave or go to sleep"
         }
       ]
     },
@@ -106,25 +110,33 @@
     },
     {
       "text": {
-        "en": "Have a lot of water and a shovel ready. Pour water on the fire until it stops hissing. Wet all the embers, not only the red ones.",
+        "en": "Have a lot of water and a shovel ready. Pour water on the fire until it stops hissing. Soak all the embers, not only the red ones.",
         "ru": "Приготовьте много воды и лопату. Лейте воду на костёр, пока он не перестанет шипеть. Залейте все угли, а не только красные."
       },
       "support": [
         {
           "source": "smokeybuild",
           "passage": "Step 5: How do I put out a campfire?"
+        },
+        {
+          "source": "smokeybuild",
+          "passage": "drowning all the embers"
         }
       ]
     },
     {
       "text": {
         "en": "Stir the water into the embers and the soil with a shovel. Scrape the sticks and logs until no embers are left on them.",
-        "ru": "Лопатой перемешайте воду с углями и землёй. Соскребите угли с палок и поленьев, чтобы на них ничего не тлело."
+        "ru": "Лопатой перемешайте воду с углями и землёй. Соскребите с палок и поленьев все угли."
       },
       "support": [
         {
           "source": "smokeybuild",
           "passage": "Step 5: How do I put out a campfire?"
+        },
+        {
+          "source": "smokeybuild",
+          "passage": "Scrape any sticks and logs until no embers are exposed or smoldering"
         }
       ]
     },
@@ -162,8 +174,8 @@
     },
     {
       "text": {
-        "en": "If the fire spreads, or embers fly out of the pit, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can.",
-        "ru": "Если огонь распространяется или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете."
+        "en": "If the fire spreads or gets out of control, or embers fly out of the fire, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can, for example to a park ranger or the campground host.",
+        "ru": "Если огонь распространяется, выходит из-под контроля или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете, например смотрителю парка или работнику кемпинга."
       },
       "support": [
         {
@@ -177,6 +189,10 @@
         {
           "source": "npswild",
           "passage": "try to put out a fire by yourself"
+        },
+        {
+          "source": "npsfire",
+          "passage": "If there is no cell service, contact the nearest park ranger or campground host to report the fire"
         }
       ]
     }

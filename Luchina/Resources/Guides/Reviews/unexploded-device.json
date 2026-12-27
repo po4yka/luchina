@@ -1,5 +1,111 @@
 {
-  "content": "4146be7ca48d8c96",
-  "checks": [],
+  "content": "8ecc13f0a750ab70",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4146be7ca48d8c96",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: A thrown grenade is not separated from a found one in the scope.",
+          "resolution": "No change. A reader has no time to read when a grenade is thrown (ICRC p. 67)."
+        },
+        {
+          "text": "Card, both, 3 low: Wording of the title and scope.",
+          "resolution": "No change. The scope already includes any suspicious object and the meaning is clear."
+        },
+        {
+          "text": "Step 1, both, 1 high: The reader is told to look for wires but not told never to touch or step over them.",
+          "resolution": "Corrected. UNMAS: never touch, approach or step over tripwires. The warning goes to step 1 because step 3 is at the word limit."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Disturbing the object and its sensitivity are not explained.",
+          "resolution": "No change. 'Do not touch, do not move, it can explode' gives the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 2 low: When to stay still and how the condition is worded.",
+          "resolution": "No change. 'If there can be mines' covers warning clues, and 'do not move your feet' means stay still."
+        },
+        {
+          "text": "Step 2, both, 1 high: No instruction for a reader who is in a vehicle in a mined area.",
+          "resolution": "Corrected. UNMAS 4.1.2: stay in the vehicle unless it is on fire or in a life-threatening position."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 4 low: No safe area visible, invisible wires, untrained helpers and Russian wording in step 3.",
+          "resolution": "No change. If no safe place is found the reader cannot reach it and step 2 already says not to move; step 3 is at the word limit."
+        },
+        {
+          "text": "Step 3, both, 1 medium: A tripwire can also be string, not only thin wire.",
+          "resolution": "Corrected. UNMAS defines a tripwire as a thin metal wire or string."
+        },
+        {
+          "text": "Step 3, both, 1 medium: A reader who cannot leave and is not heard has no advice.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 low: A station and a flat as places without mines, and other hazards on the way out.",
+          "resolution": "No change. The condition 'where there are no mines' stays in front of the examples, and the examples let a reader leave a suspicious object in peacetime; the card does not claim that every building is safe."
+        },
+        {
+          "text": "Step 4, both, 1 high: No evacuation distance for a suspected homemade bomb; 100 metres can be read as a safe distance.",
+          "resolution": "Corrected. UNMAS 4.2.1: for an improvised explosive device clear the area at a minimum of 300 metres. Add value 'clear' = 300 metre (source unmas, quote below) and the unmas passage to step 4."
+        },
+        {
+          "text": "Step 4, both, 2 medium: More precautions for a suspected homemade bomb.",
+          "resolution": "No change. Distance and keeping others away give the main action; cover from a triggerman is detail."
+        },
+        {
+          "text": "Step 4, ru, 1 medium: The Russian sentence names only a road, not a path.",
+          "resolution": "Corrected. The English text and UNMAS cover a safe path. Only the Russian text changes."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The sources give 50 and 100 metres for radio transmissions.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Details of the phone rule and of reporting and marking.",
+          "resolution": "No change. The phone rule covers satellite phones, 'further away' refers to the stated distance, and marking is content for trained people."
+        },
+        {
+          "text": "Step 5, ru, 1 medium, 1 low: The Russian report condition names only a road and is elliptical.",
+          "resolution": "Corrected. The English text says a safe path. The Russian text is made complete with no new content."
+        },
+        {
+          "text": "Step 6, both, 1 high: The reader is not told to warn the injured person not to move.",
+          "resolution": "Corrected. UNMAS section 5: talk to the victim and warn them not to move."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: 'Call for help' does not say what help, and can be read as a phone call next to a device.",
+          "resolution": "Corrected. UNMAS: arrange both clearance assistance and medical evacuation. The English text now says shout, and the call waits until it is safe."
+        },
+        {
+          "text": "Step 6, both, 2 high: The ban on going to an explosion applies only when someone is hurt, and only mines are named.",
+          "resolution": "Corrected. UNMAS 4.2.2: do not run to the site of the explosion; the threat of a second device is very high."
+        },
+        {
+          "text": "Step 6, both, 3 medium: Report details and first aid after the casualty reaches safe ground.",
+          "resolution": "No change. These are detail for the operator or for a later phase."
+        },
+        {
+          "text": "Step 7, both, 1 high, 8 medium, 4 low: More travel precautions and wording in mined areas.",
+          "resolution": "No change. Advice for preparation and travel; step 7 already says to use frequented routes, ask local people and obey signs."
+        },
+        {
+          "text": "Step 7, en, 1 low: 'The side of the road' can be read as a driving lane.",
+          "resolution": "Corrected. UNMAS: never drive onto the shoulders or verges. Only the English text changes."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The Russian word for overgrown places does not clearly include high grass.",
+          "resolution": "Corrected. The English text names high grass and bushes, and UNMAS says never walk through overgrown areas."
+        },
+        {
+          "text": "Step 8, both, 5 medium, 2 low: Longer lists of dangerous places and objects, and Russian wording in step 8.",
+          "resolution": "No change. Details of prevention; the main rules on souvenirs, abandoned sites and dug ground are present."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,59 @@
 {
-  "content": "e1d00dd2a733750f",
-  "checks": [],
+  "content": "4e9ceaeb0d18ccc1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e1d00dd2a733750f",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: The scope covers more currents than the source and the Russian omits the word beach.",
+          "resolution": "No change. \"\u0411\u0435\u0440\u0435\u0433\" includes a beach, and the advice stays right for a current that carries a swimmer from a beach."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 1 low: Step 2 depends on touching the bottom, step 3 differs between languages, and \"walk\" loses \"wade to safety\".",
+          "resolution": "Corrected. HM Coastguard: \"Stand up if you can, wade to safety - do not swim\". Both steps now depend on standing."
+        },
+        {
+          "text": "Step 3, both, 1 high: Swimming along the shore is ordered even for a reader who cannot swim.",
+          "resolution": "Corrected. HM Coastguard says \"If possible\". The condition is added; step 4 covers the reader who cannot reach the shore."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The ban on swimming straight to the shore is not explicit.",
+          "resolution": "No change. Step 1 says not to swim against the current and step 3 gives the route."
+        },
+        {
+          "text": "Step 4, both, 2 high: Float first until breathing is under control, or swim out first.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium: The step does not say how to keep floating.",
+          "resolution": "Corrected. HM Coastguard: extend arms and legs. The sentence is the same as in cold-water."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Signalling is conditional, facing the shore may seem to end floating, and the Russian verb is general.",
+          "resolution": "No change. NWS gives the same condition and the same order of actions."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 4 low: The Coastguard is not named, and the no-entry rule, the trigger and the linked card are questioned.",
+          "resolution": "No change. The emergency number and lifeguards are given, and not entering the water protects the reader and matches the linked card."
+        },
+        {
+          "text": "Step 6, both, 5 medium, 9 low: Other prevention details, structure names, flag colours and style are not covered.",
+          "resolution": "No change. The step already says to obey signs and flags, use lifeguards and not swim alone; the rest is preparation detail and there is no room."
+        },
+        {
+          "text": "Step 6, both, 1 medium: \"Between waves\" loses the contrast with rough water and can point to a normal gap.",
+          "resolution": "Corrected. HM Coastguard: a channel of flat darker water surrounded by choppy, churning water."
+        },
+        {
+          "text": "Step 6, both, 1 high: The rule to stay within standing depth where waves break is missing.",
+          "resolution": "Corrected. HM Coastguard: \"Stay within your depth where waves are breaking\". It fits the word limit."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

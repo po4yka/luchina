@@ -86,32 +86,44 @@
     },
     {
       "text": {
-        "en": "If there is a warning of a nuclear explosion and you cannot get into a building at once, get behind anything that can protect you from the blast. Lie face down to protect bare skin from heat and flying objects. After the blast wave, go into the nearest building as fast as you can.",
-        "ru": "Если предупредили о ядерном взрыве, а сразу зайти в здание нельзя, укройтесь за любой преградой. Лягте лицом вниз, чтобы защитить открытую кожу от жара и летящих обломков. Когда пройдёт ударная волна, как можно быстрее зайдите в ближайшее здание."
+        "en": "If a nuclear explosion happens while you are outside, or there is a warning of one and you cannot get into a building at once, get behind anything that can protect you from the blast. Lie face down to protect bare skin from heat and flying objects. After the blast wave, go into the nearest building as fast as you can.",
+        "ru": "Если ядерный взрыв застал вас на улице или о нём предупредили, а сразу зайти в здание нельзя, укройтесь за любой преградой, которая может защитить от взрыва. Лягте лицом вниз, чтобы защитить открытую кожу от жара и летящих обломков. Когда пройдёт ударная волна, как можно быстрее зайдите в ближайшее здание."
       },
       "support": [
         {
           "source": "readyrad",
           "passage": "NUCLEAR DETONATIONS:"
+        },
+        {
+          "source": "readyrad",
+          "passage": "If you are outside, lie face down to protect exposed skin from the heat and flying debris"
+        },
+        {
+          "source": "readyrad",
+          "passage": "take cover from the blast behind anything that might offer protection"
         }
       ]
     },
     {
       "text": {
-        "en": "After a nuclear explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors in a few minutes, go there at once. Underground car parks and metro stations are also good.",
-        "ru": "После ядерного взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
+        "en": "After a nuclear explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors within a few minutes of the explosion, go there at once. Underground car parks and metro stations are also good.",
+        "ru": "После ядерного взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут после взрыва можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
       },
       "support": [
         {
           "source": "readyrad",
           "passage": "GET INSIDE: After a detonation"
+        },
+        {
+          "source": "readyrad",
+          "passage": "can be safely reached within a few minutes of the explosion, go there immediately"
         }
       ]
     },
     {
       "text": {
-        "en": "Close windows and doors. Turn off fans, air conditioners and heating that bring in air from outside. If there is a fire in the stove, or the ashes are still warm, keep the chimney damper open: poisonous gases can collect inside. Close it only when the ashes are cold.",
-        "ru": "Закройте окна и двери. Выключите вентиляторы, кондиционеры и отопление, которые берут воздух с улицы. Если огонь в печи горит или зола ещё тёплая, держите заслонку дымохода открытой: в помещении могут скопиться ядовитые газы. Закройте её, только когда зола остынет."
+        "en": "Close windows and doors. Turn off fans, air conditioners and heating that bring in air from outside. If there is a fire in the stove or fireplace, or the embers are still warm, keep the chimney damper open: poisonous gases can collect inside. If the fire is out and the embers are cold, close it.",
+        "ru": "Закройте окна и двери. Выключите вентиляторы, кондиционеры и отопление, которые берут воздух с улицы. Если в печи или камине горит огонь или угли ещё тёплые, держите заслонку дымохода открытой: в помещении могут скопиться ядовитые газы. Если огонь погас и угли остыли, закройте её."
       },
       "support": [
         {
@@ -121,13 +133,17 @@
         {
           "source": "damper",
           "passage": "Check that the damper is open before lighting the fire."
+        },
+        {
+          "source": "damper",
+          "passage": "Don't close the damper until the fire is out and the embers are cold"
         }
       ]
     },
     {
       "text": {
-        "en": "If you were outside, take off your outer clothes carefully, so that the dust does not fly up. Do not touch your eyes, nose or mouth. Put the clothes in a bag, away from people and pets.",
-        "ru": "Если вы были на улице, осторожно снимите верхнюю одежду, чтобы не поднять пыль. Не трогайте глаза, нос и рот. Уберите одежду в пакет, подальше от людей и животных."
+        "en": "If you were outside, or think there is radioactive material on you, take off your outer clothes carefully, so that the dust does not fly up. Do not touch your eyes, nose or mouth. Put the clothes in a bag, away from people and pets.",
+        "ru": "Если вы были на улице или думаете, что на вас попали радиоактивные вещества, осторожно снимите верхнюю одежду, чтобы не поднять пыль. Не трогайте глаза, нос и рот. Уберите одежду в пакет, подальше от людей и животных."
       },
       "support": [
         {
@@ -137,25 +153,33 @@
         {
           "source": "readyrad",
           "passage": "Build an Emergency Supply Kit."
+        },
+        {
+          "source": "readyrad",
+          "passage": "or if you think you have radioactive material on your body"
         }
       ]
     },
     {
       "text": {
-        "en": "Wash with soap and water, also your hair. If you cannot wash, wipe the skin and hair that were not covered with a clean wet cloth. Do not use household cleaning wipes on the skin. Hand sanitizer does not protect you from radioactive dust. Gently brush pets that were outside and wash them with soap and water.",
+        "en": "Wash with soap and water, also your hair. If you cannot wash, use a clean wet cloth to wipe the skin and hair that were not covered. Do not use household cleaning wipes on the skin. Hand sanitizer does not protect you from radioactive dust. Gently brush pets that were outside and wash them with soap and water.",
         "ru": "Вымойтесь с мылом, в том числе вымойте волосы. Если помыться нельзя, протрите чистой влажной тканью кожу и волосы, которые на улице не были закрыты. Не протирайте кожу салфетками для уборки. Антисептик для рук не защищает от радиоактивной пыли. Животных, которые были на улице, осторожно расчешите щёткой и вымойте с мылом."
       },
       "support": [
         {
           "source": "readyrad",
           "passage": "Be Safe AFTER"
+        },
+        {
+          "source": "readyrad",
+          "passage": "use a wipe or clean wet cloth to wipe any skin or hair that was not covered"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay in the basement or in the centre of the building for the first {stay} hours, unless the authorities say that you can leave or there is a direct danger, such as fire, a gas leak, a collapse or a serious injury. After that, wait until the authorities say that you can go out.",
-        "ru": "Первые {stay} часа оставайтесь в подвале или в середине здания. Выходите раньше, только если разрешили власти или есть прямая угроза: пожар, утечка газа, обрушение или тяжёлая травма. Потом ждите, пока власти не разрешат выйти."
+        "en": "Stay in the basement or in the centre of the building for the first {stay} hours, unless the authorities say that you can leave or there is a direct danger, such as fire, a gas leak, a collapse or a serious injury. After that too, go out only if the authorities say that you can or there is a direct danger.",
+        "ru": "Первые {stay} часа оставайтесь в подвале или в середине здания. Выходите раньше, только если разрешили власти или есть прямая угроза, например пожар, утечка газа, обрушение или тяжёлая травма. И после этого выходите, только если разрешили власти или есть прямая угроза."
       },
       "support": [
         {
@@ -165,25 +189,41 @@
         {
           "source": "readyrad",
           "passage": "STAY INSIDE:"
+        },
+        {
+          "source": "readyrad",
+          "passage": "threatened by an immediate hazard (e.g., fire, gas leak, building collapse, or serious injury)"
+        },
+        {
+          "source": "readyrad",
+          "passage": "unless threatened by an immediate hazard"
         }
       ]
     },
     {
       "text": {
-        "en": "Eat and drink only what was inside the building or in sealed containers. Wipe containers that were outside with a damp cloth first, and put the cloth into a closed plastic bag. Do not eat food from the garden until the authorities allow it.",
-        "ru": "Ешьте и пейте только то, что было в здании или в герметичной, невскрытой упаковке. Упаковку, которая была на улице, сначала протрите влажной тканью, а ткань уберите в закрытый пакет. Не ешьте продукты с огорода, пока власти не разрешат."
+        "en": "Eat and drink only what was inside the building or in sealed containers. Wipe containers that were outside with a damp cloth first, and seal the cloth in a plastic bag, away from people and pets. Do not eat or drink food or liquids that were outside uncovered, or food from the garden, until the authorities allow it.",
+        "ru": "Ешьте и пейте только то, что было в здании или в невскрытой упаковке. Упаковку, которая была на улице, сначала протрите влажной тканью, а ткань закройте в пакете подальше от людей и животных. Не употребляйте еду и напитки, которые стояли открытыми на улице, и продукты с огорода, пока власти не разрешат."
       },
       "support": [
         {
           "source": "readyrad",
           "passage": "Be Safe AFTER"
+        },
+        {
+          "source": "readyrad",
+          "passage": "Seal these towels or cleaning cloths in a plastic bag and place them away from people and pets"
+        },
+        {
+          "source": "readyrad",
+          "passage": "Do not consume food from your garden, or food or liquids that were outdoors and uncovered, until authorities tell you it is safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number. Take iodine tablets only if the authorities tell you to.",
-        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу. Таблетки йода принимайте, только если велят власти."
+        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number. Take iodine tablets only if the authorities tell you to. Iodised salt and supplements with iodine do not replace them.",
+        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу. Таблетки йода принимайте, только если велят власти. Йодированная соль и добавки с йодом их не заменяют."
       },
       "support": [
         {
@@ -201,6 +241,10 @@
         {
           "source": "whoki",
           "passage": "KI tablets should be taken only when explicitly instructed"
+        },
+        {
+          "source": "cdcki",
+          "passage": "Do not use table salt or foods that contain iodine as a substitute for KI"
         }
       ]
     }

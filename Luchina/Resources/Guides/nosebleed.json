@@ -83,13 +83,17 @@
     },
     {
       "text": {
-        "en": "Go to a hospital emergency department if there seems to be too much blood, the person feels weak or dizzy or finds it hard to breathe, swallows so much blood that it causes vomiting, or if the bleeding started after a blow to the head. Do the same if you pinched the nose for {hold} to {hold-end} minutes and the blood did not stop. The person must not drive: somebody else can drive, or call an ambulance. Take the person's medicines with you.",
-        "ru": "Отправляйтесь в приёмное отделение больницы, если кажется, что крови слишком много, человек чувствует слабость, у него кружится голова или ему трудно дышать, он глотает столько крови, что его рвёт, или кровь пошла после удара по голове. Сделайте то же, если зажимали нос {hold}–{hold-end} минут, а кровь идёт. Самому пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую. Возьмите с собой его лекарства."
+        "en": "Go to a hospital emergency department if there seems to be too much blood, the person feels weak or dizzy or finds it hard to breathe, swallows so much blood that it causes vomiting, or if the bleeding started after a blow to the head. Do the same if the bleeding lasts longer than {hold} to {hold-end} minutes. The person must not drive: somebody else can drive, or call an ambulance. Take the person's medicines with you.",
+        "ru": "Отправляйтесь в приёмное отделение больницы, если кажется, что крови слишком много, человек чувствует слабость, у него кружится голова или ему трудно дышать, он глотает столько крови, что его рвёт, или кровь пошла после удара по голове. Сделайте то же, если кровь идёт дольше {hold}–{hold-end} минут. Самому пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую. Возьмите с собой его лекарства."
       },
       "support": [
         {
           "source": "nhsnose",
           "passage": "Immediate action required: Go to A&E if:"
+        },
+        {
+          "source": "nhsnose",
+          "passage": "your nosebleed lasts longer than 10 to 15 minutes"
         }
       ]
     },
@@ -108,12 +112,16 @@
     {
       "text": {
         "en": "See a doctor if the child is under {child} years, if nosebleeds come often, if the person takes medicine against blood clots or has a clotting disorder, or if there are signs such as a fast heartbeat, short breath or unusually pale skin.",
-        "ru": "Обратитесь к врачу в любом из этих случаев: ребёнку меньше {child} лет; кровь из носа идёт часто; человек принимает лекарства против тромбов; у него нарушена свёртываемость крови; у него учащённое сердцебиение, одышка или необычно бледная кожа."
+        "ru": "Обратитесь к врачу в любом из этих случаев: ребёнку меньше {child} лет; кровь из носа идёт часто; человек принимает лекарства против тромбов; у него нарушена свёртываемость крови; у него есть такие признаки, как учащённое сердцебиение, одышка или необычно бледная кожа."
       },
       "support": [
         {
           "source": "nhsnose",
           "passage": "Non-urgent advice: See a GP if:"
+        },
+        {
+          "source": "nhsnose",
+          "passage": "you have symptoms of anaemia – such as a faster heartbeat (palpitations), shortness of breath and skin that is paler than normal for you"
         }
       ]
     }

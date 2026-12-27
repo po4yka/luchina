@@ -1,5 +1,111 @@
 {
-  "content": "458789f565980f0c",
-  "checks": [],
+  "content": "ab585e6e4c9126d4",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "458789f565980f0c",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: The Russian scope is stiff and uses '\u0438'.",
+          "resolution": "No change. The list of cases is read the same way."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 1 low: Step 1 omits the 'outside' condition, time and distance, and building qualifiers.",
+          "resolution": "No change. Ready.gov's GET INSIDE order is also unconditional, and the centre of a brick or concrete building is already given."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 2 low: The wording on pets and service animals differs.",
+          "resolution": "No change. 'Immediately' stays first and pets or animals covers the source's intent."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium: Step 2 does not reach a person caught outside by an unwarned explosion, and Russian says 'any barrier'.",
+          "resolution": "Corrected. Ready.gov tells a person outside in a nuclear explosion to lie face down and wait for the shockwave, behind anything that might offer protection."
+        },
+        {
+          "text": "Step 2, both, 1 high: Entering a building is listed before the blast actions.",
+          "resolution": "No change. Entering at once is the main action for every radiation emergency; step 2 now covers the explosion case explicitly."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The few minutes are not counted from the explosion.",
+          "resolution": "Corrected. Ready.gov says 'within a few minutes of the explosion'; without it a later reader could leave shelter during fallout."
+        },
+        {
+          "text": "Step 3, both, 2 low: Fallout is called dust and '\u043c\u0435\u0442\u0440\u043e' is short.",
+          "resolution": "No change. Explanation only; the meaning is clear."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The card drops 'if possible' and changes the order.",
+          "resolution": "No change. The card is not less protective and the order does not matter."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: Cold ashes replace 'fire out and embers cold', and fireplaces are not named.",
+          "resolution": "Corrected. The fire service says not to close the damper until the fire is out and the embers are cold; Ready.gov names fireplace dampers."
+        },
+        {
+          "text": "Step 4, both, 1 low: Carbon monoxide is not named.",
+          "resolution": "No change. 'Poisonous gases' covers it."
+        },
+        {
+          "text": "Step 5, both, 1 high: Suspected contamination is not a trigger for removing clothes and washing.",
+          "resolution": "Corrected. Ready.gov gives it as a second trigger."
+        },
+        {
+          "text": "Step 5, both, 4 low: Step 5 omits qualifiers and explanations.",
+          "resolution": "No change. The card is equally or more cautious."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 5 low: Step 6 simplifies washing and pet cleaning.",
+          "resolution": "No change. The step is at the 50-word limit and these are qualifiers or details."
+        },
+        {
+          "text": "Step 6, en, 1 low: The English sentence can be read as 'covered with a clean wet cloth'.",
+          "resolution": "Corrected. Word order is changed; the Russian text is already clear."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: The 24 hours come from the detonation guidance and the explanation is omitted.",
+          "resolution": "No change. Ready.gov also says sheltering usually lasts at least 24 hours."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: After 24 hours the danger exception disappears, and the Russian list of dangers reads as closed.",
+          "resolution": "Corrected. Ready.gov gives fire, gas leak and collapse as examples; the last sentence now keeps the exception."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: Uncovered outdoor food brought inside could be taken as 'what was inside'.",
+          "resolution": "Corrected. Ready.gov says not to consume food or liquids that were outdoors and uncovered until authorities say it is safe."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 2 low: Used cloths are not sealed and kept away from people.",
+          "resolution": "Corrected. Ready.gov says to seal them in a plastic bag and place them away from people and pets."
+        },
+        {
+          "text": "Step 8, both, 3 low: Small wording points on packaging, garden food and staying fed.",
+          "resolution": "No change. They do not change the reader's action materially."
+        },
+        {
+          "text": "Step 9, both, 1 high, 2 medium, 1 low: Official messages appear late and radio, routes and local authority are not named.",
+          "resolution": "No change. Step 9 and step 7 already send the reader to official messages; radio is preparation."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium, 1 low: Care for minor illness, public shelters and stress is omitted.",
+          "resolution": "No change. Urgent medical help is covered; the rest is detail."
+        },
+        {
+          "text": "Step 9, both, 2 high: A reader could use iodised salt or iodine supplements instead of the tablets.",
+          "resolution": "Corrected. CDC says table salt and iodine supplements are no substitute and can be harmful."
+        },
+        {
+          "text": "Step 9, both, 5 high, 5 medium, 1 low: Step 9 omits KI limits, groups, timing, dosing and contraindications.",
+          "resolution": "No change. Taking tablets only when authorities tell already covers the action, and the card gives no doses."
+        },
+        {
+          "text": "Step 9, both, 1 medium: Sources differ on breastfeeding during radioactive iodine exposure.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
   "decision": null
 }

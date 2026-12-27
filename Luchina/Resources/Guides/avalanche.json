@@ -120,8 +120,8 @@
     },
     {
       "text": {
-        "en": "Remember the place where you last saw the person. Search down the slope from it: first look for a hand, a helmet or a ski on the snow. Everyone who searches must switch the avalanche transceiver from send to search. Then use a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
-        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже по склону: сначала осмотрите снег, не видно ли руки, шлема, лыжи. Все, кто ищет, переключите лавинные датчики с передачи на поиск. Затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
+        "en": "Remember the place where you last saw the person. Search down the slope from it: first look for a hand, a helmet or a ski on the snow. Everyone in your group must switch their avalanche transceiver from send to search. Use the transceiver to search for the person. Then use a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
+        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже по склону: сначала осмотрите снег, не видно ли руки, шлема, лыжи. Пусть все в группе переключат лавинные датчики с передачи на поиск. Ищите человека по датчику. Затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
       },
       "support": [
         {
@@ -135,6 +135,10 @@
         {
           "source": "avsig",
           "passage": "look for obvious clues on the snow surface"
+        },
+        {
+          "source": "comprescue",
+          "passage": "conducting a transceiver search below the last seen point to locate the victim, probing to pinpoint"
         }
       ]
     },
@@ -152,8 +156,8 @@
     },
     {
       "text": {
-        "en": "As soon as you reach the person, clear the snow from the mouth and nose and check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Как только доберётесь до человека, уберите снег изо рта и носа и проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "As soon as you reach the person, clear the snow from the mouth and nose and check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”. If there is severe bleeding, use the card “Severe bleeding”.",
+        "ru": "Как только доберётесь до человека, уберите снег изо рта и носа и проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении откройте карточку «Сильное кровотечение»."
       },
       "support": [
         {
@@ -163,6 +167,10 @@
         {
           "source": "avpat",
           "passage": "clearing and establishing an airway"
+        },
+        {
+          "source": "avpat",
+          "passage": "controlling severe bleeding"
         }
       ]
     },
@@ -180,8 +188,8 @@
     },
     {
       "text": {
-        "en": "Before a trip, read the avalanche forecast. Stay away from slopes steeper than {slope} degrees and from the areas below them. Signs of danger: new avalanches, cracks in the snow, snow that sinks, hollow sounds, heavy snow or rain in the last day, snow moved by wind, fast warming.",
-        "ru": "Перед выходом прочитайте лавинный прогноз. Держитесь подальше от склонов круче {slope} градусов и мест под ними. Признаки опасности: свежие лавины, трещины в снегу, снег оседает под ногами, гулкие звуки, сильный снег или дождь за последние сутки, снег, нанесённый ветром, быстрое потепление."
+        "en": "Before a trip, read the avalanche forecast. Stay away from slopes steeper than {slope} degrees and from the areas below them. Signs of danger: new avalanches, cracks in the snow, snow that sinks, hollow sounds, heavy snow or rain in the last day, snow moved by wind, fast warming. An avalanche is possible without these signs too.",
+        "ru": "Перед выходом прочитайте лавинный прогноз. Держитесь подальше от склонов круче {slope} градусов и мест под ними. Признаки опасности: свежие лавины, трещины в снегу, снег оседает под ногами, гулкие звуки, сильный снег или дождь за последние сутки, снег, нанесённый ветром, быстрое потепление. Лавина возможна и без этих признаков."
       },
       "support": [
         {
@@ -191,13 +199,17 @@
         {
           "source": "lavo",
           "passage": "Recognize Red Flags"
+        },
+        {
+          "source": "lavo",
+          "passage": "you may trigger an avalanche weeks after a storm or when no other red flags are present"
         }
       ]
     },
     {
       "text": {
         "en": "Each person must wear a transceiver that is switched on and set to transmit, carry a probe and a shovel, and know how to use them. Wear a helmet. Do not go alone.",
-        "ru": "У каждого должны быть лавинный датчик, включённый на передачу, щуп и лопата, и каждый должен уметь ими пользоваться. Наденьте шлем. Не ходите в одиночку."
+        "ru": "Каждый должен носить на себе лавинный датчик, включённый на передачу, взять с собой щуп и лопату и уметь ими пользоваться. Наденьте шлем. Не ходите в одиночку."
       },
       "support": [
         {
@@ -207,6 +219,10 @@
         {
           "source": "lavo",
           "passage": "Travel with a partner"
+        },
+        {
+          "source": "lavo",
+          "passage": "Worn on the body, this device emits a pulsed radio signal"
         }
       ]
     }

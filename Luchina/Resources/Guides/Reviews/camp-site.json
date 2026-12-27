@@ -1,5 +1,91 @@
 {
-  "content": "d9123e45f27fd618",
-  "checks": [],
+  "content": "22bcb298bef229cd",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "d9123e45f27fd618",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium: The scope omits designated sites and local rules on fires and food storage.",
+          "resolution": "No change. 'First find out if you may camp there' covers permission; fire and storage rules are advice for preparation or content of other cards."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian scope can be read as permission to stop briefly.",
+          "resolution": "No change. In a camping card \u00ab\u043e\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f\u00bb is the usual word for staying at a site; nobody acts wrongly."
+        },
+        {
+          "text": "Step 1, both, 2 low: The card omits allowing plenty of time and the precautions for leaving camp after dark.",
+          "resolution": "No change. Step 1 already says to make camp before dark; the rest is preparation or a detail (NPS, NZ MSC)."
+        },
+        {
+          "text": "Step 1, en, 1 low: The English 'ground' is narrower than the Russian \u00ab\u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u044c\u00bb.",
+          "resolution": "No change. The action in daylight is the same in both languages."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 2 low: The card does not name flash floods, puts the gorge exception after a ban, and says branches and rubbish instead of debris.",
+          "resolution": "No change. Step 2 already says water can rise and flood the camp; the exception 'If you must' reads correctly; the NZ source means debris left by water."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The ban on ravines and low places conflicts with the lightning advice to camp in them.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 1 medium: Only sites directly under dead trees are excluded, not sites where a dead tree can fall on the tent.",
+          "resolution": "Corrected. NPS says 'Away from dead trees that might fall'; step 3 now excludes places near dead trees."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Plants growing on branches are omitted and \u00ab\u0441\u0443\u0445\u0438\u043c\u0438\u00bb may mean temporarily dry.",
+          "resolution": "No change. The large epiphytes are a regional detail of the NZ source; \u00ab\u0441\u0443\u0445\u043e\u0435 \u0434\u0435\u0440\u0435\u0432\u043e\u00bb is normal Russian for a dead tree."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: The New Zealand season is dropped and the snow slope wording differs from 'loaded snow slopes'.",
+          "resolution": "No change. The card is stricter than the source and the reader stays away from snow slopes; a season of one country does not belong in the card."
+        },
+        {
+          "text": "Step 5, both, 2 high, 1 medium: The card omits the actions during a thunderstorm and the 30 minute wait.",
+          "resolution": "No change. This is content of the card 'Lightning', which step 5 names."
+        },
+        {
+          "text": "Step 5, both, 1 high: Tall isolated trees, hilltops and open fields are not named when a site is chosen.",
+          "resolution": "Corrected. NWS says to stay away from tall isolated trees; step 5 gets one sentence on a lone tall tree. Hilltops are covered by the peaks in this step and open fields are content of the lightning card."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The card omits checking the forecast.",
+          "resolution": "No change. Advice for preparation."
+        },
+        {
+          "text": "Step 5, both, 2 low: Cliff edges are tied to wind and lightning, and the Russian says all summits.",
+          "resolution": "No change. NPS names ledges, high peaks and cliff edges; the Russian wording is only more cautious."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 5 low: Details of site selection and pitching are omitted (moss, pinecones, size, tent direction, cold valleys, groundsheet, water, sun).",
+          "resolution": "No change. Comfort or detail; step 6 already covers water, sharp objects, door and head direction, and step 2 bans low places."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: The order of layout, a separate eating area, busy paths and an unspecified safe distance.",
+          "resolution": "No change. NPS gives no distance for the fire either; the other points are details of the layout."
+        },
+        {
+          "text": "Step 8, both, 1 medium: The bear distance omits eating areas and NPS gives a different distance.",
+          "resolution": "Corrected. Parks Canada names cooking, eating and supply areas, so eating is added. The difference in distance already waits for the owner (owner-28 item 11); the number stays."
+        },
+        {
+          "text": "Step 8, both, 1 high: The card omits not camping near running water, thick brush or berries, and leaving on fresh bear sign.",
+          "resolution": "Corrected. Parks Canada states both; they change where the reader pitches the tent and there is room in step 8."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: The card gives no method to secure food and omits dish washing.",
+          "resolution": "No change. Step 7 says to keep food out of reach and step 8 gives the distance; the method depends on the park and dish washing is a detail."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium: Food in the tent, scented personal items and garbage are not covered.",
+          "resolution": "Corrected. Parks Canada says to keep tents free of food and drinks and to store toothpaste and garbage like food."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

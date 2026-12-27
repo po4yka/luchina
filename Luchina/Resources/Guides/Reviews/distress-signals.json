@@ -1,5 +1,83 @@
 {
-  "content": "e6b4023eca5fa9cb",
-  "checks": [],
+  "content": "3d0bf96437f3d6e6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e6b4023eca5fa9cb",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: The scope is limited to no hearing or no signal and the Russian opening is stiff.",
+          "resolution": "No change. A reader with a working phone calls anyway and the sentence is understandable."
+        },
+        {
+          "text": "Step 1, both, 1 high: No check for immediate danger although later steps say to stay.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, 1 medium: No first aid before communication.",
+          "resolution": "No change. Content of the first aid cards."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium: Calling twice, another network's coverage and its general availability.",
+          "resolution": "No change. \u00ab\u0421\u043d\u0430\u0447\u0430\u043b\u0430\u00bb gives the order, and 'can use another network' promises nothing; step 2 covers a failed call."
+        },
+        {
+          "text": "Step 1, both, 2 high, 1 medium, 1 low: Australian retry and dialling rules and the British police routing are omitted.",
+          "resolution": "No change. National procedures do not belong in an international card."
+        },
+        {
+          "text": "Step 1, both, 1 high, 7 medium, 4 low: More report details, other phones, other places and other ways to call.",
+          "resolution": "No change. The step keeps the details that change the response; the operator asks for the others."
+        },
+        {
+          "text": "Step 1, en, 1 medium: 'How many people are with you' can leave out the caller, unlike \u00ab\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0432\u0430\u0441\u00bb.",
+          "resolution": "Corrected. Mountain Rescue asks for the number of people in the party."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 low: Text to the emergency number is not available everywhere and the British service needs registration.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: The British message format, weak against no signal and the Russian wording.",
+          "resolution": "No change. 'May be enough' is what the source says and \u00ab\u0441\u0432\u044f\u0437\u0438 \u043c\u043e\u0436\u0435\u0442 \u0445\u0432\u0430\u0442\u0438\u0442\u044c\u00bb is correct Russian."
+        },
+        {
+          "text": "Step 3, both, 5 medium, 1 low: Messaging devices, no recall, registration, subscription and the order after calls.",
+          "resolution": "No change. Device details and preparation; the step already says when to use the beacon and to leave it on."
+        },
+        {
+          "text": "Step 3, both, 1 high: The reader can switch on the beacon and then walk to an open place.",
+          "resolution": "Corrected. Mountaineering Scotland says not to move from the location once the beacon is triggered, so the step now says to do it under open sky."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: The sources give different signal patterns and intervals.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Use only when other contact fails, the word 'torch' and short Russian.",
+          "resolution": "No change. The scope covers the first; the wording is understandable."
+        },
+        {
+          "text": "Step 5, both, 1 low: The direction finding is said of all signals.",
+          "resolution": "No change. Torch and whistle are both in the source paragraph."
+        },
+        {
+          "text": "Step 5, ru, 1 low: \u00ab\u041c\u043e\u0433\u0443\u0442 \u043d\u0430\u0439\u0442\u0438 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435\u00bb does not say which direction.",
+          "resolution": "Corrected. Mountain Rescue says the blasts may be a direction finder; the Russian now says rescuers can tell where you are."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 6 low: Order of visual signals, letter size, contrast, mirror pattern and other materials.",
+          "resolution": "No change. The reader does the same actions; the size rule is not weaker than the source and the rest is detail."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium: Staying in place comes late, is conditional and has no shelter advice.",
+          "resolution": "No change. Step 7 gives the Mountain Rescue rule with its condition; staying when lost is in the card 'Lost outdoors' and shelter in the shelter card."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

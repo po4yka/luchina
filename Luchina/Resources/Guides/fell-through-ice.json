@@ -84,8 +84,8 @@
     },
     {
       "text": {
-        "en": "Shout to the person: stay calm, hold the edge of the ice, kick with your legs and slide out flat to the side from which you came. If this does not work, lie on your back and float.",
-        "ru": "Кричите человеку: успокойтесь, держитесь за край льда, работайте ногами и выползайте лёжа туда, откуда пришли. Если не получается, лягте на спину и держитесь на воде."
+        "en": "Shout to the person: stay calm, first get control of your breathing, hold the edge of the ice, kick with your legs and slide out flat to the side from which you came. If this does not work, lie on your back and float.",
+        "ru": "Кричите человеку: успокойтесь, сначала выровняйте дыхание, держитесь за край льда, работайте ногами и выползайте лёжа туда, откуда пришли. Если не получается, лягте на спину и держитесь на воде."
       },
       "support": [
         {
@@ -99,6 +99,10 @@
         {
           "source": "dnrthin",
           "passage": "Turn toward the direction you came from."
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Get your breathing"
         }
       ]
     },
@@ -128,8 +132,8 @@
     },
     {
       "text": {
-        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or help is not near, get the person out at once if you can do this from firm ground.",
-        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помощь далеко, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
+        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or help is not near, get the person out at once if you can do this from firm ground. When the person is out, go to the step “After the rescue”.",
+        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помощь далеко, сразу вытаскивайте его, если это можно сделать с твёрдого берега. Когда достанете человека, откройте шаг «После спасения»."
       },
       "support": [
         {
@@ -139,6 +143,10 @@
         {
           "source": "rcuk",
           "passage": "remove the person from the water, and provide immediate care"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Once on land or a rescue boat, check if the person is unresponsive and not breathing"
         }
       ]
     },
@@ -176,8 +184,8 @@
     },
     {
       "text": {
-        "en": "When you are out, do not stand up. Stay flat, so that your weight is spread out, and roll away from the hole, back the way you came.",
-        "ru": "Когда выбрались, не вставайте. Лежите плашмя, чтобы вес распределился по льду, и откатывайтесь от пролома туда, откуда пришли."
+        "en": "When you are out, do not stand up until you reach the shore. Stay flat, so that your weight is spread out, and roll away from the hole, back the way you came. On the shore, call the emergency number.",
+        "ru": "Когда выбрались, не вставайте, пока не доберётесь до берега. Лежите плашмя, чтобы вес распределился по льду, и откатывайтесь от пролома туда, откуда пришли. На берегу позвоните в экстренную службу."
       },
       "support": [
         {
@@ -191,6 +199,14 @@
         {
           "source": "dnrthin",
           "passage": "Turn toward the direction you came from."
+        },
+        {
+          "source": "nwscold",
+          "passage": "CALL 911 or the local emergency number"
+        },
+        {
+          "source": "chesice",
+          "passage": "Then, lie flat and move towards the nearest bank"
         }
       ]
     },
@@ -208,8 +224,8 @@
     },
     {
       "text": {
-        "en": "After the rescue, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If the person breathes, use the card “Hypothermia”. Everyone who was in the water must go to hospital immediately, also you if you got out alone.",
-        "ru": "После спасения проверьте дыхание. Если человек не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит, действуйте по карточке «Переохлаждение». Всем, кто был в воде, немедленно нужно в больницу, даже если выбрались сами."
+        "en": "After the rescue, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If the person responds or breathes normally, use the card “Hypothermia”. Everyone who was in the water must go to hospital immediately, also you if you got out alone.",
+        "ru": "После спасения проверьте дыхание. Если человек не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если реагирует или дышит нормально: карточка «Переохлаждение». Всем, кто был в воде, немедленно нужно в больницу, даже если выбрались сами."
       },
       "support": [
         {
@@ -223,6 +239,10 @@
         {
           "source": "rcuk",
           "passage": "immediately give five rescue breaths, then begin standard CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "If the person is unresponsive and not breathing normally, start CPR"
         }
       ]
     }

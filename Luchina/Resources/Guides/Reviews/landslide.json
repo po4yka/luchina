@@ -1,5 +1,119 @@
 {
-  "content": "6b850724f45ad1e3",
-  "checks": [],
+  "content": "c7dab01b95a0228b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "6b850724f45ad1e3",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Other causes are not named and the Russian scope wording is awkward.",
+          "resolution": "No change. The scope names the main triggers in understandable Russian."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian scope says 'after' an earthquake or wildfire, the English 'during or after'.",
+          "resolution": "Corrected. One word is removed so that both languages agree."
+        },
+        {
+          "text": "Card, both, 3 medium, 2 low: Burned slopes, risk places, descriptions and preparation are omitted.",
+          "resolution": "No change. These are explanations and advice for preparation."
+        },
+        {
+          "text": "Step 1, both, 1 high: Feeling unsafe at home is also a reason to leave.",
+          "resolution": "Corrected. Ready.gov, Before a Landslide, gives this as a separate reason."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 1 low: No 'if possible', no general 'follow officials', and the wording of the order.",
+          "resolution": "No change. Step 2 covers the case when escape is not possible, and step 1 already says to leave when officials tell you."
+        },
+        {
+          "text": "Step 2, both, 1 high: The shelter trigger is 'already close' and not 'approaching rocks and debris'.",
+          "resolution": "No change. With 'approaching', one step would send a reader under a table while he can still leave the path, which CDC calls the best protection."
+        },
+        {
+          "text": "Step 2, both, 1 high: The table is mandatory.",
+          "resolution": "Corrected. CDC says to take cover, 'if possible' under a desk, table or other sturdy furniture."
+        },
+        {
+          "text": "Step 2, ru, 1 medium: The Russian direction and the Ready.gov advice to move uphill.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 low: 'Its path' may refer to the mudflow only.",
+          "resolution": "No change. The pronoun covers the slide or mudflow of step 1 and the action is the same."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Bridge and valley wording and reasons.",
+          "resolution": "No change. 'You see a flow that comes near' means an approaching flow; the reason and the time condition do not change the action."
+        },
+        {
+          "text": "Step 3, both, 1 high: Road damage and fallen rocks are not named for drivers.",
+          "resolution": "Corrected. USGS and CDC warn drivers about collapsed pavement, rocks and debris, and step 3 has room."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Signs of slow and fast movement are combined and change over time is omitted.",
+          "resolution": "No change. Leaving for these signs during this hazard is the cautious choice, and Ready.gov allows leaving when home feels unsafe."
+        },
+        {
+          "text": "Step 4, both, 1 high: A small flow of mud can come before a large one.",
+          "resolution": "Corrected. USGS and CDC both give this warning, and step 4 has room."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 4 low: The list of warning signs is shortened.",
+          "resolution": "No change. The main signs are present and step 1 covers a flow that the reader sees or hears."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A person who cannot leave is not told to call.",
+          "resolution": "Corrected. USGS says 'Evacuate, if possible' and then to contact emergency services as a separate action."
+        },
+        {
+          "text": "Step 5, both, 1 low: Only affected neighbours are named in the source.",
+          "resolution": "No change. 'Warn your neighbours' leads to the same action."
+        },
+        {
+          "text": "Step 6, both, 1 medium: Storm advice comes after escape instructions.",
+          "resolution": "No change. Step 1 has the urgent action first; a move of the whole step is not needed for safety."
+        },
+        {
+          "text": "Step 6, both, 4 medium: Storm type, short intense rain, warning sources and sign-up are omitted.",
+          "resolution": "No change. These are details or preparation; the step says to stay awake and listen to warnings."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: 'If the road is safe' replaces 'if it is safe to do so', and the Russian suggests only a vehicle and only heavy rain.",
+          "resolution": "Corrected. USGS says to consider leaving if it is safe and that travel in an intense storm is hazardous."
+        },
+        {
+          "text": "Step 7, both, 3 medium: Watching for flooding, radio updates and the limit of the search area.",
+          "resolution": "No change. Step 7 warns of a flood and forbids entry to the slide area."
+        },
+        {
+          "text": "Step 7, ru, 1 medium: Russian 'buried' is narrower than 'trapped'.",
+          "resolution": "Corrected. Ready.gov says 'injured and trapped persons'."
+        },
+        {
+          "text": "Step 7, both, 1 medium: No call for help for found casualties and no first aid.",
+          "resolution": "Corrected. USGS says 'Give first aid if trained, and call for help'."
+        },
+        {
+          "text": "Step 7, both, 1 low: Neighbours who need special help are not named.",
+          "resolution": "No change. This is a detail after the event."
+        },
+        {
+          "text": "Step 8, both, 1 medium: No separate check of utility lines.",
+          "resolution": "No change. Step 8 says to report damaged pipes and wires."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 1 low: No addressee for the report, 'broken' is ambiguous and railways are missing.",
+          "resolution": "Corrected. Ready.gov names broken utility lines, damaged roadways and railways and the appropriate authorities."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: Foundation and chimney, the re-entry threshold, experts and replanting.",
+          "resolution": "No change. A building check covers these parts, the rule is cautious, and the rest is later repair work."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

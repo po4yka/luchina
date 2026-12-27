@@ -1,5 +1,91 @@
 {
-  "content": "36b0d7c45bb7920b",
-  "checks": [],
+  "content": "29ea2abdd7f44aa3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "36b0d7c45bb7920b",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 medium, 3 low: Bank hazards, the service to ask for, the no-signal case, the speaker and the word for pet are details.",
+          "resolution": "No change. Steps 1 and 3 keep the reader off the ice on firm ground; \"\u0436\u0438\u0432\u043e\u0442\u043d\u043e\u0435\" is broader and not less safe."
+        },
+        {
+          "text": "Step 2, both, 1 high: The shout tells the person to climb before breathing is under control.",
+          "resolution": "Corrected. Minnesota DNR puts breathing control first, as step 6 does. Cheshire SHOUT names floating first; the order of the two methods is otherwise unchanged."
+        },
+        {
+          "text": "Step 2, both, 4 medium, 2 low: Unbroken ice, starfish position, swimming, reassurance and two phrasings are not covered.",
+          "resolution": "No change. Steps 7 and 9 give the details, and the imperative is clearly part of the shout."
+        },
+        {
+          "text": "Step 3, both, 1 low: The card does not say to reach again after letting go.",
+          "resolution": "No change. A reader tries again without being told."
+        },
+        {
+          "text": "Step 4, both, 1 high, 3 medium, 1 low: Throwing details, the bottle cap, the throw bag, ordinary rope and grip are not as in the source.",
+          "resolution": "No change. The action is complete and matches person-in-water; the cap only helps the bottle float."
+        },
+        {
+          "text": "Step 4, ru, 1 medium: The Russian verb could mean a short bend.",
+          "resolution": "No change. In context the rescuer stays low while pulling."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, ru, 1 medium: The Russian says help is far, the English says help is not near.",
+          "resolution": "No change. A reader takes the same action in both."
+        },
+        {
+          "text": "Step 5, both, 1 high: A rescuer who pulled the person out reads four self-rescue steps before the breathing check.",
+          "resolution": "Corrected. Resuscitation Council UK says to check once on land and give breaths immediately. Step 5 now sends the reader to the step \"After the rescue\"."
+        },
+        {
+          "text": "Step 6, both, 3 low: Gasp wording and the reassurance about heavy clothes differ slightly from the sources.",
+          "resolution": "No change. The actions are the same."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 2 low: Ice strength, ice picks, \"probably strongest\" and repeated breaking are not exact.",
+          "resolution": "No change. The step already says unbroken ice and what to do if it breaks; picks are preparation gear."
+        },
+        {
+          "text": "Step 8, both, 1 high: A reader who gets out alone is never told to call the emergency number.",
+          "resolution": "Corrected. NWS steps for treating yourself or someone else start with the call. It is added at the end of step 8, worded as in cold-water."
+        },
+        {
+          "text": "Step 8, both, 1 medium: The reader may stand up on the ice after rolling a short way.",
+          "resolution": "Corrected. Cheshire: lie flat and move towards the nearest bank. The ban on standing now lasts until the shore; the route back stays as it is."
+        },
+        {
+          "text": "Step 9, both, 3 medium: Order of the fallback step, floating objects and heat saving are not covered.",
+          "resolution": "No change. Step 9 starts with its own condition and follows Cheshire."
+        },
+        {
+          "text": "Step 10, both, 2 high, 1 medium: The responsiveness check, the case without rescue breaths and the Russian \"if you know how\" are questioned.",
+          "resolution": "No change. The condition names responsiveness, CPR follows in any case, and the CPR card makes breaths depend on training."
+        },
+        {
+          "text": "Step 10, both, 2 high: An unresponsive person who breathes abnormally matches both branches.",
+          "resolution": "Corrected. Resuscitation Council UK says to start CPR if the person is unresponsive and not breathing normally. The branch is now the exact opposite; same wording as person-in-water."
+        },
+        {
+          "text": "Step 10, both, 1 high: The card does not say to dry the chest before an AED is used.",
+          "resolution": "No change. No room: the step is at 50 words. The linked CPR cards cover the AED but not drying; person-in-water gets the sentence."
+        },
+        {
+          "text": "Step 10, both, 4 high, 3 medium: CPR duration, operator instructions, monitoring and warming rules are not repeated.",
+          "resolution": "No change. Step 1 calls, and the linked CPR and Hypothermia cards cover these."
+        },
+        {
+          "text": "Step 10, both, 2 low: The last sentence is a little awkward.",
+          "resolution": "No change. The meaning is clear."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

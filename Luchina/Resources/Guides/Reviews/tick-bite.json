@@ -1,5 +1,83 @@
 {
-  "content": "f0db9e6c846e9696",
-  "checks": [],
+  "content": "4a19ed4fa566318b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f0db9e6c846e9696",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope is vague about what to ask and '\u043e\u043d\u0438' could be ambiguous.",
+          "resolution": "No change. '\u041e\u043d\u0438' reads naturally as infections, and the question to a doctor is clear enough."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 2 low: Step 1 omits examples of allergy signs and could be read slowly.",
+          "resolution": "No change. The step is at the word limit; the signs themselves are present."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: The Moscow page prefers a clinician, allows gauze-wrapped fingers and rotates the tick; NHS says remove it yourself with a tool and pull upwards.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, en, 1 low: 'Tick tool' is less precise than 'tick-removal tool'.",
+          "resolution": "No change. The meaning is clear in context."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Step 3 omits 'firmly' and advice about mouthparts left in the skin.",
+          "resolution": "No change. Detail; the step already says to try not to leave the mouth in the skin."
+        },
+        {
+          "text": "Step 3, ru, 1 low: The Russian text weakens 'do not squeeze or crush' to 'try not to'.",
+          "resolution": "Corrected. NHS asks to take care not to squeeze or crush; Russian now matches the English."
+        },
+        {
+          "text": "Step 4, both, 2 high, 2 medium: The card says nothing about keeping the tick for testing, on which the Moscow prophylaxis depends.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: Step 4 omits hand washing, the name of the drug and reassurance.",
+          "resolution": "No change. The reader's action, to see a doctor early, does not change."
+        },
+        {
+          "text": "Step 4, both, 2 high: The card sends people to a doctor without signs and gives no hour limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium: 'Your region' can be read as the home region.",
+          "resolution": "Corrected. The Moscow page asks for the place where the tick attached; the step now refers to the place of the bite."
+        },
+        {
+          "text": "Step 5, both, 3 high, 2 medium: The emergency list is incomplete, comes last and uses unclear Russian for stiff neck and seizure.",
+          "resolution": "Corrected. NHS lists these signs for 999 and CDC adds loss of coordination; the emergency sentence moves first and the Lyme sentence moves to step 6 to keep the word limit."
+        },
+        {
+          "text": "Step 5, both, 11 medium, 2 low: Step 5 omits timing, more symptoms, later effects and other insect-page advice.",
+          "resolution": "No change. The card is not less cautious, the step has no room and these are details or other content."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: The history for the doctor is narrow and '\u043f\u043e\u0435\u0437\u0434\u043a\u0430' is awkward.",
+          "resolution": "Corrected. NHS says to tell if you were recently in forests or grassy areas."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 3 low: Rash features are omitted or general.",
+          "resolution": "No change. Symptoms in step 5 already apply without a rash."
+        },
+        {
+          "text": "Step 6, ru, 1 low: The Russian can be read as 3 more months after the first 1 to 4 weeks.",
+          "resolution": "Corrected. NHS counts up to 3 months from the bite."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 5 low: Step 7 omits prevention details.",
+          "resolution": "No change. Advice for prevention, not for a bite that has occurred."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 8 low: Step 8 omits prevention details and vaccination.",
+          "resolution": "No change. Advice for preparation; the repellent label covers age limits."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

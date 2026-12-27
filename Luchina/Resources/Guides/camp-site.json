@@ -96,8 +96,8 @@
     },
     {
       "text": {
-        "en": "Look up. Do not camp under dead trees or dead branches: they can fall.",
-        "ru": "Посмотрите вверх. Не ставьте палатку под сухими деревьями и ветками: они могут упасть."
+        "en": "Look up. Do not camp under dead branches or near dead trees: they can fall.",
+        "ru": "Посмотрите вверх. Не ставьте палатку под сухими ветками и рядом с сухими деревьями: они могут упасть."
       },
       "support": [
         {
@@ -107,6 +107,10 @@
         {
           "source": "msccamp",
           "passage": "Avoid campsites that are:"
+        },
+        {
+          "source": "npscamp",
+          "passage": "Away from dead trees that might fall"
         }
       ]
     },
@@ -124,8 +128,8 @@
     },
     {
       "text": {
-        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. A tent does not protect from lightning: in a thunderstorm, use the card “Lightning”.",
-        "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. Палатка не защищает от молнии: в грозу откройте карточку «Гроза и молния»."
+        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. Do not pitch the tent by a tall tree that stands alone. A tent does not protect from lightning: in a thunderstorm, use the card “Lightning”.",
+        "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. Не ставьте палатку у одинокого высокого дерева. Палатка не защищает от молнии: в грозу откройте карточку «Гроза и молния»."
       },
       "support": [
         {
@@ -139,6 +143,10 @@
         {
           "source": "nwslight",
           "passage": "a tent offers NO protection from lighting"
+        },
+        {
+          "source": "nwslight",
+          "passage": "Stay away from tall, isolated trees or other tall objects"
         }
       ]
     },
@@ -176,8 +184,8 @@
     },
     {
       "text": {
-        "en": "Where bears live, cook and store food at least {food} metres from your tent. Do not sleep in the clothes in which you cooked.",
-        "ru": "Там, где водятся медведи, готовьте и храните еду не ближе {food} метров от палатки. Не спите в одежде, в которой готовили."
+        "en": "Where bears live, cook, eat and store food at least {food} metres from your tent. Store rubbish and toothpaste there too. Keep food and drinks out of the tent. Do not sleep in the clothes in which you cooked. Do not camp near thick bushes, berry patches or running water. If you see fresh tracks, digging or droppings, or a dead animal, leave.",
+        "ru": "Там, где водятся медведи, готовьте, ешьте и храните еду не ближе {food} метров от палатки. Туда же убирайте мусор и зубную пасту. Не берите еду и напитки в палатку. Не спите в одежде, в которой готовили. Не ставьте лагерь у густых кустов, ягодников и текущей воды. Увидели свежие следы, разрытую землю, помёт или мёртвое животное — уходите."
       },
       "support": [
         {
@@ -187,6 +195,22 @@
         {
           "source": "pcback",
           "passage": "at least 100 metres from your tent"
+        },
+        {
+          "source": "pcback",
+          "passage": "Keep sleeping bags and tents completely free of food, food odours or beverages"
+        },
+        {
+          "source": "pcback",
+          "passage": "Handle garbage the same way as food"
+        },
+        {
+          "source": "pcback",
+          "passage": "Avoid camping near running water, thick brush, or berry patches"
+        },
+        {
+          "source": "pcback",
+          "passage": "If you see fresh tracks, diggings, droppings, or come across a dead animal – leave the area"
         }
       ]
     }

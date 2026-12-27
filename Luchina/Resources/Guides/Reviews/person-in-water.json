@@ -1,5 +1,91 @@
 {
-  "content": "89d5d7fbe00d1dc3",
-  "checks": [],
+  "content": "b8f192dd7f4c3ce7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "89d5d7fbe00d1dc3",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: The Russian title is narrower than the English one.",
+          "resolution": "No change. The title is the name by which other cards open this card, and a drowning person is the case the reader looks for."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Scope of boat rescue, scene hazards, the service to ask for, the no-signal case and the speaker are not detailed.",
+          "resolution": "No change. Step 1 covers the main danger and the call; these are details that do not change the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 3 low: The shouted advice does not repeat breathing control, the airway or thrashing, and its grammar and punctuation could be clearer.",
+          "resolution": "No change. It follows Cheshire, SHOUT, and tells the person to stay calm and float; the wording is correct."
+        },
+        {
+          "text": "Step 3, ru, 2 medium: \"Firm ground\" is rendered as a firm bank, which does not name a pier or a boat.",
+          "resolution": "No change. Both texts require a firm place; the Russian is not less safe."
+        },
+        {
+          "text": "Step 3, en, 1 low: The phrase \"that you can let go\" is awkward.",
+          "resolution": "No change. The meaning is clear."
+        },
+        {
+          "text": "Step 4, both, 1 high, 5 medium, 1 low: Throw-line details, grip, the seat belt comparison and the responsive condition are missing.",
+          "resolution": "No change. The action is complete for an untrained reader; step 5 covers an unresponsive person."
+        },
+        {
+          "text": "Step 4, ru, 2 low: Two Russian verbs could mean pressing the rope or bending only briefly.",
+          "resolution": "No change. In context the person holds the rope and the rescuer stays low while pulling."
+        },
+        {
+          "text": "Step 5, both, 2 high: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 2 medium: Head support while waiting and the seizure exception are missing.",
+          "resolution": "No change. The person holds a floating object or rope from step 4; seizure in water is niche content of another source context."
+        },
+        {
+          "text": "Step 5, ru, 1 medium: The Russian says help is far, the English says help is not near.",
+          "resolution": "No change. A reader takes the same action in both."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say to dry the chest before an AED is used.",
+          "resolution": "Corrected. Resuscitation Council UK, Drowning, says to dry the chest quickly; the step has room. One sentence is added."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say what to do if the rescuer cannot give rescue breaths.",
+          "resolution": "No change. The step says to give them if you can, then start CPR; the CPR cards cover compressions without breaths."
+        },
+        {
+          "text": "Step 6, both, 2 medium: The card does not repeat the responsiveness check or explain abnormal breathing.",
+          "resolution": "No change. The condition already names responsiveness, and the CPR cards explain abnormal breathing."
+        },
+        {
+          "text": "Step 6, ru, 1 medium: The Russian text says \"if you know how\" for \"if you can\".",
+          "resolution": "No change. The CPR card makes rescue breaths depend on training, so the meaning does not lead to a different action."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Call handler instructions and the CPR stop rule are missing.",
+          "resolution": "No change. Step 1 calls the emergency number, and the linked CPR cards cover the operator and when to stop."
+        },
+        {
+          "text": "Step 7, both, 2 high: An unresponsive person who breathes abnormally matches both the CPR branch and the breathing branch.",
+          "resolution": "Corrected. Resuscitation Council UK says to start CPR if the person is unresponsive and not breathing normally. The branch becomes the exact opposite of the CPR condition; the recovery position is in the Hypothermia card and the card it names."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Heat loss, wet clothes, rapid warming and circulation are not listed.",
+          "resolution": "No change. The step sends the reader to the Hypothermia card, which covers moving, wet clothes, wrapping and no hot bath."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The call condition for swallowed water is generalised and two Russian phrases are narrow.",
+          "resolution": "No change. Epilepsy Action supports the call, step 1 already calls, and the wording errs on the side of calling."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Possible neck injury is not addressed.",
+          "resolution": "No change. The step already says to move the person gently; spinal motion restriction is not content of this card."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

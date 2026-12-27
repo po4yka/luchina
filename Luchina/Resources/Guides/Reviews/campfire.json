@@ -1,5 +1,139 @@
 {
-  "content": "0de9b9da8402b982",
-  "checks": [],
+  "content": "1e706ede25e825b9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0de9b9da8402b982",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high: Step 1 does not cover forecast wind.",
+          "resolution": "Corrected. BC says: if it is windy or wind is in the forecast, do not burn. Step 1 gets the forecast condition."
+        },
+        {
+          "text": "Step 1, both, 1 medium: No instruction to ask the land manager about restrictions and permits.",
+          "resolution": "No change. Step 1 already tells the reader to find out first if a fire is allowed and names law, fire ban and rules of the place."
+        },
+        {
+          "text": "Step 1, both, 2 low: Wording of the prohibition: preparation is not covered and the Russian is cumbersome.",
+          "resolution": "No change. Step 1 already prohibits digging a pit and lighting; the Russian sentence is correct and clear."
+        },
+        {
+          "text": "Step 2, both, 1 medium: 'Has no smell and can kill' is not in the Cheshire passage that step 2 cites.",
+          "resolution": "No change. The statement is true to other official passages used by the app (saved CO dossiers: colourless, does not smell, can kill very quickly), so the protective warning stays; only the support reference is narrow."
+        },
+        {
+          "text": "Step 2, both, 1 medium: No warning that open flaps, doors or windows do not prevent carbon monoxide.",
+          "resolution": "Corrected. Cheshire states this directly; a reader could open the tent and light a fire."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: No separate warning about outdoor exhaust entering shelters or used equipment taken inside.",
+          "resolution": "No change. This is content of the card about a stove or barbecue in a tent; this card prohibits fire in a shelter and step 3 keeps it away from tents."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: Distance to tents and plants and the size of the cleared area differ between sources.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 1 low: The list of hazards near the site is shorter than in the sources, and 'no wind' is stricter.",
+          "resolution": "No change. Open sky, the distance in step 3 and the clearing in step 4 cover the hazards; upwind placement is a detail; the stricter wind wording is safe."
+        },
+        {
+          "text": "Step 3, ru, 1 low: Russian '\u0432 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u043c \u043f\u043e\u043b\u0435' differs slightly from 'stay away from open fields'.",
+          "resolution": "No change. The source says to avoid open fields; both versions give the same action."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 1 low: Designated facilities, pit depth, scraping and ring priority are omitted.",
+          "resolution": "No change. Step 1 covers the rules of the place and step 4 uses a ready pit first, digs to bare soil and clears around it; the rest is detail."
+        },
+        {
+          "text": "Step 4, both, 1 high: No instruction when there is no pit and digging is not allowed.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 high: 'Bare soil' may still be organic ground.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 1 high: Step 5 does not say that the water must be enough to put the fire out.",
+          "resolution": "Corrected. Alberta lists enough water to fully extinguish the campfire; a small bottle would not work."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: BC water quantity, keeping tools at hand, phone, escape plan and supervision are omitted.",
+          "resolution": "No change. Step 5 already places water and a shovel, requires an adult at all times and keeps children and pets away; the rest is preparation detail."
+        },
+        {
+          "text": "Step 5, ru, 1 low: Russian '\u0436\u0438\u0432\u043e\u0442\u043d\u044b\u0445' is wider than 'pets'.",
+          "resolution": "No change. Keeping all animals away is not wrong."
+        },
+        {
+          "text": "Step 6, both, 1 medium: Collecting wood from the ground is unconditional.",
+          "resolution": "Corrected. NPS says to collect only if the rules permit and that many national parks prohibit it."
+        },
+        {
+          "text": "Step 6, both, 5 low: Details of wood choice and size and Russian wording about cutting and dry tinder.",
+          "resolution": "No change. 'Do not cut trees or branches' covers dead ones, 'thin' and 'larger' are enough, and the text is read correctly."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Air gaps and gradual feeding are not described.",
+          "resolution": "No change. This is technique and does not change safety."
+        },
+        {
+          "text": "Step 6, both, 1 low: Sources disagree about lighter fluid.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 medium: Spare firewood should be upwind.",
+          "resolution": "No change. It is a detail; step 7 now also tells the reader to put the fire out if the wind rises."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Nothing to do if the wind rises while the fire burns.",
+          "resolution": "Corrected. NPS warns that a rising wind can push the fire out of the ring and that you may need to put it out."
+        },
+        {
+          "text": "Step 7, both, 1 low: The maximum fire size differs between sources.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Toxic fumes from plastics and Russian '\u043d\u0435 \u0431\u0440\u043e\u0441\u0430\u0439\u0442\u0435' instead of 'never burn'.",
+          "resolution": "No change. The prohibition of rubbish and containers covers the action; the Russian wording gives the same result."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Cooking tools, clothing and burn first aid are omitted.",
+          "resolution": "No change. These are details or content of the burns card."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium: Location is not mentioned, order of leaving and calling, and Russian '\u0433\u043e\u0440\u044f\u0449\u0438\u0435 \u0443\u0433\u043b\u0438'.",
+          "resolution": "No change. The dispatcher asks for the location; 'get everyone away and call at once' is correct; the Russian term is clear."
+        },
+        {
+          "text": "Step 8, both, 1 high: Without signal the reader is not told whom to report to.",
+          "resolution": "Corrected. NPS: with no cell service contact the nearest park ranger or campground host."
+        },
+        {
+          "text": "Step 8, both, 1 high: A fire that gets out of control inside the site is not a trigger.",
+          "resolution": "Corrected. NPS and BC name loss of control as a separate trigger; the pit wording is also widened for a fire without a pit."
+        },
+        {
+          "text": "Step 8, both, 1 medium: BC requires the responsible person to fight an escaped campfire, NPS says not to try alone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, 1 high: 'Do not leave a burning fire' seems to conflict with moving away in step 8.",
+          "resolution": "No change. Step 8 is a clear emergency exception that comes first."
+        },
+        {
+          "text": "Step 9, both, 1 high: Step 9 does not prohibit going to sleep with a hot fire.",
+          "resolution": "Corrected. NPS: if the campfire is too hot to touch, do not leave or go to sleep."
+        },
+        {
+          "text": "Step 9, both, 1 high, 2 medium, 1 low: The extinguishing method, hot coals, burying and cleanup are not on this card.",
+          "resolution": "No change. Step 9 sends the reader to the card 'Put out a campfire', which has the method and these warnings; cleanup is not safety critical."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

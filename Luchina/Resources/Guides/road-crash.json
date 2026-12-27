@@ -52,13 +52,17 @@
   "steps": [
     {
       "text": {
-        "en": "Protect yourself first. The main dangers are another crash and fire. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass. Switch off all engines. Do not let anyone smoke.",
-        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Включите аварийные огни и, если можете, предупредите других водителей. Подходите осторожно: там могут быть масло и битое стекло. Заглушите все двигатели. Не давайте никому курить."
+        "en": "Protect yourself first. The main dangers are another crash and fire. If a person is on fire, put out the flames, but do not put yourself in danger. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass. Switch off all engines. Do not let anyone smoke.",
+        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Если на человеке горит одежда, потушите огонь, но берегите себя. Включите аварийные огни и, если можете, предупредите других водителей. Подходите осторожно: там могут быть масло и битое стекло. Заглушите все двигатели. Не давайте никому курить."
       },
       "support": [
         {
           "source": "highway",
           "passage": "1. Deal with danger"
+        },
+        {
+          "source": "highway",
+          "passage": "Put out any flames, taking care for your own safety"
         }
       ]
     },
@@ -76,8 +80,8 @@
     },
     {
       "text": {
-        "en": "Take an injured person out of a vehicle only if there is danger there, for example fire, or if the person does not respond and does not breathe normally. Do not take the helmet off a motorcyclist unless this is essential.",
-        "ru": "Вытаскивайте пострадавшего из машины, только если ему там угрожает опасность, например пожар, или он не отвечает и не дышит нормально. Не снимайте шлем с мотоциклиста без крайней необходимости."
+        "en": "Take an injured person out of a vehicle only if there is danger there, for example fire, or if the person does not respond and does not breathe normally. The neck may be injured: move it as little as possible. Ask a person who is awake to keep the neck still in a comfortable position. Do not take the helmet off a motorcyclist unless this is essential.",
+        "ru": "Вытаскивайте пострадавшего из машины, только если ему там угрожает опасность, например пожар, или он не отвечает и не дышит нормально. Возможна травма шеи: двигайте её как можно меньше. Попросите того, кто в сознании, держать шею неподвижно в удобном положении. Не снимайте шлем с мотоциклиста без крайней необходимости."
       },
       "support": [
         {
@@ -95,6 +99,10 @@
         {
           "source": "rcuk",
           "passage": "If the person is unresponsive and not breathing normally, start CPR."
+        },
+        {
+          "source": "rcuk",
+          "passage": "Minimise movement of the neck. If the person is awake and alert, encourage them to self-maintain their neck in a comfortable, stable position"
         }
       ]
     },
@@ -112,8 +120,8 @@
     },
     {
       "text": {
-        "en": "Look for bleeding. Put on gloves if you have them. If an object, such as glass, is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. If there is no object, press firmly on the wound with the cleanest material that you have. Use the card “Severe bleeding”.",
-        "ru": "Проверьте, нет ли кровотечения. Наденьте перчатки, если есть. Если в ране застрял предмет, например стекло, не вынимайте его и не давите на него: обложите его с обеих сторон чем-нибудь мягким. Если предмета нет, сильно прижмите рану самым чистым материалом, какой есть. Действуйте по карточке «Сильное кровотечение»."
+        "en": "Look for bleeding. Put on gloves if you have them. If an object is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. Do not cover an open chest wound. On any other wound without an object, press firmly with the cleanest material that you have. Use the card “Severe bleeding”.",
+        "ru": "Проверьте, нет ли кровотечения. Наденьте перчатки, если есть. Если в ране застрял предмет, не вынимайте его и не давите на него: обложите его с обеих сторон чем-нибудь мягким. Открытую рану груди не закрывайте. Другую рану без предмета сильно прижмите самым чистым материалом, какой есть. Действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
@@ -123,18 +131,26 @@
         {
           "source": "highway",
           "passage": "1. Deal with danger"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Leave an open chest wound exposed to freely communicate with the external environment. Do not apply a dressing or cover the wound"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep injured people warm, dry and calm. Do not leave them alone, and do not let them walk into the traffic. Do not give them food or drink.",
-        "ru": "Следите, чтобы пострадавшим было тепло и сухо, успокаивайте их. Не оставляйте их одних и не давайте выйти на проезжую часть. Не давайте им есть и пить."
+        "en": "Keep injured people warm, dry and calm. Try not to leave them alone, and do not let them walk into the traffic. Do not give them food or drink.",
+        "ru": "Следите, чтобы пострадавшим было тепло и сухо, успокаивайте их. Старайтесь не оставлять их одних и не давайте выйти на проезжую часть. Не давайте им есть и пить."
       },
       "support": [
         {
           "source": "highway",
           "passage": "3. Help those involved"
+        },
+        {
+          "source": "highway",
+          "passage": "try not to leave them alone or let them wander into the path of other traffic"
         }
       ]
     },

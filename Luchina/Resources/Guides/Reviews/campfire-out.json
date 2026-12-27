@@ -1,5 +1,75 @@
 {
-  "content": "7c74827bb3e5c596",
-  "checks": [],
+  "content": "e55384ed7829b964",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7c74827bb3e5c596",
+      "findings": [
+        {
+          "text": "Card, ru, 1 medium: Russian '\u0433\u043e\u0440\u044f\u0449\u0438\u0435 \u0443\u0433\u043b\u0438' may suggest only visible coals.",
+          "resolution": "No change. It is the usual term and matches 'embers'."
+        },
+        {
+          "text": "Step 1, both, 1 medium: No prohibition to sleep while the fire is hot.",
+          "resolution": "Corrected. NPS: if the campfire is too hot to touch, do not leave or go to sleep."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Grey coals and insulation by dirt are not described.",
+          "resolution": "No change. Step 2 bans dirt only and burial and says embers stay hot; step 3 covers coals that are not red and step 6 checks for heat."
+        },
+        {
+          "text": "Step 2, ru, 2 low: Russian '\u043b\u0435\u0441\u043d\u043e\u0439 \u043f\u043e\u0436\u0430\u0440' is narrower than wildfire and '\u0442\u043b\u0435\u0442\u044c' differs from 'stay hot'.",
+          "resolution": "No change. '\u041b\u0435\u0441\u043d\u043e\u0439 \u043f\u043e\u0436\u0430\u0440' is the usual term in the app and both versions give the same action."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Sources differ about dirt and sand when there is no water.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Supervision, earlier preparation of water and a container are not mentioned.",
+          "resolution": "No change. Step 1 forbids leaving the burning fire; preparation of water is in the card about making a campfire."
+        },
+        {
+          "text": "Step 3, both, 1 high: Spreading the embers before the water is skipped.",
+          "resolution": "No change. Step 4 stirs, step 5 repeats until no smoke and everything is cool, and step 6 checks heat, so the result is the same."
+        },
+        {
+          "text": "Step 3, en, 1 low: English 'Wet all the embers' is weaker than the source and the Russian.",
+          "resolution": "Corrected. Smokey Bear says to drown all the embers."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 3 low: Exposing burning material, sand, thorough mixing and more dirt are omitted.",
+          "resolution": "No change. Stirring, scraping, repeating and the hand check in steps 3 to 6 cover this; Alberta supports the water-and-stir method."
+        },
+        {
+          "text": "Step 4, ru, 1 low: Russian allows embers to stay on the wood if they do not smoulder.",
+          "resolution": "Corrected. English and Smokey Bear require that all embers be removed."
+        },
+        {
+          "text": "Step 6, ru, 1 low: '\u0422\u044b\u043b\u044c\u043d\u0443\u044e \u0441\u0442\u043e\u0440\u043e\u043d\u0443 \u043b\u0430\u0434\u043e\u043d\u0438' is anatomically ambiguous.",
+          "resolution": "No change. It is the usual Russian expression for the back of the hand."
+        },
+        {
+          "text": "Step 7, both, 1 high: A fire out of control is not a trigger to call.",
+          "resolution": "Corrected. NPS names loss of control as a trigger; step 7 gets it."
+        },
+        {
+          "text": "Step 7, both, 1 high, 2 medium: Location, order of call and evacuation, and not going back to the fire.",
+          "resolution": "No change. The dispatcher asks for the location and the step says to get away and call at once."
+        },
+        {
+          "text": "Step 7, both, 1 high: Without signal the reader is not told whom to report to.",
+          "resolution": "Corrected. NPS: contact the nearest park ranger or campground host."
+        },
+        {
+          "text": "Step 7, en, 1 low: 'Embers fly out of the pit' is narrower than the scope and the Russian '\u0438\u0437 \u043a\u043e\u0441\u0442\u0440\u0430'.",
+          "resolution": "Corrected. Smokey Bear speaks of embers outside the fire. English is aligned with the Russian."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

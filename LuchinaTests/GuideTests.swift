@@ -231,7 +231,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
-    ("unexploded-device", ["phone": 100]),
+    ("unexploded-device", ["phone": 100, "clear": 300]),
     ("wildfire-near-home", ["mask": 95, "zone": 10]),
     ("wood-stove", ["clear": 1]),
 ] as [(String, [String: Double])])

@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the authorities tell you to leave, or the fire is close, leave immediately. Take your pets, emergency bag and documents only if this does not delay you. Use the card “Evacuation”.",
-        "ru": "Если власти велят уходить или огонь близко, уходите немедленно. Возьмите животных, тревожный чемоданчик и документы, только если это вас не задержит. Действуйте по карточке «Эвакуация»."
+        "en": "If the authorities tell you to leave, or the fire is close, leave immediately. If you can no longer leave safely, take shelter as in the next step. Take your pets, emergency bag and documents only if this does not delay you. Use the card “Evacuation”.",
+        "ru": "Если власти велят уходить или огонь близко, уходите немедленно. Если безопасно уйти уже нельзя, укройтесь, как сказано в следующем шаге. Возьмите животных, тревожный чемоданчик и документы, только если это вас не задержит. Действуйте по карточке «Эвакуация»."
       },
       "support": [
         {
@@ -89,13 +89,17 @@
         {
           "source": "readyfire",
           "passage": "You may have to evacuate quickly due to a wildfire."
+        },
+        {
+          "source": "nfccwf",
+          "passage": "This could be through choice, or because they do not have time to evacuate the area safely"
         }
       ]
     },
     {
       "text": {
-        "en": "If the fire has cut you off, go into a strong building. Close the windows and doors. Stay together in the middle of the building, away from windows. Call the emergency number, say exactly where you are and turn on the lights. When the fire has passed, or if the building burns, go out to a place without flames. If there is no building, go where nothing can burn.",
-        "ru": "Если огонь отрезал путь, зайдите в прочное здание. Закройте окна и двери. Соберитесь в середине здания, подальше от окон. Звоните в экстренную службу, точно скажите, где вы, включите свет. Когда огонь пройдёт или загорится дом, выйдите туда, где нет пламени. Если здания нет, идите туда, где нечему гореть."
+        "en": "If the fire has cut you off, go into a strong building. Close the windows and doors. Stay low and away from windows, in a room on the side away from the fire. If the fire is on all sides, stay in the middle of the building. Call the emergency number, say exactly where you are and turn on the lights.",
+        "ru": "Если огонь отрезал путь, зайдите в прочное здание. Закройте окна и двери. Держитесь у пола, подальше от окон, в комнате на противоположной от огня стороне. Если огонь со всех сторон, оставайтесь в середине здания. Звоните в экстренную службу, точно скажите, где вы, включите свет."
       },
       "support": [
         {
@@ -121,6 +125,70 @@
         {
           "source": "ucanr",
           "passage": "select an area that will not burn"
+        },
+        {
+          "source": "ucanr",
+          "passage": "Stay low to keep cool and avoid smoke inhalation"
+        },
+        {
+          "source": "ucanr",
+          "passage": "Move to the end of the house farthest from the fire front"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "should shelter in a room on the opposite side"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the fire has passed, or if the building catches fire, go out to burnt or bare ground without flames.",
+        "ru": "Когда огонь пройдёт или загорится здание, выйдите на выгоревшую или голую землю, где нет пламени."
+      },
+      "support": [
+        {
+          "source": "nfccwf",
+          "passage": "If the building they are sheltering in catches fire"
+        },
+        {
+          "source": "ucanr",
+          "passage": "head outside to an area with no flames for safety"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "go outside to ground that has already been burnt"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no building, shelter in a car. Park it off the road behind a solid structure, or away from trees and grass. Close the windows and air vents, turn off the engine, and turn on the headlights and hazard lights. Lie on the floor under a blanket until the fire has passed. Do not drive the car after that. Without a car, go where there is least to burn.",
+        "ru": "Если здания нет, укройтесь в машине. Поставьте её вне дороги за прочной постройкой или вдали от деревьев и травы. Закройте окна и вентиляцию, выключите двигатель, включите фары и аварийку. Лягте на пол под одеяло. Ждите, пока огонь пройдёт, потом на ней не ездите. Без машины идите туда, где меньше горючего."
+      },
+      "support": [
+        {
+          "source": "nfccwf",
+          "passage": "Vehicles should be parked off the road behind a solid structure"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "the engine should be turned off and hazard lights and headlights should be put on"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "Windows, doors and air vents should all be closed"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "People should cover themselves with blankets or coats and get low as possible in the car"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "People should not attempt to drive the vehicle"
+        },
+        {
+          "source": "ucanr",
+          "passage": "select an area that will not burn or an area with the least amount of combustible material"
         }
       ]
     },
@@ -155,7 +223,7 @@
     {
       "text": {
         "en": "Before the fire season, keep an area of at least {zone} metres around the house free of dry leaves, rubbish and other things that can burn. Find a water source outside with a hose that reaches each part of your land.",
-        "ru": "До пожароопасного сезона уберите сухие листья, мусор и всё, что может гореть, на {zone} метров вокруг дома или дальше. Подготовьте уличный кран или другой источник воды и шланг, который достаёт до любой части участка."
+        "ru": "До пожароопасного сезона расчистите не меньше {zone} метров вокруг дома и следите, чтобы там не было сухих листьев, мусора и всего, что может гореть. Подготовьте уличный кран или другой источник воды и шланг, который достаёт до любой части участка."
       },
       "support": [
         {
@@ -182,13 +250,17 @@
     },
     {
       "text": {
-        "en": "Return only when the authorities say that it is safe. Stay away from hot ash, burned trees, smouldering rubble and embers. The ground can be hot inside and can burn you or start a new fire.",
-        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Держитесь подальше от горячей золы, обгоревших деревьев, тлеющих обломков и углей. Под землёй может оставаться жар: можно обжечься, или огонь вспыхнет снова."
+        "en": "Return only when the authorities say that it is safe. Stay away from fallen wires, hot ash, burned trees, smouldering rubble and embers. The ground can be hot inside and can burn you or start a new fire.",
+        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Держитесь подальше от упавших проводов, горячей золы, обгоревших деревьев, тлеющих обломков и углей. Под землёй может оставаться жар: можно обжечься, или огонь может вспыхнуть снова."
       },
       "support": [
         {
           "source": "readyfire",
           "passage": "Returning Home After a Wildfire"
+        },
+        {
+          "source": "ucanr",
+          "passage": "Stay clear of electrical wires on the ground - consider them energized"
         }
       ]
     },

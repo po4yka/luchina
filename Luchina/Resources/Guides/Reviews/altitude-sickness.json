@@ -1,5 +1,63 @@
 {
-  "content": "5ae9a72cfda55b39",
-  "checks": [],
+  "content": "61b59188b7f5b38f",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5ae9a72cfda55b39",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: The scope names only people in the mountains.",
+          "resolution": "No change. High places where the reader can become ill are covered well enough by '\u0432\u044b\u0441\u043e\u043a\u043e \u0432 \u0433\u043e\u0440\u0430\u0445'; step 3 gives the height."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 4 low: Wording and order of the emergency signs differ slightly from the NHS page.",
+          "resolution": "No change. Each sign still leads to help, and the differences are on the cautious side or are style. The list reads as alternatives."
+        },
+        {
+          "text": "Step 1, ru, 1 medium: '\u0417\u0430\u0434\u044b\u0445\u0430\u0435\u0442\u0441\u044f' is stronger than 'short of breath'.",
+          "resolution": "Corrected. NHS says 'feel short of breath, even when resting'. A reader with milder breathlessness at rest must not dismiss the sign."
+        },
+        {
+          "text": "Step 2, both, 1 high: 'Do not wait for help or morning' is not in the source.",
+          "resolution": "No change. NHS says to go lower straight away if you can, and the first sentence of step 2 keeps the safety condition."
+        },
+        {
+          "text": "Step 2, ru, 1 medium: The Russian makes only the route a condition.",
+          "resolution": "Corrected. The English and NHS ('if you can') refer to whether the descent can be done safely at all."
+        },
+        {
+          "text": "Step 3, both, 2 low: 'Possible above about 2500' reads as a lower limit, and the Russian is awkward.",
+          "resolution": "Corrected. NHS says 'usually more than 2,500 metres'. Both languages now say 'usually happens above'."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 4 low: Sea level, onset wording and symptom wording differ in detail.",
+          "resolution": "No change. The meaning is the same for the reader, and the serious signs are in step 1."
+        },
+        {
+          "text": "Step 4, both, 1 high: 'Rest at the same altitude' can be read as an option for a person with emergency signs.",
+          "resolution": "Corrected. NHS gives rest for ordinary symptoms and immediate descent for the urgent ones. A condition is added."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Feeling better, medicines and recovery time are missing.",
+          "resolution": "No change. 'All signs are gone' is not weaker than the source, and the rest is detail or medicine advice."
+        },
+        {
+          "text": "Step 5, both, 1 low: The one-day wait could be applied to worsening.",
+          "resolution": "No change. '\u0415\u0441\u043b\u0438 \u0441\u0442\u0430\u043d\u043e\u0432\u0438\u0442\u0441\u044f \u0445\u0443\u0436\u0435 \u0438\u043b\u0438 \u0447\u0435\u0440\u0435\u0437 {wait} \u0434\u0435\u043d\u044c \u043d\u0435 \u0441\u0442\u0430\u043b\u043e \u043b\u0443\u0447\u0448\u0435' keeps the two triggers apart."
+        },
+        {
+          "text": "Step 6, both, 1 low: 'To prevent it' promises more than the source.",
+          "resolution": "Corrected. NHS speaks only of reducing the risk."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 3 low: More prevention advice is missing and two constructions could be clearer.",
+          "resolution": "No change. This is preparation detail. The card gives slow ascent, the sleeping height, rest days and no alcohol."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

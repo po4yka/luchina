@@ -1,5 +1,127 @@
 {
-  "content": "040b3d36283042c0",
-  "checks": [],
+  "content": "277857f91ae31908",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "040b3d36283042c0",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 2 low: Titles differ, storm types are not separated and 'typhoon' is missing.",
+          "resolution": "No change. The scope names storm, hurricane and very strong gusts, which covers the reader."
+        },
+        {
+          "text": "Card, both, 1 medium: Other instructions of officials are not named.",
+          "resolution": "No change. The scope gives the evacuation rule and step 7 says to follow official warnings."
+        },
+        {
+          "text": "Step 1, both, 1 high: The reader may wait for the wind although a warning is out.",
+          "resolution": "Corrected. NWS says to go inside immediately during a high wind or severe thunderstorm warning."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Lowest level, closet and storm shelters are not named.",
+          "resolution": "No change. A strong building with an inner room or basement gives the same action."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Glass doors are not named.",
+          "resolution": "Corrected. NWS says 'Stay away from windows, skylights, and glass doors'."
+        },
+        {
+          "text": "Step 1, both, 2 medium: The flood condition comes after the basement is offered.",
+          "resolution": "Corrected. The condition moves before the permission to use a basement; flooding sends people up (Ready.gov)."
+        },
+        {
+          "text": "Step 1, both, 1 medium: No indoor dust storm precautions.",
+          "resolution": "No change. They concern dust and smoke and not the wind hazard of this card."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: 'Or before the storm reaches you' is omitted.",
+          "resolution": "No change. 'Before the wind gets strong' leads to the same early move."
+        },
+        {
+          "text": "Step 3, ru, 1 medium: The Russian condition can be read as a reason to leave a shelter.",
+          "resolution": "Corrected. NWS puts this under 'If Caught Outside'; the Russian now says that the reader is outside."
+        },
+        {
+          "text": "Step 3, both, 1 low: Other shelter is not considered.",
+          "resolution": "No change. The last sentence tells the reader to find a place that protects from flying and falling objects."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: Driving to a building is unconditional and the Russian 'stop' word is unclear.",
+          "resolution": "Corrected. NWS says 'If possible, drive to a nearby sturdy building. Otherwise, move your car'."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Parked cars, high vehicles and one gust.",
+          "resolution": "No change. A parked reader cannot slow down, and the listed vehicles are the examples of the source."
+        },
+        {
+          "text": "Step 4, both, 2 high: The stop instruction is dangerous in a dust storm.",
+          "resolution": "Corrected. NWS says to pull off as far as possible, stop and turn off lights, and never to stop on the traveled road."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: The emergency number, the wording and the linked card.",
+          "resolution": "No change. The police are reached by an emergency call, the Russian meaning is clear and the card exists in the app."
+        },
+        {
+          "text": "Step 5, both, 1 medium: Only lines on the ground are named.",
+          "resolution": "Corrected. NWS, After a High Wind Event, says not to go near downed power lines."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 low: The reader goes up although he can still leave.",
+          "resolution": "Corrected. Ready.gov says to go to the highest level 'if you are trapped by flooding'."
+        },
+        {
+          "text": "Step 6, both, 1 medium: Swimming is not forbidden.",
+          "resolution": "Corrected. Ready.gov says 'Do not walk, swim or drive through flood waters'."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 3 low: Water depths, turning around, contamination and wording.",
+          "resolution": "No change. The prohibition and the reasons that change the action are present."
+        },
+        {
+          "text": "Step 7, both, 4 medium: Position of the preparation step and more preparation advice.",
+          "resolution": "No change. The step starts with a time condition; the rest is advance planning."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 low: Warnings are followed only before the storm, and the Russian says 'hurricane'.",
+          "resolution": "Corrected. NWS says to listen for updates while in shelter; the Russian now says 'storm'."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 3 low: Windows, drains, chargers, supplies, documents and storm surge.",
+          "resolution": "No change. These are preparation details; evacuation is in the scope."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: The calm and reversal are shown as true for any storm, and 'previous force' is weaker.",
+          "resolution": "Corrected. NWS describes the eye of a hurricane and hurricane force from the opposite direction."
+        },
+        {
+          "text": "Step 8, both, 1 medium: 'Go out only when officials say' is not in the passages.",
+          "resolution": "No change. It is a cautious rule, and the scope already gives priority to an order to leave."
+        },
+        {
+          "text": "Step 8, ru, 1 low: The Russian says 'hurricane' where the English says 'storm'.",
+          "resolution": "Corrected. The Russian now agrees with the English."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium, 1 low: Cleanup clothing, asthma and mould, children and wording.",
+          "resolution": "No change. These are details of cleanup after flooding."
+        },
+        {
+          "text": "Step 8, both, 1 medium: Switching off the main breaker is omitted.",
+          "resolution": "No change. Step 8 forbids contact with electricity; the breaker belongs to flood recovery."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: The electrical warning is awkward and the Russian names only appliances.",
+          "resolution": "Corrected. Ready.gov says 'if it is wet or if you are standing in water'."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 3 low: Open or read, generator scope, phone use and insurance.",
+          "resolution": "No change. Opening the card is the usual wording of the app; the rest is detail."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

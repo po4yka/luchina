@@ -1,5 +1,91 @@
 {
-  "content": "74c72291d707f43b",
-  "checks": [],
+  "content": "11185881fc7db5e1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "74c72291d707f43b",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: The exception for built-in appliances is wider than nidirect's.",
+          "resolution": "No change. The scope requires correct installation and maintenance and an alarm; a built-in barbecue in a tent is not a realistic reading."
+        },
+        {
+          "text": "Card, both, 1 medium: The scope does not name faulty appliances and generators.",
+          "resolution": "No change. Generators are now named in step 1 and step 4 covers appliances that burn fuel."
+        },
+        {
+          "text": "Step 1, both, 1 high: Nothing to do when the alarm sounds and nobody feels ill.",
+          "resolution": "Corrected. Health Canada says to leave at once when the alarm sounds; step 8 tells the reader to have an alarm."
+        },
+        {
+          "text": "Step 1, both, 2 high, 1 low: The trigger excludes generators, Russian '\u043d\u0435\u0434\u0430\u0432\u043d\u043e' limits previous use and the Russian sentence is awkward.",
+          "resolution": "Corrected. nidirect names petrol-powered generators; Cheshire says fumes stay for hours. The Russian clause is rewritten with '\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u0438\u043b\u0438 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043b\u0438\u0441\u044c'."
+        },
+        {
+          "text": "Step 1, both, 1 high: The ban on going back seems limited to turning off the appliance.",
+          "resolution": "Corrected. NHS and Health Canada say not to return for any reason until advice or repair."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium: Not searching for the source, stopping the appliance first and opening doors are omitted.",
+          "resolution": "No change. Leaving at once and not going back cover the first; nidirect and Health Canada differ on delay, and fast exit is kept."
+        },
+        {
+          "text": "Step 2, both, 2 high, 2 medium: Call criteria, emergency signs, not driving and gas advice line.",
+          "resolution": "No change. Step 2 calls the emergency number for every ill person, and the card 'Carbon monoxide' says not to drive yourself."
+        },
+        {
+          "text": "Step 2, both, 3 low: Unverifiable card references and slightly awkward wording.",
+          "resolution": "No change. The referenced cards exist in the app and both sentences are clear."
+        },
+        {
+          "text": "Step 3, both, 1 high: The signs omit breathlessness, confusion, weakness, chest pain and loss of consciousness, which need emergency help.",
+          "resolution": "Corrected. NHS lists them under 'Call 999'; step 3 gets a sentence with an emergency call."
+        },
+        {
+          "text": "Step 3, both, 4 medium, 3 low: Further minor signs, worsening indoors, hospital checks and wording.",
+          "resolution": "No change. The step gives the signs, says the gas cannot be sensed and tells the reader to get medical advice; the wording is clear."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: The ban lists four appliances and speaks only of taking them inside.",
+          "resolution": "Corrected. Cheshire says fuel-burning equipment should never be used inside a tent, camper or other enclosed shelter."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Sources differ about exceptions for indoor heaters and lamps.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Manufacturer instructions and checks of gas equipment and hoses are omitted.",
+          "resolution": "No change. This is advice for preparation."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium: Fumes from other devices, smouldering and disposal of barbecues.",
+          "resolution": "No change. Step 4 now bans every fuel-burning appliance inside, step 5 covers the cooling barbecue, and disposal is fire safety."
+        },
+        {
+          "text": "Step 6, both, 4 medium, 2 low: Base under the barbecue, benches, flammables, ventilation, spacing and Russian '\u0433\u043e\u0440\u0438\u0442'.",
+          "resolution": "No change. These are fire safety details or already clear."
+        },
+        {
+          "text": "Step 6, both, 1 high: Exhaust is kept out of the tent only.",
+          "resolution": "Corrected. Cheshire says exhaust must not go into any enclosed shelter."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Only candles are banned, and Russian bans only lighting them.",
+          "resolution": "Corrected. Cheshire bans any apparatus with a burning flame in or near a tent."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 2 low: Cylinder storage, outdoor change, oil appliances and escape plan.",
+          "resolution": "No change. These are preparation details; outdoor change is the stricter rule."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: Alarm testing, manual, smoke alarm difference and loudness.",
+          "resolution": "No change. These are preparation details."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

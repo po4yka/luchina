@@ -1,5 +1,75 @@
 {
-  "content": "c5a15e005f9608ca",
-  "checks": [],
+  "content": "2ea66876030733d9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c5a15e005f9608ca",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: The scope does not say how to recognise mercury and its first Russian sentence is elliptical.",
+          "resolution": "No change. The title names a mercury thermometer and assuming mercury is the safe reading; the sentence is understood."
+        },
+        {
+          "text": "Card, both, 1 high: For a larger spill the card gives no protective action.",
+          "resolution": "Corrected. CDC says to get everyone out, open outside windows and doors, close inner doors, leave and then call."
+        },
+        {
+          "text": "Card, both, 2 medium: The contact and the two-tablespoon threshold differ from CDC.",
+          "resolution": "No change. Any spill above one thermometer is already sent to a service; the reporting duty is US only, and EPA also names the fire department."
+        },
+        {
+          "text": "Step 1, both, 1 low: Step 1 does not say 'all' windows or 'immediately'.",
+          "resolution": "No change. The step already orders opening windows and outside doors as the first action."
+        },
+        {
+          "text": "Step 1, both, 3 high: Step 1 omits how to stop fans, air conditioning and heating from spreading vapour.",
+          "resolution": "Corrected. CDC step 1 says to turn down heaters, not use central air conditioning and turn off fans that do not blow outside; EPA does not contradict this."
+        },
+        {
+          "text": "Step 2, both, 2 high: The card does not say what to do if mercury is on skin, shoes or clothes.",
+          "resolution": "Corrected. CDC step 6 says to stay still, have someone bring a bag and wet paper towels, wipe, and bag the contaminated things."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 2 low: Step 2 omits explanations and finer points on washing and disposal.",
+          "resolution": "No change. Absorbing things are discarded in step 6; the rest is explanation or detail."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 2 low: Step 3 omits the supply list, other glove types, zipper bags and labels.",
+          "resolution": "No change. The items are named where they are used; the differences do not change the result (EPA, CDC)."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 3 low: Step 4 omits details on surfaces, pressure, light angle and a second search.",
+          "resolution": "No change. Step 4 already says to push slowly and search the whole room; step 6 covers absorbing surfaces."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 6 low: Step 5 simplifies bagging and collection methods.",
+          "resolution": "No change. All bags and tools go into the outer bag in step 7, which now is closed; the other items are technique details."
+        },
+        {
+          "text": "Step 6, both, 1 medium: CDC and EPA do not agree on disposal with household rubbish.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 medium, 3 low: Wording on furniture, bag thickness, labels and authority is general.",
+          "resolution": "No change. These are details; the sources even give different thickness units."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 low: The outer bag is never closed, and '\u041f\u043e\u0434\u043f\u0438\u0448\u0438\u0442\u0435 \u0435\u0433\u043e' is ambiguous.",
+          "resolution": "Corrected. CDC step 7 says to close and seal the trash bag; the new sentence names the bag."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium, 1 low: Step 8 omits details on ventilation, screening and poison control.",
+          "resolution": "No change. Windows and outside doors are opened in step 1 and medical help is already in step 8."
+        },
+        {
+          "text": "Step 8, both, 1 high: The card omits the advice for homes with young children or pregnant women.",
+          "resolution": "Corrected. CDC step 8 tells such homes to ask a health or environmental agency for advice."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

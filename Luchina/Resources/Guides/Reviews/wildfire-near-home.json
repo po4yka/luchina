@@ -1,5 +1,91 @@
 {
-  "content": "4f665d985d7d43dd",
-  "checks": [],
+  "content": "def1daaaa8cdee9a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4f665d985d7d43dd",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 2 low: Title word, smoke redirect and speed of spread.",
+          "resolution": "No change. The Russian scope names field and steppe fires, and step 1 gives the evacuation order rule first."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: 'Leave immediately' when the fire is close has no condition that leaving is still safe.",
+          "resolution": "Corrected. NFCC: people may shelter because they do not have time to evacuate safely. Step 1 now sends them to the shelter step."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: Early evacuation, items to take and pets.",
+          "resolution": "No change. The two triggers and 'only if this does not delay you' give the action."
+        },
+        {
+          "text": "Step 2, both, 3 high, 9 medium, 1 low: More shelter preparation and actions before and after the fire front.",
+          "resolution": "No change. Step 2 is at the word limit; these are preparation or detail, and the call instruction is present."
+        },
+        {
+          "text": "Step 2, both, 2 high: The middle of the building is wrong when fire comes from one side, and staying low is missing.",
+          "resolution": "Corrected. NFCC: a room on the side away from the fire, and the centre only if the fire takes in the whole building. UC ANR: stay low. The step now has both cases."
+        },
+        {
+          "text": "Step 2, both, 2 medium: 'The building burns' and the Russian word for house differ from 'building catches fire'.",
+          "resolution": "Corrected. NFCC: if the building catches fire, leave. Both texts now name the building catching fire."
+        },
+        {
+          "text": "Step 2, both, 1 high: The exit destination does not prefer burnt or bare ground.",
+          "resolution": "Corrected. NFCC: go to ground already burnt or with little vegetation."
+        },
+        {
+          "text": "Step 2, both, 3 high: No vehicle option without a building, and no fallback if no place is free of fuel.",
+          "resolution": "Corrected. A new step gives shelter in a car from the NFCC passage. UC ANR leaves the engine on, NFCC turns it off: the card follows NFCC and the owner has the question. Without a car, the reader goes where there is least to burn."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium: Hot vehicle parts, covering skin and lying in a ditch.",
+          "resolution": "No change. No room within the limit; the vehicle and least-fuel actions are the main ones."
+        },
+        {
+          "text": "Step 3, both, 4 medium: More smoke protection measures.",
+          "resolution": "No change. Content of the wildfire smoke card."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 2 low: Order and detail of messages, shelters and phone charging.",
+          "resolution": "No change. Step 1 already makes orders the first trigger; the rest is detail."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 5 low: Zone distances and more FireSmart preparation measures.",
+          "resolution": "No change. Advice for preparation; the card value comes from FireSmart."
+        },
+        {
+          "text": "Step 5, ru, 1 medium, 1 low: The Russian text can be read as moving items 10 metres, and as a single clean-up.",
+          "resolution": "Corrected. Ready.gov and FireSmart describe a zone that is kept free. Only the Russian text changes."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 4 low: Contents of the bag, a mask in advance, plans for work and school, documents and routes are missing.",
+          "resolution": "No change. This is preparation. The cards about the emergency bag and evacuation have it."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The warning about products that burn in the bag is missing.",
+          "resolution": "No change. A detail of the bag that does not change the action in this card."
+        },
+        {
+          "text": "Step 7, both, 1 high: The warning about electrical wires on the ground is missing.",
+          "resolution": "Corrected. FireSmart: stay clear of electrical wires on the ground. The step now says so."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Weakened brush and rocks and the description of heat pockets are missing.",
+          "resolution": "No change. The step already keeps the reader away from burnt trees and hot ground."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The Russian text says that the fire will start again, not that it can.",
+          "resolution": "Corrected. The Russian text now says that it can start again."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Sturdy shoes, lung diseases, photographs for the insurance and messages in place of calls are missing.",
+          "resolution": "No change. The step has thick soles. The card about wildfire smoke has the people at risk. The rest does not change the safety of the reader."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

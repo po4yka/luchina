@@ -1,5 +1,55 @@
 {
-  "content": "302ed67e2b288621",
-  "checks": [],
+  "content": "b8076168bf500eb5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "302ed67e2b288621",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope names only public places, and the Russian opening is stiff.",
+          "resolution": "No change. The card is for attacks away from home, and the Russian scope has the same form as other guide scopes; no wrong action results."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: Calm, safest route, place of safety and order of details in the run step.",
+          "resolution": "No change. 'If there is a safe way out' already sets the safety condition; the rest is detail (RUN HIDE TELL)."
+        },
+        {
+          "text": "Step 2, both, 3 high, 2 medium: Conditions for hiding, cover that is not safety, and wall wording.",
+          "resolution": "No change. Step 1 sets the safety condition for running; 'thick' and 'ordinary brick' match 'substantial brickwork' in Stay Safe, and the card already says which materials may not stop bullets."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian word means reinforced concrete, which is narrower than 'reinforced'.",
+          "resolution": "Corrected. Both passages say reinforced walls, not reinforced concrete. Only the Russian word changes."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: Where possible, furniture, other entrances and the order of silencing the phone.",
+          "resolution": "No change. These are details; the current order follows the 2026 guidance."
+        },
+        {
+          "text": "Step 3, both, 1 medium: No instruction to stay away from windows.",
+          "resolution": "Corrected. Stay Safe, Use your judgement: stay out of sight and away from windows."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: The police are not named and the silent call condition is narrow.",
+          "resolution": "No change. The emergency number reaches the police, and 'cannot speak' covers a caller who must stay silent."
+        },
+        {
+          "text": "Step 5, both, 6 medium, 3 low: Detail and wording of the report to the police.",
+          "resolution": "No change. The operator asks for these details; the card holds the main items of 'Information to give the police'."
+        },
+        {
+          "text": "Step 7, both, 3 medium: More detail on what armed police may do.",
+          "resolution": "No change. 'Follow their instructions' and keeping hands visible already give the action."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium, 3 low: Bleeding action and first aid details are left to another card.",
+          "resolution": "No change. The severe bleeding card starts with the pressure instruction and is one tap away."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,79 @@
 {
-  "content": "61d997be6e6dbf92",
-  "checks": [],
+  "content": "9a3433596011827b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "61d997be6e6dbf92",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 medium: The last-seen point is mentioned only after the call.",
+          "resolution": "No change. Step 3 gives it, and a reader who saw the burial does not lose it in one step. Companion Rescue puts the threat check first, as step 1 does."
+        },
+        {
+          "text": "Step 1, ru, 1 low: '\u0417\u0430\u0434\u044b\u0445\u0430\u044e\u0442\u0441\u044f' may read as breathing difficulty.",
+          "resolution": "No change. With '\u043c\u0435\u043d\u044c\u0448\u0435 \u0447\u0435\u043c \u0437\u0430 {time} \u043c\u0438\u043d\u0443\u0442' it reads as death from lack of air, and the urgency to act is the same."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: Call-first order, division of duties and the no-signal fallback are partly not in the passages; 'no signal' is ambiguous in English.",
+          "resolution": "No change. Ready.gov says to call and then search, and Companion Rescue says to consider group size. The division and the fallback are consistent with both, and after 'SOS signal' the word 'signal' reads as communications."
+        },
+        {
+          "text": "Step 3, both, 2 high, 2 medium, 2 low: Search details are missing: start point and direction, search patterns, interference, rotating the transceiver, speed.",
+          "resolution": "No change. These are technique details for trained searchers (Signal search). The card already says to search down the slope from the last-seen point."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: Only searchers are told to switch to search, and the Russian sentence is awkward.",
+          "resolution": "Corrected. Signal search requires all members of the group to switch, so a caller who still transmits cannot mislead the searchers. The sentence now names everyone in the group."
+        },
+        {
+          "text": "Step 3, both, 1 high: The card goes from switching the transceiver straight to the probe.",
+          "resolution": "Corrected. Companion Rescue puts a transceiver search before probing. One short sentence is added."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The card does not say that the buried person's transceiver must transmit.",
+          "resolution": "No change. Step 8 requires it before the trip, and step 3 already gives the probe as the other way to search."
+        },
+        {
+          "text": "Step 4, both, 2 high, 2 medium, 2 low: Shoveling details are missing: distance by depth, platform, airway reason, chopping, when to change direction, conveyor method.",
+          "resolution": "No change. 'A little below, not from above' gives the safe action. The rest is technique from Strategic Shoveling."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Airway, cardiac-arrest trigger, training condition and the wording 'open the card' differ from the source.",
+          "resolution": "No change. Step 5 sends the reader to the CPR cards, which hold the airway and breathing procedure for untrained readers."
+        },
+        {
+          "text": "Step 5, both, 1 high: Control of severe bleeding is missing.",
+          "resolution": "Corrected. Patient care lists it among the basic treatments of life-threatening injuries. A pointer to the severe bleeding card is added."
+        },
+        {
+          "text": "Step 5, both, 1 high: Trauma and shock are not mentioned.",
+          "resolution": "No change. Ready.gov limits these treatments to trained people, and the passages give no action for an untrained reader beyond bleeding, breathing and warmth."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 2 low: Warming details, hypothermia signs and awkward English in step 6.",
+          "resolution": "No change. Step 6 sends the reader to the Hypothermia card. The English is understandable and matches the Russian in meaning."
+        },
+        {
+          "text": "Step 7, both, 9 medium, 6 low: Trip planning and terrain details are missing or shortened.",
+          "resolution": "No change. These are advice for preparation or finer warning signs (NPS, Ready.gov). The main signs and the slope limit are on the card."
+        },
+        {
+          "text": "Step 7, both, 1 high: No warning that a slide can start without any of the listed signs.",
+          "resolution": "Corrected. NPS says persistent weak layers can release weeks after a storm or with no other red flags. Without this a reader can take 'no signs' as safe."
+        },
+        {
+          "text": "Step 8, ru, 1 high: The Russian does not say that the transceiver is worn on the body.",
+          "resolution": "Corrected. The English says wear and carry, and NPS says the device is worn on the body. The Russian is aligned."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 1 low: Beacon check, airbag, tool types, courses and first aid training are missing.",
+          "resolution": "No change. This is preparation advice. The card already requires a transmitting transceiver and the skill to use the equipment."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

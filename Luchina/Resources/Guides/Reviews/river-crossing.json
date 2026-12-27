@@ -1,5 +1,71 @@
 {
-  "content": "f4f74536b96303c2",
-  "checks": [],
+  "content": "374f7375814ce7c3",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f4f74536b96303c2",
+      "findings": [
+        {
+          "text": "Card, both, 2 high, 5 medium: The scope omits training routes, weather checks and trip planning.",
+          "resolution": "No change. This is preparation advice. The scope already limits the card to people who can cross, and step 1 rejects floods and danger signs."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 3 low: Danger-sign wording and the group discussion are shortened.",
+          "resolution": "No change. The signs match DOC and MSC, and 'if you are not sure, do not cross' covers doubt."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Waiting, shelter and contact details are shortened.",
+          "resolution": "No change. Step 1 applies again after waiting, and the rest is detail."
+        },
+        {
+          "text": "Step 3, both, 4 medium, 5 low: More details on choosing the crossing place are missing.",
+          "resolution": "No change. The main hazards, depth, pace and exit are on the card. The rest is detail for trained people."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The stick test is circular: the reader can speed up to keep level with the stick.",
+          "resolution": "Corrected. MSC says the current must be no faster than walking pace. The text now says to walk at normal pace and not to cross if the stick gets ahead, at the fastest place."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Nothing tells the reader to seal the things in the pack, although step 8 relies on the pack floating.",
+          "resolution": "Corrected. MSC says a sealed pack liner makes the pack help you float. One sentence is added; the belt is already in step 4."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 3 low: Dry bags for spares, duplicates and wording about clothes and devices.",
+          "resolution": "No change. These are preparation details, and 'loose' is close enough to 'baggy'."
+        },
+        {
+          "text": "Step 5, both, 5 high, 4 medium: Formation, leader, signal and child preparation details are missing.",
+          "resolution": "No change. The card is for people who have learned to cross. It gives the formation, the strongest person upstream, land practice and a return signal."
+        },
+        {
+          "text": "Step 5, both, 2 high: With children the card gives no number of adults.",
+          "resolution": "Corrected. MSC gives three adults per two children. 'Children go between adults' alone allows two adults with several children."
+        },
+        {
+          "text": "Step 6, both, 1 high, 4 medium, 1 low: Pole angle, stepping and trekking pole details are missing.",
+          "resolution": "No change. These are technique details. The card gives upstream placement, firm footing and the fallback."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium: Looking ahead and the solo retreat grip are missing.",
+          "resolution": "No change. These are technique details."
+        },
+        {
+          "text": "Step 7, both, 2 high: 'Go back' can make a group turn round in a current that is too strong.",
+          "resolution": "Corrected. MSC says that the group must then back out of the water. One sentence is added."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium, 1 low: Loss-of-footing wording omits calm, facing downstream and the exit point.",
+          "resolution": "No change. The card gives feet downstream and moving to the bank; the exit was checked in step 3."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 2 low: Shelter, food, warm drink and wording after the crossing.",
+          "resolution": "No change. Step 9 gives the action that matters: warm up and get dry."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

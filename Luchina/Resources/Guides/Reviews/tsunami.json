@@ -1,5 +1,139 @@
 {
-  "content": "4fc9f736a78ab115",
-  "checks": [],
+  "content": "f6f0e040a51fddb5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4fc9f736a78ab115",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium: The scope does not name people already in the water or at sea, or a designated hazard zone.",
+          "resolution": "No change. The scope covers the coast, and steps 5 and 6 are clear by their own first words; NWS also names 'a low-lying coastal area'."
+        },
+        {
+          "text": "Step 1, both, 1 high: People outside the hazard zone should stay where they are (NWS, Ready.gov).",
+          "resolution": "No change. The offline reader usually does not know the zone, and going higher and farther does not put a person in danger. A stay-put exception could keep a person in the zone."
+        },
+        {
+          "text": "Step 1, both, 1 medium: The card does not say not to wait for evacuation orders.",
+          "resolution": "No change. Step 1 says to go at once after even one sign and not to wait for a warning."
+        },
+        {
+          "text": "Step 1, both, 1 high: The order to go comes before the earthquake protection.",
+          "resolution": "No change. Step 1 says 'go when the shaking stops' next to the earthquake sign, and step 2 follows at once."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: The signs omit unusual ocean behaviour, a wall of water and the exposed sea floor.",
+          "resolution": "No change. 'Water suddenly rises or goes away' covers both signs in plain words (NWS, During a Tsunami)."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Advisory and watch are not separated from a warning.",
+          "resolution": "No change. Step 1 names only a warning and natural signs; NWS advisory and watch actions are not a card action that saves life here."
+        },
+        {
+          "text": "Step 1, both, 1 high: The card omits 'stay out of the water and away from beaches and waterways'.",
+          "resolution": "No change. Going as high and far from the sea as possible includes this; step 4 covers rivers and canals."
+        },
+        {
+          "text": "Step 1, both, 1 medium: The card does not name a safe place outside the zone or a prepared plan.",
+          "resolution": "No change. This is preparation advice; the direction to go is already in steps 1 and 3."
+        },
+        {
+          "text": "Step 1, both, 1 medium: 'High and far' may read as two required conditions.",
+          "resolution": "No change. Ready.gov, Survive DURING, prints 'as high and as far inland as possible', and the card adds 'as you can'."
+        },
+        {
+          "text": "Step 1, both, 1 low: No numbers for a safe height or distance (100 feet, one mile).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 medium: 'Go when the shaking stops' has no condition for natural signs and no 'as soon as you can move safely'.",
+          "resolution": "No change. The card is for a coast or a low place, where NWS says to move after a strong quake and, on a beach, after any quake; an added safety qualifier can delay the start."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: Earthquake protection details are shortened.",
+          "resolution": "No change. The action to drop, cover, hold on and repeat is present; the details belong to the earthquake card."
+        },
+        {
+          "text": "Step 2, both, 2 high: The beach rule is late, omits people near the water and does not say to go high or inland.",
+          "resolution": "Corrected. The NWS beach note covers 'on the beach or near the water' and says to move to high ground or inland; the sentence moves from step 3 to step 2 with both points."
+        },
+        {
+          "text": "Step 3, both, 2 high: The card does not tell the reader to follow local officials.",
+          "resolution": "Corrected. NWS and Ready.gov both say to follow officials; the sentence goes to step 3 next to the evacuation signs, so step 1 keeps 'do not wait'."
+        },
+        {
+          "text": "Step 3, both, 2 low: The picture of the route sign and closed roads are omitted.",
+          "resolution": "No change. These are explanations that do not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: The tall building is stated as sure protection.",
+          "resolution": "Corrected. NWS, Plan for Evacuation, says some such buildings 'may be able to provide protection'; both languages now say 'may'."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: The building exception follows the river sentence and drops reinforced concrete.",
+          "resolution": "Corrected. The exception moves next to the building warning and repeats the material from NWS, Plan for Evacuation."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Only rivers that go to the sea are named.",
+          "resolution": "Corrected. NWS says to stay away from 'beaches and waterways' without this limit."
+        },
+        {
+          "text": "Step 4, en, 1 low: The English text does not say that objects fall from the structures.",
+          "resolution": "Corrected. NWS says heavy objects may fall from them; the English now agrees with the Russian."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A swimmer may think that step 5 is not for him.",
+          "resolution": "No change. 'If the water has caught you' includes a person who is in the water."
+        },
+        {
+          "text": "Step 6, both, 1 high: A boat must face the waves while it goes out.",
+          "resolution": "Corrected. Ready.gov says 'face the direction of the waves and head out to sea'."
+        },
+        {
+          "text": "Step 6, both, 2 high, 1 medium, 1 low: Safe depth, harbours under warning, speed and a long wait at sea are omitted.",
+          "resolution": "No change. The depth varies and no number is given, step 7 already forbids a return before officials say so, and the rest is detail or preparation."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: Currents, the start of the dangerous period and the hazard zone are not named.",
+          "resolution": "No change. Step 7 keeps the reader away until officials say it is safe, also after the warning ends."
+        },
+        {
+          "text": "Step 8, both, 1 high: The card does not say to keep listening for official information.",
+          "resolution": "No change. Step 7 makes the return depend on what officials say, and step 3 now says to follow their instructions."
+        },
+        {
+          "text": "Step 8, en, 1 medium: The English 'use the phone only for emergencies' conflicts with text messages.",
+          "resolution": "Corrected. Ready.gov says 'Save phone calls for emergencies'; the Russian already says this."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Friends and deep water are not named.",
+          "resolution": "No change. The actions are already there: send messages and do not walk through flood water."
+        },
+        {
+          "text": "Step 8, both, 1 high: No warning not to touch electrical equipment when it is wet or when the reader stands in water.",
+          "resolution": "Corrected. Ready.gov, Be Safe AFTER, gives this warning and step 8 has room."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Damaged roads, bridges and utility lines are not repeated.",
+          "resolution": "No change. Step 4 covers bridges and fallen power lines, and step 8 has no room after the electric warning."
+        },
+        {
+          "text": "Step 8, both, 1 medium: The building ban has no 'until a professional says it is safe'.",
+          "resolution": "No change. The card ban is stricter than the source, so it is on the safe side."
+        },
+        {
+          "text": "Step 8, ru, 1 low: The Russian phrase may suggest standing water only.",
+          "resolution": "No change. It is natural Russian for a building with water around it."
+        },
+        {
+          "text": "Step 8, both, 1 high: No instruction to call for a medical emergency.",
+          "resolution": "No change. A general emergency call is not specific to a tsunami."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

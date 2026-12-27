@@ -43,37 +43,53 @@
   "steps": [
     {
       "text": {
-        "en": "Move away from the snake. Do not try to catch it or kill it.",
-        "ru": "Отойдите от змеи. Не пытайтесь поймать или убить её."
+        "en": "Move away from the snake and get the bitten person away from it. Do not try to catch it or kill it.",
+        "ru": "Отойдите от змеи и помогите отойти укушенному. Не пытайтесь поймать или убить её."
       },
       "support": [
         {
           "source": "nhssnake",
           "passage": "do not go near the snake"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "Get the person away from the snake"
         }
       ]
     },
     {
       "text": {
-        "en": "If you think that a snake bit you or somebody else, call the emergency number or go to a hospital emergency department immediately, even if there are no signs. The bitten person must not drive: somebody else can drive, or call an ambulance. Take the person's medicines with you.",
-        "ru": "Если вы думаете, что змея укусила вас или другого человека, немедленно звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, даже если признаков нет. Укушенному нельзя садиться за руль: пусть его отвезут, или вызовите скорую. Возьмите с собой его лекарства."
+        "en": "If you think that a snake bit you or somebody else, call the emergency number at once, even if there are no signs, and do what the emergency service says. Wait for the ambulance. Only if no ambulance can come, somebody else must drive to a hospital emergency department. The bitten person must not drive and must move as little as possible.",
+        "ru": "Если вы думаете, что змея укусила вас или другого человека, сразу звоните в экстренную службу, даже если признаков нет, и делайте, как там скажут. Дождитесь скорой. Только если она не может приехать, пусть в больницу отвезёт кто-то другой: укушенному нельзя вести машину и нужно меньше двигаться."
       },
       "support": [
         {
           "source": "nhssnake",
           "passage": "Immediate action required: Call 999 or go to A&E immediately if:"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "All snake bites are a medical emergency — call triple zero (000) and ask for an ambulance"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay calm. Keep the bitten part of the body as still as you can. If you can, lie on your side in the recovery position.",
-        "ru": "Сохраняйте спокойствие. Как можно меньше двигайте укушенной частью тела. Если можете, лягте на бок в устойчивое положение."
+        "en": "The bitten person must stay calm and move as little as possible, above all the bitten part of the body. If able, the person lies on one side in the recovery position. Stay with the person until the ambulance arrives.",
+        "ru": "Укушенному нужно успокоиться и как можно меньше двигаться, особенно укушенной частью тела. Если может, пусть ляжет на бок в устойчивое положение. Оставайтесь с ним, пока не приедет скорая."
       },
       "support": [
         {
           "source": "nhssnake",
           "passage": "What to do while you're waiting for help"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "Keep the person who has been bitten still and help them to stay calm"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "Stay with the person until the ambulance arrives"
         }
       ]
     },
@@ -91,8 +107,8 @@
     },
     {
       "text": {
-        "en": "Do not cut the bite and do not suck the venom out. Do not use a tourniquet and do not tie anything tightly around the bitten part. Use a tight bandage only where the local first aid rules for snake bites say so, for example in Australia.",
-        "ru": "Не разрезайте место укуса и не отсасывайте яд. Не накладывайте жгут и ничем туго не перетягивайте укушенную часть тела. Тугая повязка нужна, только если так велят местные правила помощи при укусах змей, например в Австралии."
+        "en": "Do not cut the bite and do not suck the venom out. Do not use a tourniquet and do not tie anything tightly around the bitten part. Put on a bandage only if the emergency service tells you to.",
+        "ru": "Не разрезайте место укуса и не отсасывайте яд. Не накладывайте жгут и ничем туго не перетягивайте укушенную часть тела. Повязку накладывайте, только если так велит экстренная служба."
       },
       "support": [
         {
@@ -115,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Do not take aspirin or ibuprofen: they can make bleeding worse. If the person does not respond, check the breathing. If it is not normal, use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
-        "ru": "Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если человек не отвечает, проверьте дыхание. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
+        "en": "Do not take aspirin or ibuprofen: they can make bleeding worse. If breathing is difficult or the tongue or throat swells, use the card “Severe allergic reaction”. If the person does not respond, check the breathing. If it is not normal, use the card “CPR for an adult” or “CPR for a child or an infant”. If it is normal, use the card “Unconscious but breathing”.",
+        "ru": "Не принимайте ни аспирин, ни ибупрофен: они могут усилить кровотечение. Если трудно дышать или отекли язык или горло, откройте карточку «Тяжёлая аллергическая реакция». Если человек не реагирует, проверьте дыхание. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -126,6 +142,10 @@
         {
           "source": "hdsnake",
           "passage": "not breathing normally"
+        },
+        {
+          "source": "hdsnake",
+          "passage": "difficult or noisy breathing"
         }
       ]
     },

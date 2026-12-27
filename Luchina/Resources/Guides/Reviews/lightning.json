@@ -1,5 +1,87 @@
 {
-  "content": "fbf9117ea63c72d0",
-  "checks": [],
+  "content": "14a16a8b5275dc1b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "fbf9117ea63c72d0",
+      "findings": [
+        {
+          "text": "Card, both, 3 low: Pets, planning and the Russian scope wording.",
+          "resolution": "No change. These do not change an action during a storm."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Thunder is the only trigger for shelter.",
+          "resolution": "Corrected. The NWS coach example sends people to shelter when bright flashes are seen."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 5 low: Strikes outside rain, other vehicles, windows, sheds, canopies and dugouts.",
+          "resolution": "No change. The step already defines what is safe and says that no place outdoors is safe."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: The emergency call and the breathing condition are not in the passages, and no check is described.",
+          "resolution": "No change. They send the reader to the CPR cards, which give the assessment; removing them would harm the reader."
+        },
+        {
+          "text": "Step 2, both, 1 high: Moving and CPR have no clear priority.",
+          "resolution": "No change. The passage says to move 'as soon as it is possible' and not to fear CPR; it gives no other order and the card keeps both."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian says that there is no electricity in the body.",
+          "resolution": "Corrected. The source says that the body 'does not store electricity'."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian says 'open the card', the English 'use'.",
+          "resolution": "No change. This is the usual wording of the app."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 3 low: Safe building qualifier, crouching, leave or avoid, lying and camp sites.",
+          "resolution": "No change. Step 1 defines safe shelter, step 3 says to keep moving and not to lie down, and it has no room."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Cave entrances and small overhangs look like shelter and are dangerous.",
+          "resolution": "Corrected. NWS, Cavers, warns about both; the sentence goes to step 4, which has room."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The reader may lose time taking off metal.",
+          "resolution": "No change. The step has the actions that lower the risk. Metal that a person wears changes nothing in them. Source: US National Weather Service."
+        },
+        {
+          "text": "Step 4, both, 2 low: Conduction and the reason to spread out are not explained.",
+          "resolution": "No change. These are explanations."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Return to land does not say to reach safety, and the Russian can mean only to approach the shore.",
+          "resolution": "Corrected. NWS says to get back to 'land and safety'."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Anchoring and getting low apply only without a cabin, the metal warning is weak and the Russian verb is narrow.",
+          "resolution": "Corrected. NWS gives anchor and low position to all who cannot get back, and says to stay away from metal surfaces in the cabin."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Large boats and forecasts.",
+          "resolution": "No change. The card does not promise full safety in a cabin, and forecasts are preparation."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The radio warning is missing.",
+          "resolution": "Corrected. NWS says 'Stay off the radio unless it is an emergency'."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A cabin that cannot be entered has no instruction; the source for this case speaks of diving.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, 1 medium: Porches and open garages may seem to be indoors.",
+          "resolution": "Corrected. NWS says 'Stay off balconies, porches and out of open garages or car ports'."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 6 low: Plumbing, water wording, doors, 'home', cordless phones, remotes and unplugging.",
+          "resolution": "No change. The prohibitions cover the dangers, and the permissions and finer limits are details."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,87 @@
 {
-  "content": "65142dc6f2292c39",
-  "checks": [],
+  "content": "0d4cdf8be6639b44",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "65142dc6f2292c39",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: No warning that first aid is temporary and does not replace training.",
+          "resolution": "No change. Explanation only; it changes no action on the card (Highway Code introduction)."
+        },
+        {
+          "text": "Step 1, both, 4 low: Condition, order and wording of hazard lights and approach in step 1.",
+          "resolution": "No change. The order gives no unsafe result, a reader without a vehicle has no hazard lights to use, and the Russian text is understood (Highway Code section 1)."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Gloves come only in step 5.",
+          "resolution": "No change. Gloves are in the step where blood is touched."
+        },
+        {
+          "text": "Step 1, both, 1 high: No instruction to put out flames on a person.",
+          "resolution": "Corrected. Highway Code, Burns: put out any flames, taking care for your own safety. It is added to step 1 because step 7 is too late."
+        },
+        {
+          "text": "Step 2, both, 3 medium: Bystanders, speaker phone and call handler help are not mentioned.",
+          "resolution": "No change. Step 2 lets another person call, and the CPR and recovery position cards give the speaker and breathing details."
+        },
+        {
+          "text": "Step 2, both, 1 high: No instruction for a lone rescuer without phone or signal.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 medium, 7 low: Small wording points in the call report and in the term for no response.",
+          "resolution": "No change. Each sentence is understood as written and agrees with Highway Code section 2; removal in step 3 also needs abnormal breathing."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: The CPR removal exception and the order of the breathing check.",
+          "resolution": "No change. Without the exception CPR cannot be given (Adult BLS: firm surface; First Aid: start CPR), and step 3 states the full condition."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium: No warning about a possible neck injury after a crash.",
+          "resolution": "Corrected. The First Aid Guidelines say to suspect a cervical spine injury after a road traffic accident and to minimise neck movement. One warning is added to step 3."
+        },
+        {
+          "text": "Step 3, ru, 1 medium: The Russian verb for taking a person out may suggest dragging.",
+          "resolution": "No change. The verb is normal Russian for taking a person out of a car, and the new neck warning limits the movement."
+        },
+        {
+          "text": "Step 4, both, 8 high, 7 medium, 2 low: Details of response, airway, breathing, CPR, AED, face-down casualty and recovery position.",
+          "resolution": "No change. Step 4 is at the 50 word limit; the CPR cards and the recovery position card (gasping, road accident, keep the airway open) hold this content, and jaw thrust and log roll are trained techniques."
+        },
+        {
+          "text": "Step 5, both, 2 high, 5 medium, 3 low: Order and details of bleeding control.",
+          "resolution": "No change. The order follows Highway Code section 4, and the severe bleeding card gives dressing, haemostatic and tourniquet steps."
+        },
+        {
+          "text": "Step 5, both, 1 high: Step 5 says to press on any wound without an object, also an open chest wound.",
+          "resolution": "Corrected. First Aid Guidelines: leave an open chest wound exposed and do not cover it. An exception is added before the pressure instruction; the example 'glass' is removed to stay in the word limit."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 3 low: Order and detail of care for the injured, and the Russian wording about the carriageway.",
+          "resolution": "No change. The meaning is clear and the omitted items are comfort details."
+        },
+        {
+          "text": "Step 6, both, 1 high: 'Do not leave them alone' is absolute, but the source says to try not to.",
+          "resolution": "Corrected. Highway Code section 3: 'try not to leave them alone'. The text is weakened to the source, which also lets a lone rescuer go for help."
+        },
+        {
+          "text": "Step 7, both, 1 high: Cooling time is not repeated for burns.",
+          "resolution": "No change. The burns card gives the cooling time and water."
+        },
+        {
+          "text": "Step 7, both, 1 medium: The warning about material that sticks to a burn and the cover for a burn are missing.",
+          "resolution": "No change. The card about burns has both, and this step sends the reader there."
+        },
+        {
+          "text": "Step 7, ru, 2 low: The Russian title \"\u041e\u0436\u043e\u0433\u0438\" and the verb \"\u043e\u0442\u043a\u0440\u043e\u0439\u0442\u0435\" are less exact than the English words.",
+          "resolution": "No change. It is the title of that card, and all cards use the same verb for a reference."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

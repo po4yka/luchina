@@ -145,8 +145,8 @@
     },
     {
       "text": {
-        "en": "When the person is out of the water, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "When the person is out of the water, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”. If you have a defibrillator (AED), dry the chest quickly before you use it.",
+        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если есть дефибриллятор (АНД), перед использованием быстро вытрите грудь."
       },
       "support": [
         {
@@ -156,13 +156,17 @@
         {
           "source": "rcuk",
           "passage": "immediately give five rescue breaths, then begin standard CPR"
+        },
+        {
+          "source": "rcuk",
+          "passage": "If an AED is available, dry the chest quickly and follow the device prompts to apply and use it"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person breathes, move the person gently to a warm place and continue to watch the breathing. Use the card “Hypothermia”. If the person may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
-        "ru": "Если человек дышит, осторожно переместите его в тёплое место и продолжайте следить за дыханием. Действуйте по карточке «Переохлаждение». Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
+        "en": "If the person responds or breathes normally, move the person gently to a warm place and continue to watch the breathing. Use the card “Hypothermia”. If the person may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
+        "ru": "Если человек реагирует или дышит нормально, осторожно переместите его в тёплое место и продолжайте следить за дыханием. Действуйте по карточке «Переохлаждение». Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
       },
       "support": [
         {
@@ -172,6 +176,10 @@
         {
           "source": "water",
           "passage": "The person may have swallowed or breathed in water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "If the person is unresponsive and not breathing normally, start CPR"
         }
       ]
     }
