@@ -22,6 +22,8 @@ In a region with verified numbers, the terms of all urgent subjects also belong 
 
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
+The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
+
 The search uses the words in the language of the interface, in the language of the guides and in English.
 
 ## Ranking
@@ -31,8 +33,11 @@ The search uses the words in the language of the interface, in the language of t
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
 - It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
+- It joins two or three words that together are a word of a title or a name. Thus "heat stroke" finds "heatstroke" and not a stroke, and "to die" has a meaning although "die" is an article in German.
+- A word for a person or a blow is the subject only if no other word of the text finds an entry. Thus "mom phone" finds the contact "Mom" in the plan, and "mom has a stroke" finds the guide for a stroke.
+- "Himself" and similar English words help only an entry that another word of the text finds. Thus "wants to kill himself" gives the emergency call, and "burned herself" can still find the burn.
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
-- Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight, because they tell who needs help and not what occurred.
+- Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight beside another subject, because they tell who needs help and not what occurred.
 - The guides for a child and for an infant have all the words of the guide for an adult. Thus a text about a child never gives the guide for an adult first. The word "son" can also be about an adult. The guide for a child is first then, and its title tells this.
 - A word for a person, such as "husband" or "neighbour", helps only a guide that also has another word of the text. Thus "mon mari s'étouffe" finds the guide for choking and not "raz-de-marée", and "nonna caduta" still finds the guide for a fall. These words are compared by spelling, because "Vater" and "water" have one form in the index.
 - A word for a blow, such as "hit", "удар" or "golpe", follows the same rule, because it is a part of many emergencies. The other word tells the subject: the current, the lightning, the heat or the head.
@@ -70,7 +75,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1391 queries: 1026 urgent texts, 238 other texts and 127 texts that have no guide. Each language has between 101 and 126 urgent texts with spelling errors, other word forms and other writing systems. The file also has 164 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, and ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1438 queries: 1062 urgent texts, 249 other texts and 127 texts that have no guide. Each language has between 103 and 131 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 164 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
