@@ -34,9 +34,34 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "water": {
+      "title": "Sports and leisure",
+      "publisher": "Epilepsy Action",
+      "url": "https://www.epilepsy.org.uk/living/daily-life/sports-and-leisure/",
+      "region": "GB",
+      "published": "2025-11-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
   "title": {
     "en": "Somebody is in trouble in water",
     "ru": "Человек тонет"
@@ -52,8 +77,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not go into the water. You can also drown. Call the emergency number at once and say exactly where you are.",
-        "ru": "Не входите в воду: вы тоже можете утонуть. Сразу звоните в экстренную службу и точно скажите, где вы."
+        "en": "Do not go into the water. You can also drown. Call the emergency number at once and say exactly where you are. If there is no signal, shout for help and go to the next step.",
+        "ru": "Не входите в воду: вы тоже можете утонуть. Сразу звоните в экстренную службу и точно скажите, где вы. Если связи нет, зовите на помощь и переходите к следующему шагу."
       },
       "support": [
         {
@@ -104,37 +129,49 @@
     },
     {
       "text": {
-        "en": "Wait for help before you lift the person out of the water.",
-        "ru": "Прежде чем поднимать человека из воды, дождитесь помощи."
+        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or nobody can help, get the person out at once if you can do this from firm ground.",
+        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помочь некому, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
       },
       "support": [
         {
           "source": "cheswater",
           "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "rcuk",
+          "passage": "remove the person from the water, and provide immediate care"
         }
       ]
     },
     {
       "text": {
-        "en": "When the person is out of the water, check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”.",
-        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "When the person is out of the water, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR. Use the card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР. Откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
           "source": "nwscold",
           "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "immediately give five rescue breaths, then begin standard CPR"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person breathes, move the person gently to a warm place and continue to watch the breathing. Use the card “Hypothermia”.",
-        "ru": "Если человек дышит, осторожно переместите его в тёплое место и продолжайте следить за дыханием. Действуйте по карточке «Переохлаждение»."
+        "en": "If the person breathes, move the person gently to a warm place and continue to watch the breathing. Use the card “Hypothermia”. If the person may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
+        "ru": "Если человек дышит, осторожно переместите его в тёплое место и продолжайте следить за дыханием. Действуйте по карточке «Переохлаждение». Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
       },
       "support": [
         {
           "source": "nwscold",
           "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        },
+        {
+          "source": "water",
+          "passage": "The person may have swallowed or breathed in water"
         }
       ]
     }

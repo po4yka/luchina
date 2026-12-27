@@ -25,20 +25,32 @@
       "published": "2026-10-01",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwslight": {
+      "title": "When a Safe Building or Vehicle is Nearby",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-outdoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "pcback": {
+      "title": "Backcountry Travel",
+      "publisher": "Parks Canada",
+      "url": "https://parks.canada.ca/agence-agency/bib-lib/politiques-policies/science/nature/nature07",
+      "region": "CA",
+      "published": "2024-05-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
-    "bears": {
-      "amount": 200,
-      "unit": "foot",
-      "source": "npscamp",
-      "quote": "Keep 200 feet between a cooking space and sleeping space."
-    },
     "food": {
-      "amount": 200,
-      "unit": "foot",
-      "source": "npscamp",
-      "quote": "Always store food at least 200 feet from your sleeping space."
+      "amount": 100,
+      "unit": "metre",
+      "source": "pcback",
+      "quote": "Set up cooking, eating and supply areas at least 100 metres from your tent."
     }
   },
   "title": {
@@ -112,8 +124,8 @@
     },
     {
       "text": {
-        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. In a thunderstorm, do not camp in the middle of a field.",
-        "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. В грозу не ставьте палатку посреди поля."
+        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. A tent does not protect from lightning: in a thunderstorm, use the card “Lightning”.",
+        "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. Палатка не защищает от молнии: в грозу откройте карточку «Гроза и молния»."
       },
       "support": [
         {
@@ -123,6 +135,10 @@
         {
           "source": "npscamp",
           "passage": "How to Lay Out a Campsite"
+        },
+        {
+          "source": "nwslight",
+          "passage": "a tent offers NO protection from lighting"
         }
       ]
     },
@@ -160,13 +176,17 @@
     },
     {
       "text": {
-        "en": "Where bears live, cook at least {bears} feet from the place where you sleep. Store food at least {food} feet from it. Do not sleep in the clothes in which you cooked.",
-        "ru": "Там, где водятся медведи, готовьте не ближе {bears} футов от места, где спите. Еду храните не ближе {food} футов от него. Не спите в одежде, в которой готовили."
+        "en": "Where bears live, cook and store food at least {food} metres from your tent. Do not sleep in the clothes in which you cooked.",
+        "ru": "Там, где водятся медведи, готовьте и храните еду не ближе {food} метров от палатки. Не спите в одежде, в которой готовили."
       },
       "support": [
         {
           "source": "npscamp",
           "passage": "When camping in bear country:"
+        },
+        {
+          "source": "pcback",
+          "passage": "at least 100 metres from your tent"
         }
       ]
     }

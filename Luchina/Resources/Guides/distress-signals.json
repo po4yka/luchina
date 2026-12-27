@@ -43,6 +43,15 @@
       "published": "2025-03-19",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "telstra": {
+      "title": "Tips for reaching 000 if you’re having trouble connecting",
+      "publisher": "Telstra",
+      "url": "https://www.telstra.com.au/exchange/tips-for-reaching-000-if-you-re-having-trouble-connecting",
+      "region": "AU",
+      "published": "2026-08-24",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -80,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the phone has a signal, first prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many people are with you, your phone number. Then call the emergency number.",
-        "ru": "Если есть связь, сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
+        "en": "Try to call even if your own network is not available: the phone can use another network. First prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many people are with you, your phone number. Then call the emergency number.",
+        "ru": "Пробуйте звонить, даже если вашей сети нет: телефон может подключиться к другой. Сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
       },
       "support": [
         {
@@ -91,6 +100,10 @@
         {
           "source": "scothelp",
           "passage": "Try to conserve mobile battery life"
+        },
+        {
+          "source": "telstra",
+          "passage": "your phone will try to connect to another mobile network"
         }
       ]
     },
@@ -103,6 +116,18 @@
         {
           "source": "scothelp",
           "passage": "999 text service"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Switch on an emergency beacon only when a life is in danger. Put it where it has a clear view of the sky. Then stay there and do not switch it off until the rescuers arrive.",
+        "ru": "Включайте аварийный радиомаяк, только если есть угроза жизни. Положите его так, чтобы над ним было открытое небо. После этого оставайтесь на месте и не выключайте маяк, пока не придут спасатели."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "Top tips for all emergency beacons"
         }
       ]
     },
@@ -136,8 +161,8 @@
     },
     {
       "text": {
-        "en": "To be seen from the air, lay bright clothes in an open place. Use a signal mirror. In an open place, make the letters SOS or the letter V from stones or sticks, each at least {letters} metres long.",
-        "ru": "Чтобы вас заметили с воздуха, разложите яркую одежду на открытом месте. Пускайте блики сигнальным зеркалом. На открытом месте выложите из камней или веток буквы SOS или V, каждую длиной не меньше {letters} метров."
+        "en": "To be seen from the air, lay bright things that you do not need for warmth in an open place. Use a signal mirror. In an open place, make the letters SOS or the letter V from stones or sticks, each at least {letters} metres long.",
+        "ru": "Чтобы вас заметили с воздуха, разложите яркие вещи, которые не нужны вам для тепла, на открытом месте. Пускайте блики сигнальным зеркалом. На открытом месте выложите из камней или веток буквы SOS или V, каждую длиной не меньше {letters} метров."
       },
       "support": [
         {
@@ -159,18 +184,6 @@
         {
           "source": "mrew",
           "passage": "Do NOT change your position until contacted by the rescue team."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Switch on an emergency beacon only when a life is in danger. Put it where it has a clear view of the sky. Then stay there and do not switch it off until the rescuers arrive.",
-        "ru": "Включайте аварийный радиомаяк, только если есть угроза жизни. Положите его так, чтобы над ним было открытое небо. После этого оставайтесь на месте и не выключайте маяк, пока не придут спасатели."
-      },
-      "support": [
-        {
-          "source": "scothelp",
-          "passage": "Top tips for all emergency beacons"
         }
       ]
     }

@@ -34,6 +34,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "nwstsub": {
+      "title": "Before a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-before",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "A tsunami can come within minutes. Natural signs: a strong or long earthquake, a loud roar from the sea, water that suddenly rises like a wall or a flood, or water that suddenly goes away and shows the sea floor. One sign or an official warning is enough: leave at once. If you see a sign, do not wait for a warning.",
-        "ru": "Цунами может прийти через несколько минут. Природные признаки: сильное или долгое землетрясение; громкий рёв со стороны моря; внезапный подъём воды стеной или как при наводнении; внезапный уход воды, при котором видно дно. Достаточно одного признака или официального предупреждения: сразу уходите. Если видите признак, не ждите предупреждения."
+        "en": "Go at once as high and as far from the sea as you can if there is an official warning or even one sign: a strong or long earthquake, a loud roar from the sea, water that suddenly rises or goes away. A wave can come within minutes: do not wait for a warning.",
+        "ru": "Сразу уходите как можно выше и дальше от моря, если есть предупреждение властей или хотя бы один признак: сильное или долгое землетрясение, громкий рёв со стороны моря, внезапный подъём или уход воды. Волна может прийти через несколько минут: не ждите предупреждения."
       },
       "support": [
         {
@@ -84,13 +93,21 @@
     },
     {
       "text": {
-        "en": "Go as high and as far from the sea as you can. Follow the evacuation signs. If you are on a beach and feel an earthquake of any strength, leave the beach.",
-        "ru": "Уходите как можно выше и как можно дальше от моря. Идите по знакам эвакуации. Если вы на пляже и почувствовали землетрясение любой силы, уходите с пляжа."
+        "en": "Follow the evacuation signs. Go on foot if you can: roads can be damaged or full of cars. If you cannot reach a safe place in time, a tall, strong building of reinforced concrete can protect you: go up in it. If you are on a beach and feel an earthquake of any strength, leave the beach.",
+        "ru": "Идите по знакам эвакуации, по возможности пешком: дороги могут быть разрушены или забиты машинами. Если до безопасного места не успеть, поднимитесь повыше в высоком прочном здании из железобетона. Если вы на пляже и почувствовали землетрясение любой силы, уходите с пляжа."
       },
       "support": [
         {
           "source": "nwstsu",
           "passage": "Respond to a Tsunami Warning"
+        },
+        {
+          "source": "nwstsub",
+          "passage": "You should plan to be able to reach your safe place on foot"
+        },
+        {
+          "source": "nwstsub",
+          "passage": "tall buildings may be able to provide protection"
         }
       ]
     },

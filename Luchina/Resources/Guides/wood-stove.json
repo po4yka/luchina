@@ -43,14 +43,41 @@
       "published": "2023-05-04",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "dswarm": {
+      "title": "Stay warm safely this winter",
+      "publisher": "Devon and Somerset Fire and Rescue Service",
+      "url": "https://www.dsfire.gov.uk/safety/home/stay-warm-safely-winter",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "damper": {
+      "title": "Fireplace, Wood Stove, and Chimney Safety",
+      "publisher": "Massachusetts Department of Fire Services",
+      "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
     "clear": {
-      "amount": 3,
-      "unit": "foot",
-      "source": "usfawood",
-      "quote": "Keep anything that can burn at least 3 feet from all heat sources"
+      "amount": 1,
+      "unit": "metre",
+      "source": "dswarm",
+      "quote": "at least one metre (3.3 feet) away from anything flammable"
     }
   },
   "title": {
@@ -68,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "If people have a headache, feel dizzy or sick, or are confused, think of carbon monoxide. Everyone must go outside. Do not go back in until you have medical advice. If somebody finds it hard to breathe, is confused, weak or unconscious, or has chest or muscle pain, call the emergency number. Use the card “Carbon monoxide”.",
-        "ru": "Если у людей болит или кружится голова, их тошнит или у них спутано сознание, подумайте об угарном газе. Все должны выйти на улицу. Не возвращайтесь, пока не получите совет медиков. Если человеку трудно дышать, у него спутано сознание, он ослаб, потерял сознание либо у него болит грудь или мышцы, звоните в экстренную службу. Действуйте по карточке «Угарный газ»."
+        "en": "If a carbon monoxide alarm sounds, or people have a headache, feel dizzy or sick, or are confused, everyone must go outside at once. Do not go back in, even if you feel better. Call the emergency number and use the card “Carbon monoxide”.",
+        "ru": "Если сработал датчик угарного газа либо у людей болит или кружится голова, их тошнит или спутано сознание, все должны сразу выйти на улицу. Не возвращайтесь, даже если стало легче. Звоните в экстренную службу и действуйте по карточке «Угарный газ»."
       },
       "support": [
         {
@@ -79,13 +106,17 @@
         {
           "source": "nhsco",
           "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ]
     },
     {
       "text": {
-        "en": "If you smell smoke in the home, stop the stove and open a window. Make sure that the flue is open. Then call a stove or chimney professional.",
-        "ru": "Если в доме пахнет дымом, погасите печь и откройте окно. Убедитесь, что заслонка дымохода открыта. Затем вызовите печника или трубочиста."
+        "en": "If you smell smoke in the home, put no more wood in the stove and open a window. Make sure that the flue is open. Then call a stove or chimney professional.",
+        "ru": "Если в доме пахнет дымом, не подкладывайте дрова и откройте окно. Убедитесь, что заслонка дымохода открыта. Затем вызовите печника или трубочиста."
       },
       "support": [
         {
@@ -116,8 +147,8 @@
     },
     {
       "text": {
-        "en": "Keep everything that can burn at least {clear} feet from the stove: curtains, furniture, books, paper. Keep a fire extinguisher ready.",
-        "ru": "Всё, что может гореть, держите не ближе {clear} футов от печи: шторы, мебель, книги, бумагу. Держите наготове огнетушитель."
+        "en": "Keep everything that can burn at least {clear} metre from the stove: curtains, furniture, books, paper. Keep a fire extinguisher ready.",
+        "ru": "Всё, что может гореть, держите не ближе {clear} метра от печи: шторы, мебель, книги, бумагу. Держите наготове огнетушитель."
       },
       "support": [
         {
@@ -127,18 +158,26 @@
         {
           "source": "epawood",
           "passage": "Safe Wood-Burning Practices"
+        },
+        {
+          "source": "dswarm",
+          "passage": "at least one metre (3.3 feet) away from anything flammable"
         }
       ]
     },
     {
       "text": {
-        "en": "Light the fire with newspaper, thin dry sticks or a natural fire starter. Never use petrol, kerosene or lighter fluid.",
-        "ru": "Разжигайте газетой, тонкими сухими щепками или натуральной растопкой. Никогда не используйте бензин, керосин или жидкость для розжига."
+        "en": "Before you light the fire, open the chimney damper. Close it only when the fire is out and the embers are cold: if it is closed too early, carbon monoxide comes into the room. Light the fire with newspaper, thin dry sticks or a natural fire starter. Never use petrol, kerosene or lighter fluid.",
+        "ru": "Перед растопкой откройте заслонку дымохода. Закрывайте её, только когда огонь погас и угли остыли: иначе в комнату пойдёт угарный газ. Разжигайте газетой, тонкими сухими щепками или натуральной растопкой. Никогда не используйте бензин, керосин или жидкость для розжига."
       },
       "support": [
         {
           "source": "epawood",
           "passage": "Safe Wood-Burning Practices"
+        },
+        {
+          "source": "damper",
+          "passage": "Check that the damper is open before lighting the fire."
         }
       ]
     },

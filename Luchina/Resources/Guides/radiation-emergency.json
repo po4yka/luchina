@@ -16,6 +16,33 @@
       "published": "2025-01-07",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "damper": {
+      "title": "Fireplace, Wood Stove, and Chimney Safety",
+      "publisher": "Massachusetts Department of Fire Services",
+      "url": "https://www.mass.gov/info-details/fireplace-wood-stove-and-chimney-safety",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdcki": {
+      "title": "Potassium Iodide (KI)",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/radiation-emergencies/treatment/potassium-iodide.html",
+      "region": "US",
+      "published": "2025-01-30",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "whoki": {
+      "title": "Use of potassium iodide for thyroid protection during nuclear or radiological emergencies",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodide-for-thyroid-protection-during-nuclear-or-radiological-emergencies",
+      "region": "001",
+      "published": "2025-07-08",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -59,8 +86,8 @@
     },
     {
       "text": {
-        "en": "If there is a warning of a nuclear explosion, get behind anything that can protect you from the blast. If you are outside, lie face down to protect bare skin from heat and flying objects. After the blast wave, go into the nearest building as fast as you can.",
-        "ru": "Если предупредили о ядерном взрыве, укройтесь за любой преградой. Если вы на улице, лягте лицом вниз, чтобы защитить открытую кожу от жара и летящих обломков. Когда пройдёт ударная волна, как можно быстрее зайдите в ближайшее здание."
+        "en": "If there is a warning of a nuclear explosion and you cannot get into a building at once, get behind anything that can protect you from the blast. Lie face down to protect bare skin from heat and flying objects. After the blast wave, go into the nearest building as fast as you can.",
+        "ru": "Если предупредили о ядерном взрыве, а сразу зайти в здание нельзя, укройтесь за любой преградой. Лягте лицом вниз, чтобы защитить открытую кожу от жара и летящих обломков. Когда пройдёт ударная волна, как можно быстрее зайдите в ближайшее здание."
       },
       "support": [
         {
@@ -71,8 +98,8 @@
     },
     {
       "text": {
-        "en": "After the explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors in a few minutes, go there at once. Underground car parks and metro stations are also good.",
-        "ru": "После взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
+        "en": "After a nuclear explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors in a few minutes, go there at once. Underground car parks and metro stations are also good.",
+        "ru": "После ядерного взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
       },
       "support": [
         {
@@ -83,13 +110,17 @@
     },
     {
       "text": {
-        "en": "Close windows, doors and chimney dampers. Turn off fans, air conditioners and heating that bring in air from outside.",
-        "ru": "Закройте окна, двери и заслонки дымохода. Выключите вентиляторы, кондиционеры и отопление, которые берут воздух с улицы."
+        "en": "Close windows and doors. Turn off fans, air conditioners and heating that bring in air from outside. If there is a fire in the stove, or the ashes are still warm, keep the chimney damper open: poisonous gases can collect inside. Close it only when the ashes are cold.",
+        "ru": "Закройте окна и двери. Выключите вентиляторы, кондиционеры и отопление, которые берут воздух с улицы. Если огонь в печи горит или зола ещё тёплая, держите заслонку дымохода открытой: в помещении могут скопиться ядовитые газы. Закройте её, только когда зола остынет."
       },
       "support": [
         {
           "source": "readyrad",
           "passage": "STAY INSIDE:"
+        },
+        {
+          "source": "damper",
+          "passage": "Check that the damper is open before lighting the fire."
         }
       ]
     },
@@ -151,8 +182,8 @@
     },
     {
       "text": {
-        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number.",
-        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу."
+        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number. Take iodine tablets only if the authorities tell you to.",
+        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу. Таблетки йода принимайте, только если велят власти."
       },
       "support": [
         {
@@ -162,6 +193,14 @@
         {
           "source": "readyrad",
           "passage": "Be Safe AFTER"
+        },
+        {
+          "source": "cdcki",
+          "passage": "Do not take KI unless instructed"
+        },
+        {
+          "source": "whoki",
+          "passage": "KI tablets should be taken only when explicitly instructed"
         }
       ]
     }

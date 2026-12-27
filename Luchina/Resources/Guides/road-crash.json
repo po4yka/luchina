@@ -16,6 +16,15 @@
       "published": "2025-10-22",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "abls": {
+      "title": "Adult basic life support Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -34,20 +43,8 @@
   "steps": [
     {
       "text": {
-        "en": "Protect yourself first. The main dangers are another crash and fire. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass.",
-        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Включите аварийные огни и, если можете, предупредите других водителей. Подходите к машинам осторожно: там могут быть разлитое масло и битое стекло."
-      },
-      "support": [
-        {
-          "source": "highway",
-          "passage": "1. Deal with danger"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Switch off all engines. Do not let anyone smoke. Put on gloves from a first aid kit if you have them.",
-        "ru": "Заглушите все двигатели. Не давайте никому курить. Наденьте перчатки из аптечки, если они есть."
+        "en": "Protect yourself first. The main dangers are another crash and fire. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass. Switch off all engines. Do not let anyone smoke.",
+        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Включите аварийные огни и, если можете, предупредите других водителей. Подходите осторожно: там могут быть масло и битое стекло. Заглушите все двигатели. Не давайте никому курить."
       },
       "support": [
         {
@@ -70,8 +67,8 @@
     },
     {
       "text": {
-        "en": "Do not move injured people out of a vehicle unless they are in danger there, for example from fire. Do not take the helmet off a motorcyclist unless this is essential.",
-        "ru": "Не вытаскивайте пострадавших из машины, если им там не угрожает опасность, например пожар. Не снимайте шлем с мотоциклиста без крайней необходимости."
+        "en": "Do not move injured people out of a vehicle unless they are in danger there, for example from fire, or do not breathe normally. Do not take the helmet off a motorcyclist unless this is essential.",
+        "ru": "Не вытаскивайте пострадавших из машины, если им там не угрожает опасность, например пожар, и они нормально дышат. Не снимайте шлем с мотоциклиста без крайней необходимости."
       },
       "support": [
         {
@@ -81,6 +78,10 @@
         {
           "source": "highway",
           "passage": "1. Deal with danger"
+        },
+        {
+          "source": "abls",
+          "passage": "CPR is most effective when performed on a firm surface."
         }
       ]
     },
@@ -98,13 +99,17 @@
     },
     {
       "text": {
-        "en": "Look for bleeding, and protect yourself from the blood. If an object, such as glass, is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. If there is no object, press firmly on the wound with the cleanest material that you have. Use the card “Severe bleeding”.",
-        "ru": "Проверьте, нет ли кровотечения, и старайтесь не касаться крови голыми руками. Если в ране застрял предмет, например стекло, не вынимайте его и не давите на него: обложите его с обеих сторон чем-нибудь мягким. Если предмета нет, сильно прижмите рану самым чистым материалом, какой есть. Действуйте по карточке «Сильное кровотечение»."
+        "en": "Look for bleeding. Put on gloves if you have them. If an object, such as glass, is stuck in the wound, do not remove it and do not press on it: build up padding on both sides of it. If there is no object, press firmly on the wound with the cleanest material that you have. Use the card “Severe bleeding”.",
+        "ru": "Проверьте, нет ли кровотечения. Наденьте перчатки, если есть. Если в ране застрял предмет, например стекло, не вынимайте его и не давите на него: обложите его с обеих сторон чем-нибудь мягким. Если предмета нет, сильно прижмите рану самым чистым материалом, какой есть. Действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
           "source": "highway",
           "passage": "C - Circulation"
+        },
+        {
+          "source": "highway",
+          "passage": "1. Deal with danger"
         }
       ]
     },

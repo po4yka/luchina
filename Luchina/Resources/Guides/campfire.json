@@ -34,38 +34,77 @@
       "published": "2025-07-26",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bccampf": {
+      "title": "Open Burning 101 – Category 1 Campfires",
+      "publisher": "BC Wildfire Service",
+      "url": "https://blog.gov.bc.ca/bcwildfire/?p=7726",
+      "region": "CA",
+      "published": "2025-09-18",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "abfire": {
+      "title": "Campfire safety",
+      "publisher": "Government of Alberta",
+      "url": "https://www.alberta.ca/campfire-safety",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bcopen": {
+      "title": "Open fire and safer burning",
+      "publisher": "Government of British Columbia",
+      "url": "https://www2.gov.bc.ca/gov/content/safety/wildfire-status/prevention/fire-bans-and-restrictions/open-burning",
+      "region": "CA",
+      "published": "2026-09-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npsfire": {
+      "title": "Campfires",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/campfires.htm",
+      "region": "US",
+      "published": "2017-04-17",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "npswild": {
+      "title": "Wildland fire safety for park visitors",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/fire/wildland-fire-safety-for-park-visitors.htm",
+      "region": "US",
+      "published": "2025-07-01",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {
-    "tents": {
-      "amount": 15,
-      "unit": "foot",
-      "source": "smokeybuild",
-      "quote": "at least 15 feet from tents, vegetation, and low-hanging branches"
-    },
     "flames": {
       "amount": 3,
       "unit": "count",
       "source": "smokeybuild",
       "quote": "at least 3 times the height of the flames"
     },
-    "clear": {
-      "amount": 10,
-      "unit": "foot",
-      "source": "smokeybuild",
-      "quote": "at least a 10-foot diameter of burnable material"
+    "trees": {
+      "amount": 3,
+      "unit": "metre",
+      "source": "bccampf",
+      "quote": "at least three metres from trees, shrubs, structures and debris"
     },
-    "depth": {
+    "clear": {
       "amount": 1,
-      "unit": "foot",
-      "source": "smokeybuild",
-      "quote": "dig down about 1 foot"
+      "unit": "metre",
+      "source": "abfire",
+      "quote": "clear away any flammable materials within one metre of the pit"
     },
     "size": {
-      "amount": 3,
-      "unit": "foot",
-      "source": "smokeybuild",
-      "quote": "three feet high or three feet across"
+      "amount": 0.5,
+      "unit": "metre",
+      "source": "bcopen",
+      "quote": "no larger than 0.5 metres high by 0.5 metres wide"
     }
   },
   "title": {
@@ -107,25 +146,33 @@
     },
     {
       "text": {
-        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Keep the fire at least {tents} feet from tents, plants and low branches. The empty space above the fire must be at least {flames} times as high as the flames.",
-        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле. От палаток, растений и низких веток до огня должно быть не меньше {tents} футов. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
+        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Keep the fire at least {trees} metres from trees, bushes, tents and buildings. The empty space above the fire must be at least {flames} times as high as the flames.",
+        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле. От деревьев, кустов, палаток и построек до огня должно быть не меньше {trees} метров. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
       },
       "support": [
         {
           "source": "smokeybuild",
           "passage": "Step 1: Where should I build my campfire and how do I prepare the fire ring?"
+        },
+        {
+          "source": "bccampf",
+          "passage": "at least three metres from trees, shrubs, structures and debris"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig a pit about {depth} foot deep and put a metal ring or stones around it. In both cases, remove everything that can burn from a circle at least {clear} feet across.",
-        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму глубиной около {depth} фута и обложите её камнями или поставьте металлическое кольцо. В обоих случаях уберите всё, что может гореть, из круга диаметром не меньше {clear} футов."
+        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig down to bare soil and put a metal ring or stones around the pit. In both cases, remove everything that can burn within {clear} metre of the pit.",
+        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму до голой земли и обложите её камнями или поставьте металлическое кольцо. В обоих случаях уберите всё, что может гореть, в пределах {clear} метра от кострища."
       },
       "support": [
         {
           "source": "smokeybuild",
           "passage": "Use an existing fire pit or prepare your own"
+        },
+        {
+          "source": "abfire",
+          "passage": "dig or scrape down to the mineral soil"
         }
       ]
     },
@@ -159,25 +206,37 @@
     },
     {
       "text": {
-        "en": "Keep the fire small: not more than {size} feet high and {size} feet across. Never burn rubbish, spray cans, containers under pressure, batteries, glass or aluminium.",
-        "ru": "Держите огонь небольшим: не больше {size} футов в высоту и {size} футов в ширину. Никогда не бросайте в костёр мусор, аэрозольные баллончики, ёмкости под давлением, батарейки, стекло и алюминий."
+        "en": "Keep the fire small: not more than {size} metres high and {size} metres wide. Never burn rubbish, spray cans, containers under pressure, batteries, glass or aluminium.",
+        "ru": "Держите огонь небольшим: не больше {size} метра в высоту и {size} метра в ширину. Никогда не бросайте в костёр мусор, аэрозольные баллончики, ёмкости под давлением, батарейки, стекло и алюминий."
       },
       "support": [
         {
           "source": "smokeybuild",
           "passage": "Step 4: How do I light and tend the campfire?"
+        },
+        {
+          "source": "bcopen",
+          "passage": "Maintain your campfire to a size no larger than 0.5 metres high"
         }
       ]
     },
     {
       "text": {
-        "en": "If the fire gets to the plants around the pit, or embers fly out of it, call the emergency number at once.",
-        "ru": "Если огонь перекинулся на растения вокруг или из костра летят горящие угли, сразу звоните в экстренную службу."
+        "en": "If the fire spreads, or embers fly out of the pit, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can.",
+        "ru": "Если огонь распространяется или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете."
       },
       "support": [
         {
           "source": "smokeyout",
           "passage": "Step 02 What You’ll Need"
+        },
+        {
+          "source": "npsfire",
+          "passage": "If your fire gets out of control"
+        },
+        {
+          "source": "npswild",
+          "passage": "try to put out a fire by yourself"
         }
       ]
     },

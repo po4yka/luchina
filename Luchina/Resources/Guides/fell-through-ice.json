@@ -34,6 +34,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -42,8 +51,8 @@
     "ru": "Человек провалился под лёд"
   },
   "scope": {
-    "en": "For a rescue from the bank, and for you if you fell through the ice yourself.",
-    "ru": "Для помощи с берега и для вас, если под лёд провалились вы сами."
+    "en": "For a rescue from the bank. If you fell through the ice yourself, go to the step “If you fell in”.",
+    "ru": "Для помощи с берега. Если под лёд провалились вы сами, откройте шаг «Если провалились вы»."
   },
   "terms": {
     "en": "ice broke through frozen lake river pond fishing",
@@ -52,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "Do not go onto the ice or into the water, not even to save a pet. Call the emergency number at once and say exactly where you are.",
-        "ru": "Не выходите на лёд и не входите в воду, даже чтобы спасти животное. Сразу звоните в экстренную службу и точно скажите, где вы."
+        "en": "Do not go onto the ice or into the water, not even to save a pet. Call the emergency number at once and say exactly where you are. If there is no signal, shout for help and go to the next step.",
+        "ru": "Не выходите на лёд и не входите в воду, даже чтобы спасти животное. Сразу звоните в экстренную службу и точно скажите, где вы. Если связи нет, зовите на помощь и переходите к следующему шагу."
       },
       "support": [
         {
@@ -68,13 +77,21 @@
     },
     {
       "text": {
-        "en": "Shout to the person: stay calm, lie on your back with arms and legs apart, and float. If possible, the person should try to stand up or move towards you.",
-        "ru": "Кричите человеку: успокойтесь, лягте на спину, раскиньте руки и ноги и держитесь на воде. Если может, пусть попробует встать или двигаться к вам."
+        "en": "Shout to the person: stay calm, hold the edge of the ice, kick with your legs and slide out flat to the side from which you came. If this does not work, lie on your back and float.",
+        "ru": "Кричите человеку: успокойтесь, держитесь за край льда, работайте ногами и выползайте лёжа туда, откуда пришли. Если не получается, лягте на спину и держитесь на воде."
       },
       "support": [
         {
           "source": "chesice",
           "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "chesice",
+          "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Turn toward the direction you came from."
         }
       ]
     },
@@ -104,13 +121,17 @@
     },
     {
       "text": {
-        "en": "Wait for help before you lift the person out of the water.",
-        "ru": "Прежде чем поднимать человека из воды, дождитесь помощи."
+        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or nobody can help, get the person out at once if you can do this from firm ground.",
+        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помочь некому, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
       },
       "support": [
         {
           "source": "chesice",
           "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "rcuk",
+          "passage": "remove the person from the water, and provide immediate care"
         }
       ]
     },
@@ -148,8 +169,8 @@
     },
     {
       "text": {
-        "en": "When you are out, do not stand up. Stay flat, so that your weight is spread out, and roll away from the hole to the nearest bank.",
-        "ru": "Когда выбрались, не вставайте. Лежите плашмя, чтобы вес распределился по льду, и откатывайтесь от пролома к ближайшему берегу."
+        "en": "When you are out, do not stand up. Stay flat, so that your weight is spread out, and roll away from the hole, back the way you came.",
+        "ru": "Когда выбрались, не вставайте. Лежите плашмя, чтобы вес распределился по льду, и откатывайтесь от пролома туда, откуда пришли."
       },
       "support": [
         {
@@ -159,6 +180,10 @@
         {
           "source": "chesice",
           "passage": "If you fall through the ice"
+        },
+        {
+          "source": "dnrthin",
+          "passage": "Turn toward the direction you came from."
         }
       ]
     },

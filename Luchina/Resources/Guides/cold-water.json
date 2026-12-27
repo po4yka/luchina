@@ -25,6 +25,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "armycold": {
+      "title": "Cold water survival tips from USACE and USCG",
+      "publisher": "US Army",
+      "url": "https://www.army.mil/article/51309/cold_water_survival_tips_from_usace_and_uscg",
+      "region": "US",
+      "published": "2011-07-22",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -43,7 +52,7 @@
   "steps": [
     {
       "text": {
-        "en": "Do not panic, and do not swim hard. The cold makes you gasp and breathe fast, and you can breathe in water. This first shock passes.",
+        "en": "Do not panic, and do not swim hard. The cold makes you gasp and breathe fast, and you can inhale water. This first shock passes.",
         "ru": "Не паникуйте и не пытайтесь быстро плыть. От холода человек невольно делает резкий вдох и часто дышит, поэтому можно вдохнуть воду. Этот первый шок пройдёт."
       },
       "support": [
@@ -103,13 +112,21 @@
     },
     {
       "text": {
-        "en": "If you cannot reach a safe place, save your strength and heat and wait for help. Pull your knees up to your chin and keep your legs together. Press your arms to your sides and keep your head out of the water. If there are more people, press close together to keep warm.",
-        "ru": "Если добраться до безопасного места нельзя, берегите силы и тепло и ждите помощи. Подтяните колени к подбородку и держите ноги вместе. Прижмите руки к бокам, голову держите над водой. Если вас несколько, прижмитесь друг к другу."
+        "en": "If you cannot reach a safe place, save your strength and heat and wait for help. In a life jacket, pull your knees up to your chin, keep your legs together, your arms at your sides and your head out of the water. Without one, float on your back or hold on to something that floats. If there are more people, press close together.",
+        "ru": "Если до безопасного места не добраться, берегите силы и тепло и ждите помощи. В спасательном жилете подтяните колени к подбородку, ноги держите вместе, руки прижмите к бокам, голову держите над водой. Без жилета лежите на спине или держитесь за то, что плавает. Если вас несколько, прижмитесь друг к другу."
       },
       "support": [
         {
           "source": "nwscold",
           "passage": "H.E.L.P position means:"
+        },
+        {
+          "source": "armycold",
+          "passage": "enables you to easily put yourself into the HELP position"
+        },
+        {
+          "source": "metcold",
+          "passage": "What to do if you fall into cold water"
         }
       ]
     },

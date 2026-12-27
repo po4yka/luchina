@@ -25,6 +25,15 @@
       "published": "2008-01-01",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "cdcls": {
+      "title": "Landslides and Mudslides and Your Safety",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/landslides-and-mudslides/about/index.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -63,13 +72,17 @@
     },
     {
       "text": {
-        "en": "If you are in its path, move uphill as fast as you can.",
-        "ru": "Если вы оказались на его пути, как можно быстрее поднимайтесь вверх по склону."
+        "en": "If you are in its path, move out of the path as fast as you can, to the nearest high ground away from it. If rocks and mud are already close, run to the nearest shelter and get under a strong table.",
+        "ru": "Если вы на его пути, как можно быстрее уходите с этого пути в сторону, на ближайшее высокое место. Если камни и грязь уже близко, бегите в ближайшее укрытие и спрячьтесь под прочным столом."
       },
       "support": [
         {
-          "source": "readyland",
-          "passage": "During a Landslide"
+          "source": "cdcls",
+          "passage": "Move to the nearest high ground in a direction away from the path."
+        },
+        {
+          "source": "cdcls",
+          "passage": "If rocks and debris are approaching, run for the nearest shelter"
         }
       ]
     },

@@ -16,6 +16,33 @@
       "published": "2026-11-18",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "ucanr": {
+      "title": "What To Do When Trapped By Wildfire",
+      "publisher": "University of California Agriculture and Natural Resources",
+      "url": "https://ucanr.edu/program/uc-anr-fire-network/what-do-when-trapped-wildfire",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nfccwf": {
+      "title": "Protect people at risk: Fire survival guidance, wildfire",
+      "publisher": "National Fire Chiefs Council",
+      "url": "https://nfcc.org.uk/control-measure/protect-people-at-risk-fire-survival-guidance-wildfire-fcg/",
+      "region": "GB",
+      "published": "2024-05-17",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "rdp": {
+      "title": "FireSmart Home Ignition Zone",
+      "publisher": "FireSmart, City of Red Deer",
+      "url": "https://reddeer.ca/media/reddeerca/city-services/ambulance-fire-public-safety/fire-prevention/FireSmart-Home-Ignition-Zone-Poster.pdf",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -26,10 +53,10 @@
       "quote": "Use an N95 mask to protect yourself from smoke inhalation"
     },
     "zone": {
-      "amount": 30,
-      "unit": "foot",
-      "source": "readyfire",
-      "quote": "for at least 30 feet from your home"
+      "amount": 10,
+      "unit": "metre",
+      "source": "rdp",
+      "quote": "INTERMEDIATE ZONE 1.5m to 10m"
     }
   },
   "title": {
@@ -47,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "If the authorities tell you to leave, leave immediately. Take your pets, emergency bag and documents only if this does not delay you. Use the card “Evacuation”.",
-        "ru": "Если власти велят уходить, уходите немедленно. Возьмите животных, тревожный чемоданчик и документы, только если это вас не задержит. Действуйте по карточке «Эвакуация»."
+        "en": "If the authorities tell you to leave, or the fire is close, leave immediately. Take your pets, emergency bag and documents only if this does not delay you. Use the card “Evacuation”.",
+        "ru": "Если власти велят уходить или огонь близко, уходите немедленно. Возьмите животных, тревожный чемоданчик и документы, только если это вас не задержит. Действуйте по карточке «Эвакуация»."
       },
       "support": [
         {
@@ -58,18 +85,30 @@
         {
           "source": "readyfire",
           "passage": "Prepare for Wildfires"
+        },
+        {
+          "source": "readyfire",
+          "passage": "You may have to evacuate quickly due to a wildfire."
         }
       ]
     },
     {
       "text": {
-        "en": "If the fire has cut you off, call the emergency number and say exactly where you are. Help can come late or not at all. Turn on the lights so that rescuers can find you.",
-        "ru": "Если огонь отрезал путь, звоните в экстренную службу и точно скажите, где вы. Помощь может прийти поздно или не прийти. Включите свет, чтобы спасатели вас нашли."
+        "en": "If the fire has cut you off, go into a strong building. Close the windows and doors. Stay together in a room in the middle of the building, away from windows. Call the emergency number, say exactly where you are and turn on the lights. Help can come late or not at all.",
+        "ru": "Если огонь отрезал путь, зайдите в прочное здание. Закройте окна и двери. Соберитесь в комнате в середине здания, подальше от окон. Звоните в экстренную службу, точно скажите, где вы, и включите свет. Помощь может прийти поздно или не прийти."
       },
       "support": [
         {
           "source": "readyfire",
           "passage": "If trapped, call 9-1-1"
+        },
+        {
+          "source": "ucanr",
+          "passage": "Shut all windows and doors"
+        },
+        {
+          "source": "nfccwf",
+          "passage": "should be in the centre of the building"
         }
       ]
     },
@@ -103,20 +142,24 @@
     },
     {
       "text": {
-        "en": "Before the fire season, keep an area of at least {zone} feet around the house free of dry leaves, rubbish and other things that can burn. Find a water source outside with a hose that reaches each part of your land.",
-        "ru": "До пожароопасного сезона уберите сухие листья, мусор и всё, что может гореть, на {zone} футов вокруг дома или дальше. Подготовьте уличный кран или другой источник воды и шланг, который достаёт до любой части участка."
+        "en": "Before the fire season, keep an area of at least {zone} metres around the house free of dry leaves, rubbish and other things that can burn. Find a water source outside with a hose that reaches each part of your land.",
+        "ru": "До пожароопасного сезона уберите сухие листья, мусор и всё, что может гореть, на {zone} метров вокруг дома или дальше. Подготовьте уличный кран или другой источник воды и шланг, который достаёт до любой части участка."
       },
       "support": [
         {
           "source": "readyfire",
           "passage": "Prepare for Wildfires"
+        },
+        {
+          "source": "rdp",
+          "passage": "Keep combustible items like firewood"
         }
       ]
     },
     {
       "text": {
-        "en": "Learn your ways out and decide where you will go. Prepare an emergency bag. Practise with your family and pets.",
-        "ru": "Узнайте пути эвакуации и решите, куда отправитесь. Соберите тревожный чемоданчик. Потренируйтесь вместе с семьёй и животными."
+        "en": "Also before the fire season, learn your ways out and decide where you will go. Prepare an emergency bag. Practise with your family and pets.",
+        "ru": "До пожароопасного сезона узнайте и пути эвакуации и решите, куда отправитесь. Соберите тревожный чемоданчик. Потренируйтесь вместе с семьёй и животными."
       },
       "support": [
         {

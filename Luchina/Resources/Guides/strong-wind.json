@@ -34,6 +34,15 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "nwshur2": {
+      "title": "Actions to Take When a Tropical Storm or Hurricane Threatens",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/hurricane-action",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -47,7 +56,7 @@
   },
   "terms": {
     "en": "storm windstorm gale hurricane gust tree fell typhoon squall roof",
-    "ru": "ветер ураган шторм буря шквал порывы смерч упало дерево тайфун сорвало крышу"
+    "ru": "ветер ураган шторм буря шквал порывы упало дерево тайфун сорвало крышу"
   },
   "steps": [
     {
@@ -144,13 +153,17 @@
     },
     {
       "text": {
-        "en": "Afterwards, be careful with rubbish and broken things that the wind brought. Do not touch electrical equipment that is wet, or when you stand in water. Before you use a generator, read the card “Use a generator safely”.",
-        "ru": "После урагана будьте осторожны с мусором и обломками, которые принёс ветер. Не трогайте мокрые электроприборы и не прикасайтесь к электрике, стоя в воде. Прежде чем включать генератор, откройте карточку «Как безопасно пользоваться генератором»."
+        "en": "The wind can stop for a short time and then return from the other side with full force. Go out only when officials say that the storm is over. Then be careful with rubbish and broken things. Do not touch electrical equipment that is wet, or when you stand in water. Before you use a generator, read the card “Use a generator safely”.",
+        "ru": "Ветер может ненадолго стихнуть, а потом вернуться с другой стороны с прежней силой. Выходите, только когда власти сообщат, что ураган закончился. Затем будьте осторожны с мусором и обломками. Не трогайте мокрые электроприборы и не прикасайтесь к электрике, стоя в воде. Прежде чем включать генератор, откройте карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
           "source": "nwswindafter",
           "passage": "After a High Wind Event"
+        },
+        {
+          "source": "nwshur2",
+          "passage": "there will be a short period of calm"
         }
       ]
     }

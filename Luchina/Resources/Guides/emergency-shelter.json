@@ -61,6 +61,24 @@
       "published": "2026-09-04",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "msccamp": {
+      "title": "Camping",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/camping",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usap2": {
+      "title": "Field Manual for the U.S. Antarctic Program, Chapter 11: Snow Shelters",
+      "publisher": "US National Science Foundation",
+      "url": "https://webarchive.library.unt.edu/eot2008/20080916015609/http:/usap.gov/travelAndDeployment/documents/FieldManual-Chapt11SnowShelters.pdf",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -79,7 +97,7 @@
   "steps": [
     {
       "text": {
-        "en": "The loss of heat is the greatest danger. While it is light, look for a dry place out of the wind. If you are not sure that you will find shelter, do not use up time and strength: stay where you are, put on more clothes and put something between you and the ground.",
+        "en": "The loss of heat is the greatest danger. While it is light, look for a dry place out of the wind. If you are not sure that you will find shelter, do not use up time and strength: stay where you are, put on all your spare clothes and put something between you and the ground.",
         "ru": "Главная опасность: потеря тепла. Пока светло, ищите сухое место, защищённое от ветра. Если не уверены, что найдёте укрытие, не тратьте время и силы: оставайтесь на месте, наденьте всю запасную одежду и подложите что-нибудь между собой и землёй."
       },
       "support": [
@@ -107,8 +125,8 @@
     },
     {
       "text": {
-        "en": "Look for a natural shelter: the side of an overhanging rock that is away from the wind, a cave, or the space under a tree. Animals can live there, so look first. In a thunderstorm, stay away from caves and tall trees that stand alone. A shelter that you build yourself also helps, but it can need training and practice.",
-        "ru": "Ищите природное укрытие: подветренную сторону нависающей скалы, пещеру или место под деревом. Там могут жить звери, поэтому сначала осмотритесь. В грозу держитесь подальше от пещер и высоких одиноких деревьев. Построенное укрытие тоже помогает, но для этого могут понадобиться навык и практика."
+        "en": "Look for a natural shelter: the side of an overhanging rock that is away from the wind, a cave, or the space under a tree. First check for animals, loose rocks and dead branches. Stay out of riverbeds and away from slopes with a lot of snow. In a thunderstorm, do not use these places: use the card “Lightning”.",
+        "ru": "Ищите природное укрытие: подветренную сторону нависающей скалы, пещеру или место под деревом. Сначала проверьте, нет ли зверей, шатких камней и сухих веток. Не укрывайтесь в русле реки и под заснеженным склоном. В грозу эти места не подходят: откройте карточку «Гроза и молния»."
       },
       "support": [
         {
@@ -118,6 +136,10 @@
         {
           "source": "yose",
           "passage": "Weather"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Avoid campsites that are:"
         }
       ]
     },
@@ -135,13 +157,17 @@
     },
     {
       "text": {
-        "en": "In snow, choose a tree of medium size with low branches and snow around it. Dig a trench around the trunk. Or, if a large branch is buried in the snow, dig a space under it instead, just big enough for you. The branch is the roof.",
-        "ru": "На снегу выберите дерево среднего размера с низкими ветками, вокруг которого намело снег. Выкопайте траншею вокруг ствола. Или, если большая ветка засыпана снегом, выкопайте вместо этого под ней нишу, ровно такую, чтобы поместиться. Ветка будет крышей."
+        "en": "In snow, choose a tree of medium size with low branches and snow around it. Dig a trench around the trunk. Or, if a large branch is buried in the snow, dig a space under it instead, just big enough for you. The branch is the roof. Keep an opening for air.",
+        "ru": "На снегу выберите дерево среднего размера с низкими ветками, вокруг которого намело снег. Выкопайте траншею вокруг ствола. Или, если большая ветка засыпана снегом, выкопайте вместо этого под ней нишу, ровно такую, чтобы поместиться. Ветка будет крышей. Оставьте отверстие для воздуха."
       },
       "support": [
         {
           "source": "wshelter",
           "passage": "To Hug-A-Tree and Survive in Winter"
+        },
+        {
+          "source": "usap2",
+          "passage": "A vent hole the diameter of a tennis ball should be"
         }
       ]
     },
@@ -163,8 +189,8 @@
     },
     {
       "text": {
-        "en": "Leave clear signs outside. It is difficult for searchers to see or hear a person in a shelter.",
-        "ru": "Оставьте снаружи заметные знаки. Спасателям трудно увидеть или услышать человека в укрытии."
+        "en": "Leave clear signs outside. It is difficult for searchers to see or hear a person in a shelter. Use the card “Signal for help”.",
+        "ru": "Оставьте снаружи заметные знаки. Спасателям трудно увидеть или услышать человека в укрытии. Откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {

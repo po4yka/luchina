@@ -34,6 +34,24 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "npsfire": {
+      "title": "Campfires",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/articles/campfires.htm",
+      "region": "US",
+      "published": "2017-04-17",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "npswild": {
+      "title": "Wildland fire safety for park visitors",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/fire/wildland-fire-safety-for-park-visitors.htm",
+      "region": "US",
+      "published": "2025-07-01",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -144,13 +162,21 @@
     },
     {
       "text": {
-        "en": "If the fire gets out of the pit, or embers fly out of it, call the emergency number at once.",
-        "ru": "Если огонь вышел за пределы кострища или из него летят горящие угли, сразу звоните в экстренную службу."
+        "en": "If the fire spreads, or embers fly out of the pit, get everyone away from it and call the emergency number at once. Do not try to put it out alone. If there is no signal, go away from the fire and report it as soon as you can.",
+        "ru": "Если огонь распространяется или из костра летят горящие угли, уведите всех подальше и сразу звоните в экстренную службу. Не пытайтесь тушить в одиночку. Если связи нет, уходите от огня и сообщите о нём, как только сможете."
       },
       "support": [
         {
           "source": "smokeyout",
           "passage": "Step 02 What You’ll Need"
+        },
+        {
+          "source": "npsfire",
+          "passage": "If your fire gets out of control"
+        },
+        {
+          "source": "npswild",
+          "passage": "try to put out a fire by yourself"
         }
       ]
     }

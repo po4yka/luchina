@@ -43,6 +43,24 @@
       "published": "2024-11-25",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "avsig": {
+      "title": "Signal search",
+      "publisher": "Avalanche.org, American Avalanche Association",
+      "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/signal-search/",
+      "region": "US",
+      "published": "2022-12-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "avpat": {
+      "title": "Patient care",
+      "publisher": "Avalanche.org, American Avalanche Association",
+      "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/patient-care/",
+      "region": "US",
+      "published": "2022-12-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -102,13 +120,17 @@
     },
     {
       "text": {
-        "en": "Remember the place where you last saw the person. Search down the slope from it. Use an avalanche transceiver, then a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
-        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже него по склону. Используйте лавинный датчик, затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
+        "en": "Remember the place where you last saw the person. Search down the slope from it. Everyone who searches must switch the avalanche transceiver from send to search. Then use a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
+        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже него по склону. Все, кто ищет, должны переключить свои лавинные датчики с передачи на поиск. Затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
       },
       "support": [
         {
           "source": "comprescue",
           "passage": "A basic rescue involves"
+        },
+        {
+          "source": "avsig",
+          "passage": "have switched their transceivers from send to search"
         }
       ]
     },
@@ -126,13 +148,17 @@
     },
     {
       "text": {
-        "en": "As soon as you reach the person, check the breathing. Use the card “CPR for an adult” or “CPR for a child or an infant” if the person does not breathe.",
-        "ru": "Как только доберётесь до человека, сразу проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+        "en": "As soon as you reach the person, clear the snow from the mouth and nose and check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Как только доберётесь до человека, уберите снег изо рта и носа и проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
         {
           "source": "readyav",
           "passage": "Stay Safe During an Avalanche"
+        },
+        {
+          "source": "avpat",
+          "passage": "clearing and establishing an airway"
         }
       ]
     },
