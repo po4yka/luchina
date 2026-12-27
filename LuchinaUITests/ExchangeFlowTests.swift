@@ -13,18 +13,12 @@ final class ExchangeFlowTests: XCTestCase {
     }
 
     private func openFamily() {
-        openTab(1)
+        app.openTab(1)
         XCTAssertFalse(any("family.exchange").exists)
         tap(app.buttons["private.unlock"])
     }
 
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
-
-    private func openTab(_ index: Int) {
-        let tab = app.tabBars.buttons.element(boundBy: index)
-        XCTAssertTrue(tab.appears())
-        tab.tap()
-    }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)

@@ -26,16 +26,23 @@ final class PrivacyFlowTests: XCTestCase {
         return (request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: "\n")
     }
 
-    /// Opens the app switcher, looks for the private text and returns to the app.
-    private func checkSwitcher(hides secret: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        XCTAssertTrue(try visibleText().contains(secret), "The text must be visible before the check", file: file, line: line)
-        let home = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
-            .press(forDuration: 0.05, thenDragTo: home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
+    /// Opens the app switcher over a private screen, looks for the private text and returns to the app.
+    private func checkSwitcher(hides secret: String, file: StaticString = #filePath, line: UInt = #line, over open: () -> Void) throws {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         var text = ""
-        for _ in 0 ..< 5 {
-            text = try visibleText()
-            if text.contains("Luchina") { break }
+        for _ in 0 ..< 2 {
+            launch()
+            open()
+            XCTAssertTrue(try visibleText().contains(secret), "The text must be visible before the check", file: file, line: line)
+            system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
+                .press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
+            for _ in 0 ..< 5 {
+                text = try visibleText()
+                if text.contains("Luchina") { break }
+            }
+            if app.state == .runningForeground { break }
+            // The gesture opened the Home Screen, which also shows the name of the app. The plan is locked now, so start again.
+            text = "The Home Screen is open"
         }
         let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         shot.name = "switcher"
@@ -43,39 +50,41 @@ final class PrivacyFlowTests: XCTestCase {
         add(shot)
         XCTAssertTrue(text.contains("Luchina"), "The app switcher is not open: \(text)", file: file, line: line)
         XCTAssertFalse(text.contains(secret), text, file: file, line: line)
-        home.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).tap()
+        // A tap on the picture of the app could reach the app and close its dialog.
+        app.activate()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), file: file, line: line)
     }
 
     func testSwitcherHidesADialogAndKeepsIt() throws {
-        launch()
-        tap(any("now.safe"))
-        tap(any("editor.save"))
-        tap(any("send.peer"))
-        XCTAssertTrue(any("send.confirm").appears())
-        try checkSwitcher(hides: "Ben")
+        try checkSwitcher(hides: "Ben") {
+            tap(any("now.safe"))
+            tap(any("editor.save"))
+            tap(any("send.peer"))
+            XCTAssertTrue(any("send.confirm").appears())
+        }
         // The question is still open and works.
+        XCTAssertTrue(any("send.confirm").appears(), (try? visibleText()) ?? "")
         tap(any("send.confirm"))
         XCTAssertTrue(any("delivery.saved").appears())
     }
 
     func testSwitcherHidesAMenu() throws {
-        launch()
-        tap(app.tabBars.buttons.element(boundBy: 1))
-        tap(app.buttons["private.unlock"])
-        tap(any("family.exchange"))
-        tap(any("exchange.invite"))
-        XCTAssertTrue(app.buttons["Ben"].appears())
-        try checkSwitcher(hides: "Ben")
+        try checkSwitcher(hides: "Ben") {
+            app.openTab(1)
+            tap(app.buttons["private.unlock"])
+            tap(any("family.exchange"))
+            tap(any("exchange.invite"))
+            XCTAssertTrue(app.buttons["Ben"].appears())
+        }
     }
 
     func testSwitcherKeepsTypedText() throws {
-        launch()
-        tap(any("now.safe"))
         let field = app.textFields.firstMatch
-        tap(field)
-        field.typeText("Synthetic place")
-        try checkSwitcher(hides: "Synthetic place")
+        try checkSwitcher(hides: "Synthetic place") {
+            tap(any("now.safe"))
+            tap(field)
+            field.typeText("Synthetic place")
+        }
         XCTAssertTrue(field.appears())
         XCTAssertEqual(field.value as? String, "Synthetic place")
     }

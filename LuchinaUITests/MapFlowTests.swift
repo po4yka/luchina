@@ -22,7 +22,7 @@ final class MapFlowTests: XCTestCase {
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
-        tap(app.tabBars.buttons.element(boundBy: 3))
+        app.openTab(3)
         XCTAssertTrue(element("map.empty").waitForExistence(timeout: 8))
         capture("empty-\(locale)")
         // The list creates a row only near the visible part. With large text, the last row is below it.
@@ -50,10 +50,7 @@ final class MapFlowTests: XCTestCase {
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        if !element.waitForExistence(timeout: 4) || !element.isHittable {
-            for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
-        }
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 
