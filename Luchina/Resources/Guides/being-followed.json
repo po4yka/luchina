@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "being-followed",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.walk",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "psni": {
+      "title": "Protect yourself outdoors",
+      "publisher": "Police Service of Northern Ireland",
+      "url": "https://www.psni.police.uk/safety-and-support/keeping-safe/protecting-yourself/out-and-about/protect-yourself-outdoors",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "protectuk": {
+      "title": "Personal security",
+      "publisher": "ProtectUK",
+      "url": "https://www.protectuk.police.uk/advice-and-guidance/risk/personal-security",
+      "region": "GB",
+      "published": "2022-03-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "longbeach": {
+      "title": "Robbery Safety Tips",
+      "publisher": "Long Beach Police Department",
+      "url": "https://www.longbeach.gov/police/how-do-i/prevent-crime/robbery-safety-tips/",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Someone follows you",
+    "ru": "Вас преследуют"
+  },
+  "scope": {
+    "en": "For a person or a vehicle that seems to follow you outdoors.",
+    "ru": "Если вам кажется, что за вами идёт человек или едет машина."
+  },
+  "terms": {
+    "en": "followed following stalker chase street car vehicle",
+    "ru": "преследуют преследует преследование следят идёт за мной едет за мной улица машина"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Go directly to the nearest busy or well-lit place, for example an open shop. Do this at the first sign. You do not have to be sure.",
+        "ru": "Сразу идите в ближайшее людное или хорошо освещённое место, например в открытый магазин. Делайте это при первых признаках. Быть уверенным не обязательно."
+      },
+      "support": [
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        },
+        {
+          "source": "toronto",
+          "passage": "If being followed, cross the street"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number. If you are in immediate danger and there are people near, call out loudly for help.",
+        "ru": "Позвоните в экстренную службу. Если опасность рядом и вокруг есть люди, громко зовите на помощь."
+      },
+      "support": [
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To check if someone follows you, cross the street, more than once if necessary.",
+        "ru": "Чтобы проверить, идут ли за вами, перейдите улицу, при необходимости несколько раз."
+      },
+      "support": [
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person still follows you, go into a home or business where there are people, or ask a passerby for help. Do not go into a small closed place where you can be trapped.",
+        "ru": "Если за вами всё ещё идут, зайдите в дом или заведение, где есть люди, или попросите помощи у прохожего. Не заходите в тесное закрытое место, где вас могут запереть."
+      },
+      "support": [
+        {
+          "source": "toronto",
+          "passage": "If being followed, cross the street"
+        },
+        {
+          "source": "psni",
+          "passage": "What to do if you think you’re being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a car, close the windows and lock the doors and the boot. Keep the car moving, even if slowly. Call the police. Do not drive home. If you can, drive to the nearest open police station.",
+        "ru": "В машине закройте окна, заприте двери и багажник. Не останавливайтесь, даже если едете медленно. Позвоните в полицию. Не езжайте домой. Если можете, езжайте к ближайшему открытому отделению полиции."
+      },
+      "support": [
+        {
+          "source": "protectuk",
+          "passage": "Motor vehicles and travel"
+        },
+        {
+          "source": "longbeach",
+          "passage": "If you are driving and believe you are being followed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When you are safe, write down the registration number of the vehicle and what the driver looked like. Tell the police.",
+        "ru": "Когда будете в безопасности, запишите номер машины и приметы водителя. Сообщите их полиции."
+      },
+      "support": [
+        {
+          "source": "psni",
+          "passage": "What to do if you're being followed by an unknown vehicle"
+        }
+      ]
+    }
+  ]
+}

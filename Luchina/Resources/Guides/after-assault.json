@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "id": "after-assault",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cross.case.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "polisen": {
+      "title": "Misshandel",
+      "publisher": "Polisen (Swedish Police Authority)",
+      "url": "https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/misshandel/",
+      "region": "SE",
+      "published": "2026-01-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "toronto": {
+      "title": "Street Robbery Safety",
+      "publisher": "Toronto Police Service",
+      "url": "https://www.tps.ca/crime-prevention/street-robbery-safety/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "proppk": {
+      "title": "Körperverletzung",
+      "publisher": "Polizeiliche Kriminalprävention der Länder und des Bundes",
+      "url": "https://www.polizei-beratung.de/infos-fuer-betroffene/koerperverletzung/",
+      "region": "DE",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "bmj": {
+      "title": "Was tun nach einer Körperverletzung?",
+      "publisher": "hilfe-info.de, German Federal Ministry of Justice",
+      "url": "https://www.hilfe-info.de/Webs/hilfeinfo/DE/Merkblaetter/17-merkblatt_koerperverletzung.html",
+      "region": "DE",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "polisennara": {
+      "title": "Om jag anmäler våld i nära relation",
+      "publisher": "Polisen (Swedish Police Authority)",
+      "url": "https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/vald-i-nara-relationer/om-jag-anmaler-vald-i-nara-relation/",
+      "region": "SE",
+      "published": "2026-01-20",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "After an attack",
+    "ru": "После нападения"
+  },
+  "scope": {
+    "en": "For a person whom someone hit, kicked or hurt in another way.",
+    "ru": "Если вас ударили, избили или ранили другим способом."
+  },
+  "terms": {
+    "en": "attacked beaten hit punched assault injuries evidence report police",
+    "ru": "напали избили побили ударили нападение побои травмы полиция заявление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are still in danger, go to a safe place if you can. Call the emergency number.",
+        "ru": "Если опасность не прошла, уйдите в безопасное место, если можете. Позвоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "polisen",
+          "passage": "Gör en polisanmälan"
+        },
+        {
+          "source": "toronto",
+          "passage": "If You Are a Victim"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help. Ask the doctor to record your injuries. For strong bleeding, use the card “Severe bleeding”.",
+        "ru": "Обратитесь за медицинской помощью. Попросите врача записать ваши травмы. При сильном кровотечении откройте карточку «Сильное кровотечение»."
+      },
+      "support": [
+        {
+          "source": "proppk",
+          "passage": "Lassen Sie Ihre Verletzungen medizinisch behandeln"
+        },
+        {
+          "source": "bmj",
+          "passage": "Was tun, wenn Sie Opfer einer Körperverletzung wurden?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take photos of your injuries. Take more photos some days later, because bruises can show later.",
+        "ru": "Сфотографируйте травмы. Через несколько дней сделайте ещё снимки: синяки могут проявиться позже."
+      },
+      "support": [
+        {
+          "source": "polisennara",
+          "passage": "Detta kan du själv göra"
+        },
+        {
+          "source": "bmj",
+          "passage": "Was tun, wenn Sie Opfer einer Körperverletzung wurden?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not wash the clothes that you wore. Put them in paper bags for the police. Do not tidy the place if it happened in your home.",
+        "ru": "Не стирайте одежду, которая была на вас. Сложите её в бумажные пакеты для полиции. Если это случилось у вас дома, не убирайте там."
+      },
+      "support": [
+        {
+          "source": "polisennara",
+          "passage": "Detta kan du själv göra"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write down what the attacker looked like: clothes, hair, glasses, tattoos. Write down the names and telephone numbers of witnesses.",
+        "ru": "Запишите, как выглядел нападавший: одежда, причёска, очки, татуировки. Запишите имена и телефоны свидетелей."
+      },
+      "support": [
+        {
+          "source": "proppk",
+          "passage": "Prägen Sie sich nach Möglichkeit Aussehen und Bekleidung"
+        },
+        {
+          "source": "bmj",
+          "passage": "Was tun, wenn Sie Opfer einer Körperverletzung wurden?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Report the attack to the police. If you can, take a person whom you trust with you. The time limits depend on the country.",
+        "ru": "Заявите о нападении в полицию. Если можете, возьмите с собой того, кому доверяете. Сроки зависят от страны."
+      },
+      "support": [
+        {
+          "source": "proppk",
+          "passage": "Zeigen Sie die Straftat bei der Polizei an"
+        },
+        {
+          "source": "polisen",
+          "passage": "Gör en polisanmälan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are afraid or not sure what to do, ask friends, family or a victim support service for help.",
+        "ru": "Если вам страшно или вы не знаете, что делать, попросите помощи у друзей, родных или службы поддержки пострадавших."
+      },
+      "support": [
+        {
+          "source": "bmj",
+          "passage": "Was tun, wenn Sie Opfer einer Körperverletzung wurden?"
+        }
+      ]
+    }
+  ]
+}
