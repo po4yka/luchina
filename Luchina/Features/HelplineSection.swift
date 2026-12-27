@@ -14,13 +14,26 @@ struct HelplineSection: View {
                         .accessibilityIdentifier("guide.helpline.none")
                 }
                 ForEach(lines) { line in
+                    let details = line.details(app)
+                    // VoiceOver makes a pause at a comma, but not at each line break.
+                    let spokenDetails = details.replacingOccurrences(of: "\n", with: ", ")
                     if let url = URL(string: "tel:\(line.digits)") {
                         Link(destination: url) {
-                            DetailLabel(title: app.text("Call \(line.number)"), detail: line.details(app), symbol: "phone")
-                                .contentShape(.rect)
+                            // A list wraps a `Label` around its icon at large text sizes and indents each line of the details.
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                Image(systemName: "phone").foregroundStyle(.blue)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(app.text("Call \(line.number)")).foregroundStyle(Color.primary)
+                                    Text(details).font(.subheadline).foregroundStyle(Color(uiColor: .secondaryLabel))
+                                }
+                                .fixedSize(horizontal: false, vertical: true)
+                                .multilineTextAlignment(.leading)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .contentShape(.rect)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel(app.text("Call the helpline \(line.spoken) · \(line.details(app)) · \(app.regionName(app.region))", table: "Helplines"))
+                        .accessibilityLabel(app.text("Call the helpline \(line.spoken) · \(spokenDetails) · \(app.regionName(app.region))", table: "Helplines"))
                         .accessibilityIdentifier("guide.helpline.\(line.digits)")
                     }
                     VStack(alignment: .leading, spacing: 0) {
