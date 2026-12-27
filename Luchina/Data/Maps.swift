@@ -144,11 +144,15 @@ struct TileHeader: Equatable, Sendable {
     /// The root directory, the metadata, the leaf directories and the tiles.
     let sections: [Range<UInt64>]
 
+    /// The type and the compression of the tiles, as the header stores them.
+    enum Tiles { case vector, webP }
+
     /// - Parameter size: the size of the complete file.
-    init(_ data: Data, size: Int) throws(PackageError) {
+    init(_ data: Data, size: Int, tiles: Tiles = .vector) throws(PackageError) {
         let bytes = [UInt8](data.prefix(127))
-        // Version 3, compressed with gzip, with vector tiles.
-        guard bytes.count == 127, bytes.starts(with: Array("PMTiles".utf8)), bytes[7] == 3, bytes[97] == 2, bytes[98] == 2, bytes[99] == 1,
+        // Version 3 with a gzip directory. Vector tiles have gzip too, and WebP tiles have no more compression.
+        let (compression, type): (UInt8, UInt8) = tiles == .vector ? (2, 1) : (1, 4)
+        guard bytes.count == 127, bytes.starts(with: Array("PMTiles".utf8)), bytes[7] == 3, bytes[97] == 2, bytes[98] == compression, bytes[99] == type,
               bytes[100] <= bytes[101], bytes[101] <= 22 else { throw .invalid }
         // The root directory, the metadata, the leaf directories and the tiles must be in the file.
         var sections: [Range<UInt64>] = []
@@ -168,6 +172,11 @@ struct TileHeader: Equatable, Sendable {
     }
 
     var center: CLLocationCoordinate2D { .init(latitude: (south + north) / 2, longitude: (west + east) / 2) }
+
+    /// The area that both boxes contain, in square degrees.
+    func overlap(_ other: Self) -> Double {
+        max(0, min(east, other.east) - max(west, other.west)) * max(0, min(north, other.north) - max(south, other.south))
+    }
 
     /// The zoom level that shows the complete area in a view. The world has a width of 512 points at level 0.
     func zoomToFit(width: Double, height: Double) -> Double {
@@ -196,7 +205,16 @@ struct TileCheck {
     private let header: TileHeader
     private var leafBytes: UInt64 = 0
 
-    static func run(_ file: FileHandle, _ header: TileHeader) throws {
+    static func open(_ url: URL, _ tiles: TileHeader.Tiles) throws -> TileHeader {
+        let file = try FileHandle(forReadingFrom: url)
+        defer { try? file.close() }
+        let start = try file.read(upToCount: 127) ?? Data()
+        let header = try TileHeader(start, size: Int(file.seekToEnd()), tiles: tiles)
+        try run(file, header)
+        return header
+    }
+
+    private static func run(_ file: FileHandle, _ header: TileHeader) throws {
         var check = Self(file: file, header: header)
         if !header.sections[1].isEmpty {
             // This reader refuses deep nesting.
@@ -290,6 +308,21 @@ struct TileCheck {
     }
 }
 
+/// An installed package with satellite images. The map shows them below its streets and names.
+struct SavedImages: Equatable, Sendable {
+    static let tilesPath = "images.pmtiles"
+
+    let manifest: PackageManifest
+    let tiles: URL
+    let header: TileHeader
+
+    init(_ package: InstalledPackage) throws {
+        guard package.manifest.type == .images, let tiles = package.url(Self.tilesPath) else { throw PackageError.invalid }
+        header = try TileCheck.open(tiles, .webP)
+        (manifest, self.tiles) = (package.manifest, tiles)
+    }
+}
+
 /// An installed map package that the app can open.
 struct SavedArea: Identifiable, Sendable {
     static let tilesPath = "map.pmtiles"
@@ -311,11 +344,7 @@ struct SavedArea: Identifiable, Sendable {
 
     init(_ package: InstalledPackage) throws {
         guard package.manifest.type == .map, let tiles = package.url(Self.tilesPath) else { throw PackageError.invalid }
-        let file = try FileHandle(forReadingFrom: tiles)
-        defer { try? file.close() }
-        let start = try file.read(upToCount: 127) ?? Data()
-        header = try TileHeader(start, size: Int(file.seekToEnd()))
-        try TileCheck.run(file, header)
+        header = try TileCheck.open(tiles, .vector)
         manifest = package.manifest
         self.tiles = tiles
         let road = package.manifest.files.first { $0.path == Self.routesPath }
