@@ -1,5 +1,5 @@
 {
-  "content": "1d195fcfa387111e",
+  "content": "e1c4e96e1876e531",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -63,6 +63,35 @@
         },
         {
           "text": "The card omits the rules for a paper letter and for e-mail.",
+          "resolution": "Left out on purpose. The scope is a call or a message."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1d195fcfa387111e",
+      "findings": [
+        {
+          "text": "The call to the police depended on the result of the check. BKA says to inform the police immediately.",
+          "resolution": "Corrected. The call no longer waits for contact with the person."
+        },
+        {
+          "text": "Transfers and gift cards were not named.",
+          "resolution": "Added from RCMP."
+        },
+        {
+          "text": "The conflict about the end of the call is not visible on the card.",
+          "resolution": "It stays open for the owner in the first round."
+        },
+        {
+          "text": "The recording of a voice had no citation, and a Russian phrase about photos was confusing.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "The rules for a paper letter and other small details are missing.",
           "resolution": "Left out on purpose. The scope is a call or a message."
         }
       ]

@@ -1,5 +1,5 @@
 {
-  "content": "390157c0500bb234",
+  "content": "19cd2d0f145bb609",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -56,6 +56,35 @@
         {
           "text": "The card omits the hotline for missing children, passwords and smaller descriptions.",
           "resolution": "The app shows numbers for a region in another place. The smaller details are left out on purpose, because the officers ask for them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "390157c0500bb234",
+      "findings": [
+        {
+          "text": "A quick search comes before the call. NCMEC says to call immediately.",
+          "resolution": "The search is only a quick look nearby, and step two forbids a delay for a long search."
+        },
+        {
+          "text": "The search of beds and laundry can disagree with the protection of evidence.",
+          "resolution": "NCMEC asks for the search. The card limits it to the child and leaves other things in place."
+        },
+        {
+          "text": "The hotline and the entry in the police database are missing.",
+          "resolution": "The hotline number depends on the region, and a card cannot contain it. The database is a rule for the USA."
+        },
+        {
+          "text": "Some Russian phrases were unclear or illogical, and “search” could mean the search for the child.",
+          "resolution": "Corrected in steps three, four, six and nine."
+        },
+        {
+          "text": "Smaller details for the description are missing.",
+          "resolution": "Left out on purpose, because the officers ask for them."
         }
       ]
     }

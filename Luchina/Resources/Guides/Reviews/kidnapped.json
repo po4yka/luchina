@@ -1,5 +1,5 @@
 {
-  "content": "460c8cc2eeeebcb7",
+  "content": "8a4066a328bc496c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -64,6 +64,31 @@
         {
           "text": "The card omits smaller details of the sources: household work, the number of kidnappers and their weapons, solid walls, help for the remaining hostages.",
           "resolution": "Left out on purpose. They do not change the main actions, and the card is already long."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "460c8cc2eeeebcb7",
+      "findings": [
+        {
+          "text": "Again: the conflicts about hands, escape, resistance and the locked room are not visible on the card.",
+          "resolution": "See the first round. The card shows one action, and the pull request names the conflicts for the owner."
+        },
+        {
+          "text": "Several Russian phrases were weaker or less clear than the English text.",
+          "resolution": "Corrected in steps four, five, nine and eleven. The word for special forces stays, because it is clear to the reader."
+        },
+        {
+          "text": "The review file did not seem to contain the FCDO passage.",
+          "resolution": "It does. The FCDO page helps to arrange a medical check if needed."
+        },
+        {
+          "text": "Small details of the sources are missing.",
+          "resolution": "Left out on purpose, as in the second round."
         }
       ]
     }
