@@ -29,6 +29,14 @@ final class BookFlowTests: XCTestCase {
         element.tap()
     }
 
+    /// The system can start a background download late. A new book is above the other rows, and `reach` scrolls only down.
+    /// So wait at the top of the list.
+    private func openBook(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let row = app.buttons["book.\(id)"]
+        for _ in 0 ..< 12 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
+        tap(row, file: file, line: line)
+    }
+
     private func capture(_ name: String) {
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = name
@@ -60,7 +68,7 @@ final class BookFlowTests: XCTestCase {
         }
         capture("set")
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.wikivoyage.ru"])
+        openBook("book.wikivoyage.ru")
         XCTAssertTrue(app.descendants(matching: .any)["book.notice"].firstMatch.waitForExistence(timeout: 10))
         // The book works without the server.
         server.stop()
@@ -111,7 +119,7 @@ final class BookFlowTests: XCTestCase {
         XCTAssertEqual(travel.value as? String, "0")
         capture("manuals")
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.manual-git.en"])
+        openBook("book.manual-git.en")
         tap(app.webViews.links["sample-rebase"])
         let code = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'rebase --onto main'")).firstMatch
         XCTAssertTrue(code.waitForExistence(timeout: 8))
@@ -165,7 +173,7 @@ final class BookFlowTests: XCTestCase {
         tap(app.buttons["books.choose"])
         tap(app.buttons["books.check"])
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.damaged.en"])
+        openBook("book.damaged.en")
         XCTAssertTrue(app.descendants(matching: .any)["book.damaged"].firstMatch.waitForExistence(timeout: 10))
         capture("damaged")
         app.navigationBars.buttons.element(boundBy: 0).tap()
