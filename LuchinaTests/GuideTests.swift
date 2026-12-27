@@ -51,13 +51,15 @@ private func approved(_ id: String) throws -> Bool {
 func `a guide without the decision of the owner stays hidden`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
+    // One index for all texts. A new index for each text took more than two minutes.
+    let search = GuideSearch(app)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
         #expect(try shown.contains(id) == approved(id), "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(try Guide.matching(text, in: app).contains { $0.id == id } == approved(id), "\(id)")
+            #expect(try search.find(text).contains { $0.id == id } == approved(id), "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
@@ -116,6 +118,42 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     var guide = try object("cpr-adult")
     guide["medical"] = false
     #expect(try !visible(both, NSNull(), file: JSONSerialization.data(withJSONObject: guide)))
+}
+
+@Test func `a guide is discreet only if its file says so`() throws {
+    func guide(_ value: Any?) throws -> Guide {
+        var file = try object("burns")
+        file["discreet"] = value
+        return try Guide(GuideDocument.load(JSONSerialization.data(withJSONObject: file), id: "burns"), .english)
+    }
+    #expect(try guide(true).discreet)
+    #expect(try !guide(false).discreet)
+    #expect(try !guide(nil).discreet)
+    #expect(throws: (any Error).self) { try guide("true") }
+}
+
+/// A change of the text for discreet guides must not cancel the checks of the other guides.
+@Test func `only a discreet guide includes the discreet text in its code`() throws {
+    let changed = GuideReview.discreetInterface + Data("x".utf8)
+    for (id, data) in GuideLibrary.bundledFiles {
+        let isDiscreet = try GuideDocument.load(data, id: id).discreet == true
+        #expect((GuideReview.content(data) != GuideReview.content(data, discreet: changed)) == isDiscreet, "\(id)")
+    }
+    // The first 16 hexadecimal digits of SHA-256, as in `verify-guides.py`.
+    for (file, expected) in [(#"{"discreet":true}"#, "80fdb7414cf2006a"), (#"{"discreet":false}"#, "2d18167492827145")] {
+        #expect(GuideReview.content(Data(file.utf8), interface: Data("a".utf8), discreet: Data("b".utf8)) == expected)
+    }
+}
+
+@Test @MainActor func `the session keeps the place in a guide but not in a discreet guide`() {
+    let session = Session()
+    var guide = Guide(id: "test", title: "Test", icon: "book", keywords: "", steps: [.init(text: "One"), .init(text: "Two")])
+    session.guide = OpenGuide(guide: guide, step: 1)
+    session.lock()
+    #expect(session.guide?.step == 1)
+    guide.discreet = true
+    session.guide = OpenGuide(guide: guide, step: 1)
+    #expect(session.guide == nil)
 }
 
 @Test func `a withdrawn version is hidden and a later version is not`() throws {
@@ -217,6 +255,23 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("extreme-cold", ["infant": 1]),
     ("go-bag", ["days": 3]),
     ("missing-relative", ["wait": 24]),
+    ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
+    ("avalanche", ["time": 15, "slope": 30]),
+    ("camp-site", ["bears": 200, "food": 200]),
+    ("campfire", ["tents": 15, "flames": 3, "clear": 10, "depth": 1, "size": 3]),
+    ("camping-carbon-monoxide", ["tents": 6]),
+    ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
+    ("lightning", ["wait": 30]),
+    ("mercury-spill", ["air": 24]),
+    ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
+    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("river-crossing", ["pole": 2]),
+    ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
+    ("unexploded-device", ["phone": 100]),
+    ("wildfire-near-home", ["mask": 95, "zone": 30]),
+    ("wood-stove", ["clear": 3]),
+    ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
+    ("spiked-drink", ["watch": 24, "trace": 12]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)

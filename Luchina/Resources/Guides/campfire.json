@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "campfire",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "flame.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "smokeybuild": {
+      "title": "How to Build a Campfire: Step-by-Step Guide",
+      "publisher": "USDA Forest Service, Smokey Bear",
+      "url": "https://smokeybear.com/how-to-build-a-campfire",
+      "region": "US",
+      "published": "2026-11-13",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "smokeyout": {
+      "title": "Campfire Safety",
+      "publisher": "USDA Forest Service, Smokey Bear",
+      "url": "https://smokeybear.com/campfire-safety",
+      "region": "US",
+      "published": "2026-11-09",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "chescamp": {
+      "title": "Camping safety",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/outdoor-safety/camping-safety/",
+      "region": "GB",
+      "published": "2025-07-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "tents": {
+      "amount": 15,
+      "unit": "foot",
+      "source": "smokeybuild",
+      "quote": "at least 15 feet from tents, vegetation, and low-hanging branches"
+    },
+    "flames": {
+      "amount": 3,
+      "unit": "count",
+      "source": "smokeybuild",
+      "quote": "at least 3 times the height of the flames"
+    },
+    "clear": {
+      "amount": 10,
+      "unit": "foot",
+      "source": "smokeybuild",
+      "quote": "at least a 10-foot diameter of burnable material"
+    },
+    "depth": {
+      "amount": 1,
+      "unit": "foot",
+      "source": "smokeybuild",
+      "quote": "dig down about 1 foot"
+    },
+    "size": {
+      "amount": 3,
+      "unit": "foot",
+      "source": "smokeybuild",
+      "quote": "three feet high or three feet across"
+    }
+  },
+  "title": {
+    "en": "Make a campfire",
+    "ru": "Как развести костёр"
+  },
+  "scope": {
+    "en": "For a fire outdoors, for heat or to cook. Never light a fire in a tent or another closed shelter.",
+    "ru": "Для костра на открытом воздухе, чтобы согреться или приготовить еду. Никогда не разводите огонь в палатке или другом закрытом укрытии."
+  },
+  "terms": {
+    "en": "campfire fire bonfire firewood kindling matches lighter camp heat fire pit fire ban",
+    "ru": "костёр костер огонь дрова растопка спички зажигалка поход лагерь согреться кострище запрет разжечь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "First find out if a fire is allowed. Do not light a fire or dig a fire pit if the law, a fire ban or the rules of the place prohibit it. Do not light a fire in dry, windy or other dangerous weather.",
+        "ru": "Сначала узнайте, можно ли здесь разводить огонь. Не разводите костёр и не копайте яму, если это запрещают закон, действующий запрет на огонь или правила места. Не разводите огонь в сухую, ветреную или другую опасную погоду."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "What should I check before building a campfire?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never light a fire in a tent or another closed shelter. Carbon monoxide has no smell and can kill.",
+        "ru": "Никогда не разводите огонь в палатке или другом закрытом укрытии. Угарный газ не пахнет и может убить."
+      },
+      "support": [
+        {
+          "source": "chescamp",
+          "passage": "Be carbon monoxide aware"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose a level place with open sky above it and no wind. Stay away from open fields. Keep the fire at least {tents} feet from tents, plants and low branches. The empty space above the fire must be at least {flames} times as high as the flames.",
+        "ru": "Выберите ровное место под открытым небом, где нет ветра. Не разводите костёр в открытом поле. От палаток, растений и низких веток до огня должно быть не меньше {tents} футов. Свободная высота над костром должна быть хотя бы в {flames} раза больше высоты пламени."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Step 1: Where should I build my campfire and how do I prepare the fire ring?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is a fire pit with a metal ring or a circle of stones, use it. If there is none and digging is allowed, dig a pit about {depth} foot deep and put a metal ring or stones around it. In both cases, remove everything that can burn from a circle at least {clear} feet across.",
+        "ru": "Если есть готовое кострище с металлическим кольцом или кругом из камней, используйте его. Если его нет и копать разрешено, выкопайте яму глубиной около {depth} фута и обложите её камнями или поставьте металлическое кольцо. В обоих случаях уберите всё, что может гореть, из круга диаметром не меньше {clear} футов."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Use an existing fire pit or prepare your own"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you light the fire, put water and a shovel next to it. An adult must watch the fire all the time. Keep young children and pets away.",
+        "ru": "До того как зажечь огонь, поставьте рядом воду и положите лопату. Взрослый должен следить за костром всё время. Не подпускайте маленьких детей и животных."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Step 4: How do I light and tend the campfire?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Collect dry wood from the ground. Do not cut trees or branches. Put small dry twigs, leaves, grass or needles in the centre, then thin dry sticks, then larger dry wood. Light the small material in the centre with a match or a lighter. Never use petrol or another liquid that burns.",
+        "ru": "Собирайте сухие дрова с земли. Не рубите деревья и ветки. В центр положите мелкие сухие веточки, листья, траву или хвою, затем тонкие сухие палочки, потом сухие дрова потолще. Подожгите мелкую растопку в центре спичкой или зажигалкой. Никогда не используйте бензин и другие горючие жидкости."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Step 2: How do I gather firewood? Tinder, kindling, and fuel wood"
+        },
+        {
+          "source": "smokeybuild",
+          "passage": "Step 4: How do I light and tend the campfire?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the fire small: not more than {size} feet high and {size} feet across. Never burn rubbish, spray cans, containers under pressure, batteries, glass or aluminium.",
+        "ru": "Держите огонь небольшим: не больше {size} футов в высоту и {size} футов в ширину. Никогда не бросайте в костёр мусор, аэрозольные баллончики, ёмкости под давлением, батарейки, стекло и алюминий."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Step 4: How do I light and tend the campfire?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the fire gets to the plants around the pit, or embers fly out of it, call the emergency number at once.",
+        "ru": "Если огонь перекинулся на растения вокруг или из костра летят горящие угли, сразу звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "smokeyout",
+          "passage": "Step 02 What You’ll Need"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not leave the fire while it burns or is hot. Before you go, put it out as in the card “Put out a campfire”.",
+        "ru": "Не уходите от костра, пока он горит или ещё горячий. Перед уходом потушите его по карточке «Как потушить костёр»."
+      },
+      "support": [
+        {
+          "source": "smokeybuild",
+          "passage": "Step 5: How do I put out a campfire?"
+        }
+      ]
+    }
+  ]
+}

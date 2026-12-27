@@ -1,6 +1,6 @@
 # Packages
 
-A package adds public content to the app: a map, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
+A package adds public content to the app: a map, satellite images, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
 **No package is available now.** There is no server and no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
 
@@ -56,11 +56,11 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | --- | --- |
 | `format` | `1`. The app refuses a different number. |
 | `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
-| `type` | `map`, `book`, `document`, `guides` or `model` |
+| `type` | `map`, `book`, `document`, `guides`, `model` or `images` |
 | `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
 | `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
 | `name` | Text for each interface language. `en` is required and is the fallback. |
-| `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. |
+| `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. For images, it is the last day of their period. |
 | `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. |
 | `license`, `attribution`, `source` | Required text and an HTTPS address. The app shows them before the download. |
 | `size` | The sum of the file sizes in bytes. It is the size of the download and of the installed package. |
@@ -68,7 +68,7 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 
 A path has at most 200 characters and 8 parts. Each part contains only `A`–`Z`, `a`–`z`, `0`–`9`, `.`, `_` and `-`, and does not start with a dot. Two paths that differ only in letter case are duplicates. A path cannot be a folder of another path. A manifest has at most 1 MiB and a catalog at most 8 MiB.
 
-Format 1 has no dependencies. A package must work without other packages. A dependency needs a new format number, so an earlier app refuses it.
+Format 1 has no dependencies. A package must work without other packages. The only exception is `images`, which adds a layer to a [map](MAPS.md#satellite-images). A dependency needs a new format number, so an earlier app refuses it.
 
 ## Checks and installation
 

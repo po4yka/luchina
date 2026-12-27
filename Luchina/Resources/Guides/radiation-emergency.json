@@ -1,0 +1,169 @@
+{
+  "format": 1,
+  "id": "radiation-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "atom",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "readyrad": {
+      "title": "Radiation Emergencies",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/radiation",
+      "region": "US",
+      "published": "2025-01-07",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "arrive": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "readyrad",
+      "quote": "you will have 10 minutes or more to find an adequate shelter"
+    },
+    "stay": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "readyrad",
+      "quote": "for the first 24 hours unless threatened by an immediate hazard"
+    }
+  },
+  "title": {
+    "en": "Radiation emergency",
+    "ru": "Радиационная опасность"
+  },
+  "scope": {
+    "en": "For a nuclear explosion, an accident at a nuclear power station or another release of radiation.",
+    "ru": "Для ядерного взрыва, аварии на атомной станции и другого выброса радиации."
+  },
+  "terms": {
+    "en": "radiation nuclear explosion bomb fallout nuclear power station accident shelter",
+    "ru": "радиация ядерный взрыв атомная бомба радиоактивные осадки АЭС авария на станции реактор укрытие"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Go into the nearest building immediately and take pets with you. Go to the basement or to the centre of the building, away from windows. The more walls between you and the outside, the better. Brick and concrete protect best.",
+        "ru": "Немедленно зайдите в ближайшее здание и возьмите с собой животных. Спуститесь в подвал или уйдите в середину здания, подальше от окон. Чем больше стен между вами и улицей, тем лучше. Лучше всего защищают кирпич и бетон."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "Stay Safe DURING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is a warning of a nuclear explosion, get behind anything that can protect you from the blast. If you are outside, lie face down to protect bare skin from heat and flying objects. After the blast wave, go into the nearest building as fast as you can.",
+        "ru": "Если предупредили о ядерном взрыве, укройтесь за любой преградой. Если вы на улице, лягте лицом вниз, чтобы защитить открытую кожу от жара и летящих обломков. Когда пройдёт ударная волна, как можно быстрее зайдите в ближайшее здание."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "NUCLEAR DETONATIONS:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After the explosion you have {arrive} minutes or more before radioactive dust falls. If you can safely reach a basement or a building with several floors in a few minutes, go there at once. Underground car parks and metro stations are also good.",
+        "ru": "После взрыва до выпадения радиоактивной пыли есть {arrive} минут или больше. Если за несколько минут можно безопасно добраться до подвала или многоэтажного здания, сразу идите туда. Подойдут и подземная парковка, и метро."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "GET INSIDE: After a detonation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Close windows, doors and chimney dampers. Turn off fans, air conditioners and heating that bring in air from outside.",
+        "ru": "Закройте окна, двери и заслонки дымохода. Выключите вентиляторы, кондиционеры и отопление, которые берут воздух с улицы."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "STAY INSIDE:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you were outside, take off your outer clothes carefully, so that the dust does not fly up. Do not touch your eyes, nose or mouth. Put the clothes in a bag, away from people and pets.",
+        "ru": "Если вы были на улице, осторожно снимите верхнюю одежду, чтобы не поднять пыль. Не трогайте глаза, нос и рот. Уберите одежду в пакет, подальше от людей и животных."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "Be Safe AFTER"
+        },
+        {
+          "source": "readyrad",
+          "passage": "Build an Emergency Supply Kit."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash with soap and water, also your hair. If you cannot wash, wipe the skin and hair that were not covered with a clean wet cloth. Do not use household cleaning wipes on the skin. Hand sanitizer does not protect you from radioactive dust. Gently brush pets that were outside and wash them with soap and water.",
+        "ru": "Вымойтесь с мылом, в том числе вымойте волосы. Если помыться нельзя, протрите чистой влажной тканью кожу и волосы, которые на улице не были закрыты. Не протирайте кожу салфетками для уборки. Антисептик для рук не защищает от радиоактивной пыли. Животных, которые были на улице, осторожно расчешите щёткой и вымойте с мылом."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "Be Safe AFTER"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in the basement or in the centre of the building for the first {stay} hours, unless the authorities say that you can leave or there is a direct danger, such as fire, a gas leak, a collapse or a serious injury. After that, wait until the authorities say that you can go out.",
+        "ru": "Первые {stay} часа оставайтесь в подвале или в середине здания. Выходите раньше, только если разрешили власти или есть прямая угроза: пожар, утечка газа, обрушение или тяжёлая травма. Потом ждите, пока власти не разрешат выйти."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "Remain in the most protective location"
+        },
+        {
+          "source": "readyrad",
+          "passage": "STAY INSIDE:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Eat and drink only what was inside the building or in sealed containers. Wipe containers that were outside with a damp cloth first, and put the cloth into a closed plastic bag. Do not eat food from the garden until the authorities allow it.",
+        "ru": "Ешьте и пейте только то, что было в здании или в герметичной, невскрытой упаковке. Упаковку, которая была на улице, сначала протрите влажной тканью, а ткань уберите в закрытый пакет. Не ешьте продукты с огорода, пока власти не разрешат."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "Be Safe AFTER"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the official messages. If there is no direct danger inside, leave only when and how the authorities tell you. Return only when they allow it. If somebody needs urgent medical help, call the emergency number.",
+        "ru": "Следите за официальными сообщениями. Если внутри нет прямой угрозы, выходите и уезжайте, только когда и как скажут власти. Возвращайтесь, только когда они разрешат. Если кому-то срочно нужна медицинская помощь, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "readyrad",
+          "passage": "STAY TUNED:"
+        },
+        {
+          "source": "readyrad",
+          "passage": "Be Safe AFTER"
+        }
+      ]
+    }
+  ]
+}

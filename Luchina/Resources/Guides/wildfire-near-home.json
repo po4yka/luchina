@@ -1,0 +1,153 @@
+{
+  "format": 1,
+  "id": "wildfire-near-home",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "tree.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "readyfire": {
+      "title": "Wildfires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/wildfires",
+      "region": "US",
+      "published": "2026-11-18",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "mask": {
+      "amount": 95,
+      "unit": "count",
+      "source": "readyfire",
+      "quote": "Use an N95 mask to protect yourself from smoke inhalation"
+    },
+    "zone": {
+      "amount": 30,
+      "unit": "foot",
+      "source": "readyfire",
+      "quote": "for at least 30 feet from your home"
+    }
+  },
+  "title": {
+    "en": "Wildfire near your home",
+    "ru": "Лесной пожар рядом с домом"
+  },
+  "scope": {
+    "en": "For a fire in a forest or grass that comes near your home. If there is only smoke, use the card “Wildfire smoke”.",
+    "ru": "Для пожара в лесу, поле или степи, который подходит к дому. Если рядом только дым, откройте карточку «Дым от лесного пожара»."
+  },
+  "terms": {
+    "en": "wildfire forest fire grass fire evacuation flames near house village burning",
+    "ru": "лесной пожар горит лес горит трава огонь подходит к дому посёлок поселок эвакуация пал степь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the authorities tell you to leave, leave immediately. Take your pets, emergency bag and documents only if this does not delay you. Use the card “Evacuation”.",
+        "ru": "Если власти велят уходить, уходите немедленно. Возьмите животных, тревожный чемоданчик и документы, только если это вас не задержит. Действуйте по карточке «Эвакуация»."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Stay Safe During"
+        },
+        {
+          "source": "readyfire",
+          "passage": "Prepare for Wildfires"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the fire has cut you off, call the emergency number and say exactly where you are. Help can come late or not at all. Turn on the lights so that rescuers can find you.",
+        "ru": "Если огонь отрезал путь, звоните в экстренную службу и точно скажите, где вы. Помощь может прийти поздно или не прийти. Включите свет, чтобы спасатели вас нашли."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "If trapped, call 9-1-1"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Protect yourself from smoke. Use an N{mask} respirator if you have one. If there is only smoke and nobody told you to leave, stay inside in a room with closed windows and doors, or go to a public building with less smoke.",
+        "ru": "Защищайтесь от дыма. Если есть респиратор класса N{mask}, наденьте его. Если есть только дым и уходить не велели, оставайтесь в комнате с закрытыми окнами и дверями или перейдите в общественное здание, где меньше дыма."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Stay Safe During"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Follow the emergency messages, and learn where the public shelters are open. Charge your phone.",
+        "ru": "Следите за экстренными сообщениями и узнайте, где открыты пункты временного размещения. Зарядите телефон."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Stay Safe During"
+        },
+        {
+          "source": "readyfire",
+          "passage": "Keep your cell phone charged"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before the fire season, keep an area of at least {zone} feet around the house free of dry leaves, rubbish and other things that can burn. Find a water source outside with a hose that reaches each part of your land.",
+        "ru": "До пожароопасного сезона уберите сухие листья, мусор и всё, что может гореть, на {zone} футов вокруг дома или дальше. Подготовьте уличный кран или другой источник воды и шланг, который достаёт до любой части участка."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Prepare for Wildfires"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Learn your ways out and decide where you will go. Prepare an emergency bag. Practise with your family and pets.",
+        "ru": "Узнайте пути эвакуации и решите, куда отправитесь. Соберите тревожный чемоданчик. Потренируйтесь вместе с семьёй и животными."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Prepare for Wildfires"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Return only when the authorities say that it is safe. Stay away from hot ash, burned trees, smouldering rubble and embers. The ground can be hot inside and can burn you or start a new fire.",
+        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Держитесь подальше от горячей золы, обгоревших деревьев, тлеющих обломков и углей. Под землёй может оставаться жар: можно обжечься, или огонь вспыхнет снова."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Returning Home After a Wildfire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To clean up, wear long sleeves and trousers, work gloves, shoes with thick soles and a respirator. Wet the rubble so that there is less dust.",
+        "ru": "Для уборки наденьте одежду с длинными рукавами, длинные брюки, рабочие перчатки, обувь на толстой подошве и респиратор. Смочите обломки, чтобы было меньше пыли."
+      },
+      "support": [
+        {
+          "source": "readyfire",
+          "passage": "Returning Home After a Wildfire"
+        }
+      ]
+    }
+  ]
+}

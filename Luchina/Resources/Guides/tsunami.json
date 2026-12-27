@@ -1,0 +1,166 @@
+{
+  "format": 1,
+  "id": "tsunami",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "water.waves.and.arrow.up",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nwstsu": {
+      "title": "During a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-during",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "readytsu": {
+      "title": "Tsunamis",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/tsunamis",
+      "region": "US",
+      "published": "2026-05-11",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwstsuafter": {
+      "title": "After a Tsunami",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/tsunami-after",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Tsunami",
+    "ru": "Цунами"
+  },
+  "scope": {
+    "en": "For people on a sea coast or in a low place near the sea.",
+    "ru": "Для тех, кто находится на морском побережье или в низине у моря."
+  },
+  "terms": {
+    "en": "tsunami wave sea coast ocean earthquake evacuation high ground",
+    "ru": "цунами волна море побережье океан вода ушла от берега землетрясение эвакуация высота"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "A tsunami can come within minutes. Natural signs: a strong or long earthquake, a loud roar from the sea, water that suddenly rises like a wall or a flood, or water that suddenly goes away and shows the sea floor. One sign or an official warning is enough: leave at once. If you see a sign, do not wait for a warning.",
+        "ru": "Цунами может прийти через несколько минут. Природные признаки: сильное или долгое землетрясение; громкий рёв со стороны моря; внезапный подъём воды стеной или как при наводнении; внезапный уход воды, при котором видно дно. Достаточно одного признака или официального предупреждения: сразу уходите. Если видите признак, не ждите предупреждения."
+      },
+      "support": [
+        {
+          "source": "nwstsu",
+          "passage": "Respond to a Tsunami Warning"
+        },
+        {
+          "source": "readytsu",
+          "passage": "Survive DURING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During an earthquake, first protect yourself: drop to your hands and knees, cover your head and neck, and hold on. When the shaking stops, go at once. Aftershocks can follow: protect yourself again each time.",
+        "ru": "Во время землетрясения сначала защитите себя: опуститесь на четвереньки, прикройте голову и шею и держитесь за опору. Когда тряска прекратится, сразу уходите. Толчки могут повториться: каждый раз снова защищайтесь."
+      },
+      "support": [
+        {
+          "source": "readytsu",
+          "passage": "Survive DURING"
+        },
+        {
+          "source": "nwstsu",
+          "passage": "Respond to a Tsunami Warning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go as high and as far from the sea as you can. Follow the evacuation signs. If you are on a beach and feel an earthquake of any strength, leave the beach.",
+        "ru": "Уходите как можно выше и как можно дальше от моря. Идите по знакам эвакуации. Если вы на пляже и почувствовали землетрясение любой силы, уходите с пляжа."
+      },
+      "support": [
+        {
+          "source": "nwstsu",
+          "passage": "Respond to a Tsunami Warning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you see earthquake damage, stay away from all buildings, bridges and piers: an aftershock can make heavy objects fall. Do not go near fallen power lines. Stay away from rivers that go to the sea.",
+        "ru": "Если видны разрушения от землетрясения, держитесь подальше от любых зданий, мостов и причалов: при новом толчке с них могут упасть тяжёлые предметы. Не подходите к упавшим проводам. Не приближайтесь к рекам, впадающим в море."
+      },
+      "support": [
+        {
+          "source": "nwstsu",
+          "passage": "Respond to a Tsunami Warning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the water has caught you, hold on to something that floats, such as a tree trunk.",
+        "ru": "Если вас захватила вода, держитесь за то, что плавает, например за ствол дерева."
+      },
+      "support": [
+        {
+          "source": "readytsu",
+          "passage": "Survive DURING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a boat at sea, go further out to sea. In a harbour, leave the boat and go inland to high ground.",
+        "ru": "На судне в море уходите дальше от берега. В гавани оставьте судно и уходите вглубь суши, на высокое место."
+      },
+      "support": [
+        {
+          "source": "readytsu",
+          "passage": "Survive DURING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not go back until officials say that it is safe. The first wave can be smaller than the next ones, and the danger can last for hours or days, also after the end of the warning.",
+        "ru": "Не возвращайтесь, пока власти не скажут, что опасности нет. Первая волна может быть меньше следующих, и опасность может сохраняться часами или днями, даже когда предупреждение отменили."
+      },
+      "support": [
+        {
+          "source": "nwstsu",
+          "passage": "Stay Safe"
+        },
+        {
+          "source": "nwstsuafter",
+          "passage": "Stay Safe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use the phone only for emergencies, and send text messages to your family. Do not walk through flood water: it can hide dangerous objects and carry electricity. Do not go into damaged buildings or buildings with water around them.",
+        "ru": "Звоните только в экстренных случаях, а родным пишите сообщения. Не ходите по залитым местам: в воде могут быть опасные обломки, и она может быть под напряжением. Не заходите в повреждённые здания и в здания, вокруг которых стоит вода."
+      },
+      "support": [
+        {
+          "source": "readytsu",
+          "passage": "Be Safe AFTER"
+        },
+        {
+          "source": "nwstsuafter",
+          "passage": "Stay Safe"
+        }
+      ]
+    }
+  ]
+}

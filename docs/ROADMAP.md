@@ -205,7 +205,7 @@ Complete LUC-066 first. Maps, books and models all depend on it.
 | LUC-069 | P0 | Find a route offline to a listed place, a meeting point or any point on the map. Support walking and driving. Report when no route exists or the saved area is too small. Compare sample routes with known roads. |
 | LUC-070 | P2 | Offer satellite images as a separate download with a capture date. Review the source, license, resolution and size before adding them. |
 
-Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067, LUC-068 and LUC-069 work in the simulator with a sample area. No map is available to users until a production key and a server exist. Routes work only for countries with traffic on the right side, because the road tiles have no data about the side. The checks on a physical iPhone, a large country, address search, tracks and return paths are open. LUC-070 is not started.
+Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067, LUC-068 and LUC-069 work in the simulator with a sample area. No map is available to users until a production key and a server exist. Routes work only for countries with traffic on the right side, because the road tiles have no data about the side. The checks on a physical iPhone, a large country, address search, tracks and return paths are open. LUC-070 works in the simulator with a sample package: the map can show images with 10 m for each pixel, with their source and date. A package from a present quarterly mosaic, its hosting and a check on a physical iPhone are open.
 
 ## 0.10 — Recovery, documents and paper
 
@@ -264,7 +264,7 @@ Status on 27 December 2026: LUC-072 and LUC-073 work in the simulator with sampl
 
 Use the [design rules and ten examples](../DESIGN.md#interactive-3d-examples) and the [3D skills](skills.md#3d-scenes). Keep all essential instructions available offline without opening a model. Track the six phases separately from release dates.
 
-Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. Nine guides changed during the review. [Frostbite](../Luchina/Resources/Guides/frostbite.json) and [Trapped under rubble](../Luchina/Resources/Guides/trapped-under-rubble.json) each gained one step. The register now covers 655 steps in these 80 guides. Of these guides, 78 still need the owner's approval. Track the regional call guide, shelter instructions and tips outside the guides separately. The 28 additional guides on `main` bring the LUC-060 set to 108 guides. Their 215 steps need a separate review for visual coverage.
+Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. Nine guides changed during the review. [Frostbite](../Luchina/Resources/Guides/frostbite.json) and [Trapped under rubble](../Luchina/Resources/Guides/trapped-under-rubble.json) each gained one step. The register now covers 655 steps in these 80 guides. Of these guides, 78 still need the owner's approval. Track the regional call guide, shelter instructions and tips outside the guides separately. The 28 additional guides in LUC-060 have 215 steps. A further 14 guides have 107 steps. Review these two sets separately for visual coverage.
 
 | ID | Phase | Work and acceptance |
 | --- | --- | --- |
@@ -291,7 +291,7 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-This register covers the original **80 cards and 655 steps**. It excludes the 28 additional cards and 215 steps on `main`. Each step counts once, across both languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
+This register covers the original **80 cards and 655 steps**. The 42 later guides with 322 steps are outside this count. Each step counts once, across both languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |

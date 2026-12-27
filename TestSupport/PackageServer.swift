@@ -10,7 +10,7 @@ struct TestPackage {
 
     var id = "map.test"
     var version = 1
-    var type = "map"
+    var type = "document"
     var files: [String: Data]
     /// Replaces or adds fields of the manifest.
     var changes: [String: any Sendable] = [:]

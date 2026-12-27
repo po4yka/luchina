@@ -28,6 +28,7 @@ struct Guide: Identifiable {
     var scope: String?
     var urgency = GuideDocument.Urgency.immediate
     var medical = false
+    var discreet = false
     var sources: [Source] = []
     var license = "GPL-3.0-or-later"
     var updated: String?
@@ -74,6 +75,7 @@ extension Guide {
         scope = guide.scope.map { guide.render($0, language) }
         urgency = guide.urgency
         medical = guide.medical
+        discreet = guide.discreet ?? false
         license = guide.license
         updated = guide.updated
         version = guide.version
@@ -211,6 +213,11 @@ struct OpenGuide: Identifiable, Equatable {
     static func == (one: Self, other: Self) -> Bool { one.id == other.id && one.step == other.step && one.timers == other.timers }
 }
 
+extension Notification.Name {
+    /// Closes each screen above the start screen. A discreet guide can be open in the tabs, in a sheet, in a tool or in the setup.
+    static let quickClose = Notification.Name("luchina.quickClose")
+}
+
 struct GuideView: View {
     @Environment(\.appLocale) private var app
     @Environment(\.dismiss) private var dismiss
@@ -220,6 +227,7 @@ struct GuideView: View {
     @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
     @State private var rhythm = Rhythm()
+    @State private var asksToRead = false
     @AccessibilityFocusState private var reading: Bool
     private var guide: Guide { place.guide }
     private var step: Int { place.step }
@@ -236,6 +244,12 @@ struct GuideView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            // The call button in the bar above is on the screen in each step, so the note is there too.
+            if guide.discreet {
+                callNote.font(.footnote).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .padding(.horizontal).padding(.vertical, 4)
+                    .accessibilityIdentifier("guide.callNote")
+            }
             if isWithdrawn {
                 List {
                     EmergencyCall()
@@ -244,6 +258,7 @@ struct GuideView: View {
                                 symbol: "exclamationmark.octagon.fill", color: .red)
                         .accessibilityIdentifier("guide.withdrawn")
                 }
+                if guide.discreet { quickClose.padding(.horizontal).padding(.vertical, 8) }
             } else {
                 instructions
                 stepControls
@@ -273,7 +288,40 @@ struct GuideView: View {
             session?.guide = nil
             session?.leaveGuide()
         }
-        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in rhythm.stop() }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            rhythm.stop()
+            // The lock keeps Settings and the tour open, and the setup has no lock.
+            if guide.discreet { closeQuickly() }
+        }
+    }
+
+    private var callNote: Text { Text(app.text("The call stays in the call history of the phone.", table: "DiscreetGuides")) }
+
+    private var quickClose: some View {
+        Button(action: closeQuickly) {
+            Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark").lineLimit(1).minimumScaleFactor(0.4)
+                .frame(maxWidth: .infinity, minHeight: 32)
+        }
+        .buttonStyle(.borderedProminent).tint(.red).controlSize(.large)
+        .accessibilityIdentifier("guide.quickClose")
+    }
+
+    private func closeQuickly() {
+        speaker.stopSpeaking(at: .immediate)
+        rhythm.stop()
+        // The keyboard of the search would stay on the start screen.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+        // An animation would show the guide for a moment longer.
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+    }
+
+    private func readAloud() {
+        speaker.stopSpeaking(at: .immediate)
+        let speech = AVSpeechUtterance(string: guide.steps[step].speech ?? guide.steps[step].text)
+        speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
+        speaker.speak(speech)
     }
 
     private var instructions: some View {
@@ -303,10 +351,15 @@ struct GuideView: View {
                     StepTimer(length: length, end: Binding { place.timers[step] } set: { place.timers[step] = $0 })
                 }
                 Button(app.text("Read aloud"), systemImage: "speaker.wave.2.fill") {
-                    speaker.stopSpeaking(at: .immediate)
-                    let speech = AVSpeechUtterance(string: guide.steps[step].speech ?? guide.steps[step].text)
-                    speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
-                    speaker.speak(speech)
+                    if guide.discreet { asksToRead = true } else { readAloud() }
+                }
+                .accessibilityIdentifier("guide.read")
+                // A dialog at the row is too small for large text.
+                .alert(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead) {
+                    Button(app.text("Read aloud"), action: readAloud)
+                    // The question covers the button at the bottom.
+                    Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
+                    Button(app.text("Cancel"), role: .cancel) {}
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
@@ -316,6 +369,10 @@ struct GuideView: View {
                     if guide.medical {
                         Text(app.text("Not reviewed by a medical professional.", table: "Guides")).font(.subheadline.bold())
                             .accessibilityIdentifier("guide.disclaimer")
+                    }
+                    if guide.discreet {
+                        Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides")).font(.subheadline.bold())
+                            .accessibilityIdentifier("guide.supportDisclaimer")
                     }
                     ForEach(guide.sources) { source in
                         if source.publisher.isEmpty {
@@ -331,6 +388,8 @@ struct GuideView: View {
                     }
                 }
             }
+            // The note at the top has a size limit. This one has the full text size and covers each call below.
+            if guide.discreet { callNote }
             EmergencyCall()
             HelplineSection(guide: guide.id)
         }
@@ -345,17 +404,22 @@ struct GuideView: View {
     }
 
     private var stepControls: some View {
-        GlassEffectContainer {
-            HStack {
-                if step > 0 {
-                    Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
-                        .labelStyle(.iconOnly).buttonStyle(.glass)
-                        .accessibilityLabel(app.text("Previous step"))
+        // A landscape screen is too short for two rows.
+        let layout = verticalSize == .compact ? AnyLayout(HStackLayout()) : AnyLayout(VStackLayout(spacing: 8))
+        return GlassEffectContainer {
+            layout {
+                if guide.discreet { quickClose }
+                HStack {
+                    if step > 0 {
+                        Button(app.text("Back"), systemImage: "chevron.backward") { place.step -= 1 }
+                            .labelStyle(.iconOnly).buttonStyle(.glass)
+                            .accessibilityLabel(app.text("Previous step"))
+                    }
+                    Spacer()
+                    Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
+                        if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
+                    }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
                 }
-                Spacer()
-                Button(step == guide.steps.count - 1 ? app.text("Done") : app.text("Next")) {
-                    if step == guide.steps.count - 1 { dismiss() } else { place.step += 1 }
-                }.buttonStyle(.glassProminent).accessibilityIdentifier("guide.next")
             }
         }
         .controlSize(.large)

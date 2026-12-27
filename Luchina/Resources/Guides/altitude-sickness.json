@@ -1,0 +1,173 @@
+{
+  "format": 1,
+  "id": "altitude-sickness",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "arrow.up.forward.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nhsalt": {
+      "title": "Altitude sickness",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/altitude-sickness/",
+      "region": "GB",
+      "published": "2023-07-31",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "high": {
+      "amount": 2500,
+      "unit": "metre",
+      "source": "nhsalt",
+      "quote": "usually more than 2,500 metres above sea level"
+    },
+    "start": {
+      "amount": 6,
+      "unit": "hour",
+      "source": "nhsalt",
+      "quote": "usually start 6 to 10 hours after being at a high altitude"
+    },
+    "start-end": {
+      "amount": 10,
+      "unit": "hour",
+      "source": "nhsalt",
+      "quote": "usually start 6 to 10 hours after being at a high altitude"
+    },
+    "wait": {
+      "amount": 1,
+      "unit": "day",
+      "source": "nhsalt",
+      "quote": "do not improve after 1 day"
+    },
+    "down": {
+      "amount": 300,
+      "unit": "metre",
+      "source": "nhsalt",
+      "quote": "Try to go around 300 to 1,000 metres lower."
+    },
+    "down-end": {
+      "amount": 1000,
+      "unit": "metre",
+      "source": "nhsalt",
+      "quote": "Try to go around 300 to 1,000 metres lower."
+    },
+    "rest": {
+      "amount": 3,
+      "unit": "day",
+      "source": "nhsalt",
+      "quote": "have a rest day at the same altitude every 3 to 4 days"
+    },
+    "rest-end": {
+      "amount": 4,
+      "unit": "day",
+      "source": "nhsalt",
+      "quote": "have a rest day at the same altitude every 3 to 4 days"
+    },
+    "sleep": {
+      "amount": 500,
+      "unit": "metre",
+      "source": "nhsalt",
+      "quote": "try not to sleep more than 500 metres higher"
+    },
+    "sleep-from": {
+      "amount": 3000,
+      "unit": "metre",
+      "source": "nhsalt",
+      "quote": "if you're at an altitude of 3,000 metres or more"
+    }
+  },
+  "title": {
+    "en": "Altitude sickness",
+    "ru": "Горная болезнь"
+  },
+  "scope": {
+    "en": "For people who are high in the mountains and feel unwell. It can become life-threatening.",
+    "ru": "Для тех, кому стало плохо высоко в горах. Горная болезнь может угрожать жизни."
+  },
+  "terms": {
+    "en": "altitude sickness mountain high headache nausea climb acclimatization",
+    "ru": "горная болезнь горняшка высота горы восхождение акклиматизация головная боль тошнота"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get medical help immediately if a person at high altitude feels very unwell, is confused, loses balance or coordination, sees or hears things that are not real, is short of breath at rest, has a cough or coughs up frothy or bloody spit, is very sleepy or difficult to wake, or has blue or grey skin, lips, tongue or nails. On brown or black skin, look at the palms and the soles of the feet.",
+        "ru": "Немедленно обратитесь за медицинской помощью, если на высоте человеку очень плохо, он плохо понимает, что происходит, теряет равновесие или координацию, видит или слышит то, чего нет, ему не хватает воздуха даже в покое, у него кашель либо пенистая или кровавая мокрота, он очень сонный или его трудно разбудить либо у него посинели или посерели кожа, губы, язык или ногти. На смуглой и тёмной коже смотрите на ладони и ступни."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "Urgent advice: Get medical help immediately if:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With any of these signs, go down at once if you can, about {down} to {down-end} metres lower.",
+        "ru": "При любом из этих признаков сразу спускайтесь, если можете, примерно на {down}–{down-end} метров ниже."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "Go to a lower altitude straight away"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Altitude sickness is possible above about {high} metres. It usually starts {start} to {start-end} hours after you get there: headache, no appetite, nausea or vomiting, tiredness, dizziness, poor sleep.",
+        "ru": "Горная болезнь обычно возможна на высоте более {high} метров. Обычно она начинается через {start}–{start-end} часов после подъёма: болит и кружится голова, нет аппетита, тошнит или рвёт, появляется сильная усталость, плохо спится."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "Check if you're at risk of altitude sickness"
+        },
+        {
+          "source": "nhsalt",
+          "passage": "Symptoms of altitude sickness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the people with you that you feel ill. Rest at the same altitude. Do not go higher until all signs are gone.",
+        "ru": "Скажите спутникам, что вам плохо. Отдыхайте на той же высоте. Не поднимайтесь выше, пока не пройдут все признаки."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "What to do if you get altitude sickness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you feel worse, or not better after {wait} day, go down about {down} to {down-end} metres if you can.",
+        "ru": "Если становится хуже или через {wait} день не стало лучше, спуститесь, если можете, примерно на {down}–{down-end} метров."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "Important: If your symptoms do not get better"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To prevent it, go up slowly: first spend a few days below {high} metres. At {sleep-from} metres or higher, try not to sleep more than {sleep} metres higher than the night before, and rest for a day at the same altitude every {rest} to {rest-end} days. Drink enough water and do not drink alcohol.",
+        "ru": "Чтобы не заболеть, поднимайтесь медленно: сначала проведите несколько дней ниже {high} метров. На высоте {sleep-from} метров и больше старайтесь ночевать не больше чем на {sleep} метров выше, чем прошлой ночью, и каждые {rest}–{rest-end} дня отдыхайте день на той же высоте. Пейте достаточно воды и не пейте алкоголь."
+      },
+      "support": [
+        {
+          "source": "nhsalt",
+          "passage": "How to reduce your risk of altitude sickness"
+        }
+      ]
+    }
+  ]
+}

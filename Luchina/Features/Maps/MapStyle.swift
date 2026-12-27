@@ -14,16 +14,37 @@ enum MapStyle {
     ]
 
     /// - Parameter glyphs: `nil` makes a map without text.
-    static func json(tiles: URL, glyphs: String?, language: AppLanguage, isDark: Bool) throws -> String {
+    static func json(tiles: URL, glyphs: String?, images: URL? = nil, language: AppLanguage, isDark: Bool) throws -> String {
         guard let url = Bundle.main.url(forResource: "MapStyle", withExtension: "json") else { throw CocoaError(.fileNoSuchFile) }
         var text = try String(contentsOf: url, encoding: .utf8)
-        var values = (isDark ? dark : light).mapValues { "\"\($0)\"" }
+        // The dark streets have too little contrast on the images.
+        var values = (isDark && images == nil ? dark : light).mapValues { "\"\($0)\"" }
         values["tiles"] = try quoted("pmtiles://" + tiles.absoluteString)
         values["glyphs"] = try quoted(glyphs ?? "")
         values["font"] = try quoted(MapGlyphs.font)
         values["name"] = #"["coalesce", ["get", "name:\#(language.rawValue)"], ["get", "name"], ""]"#
         for (key, value) in values { text = text.replacingOccurrences(of: "\"@\(key)\"", with: value) }
+        if let images { text = try withImages(text, images) }
         return glyphs == nil ? try withoutText(text) : text
+    }
+
+    /// The images cover the colors of the ground. Streets, buildings and names stay on top, because an image of 10 m does not show them.
+    private static func withImages(_ text: String, _ tiles: URL) throws -> String {
+        guard var style = try JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any],
+              var sources = style["sources"] as? [String: Any], var layers = style["layers"] as? [[String: Any]],
+              let water = layers.firstIndex(where: { $0["id"] as? String == "water" }),
+              let runways = layers.firstIndex(where: { $0["id"] as? String == "runways" }),
+              let paths = layers.firstIndex(where: { $0["id"] as? String == "paths" }) else { throw CocoaError(.fileReadCorruptFile) }
+        sources["images"] = ["type": "raster", "url": "pmtiles://" + tiles.absoluteString, "tileSize": 512]
+        // The ground of an airport would cover its image.
+        layers[runways]["filter"] = ["in", ["get", "kind"], ["literal", ["runway", "taxiway"]]]
+        var casing = layers[paths]
+        casing["id"] = "paths-casing"
+        casing["paint"] = ["line-color": "#ffffff", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 12, 2.4, 18, 8]]
+        layers.insert(casing, at: paths)
+        layers.insert(["id": "images", "type": "raster", "source": "images"], at: water + 1)
+        (style["sources"], style["layers"]) = (sources, layers)
+        return try String(decoding: JSONSerialization.data(withJSONObject: style, options: .withoutEscapingSlashes), as: UTF8.self)
     }
 
     /// The library shows no icon of a symbol if its letters are missing.
