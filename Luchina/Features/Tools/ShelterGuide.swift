@@ -140,8 +140,8 @@ struct ShelterGuide {
             sources: [.epa]
         ),
         ShelterGuide(
-            english: "If a fire in the fireplace is out and the ashes are cold, close the damper and do not light the fireplace. If there is a fire, or the ashes are still warm, keep the damper open and do not go to bed, because poisonous gases can collect inside. Close the damper only when the ashes are cold. Never burn charcoal in a fireplace, and never use gasoline or lighter fluid for the fire.",
-            russian: "Если огонь в камине погас и зола остыла, закройте заслонку и не разжигайте камин. Если огонь горит или зола ещё тёплая, держите заслонку открытой и не ложитесь спать: в помещении могут скопиться ядовитые газы. Закройте заслонку, только когда зола остынет. Никогда не жгите в камине древесный уголь и не используйте для огня бензин или жидкость для розжига.",
+            english: "If there is no fire in the fireplace and any ashes are cold, close the damper and do not light it. If there is a fire, or the ashes are still warm, keep the damper open and do not go to bed, because poisonous gases can collect inside. Close the damper only when the ashes are cold. Never burn charcoal in a fireplace, and never use gasoline or lighter fluid for the fire.",
+            russian: "Если огня в камине нет и зола холодная, закройте заслонку и не разжигайте камин. Если огонь горит или зола ещё тёплая, держите заслонку открытой и не ложитесь спать: в помещении могут скопиться ядовитые газы. Закройте заслонку, только когда зола остынет. Никогда не жгите в камине древесный уголь и не используйте для огня бензин или жидкость для розжига.",
             sources: [.ready, .epa]
         ),
         ShelterGuide(
@@ -155,8 +155,8 @@ struct ShelterGuide {
             sources: [.cdcInside, .icrp, .ssk, .bfs]
         ),
         ShelterGuide(
-            english: "Leave shelter only in one of these cases: there is an immediate danger, such as fire, a gas leak, carbon monoxide, building collapse or a life-threatening injury or illness; the authorities tell you that you can or must leave; or more than 24 hours have passed and you cannot survive without more food or water or a better shelter that has them. If the building is in danger, leave immediately and go straight into the nearest building that is not in danger. If you go for food, water or a better shelter, first listen for official instructions and follow them.",
-            russian: "Выходите из укрытия только в одном из этих случаев: есть непосредственная опасность, например пожар, утечка газа, угарный газ, обрушение здания, угрожающая жизни травма или болезнь; власти сообщили, что можно или нужно уйти; прошло больше 24 часов и без еды, воды или более надёжного укрытия, где они есть, не выжить. Если опасность угрожает зданию, немедленно выходите и сразу идите в ближайшее безопасное здание. Если вы идёте за едой, водой или в более надёжное укрытие, сначала узнайте, нет ли официальных указаний, и следуйте им.",
+            english: "Leave shelter only in one of these cases: there is an immediate danger, such as fire, a gas leak, carbon monoxide, building collapse or a life-threatening injury or illness; the authorities tell you that you can or must leave; or more than 24 hours have passed and you cannot survive without more food or water or a better shelter that has them. If it is dangerous to stay in the building, leave immediately and go straight into the nearest building that is not in danger. If you go for food, water or a better shelter, first listen for official instructions and follow them.",
+            russian: "Выходите из укрытия только в одном из этих случаев: есть непосредственная опасность, например пожар, утечка газа, угарный газ, обрушение здания, угрожающая жизни травма или болезнь; власти сообщили, что можно или нужно уйти; прошло больше 24 часов и без еды, воды или более надёжного укрытия, где они есть, не выжить. Если оставаться в здании опасно, немедленно выходите и сразу идите в ближайшее безопасное здание. Если вы идёте за едой, водой или в более надёжное укрытие, сначала узнайте, нет ли официальных указаний, и следуйте им.",
             sources: [.ready, .cdcInside, .fema, .icrp, .bfs]
         ),
         ShelterGuide(

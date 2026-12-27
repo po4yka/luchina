@@ -74,8 +74,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay with the person until they recover. If they are falling, help them down. Move dangerous things away; move the person only from danger, such as traffic. Put something soft under the head, take off glasses and loosen tight clothing at the neck.",
-        "ru": "Не уходите, пока человек не придёт в себя. Если он падает, помогите опуститься. Уберите опасные предметы; перемещайте его только из опасного места, например с дороги. Подложите под голову мягкое, снимите очки, ослабьте тесную одежду на шее."
+        "en": "Stay with the person until they recover. If they are falling, help them down. Move dangerous things away; move the person only from danger, such as traffic. Do not take the person out of a wheelchair. Put something soft under the head, take off glasses and loosen tight clothing at the neck.",
+        "ru": "Не уходите, пока человек не придёт в себя. Если он падает, помогите опуститься. Уберите опасные предметы; перемещайте его только из опасного места, например с дороги. Из инвалидной коляски не вынимайте. Подложите под голову мягкое, снимите очки, ослабьте тесную одежду на шее."
       },
       "support": [
         {
@@ -131,8 +131,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number at once if this is the first seizure or you do not know of earlier ones; it happens in water; the person is injured, pregnant, or has diabetes and loses consciousness; or seizures repeat, or the person does not come round between them.",
-        "ru": "Сразу звоните в экстренную службу, если приступ первый или неизвестно, были ли раньше; случился в воде; есть травма или беременность; у человека диабет и он потерял сознание; приступы повторяются или между ними человек не приходит в себя."
+        "en": "Call the emergency number at once if this is the first seizure or you do not know of earlier ones; it happens in water (do not go in; see the step about water); the person is injured, pregnant, or has diabetes and loses consciousness; or seizures repeat, or the person does not come round between them.",
+        "ru": "Сразу звоните в экстренную службу, если приступ первый или неизвестно, были ли раньше; случился в воде (не заходите в неё, смотрите шаг о воде); есть травма или беременность; у человека диабет и он потерял сознание; приступы повторяются или между ними человек не приходит в себя."
       },
       "support": [
         {
@@ -219,25 +219,33 @@
     },
     {
       "text": {
-        "en": "In water where you can drown, do not go in unless trained in water rescue: call for help and the emergency number; from land, give an awake person something that floats. If a rescued person does not respond and does not breathe normally, give {breaths} rescue breaths at once, then start CPR.",
-        "ru": "Не заходите в воду, где можно утонуть, если не обучены спасать: зовите на помощь, звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Если вытащенный не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР."
+        "en": "Do not go into water where you can drown unless you are trained in water rescue. Call for help and the emergency number; from land, give an awake person something that floats. Only if you can reach the person safely, support the head from behind so that the face stays out of the water. Do not hold the person down.",
+        "ru": "Не заходите в воду, где можно утонуть, если не обучены спасать. Зовите на помощь и звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Только если можете добраться безопасно, поддерживайте голову сзади, чтобы лицо было над водой. Не удерживайте человека силой."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Drowning"
+        },
+        {
+          "source": "water",
+          "passage": "How to deal with a seizure in the water"
         }
       ]
     },
     {
       "text": {
-        "en": "If you can safely reach a person who has a seizure in water, support the head from behind and keep the face out of the water. Do not hold the person down. Take them out when the seizure is over. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
-        "ru": "Если можете безопасно добраться до человека, у которого судороги в воде, поддерживайте его голову сзади, чтобы лицо было над водой. Не удерживайте его силой. Вытащите, когда судороги закончатся. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если он вроде бы полностью пришёл в себя."
+        "en": "Take the person out of the water when the seizure is over. If they do not respond and do not breathe normally, give {breaths} rescue breaths at once, then start CPR. If they may have swallowed or breathed in water, call the emergency number even if they seem fully recovered.",
+        "ru": "Вытащите человека из воды, когда судороги закончатся. Если он не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР. Если он мог наглотаться или вдохнуть воды, звоните в экстренную службу, даже если кажется, что он полностью пришёл в себя."
       },
       "support": [
         {
           "source": "water",
           "passage": "How to deal with a seizure in the water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
         }
       ]
     },

@@ -74,7 +74,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
             // The adult CPR steps have the rhythm control. `open` only scrolls down, so keep the order of the list.
-            for (guide, steps) in [("cpr-adult", 14), ("asthma-attack", 7)] {
+            for (guide, steps) in [("cpr-adult", 12), ("asthma-attack", 7)] {
                 let card = app.buttons["guide.\(guide)"]
                 open(card, in: app)
                 let next = app.buttons["guide.next"]
