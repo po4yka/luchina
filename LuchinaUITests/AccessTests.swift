@@ -145,10 +145,23 @@ final class AccessTests: XCTestCase {
         // A full swipe can move the first card above the screen. A short drag cannot.
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-        for _ in 0 ..< 20 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
+        // The list has no fixed length. Two drags without a movement show its end, because one drag can have no effect.
+        var texts = textFrames(app), still = 0
+        while still < 2, !(button.exists && button.frame.midY < app.frame.height * 0.75) {
             from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+            let moved = textFrames(app)
+            still = moved == texts ? still + 1 : 0
+            texts = moved
         }
         button.tap()
+    }
+
+    /// The position of each text on the screen, from one snapshot.
+    private func textFrames(_ app: XCUIApplication) -> [CGRect] {
+        func frames(_ element: any XCUIElementSnapshot) -> [CGRect] {
+            (element.elementType == .staticText ? [element.frame] : []) + element.children.flatMap(frames)
+        }
+        return (try? app.snapshot()).map(frames) ?? []
     }
 
     func testRhythmLocksAnOpenPlan() {
