@@ -105,7 +105,7 @@ class GuideTests(unittest.TestCase):
     def test_a_number_has_its_unit(self):
         """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
         units = {
-            "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|дн|сут", "week": "week|недел",
+            "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
             "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
             "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
             "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
