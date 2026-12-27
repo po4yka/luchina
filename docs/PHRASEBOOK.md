@@ -1,6 +1,6 @@
 # Phrasebook
 
-The phrasebook has 31 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. No person has checked a translation yet, so the urgent phrases of all languages are hidden.
+The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. No person has checked a translation yet, so the urgent phrases of all languages are hidden.
 
 ## Languages
 
@@ -33,6 +33,8 @@ The meaning on the screen is the same phrase in the interface language. Xcode co
 ## Checks and approval
 
 A back translation is done for each language except English, which is the source. A model translated the mixed and numbered phrases into English without the source text and marked each doubt. The record names the vendor and the model and keeps each finding with its resolution. The model that made the translations and the model that checked them are the same, so this check is weak. A second review by the same model corrected phrases in French, Italian, Russian, Belarusian, Kazakh and Uzbek. The last wording for an injured person in Russian, Belarusian and Kazakh has no second check. This is not a human review.
+
+The phrases `followed`, `stay-with-me` and `speak-to-woman` came later. For them, `claude-sonnet-5-6` made the translations and the back translations, so this check is also weak. The changed texts had a second back translation. After it, the wording of `followed` changed again in Armenian and Kyrgyz and has no further check. The date in the record is the date of the latest check.
 
 The app shows an urgent phrase only if the record has the decision of a person for this exact content. The content code covers the index and the language file. A change of one of them hides the urgent phrases again. The screen shows a warning with all other phrases until the same review is complete. The warning also stays if no person has checked the interface language, because its phrases show the meaning. English is the source and does not need this check.
 
