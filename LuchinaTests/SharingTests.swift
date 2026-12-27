@@ -94,6 +94,19 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         #expect(list.books.map(\.id) == ["book.test"] && list.valid)
     }
 
+    @Test func `only an address of a local network is accepted`() throws {
+        func subnet(_ address: String, _ mask: String) throws -> LocalLink.Subnet {
+            if let address = IPv4Address(address), let mask = IPv4Address(mask) { return .init(address: address.rawValue, mask: mask.rawValue) }
+            return try .init(address: #require(IPv6Address(address)).rawValue, mask: #require(IPv6Address(mask)).rawValue)
+        }
+        let link = try LocalLink(subnets: [subnet("192.168.1.20", "255.255.255.0"), subnet("2001:db8:1:2::20", "ffff:ffff:ffff:ffff::"), subnet("10.0.0.1", "0.0.0.0")])
+        func accepts(_ host: String) -> Bool { link.contains(.hostPort(host: .init(host), port: 80)) }
+        for host in ["192.168.1.7", "192.168.1.20", "2001:db8:1:2::7", "fe80::7", "::ffff:192.168.1.7"] { #expect(accepts(host), "\(host)") }
+        // A VPN, a public address and a name.
+        for host in ["10.8.0.2", "192.168.2.7", "203.0.113.5", "2001:db8:1:3::7", "2001:db8:9::1", "::ffff:203.0.113.5", "example.com"] { #expect(!accepts(host), "\(host)") }
+        #expect(LocalLink.current.contains(.hostPort(host: "127.0.0.1", port: 80)) && !LocalLink.current.contains(.hostPort(host: "203.0.113.5", port: 80)))
+    }
+
     @Test func `the list has no private data`() throws {
         let list = PublicList(books: [.init(id: "book.a", version: 1, size: 10)], bulletins: [])
         let fields = try #require(JSONSerialization.jsonObject(with: JSONEncoder().encode(list)) as? [String: Any])

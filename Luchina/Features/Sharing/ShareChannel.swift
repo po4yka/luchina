@@ -31,6 +31,9 @@ final class ShareChannel: Sendable {
 
     func close() { connection.cancel() }
 
+    /// False for a VPN or for an address outside the networks of this iPhone.
+    var isLocal: Bool { LocalLink.current.contains(connection.endpoint) }
+
     /// Closes the connection if the work does not finish in time or if the task is cancelled.
     nonisolated(nonsending) func limited<T: Sendable>(_ time: Duration, _ work: nonisolated(nonsending) () async throws -> T) async throws -> T {
         let limit = Task { [connection] in
@@ -145,8 +148,6 @@ enum ShareRoute: Sendable, Hashable {
         tcp.connectionDropTime = 15
         let value = NWParameters(tls: nil, tcp: tcp)
         value.includePeerToPeer = peerToPeer
-        // Without this, a VPN or a public address of this iPhone can also reach the listener.
-        value.acceptLocalOnly = true
         value.prohibitedInterfaceTypes = [.cellular]
         return value
     }

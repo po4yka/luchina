@@ -202,6 +202,7 @@
 		C458ADEE9D141A3072ADF03B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 222300661CEAF47461BAB27B /* Assets.xcassets */; };
 		C53A0053CC41D66E011DF808 /* BookSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D99643A2BE84B209E78D98A /* BookSet.swift */; };
 		C63DD60A3FD0DB2F29A10610 /* CarrierView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E00A344C363A1D468D0EBB2E /* CarrierView.swift */; };
+		C760D5E22E4D281A2FB4964E /* LocalLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92F6FE4A1F60E37C89165C03 /* LocalLink.swift */; };
 		C7ECD72A5CB528038D3EF2D5 /* MeasureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B77BD2BDA30E694EEDA5DD6B /* MeasureView.swift */; };
 		C8495E734C5AFBDE98D1BE80 /* ContactWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E084EBBD7E6834C42601E509 /* ContactWindow.swift */; };
 		C88CCC815F6D7E623E4F75B9 /* SkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260E8613E9E900ECA107B09F /* SkyView.swift */; };
@@ -451,6 +452,7 @@
 		8FA0B840A6F961265FB06722 /* BookReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookReader.swift; sourceTree = "<group>"; };
 		9240ED4700AF0BF41CF17EEB /* SignalLight.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignalLight.swift; sourceTree = "<group>"; };
 		92934DA30842F347D6C10A11 /* Phrasebook.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Phrasebook.xcstrings; sourceTree = "<group>"; };
+		92F6FE4A1F60E37C89165C03 /* LocalLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalLink.swift; sourceTree = "<group>"; };
 		93507F60E9D4F809640C81B0 /* ExperienceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExperienceTests.swift; sourceTree = "<group>"; };
 		96E9CF43356671DB66B581C8 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		9728D6BD79272FA8172B95C8 /* PointsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PointsView.swift; sourceTree = "<group>"; };
@@ -823,6 +825,7 @@
 				4F6434FC372A4EC06AABF99F /* BulletinsView.swift */,
 				D1FFB4ADD361183F11826649 /* FilesView.swift */,
 				7ADD1B0108D7E6F8350A1185 /* FileTransfer.swift */,
+				92F6FE4A1F60E37C89165C03 /* LocalLink.swift */,
 				519D97473F8783272F961141 /* ShareChannel.swift */,
 				BE20ED654581BE0F545804F6 /* ShareClient.swift */,
 				1F9B50BDA4D25807FCC11BCA /* ShareServer.swift */,
@@ -1365,6 +1368,7 @@
 				469E805B8D44AD51B3323418 /* LegacyPlan.swift in Sources */,
 				52BAA0151E1E28A7EF730233 /* LightView.swift in Sources */,
 				611BCB836D8278C7B2CB2DDD /* LocalFile.swift in Sources */,
+				C760D5E22E4D281A2FB4964E /* LocalLink.swift in Sources */,
 				9FA847D5E0503CB4CE6059D7 /* LuchinaApp.swift in Sources */,
 				E662CA561F9E592E1F7FD018 /* MapCanvas.swift in Sources */,
 				49846A8A05E66FBAB8365DD7 /* MapGlyphs.swift in Sources */,

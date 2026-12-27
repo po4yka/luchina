@@ -96,6 +96,7 @@ actor ShareServer {
     @concurrent private static func serve(_ channel: ShareChannel, _ source: ShareSource, _ access: ShareAccess, _ idle: Duration,
                                           _ report: @Sendable (Event) -> Void) async throws {
         try await channel.open()
+        guard channel.isLocal else { return }
         let pipe = try await channel.limited(.seconds(15)) { try await SharePipe.answer(channel, access) }
         var open: (url: URL, handle: FileHandle)?
         defer { try? open?.handle.close() }
