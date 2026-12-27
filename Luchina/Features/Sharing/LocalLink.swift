@@ -5,6 +5,7 @@ import Network
 /// `NWParameters.acceptLocalOnly` has the same purpose, but in the simulator it also closes each local connection, so no test could check the server.
 struct LocalLink {
     struct Subnet {
+        let interface: String
         let address: Data
         let mask: Data
     }
@@ -19,7 +20,7 @@ struct LocalLink {
         let subnets = sequence(first: first, next: { $0?.pointee.ifa_next }).compactMap { item -> Subnet? in
             guard let item = item?.pointee, Int32(item.ifa_flags) & IFF_UP != 0, Int32(item.ifa_flags) & IFF_POINTOPOINT == 0,
                   let address = bytes(item.ifa_addr), let mask = bytes(item.ifa_netmask, family: item.ifa_addr.pointee.sa_family), mask.count == address.count else { return nil }
-            return Subnet(address: address, mask: mask)
+            return Subnet(interface: String(cString: item.ifa_name), address: address, mask: mask)
         }
         return LocalLink(subnets: subnets)
     }
@@ -33,19 +34,23 @@ struct LocalLink {
         }
     }
 
-    func contains(_ endpoint: NWEndpoint) -> Bool {
-        guard case let .hostPort(host, _) = endpoint else { return false }
+    /// `interfaces` are the names from the path of the accepted connection. A VPN can use the same addresses as the home network, so the address alone proves nothing.
+    func contains(_ endpoint: NWEndpoint, through interfaces: [String]) -> Bool {
+        // `subnets` has no point-to-point interface. One unknown interface refuses the connection.
+        guard case let .hostPort(host, _) = endpoint, !interfaces.isEmpty, interfaces.allSatisfy({ name in subnets.contains { $0.interface == name } }) else { return false }
+        // The other side is on this device.
+        if interfaces.contains("lo0") { return true }
         switch host {
-        case let .ipv4(address): return contains(address.rawValue)
-        case let .ipv6(address): return address.isLinkLocal || contains(address.asIPv4?.rawValue ?? address.rawValue)
+        case let .ipv4(address): return contains(address.rawValue, interfaces)
+        case let .ipv6(address): return address.isLinkLocal || contains(address.asIPv4?.rawValue ?? address.rawValue, interfaces)
         default: return false
         }
     }
 
-    private func contains(_ remote: Data) -> Bool {
+    private func contains(_ remote: Data, _ interfaces: [String]) -> Bool {
         subnets.contains { subnet in
             // A mask of zero would contain every address.
-            subnet.address.count == remote.count && subnet.mask.contains { $0 != 0 } && zip(zip(remote, subnet.address), subnet.mask).allSatisfy { $0.0 & $1 == $0.1 & $1 }
+            interfaces.contains(subnet.interface) && subnet.address.count == remote.count && subnet.mask.contains { $0 != 0 } && zip(zip(remote, subnet.address), subnet.mask).allSatisfy { $0.0 & $1 == $0.1 & $1 }
         }
     }
 }

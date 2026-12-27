@@ -32,7 +32,7 @@ final class ShareChannel: Sendable {
     func close() { connection.cancel() }
 
     /// False for a VPN or for an address outside the networks of this iPhone.
-    var isLocal: Bool { LocalLink.current.contains(connection.endpoint) }
+    var isLocal: Bool { LocalLink.current.contains(connection.endpoint, through: connection.currentPath?.availableInterfaces.map(\.name) ?? []) }
 
     /// Closes the connection if the work does not finish in time or if the task is cancelled.
     nonisolated(nonsending) func limited<T: Sendable>(_ time: Duration, _ work: nonisolated(nonsending) () async throws -> T) async throws -> T {
