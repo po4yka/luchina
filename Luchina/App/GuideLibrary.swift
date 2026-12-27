@@ -60,9 +60,12 @@ struct GuideDocument: Decodable {
     let scope: [String: String]?
     let terms: [String: String]
     let steps: [Step]
+    fileprivate(set) var bundledContent: String?
 
     static func load(_ data: Data, id: String) throws -> Self {
-        let guide = try JSONDecoder().decode(Self.self, from: data)
+        var guide = try JSONDecoder().decode(Self.self, from: data)
+        // Only the library may associate a file with an example in this build.
+        guide.bundledContent = nil
         guard guide.id == id, guide.valid else { throw CocoaError(.fileReadCorruptFile) }
         return guide
     }
@@ -229,7 +232,8 @@ struct GuideLibrary {
         }
 
         func visible(_ id: String, _ data: Data, _ review: Data?, bundled: Bool) -> GuideDocument? {
-            guard let guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
+            guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
+            if bundled && Self.appGuides.contains(id) { guide.bundledContent = GuideReview.content(data) }
             let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
             let approved = review?.approves(GuideReview.content(data)) == true
             // A package can change the text of an app guide, so it always needs a record.

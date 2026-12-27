@@ -17,13 +17,14 @@ if [[ "$phase" != test ]]; then
 fi
 if [[ "$phase" != build ]]; then
     # CI runs three parts at the same time. A new test class is in the "flows" part without a change here.
+    access=(AccessTests MapFlowTests ConnectivityFlowTests)
     plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
-        access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
+        access) tests=("${access[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
-        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests
-            "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
+        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests
+            "${access[@]/#/-skip-testing:LuchinaUITests/}" "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
         *) echo "TEST_PART must be access, plan or flows" >&2; exit 64 ;;
     esac
     run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \

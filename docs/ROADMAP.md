@@ -260,6 +260,25 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 
 Status on 27 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals and adds them to a set only on request. The real files of Git, Python and ArchWiki open in the simulator, and their search works. The Git manual needs its version, the license text and its exact source text beside the file before publication. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and native speakers for the search words. See [Search](SEARCH.md). The other items of this table are not started.
 
+## Interactive 3D examples
+
+Use the [design rules and ten examples](../DESIGN.md#interactive-3d-examples) and the [3D skills](skills.md#3d-scenes). Keep all essential instructions available offline without opening a model. Track the six phases separately from release dates.
+
+The baseline on 27 December 2026 is 80 [bundled guides](../Luchina/Resources/Guides) with 653 steps in English and Russian. Count each step once. Of these guides, 78 still need the owner's approval. Track the regional call guide, shelter instructions and tips outside the guides separately. The 108 guides in LUC-060 are a future target.
+
+| ID | Phase | Work and acceptance |
+| --- | --- | --- |
+| LUC-081 | 1. Engine and style | Build scenes in Swift with RealityKit, a virtual orthographic camera and common materials. Verify that play, pause, seek and replay give the same pose at the same time. Stop updates when hidden. Check the button controls and Reduce Motion. |
+| LUC-082 | 2. Reference scenes | Inspect all ten [scenes](../Luchina/Features/Visualizations/VisualScene.swift) at the start, middle and end from each viewpoint. Check the three tool examples and the exact meeting guide while locked and offline. Verify that users cannot open any of the six internal previews in Beta, RC or Release. |
+| LUC-083 | 3. Model library | Reuse human joints, equipment, rooms and terrain. Add selection, cutaways and separate parts where they explain an action. Test joint limits, hand contact and part alignment. Evaluate Blender and USDZ for detailed models. Record each asset's source, license and installed size. |
+| LUC-084 | 4. Guide coverage | Map each step to a scene, a variant or a position in a sequence. Check for missing or stale links after each update. Review geometry, motion, timing, viewpoints and translations against the source. Test a changed scene and withdrawal during playback. |
+| LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
+| LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
+
+Status on 27 December 2026: LUC-081 and LUC-082 are in progress. The [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten procedural models run in the iPhone 17e simulator. They use no external assets. The gallery has three tool examples and a fourth example for the bundled meeting guide. Six more examples are available in Debug only. The [geometry tests](../LuchinaTests/VisualizationTests.swift) check the movement and the [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end. Checks of all viewpoints, distribution builds and performance on an iPhone remain open.
+
+Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-gate) and the [medical content review](SPECIFICATION.md#medical-content-review) where applicable. Record a separate decision for the exact scene and guide content. A failed scene must leave approved text available. A withdrawn guide must also hide its scene.
+
 ## Language rollout
 
 Country coverage and language readiness are separate. Track interface, guides, urgent translation, phrasebook, speech output, speech recognition, lexical search, semantic search and AI independently.
