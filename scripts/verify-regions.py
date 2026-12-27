@@ -18,7 +18,7 @@ HELPLINES = {
     "eu": {"116 000": ["missingChild"]},
     "AT": {"0800 222 555": ["women"]},
     "BE": {"0800 30 030": ["domesticViolence"], "1712": ["violence"]},
-    "BG": {"+359 2 981 76 86": ["violence", "trafficking"]},
+    "BG": {"0800 18 676": ["violence"], "+359 2 981 76 86": ["violence", "trafficking"]},
     "HR": {"0800 655 222": ["women"]},
     "CY": {"1440": ["domesticViolence"]},
     "CZ": {"116 016": ["women"]},
