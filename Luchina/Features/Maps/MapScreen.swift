@@ -60,7 +60,10 @@ struct MapScreen: View {
             if let plan = session.household {
                 PointSections(plan: plan)
             } else {
-                Section(app.text("Meeting points")) { UnlockView(tab: .map) }
+                Section(app.text("Meeting points")) {
+                    // The view has its own margins. With the row margins, long words break on a small iPhone.
+                    UnlockView(tab: .map).listRowInsets(.horizontal, 0)
+                }
             }
         }
     }

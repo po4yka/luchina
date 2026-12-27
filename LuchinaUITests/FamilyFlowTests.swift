@@ -45,7 +45,9 @@ final class FamilyFlowTests: XCTestCase {
         tap(app.buttons["family.members"])
         tap(app.buttons["member.add"])
         enter(name, in: "member.name")
-        XCTAssertEqual(app.switches["member.location"].firstMatch.value as? String ?? "0", "0")
+        let location = app.switches["member.location"].firstMatch
+        XCTAssertTrue(app.reach(location))
+        XCTAssertEqual(location.value as? String ?? "0", "0")
         save()
         back()
     }
