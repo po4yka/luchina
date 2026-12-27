@@ -10,7 +10,7 @@ enum PackageError: String, Error, Codable, CaseIterable {
 /// `docs/PACKAGES.md` describes each field. Every value is untrusted until `SignedPackage.open` returns it.
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
-        case map, book, document, guides, model
+        case map, book, document, guides, model, images
     }
 
     struct File: Codable, Equatable, Sendable {

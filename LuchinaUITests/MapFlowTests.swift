@@ -8,7 +8,7 @@ final class MapFlowTests: XCTestCase {
 
     override func setUp() async throws { continueAfterFailure = false }
 
-    private func open(_ locale: String, large: Bool = false, sensors: String = "on") throws {
+    private func open(_ locale: String, large: Bool = false, sensors: String = "on", images: Bool = false) throws {
         let server = try PackageServer()
         self.server = server
         func sample(_ name: String, _ type: String) throws -> Data {
@@ -17,6 +17,10 @@ final class MapFlowTests: XCTestCase {
         server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": try sample("andorra", "pmtiles"), "places.json": try sample("andorra-places", "json"),
                                                            "routes.tar": try (sample("andorra-routes.tar", "xz") as NSData).decompressed(using: .lzma) as Data],
                                    changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
+        if images {
+            server.publish(TestPackage(id: "images.andorra", type: "images", files: ["images.pmtiles": try sample("andorra-images", "pmtiles")],
+                                       changes: ["attribution": "Contains modified Copernicus Sentinel data 2026", "published": "2026-06-30"]))
+        }
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-showHiddenGuides", "-simulateSensors", sensors,
                                "-packageTest", "ui-" + UUID().uuidString.lowercased(),
                                "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
@@ -33,11 +37,16 @@ final class MapFlowTests: XCTestCase {
         for _ in 0 ..< 6 where !packages.exists || packages.frame.minY < bar.frame.maxY { app.swipeDown() }
         tap(packages)
         tap(app.buttons["packages.check"])
+        if images {
+            tap(app.buttons["package.images.andorra"])
+            tap(app.buttons["package.download"])
+        }
         tap(app.buttons["package.map.andorra"])
         tap(app.buttons["package.download"])
         // The map opens in the tab as soon as the package is installed.
         XCTAssertTrue(app.buttons["map.places"].waitForExistence(timeout: 30) || back(), app.debugDescription)
         XCTAssertTrue(element("map.drawn").waitForExistence(timeout: 30), app.debugDescription)
+        if images { XCTAssertTrue(app.buttons["map.images"].waitForExistence(timeout: 30), app.debugDescription) }
         // The next steps have no server.
         server.stop()
     }
@@ -60,6 +69,25 @@ final class MapFlowTests: XCTestCase {
         shot.lifetime = .keepAlways
         add(shot)
     }
+
+    private func checkImages(_ locale: String, large: Bool = false) throws {
+        try open(locale, large: large, images: true)
+        XCTAssertFalse(element("map.images.attribution").exists)
+        tap(app.buttons["map.images"])
+        XCTAssertTrue(app.buttons["map.images"].isSelected)
+        // The source and the date of the images are always visible with the images.
+        let text = element("map.images.attribution")
+        XCTAssertTrue(text.waitForExistence(timeout: 5))
+        XCTAssertTrue(text.label.contains("Copernicus") && text.label.contains("2026"), text.label)
+        XCTAssertFalse(element("map.notice").exists)
+        capture("images-\(locale)")
+        // The text must leave space for the button that hides the images.
+        tap(app.buttons["map.images"])
+        XCTAssertFalse(text.exists)
+    }
+
+    func testShowsSatelliteImages() throws { try checkImages("en-001") }
+    func testShowsSatelliteImagesInRussianWithLargeText() throws { try checkImages("ru-RU", large: true) }
 
     func testFindsTheNearestHospitalWithALockedPlan() throws {
         try open("en-001")

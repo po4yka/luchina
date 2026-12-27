@@ -202,6 +202,7 @@ private struct PackageDetail: View {
         case .document: app.text("Document", table: "Packages")
         case .guides: app.text("Guides")
         case .model: app.text("Language model", table: "Packages")
+        case .images: app.text("Satellite images", table: "Maps")
         }
     }
 

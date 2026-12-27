@@ -100,7 +100,7 @@ private let center = CLLocationCoordinate2D(latitude: 42.5, longitude: 1.5)
     #expect(throws: PackageError.invalid) { try TileHeader(data.prefix(126), size: data.count) }
     #expect(throws: PackageError.invalid, "A part of the file is missing") { try TileHeader(data, size: data.count - 1) }
     // The version, the size of the directory, the compression, the tile type, the zoom levels and the west side.
-    for (offset, value) in [(0, 0), (7, 2), (23, 0xFF), (97, 1), (99, 2), (100, 23), (105, 0x7F)] as [(Int, UInt8)] {
+    for (offset, value) in [(0, 0), (7, 2), (23, 0xFF), (97, 1), (98, 1), (99, 2), (100, 23), (105, 0x7F)] as [(Int, UInt8)] {
         var changed = data.prefix(127)
         changed[offset] = value
         #expect(throws: PackageError.invalid) { try TileHeader(changed, size: data.count) }
@@ -202,6 +202,39 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
     #expect(FileManager.default.fileExists(atPath: folder.appending(path: "\(MapGlyphs.font)/0-255.pbf").path))
 }
 
+/// Writes a package with images. The sample is red, and its archive comes from `build-images.py`.
+private func images(id: String = "images.andorra", _ data: Data? = nil, date: String = "2026-06-30") throws -> InstalledPackage {
+    let files = try ["images.pmtiles": data ?? sample("andorra-images", "pmtiles")]
+    let folder = URL.temporaryDirectory.appending(path: "images \(UUID().uuidString)")
+    try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
+    for (path, data) in files { try data.write(to: folder.appending(path: "Files/" + path)) }
+    return InstalledPackage(manifest: try PackageManifest.read(TestPackage(id: id, type: "images", files: files, changes: ["published": date]).manifest, app: "9.0.0"), folder: folder)
+}
+
+@Test func imagesAreNotAMapAndAMapHasNoImages() throws {
+    #expect(try SavedImages(images()).header.zooms == 5 ... 13)
+    // Each reader refuses the tiles of the other type.
+    #expect(throws: PackageError.invalid) { try SavedImages(images(id: "images.b", sample("andorra", "pmtiles"))) }
+    #expect(throws: PackageError.invalid) { try SavedImages(package()) }
+    #expect(throws: PackageError.invalid) { try SavedArea(package(["map.pmtiles": sample("andorra-images", "pmtiles")])) }
+    #expect(throws: PackageError.invalid) { try SavedArea(images()) }
+    var packed = try sample("andorra-images", "pmtiles")
+    packed[98] = 2
+    #expect(throws: PackageError.invalid) { try TileHeader(packed, size: packed.count, tiles: .webP) }
+}
+
+@Test func imagesAreBelowTheStreets() throws {
+    for glyphs in ["file:///g/{fontstack}/{range}.pbf", nil] {
+        let text = try MapStyle.json(tiles: URL(filePath: "/map.pmtiles"), glyphs: glyphs, images: URL(filePath: "/a b/images.pmtiles"), language: .english, isDark: false)
+        let style = try #require(JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any])
+        let layers = try #require(style["layers"] as? [[String: Any]]).compactMap { $0["id"] as? String }
+        let place = try #require(layers.firstIndex(of: "images"))
+        #expect(layers.prefix(place).contains("water") && layers.prefix(place).contains("green"))
+        #expect(layers.suffix(from: place).contains("minor") && layers.suffix(from: place).contains("route") && layers.suffix(from: place).contains("places"))
+        #expect(!text.contains("http"))
+    }
+}
+
 @Test(arguments: [true, false]) func styleHasOnlyLocalAddresses(isDark: Bool) throws {
     for language in AppLanguage.allCases {
         let text = try MapStyle.json(tiles: URL(filePath: "/a b/map.pmtiles"), glyphs: "file:///g/{fontstack}/{range}.pbf", language: language, isDark: isDark)
@@ -270,6 +303,39 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
         #expect(count("minor") > 0 && count("buildings") > 0)
         // A name is visible only if the letters are correct.
         #expect(count("street-names") > 0)
+        #expect(ClosedMapNetwork.refused.withLock { $0 } == before)
+    }
+
+    /// The library reads the images from the file. The sample is red.
+    @Test func mapDrawsTheImagesWithoutARequest() async throws {
+        let area = try SavedArea(package())
+        let style = try MapStyle.json(tiles: area.tiles, glyphs: MapGlyphs.prepare(), images: SavedImages(images()).tiles, language: .english, isDark: false)
+        let before = ClosedMapNetwork.refused.withLock { $0 }
+        let watcher = Watcher()
+        func redPart(_ map: MLNMapView) -> Double {
+            let size = CGSize(width: 39, height: 60)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            // The loop reads one byte for each color.
+            format.preferredRange = .standard
+            let image = UIGraphicsImageRenderer(size: size, format: format).image { _ in map.drawHierarchy(in: CGRect(origin: .zero, size: size), afterScreenUpdates: true) }
+            guard let data = image.cgImage?.dataProvider?.data as Data?, let row = image.cgImage?.bytesPerRow else { return 0 }
+            let red = (0 ..< 60).reduce(0) { count, y in
+                count + (0 ..< 39).count { x in
+                    let pixel = data[(y * row + x * 4) ..< (y * row + x * 4 + 3)].sorted()
+                    return pixel[2] > 200 && pixel[1] < 90
+                }
+            }
+            return Double(red) / (39 * 60)
+        }
+        var red = 0.0
+        let map = try await show(style, watcher) { map in
+            red = redPart(map)
+            return watcher.isDrawn && red > 0.2
+        }
+        #expect(red > 0.2)
+        #expect(watcher.failure == nil && map.style?.layer(withIdentifier: "images") != nil)
+        #expect(watcher.isDrawn)
         #expect(ClosedMapNetwork.refused.withLock { $0 } == before)
     }
 
@@ -403,6 +469,35 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
         try await wait { points() == 0 }
         #expect(points() == 0)
     }
+}
+
+@MainActor @Test func modelShowsImagesOnlyForTheirAreaAndOnRequest() async throws {
+    let name = "map-\(UUID().uuidString)"
+    let settings = try #require(UserDefaults(suiteName: name))
+    defer { settings.removePersistentDomain(forName: name) }
+    let model = MapModel(settings: settings)
+    // A damaged package does not hide the correct one.
+    await model.openImages([try images(id: "images.a", Data(count: 200)), try images()])
+    #expect(model.areaImages == nil)
+    await model.open([try package()])
+    #expect(model.areaImages?.manifest.id == "images.andorra" && model.images == nil)
+    model.showsImages = true
+    #expect(model.images != nil && MapModel(settings: settings).showsImages)
+    // The archive says that it covers only a part of the world far from the map.
+    var other = try sample("andorra-images", "pmtiles")
+    for (offset, degrees) in [(102, 44.0), (106, 41.0), (110, 45.0), (114, 42.0)] {
+        withUnsafeBytes(of: Int32(degrees * 1e7).littleEndian) { other.replaceSubrange(offset ..< offset + 4, with: $0) }
+    }
+    await model.openImages([try images(id: "images.b", other)])
+    #expect(model.areaImages == nil && model.images == nil)
+    // The smallest box wins, and then the latest date.
+    var large = try sample("andorra-images", "pmtiles")
+    withUnsafeBytes(of: Int32(-5e7).littleEndian) { large.replaceSubrange(102 ..< 106, with: $0) }
+    await model.openImages([try images(id: "images.a", large), try images(id: "images.b", date: "2025-06-30"), try images(id: "images.c", date: "2026-06-30"),
+                            try images(id: "images.d", date: "2024-06-30")])
+    #expect(model.images?.manifest.id == "images.c")
+    await model.openImages([])
+    #expect(model.images == nil)
 }
 
 @MainActor @Test func modelKeepsTheSelectedAreaAndReportsAFailure() async throws {

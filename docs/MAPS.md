@@ -65,6 +65,31 @@ The script uses no file for country borders, time zones and heights, because eac
 
 The road tiles have a fixed grid, so they can cover more than the map. The app refuses a start or an end outside the map.
 
+## Satellite images
+
+Images are a separate [package](PACKAGES.md) of the type `images` with one file, `images.pmtiles`. The user downloads them separately, because they have their own date and license, and a new map must not repeat their download. An image package adds a layer to a map. Without a map of the same area, the app does not show it. If the box of an image package contains the middle of the open map, the map has a button that shows and hides the images. If more than one package fits, the smallest box wins, and then the latest date. The app stores this choice.
+
+The images replace the colors of the ground, water and vegetation. Streets, buildings, names, places and routes stay on top. While the images are visible, the map shows their attribution, the last day of their period and a text that they do not show the present situation. An image has 10 m for each pixel. It shows forest, fields, snow, lakes and large rivers, but no houses and no paths. It is sharp up to zoom 13. Below zoom 5, the map shows no images.
+
+`images.pmtiles` is a PMTiles 3 archive with WebP tiles of 512 pixels, zoom 5–13. The app checks its header, directories and metadata in the same way as those of the map. A damaged image package has no effect on the map.
+
+| Source | License | Use |
+| --- | --- | --- |
+| [Sentinel-2 quarterly mosaics](https://documentation.dataspace.copernicus.eu/Data/SentinelMissions/Sentinel2.html) of the Copernicus Data Space | [Legal notice](https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice). Attribution: `Contains modified Copernicus Sentinel data [Year]` | For the packages. The download probably needs an account. |
+| [ESA WorldCover composites](https://registry.opendata.aws/esa-worldcover-vito-composites/) of 2021 | CC BY 4.0 | For tests, without an account |
+
+You need `uv` and `pmtiles`. The script gets `rasterio` (BSD-3-Clause) and `numpy` (BSD-3-Clause) into a separate environment. They are not in the app. A source is one file with red, green and blue, or a folder with `B04.tif`, `B03.tif` and `B02.tif`. With more than one source, the first one with data for a pixel wins.
+
+```sh
+./scripts/build-images.py mosaic-31TCH --box 1.40,42.42,1.79,42.66 --output files/
+```
+
+The script prints the size and the share of pixels without data. Look at the result before you sign it: a mosaic can have clouds, gaps and different colors at the edge of two sources. Set `published` to the last day of the quarter. A mosaic uses images of three months, so a single place has no exact date.
+
+The box of Andorra with the composite of 2021 has 3.2 MB (147 tiles). The composite has 602 MB for an area of 1° × 1°. The estimate for Georgia is 560 MB before a test. The measured value of Andorra gives about 260 MB, but other ground can need more. The script was tested with the composite and with synthetic mosaics in the Copernicus folder format, but not with a real quarterly mosaic.
+
+Run the test of the script with `uv run --no-project --with rasterio==1.5.2 python -B -m unittest scripts/tests/test_image_tool.py`. `scripts/check.sh` and GitHub skip it, because `rasterio` or `pmtiles` is not installed there.
+
 ## Display
 
 - [MapLibre Native](DEPENDENCIES.md) 7.1.0 draws the map. [MapStyle.json](../Luchina/Resources/MapStyle.json) contains the layers, and [MapStyle.swift](../Luchina/Features/Maps/MapStyle.swift) adds the colors, the language of the names and the addresses of the files.

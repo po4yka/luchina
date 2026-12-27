@@ -24,6 +24,8 @@ struct MapScreen: View {
         store.installed.values.filter { $0.manifest.type == .map }.sorted { $0.manifest.title(app).localizedStandardCompare($1.manifest.title(app)) == .orderedAscending }
     }
 
+    private var imagePackages: [InstalledPackage] { store.installed.values.filter { $0.manifest.type == .images } }
+
     var body: some View {
         Group {
             if packages.isEmpty {
@@ -43,6 +45,7 @@ struct MapScreen: View {
             }
         }
         .task(id: packages.map(\.manifest.id) + packages.map { String($0.manifest.version) }) { await model.open(packages) }
+        .task(id: imagePackages.map { $0.manifest.id + "/\($0.manifest.version)" }.sorted()) { await model.openImages(imagePackages) }
     }
 
     private func empty(title: String, detail: String, symbol: String) -> some View {
@@ -135,6 +138,13 @@ struct MapScreen: View {
 
     private var zoomButtons: some View {
         VStack(spacing: 12) {
+            if model.areaImages != nil {
+                Button(app.text("Satellite images", table: "Maps"), systemImage: model.showsImages ? "photo.fill" : "photo") {
+                    model.showsImages.toggle()
+                }
+                .accessibilityAddTraits(model.showsImages ? .isSelected : [])
+                .accessibilityIdentifier("map.images")
+            }
             Button(app.text("Zoom in", table: "Maps"), systemImage: "plus") { model.zoom(by: 1) }.accessibilityIdentifier("map.zoomIn")
             Button(app.text("Zoom out", table: "Maps"), systemImage: "minus") { model.zoom(by: -1) }.accessibilityIdentifier("map.zoomOut")
         }
@@ -194,6 +204,15 @@ struct MapScreen: View {
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("map.attribution")
+            if let images = model.images?.manifest {
+                Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    // The map and its buttons need space. The options show the source in the full text size.
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("map.images.attribution")
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -283,6 +302,13 @@ struct MapOptions: View {
                     Text(app.text("About this map", table: "Maps"))
                 } footer: {
                     Text(app.text("Volunteers collect this data. A road, a path or a place can be missing, closed or in a different position. Follow the signs and the officials on site.", table: "Maps"))
+                }
+            }
+            if let images = model.areaImages?.manifest {
+                Section(app.text("Satellite images", table: "Maps")) {
+                    Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
+                    LabeledContent(app.text("License", table: "Packages"), value: images.license)
+                    Link(app.text("Source", table: "Packages"), destination: images.source)
                 }
             }
         }

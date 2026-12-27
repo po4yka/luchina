@@ -65,10 +65,35 @@ final class MapModel {
     @ObservationIgnored private var request = 0
     @ObservationIgnored private let settings: UserDefaults
     private static let areaKey = "mapArea"
+    private static let imagesKey = "mapImages"
+    private var savedImages: [SavedImages] = []
+    var showsImages: Bool { didSet { settings.set(showsImages, forKey: Self.imagesKey) } }
 
-    init(settings: UserDefaults = .standard) { self.settings = settings }
+    init(settings: UserDefaults = .standard) {
+        self.settings = settings
+        showsImages = settings.bool(forKey: Self.imagesKey)
+    }
 
     var area: SavedArea? { if case let .ready(area, _) = state { area } else { nil } }
+
+    /// The images of this area, also if the map does not show them. The smallest box wins, and then the latest date.
+    var areaImages: SavedImages? {
+        guard let center = area?.header.center else { return nil }
+        return savedImages.first { $0.header.contains(center) }
+    }
+
+    var images: SavedImages? { showsImages ? areaImages : nil }
+
+    /// Opens the packages with images. A damaged package has no effect on the map.
+    func openImages(_ packages: [InstalledPackage]) async {
+        let found = await Task.detached(priority: .userInitiated) {
+            packages.compactMap { try? SavedImages($0) }.sorted {
+                let (a, b) = ($0.header.degrees, $1.header.degrees)
+                return a == b ? ($0.manifest.published, $0.manifest.id) > ($1.manifest.published, $1.manifest.id) : a < b
+            }
+        }.value
+        if !Task.isCancelled { savedImages = found }
+    }
 
     var start: CLLocationCoordinate2D {
         switch origin {
