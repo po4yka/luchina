@@ -22,7 +22,7 @@ if [[ "$phase" != build ]]; then
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
 probe) device="${DESTINATION##*id=}"
-            for attempt in 1 2; do run "$DESTINATION" -parallel-testing-enabled NO -only-testing:LuchinaUITests/PrivacyFlowTests/testProbe{Slow,SlowRead,FastRead,DefaultRead} test-without-building || true; done
+            for attempt in 1 2; do run "$DESTINATION" -parallel-testing-enabled NO -only-testing:LuchinaUITests/PrivacyFlowTests/testProbe{Slow,SlowRead,EdgeRead,EdgeLong} test-without-building || true; done
             run "$DESTINATION" -parallel-testing-enabled NO -only-testing:LuchinaTests -only-testing:LuchinaUITests/BookFlowTests test-without-building || true
             tests=(-test-iterations 2 -only-testing:LuchinaUITests/BookFlowTests) ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;

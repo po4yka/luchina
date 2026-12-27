@@ -57,7 +57,7 @@ final class PrivacyFlowTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), file: file, line: line)
     }
 
-    private func probe(_ hold: Double, _ speed: XCUIGestureVelocity, reads: Bool) {
+    private func probe(_ hold: Double, _ dy: Double, reads: Bool) {
         launch()
         tap(any("now.safe"))
         tap(any("editor.save"))
@@ -66,17 +66,17 @@ final class PrivacyFlowTests: XCTestCase {
         if reads { _ = try? visibleText() }
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let start = Date()
-        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
-            .press(forDuration: hold, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: speed, thenHoldForDuration: 1)
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy))
+            .press(forDuration: hold, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
         let text = (try? visibleText())?.replacingOccurrences(of: "\n", with: "|") ?? ""
         var times: [String] = []
         while -start.timeIntervalSinceNow < 12 { times.append(String(format: "%.1f", -start.timeIntervalSinceNow) + (any("send.confirm").exists ? "+" : "-")) }
-        XCTFail("PROBE hold \(hold) speed \(speed.rawValue) reads \(reads) state \(app.state.rawValue) text \(text) \(times.joined(separator: " "))")
+        XCTFail("PROBE hold \(hold) dy \(dy) reads \(reads) state \(app.state.rawValue) text \(text) \(times.joined(separator: " "))")
     }
-    func testProbeSlow() { probe(0.05, .slow, reads: false) }
-    func testProbeSlowRead() { probe(0.05, .slow, reads: true) }
-    func testProbeFastRead() { probe(0, .fast, reads: true) }
-    func testProbeDefaultRead() { probe(0, .default, reads: true) }
+    func testProbeSlow() { probe(0.05, 0.999, reads: false) }
+    func testProbeSlowRead() { probe(0.05, 0.999, reads: true) }
+    func testProbeEdgeRead() { probe(0.05, 1, reads: true) }
+    func testProbeEdgeLong() { probe(1, 1, reads: true) }
 
     func testSwitcherHidesADialogAndKeepsIt() throws {
         try checkSwitcher(hides: "Ben", keeps: any("send.confirm")) {
