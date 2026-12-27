@@ -100,6 +100,8 @@ struct RootView: View {
                 identifier = $0.identifier
             }
             .modifier(SystemRequests())
+            // The setup can show a discreet guide.
+            .modifier(SceneCover())
             .environment(\.appLocale, .suggested)
         case .waiting:
             // Nobody sees this screen, because the iPhone is locked.
@@ -207,6 +209,11 @@ private struct MainTabs: View {
             }
         }
         .modifier(SystemRequests(prepare: closeForRequest, urgentClosed: { if let place = replaced { (replaced, resumed) = (nil, place) } }, openPlace: open))
+        .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
+            // No other guide opens instead of the closed one.
+            (showSettings, tour, interrupted, resumed, replaced) = (false, false, nil, nil, nil)
+            lock()
+        }
         .onChange(of: app) {
             network = NetworkCheck()
             session.error = nil
@@ -343,6 +350,8 @@ struct UnlockView: View {
                 }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("private.unlock")
             }
         }
+        // At the largest size, a long word is wider than a small iPhone and breaks before its last letter.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility4)
     }
 }
 

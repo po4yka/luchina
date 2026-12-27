@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "id": "intruder-at-home",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "house.lodge.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nashville": {
+      "title": "What To Do If You're a Victim of a Burglary",
+      "publisher": "Metropolitan Nashville Police Department",
+      "url": "https://www.nashville.gov/departments/police/safety-information/burglary-victim-information",
+      "region": "US",
+      "published": "2025-11-19",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "indiana": {
+      "title": "Home Protection",
+      "publisher": "Indiana Department of Homeland Security",
+      "url": "https://www.in.gov/dhs/get-prepared/files/home-protection-safety.pdf",
+      "region": "US",
+      "published": "2026-07-24",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "polizei": {
+      "title": "Sicher wohnen",
+      "publisher": "Polizeiliche Kriminalprävention der Länder und des Bundes",
+      "url": "https://www.polizei-beratung.de/fileadmin/Medien/001-BR-Sicher-wohnen.pdf",
+      "region": "DE",
+      "published": "2024-07-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Intruder at home",
+    "ru": "В доме посторонний"
+  },
+  "scope": {
+    "en": "If someone breaks into your home, or if you come back and think that someone broke in.",
+    "ru": "Если кто-то проник к вам в дом или вы вернулись и думаете, что в доме кто-то был."
+  },
+  "terms": {
+    "en": "intruder burglar burglary break-in broke in thief home invasion",
+    "ru": "посторонний в доме грабитель вор взлом взломали дверь проникли в дом кража квартира"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you come back and think that someone broke in, do not go in. Go to another place and call the police.",
+        "ru": "Если вы вернулись и думаете, что в дом кто-то проник, не входите. Уйдите в другое место и позвоните в полицию."
+      },
+      "support": [
+        {
+          "source": "nashville",
+          "passage": "If you arrive at your home or business"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are inside and notice an intruder, do not get in their way and do not try to stop them. If you have a clear way out, leave.",
+        "ru": "Если вы внутри и заметили, что в доме посторонний, не вставайте у него на пути и не пытайтесь его задержать. Если путь к выходу свободен, уходите."
+      },
+      "support": [
+        {
+          "source": "polizei",
+          "passage": "... man Einbrecher aufhalten muss?"
+        },
+        {
+          "source": "indiana",
+          "passage": "INSIDE THE HOME"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot leave safely, go into a room that locks from the inside. Lock the door and stay there until the police arrive.",
+        "ru": "Если безопасно уйти нельзя, зайдите в комнату, которая запирается изнутри. Запритесь и оставайтесь там, пока не приедет полиция."
+      },
+      "support": [
+        {
+          "source": "indiana",
+          "passage": "INSIDE THE HOME"
+        },
+        {
+          "source": "indiana",
+          "passage": "PERSONAL TRAINING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "As soon as you can, call the emergency number and ask for the police. Say where you are and that an intruder is in your home.",
+        "ru": "Как только сможете, позвоните в экстренную службу и вызовите полицию. Скажите, где вы находитесь и что в доме посторонний."
+      },
+      "support": [
+        {
+          "source": "polizei",
+          "passage": "... man Einbrecher aufhalten muss?"
+        },
+        {
+          "source": "indiana",
+          "passage": "PERSONAL TRAINING"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Let the police search the home first, because the intruder can still be there. Then touch only what you must, so that the evidence stays. Tell the police what was moved and what the intruder possibly left behind.",
+        "ru": "Пусть полиция сначала обыщет дом: посторонний ещё может быть там. Потом не трогайте вещи без необходимости, чтобы сохранить следы. Скажите полиции, что сдвинуто и какие чужие вещи вы нашли."
+      },
+      "support": [
+        {
+          "source": "nashville",
+          "passage": "If you arrive at your home or business"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before an emergency, choose a room that locks from the inside. Keep a charged phone, a flashlight, a first aid kit and water there. Tell everyone at home about the room, practise different ways out and learn how to call for help.",
+        "ru": "Заранее выберите комнату, которая запирается изнутри. Держите там заряженный телефон, фонарь, аптечку и воду. Расскажите о ней всем дома, потренируйтесь выходить разными путями и звать на помощь по телефону."
+      },
+      "support": [
+        {
+          "source": "indiana",
+          "passage": "INSIDE THE HOME"
+        },
+        {
+          "source": "indiana",
+          "passage": "PERSONAL TRAINING"
+        }
+      ]
+    }
+  ]
+}
