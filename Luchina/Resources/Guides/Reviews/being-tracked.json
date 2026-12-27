@@ -1,0 +1,139 @@
+{
+  "content": "1863bc34655e8c6e",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "6c322d3f6f9f4af0",
+      "findings": [
+        {
+          "text": "Tracker, both: the action is unsafe if the tracker is not found, and the tracker must be kept as evidence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Passwords, both: they must be changed from a safe device.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Safety Check, both: its limits, the trusted numbers and evidence before a change are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, both: no exact iOS version.",
+          "resolution": "Not added. The app needs a later version than each function in the card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "993a66d0f7a9c6a9",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: a suspicion must be enough to use another device.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: notes and screenshots on a monitored phone are visible.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, medium: a working tracker shows its location at home.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, medium: the condition for passwords comes too late.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, medium: the new account must also apply to an erased phone, and the erase can remove evidence.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3296f2405e49899b",
+      "findings": [
+        {
+          "text": "Step 13, both, medium: the change of passwords has no safety condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: remote access to the other device is not covered.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: the reason for no sound is wrong.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, medium: the alert comes only when the tracker is away from its owner.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 14, both, medium: the erase does not always remove spyware.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, medium: each change can be noticed, not only Emergency Reset.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 5, 9 and 10, both, low: the exception for dangerous silence, the photo and the question to the police are inferences.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0e1cc05413615606",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: the condition of the source is that the sound cannot be played, and the identifier can change.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 14, ru, medium: the word for the erase is the same as in Emergency Reset.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 8, 10, 12 and 13, both, low: a setting, the instructions and two conditions are not clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5aec1043e0718df2",
+      "findings": [
+        {
+          "text": "Step 9, both, medium: photos on a monitored phone are visible.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 7, 8, 10 and 14, both, low: the search without a sound, the delay of the alert and the limits of the instructions and the erase are not exact.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, ru, low: the label of Find My iPhone in System Services was not found on a Russian page of Apple.",
+          "resolution": null
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
