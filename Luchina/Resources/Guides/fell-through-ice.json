@@ -45,7 +45,14 @@
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "breaths": {
+      "amount": 5,
+      "unit": "count",
+      "source": "rcuk",
+      "quote": "immediately give five rescue breaths, then begin standard CPR"
+    }
+  },
   "title": {
     "en": "Somebody broke through the ice",
     "ru": "Человек провалился под лёд"
@@ -121,8 +128,8 @@
     },
     {
       "text": {
-        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or nobody can help, get the person out at once if you can do this from firm ground.",
-        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помочь некому, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
+        "en": "If the person responds and help is near, wait for help before you lift the person out of the water. If the person does not respond, or help is not near, get the person out at once if you can do this from firm ground.",
+        "ru": "Если человек реагирует и помощь рядом, дождитесь её, прежде чем поднимать его из воды. Если он не реагирует или помощь далеко, сразу вытаскивайте его, если это можно сделать с твёрдого берега."
       },
       "support": [
         {
@@ -201,8 +208,8 @@
     },
     {
       "text": {
-        "en": "After the rescue, check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person breathes, use the card “Hypothermia”. Everyone who was in the water must go to hospital immediately, also you if you got out alone.",
-        "ru": "После спасения проверьте дыхание. Если человек не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит, действуйте по карточке «Переохлаждение». Всем, кто был в воде, нужно немедленно обратиться в больницу, в том числе вам, если вы выбрались сами."
+        "en": "After the rescue, check the breathing. If the person does not respond and does not breathe normally, give {breaths} rescue breaths at once if you can, then start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If the person breathes, use the card “Hypothermia”. Everyone who was in the water must go to hospital immediately, also you if you got out alone.",
+        "ru": "После спасения проверьте дыхание. Если человек не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, если умеете, затем начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит, действуйте по карточке «Переохлаждение». Всем, кто был в воде, немедленно нужно в больницу, даже если выбрались сами."
       },
       "support": [
         {
@@ -212,6 +219,10 @@
         {
           "source": "nwscold",
           "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        },
+        {
+          "source": "rcuk",
+          "passage": "immediately give five rescue breaths, then begin standard CPR"
         }
       ]
     }
