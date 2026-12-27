@@ -6,7 +6,16 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests. Three jobs run the tests at the same time: `TEST_PART=access` runs `AccessTests`, `TEST_PART=plan` runs the interface tests of supplies, family, exchange and recovery, and `TEST_PART=flows` runs all other tests. Without `TEST_PART` the script runs everything.
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
+
+| Part | Tests | When CI runs it |
+| --- | --- | --- |
+| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each pull request that is not a draft |
+| `access` | `AccessTests`, `MapFlowTests` and `ConnectivityFlowTests` | A push to `main`, or a pull request with the label `full-ui` |
+| `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `flows` | All other tests | The same |
+
+Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
 [Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
@@ -44,6 +53,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Exchange UI tests](../LuchinaUITests/ExchangeFlowTests.swift) | A status from Now to a selected iPhone, a message, removal, invitation and codes, and large text |
 | [Privacy UI tests](../LuchinaUITests/PrivacyFlowTests.swift) | The app switcher with an open dialog, an open menu and typed text. The tests read the picture, because the cover does not change the elements below it |
 | [Guide tests](../LuchinaTests/GuideTests.swift) | Approval gate in lists and search, the content code, withdrawal, invalid guide files, quantities, the CPR rhythm in two minutes of rendered audio, and an audio interruption |
+| [Discreet guide UI tests](../LuchinaUITests/DiscreetFlowTests.swift) | No return from the background, quick close from the tabs, Urgent, a tool, the tour and the setup, the question before speech, and large text in English and Russian. The tests do not check that speech stops. |
 | [Package tests](../LuchinaTests/PackageTests.swift) | Unsafe manifests, signatures, memory use for a file of 1 GB, installation, damaged, wrong and older packages, free space, pause, a changed file, recovery at each step and offline withdrawal. A local HTTP server supplies the files. |
 | [Package UI tests](../LuchinaUITests/PackageFlowTests.swift) | The closed state in three languages, a background download that continues after the app ends, pause, a damaged file, missing space and an unavailable list |
 | [Book tests](../LuchinaTests/BookTests.swift) and [book UI tests](../LuchinaUITests/BookFlowTests.swift) | See [Books](BOOKS.md#checks). |
@@ -119,7 +129,7 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 ### Two simulators
 
-Two simulators on one Mac use the local network of the Mac. A simulator has no Bluetooth and no camera. The debug launch argument `-simulateCodes` replaces the camera with a file.
+[Relay, local sharing and large files](SHARING.md#tests) has its own tests. Two simulators on one Mac use the local network of the Mac. A simulator has no Bluetooth and no camera. The debug launch argument `-simulateCodes` replaces the camera with a file.
 
 1. Install a debug build on two simulators. Launch both with `-isolatedInventoryTests -simulateCodes /tmp/luchina-codes.txt`.
 2. On the first simulator, enter a name for yourself, add a second member and open Family → Trusted iPhones → Invite a member. On the second, tap Scan a code → Simulate the camera → Trust this iPhone. On the first, tap Scan the answer → Simulate the camera → Trust this iPhone.

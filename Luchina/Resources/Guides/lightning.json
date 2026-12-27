@@ -1,0 +1,162 @@
+{
+  "format": 1,
+  "id": "lightning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "cloud.bolt.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nwslightsafe": {
+      "title": "Lightning Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-safety",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwslight": {
+      "title": "When a Safe Building or Vehicle is Nearby",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-outdoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwslightin": {
+      "title": "Lightning Indoors",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-indoors",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "ltgmyth": {
+      "title": "Lightning Myths",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/lightning-myths",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "wait": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nwslight",
+      "quote": "wait 30 minutes after the last rumble of thunder"
+    }
+  },
+  "title": {
+    "en": "Lightning",
+    "ru": "Гроза и молния"
+  },
+  "scope": {
+    "en": "For a thunderstorm when you are outdoors or at home, and for a person whom lightning hit.",
+    "ru": "Для грозы на улице и дома и для помощи человеку, в которого ударила молния."
+  },
+  "terms": {
+    "en": "lightning thunder thunderstorm storm struck hit tree shelter",
+    "ru": "молния гроза гром ударила молния грозовой ненастье укрыться дерево"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you hear thunder, go at once into a building with electricity and water pipes, or into a car with a metal roof, and close the windows. No place outdoors is safe. A tent, an open shelter and a small shed do not protect you.",
+        "ru": "Если слышите гром, сразу идите в здание с электричеством и водопроводом или в машину с металлической крышей и закройте окна. На улице безопасных мест нет. Палатка, навес и небольшой сарай не защищают."
+      },
+      "support": [
+        {
+          "source": "nwslightsafe",
+          "passage": "Lightning Safety"
+        },
+        {
+          "source": "nwslightin",
+          "passage": "Lightning Indoors"
+        },
+        {
+          "source": "nwslight",
+          "passage": "Camping, Climbing and Other Wilderness Activities"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If lightning hit a person, call the emergency number. You can touch the person: the body does not hold electricity. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”. Lightning can strike again, so move yourself and the person to a safe place as soon as possible.",
+        "ru": "Если молния ударила в человека, звоните в экстренную службу. К нему можно прикасаться: в теле нет электричества. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Молния может ударить снова, поэтому как можно скорее переберитесь вместе с ним в безопасное место."
+      },
+      "support": [
+        {
+          "source": "ltgmyth",
+          "passage": "A lightning victim is electrified."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot get to a building or a car, you are not safe, and you can lower the danger only a little. Continue to move towards a safe place. Do not lie on the ground. Leave open fields, hilltops and ridges. Do not shelter under a tree. Stay away from tall single trees and other tall objects. In a forest, stay near a group of lower trees.",
+        "ru": "Если до здания или машины не добраться, вы в опасности, и уменьшить её можно лишь немного. Продолжайте идти к безопасному месту. Не ложитесь на землю. Уйдите с открытого поля, вершины и гребня. Не прячьтесь под деревом. Держитесь подальше от высоких одиночных деревьев и других высоких предметов. В лесу держитесь рядом с группой более низких деревьев."
+      },
+      "support": [
+        {
+          "source": "nwslight",
+          "passage": "When a Safe Location is not Nearby"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from water, wet things, and metal such as fences and poles. If you are in a group, move apart from each other.",
+        "ru": "Держитесь подальше от воды, мокрых вещей и металла, например заборов и столбов. Если вас несколько, разойдитесь в стороны."
+      },
+      "support": [
+        {
+          "source": "nwslight",
+          "passage": "When a Safe Location is not Nearby"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "On a boat, return to land. If you cannot, go into the cabin and do not touch metal. If there is no cabin, drop the anchor and get as low as you can.",
+        "ru": "На лодке возвращайтесь к берегу. Если не можете, уйдите в каюту и не трогайте металл. Если каюты нет, бросьте якорь и пригнитесь как можно ниже."
+      },
+      "support": [
+        {
+          "source": "nwslight",
+          "passage": "On the Water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Indoors, stay away from windows, doors and balconies. You can use a mobile phone. Do not touch wired phones, electrical equipment or cables, and do not unplug them during the storm. Do not wash or use water. Do not lie on a concrete floor or lean on a concrete wall.",
+        "ru": "В доме держитесь подальше от окон, дверей и балконов. Мобильным телефоном пользоваться можно. Не трогайте проводной телефон, электроприборы и провода и не выдёргивайте их из розеток во время грозы. Не мойтесь и не включайте воду. Не лежите на бетонном полу и не прислоняйтесь к бетонной стене."
+      },
+      "support": [
+        {
+          "source": "nwslightin",
+          "passage": "Lightning Indoors"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay in the safe place for {wait} minutes after the last thunder.",
+        "ru": "Оставайтесь в безопасном месте ещё {wait} минут после последнего раската грома."
+      },
+      "support": [
+        {
+          "source": "nwslight",
+          "passage": "At the Beach or Lake"
+        }
+      ]
+    }
+  ]
+}

@@ -180,7 +180,7 @@ struct Household: Codable, Equatable {
     var valid: Bool {
         guard (1 ... 99).contains(people), pets.count <= 99, familyValid,
               medicines.allSatisfy(\.valid), Set(medicines.map(\.id)).count == medicines.count,
-              inventory.valid, documentsValid, recoveryValid,
+              inventory.valid, documentsValid, recoveryValid, exchange?.relay?.valid != false,
               Set(points.map(\.id)).count == points.count, Set(history.map(\.id)).count == history.count,
               points.allSatisfy({ (-90 ... 90).contains($0.latitude ?? 0) && (-180 ... 180).contains($0.longitude ?? 0) }),
               inventory.individual.keys.allSatisfy({ stocks[$0] != nil }) else { return false }
@@ -234,7 +234,7 @@ struct Household: Codable, Equatable {
 
 /// The envelope is inside the authenticated payload. A read never rewrites a plan.
 struct PlanSnapshot: Codable {
-    static let current = 6
+    static let current = 7
     let version: Int
     let plan: Household
     /// Only a backup or a family copy has it.
@@ -252,9 +252,9 @@ struct PlanSnapshot: Codable {
             version = try fields.decode(Int.self, forKey: .version)
             created = try fields.decodeIfPresent(Date.self, forKey: .created)
             switch version {
-            case 5, Self.current:
+            case 5 ... Self.current:
                 plan = try fields.decode(Household.self, forKey: .plan)
-                guard version == Self.current || (plan.documents == nil && plan.recovery == nil) else { throw CocoaError(.fileReadCorruptFile) }
+                guard version > 5 || (plan.documents == nil && plan.recovery == nil), version > 6 || plan.exchange?.relay == nil else { throw CocoaError(.fileReadCorruptFile) }
             case 2 ... 4: plan = try fields.decode(LegacyHousehold.self, forKey: .plan).upgraded(from: version)
             default: throw CocoaError(.fileReadUnsupportedScheme)
             }

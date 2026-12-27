@@ -39,6 +39,7 @@ struct BooksView: View {
                 NavigationLink { PackagesView(store: store) } label: {
                     LabeledContent(app.text("Downloads and removal", table: "Books"), value: store.transfers.values.count(where: \.manifest.isBook), format: .number.locale(app.locale))
                 }.accessibilityIdentifier("books.packages")
+                NavigationLink(app.text("Share nearby", table: "Sharing")) { SharingView() }.accessibilityIdentifier("books.sharing")
             }
         }
         .navigationTitle(app.text("Books", table: "Books"))

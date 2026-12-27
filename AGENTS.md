@@ -16,6 +16,9 @@ Reply in Russian unless the user requests another language. See [README.md](READ
 - Ask before adding a production dependency that [Dependencies](docs/DEPENDENCIES.md) does not select, or changing the requested outcome.
 - For an implementation request, you have standing authorization to commit, push,
   publish branches, open pull requests, and merge them after the checks pass.
+  Open pull requests as ready for review. Use a draft only if the user asks for it or
+  if it is clearly necessary, and tell the user the reason. Checks that still run or a base
+  branch that is not merged are conditions for the merge, so write them in the description.
   Force-push only task branches, with `--force-with-lease`. Never force-push `main`.
   When you commit, stage only the intended changes and inspect the staged diff.
   Keep `codex` out of Git metadata and pull request titles and descriptions.

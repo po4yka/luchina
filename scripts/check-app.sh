@@ -16,15 +16,21 @@ if [[ "$phase" != test ]]; then
     run 'generic/platform=iOS Simulator' ARCHS=arm64 build-for-testing
 fi
 if [[ "$phase" != build ]]; then
-    # CI runs three parts at the same time. A new test class is in the "flows" part without a change here.
+    # A pull request runs the "fast" part: all unit tests and a few interface tests of the most important flows.
+    # A push to main runs the other three parts at the same time. A new test class is in the "flows" part without a change here.
+    smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
+        InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
+        ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
+    access=(AccessTests MapFlowTests ConnectivityFlowTests)
     plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
-        access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
+        fast) tests=(-only-testing:LuchinaTests "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
+        access) tests=("${access[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
-        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests
-            "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
-        *) echo "TEST_PART must be access, plan or flows" >&2; exit 64 ;;
+        flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests
+            "${access[@]/#/-skip-testing:LuchinaUITests/}" "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
+        *) echo "TEST_PART must be fast, access, plan or flows" >&2; exit 64 ;;
     esac
     run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \
         "${tests[@]}" test-without-building

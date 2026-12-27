@@ -10,6 +10,8 @@ Usage:
   package.sh public-key <key file>
   package.sh sign <key file> <manifest> <folder with files> <output folder>
   package.sh verify <public key> <output folder>
+  package.sh sign-bulletin <key file> <bulletin> <new signed file>
+  package.sh verify-bulletin <public key> <signed file>
 """
 
 func readKey(_ path: String) throws -> Curve25519.Signing.PrivateKey {
@@ -103,6 +105,24 @@ func verify(_ publicKey: String, _ output: URL) throws {
     }
 }
 
+func signBulletin(_ keyFile: String, _ text: URL, _ output: URL) throws {
+    let key = try readKey(keyFile)
+    guard !FileManager.default.fileExists(atPath: output.path) else { throw Failure(text: "\(output.path) exists") }
+    let data = try Data(contentsOf: text)
+    let signed = try SignedBulletin(bulletin: data, signature: key.signature(for: SignedBulletin.message(data)))
+    let bulletin = try signed.open(keys: [key.publicKey.rawRepresentation])
+    let file = try JSONEncoder().encode(signed)
+    _ = try SignedBulletin.read(file)
+    try file.write(to: output, options: .withoutOverwriting)
+    print("Signed \(bulletin.id) version \(bulletin.version), valid until \(bulletin.expires)")
+}
+
+func verifyBulletin(_ publicKey: String, _ file: URL) throws {
+    guard let key = Data(base64Encoded: publicKey) else { throw Failure(text: "The public key is not valid") }
+    let bulletin = try SignedBulletin.read(Data(contentsOf: file)).open(keys: [key])
+    print("\(bulletin.id) version \(bulletin.version) is correct, valid until \(bulletin.expires)")
+}
+
 do {
     let arguments = Array(CommandLine.arguments.dropFirst())
     switch (arguments.first, arguments.count) {
@@ -110,6 +130,8 @@ do {
     case ("public-key", 2): print(try readKey(arguments[1]).publicKey.rawRepresentation.base64EncodedString())
     case ("sign", 5): try sign(arguments[1], arguments[2], URL(filePath: arguments[3]), URL(filePath: arguments[4]))
     case ("verify", 3): try verify(arguments[1], URL(filePath: arguments[2]))
+    case ("sign-bulletin", 4): try signBulletin(arguments[1], URL(filePath: arguments[2]), URL(filePath: arguments[3]))
+    case ("verify-bulletin", 3): try verifyBulletin(arguments[1], URL(filePath: arguments[2]))
     default: throw Failure(text: usage)
     }
 } catch {

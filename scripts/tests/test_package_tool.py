@@ -63,5 +63,23 @@ class PackageToolTests(unittest.TestCase):
         self.assertIn("not correct", self.run_tool("verify", public, self.output, ok=False))
 
 
+    def test_bulletin(self):
+        public = self.run_tool("create-key", self.key)
+        text, signed = self.base / "bulletin.json", self.base / "signed.json"
+        value = {
+            "format": 1, "id": "water.test", "version": 1, "title": {"en": "Synthetic notice"}, "text": {"en": "This is a test."},
+            "published": "2026-12-27", "expires": "2027-01-05", "source": "Synthetic source", "link": "https://example.com/",
+        }
+        text.write_text(json.dumps(value | {"expires": "2026-12-01"}))
+        self.run_tool("sign-bulletin", self.key, text, signed, ok=False)
+        self.assertFalse(signed.exists())
+        text.write_text(json.dumps(value))
+        self.run_tool("sign-bulletin", self.key, text, signed)
+        self.run_tool("sign-bulletin", self.key, text, signed, ok=False)
+        self.assertIn("water.test version 1 is correct", self.run_tool("verify-bulletin", public, signed))
+        other = self.run_tool("create-key", self.base / "other.key")
+        self.assertIn("untrusted", self.run_tool("verify-bulletin", other, signed, ok=False))
+
+
 if __name__ == "__main__":
     unittest.main()
