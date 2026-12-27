@@ -159,6 +159,7 @@ struct BookSetView: View {
                         Label(app.text("There is not enough free space.", table: "Packages"), systemImage: "exclamationmark.triangle").accessibilityIdentifier("books.space")
                     }
                     Button(store.cellular ? app.text("Download with Wi-Fi or mobile data", table: "Packages") : app.text("Download with Wi-Fi", table: "Packages"), systemImage: "arrow.down.circle") {
+                        Probe.log("download pressed \(chosen.map(\.id))")
                         chosen.forEach { store.start($0.id) }
                         dismiss()
                     }

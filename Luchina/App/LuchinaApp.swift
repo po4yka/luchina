@@ -1,5 +1,6 @@
 import Combine
 import SwiftUI
+import os
 
 @main
 struct LuchinaApp: App {
@@ -197,6 +198,7 @@ private struct MainTabs: View {
         .modifier(SceneCover())
         .modifier(ShelterUpkeep())
         .onChange(of: phase) { _, next in
+            Probe.log("phase \(next)")
             if next == .background {
                 // A guide can tell the user to call, so show the same step after the call.
                 interrupted = session.guide
@@ -260,6 +262,25 @@ private struct SceneCover: ViewModifier {
             window = cover
         }
     }
+}
+
+enum Probe {
+    static func log(_ text: String) { os.Logger(subsystem: "probe", category: "luchina").notice("\(text, privacy: .public)") }
+    static func watch() {
+        for scene in UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }) {
+            for window in scene.windows where window.gestureRecognizers?.contains(where: { $0 is ProbeTouches }) != true { window.addGestureRecognizer(ProbeTouches()) }
+        }
+    }
+}
+
+final class ProbeTouches: UIGestureRecognizer {
+    convenience init() { self.init(target: nil, action: nil); cancelsTouchesInView = false; delaysTouchesEnded = false }
+    private func write(_ name: String, _ touches: Set<UITouch>) {
+        Probe.log("touch \(name) \(touches.map { "\($0.location(in: nil))" }) view \(touches.first?.view.map { String(describing: type(of: $0)) } ?? "-")")
+    }
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) { write("began", touches) }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent) { write("ended", touches); state = .failed }
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent) { write("cancelled", touches); state = .failed }
 }
 
 struct PrivacyCover: View {

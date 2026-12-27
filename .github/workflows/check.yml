@@ -90,10 +90,11 @@ jobs:
           id=$(xcrun simctl create 'Luchina CI' 'iPhone 18 Pro Max' com.apple.CoreSimulator.SimRuntime.iOS-27-3)
           echo "DESTINATION=platform=iOS Simulator,id=$id" >> "$GITHUB_ENV"
           xcrun simctl bootstatus "$id" -b
-      - run: ./scripts/check-app.sh test
+      - name: Probe
         env:
           TEST_PART: ${{ matrix.part }}
-      - if: always()
         run: |
-          df -h / | tail -1
-          xcrun simctl spawn "${DESTINATION##*id=}" log show --last 50m --style compact --predicate 'subsystem == "com.apple.nsurlsessiond"' | grep -vE 'xpc|XPC|Session <[^ ]+ is for|created successfully|SpringBoard application' | cut -c12-330 | tail -6000
+          xcrun simctl spawn "${DESTINATION##*id=}" log stream --style compact --predicate 'subsystem == "probe" OR (subsystem == "com.apple.nsurlsessiond" AND eventMessage CONTAINS "luchina") OR (process == "Luchina" AND subsystem == "com.apple.UIKit" AND (eventMessage CONTAINS[c] "dismiss" OR eventMessage CONTAINS[c] "snapshot" OR eventMessage CONTAINS[c] "lifecycle"))' > "$RUNNER_TEMP/probe.log" &
+          ./scripts/check-app.sh test
+      - if: always()
+        run: cut -c12-1900 "$RUNNER_TEMP/probe.log" | grep -vE 'xpc|XPC' | tail -8000

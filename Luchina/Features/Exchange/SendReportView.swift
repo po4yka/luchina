@@ -30,7 +30,7 @@ struct SendReportView: View {
                                 Button(app.text("Show codes", table: "Exchange"), systemImage: "qrcode") { codes = peer }
                             }
                         } else {
-                            Button(app.text("Send to \(peer.person)", table: "Exchange"), systemImage: "iphone") { target = peer }
+                            Button(app.text("Send to \(peer.person)", table: "Exchange"), systemImage: "iphone") { Probe.log("question opens"); Probe.watch(); target = peer }
                                 .accessibilityIdentifier("send.peer")
                         }
                     }
@@ -47,7 +47,7 @@ struct SendReportView: View {
             }
         }
         .confirmationDialog(app.text("Send this status to \(person)?", table: "Exchange"),
-                            isPresented: Binding(get: { target != nil }, set: { if !$0 { target = nil } }), titleVisibility: .visible, presenting: target) { peer in
+                            isPresented: Binding(get: { target != nil }, set: { if !$0 { Probe.log("question closes " + Thread.callStackSymbols.prefix(45).map { $0.split(separator: " ").dropFirst().prefix(1).joined() + " " + $0.split(separator: " ").dropFirst(3).joined(separator: " ").prefix(70) }.joined(separator: " | ")); target = nil } }), titleVisibility: .visible, presenting: target) { peer in
             Button(app.text("Send", table: "Exchange")) { send(to: peer.id) }.accessibilityIdentifier("send.confirm")
         }
         .sheet(item: $codes) { BundleView(peer: $0.id) }
