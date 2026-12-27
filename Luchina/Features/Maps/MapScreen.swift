@@ -188,7 +188,15 @@ struct MapScreen: View {
             if let destination { routeBar(destination) }
             HStack(spacing: 12) {
                 Button { panel = .places } label: {
-                    Label(app.text("Places", table: "Maps"), systemImage: "magnifyingglass").frame(maxWidth: .infinity, minHeight: 32)
+                    // On a small iPhone with large text, the word has space only without the symbol. A long word gets smaller.
+                    Group {
+                        if textSize.isAccessibilitySize {
+                            Text(app.text("Places", table: "Maps"))
+                        } else {
+                            Label(app.text("Places", table: "Maps"), systemImage: "magnifyingglass")
+                        }
+                    }
+                    .lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity, minHeight: 32)
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("map.places")
