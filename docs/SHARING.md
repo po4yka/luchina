@@ -111,7 +111,19 @@ The sender selects a file with the system dialog, also on a USB-C drive, and one
 - The hash is the ID of the file. The received part stays after an interruption, the lock of the plan or a new start of the app. The sender selects the same file again, and the transfer continues after the last received byte. The app checks the complete hash at the end and deletes a file with an error.
 - The function works only with an open plan and in the foreground. The lock of the plan ends it.
 - Received files are in `Application Support/Received`, outside the encrypted plan, because the plan has a limit of 16 MiB. They have complete file protection and are not in a backup. The names and the sizes are visible only with an open plan. The user saves a copy with the system dialog and then removes the file.
-- With Wi-Fi Aware, two iPhones that are paired in iOS connect directly without a router. The app publishes and searches with both methods at the same time and uses the first connection that works. iOS shows the names of the iPhones during the pairing. The pairing gives no trust in Luchina. The app needs the entitlement `com.apple.developer.wifi-aware`.
+- The connection uses the local Wi-Fi network, or a direct Wi-Fi connection of iOS without a router. [Wi-Fi Aware](#wi-fi-aware) is off.
+
+### Wi-Fi Aware
+
+Wi-Fi Aware connects two iPhones directly, but iOS must pair them first. It is off, because the signing team does not have the capability now. The owner wants it in the future. The code compiles and stays in [ShareChannel](../Luchina/Features/Sharing/ShareChannel.swift) and [FilesView](../Luchina/Features/Sharing/FilesView.swift). No person tested it, and a simulator cannot. The app hides the pairing while `Info.plist` has no Wi-Fi Aware service.
+
+The [article from Apple](https://developer.apple.com/documentation/wifiaware/adopting-wi-fi-aware) requires the entitlement and the service. The pages that were read on 27 December 2026 do not say which accounts can use the capability or if Apple must approve it. The owner must check this in the developer account.
+
+1. In the developer account, open the App ID of each configuration (release, `.debug`, `.beta` and `.rc`) and turn on Wi-Fi Aware. If the list does not show it, ask Apple Developer Support. Then create the provisioning profiles again.
+2. Create `Luchina/Luchina.entitlements` with the array `com.apple.developer.wifi-aware` and the strings `Publish` and `Subscribe`. Set `CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements` for the app in `project.yml`.
+3. In `Luchina/Info.plist`, add the dictionary `WiFiAwareServices` with the key `_luchina-file._tcp`. Its value has two empty dictionaries, `Publishable` and `Subscribable`. Apple states that the framework ends the app if both keys are absent.
+4. Run `xcodegen generate` and change the test `Wi-Fi Aware is off without its entitlement`.
+5. On two iPhones, pair them in Large files. Turn off the router and send 5 GB with an interruption. Check that iOS shows the device names only during the pairing.
 
 ## Files and drives
 

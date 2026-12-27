@@ -123,8 +123,9 @@ enum ShareRoute: Sendable, Hashable {
     static let files = Self.wifi("_luchina-file._tcp")
     static let awareService = "_luchina-file._tcp"
 
+    /// Off now, because Info.plist has no Wi-Fi Aware service. `docs/SHARING.md` tells how to turn it on.
     static var supportsAware: Bool {
-        WACapabilities.supportedFeatures.contains(.wifiAware) && WAPublishableService.allServices[awareService] != nil && WASubscribableService.allServices[awareService] != nil
+        WAPublishableService.allServices[awareService] != nil && WASubscribableService.allServices[awareService] != nil && WACapabilities.supportedFeatures.contains(.wifiAware)
     }
 
     /// All ways for a private file on this iPhone.

@@ -61,7 +61,6 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina
         SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h
-        CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements
         # The build adds the other keys. A list of Bonjour services has no build setting.
         INFOPLIST_FILE: Luchina/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Luchina

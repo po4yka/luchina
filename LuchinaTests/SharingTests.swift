@@ -58,6 +58,12 @@ private func connection(_ port: NWEndpoint.Port) -> NWConnection { NWConnection(
 private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) async throws -> ShareClient { try await .connect(connection(port), access, patience: .seconds(5)) }
 
 @Suite struct ShareRuleTests {
+    /// Change this test together with the entitlement and the service in Info.plist.
+    @Test func `Wi-Fi Aware is off without its entitlement`() {
+        #expect(!ShareRoute.supportsAware && ShareRoute.forFiles == [.files])
+        #expect(Bundle.main.object(forInfoDictionaryKey: "WiFiAwareServices") == nil)
+    }
+
     @Test func `the source gives only its own files and complete ranges`() throws {
         let source = try ShareSource(list: ["a"], files: ["book.a": ["Files/book.zim": .init(url: URL(filePath: "/none"), size: 100)]])
         #expect(source.file("book.a", "Files/book.zim", from: 0, count: 100) != nil)

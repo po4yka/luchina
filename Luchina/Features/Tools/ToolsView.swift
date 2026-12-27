@@ -24,6 +24,7 @@ import SwiftUI
         .shelter,
         .books,
         .sharing,
+        .visualizations,
     ]
 }
 
