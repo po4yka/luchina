@@ -34,6 +34,8 @@ The search uses the words in the language of the interface, in the language of t
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
 - Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious.
 - The guides for a child and for an infant have all the words of the guide for an adult. Thus a text about a child never gives the guide for an adult first. The word "son" can also be about an adult. The guide for a child is first then, and its title tells this.
+- A word for a person, such as "husband" or "neighbour", helps only a guide that also has another word of the text. Thus "mon mari s'étouffe" finds the guide for choking and not "raz-de-marée", and "nonna caduta" still finds the guide for a fall. These words are compared by spelling, because "Vater" and "water" have one form in the index.
+- The last part of a compound word has the value of a spelling error. Thus "кровотечение" is stronger than "течение".
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
 
@@ -66,7 +68,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 825 queries: 603 urgent texts, 95 other texts and 127 texts that have no guide. Each language has between 63 and 75 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1025 queries: 749 urgent texts, 149 other texts and 127 texts that have no guide. Each language has between 79 and 91 urgent texts with spelling errors, other word forms and other writing systems. The file also has 79 texts about a fall, and ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
@@ -75,13 +77,14 @@ A reviewer who did not write the search made two sets of new queries in all nine
 | First set, 104 queries. The corrections used it | 80 (77 %) | 97 (93 %) |
 | Second set, 68 queries. It was measured before a change for it | 46 (68 %) | 65 (96 %) |
 
-In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 603 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
+In the 65 of 68, one of the three other texts gave the emergency call first, and two gave a wrong guide. After that, all queries became a part of the control set, and words were added for the three texts. All 749 urgent texts now have a correct first guide. This shows that the search did not get worse. It does not show the quality for new queries.
 
 Limits of the control set:
 
 - Two authors wrote the queries. No native speaker checked them.
 - The [specification](SPECIFICATION.md) requires 200 questions for each language. The set does not have them, so the release targets are not measured.
-- 18 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
+- 22 of the 127 texts without a guide find a guide, because a word such as "hotel" is in its text.
+- An ordinary word that is also a word of a guide can be stronger than the condition. For example, a text with "kitchen" and "stroke" can show the guide for a cooking fire first. The control set does not measure this.
 
 ## Measurements
 

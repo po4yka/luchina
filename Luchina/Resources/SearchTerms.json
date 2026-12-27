@@ -365,7 +365,8 @@
    "terms": "Bruch gebrochen Knochenbruch Knochen Arm Handgelenk Bein Hüfte Schiene Schlinge Verstauchung verrenkt"
   },
   "en": {
-   "names": "broken fracture bone"
+   "names": "broken fracture bone",
+   "terms": "fell hit"
   },
   "es": {
    "names": "fractura roto",
@@ -926,8 +927,8 @@
    "terms": "agua fría choque térmico por la borda flotar barco volcó"
   },
   "fr": {
-   "names": "tombé dans l’eau froide",
-   "terms": "eau froide choc thermique par-dessus bord flotter bateau chaviré"
+   "names": "eau froide",
+   "terms": "tombé dans l’eau froide choc thermique par-dessus bord flotter bateau chaviré"
   },
   "it": {
    "names": "acqua fredda",
@@ -1047,23 +1048,23 @@
  "cpr-adult": {
   "de": {
    "names": "Wiederbelebung Reanimation",
-   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein"
+   "terms": "atmet nicht kein Puls Wiederbelebung Reanimation HLW bewusstlos Herzstillstand Herzmassage Herzdruckmassage Defibrillator AED Beatmung zusammengebrochen leblos Herz steht still Bewusstsein gestürzt"
   },
   "en": {
    "names": "cpr resuscitation",
-   "terms": "not breathing no pulse collapsed lifeless heart stopped consciousness"
+   "terms": "not breathing no pulse collapsed lifeless heart stopped consciousness fell"
   },
   "es": {
    "names": "reanimación RCP",
-   "terms": "no respira sin pulso reanimación RCP inconsciente paro cardíaco masaje compresiones desfibrilador DEA boca a desplomado colapsó corazón parado perdió conocimiento conciencia"
+   "terms": "no respira sin pulso reanimación RCP inconsciente paro cardíaco masaje compresiones desfibrilador DEA boca a desplomado colapsó corazón parado perdió conocimiento conciencia cayó"
   },
   "fr": {
    "names": "réanimation RCP",
-   "terms": "ne respire pas de pouls réanimation RCP inconscient arrêt cardiaque massage défibrillateur DAE bouche-à-bouche effondré inanimé cœur arrêté perdu connaissance conscience"
+   "terms": "ne respire pas de pouls réanimation RCP inconscient arrêt cardiaque massage défibrillateur DAE bouche-à-bouche effondré inanimé cœur arrêté perdu connaissance conscience tombé"
   },
   "it": {
    "names": "rianimazione RCP",
-   "terms": "non respira senza polso rianimazione RCP incosciente arresto cardiaco massaggio compressioni defibrillatore DAE crollato esanime cuore fermo conoscenza coscienza"
+   "terms": "non respira senza polso rianimazione RCP incosciente arresto cardiaco massaggio compressioni defibrillatore DAE crollato esanime cuore fermo conoscenza coscienza caduto"
   },
   "ka": {
    "names": "რეანიმაცია",
@@ -1882,7 +1883,8 @@
    "terms": "Kopfverletzung Kopf Gehirnerschütterung Nacken Hals Wirbelsäule Sturz Schlag Beule Schädel"
   },
   "en": {
-   "names": "head concussion neck"
+   "names": "head concussion neck",
+   "terms": "fell hit"
   },
   "es": {
    "names": "conmoción cabeza",
@@ -2510,28 +2512,39 @@
  },
  "older-fall": {
   "de": {
-   "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen"
+   "terms": "Sturz gestürzt ältere Person Senior Oma Opa aufstehen Hüfte Boden gefallen hingefallen kommt hoch",
+   "names": "gestürzt gefallen hingefallen aufstehen"
   },
   "es": {
-   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído"
+   "terms": "caída anciano persona mayor abuela abuelo levantarse cadera suelo cayó caído",
+   "names": "cayó caído caída levantarse"
   },
   "fr": {
-   "terms": "chute tombé personne âgée grand-mère grand-père se relever hanche sol tombée"
+   "terms": "chute tombé personne âgée grand-mère grand-père se relever hanche sol tombée",
+   "names": "tombé tombée chute relever"
   },
   "it": {
-   "terms": "caduta anziano caduto nonna nonno rialzarsi anca pavimento"
+   "terms": "caduta anziano caduto nonna nonno rialzarsi anca pavimento",
+   "names": "caduto caduta alzarsi rialzarsi"
   },
   "ka": {
-   "terms": "დაეცა დაცემა ხანდაზმული მოხუცი ბებია ბაბუა ადგომა თეძო იატაკი წაიქცა"
+   "terms": "დაეცა დაცემა ხანდაზმული მოხუცი ბებია ბაბუა ადგომა თეძო იატაკი წაიქცა",
+   "names": "დაეცა წაიქცა დგება ადგომა"
   },
   "pl": {
-   "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga"
+   "terms": "upadek starsza osoba senior babcia dziadek wstać biodro podłoga",
+   "names": "upadł upadła przewrócił przewróciła wstać"
   },
   "uk": {
-   "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога"
+   "terms": "впав впала падіння літня людина бабуся дідусь встати стегно підлога",
+   "names": "впав впала встати"
   },
   "en": {
-   "terms": "grandma grandpa granny fell"
+   "terms": "grandma grandpa granny fell down",
+   "names": "fall fell fallen down"
+  },
+  "ru": {
+   "names": "упал упала встать"
   }
  },
  "overloaded-networks": {
@@ -2994,7 +3007,7 @@
    "terms": "ligne électrique tombée fil câble poteau tempête haute tension"
   },
   "it": {
-   "names": "linea caduta",
+   "names": "linea elettrica",
    "terms": "linea elettrica caduta cavo filo palo tempesta alta tensione"
   },
   "ka": {
