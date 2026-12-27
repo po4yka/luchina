@@ -264,7 +264,7 @@ Status on 27 December 2026: LUC-072 and LUC-073 work in the simulator with sampl
 
 Use the [design rules and ten examples](../DESIGN.md#interactive-3d-examples) and the [3D skills](skills.md#3d-scenes). Keep all essential instructions available offline without opening a model. Track the six phases separately from release dates.
 
-Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. Nine guides changed during the review. [Frostbite](../Luchina/Resources/Guides/frostbite.json) and [Trapped under rubble](../Luchina/Resources/Guides/trapped-under-rubble.json) each gained one step. The register now covers 655 steps in these 80 guides. Of these guides, 78 still need the owner's approval. Track the regional call guide, shelter instructions and tips outside the guides separately. The 28 additional guides in LUC-060 have 215 steps. A further 14 guides have 107 steps. Review these two sets separately for visual coverage.
+Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 steps in English and Russian. Nine guides changed during the review. [Frostbite](../Luchina/Resources/Guides/frostbite.json) and [Trapped under rubble](../Luchina/Resources/Guides/trapped-under-rubble.json) each gained one step. The first 80 guides then had 655 steps. The next 45 guides add 353 steps. These include 28 guides and 215 steps from LUC-060 and 17 more guides with 138 steps. The register covers both sets. Track the regional call guide, shelter instructions and tips outside the guides separately.
 
 | ID | Phase | Work and acceptance |
 | --- | --- | --- |
@@ -277,11 +277,11 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 27 December 2026
 
-In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate Debug review mode adds 145 studies. It groups them into 29 [hand studies](guide-scenes/people/README.md#hands-and-objects), 55 [body movements](guide-scenes/people/README.md#body-movements), 31 interactions, 18 first aid studies and 12 other movement studies.
+In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate Debug review mode has 160 studies. The first 145 include 29 [hand studies](guide-scenes/people/README.md#hands-and-objects), 55 [body movements](guide-scenes/people/README.md#body-movements), 31 interactions, 18 first aid studies and 12 other movement studies. [Safety examples](guide-scenes/README.md) adds 15 models for 15 more guides.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
-In Debug, compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique or give approval for any of the 145 proposed steps that involve people.
+In Debug, compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique or give approval for any of the 188 steps that involve people.
 
 We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. The app includes no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
 
@@ -291,25 +291,39 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-This register covers the original **80 cards and 655 steps**. The 45 later guides with 353 steps are outside this count. Each step counts once across all languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
+The register covers **125 cards and 1,008 steps**. Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 160 Debug studies. The other 749 proposals have no model. A design or study does not change the approval of a guide.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 33 | 256 | 0 | 255 | 1 |
-| [Soon](guide-scenes/soon.json) | 32 | 280 | 0 | 277 | 3 |
-| [Plan](guide-scenes/plan.json) | 15 | 119 | 6 | 110 | 3 |
-| Total | 80 | 655 | 6 | 642 | 7 |
+| [Immediate](guide-scenes/immediate.json) | 55 | 431 | 0 | 393 | 38 |
+| [Soon](guide-scenes/soon.json) | 46 | 385 | 0 | 352 | 33 |
+| [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
+| Total | 125 | 1,008 | 6 | 909 | 93 |
+
+#### The next 45 cards
+
+Each of the 353 new steps has a design and a viewer test. Of these, 15 have a [working model for review](guide-scenes/README.md), 252 have a proposed interaction only and 86 keep the text first. The four groups below give the order for implementation. They do not change the urgency of a card.
+
+| Group | Cards | Steps | Debug models | Other visual proposals | Text first |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| At home and at camp | 11 | 89 | 4 | 81 | 4 |
+| Snow, water and other outdoor hazards | 13 | 99 | 4 | 88 | 7 |
+| Care, search and protection | 10 | 77 | 4 | 55 | 18 |
+| Personal safety | 11 | 88 | 3 | 28 | 57 |
+| Total | 45 | 353 | 15 | 252 | 86 |
+
+Next, review the order of events in each of the 15 models against its full step. Test the four comparisons with the same camera and position on the timeline. Then extend each group to adjacent steps. Start with the water, ventilation and escape routes. Keep the warning, condition and stop point visible. For private situations, compare choices or objects without replaying an assault, collecting personal data or implying that help has arrived.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 
-The seven entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
+The 93 entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
 
 #### Delivery order
 
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
-2. **Objects and places, 330 steps.** Reuse equipment (98), supplies (78), home (93) and terrain (61). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
-3. **Communication and decisions, 180 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People, 145 steps.** The [movement storyboards](guide-scenes/people/README.md) cover 58 guides. Each gives the view, initial support, motion and a check for the viewer. Debug has a model for each of the 37 hand steps, 62 body steps and 46 steps with other people. The [29 hand studies](guide-scenes/people/README.md#hands-and-objects) add finger motion, opposed grips and checks for contact and clearance. Sixteen have a second condition. The [55 body studies](guide-scenes/people/README.md#body-movements) include two comparisons. The [31 interaction studies](guide-scenes/people/README.md#working-together) include eight. Each comparison counts as one step. Check each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
+2. **Objects and places, 482 steps.** Reuse equipment (131), supplies (98), home (117) and terrain (136). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
+3. **Communication and decisions, 338 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
+4. **People, 188 steps.** The [movement storyboards](guide-scenes/people/README.md) cover 78 guides. Each gives the view, initial support, motion and a check for the viewer. The first 145 all have a Debug model. The 43 new storyboards include 23 body movements, six hand actions and 14 interactions. One has a Debug model for a seated forward lean. One keeps the text first. Review the other 41 before adding models. The [29 hand studies](guide-scenes/people/README.md#hands-and-objects) add finger motion, opposed grips and checks for contact and clearance. Sixteen have a second condition. The [55 body studies](guide-scenes/people/README.md#body-movements) include two comparisons. The [31 interaction studies](guide-scenes/people/README.md#working-together) include eight. Each comparison counts as one step. Check each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 

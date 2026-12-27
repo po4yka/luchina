@@ -117,12 +117,20 @@ import XCTest
         capture("hand-contact-comparison")
     }
 
+    func testSafetyGalleryKeepsTheSelectedWaterLevel() {
+        checkSideView(group: "scene.hazardStudies", scene: "scene.floodFloors", image: "upper-floor-side")
+    }
+
     func testBodyGalleryLetsTheViewerSeekAndChangeTheView() {
+        checkSideView(group: "scene.bodyStudies", scene: "scene.quakeDrop", image: "body-review-side")
+    }
+
+    private func checkSideView(group: String, scene: String, image: String) {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.bodyStudies")
-        tap("scene.quakeDrop")
+        tap(group)
+        tap(scene)
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
         slider.adjust(toNormalizedSliderPosition: 0.55)
@@ -133,7 +141,7 @@ import XCTest
         XCTAssertEqual(slider.value as? String, middle)
         slider.adjust(toNormalizedSliderPosition: 0.1)
         XCTAssertNotEqual(slider.value as? String, middle)
-        capture("body-review-side")
+        capture(image)
     }
 
     func testInteractionComparisonKeepsTheCurrentPose() throws {

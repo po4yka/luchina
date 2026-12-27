@@ -186,6 +186,33 @@ extension SceneDrawing {
             ball(p + V3(0.091 * sin(a), 0.093, 0.091 * cos(a)), [0.129, 0.063, 0.13], .sand)
         }
     }
+
+    /// Keep the pelvis, wrists and feet supported as the torso rotates above the seat.
+    mutating func forwardSeat(_ t: Float) {
+        let pose = RestPose(chair: true)
+        let lean = phase(t, 0.06, 0.85)
+        let neck = phase(t, 0.16, 0.91)
+        let frame = simd_quatf(angle: 0.396 * lean, axis: acrossRest)
+        let look = frame * simd_quatf(angle: 0.121 * neck, axis: acrossRest)
+        let base = pose.hip + frame.act(upRest * 0.711)
+        let head = base + look.act(upRest * 0.239)
+        observerFloor(1.82, 2.128)
+        restSeat(pose, raised: true)
+        recoveryTorso(pose.hip, frame, .teal)
+        rod(base, head, radius: 0.081, .skin)
+        face(at: head, look: look, tiedHair: false)
+        let open = phase(t, 0.09, 0.42)
+        ball(head + look.act([0, -0.078 - open * 0.01, 0.151]),
+             [0.058, 0.011 + open * 0.028, 0.019], .leather, rotation: look)
+        for side: Float in [-1, 1] {
+            let knee = restLeg(pose, side)
+            let wrist = knee + V3(0, 0.155, -0.18)
+            let shoulder = pose.hip + frame.act([side * 0.293, 0.64, 0])
+            let elbow = recoveryElbow(shoulder, wrist, [side, -1, -0.41])
+            recoveryArmLinks(shoulder, elbow, wrist, .teal)
+            recoveryHands(wrist, frontRest, -upRest, side)
+        }
+    }
 }
 
 private struct RestPose {

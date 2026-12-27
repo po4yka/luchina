@@ -28,6 +28,16 @@ class GuideSceneTests(unittest.TestCase):
         self.assertEqual(sum(counts[group, "active"] for group in self.groups),
                          sum(len(guide["steps"]) for guide in self.active.values()))
 
+    def test_discreet_designs_include_the_second_interface(self):
+        data = (verifier["RESOURCES"] / "Guides" / "after-assault.json").read_bytes()
+        shared = verifier["GUIDES"]
+        ordinary = shared["digest"](data, shared["interface"]())
+        self.assertNotEqual(ordinary, shared["content"](data))
+        guide = next(g["after-assault"] for g in self.groups.values() if "after-assault" in g)
+        self.assertEqual(guide["content"], shared["content"](data))
+        guide["content"] = ordinary
+        self.assertRegex(self.check()[2]["after-assault"], "stale design")
+
     def test_a_changed_or_new_guide_waits_for_a_design(self):
         self.groups["plan"]["go-bag"]["content"] = "stale"
         self.groups["plan"]["go-bag"]["steps"].pop()
@@ -52,9 +62,32 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (145, 145))
-        for group in ("pair", "body", "hand"):
-            self.assertTrue(all(row["scene"] for row in boards[group].values()))
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 146))
+        for group, count in (("pair", 46), ("body", 63), ("hand", 37)):
+            self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
+        self.assertEqual(len(studies), 160)
+        self.assertEqual(len(boards["objects"]), 14)
+
+    def test_a_study_needs_an_exact_visual_step(self):
+        for change, error in [
+            (lambda b, s: b["objects"].pop("tick-bite/3"), "without a storyboard"),
+            (lambda b, s: b["objects"].update({"nosebleed/2": "forwardSeat"}), "expected a nonhuman"),
+            (lambda b, s: s["roomSurvey"].update(step=4), "stale study"),
+            (lambda b, s: s["insideLatch"].update(content="old"), "stale study"),
+            (lambda b, s: b["objects"].update({"missing-child/5": "tickLift"}), "invalid study|stale study"),
+        ]:
+            with self.subTest(error=error):
+                boards, studies = verifier["read_people"]()
+                change(boards, studies)
+                with self.assertRaisesRegex(ValueError, error):
+                    verifier["check_people"](self.groups, boards, studies)
+
+    def test_text_first_cannot_enable_a_study(self):
+        boards, studies = verifier["read_people"]()
+        guide = next(g["tick-bite"] for g in self.groups.values() if "tick-bite" in g)
+        guide["steps"][2][2] = "Text first. Check the exact instruction."
+        with self.assertRaisesRegex(ValueError, "text steps cannot have a Debug study"):
+            verifier["check_people"](self.groups, boards, studies)
 
     def test_each_movement_stays_with_its_source(self):
         for change, error in [

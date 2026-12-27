@@ -46,6 +46,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case careWash, soapBetweenFingers, gelCoverage, soapInstead
     case tapDecision, wipeAndGel
     case floodSkin, cleanupHands, separateBedding, workClothes
+    case emberSoak, beadSweep, airIntakes, floodFloors
+    case probeLine, ripEscape, snowBed, waveSeries
+    case tickLift, forwardSeat, roomSurvey, insideLatch
+    case shopOrPasserby, bookedTaxi, paperBag
     #endif
 
     var id: String { rawValue }
@@ -143,6 +147,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }
 
     #if DEBUG
+    static let hazardGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("At home and at camp", [.emberSoak, .beadSweep, .airIntakes, .floodFloors]),
+        ("Snow and water", [.probeLine, .ripEscape, .snowBed, .waveSeries]),
+        ("Care and home safety", [.tickLift, .forwardSeat, .roomSurvey, .insideLatch]),
+        ("Personal safety", [.shopOrPasserby, .bookedTaxi, .paperBag]),
+    ]
+
     static let handGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("Grips and objects", [
             .keyPass, .doorBackCheck, .linerChange, .floodTin,
@@ -164,6 +175,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
     ]
     #endif
+
+    var hazardStudy: Bool {
+        #if DEBUG
+        Self.hazardGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
 
     var handStudy: Bool {
         #if DEBUG
@@ -222,6 +241,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .tapDecision: "All use prohibited"
         case .wipeAndGel: "Without water"
         case .cleanupHands: "Swelling near a wound"
+        case .snowBed: "Use leaves"
+        case .waveSeries: "Officials permit return"
+        case .shopOrPasserby: "Towards a passerby"
+        case .bookedTaxi: "Different car details"
         #endif
         default: nil
         }
@@ -257,6 +280,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .waterCheck, .careWash, .soapBetweenFingers, .gelCoverage,
              .soapInstead, .tapDecision, .wipeAndGel, .floodSkin,
              .cleanupHands, .separateBedding, .workClothes: true
+        case .tickLift, .forwardSeat: true
         default: false
         }
         #else
@@ -425,6 +449,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .cleanupHands: "hammer"
         case .separateBedding: "tshirt"
         case .workClothes: "washer"
+        case .emberSoak: "drop.fill"
+        case .beadSweep: "flashlight.on.fill"
+        case .airIntakes: "fanblades"
+        case .floodFloors: "stairs"
+        case .probeLine: "mountain.2"
+        case .ripEscape: "water.waves"
+        case .snowBed: "leaf"
+        case .waveSeries: "waveform.path"
+        case .tickLift: "magnifyingglass"
+        case .forwardSeat: "chair"
+        case .roomSurvey: "bed.double"
+        case .insideLatch: "door.left.hand.closed"
+        case .shopOrPasserby: "storefront.fill"
+        case .bookedTaxi: "car.fill"
+        case .paperBag: "bag.fill"
         #endif
         }
     }
@@ -592,6 +631,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .cleanupHands: app.text("After cleanup", table: "Visualizations")
         case .separateBedding: app.text("Clothes and bedding", table: "Visualizations")
         case .workClothes: app.text("Work clothes", table: "Visualizations")
+        case .emberSoak: app.text("Water on embers", table: "Visualizations")
+        case .beadSweep: app.text("Light along the floor", table: "Visualizations")
+        case .airIntakes: app.text("Outside air", table: "Visualizations")
+        case .floodFloors: app.text("Above rising water", table: "Visualizations")
+        case .probeLine: app.text("Snow section", table: "Visualizations")
+        case .ripEscape: app.text("Across the current", table: "Visualizations")
+        case .snowBed: app.text("Bed on snow", table: "Visualizations")
+        case .waveSeries: app.text("Later waves", table: "Visualizations")
+        case .tickLift: app.text("A straight lift", table: "Visualizations")
+        case .forwardSeat: app.text("Leaning forward", table: "Visualizations")
+        case .roomSurvey: app.text("Two spaces in a room", table: "Visualizations")
+        case .insideLatch: app.text("An inside bolt", table: "Visualizations")
+        case .shopOrPasserby: app.text("Two ways to reach people", table: "Visualizations")
+        case .bookedTaxi: app.text("Compare the taxi with the booking", table: "Visualizations")
+        case .paperBag: app.text("Clothes in a paper bag", table: "Visualizations")
         #endif
         }
     }
@@ -777,6 +831,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .cleanupHands: app.text("The hands turn in the lather. The used tools stay on a separate tray.", table: "Visualizations")
         case .separateBedding: app.text("After the hands turn in the lather, the soiled clothes and bedding go into a separate wash.", table: "Visualizations")
         case .workClothes: app.text("The hands turn in the lather. Work clothes go into a separate hot wash.", table: "Visualizations")
+        case .emberSoak: app.text("Water reaches both dark and glowing embers. Their temperature is unknown.", table: "Visualizations")
+        case .beadSweep: app.text("At most one thermometer’s worth of mercury. The cardboard brings the beads together. A low beam reveals another bead in a gap.", table: "Visualizations")
+        case .airIntakes: app.text("The window, door and flue damper close. The fan that draws air from outside stops.", table: "Visualizations")
+        case .floodFloors: app.text("An evacuation order takes priority. As water rises, the marker follows the stairs to the highest floor. The enclosed attic stays separate.", table: "Visualizations")
+        case .probeLine: app.text("The transceiver moves downhill from the flag. The cutaway shows probe depth in a single example. This is not search training.", table: "Visualizations")
+        case .ripEscape: app.text("The bottom is out of reach. The marker moves parallel to the beach until the pull stops, then turns diagonally toward shore and away from the current.", table: "Visualizations")
+        case .snowBed: app.text("The cutaway shows a layer of evergreen branches or leaves between the closed coat and the snow. It gives no temperature or thickness limit.", table: "Visualizations")
+        case .waveSeries: app.text("In this example the second wave reaches farther inland. The return barrier stays closed until officials permit return. The model gives no forecast.", table: "Visualizations")
+        case .tickLift: app.text("The tips close near the skin. The tick rises with them. Its body keeps the same width.", table: "Visualizations")
+        case .forwardSeat: app.text("The seated person leans forward with the head inclined and mouth open. Both feet stay on the floor.", table: "Visualizations")
+        case .roomSurvey: app.text("After the call to the police, the lines show two examples only. Look under the bed and inside the cupboard. The belongings stay in place.", table: "Visualizations")
+        case .insideLatch: app.text("A room prepared in advance. The door closes before the bolt slides into the frame. A phone, torch, first aid kit and water stay inside.", table: "Visualizations")
+        case .shopOrPasserby: app.text("The marker leads into an open shop or to a passerby. Both paths avoid the narrow phone box.", table: "Visualizations")
+        case .bookedTaxi: app.text("Shapes stand for the car details in the booking and on the taxi. Compare them before getting in. They cannot confirm a licence.", table: "Visualizations")
+        case .paperBag: app.text("An unwashed shirt goes into a paper bag. The cutaway shows it inside. The other objects stay in place.", table: "Visualizations")
         #endif
         }
     }
@@ -785,7 +854,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
         // These studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy || handStudy ? p : p * p * (3 - 2 * p)
+        let t = interactionStudy || bodyStudy || handStudy || hazardStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -948,6 +1017,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .cleanupHands: drawing.cleanupHands(t, alternate: alternate)
         case .separateBedding: drawing.separateBedding(t)
         case .workClothes: drawing.workClothes(t)
+        case .emberSoak: drawing.emberSoak(t)
+        case .beadSweep: drawing.beadSweep(t)
+        case .airIntakes: drawing.airIntakes(t)
+        case .floodFloors: drawing.floodFloors(t)
+        case .probeLine: drawing.probeLine(t)
+        case .ripEscape: drawing.ripEscape(t)
+        case .snowBed: drawing.snowBed(t, alternate: alternate)
+        case .waveSeries: drawing.waveSeries(t, alternate: alternate)
+        case .tickLift: drawing.tickLift(t)
+        case .forwardSeat: drawing.forwardSeat(t)
+        case .roomSurvey: drawing.roomSurvey(t)
+        case .insideLatch: drawing.insideLatch(t)
+        case .shopOrPasserby: drawing.shopOrPasserby(t, alternate: alternate)
+        case .bookedTaxi: drawing.bookedTaxi(t, alternate: alternate)
+        case .paperBag: drawing.paperBag(t)
         #endif
         }
         return drawing

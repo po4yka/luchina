@@ -132,8 +132,12 @@ import Testing
                             .protectEye, .freeFinger, .waterCheck, .careWash,
                             .soapBetweenFingers, .gelCoverage, .soapInstead, .tapDecision,
                             .wipeAndGel, .floodSkin, .cleanupHands, .separateBedding,
-                            .workClothes]
-        #expect(all.filter(\.firstAidStudy).count == 100)
+                            .workClothes,
+                            .emberSoak, .beadSweep, .airIntakes, .floodFloors,
+                            .probeLine, .ripEscape, .snowBed, .waveSeries,
+                            .tickLift, .forwardSeat, .roomSurvey, .insideLatch,
+                            .shopOrPasserby, .bookedTaxi, .paperBag]
+        #expect(all.filter(\.firstAidStudy).count == 102)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
@@ -143,6 +147,10 @@ import Testing
         #expect(hands.count == 29)
         #expect(hands == VisualScene.handGroups.flatMap(\.scenes))
         #expect(hands.filter { $0.comparison != nil }.count == 16)
+        let hazards = all.filter(\.hazardStudy)
+        #expect(hazards.count == 15)
+        #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
+        #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
         struct Source: Decodable { let guide: String, version: Int, content: String }
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))

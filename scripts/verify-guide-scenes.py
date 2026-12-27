@@ -21,24 +21,39 @@ def read():
 
 
 def read_people():
-    return ({family: load(DESIGNS / "people" / f"{family}.json") for family in PEOPLE},
-            load(RESOURCES / "StudySources.json"))
+    boards = {family: load(DESIGNS / "people" / f"{family}.json") for family in PEOPLE}
+    boards["objects"] = load(DESIGNS / "studies.json")
+    return boards, load(RESOURCES / "StudySources.json")
 
 
 def check_people(groups, boards, studies):
     """The first step is 1 in both the design register and the study file."""
-    expected = {f"{name}/{step}": (family, record, name, step)
-                for group in groups.values() for name, record in group.items()
-                for step, (family, _, _) in enumerate(record["steps"], 1) if family in PEOPLE}
+    steps = {f"{name}/{step}": (family, record, name, step)
+             for group in groups.values() for name, record in group.items()
+             for step, (family, _, _) in enumerate(record["steps"], 1)}
+    expected = {key: entry for key, entry in steps.items() if entry[0] in PEOPLE}
     used = set()
     designs = {}
+
+    def bind(key, scene):
+        _, guide, name, step = steps[key]
+        require(name not in GUIDES["APP_GUIDES"] and not guide["steps"][step - 1][2].startswith("Text first."),
+                f"{key}: active and text steps cannot have a Debug study")
+        require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
+        source = studies[scene]
+        require(isinstance(source, dict) and type(source.get("step")) is int
+                and type(source.get("version")) is int and source == {
+                    "guide": name, "step": step, "version": guide["version"], "content": guide["content"]
+                }, f"{key}: stale study {scene}")
+        used.add(scene)
+
     fields = ("view", "start", "motion", "check")
     for family in PEOPLE:
         board = boards[family]
         keys = {key for key, (kind, *_) in expected.items() if kind == family}
         require(set(board) == keys, f"{family}: check storyboards for {sorted(keys ^ set(board))}")
         for key, row in board.items():
-            _, guide, name, step = expected[key]
+            guide = expected[key][1]
             require(isinstance(row, dict) and set(row) == set(fields) | {"scene", "content"},
                     f"{key}: invalid storyboard fields")
             require(row["content"] == guide["content"], f"{key}: stale storyboard")
@@ -47,23 +62,18 @@ def check_people(groups, boards, studies):
             design = tuple(row[k].strip() for k in fields)
             require(design not in designs, f"{key}: duplicate storyboard of {designs.get(design)}")
             designs[design] = key
-            scene = row["scene"]
-            if scene is None:
-                continue
-            require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
-            source = studies[scene]
-            require(isinstance(source, dict) and type(source.get("step")) is int
-                    and type(source.get("version")) is int and source == {
-                        "guide": name, "step": step, "version": guide["version"], "content": guide["content"]
-                    }, f"{key}: stale study {scene}")
-            used.add(scene)
+            if row["scene"] is not None:
+                bind(key, row["scene"])
+    movements = len(used)
+    for key, scene in boards["objects"].items():
+        require(key in steps and key not in expected, f"{key}: expected a nonhuman design")
+        bind(key, scene)
     require(used == set(studies), f"Studies without a storyboard: {sorted(set(studies) - used)}")
-    return len(expected), len(used)
+    return len(expected), movements
 
 
 def check(groups, active):
     """Active sequences must match their guides. The last result names the other designs that need a new review, with the reason."""
-    around = GUIDES["interface"]()
     sources = {p.stem: p for p in (RESOURCES / "Guides").glob("*.json")}
     seen = set()
     waiting = {}
@@ -76,7 +86,7 @@ def check(groups, active):
             seen.add(name)
             file = sources[name]
             guide = load(file)
-            code = GUIDES["digest"](file.read_bytes(), around)
+            code = GUIDES["content"](file.read_bytes())
             for label, record in [("design", design)] + ([("active", active[name])] if name in active else []):
                 require(set(record) == {"version", "content", "steps"}, f"{name}: invalid {label} fields")
                 if type(record["version"]) is not int or (record["version"], record["content"]) != (guide["version"], code):
@@ -117,21 +127,25 @@ def main():
     counts, families, waiting = check(groups, active)
     boards, studies = read_people()
     total, previews = check_people(groups, boards, studies)
+    models = {(s["guide"], s["step"]): name for name, s in studies.items()}
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
             parser.error(f"{args.guide}: {waiting.get(args.guide, 'unknown guide')}")
         steps = [step["text"]["en"] for step in load(RESOURCES / "Guides" / f"{args.guide}.json")["steps"]]
         for number, (family, action, test) in enumerate(group[args.guide]["steps"], 1):
-            state = active[args.guide]["steps"][number - 1] if args.guide in active else "design only"
+            if args.guide in active:
+                state = active[args.guide]["steps"][number - 1]
+            elif scene := models.get((args.guide, number)):
+                state = f"Debug study: {scene}"
+            else:
+                state = "text first" if test.startswith("Text first.") else "design only"
             print(f"{number}. {family} · {state}\n   {steps[number - 1] if number <= len(steps) else 'The guide has no such step.'}\n   {action}\n   {test}")
             if family in PEOPLE:
                 row = boards[family][f"{args.guide}/{number}"]
                 for field in ("view", "start", "motion", "check"):
                     print(f"   {field.title()}: {row[field]}")
-                if row["scene"]:
-                    print(f"   Debug study: {row['scene']}")
-    print(f"Checked {total} movement storyboards and {previews} Debug studies.")
+    print(f"Checked {total} movement storyboards and {len(studies)} Debug studies ({previews} movements).")
     for group in GROUPS:
         print(group, *(f"{counts[group, field]} {field}" for field in ("guides", "active", "planned", "text")))
     print(f"Checked {sum(counts[g, 'guides'] for g in GROUPS)} guides and {sum(families.values())} steps.")

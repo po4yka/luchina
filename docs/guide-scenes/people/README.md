@@ -1,13 +1,24 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) assigns 145 steps in 58 guides to these groups. Each step has a storyboard and a Debug model. The columns show the five sections of the review gallery. No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), 41 other proposals for motion and one step that keeps the text first. No study has approval for use in a guide.
 
-| Storyboards | Steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
+| Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | [Hands and objects](hand.json) | 37 | [4](../../../Luchina/Features/Visualizations/HandStudies.swift) | 4 | 0 | 0 | [29](#hands-and-objects) |
 | [Body position and movement](body.json) | 62 | [4](../../../Luchina/Features/Visualizations/BodyStudies.swift) | 3 | 0 | [55](#body-movements) | 0 |
 | [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 | 0 |
 | Total | 145 | 12 | 18 | 31 | 55 | 29 |
+
+### Additional storyboards
+
+| Family | New steps | All steps | All Debug models |
+| --- | ---: | ---: | ---: |
+| Hands and objects | 6 | 43 | 37 |
+| Body position and movement | 23 | 85 | 63 |
+| People together | 14 | 60 | 46 |
+| Total | 43 | 188 | 146 |
+
+In `nosebleed/2`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
 
 ## Read a storyboard
 
@@ -18,11 +29,11 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 - **motion** gives the sequence of changes. Separate alternatives must stay separate.
 - **check** says what to inspect and which result the model must leave open.
 - **content** identifies the source. Review the whole sequence when it changes.
-- **scene** identifies the Debug model for that step.
+- **scene** identifies the Debug model for that step. A null value means that the step has no model.
 
 ## Inspect a model
 
-Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
+Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
 
 ### Movement studies
 

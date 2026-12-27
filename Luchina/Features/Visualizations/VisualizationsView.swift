@@ -33,10 +33,12 @@ private struct VisualizationsView: View {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
             let interactions = studies.filter(\.interactionStudy)
-            let other = studies.filter { !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy }
+            let other = studies.filter { !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy && !$0.hazardStudy }
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
             #if DEBUG
+            studyGroups(VisualScene.hazardGroups, in: studies, title: "Safety examples",
+                        symbol: "house.and.flag", id: "scene.hazardStudies")
             studyGroups(VisualScene.handGroups, in: studies, title: "Hands and objects",
                         symbol: "hand.point.up.left", id: "scene.handStudies")
             studyGroups(VisualScene.bodyGroups, in: studies, title: "Body movements",
