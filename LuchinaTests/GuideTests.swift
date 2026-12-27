@@ -219,19 +219,21 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("missing-relative", ["wait": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
     ("avalanche", ["time": 15, "slope": 30]),
-    ("camp-site", ["bears": 200, "food": 200]),
-    ("campfire", ["tents": 15, "flames": 3, "clear": 10, "depth": 1, "size": 3]),
+    ("camp-site", ["food": 100]),
+    ("campfire", ["flames": 3, "trees": 3, "clear": 1, "size": 0.5]),
     ("camping-carbon-monoxide", ["tents": 6]),
     ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
     ("lightning", ["wait": 30]),
     ("mercury-spill", ["air": 24]),
     ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
     ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("fell-through-ice", ["breaths": 5]),
+    ("person-in-water", ["breaths": 5]),
     ("river-crossing", ["pole": 2]),
     ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
     ("unexploded-device", ["phone": 100]),
-    ("wildfire-near-home", ["mask": 95, "zone": 30]),
-    ("wood-stove", ["clear": 3]),
+    ("wildfire-near-home", ["mask": 95, "zone": 10]),
+    ("wood-stove", ["clear": 1]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)
@@ -239,7 +241,7 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
 }
 
 @Test func `rendered text has values in the format of the guide language`() throws {
-    // No bundled value has a decimal part now.
+    // This card has no value with a decimal part, so the test makes one.
     let file = try #require(GuideLibrary.bundledFiles["safer-water"])
     let text = String(decoding: file, as: UTF8.self)
     let water = try GuideDocument.load(Data(text.replacingOccurrences(of: "\"amount\": 9,", with: "\"amount\": 8.25,").utf8), id: "safer-water")
