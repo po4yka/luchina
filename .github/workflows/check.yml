@@ -42,7 +42,7 @@ jobs:
     needs: core
     if: needs.core.outputs.app == 'true' && !github.event.pull_request.draft
     runs-on: xcode-27
-    # The limit frees the runner if the job hangs. One part needs about 35 minutes.
+    # The limit frees the runner if the job hangs. One part needs about 45 minutes.
     timeout-minutes: 60
     strategy:
       fail-fast: false
