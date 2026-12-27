@@ -112,7 +112,8 @@ private let line = #"{"number": "116 000", "audience": ["missingChild"], "guides
     #expect(numbers("ES") == ["016"])
     #expect(numbers("PL") == ["800 120 002"])
     #expect(numbers("BE") == ["0800 30 030", "1712"])
-    #expect(numbers("BG") == ["+359 2 981 76 86"])
+    #expect(numbers("BG") == ["0800 18 676", "+359 2 981 76 86"])
+    #expect(bundled.resources(for: "BG").helplines(for: "danger-at-home").map(\.free) == [true, nil])
     #expect(numbers("RU") == ["8 800 7000 600", "8 800 2000 122"])
     #expect(numbers("BY").isEmpty)
     for country in eu {
@@ -122,6 +123,8 @@ private let line = #"{"number": "116 000", "audience": ["missingChild"], "guides
     }
     let weekdays = try #require(bundled.resources(for: "BE").helplines?.first { $0.number == "1712" })
     #expect(weekdays.details(AppLocale(language: .english, region: "BE")) == "People who face violence\nOpen Monday to Friday, 09:00–18:00\nLanguages: Dutch")
+    let russia = try #require(bundled.resources(for: "RU").helplines(for: "danger-at-home").first)
+    #expect(russia.details(AppLocale(language: .english, region: "RU")) == "Women and girls who face violence\nNon-governmental organization, not a state service: Центр ресурсной помощи\nFree call\nOpen 24 hours a day")
     let armenia = try #require(bundled.resources(for: "AM").helplines(for: "danger-at-home").first)
     #expect(armenia.details(AppLocale(language: .english, region: "AM")) == "People who face domestic violence and need shelter\nNon-governmental organization, not a state service: Women’s Support Center\nOpen 24 hours a day")
     let other = line.replacingOccurrences(of: #""audience""#, with: #""countries": ["XB"], "audience""#)

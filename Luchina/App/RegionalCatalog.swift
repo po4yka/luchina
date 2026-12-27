@@ -94,6 +94,8 @@ struct Helpline: Decodable, Identifiable {
     let hours: String?
     /// Language codes. Nil if the source gives no languages.
     let languages: [String]?
+    /// True only if the source says that the call is free. Nil does not mean that the call has a price.
+    let free: Bool?
 
     var id: String { number }
     var digits: String { number.filter { $0 != " " } }
@@ -115,6 +117,7 @@ struct Helpline: Decodable, Identifiable {
     func details(_ app: AppLocale) -> String {
         var lines = audience.map { $0.title(app) }
         if let association { lines.append(app.text("Non-governmental organization, not a state service: \(association)", table: "Helplines")) }
+        if free == true { lines.append(app.text("Free call", table: "Helplines")) }
         switch hours {
         case nil: break
         case "24": lines.append(app.text("Open 24 hours a day", table: "Helplines"))
