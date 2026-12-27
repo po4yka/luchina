@@ -27,9 +27,15 @@ struct LocalLink {
 
     private static func bytes(_ pointer: UnsafeMutablePointer<sockaddr>?, family: sa_family_t? = nil) -> Data? {
         guard let pointer else { return nil }
+        // Darwin stores a mask without its last zero bytes, so `sa_len` can be shorter than the structure.
+        func copy<T>(_ value: T) -> T {
+            var value = value
+            withUnsafeMutableBytes(of: &value) { $0.copyMemory(from: UnsafeRawBufferPointer(start: pointer, count: min(Int(pointer.pointee.sa_len), $0.count))) }
+            return value
+        }
         switch Int32(family ?? pointer.pointee.sa_family) {
-        case AF_INET: return pointer.withMemoryRebound(to: sockaddr_in.self, capacity: 1) { withUnsafeBytes(of: $0.pointee.sin_addr) { Data($0) } }
-        case AF_INET6: return pointer.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) { withUnsafeBytes(of: $0.pointee.sin6_addr) { Data($0) } }
+        case AF_INET: return withUnsafeBytes(of: copy(sockaddr_in()).sin_addr) { Data($0) }
+        case AF_INET6: return withUnsafeBytes(of: copy(sockaddr_in6()).sin6_addr) { Data($0) }
         default: return nil
         }
     }
