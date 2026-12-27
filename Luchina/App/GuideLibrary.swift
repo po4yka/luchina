@@ -179,6 +179,8 @@ struct GuideLibrary {
         "recovery-position", "allergic-reaction", "power-line-down", "electric-shock", "asthma-attack", "heart-attack",
         "after-earthquake", "flood-at-home", "trapped-under-rubble",
         "heatstroke", "hypothermia", "stroke", "snake-bite", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
+        // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
+        "missing-child", "kidnapped", "ransom-demand",
     ]
 
     let guides: [GuideDocument]
