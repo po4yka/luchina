@@ -1,0 +1,191 @@
+{
+  "format": 1,
+  "id": "toilet-without-water",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "toilet.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "dohtoilet": {
+      "title": "Toilet Use During an Emergency",
+      "publisher": "Washington State Department of Health",
+      "url": "https://doh.wa.gov/node/5926",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcfindwater": {
+      "title": "How to Find Clean Water in an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-find-clean-water-in-an-emergency.html",
+      "region": "US",
+      "published": "2025-06-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kctoilet": {
+      "title": "How to create an emergency toilet",
+      "publisher": "King County, Washington",
+      "url": "https://cd.kingcounty.gov/en/dept/dph/health-safety/safety-injury-prevention/emergency-preparedness/personal-preparedness/emergency-toilets",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Toilet without running water",
+    "ru": "Туалет без воды"
+  },
+  "scope": {
+    "en": "For a toilet that does not flush, when there is no water or the sewerage does not work.",
+    "ru": "Когда унитаз не смывает: нет воды или не работает канализация."
+  },
+  "terms": {
+    "en": "toilet flush sewer no water bucket bag waste",
+    "ru": "туалет унитаз не смывает канализация ведро пакет отходы нет воды"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If a toilet at a neighbour, a friend or in a public place works, use it.",
+        "ru": "Если работает туалет у соседей, друзей или в общественном месте, пользуйтесь им."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 1"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If only the water is off and the sewerage works, you can flush with water that is not safe to drink, for example rainwater.",
+        "ru": "Если нет только воды, а канализация работает, смывать можно водой, которую нельзя пить, например дождевой."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the sewerage does not work or you have nothing to flush with, close the water valve of the toilet and flush the last water out of the bowl. If you want to keep the water in the tank, take it out first. Drink it only if it is clear and no toilet cleaner was in the tank.",
+        "ru": "Если канализация не работает или смывать нечем, перекройте подачу воды к унитазу и спустите остаток воды из чаши. Если хотите сохранить воду из бачка, сначала наберите её. Пейте её, только если она прозрачная и в бачок не клали чистящее средство."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        },
+        {
+          "source": "cdcfindwater",
+          "passage": "Inside the home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put a strong rubbish bag inside another one and line the bowl with them under the seat. You can also line a bucket and put a toilet seat on it.",
+        "ru": "Вложите один прочный мусорный пакет в другой и застелите ими чашу под сиденьем. Вместо унитаза подойдёт ведро с такими же пакетами: сверху положите сиденье."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        },
+        {
+          "source": "dohtoilet",
+          "passage": "Option 3"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "Line a waste container"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pour cat litter, sawdust or peat into the inner bag. It absorbs liquid and reduces the smell.",
+        "ru": "Насыпьте во внутренний пакет кошачий наполнитель, опилки или торф. Они впитывают жидкость и уменьшают запах."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "Add absorbent material"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the lid closed and the toilet away from food. Stay with small children when they use it.",
+        "ru": "Держите крышку закрытой. Устройте туалет подальше от еды. Не оставляйте в нём маленьких детей одних."
+      },
+      "support": [
+        {
+          "source": "kctoilet",
+          "passage": "When creating an emergency toilet, it is always important to:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tie the inner bag when it is full, and always at the end of the day. Then put in a new one. Keep the bags where children and animals cannot reach them.",
+        "ru": "Завязывайте внутренний пакет, когда он наполнится, и обязательно в конце дня. Затем вложите новый. Держите пакеты там, где до них не доберутся дети и животные."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        },
+        {
+          "source": "kctoilet",
+          "passage": "Secure storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands with soap and water each time. If there is no water, use wet wipes and hand sanitizer.",
+        "ru": "Каждый раз мойте руки с мылом. Если воды нет, возьмите влажные салфетки и антисептик для рук."
+      },
+      "support": [
+        {
+          "source": "dohtoilet",
+          "passage": "Option 2"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask local officials where to take the bags. Put them into ordinary rubbish only if officials allow it.",
+        "ru": "Узнайте у местных властей, куда сдавать пакеты. Выбрасывайте их с обычным мусором, только если это разрешили."
+      },
+      "support": [
+        {
+          "source": "kctoilet",
+          "passage": "Disposal"
+        }
+      ]
+    }
+  ]
+}

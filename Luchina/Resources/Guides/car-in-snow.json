@@ -1,0 +1,230 @@
+{
+  "format": 1,
+  "id": "car-in-snow",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "car.side.rear.and.exclamationmark.and.car.side.front.off",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "nwssurvival": {
+      "title": "What To Do If You're Caught in a Winter Storm",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/winter-during",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcstranded": {
+      "title": "Safety Guidelines: During & After a Winter Storm",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/winter-weather/safety/stay-safe-during-after-a-winter-storm-safety.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "wisdot": {
+      "title": "If you become stranded",
+      "publisher": "Wisconsin Department of Transportation",
+      "url": "https://wisconsindot.gov/Pages/safety/education/winter-drv/stranded.aspx",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "run": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "cdcstranded",
+      "quote": "Run the motor (and heater) for about 10 minutes per hour"
+    }
+  },
+  "title": {
+    "en": "Car stuck in snow",
+    "ru": "Машина застряла в снегу"
+  },
+  "scope": {
+    "en": "For people who cannot drive on in a snowstorm.",
+    "ru": "Для тех, кто не может ехать дальше в метель."
+  },
+  "terms": {
+    "en": "car stuck snow blizzard winter road stranded",
+    "ru": "машина застряла снег метель пурга буран занос трасса зимой"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay in the car. In wind and snow you can quickly lose your way.",
+        "ru": "Оставайтесь в машине. В метель очень легко заблудиться."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If your phone works, call the emergency number. Say where you are and follow the instructions.",
+        "ru": "Если есть связь, звоните в экстренную службу. Скажите, где вы, и делайте, что вам говорят."
+      },
+      "support": [
+        {
+          "source": "wisdot",
+          "passage": "If you become stranded"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you start the engine, clear the snow from the exhaust pipe. If the pipe is blocked, poisonous gas can get into the car.",
+        "ru": "Прежде чем заводить двигатель, очистите от снега выхлопную трубу. Если она забита, в салон может пойти ядовитый газ."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Run the engine and the heater for about {run} minutes in each hour. Open one window a little while the engine runs.",
+        "ru": "Включайте двигатель и печку примерно на {run} минут каждый час. Пока двигатель работает, приоткройте одно окно."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        },
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If somebody gets a headache or feels dizzy or sick, turn off the engine, let in fresh air and use the card “Carbon monoxide”.",
+        "ru": "Если у кого-то болит или кружится голова либо кого-то тошнит, заглушите двигатель, впустите свежий воздух и действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tie a bright cloth to the car. At night, turn on the light inside while the engine runs.",
+        "ru": "Привяжите к машине яркую ткань. Ночью включайте свет в салоне, пока работает двигатель."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the snow stops, raise the bonnet: it shows that you need help.",
+        "ru": "Когда снег прекратится, поднимите капот: это знак, что нужна помощь."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ In Vehicles"
+        },
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put on all the warm clothes that you have. Wrap the body and the head in blankets, clothes or newspapers. Sit close together.",
+        "ru": "Наденьте всё тёплое, что есть. Укутайте тело и голову одеялами, одеждой или газетами. Сядьте ближе друг к другу."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Move your arms and legs often. Try to stay awake.",
+        "ru": "Чаще двигайте руками и ногами. Старайтесь не спать."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        },
+        {
+          "source": "nwssurvival",
+          "passage": "+ Outside"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat snow: it cools the body. Melt it first.",
+        "ru": "Не ешьте снег: он охлаждает организм. Сначала растопите его."
+      },
+      "support": [
+        {
+          "source": "cdcstranded",
+          "passage": "If you get stranded:"
+        },
+        {
+          "source": "nwssurvival",
+          "passage": "+ Outside"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Save your strength: do not push the car or dig heavy snow. Hard work in the cold can cause a heart attack, and sweat cools the body.",
+        "ru": "Берегите силы: не толкайте машину и не разгребайте тяжёлый снег. Тяжёлая работа на морозе может вызвать инфаркт, а пот охлаждает организм."
+      },
+      "support": [
+        {
+          "source": "nwssurvival",
+          "passage": "+ Outside"
+        }
+      ]
+    }
+  ]
+}

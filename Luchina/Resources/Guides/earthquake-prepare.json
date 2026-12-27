@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "earthquake-prepare",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "hammer.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "kgquake": {
+      "title": "Как вести себя при землетрясении",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/kak-vesti-sebya-pri-zemletryasenii",
+      "region": "KG",
+      "published": "2024-01-24",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kzquakeb": {
+      "title": "Правила поведения при землетрясении",
+      "publisher": "Emergency Department of the Zhambyl Region",
+      "url": "https://www.gov.kz/org/emer-zhambyl/press/news/details/690427?lang=ru",
+      "region": "KZ",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdceq": {
+      "title": "Preparing for Earthquakes",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/index.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "eqready": {
+      "title": "Earthquakes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/earthquakes",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kgbag": {
+      "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
+      "region": "KG",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "tsunamiready": {
+      "title": "Tsunamis",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/tsunamis",
+      "region": "US",
+      "published": "2026-05-11",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "cdceq",
+      "quote": "Store enough supplies to last at least 3 days"
+    }
+  },
+  "title": {
+    "en": "Prepare for an earthquake",
+    "ru": "Как подготовиться к землетрясению"
+  },
+  "scope": {
+    "en": "For a home in an area where earthquakes occur.",
+    "ru": "Для дома в районе, где бывают землетрясения."
+  },
+  "terms": {
+    "en": "earthquake prepare home furniture secure shelves drill",
+    "ru": "землетрясение подготовка закрепить шкаф мебель учения сейсмоопасный район"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Learn what your local officials advise for your type of building. In Kyrgyzstan, for example, they tell people on the ground floor or in a private house to run outside, people on higher floors to stay in the building and not to go to the stairs, and nobody to hide under a table. In the Zhambyl region of Kazakhstan they advise people to leave the building quickly.",
+        "ru": "Узнайте, что рекомендуют местные власти именно для вашего дома. Например, в Кыргызстане с первого этажа и из частного дома советуют выбегать на улицу, а со второго этажа и выше — оставаться в здании и не выходить на лестницу. Под стол там советуют не прятаться. В Жамбылской области Казахстана советуют быстро выйти из здания."
+      },
+      "support": [
+        {
+          "source": "kgquake",
+          "passage": "Как вести себя при землетрясении?"
+        },
+        {
+          "source": "kzquakeb",
+          "passage": "Как действовать во время землетрясения"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If local officials give no other advice, choose a safe place in each room: under a strong table or at an inside wall, away from windows and furniture that can fall.",
+        "ru": "Если местные власти не советуют иного, выберите в каждой комнате безопасное место: под прочным столом или у внутренней стены, подальше от окон и мебели, которая может упасть."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Know the safe spots."
+        },
+        {
+          "source": "cdceq",
+          "passage": "Drop, cover, and hold on during your earthquake drill."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Practise with the whole family: drop to hands and knees, cover the head and neck, hold on.",
+        "ru": "Потренируйтесь всей семьёй: опуститься на четвереньки, закрыть голову и шею, держаться за опору."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Plan and practice what to do if an earthquake strikes."
+        },
+        {
+          "source": "cdceq",
+          "passage": "Drop, cover, and hold on during your earthquake drill."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Fix cupboards, shelves, the fridge and the water heater to the wall.",
+        "ru": "Прикрепите к стене шкафы, полки, холодильник и водонагреватель."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Secure hazards in your home."
+        },
+        {
+          "source": "eqready",
+          "passage": "Prepare Before an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Move heavy things to the lower shelves. Fit latches on cupboard doors.",
+        "ru": "Переставьте тяжёлые вещи на нижние полки. Поставьте на дверцы шкафов защёлки."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Tips for Securing Shelves"
+        },
+        {
+          "source": "cdceq",
+          "passage": "Secure hazards in your home."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take heavy pictures and mirrors down from above beds and chairs. Move beds away from windows.",
+        "ru": "Снимите тяжёлые картины и зеркала, которые висят над кроватями и креслами. Отодвиньте кровати от окон."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Secure hazards in your home."
+        },
+        {
+          "source": "kgbag",
+          "passage": "Как подготовить свое жилье на случай землетрясения"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Learn where and how to turn off the gas, electricity and water.",
+        "ru": "Узнайте, где и как отключить газ, электричество и воду."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Create an evacuation plan."
+        },
+        {
+          "source": "cdceq",
+          "passage": "Prepare ahead of time"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Prepare strong shoes, work gloves, a torch, a whistle, a first aid kit, and food and water for at least {days} days.",
+        "ru": "Приготовьте прочную обувь, рабочие перчатки, фонарик, свисток, аптечку, а также еду и воду не меньше чем на {days} дня."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Gather items for your home."
+        },
+        {
+          "source": "cdceq",
+          "passage": "Create an emergency supply kit."
+        },
+        {
+          "source": "eqready",
+          "passage": "Prepare Before an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree where the family meets outside the home. Ask the school how it gives children back to their parents. The card “Agree on a meeting point” helps.",
+        "ru": "Договоритесь, где семья встретится вне дома. Узнайте, как школа передаёт детей родителям после землетрясения. Поможет карточка «Как договориться о встрече»."
+      },
+      "support": [
+        {
+          "source": "cdceq",
+          "passage": "Create an evacuation plan."
+        },
+        {
+          "source": "cdceq",
+          "passage": "Plan and practice what to do if an earthquake strikes."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you live near the sea, learn the way to high ground. Practise it on foot.",
+        "ru": "Если живёте у моря, узнайте дорогу на возвышенность. Пройдите её пешком."
+      },
+      "support": [
+        {
+          "source": "tsunamiready",
+          "passage": "Prepare NOW"
+        }
+      ]
+    }
+  ]
+}

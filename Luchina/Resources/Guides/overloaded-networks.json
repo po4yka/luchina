@@ -1,0 +1,189 @@
+{
+  "format": 1,
+  "id": "overloaded-networks",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "antenna.radiowaves.left.and.right.slash",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "femacall": {
+      "title": "What's the best way to communicate after a disaster?",
+      "publisher": "US FEMA",
+      "url": "https://www.fema.gov/node/whats-best-way-communicate-after-disaster-phone-call-text-or-email",
+      "region": "US",
+      "published": "2025-06-18",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "tsunamiready": {
+      "title": "Tsunamis",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/tsunamis",
+      "region": "US",
+      "published": "2026-05-11",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kidsready": {
+      "title": "Make a Plan",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kids/make-a-plan",
+      "region": "US",
+      "published": "2026-04-29",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcradstay": {
+      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "region": "US",
+      "published": "2026-06-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "eqready": {
+      "title": "Earthquakes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/earthquakes",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Reach your family after a disaster",
+    "ru": "Как связаться с близкими после ЧС"
+  },
+  "scope": {
+    "en": "For the first hours when phone networks are overloaded or damaged.",
+    "ru": "Для первых часов, когда связь перегружена или повреждена."
+  },
+  "terms": {
+    "en": "phone network overloaded no signal text message family contact",
+    "ru": "связь не работает перегружена не дозвониться сообщение смс близкие сеть"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If somebody is in danger, call the emergency number. Keep phone calls for this.",
+        "ru": "Если кому-то грозит опасность, звоните в экстренную службу. Другие звонки отложите."
+      },
+      "support": [
+        {
+          "source": "femacall",
+          "passage": "What's the best way to communicate after a disaster?"
+        },
+        {
+          "source": "tsunamiready",
+          "passage": "Be Safe AFTER"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Send your family a text message, do not call: a message is more likely to get through.",
+        "ru": "Отправьте близким сообщение, а не звоните: у сообщения больше шансов дойти."
+      },
+      "support": [
+        {
+          "source": "femacall",
+          "passage": "What's the best way to communicate after a disaster?"
+        },
+        {
+          "source": "kidsready",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write briefly: if you are safe, where you are and where you are going. The card “Share your status” helps.",
+        "ru": "Напишите коротко: в безопасности ли вы, где вы и куда идёте. Поможет карточка «Как сообщить свой статус»."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Stay connected"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write also to your contact in another city. That person can pass on news between you.",
+        "ru": "Напишите и близкому человеку в другом городе. Он сможет передавать новости между вами."
+      },
+      "support": [
+        {
+          "source": "kidsready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Post on social media that you are safe, if the internet works.",
+        "ru": "Если работает интернет, напишите в социальных сетях, что вы в безопасности."
+      },
+      "support": [
+        {
+          "source": "femacall",
+          "passage": "What's the best way to communicate after a disaster?"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you must leave the place, leave a note: when you left and where you are going.",
+        "ru": "Если приходится уйти, оставьте записку: когда ушли и куда идёте."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no connection, go to the meeting place that you agreed on, but only if the way is safe and officials allow it.",
+        "ru": "Если связи нет, идите туда, где договорились встретиться, но только если путь безопасен и власти разрешают."
+      },
+      "support": [
+        {
+          "source": "kidsready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    }
+  ]
+}

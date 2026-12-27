@@ -1,0 +1,250 @@
+{
+  "format": 1,
+  "id": "chemical-release",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "aqi.high",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "chemready": {
+      "title": "Chemicals and Hazardous Materials Incidents",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/chemical",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcradstay": {
+      "title": "What to Do to Shelter in Place for a Chemical Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/chemical-emergencies/response/shelter-in-place.html",
+      "region": "US",
+      "published": "2026-06-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "shelterready": {
+      "title": "Shelter",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/shelter",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Chemical danger outside",
+    "ru": "Химическая авария"
+  },
+  "scope": {
+    "en": "For poisonous gas or another chemical outdoors, for example after an accident at a plant or on a railway.",
+    "ru": "Если на улице ядовитый газ или другая химия, например после аварии на заводе или железной дороге."
+  },
+  "terms": {
+    "en": "chemical gas leak toxic cloud shelter in place accident plant ammonia chlorine",
+    "ru": "химическая авария ядовитый газ облако хлор аммиак выброс завод герметизация"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are outside, leave at once by the fastest way to clean air. Do not go towards the source. The air is cleaner where the wind blows from you to the source. If you cannot leave the area, go into the nearest building.",
+        "ru": "Если вы на улице, сразу уходите самым быстрым путём туда, где чистый воздух. Не идите к источнику. Чище там, где ветер дует от вас к источнику. Если из опасной зоны не выйти, зайдите в ближайшее здание."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "If outside when an incident occurs:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Listen to the radio and follow the alerts: officials say if you must leave or stay indoors. If they tell you to leave, leave at once.",
+        "ru": "Слушайте радио и следите за оповещениями: власти скажут, уходить или оставаться в помещении. Если велят уходить, уходите сразу."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "During an Incident"
+        },
+        {
+          "source": "chemready",
+          "passage": "If told to evacuate:"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Stay informed"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the chemical is inside the building, go out by a way that does not lead through the dangerous area. If there is no such way, move as far from the dangerous area as you can and shelter in a closed room.",
+        "ru": "Если химическое вещество внутри здания, выходите так, чтобы не проходить через опасное место. Если такого пути нет, отойдите от опасного места как можно дальше и укройтесь в закрытой комнате."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "If told to evacuate:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a car, close the windows and vents and turn off the air conditioner and the heater. Then go into the nearest building.",
+        "ru": "В машине закройте окна и вентиляцию, выключите кондиционер и печку. Потом зайдите в ближайшее здание."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "If outside when an incident occurs:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you stay indoors, bring in people and pets. Close and lock all the windows and doors.",
+        "ru": "Если остаётесь в помещении, заведите внутрь людей и животных. Закройте и заприте все окна и двери."
+      },
+      "support": [
+        {
+          "source": "cdcradstay",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "chemready",
+          "passage": "If told to stay indoors:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Turn off fans, air conditioning, the cooker hood and air heating. Close the vents and the chimney damper.",
+        "ru": "Выключите вентиляторы, кондиционер, вытяжку и воздушное отопление. Закройте вентиляционные решётки и заслонку дымохода."
+      },
+      "support": [
+        {
+          "source": "cdcradstay",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "chemready",
+          "passage": "If told to stay indoors:"
+        },
+        {
+          "source": "shelterready",
+          "passage": "Sheltering in Place"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go to an inner room with few or no windows, as high in the building as possible. Take the phone, medicines and water.",
+        "ru": "Перейдите во внутреннюю комнату, где нет окон или их мало, как можно выше в здании. Возьмите телефон, лекарства и воду."
+      },
+      "support": [
+        {
+          "source": "cdcradstay",
+          "passage": "If you are home, get inside"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Step 1: Choose a safe room"
+        },
+        {
+          "source": "shelterready",
+          "passage": "Sheltering in Place"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If officials advise it, seal the gaps at the door, windows and vents with tape and plastic sheeting, or with wet towels.",
+        "ru": "Если так советуют власти, заделайте щели у двери, окон и вентиляции скотчем и плёнкой или мокрыми полотенцами."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "If told to stay indoors:"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Prepare your space"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If gas may have come in, breathe through a cloth, with shallow breaths. Do not eat or drink anything that the chemical may have reached.",
+        "ru": "Если газ мог попасть внутрь, дышите неглубоко через ткань. Не ешьте и не пейте то, на что могла попасть химия."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "If told to stay indoors:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the chemical got on you, take off all your clothes. Do not pull clothes over your head: cut them off. Seal all the clothes in a plastic bag.",
+        "ru": "Если химия попала на вас, снимите всю одежду. То, что снимают через голову, не стягивайте, а разрежьте. Плотно закройте одежду в пакете."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "How to decontaminate:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take off glasses and contact lenses. Wash your hands with soap, then rinse the eyes with water. Gently wash the face and hair with soap and water and rinse well.",
+        "ru": "Снимите очки и контактные линзы. Вымойте руки с мылом, потом промойте глаза водой. Осторожно вымойте лицо и волосы водой с мылом и хорошо ополосните."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "How to decontaminate:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Trouble breathing, irritated eyes, burning in the nose or throat, nausea and loss of coordination are signs of a poisonous chemical. As soon as it is safe, get medical help.",
+        "ru": "Трудно дышать, раздражены глаза, жжёт в носу или горле, тошнит, нарушилась координация — это признаки действия ядовитого вещества. Как только станет безопасно, обратитесь за медицинской помощью."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "Chemicals and Hazardous Materials Incidents"
+        },
+        {
+          "source": "chemready",
+          "passage": "How to decontaminate:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you shelter indoors, do not go outside, not even to help, until officials say that it is safe.",
+        "ru": "Если вы укрылись в помещении, не выходите на улицу, даже чтобы помочь, пока власти не скажут, что это безопасно."
+      },
+      "support": [
+        {
+          "source": "chemready",
+          "passage": "After an Incident"
+        },
+        {
+          "source": "cdcradstay",
+          "passage": "Next steps"
+        }
+      ]
+    }
+  ]
+}

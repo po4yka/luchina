@@ -1,0 +1,260 @@
+{
+  "format": 1,
+  "id": "go-bag",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "backpack.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdceq": {
+      "title": "Preparing for Earthquakes",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/index.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kgbag": {
+      "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
+      "region": "KG",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "kitready": {
+      "title": "Build A Kit",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kit",
+      "region": "US",
+      "published": "2026-07-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "disabready": {
+      "title": "People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/disability",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kidsready": {
+      "title": "Make a Plan",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/kids/make-a-plan",
+      "region": "US",
+      "published": "2026-04-29",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "cdceq",
+      "quote": "Store enough supplies to last at least 3 days"
+    }
+  },
+  "title": {
+    "en": "Emergency bag",
+    "ru": "Тревожный чемоданчик"
+  },
+  "scope": {
+    "en": "For a bag that you can carry when you must leave quickly.",
+    "ru": "Чтобы собрать сумку или рюкзак, с которым можно быстро уйти."
+  },
+  "terms": {
+    "en": "go bag emergency kit backpack list documents grab bag",
+    "ru": "тревожный чемоданчик рюкзак сумка список вещей документы аптечка экстренный набор"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Take a backpack or a bag that you can carry on foot. Pack things for {days} days.",
+        "ru": "Возьмите рюкзак или сумку, с которой сможете идти пешком. Соберите вещи на {days} дня."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "cdceq",
+          "passage": "Create an emergency supply kit."
+        },
+        {
+          "source": "kgbag",
+          "passage": "Тревожный чемоданчик"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack water and food that keeps for a long time and needs no cooking. If the food is in cans, add a can opener.",
+        "ru": "Положите воду и еду, которая долго хранится и которую не нужно готовить. Если берёте консервы, добавьте консервный нож."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack the medicines that you take regularly, a list of them, and a first aid kit. Add spare glasses.",
+        "ru": "Положите лекарства, которые принимаете постоянно, их список и аптечку. Добавьте запасные очки."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        },
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        },
+        {
+          "source": "disabready",
+          "passage": "Additional Items"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put copies of the documents and some cash in a waterproof bag.",
+        "ru": "Копии документов и немного наличных положите в непромокаемый пакет."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        },
+        {
+          "source": "kgbag",
+          "passage": "Что нужно положить в такой чемоданчик"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Add a torch, a radio with batteries, spare batteries, a whistle, a phone charger and a power bank.",
+        "ru": "Добавьте фонарик, радио на батарейках, запасные батарейки, свисток, зарядку для телефона и внешний аккумулятор."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        },
+        {
+          "source": "kgbag",
+          "passage": "Что нужно положить в такой чемоданчик"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack a change of clothes for the season, strong shoes and a warm blanket.",
+        "ru": "Положите сменную одежду по сезону, прочную обувь и тёплое одеяло."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        },
+        {
+          "source": "kgbag",
+          "passage": "Что нужно положить в такой чемоданчик"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack soap, hand sanitizer, wet wipes, rubbish bags and hygiene items.",
+        "ru": "Положите мыло, антисептик, влажные салфетки, мусорные пакеты и средства гигиены."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Basic Disaster Supplies Kit"
+        },
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For a baby, add formula, bottles, nappies and wipes. For a child, add a book or a game. For a pet, add food and water.",
+        "ru": "Для младенца добавьте смесь, бутылочки, подгузники и салфетки, для ребёнка постарше — книжку или игру, для животного — корм и воду."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Additional Emergency Supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write phone numbers of your family and the meeting point on paper: the phone can go flat.",
+        "ru": "Запишите на бумаге телефоны близких и место встречи: телефон может разрядиться."
+      },
+      "support": [
+        {
+          "source": "kgbag",
+          "passage": "Тревожный чемоданчик"
+        },
+        {
+          "source": "kidsready",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the bag near the exit. Show everybody in the family where it is.",
+        "ru": "Держите сумку у выхода. Покажите всем в семье, где она лежит."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Kit Storage Locations"
+        },
+        {
+          "source": "evacready",
+          "passage": "Know What to Bring"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check the bag once a year. Replace the things that have expired and add what your family needs now.",
+        "ru": "Раз в год проверяйте сумку. Меняйте то, у чего истёк срок годности, и добавляйте то, что нужно семье сейчас."
+      },
+      "support": [
+        {
+          "source": "kitready",
+          "passage": "Maintaining Your Kit"
+        }
+      ]
+    }
+  ]
+}

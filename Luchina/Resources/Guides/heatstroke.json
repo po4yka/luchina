@@ -1,0 +1,205 @@
+{
+  "format": 1,
+  "id": "heatstroke",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "sun.max.trianglebadge.exclamationmark.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "nhsheat": {
+      "title": "Heat exhaustion and heatstroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "region": "GB",
+      "published": "2026-05-28",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nwsheatill": {
+      "title": "Heat Cramps, Exhaustion, Stroke",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/heat-illness",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "heatready": {
+      "title": "Extreme Heat",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/heat",
+      "region": "US",
+      "published": "2026-07-16",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "nhshot": {
+      "title": "Heatwave: how to cope in hot weather",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/heatwave-how-to-cope-in-hot-weather/",
+      "region": "GB",
+      "published": "2026-06-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "rest": {
+      "amount": 30,
+      "unit": "minute",
+      "source": "nhsheat",
+      "quote": "still being unwell after 30 minutes of resting in a cool place"
+    },
+    "fan": {
+      "amount": 35,
+      "unit": "celsius",
+      "source": "nhshot",
+      "quote": "Electric fans can help if the temperature is below 35 degrees"
+    }
+  },
+  "title": {
+    "en": "Heatstroke and heat exhaustion",
+    "ru": "Тепловой удар и перегрев"
+  },
+  "scope": {
+    "en": "For an adult or a child who becomes ill in the heat.",
+    "ru": "Если взрослому или ребёнку стало плохо на жаре."
+  },
+  "terms": {
+    "en": "heatstroke heat exhaustion hot sun faint",
+    "ru": "тепловой удар солнечный удар перегрев жара плохо на солнце обморок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Call the emergency number at once if there is even one sign of heatstroke: confusion, unclear speech, a seizure, loss of consciousness, fast breathing or heartbeat, a very high temperature, or hot skin, dry or damp.",
+        "ru": "Сразу звоните в экстренную службу, если есть хотя бы один признак теплового удара: спутанное сознание, невнятная речь, судорожный припадок, потеря сознания, частое дыхание или сердцебиение, очень высокая температура, горячая кожа, сухая или влажная."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Symptoms of heatstroke"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required: Call 999 now if:"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Move the person to a cool place: in the shade or indoors.",
+        "ru": "Переведите или перенесите человека в прохладное место: в тень или в помещение."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        },
+        {
+          "source": "heatready",
+          "passage": "Heat-Related Illnesses"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take off all the clothes that are not necessary, such as a jacket and socks.",
+        "ru": "Снимите лишнюю одежду, например куртку и носки."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cool the skin: sponge or spray it with cool water and fan the person. Put cold packs wrapped in a cloth under the armpits or on the neck. Do not use an electric fan if the room is at {fan} °C or hotter.",
+        "ru": "Охлаждайте кожу: обтирайте или опрыскивайте прохладной водой и обмахивайте. Приложите холодные пакеты, обёрнутые тканью, под мышки или к шее. Не включайте вентилятор, если в комнате {fan} °C или жарче."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        },
+        {
+          "source": "nhshot",
+          "passage": "Tips for coping in hot weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With signs of heatstroke, give nothing to drink. Wrap the person in a cool wet sheet or continue to cool them until help comes.",
+        "ru": "При признаках теплового удара не давайте пить. До приезда помощи оберните человека прохладной мокрой простынёй или продолжайте охлаждать."
+      },
+      "support": [
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Stroke"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "What to do while waiting for help with heatstroke"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no sign of heatstroke, but the person is weak, dizzy or thirsty, sweats a lot, or has a headache, nausea or cramps, this is heat exhaustion. Give plenty of water to drink. A sports drink is suitable too.",
+        "ru": "Если признаков теплового удара нет, но есть слабость, головокружение, головная боль, тошнота, спазмы мышц, сильный пот или жажда, это перегрев. Давайте много воды. Подойдёт и спортивный напиток."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Symptoms of heat exhaustion"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person. If they vomit, get worse, or do not feel better after {rest} minutes of rest and cooling, call the emergency number and act as for heatstroke.",
+        "ru": "Не оставляйте человека одного. Если его рвёт, ему хуже или за {rest} минут отдыха и охлаждения не стало лучше, звоните в экстренную службу и действуйте как при тепловом ударе."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "Things you can do to cool someone down"
+        },
+        {
+          "source": "nhsheat",
+          "passage": "Immediate action required: Call 999 now if:"
+        },
+        {
+          "source": "nwsheatill",
+          "passage": "Heat Exhaustion"
+        }
+      ],
+      "timer": "rest"
+    },
+    {
+      "text": {
+        "en": "If the person loses consciousness but breathes, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR: use the card “CPR for an adult” or the card “CPR for a child or an infant”. Tell the emergency service.",
+        "ru": "Если человек потерял сознание, но дышит, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Сообщите об этом экстренной службе."
+      },
+      "support": [
+        {
+          "source": "nhsheat",
+          "passage": "What to do while waiting for help with heatstroke"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "format": 1,
+  "id": "sewage-spill",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "pipe.and.drop.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "epaseptic": {
+      "title": "Resolving Septic System Malfunctions",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/septic/resolving-septic-system-malfunctions",
+      "region": "US",
+      "published": "2026-03-11",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdccleansafe": {
+      "title": "Guidelines for Cleaning Safely After a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/index.html",
+      "region": "US",
+      "published": "2026-08-26",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdcreenter": {
+      "title": "Safety Guidelines: Reentering Your Flooded Home",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/floods/safety/reentering-your-flooded-home-safety.html",
+      "region": "US",
+      "published": "2026-08-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "dry": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "epaseptic",
+      "quote": "completely dry for at least 24 hours"
+    }
+  },
+  "title": {
+    "en": "Sewage in the home",
+    "ru": "Канализация затопила дом"
+  },
+  "scope": {
+    "en": "For sewage that came out of a toilet, a drain or a broken pipe into the home.",
+    "ru": "Когда канализационные стоки из унитаза, слива или лопнувшей трубы попали в дом."
+  },
+  "terms": {
+    "en": "sewage toilet overflow drain backup dirty water cleaning",
+    "ru": "канализация засор стоки фекалии прорвало унитаз переполнился сток затопило уборка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep children and pets out until the cleaning is finished. Do not touch the sewage.",
+        "ru": "Не пускайте детей и животных в загрязнённые комнаты, пока всё не уберёте. Не прикасайтесь к стокам."
+      },
+      "support": [
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Be careful when entering damaged buildings."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If water is near sockets or appliances, turn off the electricity at the main switch, but only from a dry place. Never touch the fuse box or a switch while you stand in water: call an electrician.",
+        "ru": "Если вода рядом с розетками или приборами, отключите электричество на щитке, но только с сухого места. Никогда не трогайте щиток и выключатели, стоя в воде: вызовите электрика."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Be aware of any electrical hazards."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Take these steps when you first reenter your flooded home."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask the local health service what to do.",
+        "ru": "Спросите в местной санитарно-эпидемиологической службе, что делать."
+      },
+      "support": [
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you clean, put on rubber boots, rubber gloves and goggles. Open the windows and doors.",
+        "ru": "Перед уборкой наденьте резиновые сапоги, резиновые перчатки и защитные очки. Откройте окна и двери."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Is sewage involved?"
+        },
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away things that you cannot clean and dry quickly: mattresses, carpets, pillows, soft toys, books and paper.",
+        "ru": "Выбросьте то, что нельзя быстро отмыть и высушить: матрасы, ковры, подушки, мягкие игрушки, книги и бумагу."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away food that sewage may have touched.",
+        "ru": "Выбросьте еду, на которую могли попасть стоки."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Be careful with floodwater."
+        },
+        {
+          "source": "cdcreenter",
+          "passage": "Throw away unsafe food."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash floors, furniture and sinks with hot water and detergent.",
+        "ru": "Вымойте пол, мебель и раковины горячей водой с моющим средством."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Then use a disinfectant exactly as its label says. Never mix bleach with ammonia or any other cleaner.",
+        "ru": "Потом обработайте всё дезинфицирующим средством строго по инструкции на этикетке. Никогда не смешивайте отбеливатель с нашатырным спиртом или другими средствами."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Follow safety guidelines when using bleach."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Dry the rooms as quickly as possible, so that mould does not grow. Do not use the rooms until they have been fully dry for at least {dry} hours.",
+        "ru": "Как можно быстрее просушите комнаты, чтобы не появилась плесень. Не пользуйтесь комнатами, пока они не простоят полностью сухими хотя бы {dry} часа."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Prevent mold growth."
+        },
+        {
+          "source": "epaseptic",
+          "passage": "What to do if your home floods"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash your hands with soap. Wash the work clothes in hot water, separately from other clothes.",
+        "ru": "Вымойте руки с мылом. Одежду, в которой убирали, постирайте в горячей воде отдельно от остальной."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Wash up with soap and water."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you become ill or get hurt, get medical help at once.",
+        "ru": "Если вы заболели или поранились, сразу обратитесь к врачу."
+      },
+      "support": [
+        {
+          "source": "cdccleansafe",
+          "passage": "Wash up with soap and water."
+        }
+      ]
+    }
+  ]
+}

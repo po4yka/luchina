@@ -1,0 +1,197 @@
+{
+  "format": 1,
+  "id": "trapped-under-rubble",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "square.stack.3d.down.right.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "explosions": {
+      "title": "Explosions",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/explosions",
+      "region": "US",
+      "published": "2025-07-17",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "eqready": {
+      "title": "Earthquakes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/earthquakes",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "cdceqafter": {
+      "title": "Safety Guidelines: After an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kzquakeb": {
+      "title": "Правила поведения при землетрясении",
+      "publisher": "Emergency Department of the Zhambyl Region",
+      "url": "https://www.gov.kz/org/emer-zhambyl/press/news/details/690427?lang=ru",
+      "region": "KZ",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdceqduring": {
+      "title": "Safety Guidelines: During an Earthquake",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html",
+      "region": "US",
+      "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "kgbag": {
+      "title": "Гражданам рекомендуется иметь «тревожный чемоданчик»",
+      "publisher": "Ministry of Emergency Situations of Kyrgyzstan",
+      "url": "https://www.mchs.gov.kg/ru/news/grazhdanam-rekomenduetsya-imet-trevozhnyi-chemodanchik/",
+      "region": "KG",
+      "published": "2024-01-23",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Trapped under rubble",
+    "ru": "Под завалом"
+  },
+  "scope": {
+    "en": "For a person who cannot get out after a building collapsed.",
+    "ru": "Для того, кто не может выбраться после обрушения здания."
+  },
+  "terms": {
+    "en": "trapped rubble collapse debris buried building earthquake explosion",
+    "ru": "завал обвал рухнул дом под обломками застрял взрыв землетрясение не могу выбраться"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Cover your mouth and nose with clothing or a cloth to keep out dust.",
+        "ru": "Прикройте рот и нос одеждой или тканью, чтобы не вдыхать пыль."
+      },
+      "support": [
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        },
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not light matches or a lighter: gas can explode.",
+        "ru": "Не пользуйтесь спичками и зажигалкой: газ может взорваться."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "kzquakeb",
+          "passage": "Как действовать после землетрясения"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have a phone, call the emergency number. Also send a text message that says where you are.",
+        "ru": "Если есть телефон, позвоните в экстренную службу. Отправьте и сообщение о том, где вы."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        },
+        {
+          "source": "kzquakeb",
+          "passage": "Как действовать после землетрясения"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tap on a pipe, a wall or another hard part of the building, so that rescuers can hear you.",
+        "ru": "Стучите по трубе, стене или другой твёрдой части здания, чтобы спасатели вас услышали."
+      },
+      "support": [
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        },
+        {
+          "source": "cdceqduring",
+          "passage": "If you are in a high-rise building, stay in the building."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a whistle or a torch if you have one.",
+        "ru": "Подавайте сигналы свистком или фонариком, если они есть."
+      },
+      "support": [
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Shout only if nothing else is left: when you shout, you breathe in dust.",
+        "ru": "Кричите, только если других способов нет: при крике вы вдыхаете пыль."
+      },
+      "support": [
+        {
+          "source": "explosions",
+          "passage": "During or Immediately After an Explosion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not make sudden movements. Stay calm and save your strength.",
+        "ru": "Не делайте резких движений. Сохраняйте спокойствие и берегите силы."
+      },
+      "support": [
+        {
+          "source": "cdceqduring",
+          "passage": "If you are in a high-rise building, stay in the building."
+        },
+        {
+          "source": "kzquakeb",
+          "passage": "Как действовать после землетрясения"
+        },
+        {
+          "source": "kgbag",
+          "passage": "ГРАЖДАНАМ РЕКОМЕНДУЕТСЯ ИМЕТЬ “ТРЕВОЖНЫЙ ЧЕМОДАНЧИК”"
+        }
+      ]
+    }
+  ]
+}

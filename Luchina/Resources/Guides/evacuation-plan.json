@@ -1,0 +1,190 @@
+{
+  "format": 1,
+  "id": "evacuation-plan",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "map.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "shelterready": {
+      "title": "Shelter",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/shelter",
+      "region": "US",
+      "published": "2026-12-04",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "planready": {
+      "title": "Make A Plan",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/plan",
+      "region": "US",
+      "published": "2026-09-01",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuation plan",
+    "ru": "План эвакуации"
+  },
+  "scope": {
+    "en": "To decide in advance how your family leaves and where it goes.",
+    "ru": "Чтобы заранее решить, как и куда уедет семья."
+  },
+  "terms": {
+    "en": "evacuation plan route destination car family prepare",
+    "ru": "план эвакуации маршрут куда ехать машина семья заранее подготовка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Ask local officials which dangers threaten your area, how they warn people, and which evacuation routes and shelters there are.",
+        "ru": "Узнайте у местных властей, какие опасности грозят вашему району, как предупреждают людей и какие есть маршруты эвакуации и пункты временного размещения."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Know Your Risks"
+        },
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose several places where you can go, for example friends in another town. Choose them in different directions.",
+        "ru": "Выберите несколько мест, куда можно уехать, например к друзьям в другом городе. Выбирайте в разных направлениях."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For each place, learn the main route and another one. Plan also how you leave on foot.",
+        "ru": "Для каждого места узнайте основную и запасную дорогу. Продумайте и пеший путь."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have a car, keep the tank at least half full. Petrol stations can be closed in an emergency.",
+        "ru": "Если есть машина, держите бак заполненным хотя бы наполовину. В ЧС заправки могут не работать."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have no car, agree now who will take you, or learn which transport the officials plan.",
+        "ru": "Если машины нет, договоритесь сейчас, кто возьмёт вас с собой, или узнайте, какой транспорт выделят власти."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have a pet, find a place that accepts it: many shelters do not.",
+        "ru": "Если есть животное, найдите место, куда с ним пустят: во многие пункты временного размещения с животными нельзя."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "shelterready",
+          "passage": "Mass Care Shelter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Agree where the family meets and whom everybody contacts. The card “Family contact plan” helps.",
+        "ru": "Договоритесь, где семья встретится и кому каждый сообщит о себе. Поможет карточка «План связи для семьи»."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "planready",
+          "passage": "Make A Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Decide who helps the children, the older people and the people who cannot walk well.",
+        "ru": "Решите, кто поможет детям, пожилым и тем, кому трудно ходить."
+      },
+      "support": [
+        {
+          "source": "planready",
+          "passage": "Step 2: Assess Your Household Needs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack a bag for each person as the card “Emergency bag” shows.",
+        "ru": "Соберите сумку для каждого по карточке «Тревожный чемоданчик»."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Know What to Bring"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write the plan down and practise it with the whole family.",
+        "ru": "Запишите план и отработайте его всей семьёй."
+      },
+      "support": [
+        {
+          "source": "planready",
+          "passage": "Step 3: Document Your Plan"
+        },
+        {
+          "source": "planready",
+          "passage": "Step 4: Practice Your Plan"
+        }
+      ]
+    }
+  ]
+}

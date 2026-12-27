@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "water-supply",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "drop.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-26",
+  "sources": {
+    "beready_water": {
+      "title": "Water supply interruptions or outages",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/water-supply-interruptions-or-outages/",
+      "region": "GB",
+      "published": "2026-10-12",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdcstore": {
+      "title": "How to Create an Emergency Water Supply",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/water-emergency/about/how-to-create-and-store-an-emergency-water-supply.html",
+      "region": "US",
+      "published": "2025-06-27",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "waterready": {
+      "title": "Water",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/water",
+      "region": "US",
+      "published": "2021-02-22",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "litres": {
+      "amount": 3,
+      "unit": "litre",
+      "source": "beready_water",
+      "quote": "3 litres of drinking water per person per day for 3 days"
+    },
+    "days": {
+      "amount": 3,
+      "unit": "day",
+      "source": "beready_water",
+      "quote": "per person per day for 3 days is recommended"
+    },
+    "months": {
+      "amount": 6,
+      "unit": "month",
+      "source": "cdcstore",
+      "quote": "replace the water every 6 months"
+    }
+  },
+  "title": {
+    "en": "Emergency water supply",
+    "ru": "Запас воды на случай ЧС"
+  },
+  "scope": {
+    "en": "To store water at home before an emergency.",
+    "ru": "Чтобы заранее запасти воду дома."
+  },
+  "terms": {
+    "en": "water supply store bottles litres emergency stock drinking",
+    "ru": "запас воды бутылки литры канистра хранение питьевая вода впрок"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Store at least {litres} litres of drinking water for each person for each day. Start with a supply for {days} days. If you have space, store more.",
+        "ru": "Запасите не меньше {litres} литров питьевой воды на человека в день. Начните с запаса на {days} дня. Если есть место, запасите больше."
+      },
+      "support": [
+        {
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "How much emergency water to store"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Add more water for cooking and washing, and for pets.",
+        "ru": "Добавьте воду на готовку и мытьё, а также для животных."
+      },
+      "support": [
+        {
+          "source": "cdcstore",
+          "passage": "How much emergency water to store"
+        },
+        {
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Store more for a child, a pregnant or breastfeeding woman or a person who is ill, and for hot weather. Baby formula and some medical devices also need water.",
+        "ru": "Запасите больше, если в семье есть ребёнок, беременная, кормящая мать или больной, а также на случай жары. Вода нужна и для детской смеси, и для некоторых медицинских приборов."
+      },
+      "support": [
+        {
+          "source": "waterready",
+          "passage": "Determining Water Needs"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "How much emergency water to store"
+        },
+        {
+          "source": "beready_water",
+          "passage": "Actions to take to prepare for water outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Buy bottled water if you can: closed bottles from a shop are the safest supply. Check the expiry date.",
+        "ru": "По возможности купите бутилированную воду: закрытые бутылки из магазина надёжнее всего. Проверьте срок годности."
+      },
+      "support": [
+        {
+          "source": "cdcstore",
+          "passage": "Bottled water"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Other considerations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To store tap water, first prepare the container as the card “Clean a water container” shows.",
+        "ru": "Если запасаете воду из-под крана, сначала подготовьте ёмкость по карточке «Как подготовить ёмкость для воды»."
+      },
+      "support": [
+        {
+          "source": "cdcstore",
+          "passage": "Choosing a container"
+        },
+        {
+          "source": "cdcstore",
+          "passage": "Cleaning the container before use"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Write “drinking water” and the date on each container. Every {months} months, replace the tap water that you stored.",
+        "ru": "Напишите на каждой ёмкости «питьевая вода» и дату. Меняйте воду, набранную из-под крана, каждые {months} месяцев."
+      },
+      "support": [
+        {
+          "source": "cdcstore",
+          "passage": "Storing the water"
+        },
+        {
+          "source": "waterready",
+          "passage": "Water Storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the water in a cool, dark place, away from petrol, pesticides and other toxic substances.",
+        "ru": "Храните воду в прохладном тёмном месте, подальше от бензина, ядохимикатов и других токсичных веществ."
+      },
+      "support": [
+        {
+          "source": "cdcstore",
+          "passage": "Storing the water"
+        },
+        {
+          "source": "waterready",
+          "passage": "Water Storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In an emergency, do not limit how much you drink unless officials tell you to. Drink as much as you need today. Move less and stay cool, then your body needs less water.",
+        "ru": "В чрезвычайной ситуации не экономьте питьевую воду. Экономьте, только если так велят власти. Пейте сегодня столько, сколько нужно. Меньше двигайтесь и не перегревайтесь: так организму нужно меньше воды."
+      },
+      "support": [
+        {
+          "source": "waterready",
+          "passage": "Water Tips"
+        }
+      ]
+    }
+  ]
+}
