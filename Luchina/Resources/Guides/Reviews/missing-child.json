@@ -1,5 +1,5 @@
 {
-  "content": "7a9ccc0bc166f9cd",
+  "content": "2e17db3b90c34583",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -188,7 +188,7 @@
       "findings": [
         {
           "text": "The sources differ about the order. NCMEC and OJJDP say to call the police immediately. CPSC and NHTSA say to check the pool first and the trunk right away, and the police of Washington, DC, and Missing People put a search before the call. The card starts with a quick look without a time limit.",
-          "resolution": null
+          "resolution": "It stays open for the owner in the last round."
         },
         {
           "text": "Nothing says that one person can call while another person searches.",
@@ -196,7 +196,7 @@
         },
         {
           "text": "In step one, the cars can look like examples of water, because the list has only commas.",
-          "resolution": null
+          "resolution": "Corrected. The cars are now in a sentence of their own."
         },
         {
           "text": "“Every second counts” and “search water first” come from pages about pools and about children with autism. The card uses them for more places and for all children.",
@@ -213,6 +213,47 @@
         {
           "text": "Smaller details are missing, and some words are narrower or wider than in the sources.",
           "resolution": "Left as is, because the officers ask for the details."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "2e17db3b90c34583",
+      "findings": [
+        {
+          "text": "The sources differ about the order. NCMEC and OJJDP say to report immediately. CPSC, NHTSA, the police of Washington, DC, and Missing People put a first check or search before the call. The card starts with a quick look without a time limit.",
+          "resolution": null
+        },
+        {
+          "text": "The search of laundry and beds can disagree with the protection of the child’s room and with step six.",
+          "resolution": "See the third round."
+        },
+        {
+          "text": "The UK sources and the police of Washington, DC, put the contact with people before the call.",
+          "resolution": "The card follows NCMEC and OJJDP, which say to report immediately."
+        },
+        {
+          "text": "The source covers only a removal from the country, and the Russian word for a taking is stronger.",
+          "resolution": "Left as is. The police must know about each possible abduction immediately."
+        },
+        {
+          "text": "The hotline is missing.",
+          "resolution": "The number depends on the region, and a card cannot contain it."
+        },
+        {
+          "text": "“Every second counts” comes from pages about water, and the card uses it for more places.",
+          "resolution": "The coordinator proposes to keep the words, because they only lead to a check of more dangerous places. The owner decides at the approval."
+        },
+        {
+          "text": "Smaller details are missing, and some words can be clearer, for example the Russian words for appliances in step one.",
+          "resolution": "Left as is. Step five names household appliances, and the actions do not change."
+        },
+        {
+          "text": "Five sources have the date of the check as the date of publication.",
+          "resolution": "These pages print no date. The pull request says so."
         }
       ]
     }
