@@ -13,6 +13,9 @@ enum AnswerRelease {
     }()
 
     static func isAvailable(_ language: AppLanguage, isDebug: Bool = isDebug) -> Bool { isDebug || languages.contains(language) }
+
+    /// Setup has no session, and the urgent screen shows only what helps at once.
+    static func hasLink(_ language: AppLanguage, isUrgent: Bool?, isDebug: Bool = isDebug) -> Bool { isUrgent == false && isAvailable(language, isDebug: isDebug) }
 }
 
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
@@ -27,6 +30,8 @@ struct AnswersView: View {
     /// The question of the result on the screen.
     @State private var asked: String?
     @State private var showsUrgent = false
+    /// The number of the question, because two urgent questions in sequence are two results.
+    @State private var number = 0
     @FocusState private var isEditing: Bool
 
     /// The text belongs to one result.
@@ -67,7 +72,8 @@ struct AnswersView: View {
                 Text(app.text("The app searches the visible guides and your books on this iPhone. It does not use your plan and does not save the question.", table: "Answers"))
             }
             if let result = finder.result {
-                if result.isUrgent { urgent(result.urgent) } else { danger(result.danger) }
+                if result.isUrgent { urgent(result.urgent) }
+                danger(result.danger, isUrgent: result.isUrgent)
             }
             if finder.isSearching {
                 ProgressView(app.text("Searching…", table: "Answers")).frame(maxWidth: .infinity)
@@ -80,15 +86,17 @@ struct AnswersView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
-        .onChange(of: finder.result?.isUrgent == true) { if $1 { announce(app.text("Do this first", table: "Answers")) } }
+        // The books can need some seconds, so the urgent part has its own announcement for each question.
+        .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
+        .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
             host.release()
             // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
         }
         // A signed update can withdraw a guide or remove a book of the result.
-        .onChange(of: store.guideRevision) { clear() }
-        .onChange(of: store.installed) { clear() }
+        .onChange(of: store.guideRevision) { askAgain() }
+        .onChange(of: store.installed) { askAgain() }
     }
 
     private func clear() {
@@ -99,8 +107,17 @@ struct AnswersView: View {
         host.release()
     }
 
+    /// The same question with the new guides and books. The user can still write another one.
+    private func askAgain() {
+        guard asked != nil else { return }
+        let wasEditing = isEditing
+        ask()
+        isEditing = wasEditing
+    }
+
     private func ask() {
         guard !question.trimmed.isEmpty else { return }
+        number += 1
         isEditing = false
         clear()
         asked = question.trimmed
@@ -129,15 +146,14 @@ struct AnswersView: View {
     }
 
     /// A question in other words can be an emergency that the app does not find.
-    private func danger(_ guides: [Guide]) -> some View {
-        Section(app.text("In danger now?", table: "Answers")) {
+    private func danger(_ guides: [Guide], isUrgent: Bool) -> some View {
+        Section(isUrgent ? app.text("Urgent guides", table: "Experience") : app.text("In danger now?", table: "Answers")) {
             ForEach(guides, id: \.id) { guide in
                 NavigationLink(value: SearchTarget.guide(guide)) { Label(guide.title, systemImage: guide.icon) }
                     .accessibilityIdentifier("answers.danger")
             }
-            Button(app.text("Urgent guides", table: "Experience"), systemImage: "list.bullet") { showsUrgent = true }
+            Button(isUrgent ? app.text("All urgent guides", table: "Answers") : app.text("Urgent guides", table: "Experience"), systemImage: "list.bullet") { showsUrgent = true }
                 .accessibilityIdentifier("answers.danger.all")
-                .urgentGuides(isPresented: $showsUrgent)
         }
     }
 
@@ -290,7 +306,7 @@ private struct PassageRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             // A step of a guide must not lose its condition.
-            Text(passage.text).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
+            Text(passage.spoken).lineLimit(passage.isGuide || typeSize.isAccessibilitySize ? nil : 8)
             Label(passage.origin(app), systemImage: passage.isGuide ? "list.number" : "book.closed").font(.footnote).foregroundStyle(.secondary)
             if passage.isOld() {
                 Label(app.text("This source is more than two years old. Its facts can be out of date.", table: "Answers"), systemImage: "clock.badge.exclamationmark").font(.footnote)

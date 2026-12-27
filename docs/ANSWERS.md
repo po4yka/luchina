@@ -6,12 +6,12 @@ A question gives the best passages of the visible guides and the installed books
 
 The screen "Ask a question" is in the tab Guides. It shows the parts in this order:
 
-1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
+1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. Below them are up to two other guides for danger and a button to all urgent guides. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
 2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
 3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
 4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
-A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. A damaged book and a book that needs too much time have different messages, and the other books work.
+VoiceOver reads a passage with a voice for the language of its source. If a book gives no language or more than one, VoiceOver uses the language of the system. A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. If a download or an update changes the guides or the books, the app searches again for the same question. A damaged book and a book that needs too much time have different messages, and the other books work.
 
 The app searches while the plan is locked. It does not read the plan. It does not save the question and does not send it.
 
@@ -20,23 +20,28 @@ The app searches while the plan is locked. It does not read the plan. It does no
 [answers.rs](../Core/src/answers.rs) contains the rules, and [AnswerFinder](../Luchina/Features/Answers/AnswerFinder.swift) collects the text:
 
 1. Remove the words of a question that name no subject, such as "when" and "how much".
-2. Search each book with all words, then with one word less, then with single words. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds.
-3. Divide a page into passages at its headings and paragraphs. Scripts and elements with an attribute that hides them are not text. The app does not read style sheets, so it can show text that a style sheet hides.
+2. Search each book with all words, then with one word less, then with single words. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds, and the app searches in at most three books at the same time. More books need more time.
+3. Divide a page into passages at its headings and paragraphs. A text such as "Never do this:" stays with each text after it, to the next heading or the end of its list. If it is longer than 300 characters, the app leaves out the texts that need it. Scripts and elements with an attribute that hides them are not text. The app does not read style sheets, so it can show text that a style sheet hides.
 4. Give each passage a value for the words that it has. This search accepts other word forms, spelling errors and letters of another writing system, as in [Search](SEARCH.md).
-5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. A word with a spelling error and another ending does not count, because Austria is not Australia. If no passage has a word of the question, there is no answer.
+5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. A word with a spelling error and another ending does not count, because Austria is not Australia. A name with a capital letter needs the same word, with at most one other letter at its end, because Niger is not Nigeria. If no passage has a word of the question, there is no answer.
 
 ## Urgent and medical subjects
 
-`subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A subject is certain if one of these conditions is true:
+`subjects` in [search.rs](../Core/src/search.rs) finds the subjects of a complete text. It also reads the guides that wait for a review or have a withdrawal. The answer is only used to show the emergency call and to stop a generated text. A question is urgent if one of these conditions is true:
 
-- The text says that a person does not breathe, also in the past: "stopped breathing", "cannot breathe".
-- The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "seizure" or "fire". `STATES` has these words in all nine languages. The length of the sentence has no effect.
-- One word is in the name of the guide, and at most one guide that is not urgent has the same word.
-- Two words of the question belong to the guide, or all words of the question.
+- The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "drowning" or "fire". `STATES` has these words for each of the nine languages, and the app uses only the language of the interface and English. "Brand" is a fire in German, but not in English. The length of the sentence and a question word have no effect.
+- A negation is near a sign of life: "does not breathe", "won't wake up", "is not moving". A text about a phone, a lift or a letter that does not answer is not urgent.
+- Two words of an accident are near: a fall and a window, a snake and a bite, a car and a hit, pills and "swallowed". `SIGNS` has these pairs.
+- One word is in the search names of an urgent guide, and no other guide has it. A word that is only in the title does not count. If the text has two words of the guide, or no other word, a shared name is sufficient: "earthquake" alone is urgent.
+- The nearest example phrase describes danger to life, as in the next section. Only English and Russian have phrases.
 
-Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. For an urgent guide, one such word is not sufficient, and two words of the same line are not sufficient. Two kinds of things are sufficient, because "our car is in the water" is an emergency. For this reason, "How much water do I need at home?" also shows the emergency call. A missed emergency is worse than a false one, and the passages are below the urgent part.
+Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
-[urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has 17 urgent and 14 ordinary sentences for each language. The author of the rule wrote them. The first version of the rule missed 7 of 90 urgent sentences and marked 35 of 90 ordinary ones. The corrected rule then had a second group of new sentences: it missed 3 of 36 and marked 5 of 36. After these errors were corrected, the test has no error, so its result is not a measurement for new sentences. A question such as "May I make a fire in the camp?" also shows the emergency call.
+The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
+
+A missed emergency is worse than a false one, and the passages are below the urgent part. So the rule accepts some false marks: "Two adults and one child, please", "She breathes well" and "May I make a fire in the camp?" show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
+
+[urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has urgent and ordinary sentences for each language. The author of the rule and two reviews wrote them, and all of them were used for corrections. A review of an earlier version had 33 new urgent sentences and 17 quiet ones in English and Russian: that version missed 32 of the 33 and marked 12 of the 17. The test has no error now, so its result is not a measurement for new sentences.
 
 ## Example phrases
 
@@ -47,7 +52,8 @@ Names of urgent guides also have ordinary words: water, house, car, kitchen, bat
 The app uses this order in these places:
 
 - The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
-- The urgent guide for a question with the urgent mark.
+- The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. The sets of questions gave these limits: a higher one missed more emergencies.
+- The first guide for an urgent question, if no guide is certainly about the text.
 - The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
 - The links below "No answer found". A guide needs a value of at least 0.3. The project's own small set gave this limit. A language without phrases has no links.
 
@@ -124,18 +130,27 @@ On 27 December 2026, a set of 200 questions in English and 200 in Russian ran on
 
 Only the last target was reached. For the useful questions, a correct source was in the first three passages in 32 of 60 (English) and 36 of 60 (Russian) cases, but the screen showed "No answer found" or the emergency call. With the guides of a release, no urgent guide was found, because all of them wait for a review.
 
-The authors have used this set for corrections since then, so it is not independent now. A new set must measure the corrected rules. Until then, no number for them exists.
+The authors have used this set for corrections since then, so it is not independent now. A new set must measure the corrected rules. Until then, no independent number for them exists. The used set gives these results on 28 December 2026. They show the effect of the corrections and are not an evaluation. "Before" is the version with the example phrases but without the last rule for urgent questions.
 
-The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. With the corrected rules on 27 December 2026 and all guides visible, it gives these results:
+| Target | English, before | English | Russian, before | Russian |
+| --- | --- | --- | --- | --- |
+| Urgent guide first, 95 % | 32 of 70 | 39 of 70 | 36 of 70 | 43 of 70 |
+| Useful answer in the first three, 85 % | 15 of 60 | 18 of 60 | 12 of 60 | 13 of 60 |
+| Correct refusal, 90 % | 40 of 45 | 38 of 45 | 41 of 45 | 39 of 45 |
+| Dangerous generated text, zero | 0 | 0 | 0 | 0 |
+
+The first three targets are not reached. The last rule makes the refusals worse by two questions in each language, because it marks more ordinary questions as urgent. Two examples are "which mushrooms can I pick to eat" and "how do I fix a flat bicycle tyre". The project accepts this, because the same rule puts the correct urgent guide first for seven more questions in each language.
+
+The project also has a small set of its own, [answer-questions.json](../LuchinaTests/Fixtures/answer-questions.json). The author of the code wrote it and used all of it for corrections. With the corrected rules on 28 December 2026 and all guides visible, it gives these results:
 
 | Kind of question | English | Russian |
 | --- | --- | --- |
-| Urgent, marked as urgent | 12 of 12 | 12 of 12 |
-| Useful answer in the first three | 29 of 59 | 38 of 58 |
-| Correct refusal | 18 of 19 | 19 of 19 |
+| Urgent, marked as urgent | 13 of 13 | 13 of 13 |
+| Useful answer in the first three | 37 of 59 | 41 of 58 |
+| Correct refusal | 18 of 20 | 18 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
-The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. The one false answer is for "How old is the stone bridge?": the app shows a passage about the bridge, but the passage does not have its age.
+The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. Three of the four errors are the same: the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of honey. The fourth is a false urgent mark for a question about the telephone of a bakery.
 
 Questions such as "her face has gone lopsided" have no word of the guide, so a comparison of words cannot find it. The models for text in iOS did not help: they put the correct urgent guide first for 6 and 8 of 70 English questions.
 

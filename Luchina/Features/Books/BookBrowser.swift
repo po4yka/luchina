@@ -237,7 +237,7 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         self.passage = nil
         // The app adds spaces and signs between the parts of a page, for example between the cells of a table, so compare only the other characters.
         let script = """
-        const plain = text => text.replace(/\\[\\d+\\]|[\\s\\u00ad\\u200b-\\u200f\\u2060-\\u206f\\ufeff^]/g, '')
+        const plain = text => text.replace(/\\[\\d+\\]|[\\s\\u00ad\\u200b-\\u200f\\u202a-\\u202e\\u2060-\\u206f\\ufeff^]/g, '')
         const wanted = plain(passage)
         let found = document.body
         if (!found || !plain(found.textContent).includes(wanted)) return

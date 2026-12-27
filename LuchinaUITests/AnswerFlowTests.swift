@@ -91,20 +91,24 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.none").appears())
         XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.none").frame.minY)
         capture("urgent")
-        // A signed withdrawal removes an open result.
+        // After a signed withdrawal, the app asks the same question again and the guide is not a source.
         ask("Choose a meeting point for the family")
-        XCTAssertTrue(any("answers.passage").appears())
+        let withdrawn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answers.' AND label CONTAINS 'Agree on a meeting point'")).firstMatch
+        XCTAssertTrue(withdrawn.appears())
         server.hold("/guides/1/withdrawals.json", nil)
-        XCTAssertTrue(any("answers.passage").disappears(timeout: 30))
+        XCTAssertTrue(withdrawn.disappears(timeout: 30))
+        XCTAssertTrue(any("answers.none").appears())
     }
 
     func testTranslationExplainsWhatIsNotPossible() {
+        // The simulator supports no pair at all, so this checks only the screen and its message, not the support for Georgian.
         launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])
         tap(any("now.tools"))
         tap(any("tool.translation"))
         XCTAssertTrue(any("translation.unsupported").appears())
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Georgian")).firstMatch.exists)
         XCTAssertFalse(any("translation.start").exists)
-        capture("georgian")
+        capture("unsupported pair")
         app.terminate()
         launch("en-001", ["-translationSource", "en", "-translationTarget", "de", "-translationStandIn"])
         tap(any("now.tools"))

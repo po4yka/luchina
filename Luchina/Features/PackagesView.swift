@@ -248,7 +248,7 @@ private struct PackageDetail: View {
                         store.start(manifest.id)
                         dismiss()
                     }
-                    .disabled(manifest.type == .model && !AnswerModels.isSupported(manifest))
+                    .disabled(!AnswerModels.canDownload(manifest))
                     .accessibilityIdentifier("package.download")
                 }
             }

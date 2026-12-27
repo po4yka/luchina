@@ -165,6 +165,10 @@ enum AnswerModels {
     /// The packages that this version can use.
     static func usable(_ packages: [PackageManifest], canRun: Bool = canRun) -> [PackageManifest] { packages.filter { canRun || $0.type != .model } }
 
+    static func canDownload(_ package: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory, canRun: Bool = canRun) -> Bool {
+        package.type != .model || isSupported(package, memory: memory, canRun: canRun)
+    }
+
     /// iOS reports a little less memory than the iPhone has.
     static func isSupported(_ model: PackageManifest, memory: UInt64 = ProcessInfo.processInfo.physicalMemory, canRun: Bool = canRun) -> Bool {
         canRun && (Double(memory) / Double(1 << 30)).rounded(.up) >= Double(model.memory ?? .max)

@@ -2,9 +2,15 @@
 
 use std::collections::HashMap;
 
+use crate::search::{is_here, is_plan};
+
 const QUERY_LIMIT: usize = 200;
 /// The part of the first guide of the ordinary search. The result is almost the same from 0.05 to 0.2.
 const ORDINARY: f32 = 0.1;
+/// A nearer phrase than this one can be a sign of danger. Lower values mark more ordinary questions.
+const DANGER: f32 = 0.3;
+/// A phrase as near as this one needs no person or place.
+const CLEAR: f32 = 0.5;
 
 #[derive(Clone, uniffi::Record)]
 pub struct ExamplePhrase {
@@ -108,6 +114,14 @@ impl PhraseIndex {
             }
         }
         index
+    }
+
+    /// The nearest phrase describes danger to life, and the text is about a person or a place.
+    pub fn is_danger(&self, text: &str, ordinary: Vec<String>) -> bool {
+        self.find(text, ordinary).first().is_some_and(|best| {
+            best.danger
+                && (best.score >= DANGER && is_here(text) || best.score >= CLEAR && !is_plan(text))
+        })
     }
 
     /// The guides with the nearest phrases, best first. `ordinary` has the guides that the ordinary search finds, best first: both ways together find more than each one.
@@ -236,5 +250,26 @@ mod tests {
         assert!(PhraseIndex::new(vec![]).find("water", vec![]).is_empty());
         // A long text has a limit.
         index().find(&"ё a".repeat(100_000), vec![]);
+    }
+
+    #[test]
+    fn a_near_phrase_is_danger_only_for_a_person_or_a_place() {
+        let phrase = |id: &str, text: &str, danger| ExamplePhrase {
+            id: id.into(),
+            text: text.into(),
+            danger,
+        };
+        let index = PhraseIndex::new(vec![
+            phrase("home-fire", "smoke in my flat", true),
+            phrase("water-supply", "how much water do I store", false),
+        ]);
+        assert!(index.is_danger("There is smoke in our flat", Vec::new()));
+        for text in [
+            "How do I prepare for smoke in my flat?",
+            "How much water do we store?",
+            "",
+        ] {
+            assert!(!index.is_danger(text, Vec::new()), "{text}");
+        }
     }
 }

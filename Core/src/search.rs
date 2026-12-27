@@ -52,20 +52,249 @@ pub(crate) const NOT: &str = "not no isnt stopped without не нет без п�
 const NOT_AFTER: &str = "nicht pas plus нет немає";
 /// "Cannot breathe" is a different subject, because the person is conscious.
 const CAN: &str = "can kann";
-/// Words for a state in which a person needs help at once, also in the past. One of them is a subject, however long the sentence is.
-const STATES: [&str; 8] = [
-    "unconscious unresponsive fainted faint collapsed сознания сознание обморок обмороке непритомний непритомна непритомність знепритомнів знепритомніла свідомість свідомості bewusstlos bewusstlose ohnmächtig ohnmacht inconscient inconsciente connaissance conocimiento conoscenza évanoui évanouie évanouissement desmayó desmayado desmayada desmayo incosciente svenuto svenuta svenimento sensi nieprzytomny nieprzytomna przytomność przytomności zemdlał zemdlała omdlenie უგონოდ გონება",
-    "choking choked choke подавился подавилась поперхнулся поперхнулась задыхается вдавився вдавилася вдавилась похлинувся похлинулася задихається verschluckt ersticken erstickt étouffe étouffé étouffée étouffement atragantó atraganta atragantado atragantada atragantamiento ahoga ahogando ahogó soffoca soffocando soffocato soffocamento zakrztusił zakrztusiła krztusi dusi dusił dusiła dławi zadławił zadławiła udławił udławiła გადასცდა იხრჩობა",
-    "bleeding bleeds bled кровотечение кровоточит истекает кровотеча кровоточить blutet blutete blutung verblutet saigne saignait saignement hémorragie sangra sangrando sangrado hemorragia sanguina sanguinando sanguinamento emorragia krwawi krwawił krwawiła krwawienie krwotok სისხლდენა",
-    "poisoned poisoning overdose отравился отравилась отравление передозировка отруївся отруїлася отруєння vergiftet vergiftung überdosis empoisonné empoisonnée empoisonnement intoxication intoxiqué surdose envenenado envenenada envenenamiento intoxicado intoxicada intoxicación sobredosis avvelenato avvelenata avvelenamento intossicato intossicata intossicazione zatruł zatruła zatrucie przedawkował przedawkowała przedawkowanie მოიწამლა მოწამვლა",
-    "seizure seizures convulsion convulsions судороги судорог припадок судоми krampfanfall krämpfe convulsión convulsiones convulsioni drgawki drgawek კრუნჩხვა გულყრა",
-    "electrocuted electrocution stromschlag électrocuté électrocutée électrisé électrisée electrocutado electrocutada electrocutó folgorato folgorata folgorazione poraził porażenie",
-    "fire burning flames пожар пожара горит загорелся загорелась загорелось огонь пожежа пожежу горить загорівся загорілася вогонь feuer brand brennt flammen feu incendie flammes brûle fuego incendio llamas arde ardiendo fuoco fiamme brucia pożar ogień pali płonie ხანძარი ცეცხლი იწვის",
-    "stroke инсульт інсульт schlaganfall avc ictus udar ინსულტი",
+/// Words for a state in which a person needs help at once, also in the past, for each language. One of them is urgent, however long the sentence is. The same place in each language has the same state, and a guide with one of its words in its names is about it. Languages do not share words: "brand" is a fire only in German.
+const STATES: [(&str, [&str; 9]); 9] = [
+    (
+        "en",
+        [
+            "unconscious unresponsive fainted faint collapsed",
+            "choking choked choke suffocating",
+            "bleeding bleeds bled",
+            "poisoned poisoning overdose overdosed",
+            "seizure seizures convulsion convulsions",
+            "electrocuted electrocution",
+            "fire burning flames",
+            "stroke",
+            "drowning drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed",
+        ],
+    ),
+    (
+        "ru",
+        [
+            "сознания сознание обморок обмороке",
+            "подавился подавилась поперхнулся поперхнулась задыхается",
+            "кровотечение кровоточит истекает",
+            "отравился отравилась отравление передозировка",
+            "судороги судорог припадок",
+            "",
+            "пожар пожара горит загорелся загорелась загорелось огонь",
+            "инсульт",
+            "тонет тонут утонул утонула захлебнулся захлебнулась посинел посинела порезали пырнули подстрелили рожает стреляют стрельба граната гранату взрыв взорвалось лавина лавиной авария дтп",
+        ],
+    ),
+    (
+        "uk",
+        [
+            "непритомний непритомна непритомність знепритомнів знепритомніла свідомість свідомості",
+            "вдавився вдавилася вдавилась похлинувся похлинулася задихається",
+            "кровотеча кровоточить",
+            "отруївся отруїлася отруєння передозування",
+            "судоми",
+            "",
+            "пожежа пожежу горить загорівся загорілася вогонь",
+            "інсульт",
+            "тоне тонуть потонув потонула втопився втопилася посинів посиніла порізали народжує стріляють стрілянина граната гранату вибух лавина аварія дтп",
+        ],
+    ),
+    (
+        "de",
+        [
+            "bewusstlos bewusstlose ohnmächtig ohnmacht",
+            "verschluckt ersticken erstickt",
+            "blutet blutete blutung verblutet",
+            "vergiftet vergiftung überdosis",
+            "krampfanfall krämpfe",
+            "stromschlag",
+            "feuer brand brennt flammen",
+            "schlaganfall",
+            "ertrinkt ertrinken ertrunken niedergestochen schießerei explosion lawine unfall",
+        ],
+    ),
+    (
+        "fr",
+        [
+            "inconscient inconsciente connaissance évanoui évanouie évanouissement",
+            "étouffe étouffé étouffée étouffement",
+            "saigne saignait saignement hémorragie",
+            "empoisonné empoisonnée empoisonnement intoxication intoxiqué surdose",
+            "convulsions",
+            "électrocuté électrocutée électrisé électrisée",
+            "feu incendie flammes brûle",
+            "avc",
+            "noie noyé noyée noyer poignardé poignardée accouche fusillade explosion avalanche accident",
+        ],
+    ),
+    (
+        "es",
+        [
+            "inconsciente conocimiento desmayó desmayado desmayada desmayo",
+            "atragantó atraganta atragantado atragantada atragantamiento",
+            "sangra sangrando sangrado hemorragia",
+            "envenenado envenenada envenenamiento intoxicado intoxicada intoxicación sobredosis",
+            "convulsión convulsiones",
+            "electrocutado electrocutada electrocutó",
+            "fuego incendio llamas arde ardiendo",
+            "ictus",
+            "ahoga ahogando ahogó ahogado ahogada apuñalado apuñalada apuñalaron tiroteo explosión avalancha accidente",
+        ],
+    ),
+    (
+        "it",
+        [
+            "incosciente conoscenza svenuto svenuta svenimento sensi",
+            "soffoca soffocando soffocato soffocamento",
+            "sanguina sanguinando sanguinamento emorragia",
+            "avvelenato avvelenata avvelenamento intossicato intossicata intossicazione overdose",
+            "convulsioni",
+            "folgorato folgorata folgorazione",
+            "fuoco incendio fiamme brucia",
+            "ictus",
+            "annega annegando annegato annegata accoltellato accoltellata partorendo sparatoria esplosione valanga incidente",
+        ],
+    ),
+    (
+        "pl",
+        [
+            "nieprzytomny nieprzytomna przytomność przytomności zemdlał zemdlała omdlenie",
+            "zakrztusił zakrztusiła krztusi dusi dusił dusiła dławi zadławił zadławiła udławił udławiła",
+            "krwawi krwawił krwawiła krwawienie krwotok",
+            "zatruł zatruła zatrucie przedawkował przedawkowała przedawkowanie",
+            "drgawki drgawek",
+            "poraził porażenie",
+            "pożar ogień pali płonie",
+            "udar",
+            "tonie tonął utonął utonęła topi rodzi strzelanina strzelają wybuch lawina wypadek",
+        ],
+    ),
+    (
+        "ka",
+        [
+            "უგონოდ გონება",
+            "გადასცდა იხრჩობა",
+            "სისხლდენა",
+            "მოიწამლა მოწამვლა",
+            "კრუნჩხვა გულყრა",
+            "",
+            "ხანძარი ცეცხლი იწვის",
+            "ინსულტი",
+            "იხრჩობა დაიხრჩო მშობიარობს ისვრიან აფეთქება ზვავი ავარია",
+        ],
+    ),
 ];
+/// The place of the states without a guide of their own. Only the emergency call is correct for them.
+const NO_GUIDE: usize = 8;
+/// Together with a negation, these words tell that a person does not react. They belong to the first state.
+const REACTION: &str = "wake waking wakes respond responding responds react reacting reacts move moving moves answer answering answers heartbeat просыпается проснется просыпаться разбудить очнулся очнется реагирует реагировать отвечает шевелится шевелиться двигается себя прокидається прокинутися розбудити реагує відповідає ворушиться рухається aufwacht aufwachen wacht wecken reagiert reagieren ansprechbar bewegt antwortet réveille réveiller réagit réagir bouge bouger répond despierta despertar reacciona responde mueve sveglia svegliarsi svegliare reagisce risponde muove budzi obudzić dobudzić reaguje odpowiada rusza იღვიძებს რეაგირებს პასუხობს მოძრაობს ინძრევა";
+/// A thing or a service can also give no answer.
+const SERVICE: &str = "phone app website site internet wifi bank email letter message bus train lift computer телефон сайт интернет банк письмо сообщение автобус поезд лифт компьютер приложение інтернет лист повідомлення поїзд ліфт handy bus zug aufzug nachricht téléphone courriel ascenseur teléfono correo ascensor tren telefono ascensore treno poczta winda pociąg ტელეფონი ინტერნეტი ლიფტი";
+/// Two words that are near in the sentence tell of an accident, but one of them does not: hard to breathe, a birth, a bite of a snake, a fall from a height, a person and a car, pills or a coin in the mouth, a flooded home, blue skin. Smoke, gas and a flood are also subjects of a preparation, so a word of `PREPARATION` wins over them. The number is the state.
+const SIGNS: [(&str, &str, usize, bool); 16] = [
+    (
+        "hard trouble difficulty struggling barely трудно тяжело еле важко ледь schwer kaum mal difficilement peine dificultad cuesta fatica difficoltà trudno trudności ledwo უჭირს ძლივს",
+        BREATH,
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "giving gave went going",
+        "birth labour labor",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "snake viper adder змея змеи гадюка змія гадюка schlange kreuzotter serpent vipère serpiente culebra víbora serpente vipera wąż żmija გველი გველმა",
+        "bit bite bitten укусила укусил укусила вкусила gebissen biss mordu mordue morsure mordió mordido mordedura morso morsicato ukąsił ukąsiła ugryzł ugryzła უკბინა ნაკბენი",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "fell fallen falls выпал выпала упал упала випав випала впав впала gefallen gestürzt tombé tombée cayó caído caduto caduta wypadł wypadła spadł spadła ჩამოვარდა გადმოვარდა",
+        "window balcony roof ladder окна окно балкона крыши лестницы вікна балкона даху fenster balkon dach leiter fenêtre toit échelle ventana balcón techo finestra balcone tetto scala okna balkonu dachu drabiny ფანჯრიდან აივნიდან სახურავიდან",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "car truck bus train машина машиной автомобиль автобус поезд автомобіль auto lkw zug voiture camion coche auto macchina treno samochód pociąg მანქანა მანქანამ",
+        "hit сбила сбил сбило збила збив angefahren überfahren renversé renversée écrasé atropelló atropellado atropellada investito investita potrącił potrąciło potrącił დაეჯახა",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "swallowed ate took taken проглотил проглотила съел съела наглотался наглоталась выпил выпила проковтнув проковтнула наковтався випив випила verschluckt geschluckt avalé avalée tragó tragado ingerito ingoiato ingoiata połknął połknęła zjadł zjadła გადაყლაპა დალია",
+        "pills tablets coin battery bleach detergent таблетки таблеток монету батарейку уксус отбеливатель таблетку пігулки пігулок tabletten münze batterie comprimés pièce pile pastillas moneda pila pastiglie moneta batteria tabletki tabletek monetę baterię აბები მონეტა ელემენტი",
+        3,
+        false,
+    ),
+    (
+        "house home flat apartment basement дом квартиру подвал дім квартиру підвал haus keller wohnung maison cave appartement casa sótano piso cantina dom piwnica piwnicę mieszkanie სახლი სარდაფი",
+        "flooding flooded floods затопило затапливает заливает затоплює überflutet inondé inondée inonde inunda inundada inundó allagata allagato allaga zalewa zalało დაიტბორა",
+        NO_GUIDE,
+        true,
+    ),
+    (
+        "turning turned went skin lips face кожа губы лицо шкіра губи haut lippen peau lèvres piel labios pelle labbra skóra usta",
+        "blue посинел посинела посинели посинів посиніла blau bleu bleue bleues azul azules morado blu sinieje sine siny",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "cannot cant не not nicht pas no non nie ვერ",
+        "swallow drooping",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "smoke smoking smokes дым дымит дымится дыму дима димить rauch raucht qualmt fumée fume humo humea fumo dym dymi კვამლი",
+        "house home flat apartment basement stairs stairwell corridor battery charger oven socket дом доме квартире подъезде лестнице коридоре подвале батарея аккумулятор зарядка розетка будинку квартирі під'їзді коридорі батарея акумулятор haus wohnung treppenhaus keller akku steckdose maison appartement escalier cave batterie prise casa piso escalera sótano batería enchufe appartamento scale cantina batteria presa domu mieszkaniu klatce piwnicy bateria gniazdko სახლში ბინაში სადარბაზოში ბატარეა",
+        6,
+        true,
+    ),
+    (
+        "gas газ газом газу gaz გაზი გაზის",
+        "smell smells leak leaking hissing kitchen house flat apartment basement пахнет запах утечка шипит кухне квартире доме подвале подъезде пахне витік кухні квартирі будинку підвалі riecht geruch leck küche wohnung haus keller sent odeur fuite cuisine appartement maison cave huele olor fuga cocina piso casa sótano odore perdita cucina appartamento cantina czuć ulatnia wyciek kuchni mieszkaniu domu piwnicy სუნი გაჟონვა სამზარეულოში ბინაში სახლში",
+        NO_GUIDE,
+        true,
+    ),
+    (
+        "water flood вода воды wasser eau agua acqua woda წყალი",
+        "rising rises rose поднимается прибывает піднімається прибуває steigt monte sube sale podnosi przybiera მატულობს",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "under под під unter sous bajo sotto pod ქვეშ",
+        "ice rubble avalanche лед льдом лёд льдом завалом завалами лавиной кригу кригою eis trümmern glace décombres hielo escombros ghiaccio macerie lodem gruzami ყინულის ნანგრევებში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "dragged swept pulled carried уносит унесло относит виносить abgetrieben emporté arrastra trascina porwał მიაქვს",
+        "sea shore current берега море течение течением берег meer strömung mer courant mar corriente mare corrente morze prąd ზღვა ზღვაში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "car машина машине машину автомобиль авто машині auto voiture coche macchina samochód მანქანა",
+        "water вода воде воду воді wasser eau agua acqua wodzie წყალში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "wire line cable провод кабель провід kabel stromleitung câble ligne cable línea cavo linea przewód linia კაბელი ხაზი",
+        "fell fallen down lying упал упала оборвался впав впала обірвався gefallen gerissen tombé tombée caído cayó caduto caduta spadł spadła zerwał ჩამოვარდა",
+        NO_GUIDE,
+        true,
+    ),
+];
+/// Words that tell of a time before or after the danger. They win only over a weak sign: a word of a name or a near phrase.
+const PREPARATION: &str = "charge pay open allowed dose doza доза дозу зарядить оплатить открыт открыто страховку wash сколько prepare preparing store storing buy test check choose install week tomorrow prevent plan подготовиться подготовить хранить купить проверить проверять выбрать установить неделе завтра заранее предотвратить план підготуватися підготувати зберігати купити перевірити вибрати потрібно тижні завтра заздалегідь vorbereiten lagern kaufen prüfen wählen woche morgen vorbeugen préparer stocker acheter vérifier choisir semaine demain prévenir preparar prepararse guardar comprar comprobar elegir semana mañana prevenir preparare prepararsi conservare comprare controllare scegliere settimana domani prevenire przygotować przechowywać kupić sprawdzić wybrać tydzień jutro zapobiec მოვემზადო მომზადება შევინახო ვიყიდო შევამოწმო ხვალ კვირაში";
+/// A guide with this word in its title is not only for a child.
+const ADULT: &str = "adult adults взрослый взрослому взрослого дорослий дорослому erwachsene erwachsener erwachsenen adulte adulto adulti dorosły dorosłego dorosłemu ზრდასრული ზრდასრულის";
+/// A person or a place, for the example phrases. Only English and Russian have them.
+const HERE: &str = "we us everybody toddler shes hes мы нам my our his her she he someone somebody man woman boy girl baby child kid son daughter wife husband mother father mum mom dad brother sister friend neighbour neighbor grandfather grandmother grandpa grandma colleague people person house home flat apartment kitchen room car street stairs corridor garage basement building мой моя мою моего моей наш наша нас меня мне у он она его ее муж жена мама папа мать отец брат брата сестра сын сына дочь дочка ребенок ребенка малыш бабушка дедушка друг подруга сосед соседка соседи человек человека мужчина женщина коллега люди дом доме квартира квартире кухня кухне комната комнате подъезд подъезде машина машине улице гараж гараже подвал подвале здание";
 /// More forms of `BREATH`, only for a complete sentence: "stopped breathing", "cannot breathe".
 const BREATHED: &str = "breathed дышать дышал дышала дихати дихав дихала atmen atmete geatmet respirer respirait respirar respiraba respirare respirava oddychać oddychał oddychała სუნთქავდა";
-const STOPPED: &str = "stops cannot cant перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
+const STOPPED: &str = "stops cannot cant wont doesnt dont didnt hasnt wasnt перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
 /// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
 const EVERYDAY: [&str; 9] = [
     "after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
@@ -219,14 +448,32 @@ struct Meanings {
 
 /// The words of `subjects`.
 struct Vocabulary {
-    states: Vec<Vec<Word>>,
+    states: Vec<(&'static str, Vec<Vec<Word>>)>,
+    reaction: Vec<Word>,
+    service: Vec<Word>,
+    signs: Vec<(Vec<Word>, Vec<Word>, usize, bool)>,
+    preparation: Vec<Word>,
+    here: Vec<Word>,
+    adult: Vec<Word>,
     everyday: Vec<Vec<Word>>,
     breath: Vec<Word>,
     stopped: Vec<Word>,
 }
 
 static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
-    states: STATES.iter().map(|group| words(group)).collect(),
+    states: STATES
+        .iter()
+        .map(|(language, groups)| (*language, groups.iter().map(|group| words(group)).collect()))
+        .collect(),
+    reaction: words(REACTION),
+    service: words(SERVICE),
+    signs: SIGNS
+        .iter()
+        .map(|(a, b, state, is_weak)| (words(a), words(b), *state, *is_weak))
+        .collect(),
+    preparation: words(PREPARATION),
+    here: words(HERE),
+    adult: words(ADULT),
     everyday: EVERYDAY.iter().map(|group| words(group)).collect(),
     breath: words(&format!("{BREATH} {BREATHED}")),
     stopped: words(&format!("{NOT} {STOPPED}")),
@@ -236,7 +483,25 @@ static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
 fn is_in(group: &[Word], word: &Word) -> bool {
     let is_same = |known: &Word| {
         let is_long = word.0.len() > 4 && known.0.len() > 4;
-        known == word || is_long && quality(&word.0, &known.0, false, false) > TYPO
+        let common = word
+            .0
+            .iter()
+            .zip(&known.0)
+            .take_while(|(a, b)| a == b)
+            .count();
+        // "Insulin" is not a form of "insult", a stroke in Russian: one of the words must lose no more than a vowel.
+        let rest = if word.0.len() < known.0.len() {
+            &word.0[common..]
+        } else {
+            &known.0[common..]
+        };
+        let is_vowel = |rest: &[char]| rest.len() == 1 && "aeiou".contains(rest[0]);
+        // "Storm" is not a form of "store".
+        let is_form = rest.is_empty()
+            || is_vowel(rest)
+                && (word.0.len() != known.0.len()
+                    || is_vowel(&word.0[common..]) && is_vowel(&known.0[common..]));
+        known == word || is_long && is_form && quality(&word.0, &known.0, false, false) > TYPO
     };
     group.iter().any(is_same)
 }
@@ -248,8 +513,40 @@ impl Vocabulary {
         is_in(&self.breath, &words[index]) && near.iter().any(|word| is_in(&self.stopped, word))
     }
 
-    fn state(&self, word: &Word) -> Option<usize> {
-        self.states.iter().position(|group| is_in(group, word))
+    /// The state of a word in this language or in English.
+    fn state(&self, word: &Word, language: &str) -> Option<usize> {
+        let mut groups = self
+            .states
+            .iter()
+            .filter(|item| item.0 == language || item.0 == "en");
+        groups.find_map(|(_, groups)| groups.iter().position(|group| is_in(group, word)))
+    }
+
+    /// The states of a complete text. A state without a guide of its own is `NO_GUIDE`.
+    fn states(&self, words: &[Word], language: &str) -> Vec<usize> {
+        let near = |index: usize, group: &[Word]| {
+            let near = &words[index.saturating_sub(4)..words.len().min(index + 5)];
+            near.iter().any(|word| is_in(group, word))
+        };
+        let mut found: Vec<usize> = words
+            .iter()
+            .filter_map(|word| self.state(word, language))
+            .collect();
+        let is_plan = words.iter().any(|word| is_in(&self.preparation, word));
+        let is_service = words.iter().any(|word| is_in(&self.service, word));
+        for (index, word) in words.iter().enumerate() {
+            if !is_service && is_in(&self.reaction, word) && near(index, &self.stopped) {
+                found.push(0);
+            }
+            if self.has_no_breath(words, index) {
+                found.push(NO_GUIDE);
+            }
+            let is_sign = |(a, b, _, is_weak): &&(Vec<Word>, Vec<Word>, usize, bool)| {
+                !(*is_weak && is_plan) && is_in(a, word) && near(index, b)
+            };
+            found.extend(self.signs.iter().filter(is_sign).map(|sign| sign.2));
+        }
+        found
     }
 
     fn everyday(&self, word: &Word) -> Option<usize> {
@@ -414,6 +711,8 @@ struct Card {
     terms: Part,
     /// The groups of `STATES` in the names.
     states: Vec<usize>,
+    /// The guide is only for a baby, or only for a child or a baby.
+    person: Option<char>,
     text: Vec<Vec<char>>,
     urgent: bool,
     general: bool,
@@ -425,6 +724,8 @@ struct Match {
     subject: f32,
     is_title: bool,
     is_name: bool,
+    /// The match is in the names, not only in the title.
+    is_own_name: bool,
     score: f32,
 }
 
@@ -438,6 +739,7 @@ impl Card {
             let is_same = has(&self.title) || has(&self.names) || has(&self.terms);
             found.is_title |= has(&self.title);
             found.is_name |= has(&self.title) || has(&self.names);
+            found.is_own_name |= has(&self.names);
             found.subject = if is_same { 1. } else { found.subject.min(1.) };
             found.score = if is_same { 1. } else { found.score.min(1.) };
         }
@@ -467,6 +769,7 @@ impl Card {
             is_title: title > 0.,
             // "Cheese" is near to "chest", so a spelling error alone is not a name.
             is_name: in_title.max(in_names) > TYPO,
+            is_own_name: in_names > TYPO,
             score,
         }
     }
@@ -497,12 +800,33 @@ impl SearchIndex {
                 text.sort_unstable();
                 text.dedup();
                 let names = words(&entry.names);
+                let title = Part::new(&entry.title);
+                let count =
+                    |meaning: char| title.meanings.iter().filter(|m| **m == meaning).count();
+                // Each word for a baby is also a word for a child.
+                let person = match (count(IS_BABY), count(IS_CHILD)) {
+                    _ if words(&entry.title)
+                        .iter()
+                        .any(|word| is_in(&VOCABULARY.adult, word)) =>
+                    {
+                        None
+                    }
+                    (0, 0) => None,
+                    (baby, child) => Some(if child > baby { IS_CHILD } else { IS_BABY }),
+                };
                 Card {
                     states: names
                         .iter()
-                        .filter_map(|word| VOCABULARY.state(word))
+                        .flat_map(|word| {
+                            VOCABULARY.states.iter().filter_map(move |(_, groups)| {
+                                groups[..NO_GUIDE]
+                                    .iter()
+                                    .position(|group| is_in(group, word))
+                            })
+                        })
                         .collect(),
-                    title: Part::new(&entry.title),
+                    title,
+                    person,
                     names: Part::new(&entry.names),
                     terms: Part::new(&entry.terms),
                     text,
@@ -517,7 +841,7 @@ impl SearchIndex {
     }
 
     /// The subjects of a complete sentence. `search` is for a person who still writes: it also finds the start of a word and each word in the text of a card.
-    pub fn subjects(&self, text: &str) -> Vec<TextSubject> {
+    pub fn subjects(&self, text: &str, language: &str) -> Vec<TextSubject> {
         let text: String = text.chars().take(QUERY_LIMIT).collect();
         let all = words(&text);
         let terms: Vec<(&Word, Vec<char>)> = all
@@ -540,10 +864,21 @@ impl SearchIndex {
         let matches: Vec<Vec<(bool, bool)>> = terms
             .iter()
             .map(|(word, meanings)| {
+                // One word of a title does not make a quiet question urgent.
+                let is_name = |card: &Card, m: &Match| {
+                    if card.urgent {
+                        m.is_own_name
+                    } else {
+                        m.is_name
+                    }
+                };
                 let find = |card: &&Card| {
                     if meanings.is_empty() {
                         let found = card.find(Some(&word.0), None, false);
-                        return (found.subject > 0., found.is_name);
+                        return (
+                            found.subject > if card.urgent { TYPO } else { 0. },
+                            is_name(card, &found),
+                        );
                     }
                     let found: Vec<Match> = meanings
                         .iter()
@@ -553,7 +888,8 @@ impl SearchIndex {
                         .filter(|found| found.subject > 0.)
                         .collect();
                     // A person without breath is always the subject.
-                    let is_name = found.iter().any(|m| m.is_name) || meanings.contains(&NO_BREATH);
+                    let is_name =
+                        found.iter().any(|m| is_name(card, m)) || meanings.contains(&NO_BREATH);
                     (!found.is_empty(), !found.is_empty() && is_name)
                 };
                 cards.iter().map(find).collect()
@@ -573,15 +909,13 @@ impl SearchIndex {
                     .count()
             })
             .collect();
-        let states: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.state(t.0)).collect();
+        let states = VOCABULARY.states(&all, language);
+        let is_plan = all.iter().any(|word| is_in(&VOCABULARY.preparation, word));
         let everyday: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.everyday(t.0)).collect();
         let mut found = Vec::new();
         for (index, card) in cards.iter().enumerate() {
             let used: Vec<usize> = (0..terms.len()).filter(|&t| matches[t][index].0).collect();
-            let has_state = states
-                .iter()
-                .flatten()
-                .any(|state| card.states.contains(state));
+            let has_state = states.iter().any(|state| card.states.contains(state));
             if used.is_empty() && !has_state {
                 continue;
             }
@@ -597,15 +931,38 @@ impl SearchIndex {
             named.sort_unstable();
             named.dedup();
             let is_strong = |&t: &usize| {
-                matches[t][index].1 && others[t] < 2 || others[t] == 0 && terms.len() == 2
+                matches[t][index].1 && others[t] < if card.urgent { 1 } else { 2 }
+                    || !card.urgent && others[t] == 0 && terms.len() == 2
             };
+            let is_named = |&t: &usize| !card.urgent || matches[t][index].1;
+            let is_breathless = used.iter().any(|&t| terms[t].1.contains(&NO_BREATH));
             found.push(TextSubject {
                 id: card.id.clone(),
                 is_certain: has_state
-                    || named.len() > 1
-                    || !strong.is_empty() && (used.len() > 1 || used.len() == terms.len())
-                    || strong.iter().any(is_strong),
+                    || is_breathless
+                    || !(card.urgent && is_plan)
+                        && (named.len() > 1
+                            || strong.iter().any(is_named)
+                                && (used.len() > 1 || used.len() == terms.len())
+                            || strong.iter().any(is_strong)),
             });
+        }
+        // The steps for a baby are wrong for an adult. If the text names no baby or child, their guide is not certain beside another one.
+        let is_named = |meaning: char| terms.iter().any(|term| term.1.contains(&meaning));
+        let is_other = |id: &str| {
+            cards.iter().any(|card| {
+                card.id == id && card.urgent && card.person.is_some_and(|person| !is_named(person))
+            })
+        };
+        let is_urgent = |id: &str| cards.iter().any(|card| card.id == id && card.urgent);
+        if found
+            .iter()
+            .any(|item| item.is_certain && is_urgent(&item.id) && !is_other(&item.id))
+        {
+            found
+                .iter_mut()
+                .filter(|item| is_other(&item.id))
+                .for_each(|item| item.is_certain = false);
         }
         found
     }
@@ -698,6 +1055,25 @@ impl SearchIndex {
             .map(|hit| self.cards[hit.2].id.clone())
             .collect()
     }
+}
+
+/// A state or a sign of danger to life in a complete text, also if no guide is about it.
+#[uniffi::export]
+pub fn tells_danger(text: &str, language: &str) -> bool {
+    let text: String = text.chars().take(QUERY_LIMIT).collect();
+    !VOCABULARY.states(&words(&text), language).is_empty()
+}
+
+/// The text is about a person or a place, and not about a preparation.
+pub(crate) fn is_here(text: &str) -> bool {
+    !is_plan(text) && words(text).iter().any(|word| is_in(&VOCABULARY.here, word))
+}
+
+/// The text has a word of a preparation.
+pub(crate) fn is_plan(text: &str) -> bool {
+    words(text)
+        .iter()
+        .any(|word| is_in(&VOCABULARY.preparation, word))
 }
 
 #[cfg(test)]
@@ -812,7 +1188,7 @@ mod tests {
             },
             entry("breath", "Resuscitation", "not breathing", true),
         ]);
-        let is_certain = |text: &str| index.subjects(text).iter().any(|s| s.is_certain);
+        let is_certain = |text: &str| index.subjects(text, "en").iter().any(|s| s.is_certain);
         for text in [
             "Where can I buy a pan for the kitchen?",
             "Where can I get water?",
@@ -846,7 +1222,7 @@ mod tests {
         ]);
         let ids = |text: &str| -> Vec<(String, bool)> {
             index
-                .subjects(text)
+                .subjects(text, "en")
                 .into_iter()
                 .map(|s| (s.id, s.is_certain))
                 .collect()
@@ -873,7 +1249,7 @@ mod tests {
         ]);
         let is_certain = |text: &str| {
             index
-                .subjects(text)
+                .subjects(text, "en")
                 .iter()
                 .any(|s| s.id != "snow" && s.id != "fuel" && s.is_certain)
         };
@@ -1031,6 +1407,53 @@ mod tests {
             let mut card = entry("a", &text, &text, true);
             card.text = text.clone();
             SearchIndex::new(vec![card]).search(&query);
+        }
+    }
+
+    /// The rules for the text, without a guide.
+    #[test]
+    fn a_sign_of_danger_needs_no_guide() {
+        for text in [
+            "He won't wake up",
+            "Дедушка не просыпается",
+            "Mein Vater wacht nicht auf",
+            "Ma fille ne bouge pas",
+            "The boy fell from a window",
+            "Мальчик выпал из окна",
+            "Змея укусила брата",
+            "We were prepared, but he is not breathing",
+            "Has the house caught fire?",
+        ] {
+            let language = if text.is_ascii() { "de" } else { "ru" };
+            let language = if text.contains("fille") {
+                "fr"
+            } else {
+                language
+            };
+            assert!(tells_danger(text, language), "{text}");
+        }
+        for text in [
+            "My phone does not respond",
+            "Which brand is good?",
+            "How often should I test the smoke alarm in my house?",
+            "Где хранить инсулин?",
+            "I fell in love near the window seat of a cafe in the old town",
+            "",
+        ] {
+            let language = if text.is_ascii() { "en" } else { "ru" };
+            assert!(!tells_danger(text, language), "{text}");
+        }
+        // The same word is a fire in German.
+        assert!(tells_danger("Brand in der Küche", "de"));
+    }
+
+    /// `states` finds the same state in each language by its place in the list.
+    #[test]
+    fn each_language_has_each_frequent_state() {
+        for (language, groups) in STATES {
+            for state in [0, 1, 2, 3, 4, 6, 7, NO_GUIDE] {
+                assert!(!groups[state].is_empty(), "{language} {state}");
+            }
         }
     }
 }

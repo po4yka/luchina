@@ -103,13 +103,21 @@ struct KnowledgeView: View {
     private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            // The best result of a changed query is at the start, and the list keeps its position without this.
+            list.onChange(of: words) { proxy.scrollTo(Self.start, anchor: .top) }
+        }
+    }
+
+    private static let start = "knowledge.start"
+
+    @ViewBuilder private var list: some View {
         // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
-            EmergencyCall()
-            // Urgent shows only what helps at once.
-            if let session, !session.urgent, AnswerRelease.isAvailable(app.language) {
+            EmergencyCall().id(Self.start)
+            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")

@@ -51,6 +51,10 @@ final class Translator {
 
     private(set) var pair = Pair.checking
     private(set) var output = Output.none
+    /// A download in progress. It belongs to `languages`.
+    private(set) var download: TranslationSession.Configuration?
+    private(set) var downloadFailed = false
+    @ObservationIgnored private var languages: [String] = []
     private let system: System
     @ObservationIgnored private var number = 0
     @ObservationIgnored private var checks = 0
@@ -65,7 +69,10 @@ final class Translator {
     }
 
     func check(_ source: String, _ target: String) async {
+        // A cancelled download can end after the user selected another pair.
+        guard !Task.isCancelled else { return }
         clear()
+        if languages != [source, target] { (languages, download, downloadFailed) = ([source, target], nil, false) }
         checks += 1
         let check = checks
         pair = .checking
@@ -79,6 +86,23 @@ final class Translator {
         output = .none
     }
 
+    func startDownload() {
+        guard languages.count == 2 else { return }
+        (download, downloadFailed) = (.init(source: .init(identifier: languages[0]), target: .init(identifier: languages[1])), false)
+    }
+
+    /// `prepare` can end after the user selected other languages, or never.
+    func finishDownload(_ prepare: () async throws -> Void) async {
+        let pair = languages
+        let error: (any Error)?
+        do { try await prepare(); error = nil } catch let found { error = found }
+        guard !Task.isCancelled, pair.count == 2, pair == languages else { return }
+        downloadFailed = error.map { !($0 is CancellationError) } ?? false
+        // A changed configuration can stop this task, so the check is first.
+        await check(pair[0], pair[1])
+        if pair == languages { download = nil }
+    }
+
     func translate(_ text: String, from source: String, to target: String, app: AppLocale) async {
         let text = String(text.trimmed.prefix(Self.limit))
         clear()
@@ -88,7 +112,7 @@ final class Translator {
         // The words for urgent subjects exist only in the languages of the interface.
         let languages = [AppLanguage(rawValue: source), app.language].compactMap(\.self)
         let isUrgent = await Task.detached(priority: .userInitiated) {
-            languages.contains { SubjectCheck(AppLocale(language: $0, region: app.region)).isUrgent(text) }
+            languages.contains { SubjectCheck(AppLocale(language: $0, region: app.region)).namesDanger(text) }
         }.value
         guard number == self.number else { return }
         guard !isUrgent else { output = .urgent; return }
@@ -105,8 +129,6 @@ struct TranslationView: View {
     @State private var translator = Translator()
     @State private var languages: [String] = []
     @State private var text = ""
-    @State private var download: TranslationSession.Configuration?
-    @State private var failed = false
     @State private var work: Task<Void, Never>?
     @FocusState private var isEditing: Bool
 
@@ -151,21 +173,15 @@ struct TranslationView: View {
             let system = await Translator.systemLanguages()
             languages = Set(system + Phrasebook.bundled.available + AppLanguage.allCases.map(\.rawValue)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
         }
-        .task(id: source + " " + target) { failed = false; await translator.check(source, target) }
+        .task(id: source + " " + target) { await translator.check(source, target) }
         .onChange(of: text) { translator.clear() }
         .onDisappear {
             work?.cancel()
             if translator.output == .working { translator.clear() }
         }
         // iOS shows its own question before the download.
-        .translationTask(download) { session in
-            do {
-                try await session.prepareTranslation()
-                failed = false
-            } catch { failed = !(error is CancellationError) }
-            // A changed configuration can stop this task, so the check is first.
-            await translator.check(source, target)
-            download = nil
+        .translationTask(translator.download) { session in
+            await translator.finishDownload { try await session.prepareTranslation() }
         }
     }
 
@@ -206,11 +222,11 @@ struct TranslationView: View {
             Text(app.text("These languages are not on this iPhone. Download them while you have internet. Then the translation works offline.", table: "Translation"))
                 .accessibilityIdentifier("translation.missing")
             Button(app.text("Download the languages", table: "Translation"), systemImage: "arrow.down.circle") {
-                download = .init(source: .init(identifier: source), target: .init(identifier: target))
+                translator.startDownload()
             }
-            .disabled(download != nil)
+            .disabled(translator.download != nil)
             .accessibilityIdentifier("translation.download")
-            if failed { Text(app.text("The download did not finish. Check the connection and try again.", table: "Translation")).foregroundStyle(.secondary) }
+            if translator.downloadFailed { Text(app.text("The download did not finish. Check the connection and try again.", table: "Translation")).foregroundStyle(.secondary) }
         }
     }
 

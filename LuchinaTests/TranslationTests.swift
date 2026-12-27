@@ -59,6 +59,73 @@ private let app = AppLocale(language: .english, region: "US")
         #expect(calls.texts.last?.count == Translator.limit)
     }
 
+    /// iOS can answer after the user changed the text or the languages.
+    @Test func aLateResultIsNotShown() async {
+        let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
+        let translator = Translator(system: .init(status: { _, _ in .ready }, translate: { _, _, _ in
+            start.finish()
+            for await _ in gate {}
+            return "late"
+        }))
+        await translator.check("en", "de")
+        let work = Task { await translator.translate("Where is the station?", from: "en", to: "de", app: app) }
+        for await _ in started {}
+        #expect(translator.output == .working)
+        await translator.check("en", "fr")
+        open.finish()
+        await work.value
+        #expect(translator.output == .none)
+    }
+
+    /// The user can select other languages while a download does not end. The new pair needs its own button.
+    @Test func aDownloadThatDoesNotEndStopsNothing() async {
+        let (gate, open) = AsyncStream.makeStream(of: Void.self), (started, start) = AsyncStream.makeStream(of: Void.self)
+        let translator = translator(.needsDownload)
+        await translator.check("en", "de")
+        translator.startDownload()
+        #expect(translator.download != nil)
+        let work = Task {
+            await translator.finishDownload {
+                start.finish()
+                for await _ in gate {}
+                throw URLError(.timedOut)
+            }
+        }
+        for await _ in started {}
+        await translator.check("en", "fr")
+        #expect(translator.pair == .needsDownload && translator.download == nil)
+        translator.startDownload()
+        open.finish()
+        await work.value
+        // The late error belongs to German.
+        #expect(translator.download?.target?.languageCode?.identifier == "fr" && !translator.downloadFailed)
+    }
+
+    @Test func aDownloadEndsWithACheck() async {
+        let translator = translator(.needsDownload)
+        await translator.check("en", "de")
+        translator.startDownload()
+        await translator.finishDownload { throw URLError(.notConnectedToInternet) }
+        #expect(translator.downloadFailed && translator.download == nil)
+        translator.startDownload()
+        #expect(!translator.downloadFailed)
+        await translator.finishDownload { throw CancellationError() }
+        #expect(!translator.downloadFailed && translator.download == nil && translator.pair == .needsDownload)
+    }
+
+    /// A cancelled download can end after the user selected another pair.
+    @Test func aCancelledCheckChangesNothing() async {
+        let translator = Translator(system: .init(status: { _, target in target == "de" ? .ready : .needsDownload }))
+        await translator.check("en", "de")
+        let late = Task {
+            while !Task.isCancelled { await Task.yield() }
+            await translator.check("en", "fr")
+        }
+        late.cancel()
+        await late.value
+        #expect(translator.pair == .ready)
+    }
+
     /// iOS 27.3 has no Georgian. If this changes, `docs/TRANSLATION.md` must change too.
     @Test func iOSHasNoGeorgian() async throws {
         let translator = Translator()

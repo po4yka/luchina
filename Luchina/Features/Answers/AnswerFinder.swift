@@ -10,6 +10,8 @@ struct AnswerPassage: Identifiable, Equatable {
     let text: String
     /// The date of the source as `YYYY-MM-DD`.
     let date: String?
+    /// The language of the text, if the source has only one.
+    var language: String? = nil
     /// A model can use this text. Reviewed instructions and medical books are only for reading.
     let isForModel: Bool
     var isEnough = false
@@ -18,6 +20,13 @@ struct AnswerPassage: Identifiable, Equatable {
     var isGuide: Bool { if case .step = target { true } else { false } }
 
     var input: Passage { Passage(context: title + " " + section, terms: terms, text: text) }
+
+    /// VoiceOver reads the text with a voice for its language.
+    var spoken: AttributedString {
+        var value = AttributedString(text)
+        value.languageIdentifier = language
+        return value
+    }
 
     /// A source without a new edition for two years.
     func isOld(at now: Date = .now) -> Bool {
@@ -64,6 +73,8 @@ final class AnswerFinder {
     /// The nearest phrase must be so similar that its guide can be an answer. Lower values gave more false answers in the test sets.
     private nonisolated static let similar: Float = 0.45
     private nonisolated static let pageLimit = 6
+    /// Each open book needs memory.
+    private nonisolated static let bookLimit = 3
     /// For one book. It limits the work for a hostile page, because nothing can stop the ranking.
     private nonisolated static let passageLimit = 2000
 
@@ -83,11 +94,13 @@ final class AnswerFinder {
         guard !question.isEmpty else { return }
         let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, String?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
-            let near = search.near(question), danger = near.filter(\.isDanger).prefix(2).map(\.guide)
-            let isUrgent = subjects.isUrgent(question)
-            let result = Result(question: question, urgent: isUrgent ? near.first { $0.guide.urgency == .immediate }?.guide : nil, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
+            let near = search.near(question), certain = subjects.certain(question), isUrgent = subjects.isUrgent(question)
+            let urgent = isUrgent ? search.urgent(question, certain: certain) : nil
+            // For an urgent question, a guide about another subject is wrong.
+            let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
+                .prefix(2).map(\.guide)
+            let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
                                 guides: Array(near.filter { $0.score >= Self.nearGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
-            let certain = subjects.certain(question)
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
             return (result, Self.steps(Guide.catalog(app, library: library), app), certain, best)
         }.value
@@ -98,17 +111,19 @@ final class AnswerFinder {
         // Each book has its own time limit. A damaged index can keep the library busy forever, and nothing can stop it.
         let books = packages.filter { $0.manifest.type == .book }.sorted { $0.id < $1.id }
         var fromBooks: [AnswerPassage] = []
-        let answers = books.map { book in (book, Self.limited(timeout) { await Self.passages(question, in: book, app) }) }
-        await withTaskCancellationHandler {
-            for (book, answer) in answers {
-                switch await answer.value {
-                case let .some(.some(passages)): fromBooks += passages
-                case .some(.none): next.damaged.append(book)
-                case .none: next.slow.append(book)
+        for start in stride(from: 0, to: books.count, by: Self.bookLimit) {
+            let answers = books[start...].prefix(Self.bookLimit).map { book in (book, Self.limited(timeout) { await Self.passages(question, in: book, app) }) }
+            await withTaskCancellationHandler {
+                for (book, answer) in answers {
+                    switch await answer.value {
+                    case let .some(.some(passages)): fromBooks += passages
+                    case .some(.none): next.damaged.append(book)
+                    case .none: next.slow.append(book)
+                    }
                 }
-            }
-        } onCancel: { answers.forEach { $0.1.cancel() } }
-        guard number == self.number else { return }
+            } onCancel: { answers.forEach { $0.1.cancel() } }
+            guard number == self.number else { return }
+        }
         let all = found.1 + fromBooks
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
@@ -146,7 +161,7 @@ final class AnswerFinder {
             let terms = guide.keywords + " " + SearchTerms.join(guide.id, languages, \.names) + " " + SearchTerms.join(guide.id, languages, \.terms)
             return guide.steps.enumerated().map { index, step in
                 AnswerPassage(target: .step(guide, index), title: guide.title, section: "", terms: terms, text: step.text,
-                              date: guide.updated ?? guide.sources.first?.checked, isForModel: !guide.medical && guide.urgency != .immediate)
+                              date: guide.updated ?? guide.sources.first?.checked, language: app.guides.language.rawValue, isForModel: !guide.medical && guide.urgency != .immediate)
             }
         }
     }
@@ -166,13 +181,15 @@ final class AnswerFinder {
             if pages.count >= pageLimit { break }
         }
         var found: [AnswerPassage] = []
-        let isForModel = !BookSet.isMedical(book.id)
+        let isForModel = !BookSet.isMedical(book.id), languages = book.manifest.languages ?? []
+        // A manifest can have "rus" for "ru".
+        let language = languages.count == 1 ? Locale.canonicalLanguageIdentifier(from: languages[0]) : nil
         for hit in pages.prefix(pageLimit) {
             guard !Task.isCancelled else { return [] }
             guard let page = await reader.page(hit.path), page.type.hasPrefix("text/html") else { continue }
             found += pagePassages(html: page.data).prefix(passageLimit - found.count).map { part in
                 AnswerPassage(target: .passage(book, hit, start(part.text)), title: hit.title, section: part.section == hit.title ? "" : part.section, text: part.text,
-                              date: book.manifest.published, isForModel: isForModel)
+                              date: book.manifest.published, language: language, isForModel: isForModel)
             }
         }
         guard !Task.isCancelled else { return [] }
@@ -182,7 +199,7 @@ final class AnswerFinder {
             // The title can have the only word about health, for example the name of a medicine.
             let all = [passage.title, passage.section, passage.text].joined(separator: ". ")
             guard isAboutHealth(text: all) || addressesAModel(text: all) else { return passage }
-            return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, isForModel: false)
+            return AnswerPassage(target: passage.target, title: passage.title, section: passage.section, text: passage.text, date: passage.date, language: passage.language, isForModel: false)
         }
     }
 
@@ -198,7 +215,7 @@ final class AnswerFinder {
     /// The start of the passage, because the reader finds only a text without a break.
     private nonisolated static func start(_ text: String) -> String {
         // The core puts the text before a list in front of each item.
-        let item = text.split(separator: ": ", maxSplits: 1).last.map(String.init) ?? text
+        let item = text.range(of: ": ", options: .backwards).map { String(text[$0.upperBound...]) } ?? text
         let text = item.count < 10 ? text : item
         guard text.count > 60 else { return text }
         let part = text.prefix(60)
