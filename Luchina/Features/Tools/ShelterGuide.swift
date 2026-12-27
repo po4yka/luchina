@@ -3,7 +3,7 @@ import Foundation
 
 /// An official page that supports the card. `date` is the date of the page, not of our check. The ICRP page has no date.
 enum ShelterSource: CaseIterable {
-    case ready, cdcInside, cdcFood, fema, icrp, epa, bfs, ssk, ssm
+    case ready, cdcInside, cdcFood, fema, icrp, epa, bfs, ssk, ssm, who
 
     var name: String {
         switch self {
@@ -16,13 +16,14 @@ enum ShelterSource: CaseIterable {
         case .bfs: "BfS"
         case .ssk: "SSK"
         case .ssm: "SSM"
+        case .who: "WHO"
         }
     }
 
     var country: String {
         switch self {
         case .ready, .cdcInside, .cdcFood, .fema, .epa: "US"
-        case .icrp: "001"
+        case .icrp, .who: "001"
         case .bfs, .ssk: "DE"
         case .ssm: "SE"
         }
@@ -39,6 +40,7 @@ enum ShelterSource: CaseIterable {
         case .bfs: "2026-11-18"
         case .ssk: "2024-10-10"
         case .ssm: "2025-05-23"
+        case .who: "2025-07-08"
         }
     }
 
@@ -53,6 +55,7 @@ enum ShelterSource: CaseIterable {
         case .bfs: URL(string: "https://www.bfs.de/DE/themen/ion/notfallschutz/verhalten/aufenthalt-haus/aufenthalt-haus_node.html")
         case .ssk: URL(string: "https://ssk.de/en/publikationen/2024/2024-10-10-schutzstrategien-nuklearwaffen")
         case .ssm: URL(string: "https://www.stralsakerhetsmyndigheten.se/omraden/krisberedskap-och-civilt-forsvar/fragor-och-svar-karnvapen/")
+        case .who: URL(string: "https://www.who.int/news-room/questions-and-answers/item/use-of-potassium-iodide-for-thyroid-protection-during-nuclear-or-radiological-emergencies")
         }
     }
 }
@@ -172,9 +175,9 @@ struct ShelterGuide {
             sources: [.icrp]
         ),
         ShelterGuide(
-            english: "Listen to official broadcasts. If other communication fails, use a battery-powered or hand-crank radio. FM stations can stop, so also try AM stations. If you receive no instructions, stay inside. The step about leaving shelter gives the only exceptions. You may have to shelter for several days. Radiation decreases with time, but this app cannot show whether it is safe to go outside at your location.",
-            russian: "Слушайте официальные сообщения. Если другая связь не работает, используйте радиоприёмник на батарейках или с ручной подзарядкой. Станции FM могут не работать, поэтому попробуйте и станции AM (средние волны). Если никаких указаний нет, оставайтесь внутри. Единственные исключения перечислены в шаге о выходе из укрытия. Возможно, укрываться придётся несколько дней. Излучение со временем слабеет, но приложение не может показать, безопасно ли выходить там, где вы находитесь.",
-            sources: [.ready, .icrp, .bfs, .ssm]
+            english: "Listen to official broadcasts. If other communication fails, use a battery-powered or hand-crank radio. FM stations can stop, so also try AM stations. If you receive no instructions, stay inside. The step about leaving shelter gives the only exceptions. You may have to shelter for several days. Radiation decreases with time, but this app cannot show whether it is safe to go outside at your location. Take potassium iodide (iodine) tablets only if the authorities tell you to. Iodized salt does not replace them.",
+            russian: "Слушайте официальные сообщения. Если другая связь не работает, используйте радиоприёмник на батарейках или с ручной подзарядкой. Станции FM могут не работать, поэтому попробуйте и станции AM (средние волны). Если никаких указаний нет, оставайтесь внутри. Единственные исключения перечислены в шаге о выходе из укрытия. Возможно, укрываться придётся несколько дней. Излучение со временем слабеет, но приложение не может показать, безопасно ли выходить там, где вы находитесь. Таблетки йодида калия (йода) принимайте, только если так скажут власти. Йодированная соль их не заменяет.",
+            sources: [.ready, .icrp, .bfs, .ssm, .who]
         ),
     ]
 }
