@@ -281,6 +281,8 @@ In phase 2, we tested the [player](../Luchina/Features/Visualizations/Visualizat
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
+In Debug, compare the hand, body and case transfer with **Show joint motion** on and off. Both views use the same pose, camera and supports. Check the thumb and fingers on opposite sides of each handle during transfer. The [motion diagram](../Luchina/Features/Visualizations/HumanJoints.swift) shows how the limbs move. It does not establish a safe technique or give approval for any of the 145 proposed steps that involve people.
+
 We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. The app includes no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
 
 We inspected all ten models in Debug on the iPhone 17e simulator with iOS 27.3. We checked the overview, front, side and top views at the start, middle and end. The last three views used Reduce Motion. Use the overview or top view to check both grips. In the side view, one person hides the other. Checks of distribution builds, VoiceOver and performance on a physical iPhone remain open.
@@ -304,7 +306,7 @@ The seven entries marked **Text first** need information that a model cannot est
 
 #### Delivery order
 
-1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. These examples use no household data.
+1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places, 330 steps.** Reuse equipment (98), supplies (78), home (93) and terrain (61). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions, 180 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
 4. **People, 145 steps.** Check the body (62), hand (37) and two-person (46) scenes at each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Keep unreleased safety work outside the public gallery.

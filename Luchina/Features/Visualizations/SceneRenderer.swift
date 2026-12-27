@@ -21,7 +21,7 @@ struct SceneViewpoint: Equatable {
         case .awaitReply: (0.2, 0.21)
         case .backpack: (0.41, 0.36)
         case .hand: (-0.43, 0.21)
-        case .body: (0.44, 0.16)
+        case .body: (1.02, 0.16)
         case .pair: (0.31, 0.28)
         case .filter: (0.24, 0.19)
         }
@@ -43,33 +43,41 @@ struct SceneViewpoint: Equatable {
 struct SceneLayout {
     private(set) var bounds = BoundingBox()
     private(set) var moving = Set<Int>()
-    private var travel: [BoundingBox]
+    private(set) var movingJoints = Set<Int>()
+    private var travel: [BoundingBox] = []
 
     init(_ scene: VisualScene) {
-        let start = scene.drawing(at: 0).parts
-        travel = Array(repeating: BoundingBox(), count: start.count)
+        // Project both representations into one frame, even though they use different meshes.
+        include(scene, joints: false)
+        if scene.hasJointView { include(scene, joints: true) }
+        for box in travel { bounds.formUnion(box) }
+    }
+
+    private mutating func include(_ scene: VisualScene, joints: Bool) {
+        let start = scene.drawing(at: 0, showsJoints: joints).parts
+        var boxes = Array(repeating: BoundingBox(), count: start.count)
         // Both paths must use the same framing, including a reply that only moves in the second path.
         for reply in scene == .awaitReply ? [false, true] : [false] {
             for frame in 0 ... 16 {
-                let parts = frame == 0 && !reply ? start : scene.drawing(at: Float(frame) / 16, withReply: reply).parts
+                let parts = frame == 0 && !reply ? start :
+                    scene.drawing(at: Float(frame) / 16, withReply: reply, showsJoints: joints).parts
                 for (index, part) in parts.enumerated() {
                     let initial = start[index]
                     if initial.center != part.center || initial.size != part.size ||
                         initial.rotation.vector != part.rotation.vector || initial.visible != part.visible {
-                        moving.insert(index)
+                        if joints { movingJoints.insert(index) } else { moving.insert(index) }
                     } else if frame != 0 || reply {
                         continue
                     }
                     guard part.visible else { continue }
                     let m = simd_float3x3(part.rotation)
                     let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
-                    travel[index].formUnion(part.center - half)
-                    travel[index].formUnion(part.center + half)
+                    boxes[index].formUnion(part.center - half)
+                    boxes[index].formUnion(part.center + half)
                 }
             }
         }
-        travel.removeAll { $0.isEmpty }
-        for box in travel { bounds.formUnion(box) }
+        travel.append(contentsOf: boxes.filter { !$0.isEmpty })
     }
 
     /// Project the swept bounds of each part. Empty corners of a single large box
@@ -94,14 +102,32 @@ struct SceneLayout {
     }
 }
 
+/// Switch layers in one RealityView. Both layers share the camera, lights, meshes and contact planes.
+@MainActor private struct SceneLayer {
+    let root = Entity()
+    private(set) var nodes: [ModelEntity] = []
+    private(set) var baseSizes: [V3] = []
+
+    init(_ pose: SceneDrawing, meshes: inout SceneMeshes) throws {
+        for part in pose.parts {
+            let resource = try meshes.mesh(for: part)
+            let node = ModelEntity(mesh: resource.mesh, materials: [])
+            if part.tint == .glass { node.components.set(DynamicLightShadowComponent(castsShadow: false)) }
+            root.addChild(node)
+            nodes.append(node)
+            baseSizes.append(resource.size)
+        }
+    }
+}
+
 /// One renderer per visible example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
     private let camera = Entity()
     private let model = Entity()
     private let scene: VisualScene
     private let layout: SceneLayout
-    private var nodes: [ModelEntity] = []
-    private var baseSizes: [V3] = []
+    private let surface: SceneLayer
+    private let joints: SceneLayer?
     private var shadows: [ModelEntity] = []
     private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
     private var colors: [SceneTint?] = []
@@ -118,15 +144,18 @@ struct SceneLayout {
         layout = SceneLayout(scene)
         pose = scene.drawing(at: 0)
         var meshes = SceneMeshes()
-        for part in pose.parts {
-            let resource = try meshes.mesh(for: part)
-            let node = ModelEntity(mesh: resource.mesh, materials: [])
-            if part.tint == .glass { node.components.set(DynamicLightShadowComponent(castsShadow: false)) }
-            model.addChild(node)
-            nodes.append(node)
-            baseSizes.append(resource.size)
-            colors.append(nil)
+        surface = try SceneLayer(pose, meshes: &meshes)
+        if scene.hasJointView {
+            joints = try SceneLayer(scene.drawing(at: 0, showsJoints: true), meshes: &meshes)
+        } else {
+            joints = nil
         }
+        model.addChild(surface.root)
+        if let joints {
+            joints.root.isEnabled = false
+            model.addChild(joints.root)
+        }
+        colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
         if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
             let plane = MeshResource.generatePlane(width: 1, depth: 1)
             for _ in pose.contacts {
@@ -159,9 +188,12 @@ struct SceneLayout {
         content.add(model)
     }
 
-    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool, withReply: Bool) {
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool,
+                withReply: Bool, showsJoints: Bool) {
+        let diagram = showsJoints && joints != nil
+        let switched = pose.showsJoints != diagram
         let changed = darkMode != dark
-        let moved = progress != time || self.withReply != withReply
+        let moved = switched || progress != time || self.withReply != withReply
         let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
@@ -169,24 +201,32 @@ struct SceneLayout {
         }
         if moved || repaint {
             if moved {
-                if progress != nil || time != 0 || withReply { pose = scene.drawing(at: time, withReply: withReply) }
+                if switched || progress != nil || time != 0 || withReply {
+                    pose = scene.drawing(at: time, withReply: withReply, showsJoints: diagram)
+                }
                 self.withReply = withReply
                 updateContacts()
             }
+            let layer = diagram ? (joints ?? surface) : surface
+            let motion = diagram ? layout.movingJoints : layout.moving
             for (index, part) in pose.parts.enumerated() {
-                let node = nodes[index]
+                let node = layer.nodes[index]
                 if moved && node.isEnabled != part.visible { node.isEnabled = part.visible }
-                let moving = layout.moving.contains(index)
-                if progress == nil || (moved && moving) {
-                    node.transform = Transform(scale: part.size / baseSizes[index], rotation: part.rotation, translation: part.center)
+                let moving = motion.contains(index)
+                if switched || progress == nil || (moved && moving) {
+                    node.transform = Transform(scale: part.size / layer.baseSizes[index], rotation: part.rotation, translation: part.center)
                 }
                 let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
-                if changed || colors[index] != tint {
+                if switched || changed || colors[index] != tint {
                     let surface = materials[tint] ?? tint.material(dark: dark)
                     materials[tint] = surface
                     node.model?.materials = [surface]
                     colors[index] = tint
                 }
+            }
+            if switched {
+                surface.root.isEnabled = !diagram
+                joints?.root.isEnabled = diagram
             }
             self.highlight = highlight
             progress = time

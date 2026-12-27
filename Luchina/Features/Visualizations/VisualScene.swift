@@ -87,8 +87,18 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    func description(_ app: AppLocale, withReply: Bool = false) -> String {
-        switch self {
+    var hasJointView: Bool { self == .hand || self == .body || self == .pair }
+
+    func description(_ app: AppLocale, withReply: Bool = false, showsJoints: Bool = false) -> String {
+        if showsJoints {
+            switch self {
+            case .hand: return app.text("The fingers curl towards the palm. The thumb moves across them.", table: "Visualizations")
+            case .body: return app.text("The hips move back as the knees bend. The feet stay on the platform.", table: "Visualizations")
+            case .pair: return app.text("Both people hold the handles before the first person lets go.", table: "Visualizations")
+            default: break
+            }
+        }
+        return switch self {
         case .height: app.text("This example takes no measurements. The phone points first at the base of the tower, then at the top.", table: "Visualizations")
         case .flashlight: app.text("The lens, reflector, battery and cap move apart.", table: "Visualizations")
         case .compass: app.text("This example does not use the compass sensor. The housing turns while the needle stays still.", table: "Visualizations")
@@ -109,8 +119,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         }
     }
 
-    func drawing(at progress: Float, withReply: Bool = false) -> SceneDrawing {
-        var drawing = SceneDrawing()
+    func drawing(at progress: Float, withReply: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
+        var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
         let t = p * p * (3 - 2 * p)
         switch self {

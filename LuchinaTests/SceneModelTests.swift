@@ -4,6 +4,18 @@ import simd
 import Testing
 
 @Suite struct SceneModelTests {
+    @Test func eachReaderFollowsTheArrivalOfTheirCopy() throws {
+        func heads(_ t: Float) -> [SIMD4<Float>] {
+            VisualScene.planCopies.drawing(at: t).parts.filter {
+                $0.tint == .skin && $0.size.y == 0.407
+            }.map { $0.rotation.vector }
+        }
+        let start = heads(0), middle = heads(0.5), end = heads(1)
+        try #require(start.count == 3 && end.count == 3)
+        #expect(middle == [end[0], start[1], start[2]])
+        #expect(zip(start, end).allSatisfy { $0 != $1 })
+    }
+
     @Test func clockGlobeAndContactLandInOrder() throws {
         func elevations(_ t: Float) throws -> V3 {
             let parts = VisualScene.checkInTime.drawing(at: t).parts
@@ -109,7 +121,9 @@ import Testing
             let up = simd_cross(view.direction, right)
             #expect(frame.halfSpan > 0 && frame.halfSpan.isFinite)
             for i in 0 ... 32 {
-                let parts = scene.drawing(at: Float(i) / 32).parts
+                let t = Float(i) / 32
+                var parts = scene.drawing(at: t).parts
+                if scene.hasJointView { parts += scene.drawing(at: t, showsJoints: true).parts }
                 let fits = parts.filter(\.visible).allSatisfy { part in
                     func reach(_ axis: V3) -> Float {
                         let projected = abs(simd_dot(part.center - frame.center, axis))
@@ -137,7 +151,9 @@ import Testing
     @Test func allProfilesHaveFiniteNormalsAndNondegenerateFaces() {
         var profiles: Set<SceneProfile> = []
         for scene in VisualScene.allCases {
-            for part in scene.drawing(at: 0).parts {
+            var parts = scene.drawing(at: 0).parts
+            if scene.hasJointView { parts += scene.drawing(at: 0, showsJoints: true).parts }
+            for part in parts {
                 if case let .turned(profile) = part.shape { profiles.insert(profile) }
             }
         }

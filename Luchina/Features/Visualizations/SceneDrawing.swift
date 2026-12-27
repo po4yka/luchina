@@ -4,7 +4,7 @@ typealias V3 = SIMD3<Float>
 
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
-    case skin, bone, fabric, rubber, brass, aluminum, leather, glass
+    case skin, nail, grayHair, bone, fabric, rubber, brass, aluminum, leather, glass
 }
 
 /// Each point is [height from the bottom, fraction of the outer radius].
@@ -22,6 +22,12 @@ struct SceneProfile: Hashable {
 /// A complete pose in model space. Y points up. The front of the model faces positive Z.
 /// Keep each part in the same slot throughout a motion. The renderer reuses its mesh.
 struct SceneDrawing {
+    let showsJoints: Bool
+
+    init(showsJoints: Bool = false) {
+        self.showsJoints = showsJoints
+    }
+
     enum Shape: Hashable {
         case box(radius: Float), ball, cylinder, turned(SceneProfile)
     }

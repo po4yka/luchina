@@ -98,6 +98,10 @@ import Testing
             #expect(!scene.title(local).isEmpty)
             #expect(scene.description(local) == scene.description(world))
             #expect(!scene.description(local).isEmpty)
+            let joints = scene.description(local, showsJoints: true)
+            #expect(joints == scene.description(world, showsJoints: true))
+            #expect(!joints.isEmpty)
+            #expect((joints != scene.description(local)) == scene.hasJointView)
         }
     }
 }

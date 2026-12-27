@@ -57,6 +57,38 @@ import XCTest
         }
     }
 
+    func testJointViewsKeepTheSelectedPose() {
+        launch("en-001")
+        tap("now.tools")
+        tap("tool.visualizations")
+        for name in ["hand", "body", "pair"] {
+            tap("scene.\(name)")
+            let slider = app.sliders["scene.progress"]
+            let joints = app.switches["scene.joints"].firstMatch
+            let play = app.buttons["scene.play"]
+            XCTAssertTrue(app.reach(slider))
+            slider.adjust(toNormalizedSliderPosition: 0.5)
+            let position = slider.value as? String
+            XCTAssertNotNil(position)
+            let toggle = joints.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+            XCTAssertTrue(joints.shows("0"))
+            toggle.tap()
+            XCTAssertTrue(joints.shows("1"))
+            XCTAssertEqual(slider.value as? String, position)
+            capture("\(name)-joints")
+            slider.adjust(toNormalizedSliderPosition: 1)
+            XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 4))
+            toggle.tap()
+            XCTAssertTrue(joints.shows("0"))
+            XCTAssertEqual(play.label, "Replay")
+            play.tap()
+            XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
+            toggle.tap()
+            XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
+            app.navigationBars.buttons.element(boundBy: 0).tap()
+        }
+    }
+
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)
         app.openTab(4)

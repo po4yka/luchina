@@ -44,19 +44,28 @@ struct VisualizationPlayer: View {
     @State private var visible = false
     @State private var unavailable = false
     @State private var showReply = false
+    @State private var showsJoints = false
     private var camera: SceneViewpoint { viewpoint ?? .overview(scene) }
     private var canvasHeight: CGFloat { gallery ? 334 : 268 }
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(scene.description(guideLanguage ? app.guides : app, withReply: showReply))
-                .accessibilityIdentifier("scene.description")
-                .font(.body).fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            let language = guideLanguage ? app.guides : app
+            ZStack(alignment: .topLeading) {
+                // Reserve both captions so the model stays in place when the view changes.
+                if scene.hasJointView {
+                    Text(scene.description(language, showsJoints: !showsJoints))
+                        .hidden().accessibilityHidden(true)
+                }
+                Text(scene.description(language, withReply: showReply, showsJoints: showsJoints))
+                    .accessibilityIdentifier("scene.description")
+            }
+            .font(.body).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if unavailable {
                 ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
             } else if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.progress, withReply: showReply,
+                SceneSurface(scene: scene, progress: playback.progress, withReply: showReply, showsJoints: showsJoints,
                              viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
                              unavailable: $unavailable)
                     .frame(height: canvasHeight)
@@ -70,6 +79,11 @@ struct VisualizationPlayer: View {
                 Color.clear.frame(height: canvasHeight)
             }
             if !unavailable {
+                if scene.hasJointView {
+                    Toggle(app.text("Show joint motion", table: "Visualizations"), isOn: $showsJoints)
+                        .onChange(of: showsJoints) { playback.stop() }
+                        .accessibilityIdentifier("scene.joints")
+                }
                 if scene == .awaitReply {
                     Toggle(app.text("Example with a reply", table: "Visualizations"), isOn: $showReply)
                         .onChange(of: showReply) { playback.seek(1) }
@@ -198,6 +212,7 @@ private struct SceneSurface: View {
     let scene: VisualScene
     let progress: Float
     let withReply: Bool
+    let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
     @Binding var highlight: Bool
     @Binding var unavailable: Bool
@@ -216,11 +231,11 @@ private struct SceneSurface: View {
                 }
                 session.install(in: &content)
                 session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 withReply: withReply)
+                                 withReply: withReply, showsJoints: showsJoints)
                 renderer = session
             } update: { _ in
                 renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 withReply: withReply)
+                                 withReply: withReply, showsJoints: showsJoints)
             } placeholder: {
                 ProgressView()
             }

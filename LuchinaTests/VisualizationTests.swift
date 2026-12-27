@@ -191,6 +191,79 @@ import Testing
         }
     }
 
+    @Test(arguments: [VisualScene.hand, .body, .pair])
+    func jointViewsKeepTheSameFrameAndStableMeshSlots(_ scene: VisualScene) {
+        #expect(VisualScene.allCases.filter(\.hasJointView) == [.hand, .body, .pair])
+        let layout = SceneLayout(scene)
+        let start = scene.drawing(at: 0, showsJoints: true).parts
+        #expect(!layout.movingJoints.isEmpty && layout.movingJoints.isSubset(of: start.indices))
+        for i in (0 ... 32).reversed() {
+            let t = Float(i) / 32
+            let diagram = scene.drawing(at: t, showsJoints: true)
+            #expect(diagram.contacts == scene.drawing(at: t).contacts)
+            let parts = diagram.parts
+            #expect(parts.map(\.shape) == start.map(\.shape))
+            #expect(parts.allSatisfy(valid))
+            #expect(parts.enumerated().allSatisfy { index, part in
+                let initial = start[index]
+                return layout.movingJoints.contains(index) || (initial.center == part.center && initial.size == part.size
+                    && initial.rotation.vector == part.rotation.vector && initial.visible == part.visible)
+            })
+            if i == 0 { #expect(samePose(start, parts)) }
+        }
+    }
+
+    @Test func theHandDiagramFollowsTheSameFifteenMovingSegments() throws {
+        for frame in 0 ... 32 {
+            let t = Float(frame) / 32
+            let surface = VisualScene.hand.drawing(at: t).parts.filter {
+                guard case .turned = $0.shape else { return false }
+                return $0.tint == .skin && $0.size.x < 0.31
+            }
+            let diagram = VisualScene.hand.drawing(at: t, showsJoints: true).parts
+            let bones = diagram.filter { $0.tint == .bone && $0.shape != .ball }
+            try #require(bones.count == 19 && surface.count == 15)
+            #expect(diagram.filter { $0.tint == .bone && $0.shape == .ball }.count == 8)
+            #expect(diagram.filter { $0.tint == .teal }.count == 5)
+            #expect(diagram.filter { $0.tint == .amber }.count == 14)
+            // Exclude the four metacarpals covered by the palm. The thumb has its own mobile base.
+            let moving = bones.indices.filter { $0 >= 16 || $0 % 4 != 0 }.map { bones[$0] }
+            #expect(zip(surface, moving).allSatisfy { skin, link in
+                skin.center == link.center && skin.rotation.vector == link.rotation.vector && skin.size.y == link.size.y
+            })
+        }
+    }
+
+    @Test(arguments: [VisualScene.body, .pair])
+    func jointCentersFollowTheClothedLimbsAndPlantedFeet(_ scene: VisualScene) throws {
+        let sides = scene == .body ? 2 : 4
+        func soles(_ parts: [Part]) -> [Part] { parts.filter { $0.tint == .rubber && $0.center.y < 0.2 } }
+        let fixed = soles(scene.drawing(at: 0).parts)
+        try #require(fixed.count == sides)
+        for frame in 0 ... 32 {
+            let t = Float(frame) / 32
+            let diagram = scene.drawing(at: t, showsJoints: true).parts
+            let surface = scene.drawing(at: t).parts
+            #expect(samePose(fixed, soles(diagram)))
+            func centers(_ width: Float) -> [V3] {
+                diagram.filter { $0.shape == .ball && $0.size == V3(repeating: width) }.map(\.center)
+            }
+            func check(_ a: Float, _ b: Float, width: Float, length: Float) throws {
+                let from = centers(a), to = centers(b)
+                let limbs = surface.filter { $0.size.x == width && $0.size.z == width }
+                try #require(from.count == sides && to.count == sides && limbs.count == sides)
+                for i in 0 ..< sides {
+                    #expect(abs(simd_distance(from[i], to[i]) - length) < tolerance)
+                    #expect((from[i] + to[i]) / 2 == limbs[i].center)
+                }
+            }
+            try check(0.129, 0.122, width: 0.269, length: simd_length(V3(0.57, 0.044, 0)))
+            try check(0.122, 0.098, width: 0.207, length: 0.553)
+            try check(0.128, 0.095, width: 0.202, length: 0.415)
+            try check(0.095, 0.072, width: 0.145, length: 0.37)
+        }
+    }
+
     @Test func theFingersCurlWithoutChangingBoneLengths() throws {
         func bones(_ t: Float) -> [Part] {
             VisualScene.hand.drawing(at: t).parts.filter { part in
@@ -282,7 +355,18 @@ import Testing
             if shared { sharedHeights.append(cargo.center.y) }
             let rails = parts.filter { $0.shape == .cylinder && $0.tint == .rubber && $0.size.y > 0.7 }
             let fingers = parts.filter { $0.tint == .skin && $0.size.x == 0.03 }
-            #expect(rails.count == 2 && fingers.count == 48)
+            let thumbs = parts.filter { $0.tint == .skin && $0.size.x == 0.034 }
+            #expect(rails.count == 2 && fingers.count == 48 && thumbs.count == 4)
+            let diagram = VisualScene.pair.drawing(at: t, showsJoints: true).parts
+            let links = diagram.filter {
+                guard case .turned = $0.shape else { return false }
+                return $0.tint == .bone && $0.size.x == 0.03
+            }
+            #expect(links.count == fingers.count)
+            #expect(zip(fingers, links).allSatisfy { a, b in
+                a.center == b.center && a.size == b.size && a.rotation.vector == b.rotation.vector
+            })
+            #expect(samePose(rails, diagram.filter { $0.shape == .cylinder && $0.tint == .rubber && $0.size.y > 0.7 }))
             for rail in rails {
                 let offset = rail.center.x - cargo.center.x
                 #expect(abs(abs(offset) - 0.34) < tolerance)
@@ -298,7 +382,17 @@ import Testing
                         return abs(simd_length(radial) - radius) < tolerance && abs(tangent) < tolerance
                     }
                     // Four fingers with three contact surfaces per hand throughout the load transfer.
-                    if holding || shared { #expect(touching.count == 12) }
+                    if holding || shared {
+                        #expect(touching.count == 12)
+                        // The thumb closes on top of the rail, opposite the palm.
+                        let opposed = thumbs.filter { thumb in
+                            let delta = thumb.center - rail.center
+                            return delta.z * side > 0 && abs(delta.z) < rail.size.y / 2
+                                && abs(delta.x) < 0.059 / 2
+                                && abs(delta.y - (rail.size.x + thumb.size.x) / 2) < 0.001
+                        }
+                        #expect(opposed.count == 1)
+                    }
                     if !holding && (frame % 25 == 0) { #expect(touching.isEmpty) }
                 }
             }

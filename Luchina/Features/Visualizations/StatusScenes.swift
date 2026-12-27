@@ -28,7 +28,7 @@ extension SceneDrawing {
         let tile = slot + [-1.14 * (1 - slide), 0.12 * sin(.pi * slide), 0.093 + 0.4 * (1 - seat)]
         box(tile, [1.15, 0.592, 0.143], .porcelain, radius: 0.07)
         ball(tile + [-0.318, 0, 0.072], [0.44, 0.44, 0.018], .sky)
-        portrait(at: tile + [-0.318, 0, 0.08], color: .teal)
+        portrait(.sender, at: tile + [-0.318, -0.012, 0.083], scale: 0.45)
         for row in 0 ..< 2 {
             let width: Float = row == 0 ? 0.48 : 0.33
             box(tile + [-0.046 + width / 2, 0.068 - Float(row) * 0.14, 0.089],
@@ -83,7 +83,8 @@ extension SceneDrawing {
         box(page + [0, 0.617, 0.059], [1.545, 0.477, 0.012], .silver, radius: 0.005)
         let tag = V3(x + 0.983 * (1 - recipient), 1.799 + 0.72 * (1 - recipient), 0.085 + 0.34 * (1 - recipient))
         box(tag, [1.458, 0.424, 0.158], .amber, radius: 0.073)
-        portrait(at: tag + [-0.479, 0, 0.086], color: .ink)
+        ball(tag + [-0.479, 0, 0.08], [0.392, 0.392, 0.022], .bone)
+        portrait(.recipient, at: tag + [-0.479, -0.013, 0.092], scale: 0.404)
         box(tag + [0.128, 0, 0.099], [0.759, 0.069, 0.048], .porcelain, radius: 0.022)
         // Raised diagonal seams give the envelope a readable silhouette from the side.
         box([x, 0.819, -0.223], [2.112, 1.058, 0.128], .fabric, radius: 0.059)
@@ -97,17 +98,11 @@ extension SceneDrawing {
         }
     }
 
-    private mutating func portrait(at p: V3, color: SceneTint) {
-        ball(p + [0, 0.069, 0], [0.169, 0.17, 0.088], color)
-        ball(p - [0, 0.099, 0], [0.289, 0.129, 0.089], color)
-    }
-
     /// Both paths start with the same outgoing message. Only the second path has an incoming message.
     mutating func awaitReply(_ t: Float, withReply: Bool) {
         let spacing: Float = 1.28
         for side: Float in [-1, 1] {
             let x = spacing * side
-            let accent: SceneTint = side < 0 ? .blue : .teal
             contact([x, 0, 0], width: 1.644, depth: 0.924, strength: 0.53)
             box([x, 0.079, 0], [1.26, 0.154, 0.612], .graphite, radius: 0.074)
             box([x, 1.107, 0], [1.11, 2.038, 0.175], .aluminum, radius: 0.085)
@@ -120,7 +115,7 @@ extension SceneDrawing {
             }
             box([x, 0.242, 0.151], [0.363, 0.027, 0.02], .slate, radius: 0.009)
             ball([x, 1.695, 0.146], [0.428, 0.428, 0.019], .silver)
-            portrait(at: [x, 1.695, 0.181], color: accent)
+            portrait(side < 0 ? .sender : .recipient, at: [x, 1.683, 0.157], scale: 0.44)
             // Matching corner marks leave the two empty message positions visible.
             for y: Float in [0.551, 1.166] {
                 for sign: Float in [-1, 1] {

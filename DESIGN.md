@@ -51,16 +51,16 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 | Tools | Compass | Pause after a quarter turn. The marks on the case move with the scale. The needle still points north. |
 | Tools and guide | Meeting points | Match the round and square markers to the tower entrance and the fountain rim as the markers change height. |
 | Tools and guide | Check-in time | Set both clock hands together. Fill the time, time zone and contact fields as each object reaches the plan. |
-| Tools and guide | Plan copies | Leave one copy in place. Lift the other sheets in turn. Keep the wait and decision symbols on each sheet. |
+| Tools and guide | Plan copies | Leave one copy in place. Each reader looks at their sheet as it arrives. Keep the wait and decision symbols on each sheet. |
 | Tools and guide | Local status | Align the entry with a slot on one phone. Seat it before the lock closes. Keep it on that phone. |
 | Tools and guide | SMS draft | Underline the text in sequence before attaching the recipient. The envelope stays in its tray. |
 | Tools and guide | Waiting for a reply | Keep the recipient's screen empty if delivery is unknown. In the second example, form the reply on that screen before it returns. |
 | Debug | Packing a backpack | Fold the front down to show the compartments. Retract the antenna before lowering the radio. Close the front after packing. |
 | Debug | Apartment | Fold the roof back and lower the front walls. Swing the door about its hinges to show the clearance. |
 | Debug | Water filter | Follow the drops through the cutaway to the bowl. A ripple starts at contact. The model cannot establish water safety. |
-| Debug | Hand | Cup the palm as the fingers curl. Move the thumb over the fingers. |
-| Debug | Body movement | Follow the knee panels and the jacket seam as the knees bend and the torso tilts. Keep the feet on the support. |
-| Debug | Passing a case | Both people hold the rails as the case settles. Release the first grip only after the second grip closes. |
+| Debug | Hand | Follow the knuckles as the palm cups. The little finger starts to curl first. The thumb moves across the fingers last. |
+| Debug | Body movement | Compare the hip, knee and ankle from the side. The hips move back as the arms move forward. Keep both soles on the platform. |
+| Debug | Passing a case | Follow each wrist to its handle. Both people hold the case as it settles. Release the first grip only after the second grip closes. |
 
 Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
 
@@ -78,6 +78,9 @@ With Reduce Motion, offer three still positions at the start, middle and end. Ke
 - Define the outline of a round part in [SceneDrawing.swift](Luchina/Features/Visualizations/SceneDrawing.swift). Trace height from bottom to top and measure radius as a fraction of the outer radius. Return along the inside of a hollow part. The [mesh builder](Luchina/Features/Visualizations/SceneMeshes.swift) keeps the bore open, splits sharp edges and shares the same geometry at different scales.
 - Use [surface finishes](Luchina/Features/Visualizations/SceneMaterials.swift) to distinguish metal, glass, rubber, fabric, wood and skin. Keep bright highlights small enough to see the shape through them. Keep the lens transparent so the reflector remains visible. Use a soft contact shadow at each support. Move it with the object and keep it on the receiving plane. The main light casts shadows onto other parts.
 - In the [human models](Luchina/Features/Visualizations/HumanScenes.swift), keep the soles on the platform and rotate each finger segment around the previous joint. When two people pass a case, keep the first grip closed until the second person grasps both rails. Check the hold from above. A side view can hide a gap between a palm and the handle.
+- In the three human previews, **Show joint motion** pauses playback at the selected pose. Keep the camera, scale, supports and held objects in place. Use the same joint positions for the outer surface and the [motion diagram](Luchina/Features/Visualizations/HumanJoints.swift). Keep both views available with Reduce Motion.
+- Show the eight wrist bones, five metacarpals and fourteen phalanges in the hand study. Use a simpler diagram for the whole body. The bands show the volume of the chest and the curve of the spine. Their count has no anatomical meaning. The diagrams do not indicate force or prescribe a movement.
+- Use the same fictional [participants](Luchina/Features/Visualizations/MeetingPlanScenes.swift) on the plan and in the [status examples](Luchina/Features/Visualizations/StatusScenes.swift). Identify each person by hair and clothing. Keep the portrait separate from the message so it does not imply delivery.
 - In the [equipment models](Luchina/Features/Visualizations/InstrumentScenes.swift), check the inside diameter, clearance, axis and order of travel. Show the spring expanding as the cap comes off. The compass scale and housing turn together. The needle and the external north mark stay fixed.
 
 ## Shared controls and states

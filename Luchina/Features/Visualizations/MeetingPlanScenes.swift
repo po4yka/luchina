@@ -7,7 +7,11 @@ private extension SceneProfile {
         [0, 0.91], [0.17, 1], [0.87, 1], [1, 0.95], [1, 0.86], [0, 0.86],
     ], hollow: true)
     static let shoulders = SceneProfile([
-        [0, 0.86], [0.07, 1], [0.52, 0.93], [0.77, 0.78], [0.92, 0.54], [1, 0.24],
+        [0, 0.85], [0.07, 0.94], [0.48, 1], [0.67, 0.95], [0.83, 0.77], [0.94, 0.52], [1, 0.31],
+    ])
+    static let portraitFace = SceneProfile([
+        [0, 0.21], [0.05, 0.54], [0.15, 0.76], [0.32, 0.93], [0.53, 1],
+        [0.71, 0.98], [0.87, 0.83], [0.96, 0.52], [1, 0.14],
     ])
 }
 
@@ -103,8 +107,8 @@ extension SceneDrawing {
         box(center, [0.99, 0.084, 0.78], .blue, radius: 0.041, rotation: tilt)
         box(point([0, 0.05, 0]), [0.921, 0.026, 0.707], .bone, radius: 0.012, rotation: tilt)
         box(point([-0.217, 0.076, -0.314]), [0.357, 0.06, 0.145], .amber, radius: 0.029, rotation: tilt)
-        cylinder(point([-0.225, 0.09, -0.048]), radius: 0.108, height: 0.06, .teal, rotation: tilt)
-        ball(point([-0.225, 0.071, 0.161]), [0.351, 0.101, 0.21], .teal, rotation: tilt)
+        let faceUp = tilt * simd_quatf(angle: -.pi / 2, axis: [1, 0, 0])
+        portrait(.recipient, at: point([-0.225, 0.069, 0.041]), scale: 0.57, plane: faceUp)
         for i in 0 ..< 3 {
             let width: Float = i == 2 ? 0.232 : 0.365
             box(point([0.024 + width / 2, 0.072, Float(i - 1) * 0.134]), [width, 0.023, 0.051],
@@ -117,14 +121,20 @@ extension SceneDrawing {
         contact([0, -0.002, 0], width: 4.75, depth: 3.67)
         box([0, 0.07, 0], [3.93, 0.14, 2.737], .wood, radius: 0.069)
         box([0, 0.173, 0], [3.815, 0.066, 2.61], .slate, radius: 0.032)
-        for (index, shirt) in [SceneTint.blue, .teal, .clay].enumerated() {
+        for (index, member) in PlanMember.allCases.enumerated() {
             let seat = V3(Float(index - 1) * 1.237, 0.206, -0.772)
             contact(seat, width: 1.025, depth: 0.974, strength: 0.52)
             cylinder(seat + [0, 0.043, 0], radius: 0.385, height: 0.086, .aluminum)
             cylinder(seat + [0, 0.093, 0], radius: 0.341, height: 0.041, .graphite)
-            box(seat + [0, 0.012, 0.411], [0.328, 0.024, 0.115], shirt, radius: 0.011)
-            turned(seat + [0, 0.284, 0], [0.606, 0.344, 0.492], .shoulders, shirt)
-            ball(seat + [0, 0.641, 0], V3(repeating: 0.442), shirt)
+            box(seat + [0, 0.012, 0.411], [0.328, 0.024, 0.115], member.shirt, radius: 0.011)
+            // The outer readers follow their own sheet. The center sheet appears under the last copy.
+            let time = member == .sender ? 2 * t : 2 * t - 1
+            let travel = planProgress(time, from: 0.16, to: 0.84)
+            let arrival = member == .recipient ? travel : planProgress(time, from: 0.67, to: 1)
+            let yaw = Float(1 - index) * 0.46 * (1 - travel)
+            let look = simd_quatf(angle: yaw, axis: [0, 1, 0])
+                * simd_quatf(angle: -0.09 + 0.29 * arrival, axis: [1, 0, 0])
+            participant(member, at: seat + [0, 0.475, 0], look: look)
         }
         planSheet([0, 0.237, 0.427], roll: 0)
         for side: Float in [-1, 1] {
@@ -168,5 +178,68 @@ extension SceneDrawing {
             box(point([width / 2 - 0.405, 0.041, 0.276 + Float(i) * 0.131]), [width, 0.021, 0.045],
                 .slate, radius: 0.01, rotation: tilt)
         }
+    }
+}
+
+extension SceneDrawing {
+    /// Fictional readers. The reliefs on the phones use the same clothes and hair as the table models.
+    enum PlanMember: CaseIterable {
+        case sender, recipient, companion
+
+        var shirt: SceneTint {
+            switch self {
+            case .sender: .blue
+            case .recipient: .teal
+            case .companion: .clay
+            }
+        }
+
+        var hair: SceneTint {
+            switch self {
+            case .sender: .ink
+            case .recipient: .leather
+            case .companion: .grayHair
+            }
+        }
+    }
+
+    mutating func portrait(_ member: PlanMember, at center: V3, scale: Float,
+                           plane: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
+        participant(member, at: center, size: V3(scale, scale, 0.35 * scale), plane: plane)
+    }
+
+    /// The neck is the origin. The shoulders stay on the base as the head turns.
+    private mutating func participant(_ member: PlanMember, at center: V3, size: V3 = V3(repeating: 1),
+                                      plane: simd_quatf = simd_quatf(real: 1, imag: .zero),
+                                      look: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
+        func point(_ local: V3) -> V3 { center + plane.act(size * local) }
+        func face(_ offset: V3) -> V3 { point(look.act(offset + [0, 0.176, 0.015])) }
+        let pose = plane * look
+        let shirt = member.shirt
+        let hair = member.hair
+        turned(point([0, -0.211, 0]), size * [0.662, 0.302, 0.384], .shoulders, shirt, rotation: plane)
+        ball(point([0, -0.067, 0]), size * [0.332, 0.116, 0.313], .fabric, rotation: plane)
+        ball(point([0, -0.016, 0]), size * [0.201, 0.245, 0.204], .skin, rotation: plane)
+        turned(face(.zero), size * [0.345, 0.407, 0.365], .portraitFace, .skin, rotation: pose)
+        // Cover the crown up to the fringe, including when a reader looks down at a copy.
+        ball(face([0, 0.096, -0.03]), size * [0.39, 0.318, 0.409], hair, rotation: pose)
+        switch member {
+        case .sender:
+            let sweep = pose * simd_quatf(angle: 0.23, axis: [0, 0, 1])
+            ball(face([-0.022, 0.129, 0.127]), size * [0.3, 0.123, 0.148], hair, rotation: sweep)
+        case .recipient:
+            ball(face([0.063, 0.171, -0.143]), size * [0.189, 0.188, 0.186], hair, rotation: pose)
+            ball(face([0, 0.143, 0.128]), size * [0.289, 0.104, 0.12], hair, rotation: pose)
+        case .companion:
+            ball(face([0, 0.158, 0.097]), size * [0.345, 0.117, 0.188], hair, rotation: pose)
+        }
+        for side: Float in [-1, 1] {
+            ball(face([0.164 * side, -0.018, 0]), size * [0.058, 0.095, 0.065], .skin, rotation: pose)
+            ball(face([0.153 * side, 0.065, 0.048]), size * [0.063, 0.134, 0.098], hair, rotation: pose)
+            ball(face([0.064 * side, 0.051, 0.171]), size * [0.053, 0.013, 0.015], hair, rotation: pose)
+            ball(face([0.064 * side, 0.008, 0.17]), size * [0.032, 0.043, 0.023], .ink, rotation: pose)
+        }
+        ball(face([0, -0.032, 0.178]), size * [0.055, 0.069, 0.051], .skin, rotation: pose)
+        ball(face([0, -0.085, 0.164]), size * [0.075, 0.015, 0.02], .leather, rotation: pose)
     }
 }
