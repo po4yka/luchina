@@ -402,3 +402,74 @@ private extension Household {
         nearby.forEach { $0.stop() }
     }
 }
+
+@Suite(.serialized) @MainActor struct FileTransferTests {
+    /// Different blocks, so that a wrong position changes the hash.
+    @concurrent private static func make(_ url: URL, size: Int) async throws {
+        FileManager.default.createFile(atPath: url.path, contents: nil)
+        let handle = try FileHandle(forWritingTo: url)
+        defer { try? handle.close() }
+        var block = Data((0 ..< 1 << 20).map { UInt8(truncatingIfNeeded: $0 &* 131) })
+        for start in stride(from: 0, to: size, by: block.count) {
+            withUnsafeBytes(of: start) { block.replaceSubrange(0 ..< 8, with: $0) }
+            try handle.write(contentsOf: block.prefix(size - start))
+        }
+    }
+
+    /// Two sessions over the local network. `TEST_RUNNER_LARGE_FILE_MB=5000` checks 5 GB and needs 10 GB of free space.
+    @Test func `an interrupted file continues from the received part`() async throws {
+        let size = (ProcessInfo.processInfo.environment["LARGE_FILE_MB"].flatMap(Int.init) ?? 300) * 1_000_000
+        let trio = try Trio()
+        func open(_ plan: Household) async throws -> Session {
+            let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+            let vault = try Vault(context: ModelContext(ModelContainer(for: EncryptedPlan.self, configurations: config)), key: SymmetricKey(size: .bits256))
+            try vault.write(plan)
+            let session = Session()
+            await session.unlock(AppLocale(language: .english, region: "001")) { _ in vault }
+            return session
+        }
+        let root = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let source = root.appending(path: "synthetic.bin")
+        try await Self.make(source, size: size)
+        let (ann, ben) = try await (open(trio.ann), open(trio.ben))
+        let sender = FileTransfer(session: ann, files: ReceivedFiles(root: root.appending(path: "Ann")), routes: [.files])
+        let receiver = FileTransfer(session: ben, files: ReceivedFiles(root: root.appending(path: "Ben")), routes: [.files])
+        func wait(_ seconds: Double = 60, _ done: () -> Bool) async throws {
+            let end = ContinuousClock.now + .seconds(seconds)
+            while !done() {
+                let inTime = ContinuousClock.now < end
+                try #require(inTime, "\(sender.state) \(receiver.state)")
+                try await Task.sleep(for: .milliseconds(2))
+            }
+        }
+        sender.send(source, to: trio.ben.thisDevice)
+        receiver.receive(from: trio.ann.thisDevice)
+        var offer: FileOffer?
+        try await wait { if case let .offered(value) = receiver.state { offer = value }; return offer != nil }
+        let file = try #require(offer)
+        #expect(file.size == size && file.name == "synthetic.bin")
+        receiver.accept()
+        try await wait { receiver.files.received(file) > Int64(size / 5) }
+        sender.stop()
+        try await Task.sleep(for: .milliseconds(1500))
+        let part = receiver.files.received(file)
+        #expect(part > size / 5 && part < size && !receiver.files.isComplete(file))
+        try await Task.sleep(for: .milliseconds(500))
+        #expect(receiver.files.received(file) == part)
+
+        // The receiver starts again too, as after a new start of the app.
+        receiver.stop()
+        sender.send(source, to: trio.ben.thisDevice)
+        receiver.receive(from: trio.ann.thisDevice)
+        try await wait { receiver.state == .offered(file) }
+        #expect(receiver.files.received(file) == part)
+        receiver.accept()
+        try await wait(120) { receiver.state == .received(file) }
+        #expect(try packageHash(receiver.files.file(file)) == (file.size, file.sha256))
+        print("Transfer: \(size) bytes, interrupted at \(part)")
+        sender.stop()
+        receiver.stop()
+    }
+}

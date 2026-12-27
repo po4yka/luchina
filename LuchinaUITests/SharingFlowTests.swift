@@ -58,7 +58,6 @@ final class SharingFlowTests: XCTestCase {
         app.openTab(1)
         tap(app.buttons["private.unlock"])
         tap(any("family.exchange"))
-        tap(app.switches["carrier.permit"])
         tap(any("exchange.peer"))
         tap(any("peer.messages"))
         tap(any("message.entry"))
@@ -71,5 +70,12 @@ final class SharingFlowTests: XCTestCase {
         XCTAssertTrue(any("carrier.waiting").appears())
         XCTAssertFalse(any("carrier.given").exists || any("delivery.received").exists)
         capture("carrier")
+        for _ in 0 ..< 2 { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        let permit = app.switches["carrier.permit"]
+        XCTAssertTrue(app.reach(permit))
+        // The label of the row is not the control.
+        permit.switches.firstMatch.tap()
+        XCTAssertEqual(permit.value as? String, "1")
+        capture("permit")
     }
 }

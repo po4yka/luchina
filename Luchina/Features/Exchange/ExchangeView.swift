@@ -27,10 +27,6 @@ struct ExchangeView: View {
                     Text(app.text("Trusted iPhones exchange statuses, messages and the plan without internet. They cannot read your supplies, medicines, photos or documents.", table: "Exchange"))
                 }
                 if plan.exchange?.active.isEmpty == false { NearbySection() }
-                CarryingSection()
-                if plan.exchange != nil {
-                    Section { NavigationLink(app.text("Large files", table: "Sharing")) { FilesView() }.accessibilityIdentifier("exchange.files") }
-                }
                 Section {
                     if plan.me == nil {
                         OwnerPicker(plan: plan)
@@ -47,6 +43,10 @@ struct ExchangeView: View {
                     }
                 } footer: {
                     Text(app.text("One person adds the other as a member of the plan and shows an invitation. The other person scans it and shows an answer. Do this only in person.", table: "Exchange"))
+                }
+                CarryingSection()
+                if plan.exchange != nil {
+                    Section { NavigationLink(app.text("Large files", table: "Sharing")) { FilesView() }.accessibilityIdentifier("exchange.files") }
                 }
             }
             .navigationTitle(app.text("Trusted iPhones", table: "Exchange"))
