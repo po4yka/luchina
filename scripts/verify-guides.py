@@ -75,7 +75,7 @@ def check_value(guide, key, value):
     require(len(value["quote"].split()) < 15, f"{name} needs a shorter quote")
     quoted = {float(number.replace(",", "")) for number in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", value["quote"])}
     words = value["quote"].lower().split()
-    quoted |= {float(number) for number, word in enumerate(("one", "two", "three", "four", "five"), 1) if word in words}
+    quoted |= {float(number) for number, word in enumerate(("one", "two", "three", "four", "five", "six"), 1) if word in words}
     quoted |= {0.5} if "half" in words else set()
     if "within" in value:
         low, high = value["within"]

@@ -172,12 +172,13 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding",
-        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood", "chemical-release",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire",
-        "recovery-position", "allergic-reaction", "power-line-down", "electric-shock", "asthma-attack", "heart-attack",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "armed-attack",
+        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood", "fell-through-ice", "cold-water", "rip-current",
+        "avalanche", "tsunami", "landslide", "lightning", "chemical-release", "radiation-emergency",
+        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "wildfire-near-home", "unexploded-device",
+        "recovery-position", "allergic-reaction", "power-line-down", "electric-shock", "road-crash", "asthma-attack", "heart-attack",
         "after-earthquake", "flood-at-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "stroke", "snake-bite", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
     ]
 
     let guides: [GuideDocument]

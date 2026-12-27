@@ -217,6 +217,21 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("extreme-cold", ["infant": 1]),
     ("go-bag", ["days": 3]),
     ("missing-relative", ["wait": 24]),
+    ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
+    ("avalanche", ["time": 15, "slope": 30]),
+    ("camp-site", ["bears": 200, "food": 200]),
+    ("campfire", ["tents": 15, "flames": 3, "clear": 10, "depth": 1, "size": 3]),
+    ("camping-carbon-monoxide", ["tents": 6]),
+    ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
+    ("lightning", ["wait": 30]),
+    ("mercury-spill", ["air": 24]),
+    ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
+    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("river-crossing", ["pole": 2]),
+    ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
+    ("unexploded-device", ["phone": 100]),
+    ("wildfire-near-home", ["mask": 95, "zone": 30]),
+    ("wood-stove", ["clear": 3]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)

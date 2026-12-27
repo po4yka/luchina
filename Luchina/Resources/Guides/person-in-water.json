@@ -1,0 +1,142 @@
+{
+  "format": 1,
+  "id": "person-in-water",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.open.water.swim",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "cheswater": {
+      "title": "What to do in a water emergency",
+      "publisher": "Cheshire Fire and Rescue Service",
+      "url": "https://www.cheshirefire.gov.uk/your-safety/water-safety/what-to-do-in-a-water-emergency/",
+      "region": "GB",
+      "published": "2026-05-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "metcold": {
+      "title": "Cold water shock: what it is and how to stay safe",
+      "publisher": "UK Met Office",
+      "url": "https://www.metoffice.gov.uk/blog/2025/cold-water-shock-how-to-stay-safe",
+      "region": "GB",
+      "published": "2025-07-10",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nwscold": {
+      "title": "Cold Water Hazards and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/coldwater",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Somebody is in trouble in water",
+    "ru": "Человек тонет"
+  },
+  "scope": {
+    "en": "For a rescue from the bank, a pier or a boat. If you are in the water yourself, use the card “You fell into cold water” or “Rip current”.",
+    "ru": "Для помощи с берега, причала или лодки. Если в воде вы сами, откройте карточку «Вы упали в холодную воду» или «Отбойное течение»."
+  },
+  "terms": {
+    "en": "drowning drown swimmer water river lake sea help rescue life ring",
+    "ru": "тонет утопающий утонул вода река озеро море бассейн спасти спасательный круг захлебнулся"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not go into the water. You can also drown. Call the emergency number at once and say exactly where you are.",
+        "ru": "Не входите в воду: вы тоже можете утонуть. Сразу звоните в экстренную службу и точно скажите, где вы."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Shout to the person: stay calm, lie on your back with arms and legs apart, and float. If possible, the person should try to stand up or swim to you.",
+        "ru": "Кричите человеку: успокойтесь, лягте на спину, раскиньте руки и ноги и держитесь на воде. Если может, пусть попробует встать или плыть к вам."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Reach: lie down or crouch on firm ground. Hold out a pole, a branch or another long object that you can let go, and pull the person towards you. If you feel that you are being pulled in, let go.",
+        "ru": "Дотянитесь: лягте или присядьте на твёрдом берегу. Протяните шест, ветку или другой длинный предмет, который можно отпустить, и подтяните человека к себе. Если вас самих тянет в воду, отпустите предмет."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw something that floats: a ball, a large empty bottle with its cap on, a life ring. If you have a rope, hold one end and throw the other end past the person. Shout to the person to hold the rope across the chest and lie on the back. Stay low, hold the rope firmly and pull the person to a safe place.",
+        "ru": "Бросьте то, что плавает: мяч, большую пустую закрытую бутылку, спасательный круг. Если есть верёвка, держите один конец, а другой бросьте так, чтобы он упал за человеком. Крикните, чтобы он прижал верёвку поперёк груди и лёг на спину. Пригнитесь, крепко возьмитесь за верёвку и тяните человека в безопасное место."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        },
+        {
+          "source": "metcold",
+          "passage": "Look for public rescue equipment"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wait for help before you lift the person out of the water.",
+        "ru": "Прежде чем поднимать человека из воды, дождитесь помощи."
+      },
+      "support": [
+        {
+          "source": "cheswater",
+          "passage": "Shout, Reach, Throw, Don’t Go"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the person is out of the water, check the breathing. If the person does not breathe, use the card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Когда человека достали из воды, проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "nwscold",
+          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person breathes, move the person gently to a warm place and continue to watch the breathing. Take off the wet clothes, dry the person and put on dry clothes or blankets. Warm the person slowly, first the chest and stomach, not the arms and legs. Do not use a warm bath: fast warming can be dangerous for the heart. Use the card “Hypothermia”.",
+        "ru": "Если человек дышит, осторожно переместите его в тёплое место и продолжайте следить за дыханием. Снимите мокрую одежду, вытрите его и укройте одеялами или переоденьте в сухое. Согревайте медленно: сначала грудь и живот, а не руки и ноги. Не опускайте в тёплую ванну: быстрое согревание опасно для сердца. Действуйте по карточке «Переохлаждение»."
+      },
+      "support": [
+        {
+          "source": "nwscold",
+          "passage": "If you need to treat yourself or someone else that has been submerged in cold water"
+        }
+      ]
+    }
+  ]
+}

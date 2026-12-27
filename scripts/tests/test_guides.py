@@ -85,6 +85,7 @@ class GuideTests(unittest.TestCase):
         verifier["check_value"](guide, "salt", salt)
         with self.assertRaisesRegex(ValueError, "not in the quote"):
             verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
+        verifier["check_value"](guide, "signals", {"amount": 6, "unit": "count", "source": "who", "quote": "six blasts in a minute"})
 
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))

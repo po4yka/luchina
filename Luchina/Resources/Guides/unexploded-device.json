@@ -1,0 +1,201 @@
+{
+  "format": 1,
+  "id": "unexploded-device",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "exclamationmark.octagon",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "3rs": {
+      "title": "3Rs Explosives Safety Education",
+      "publisher": "US Department of Defense, DENIX",
+      "url": "https://www.denix.osd.mil/uxo/",
+      "region": "US",
+      "published": "2022-10-26",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "unmas": {
+      "title": "Landmines, Explosive Remnants of War and IED Safety Handbook",
+      "publisher": "UN Mine Action Service",
+      "url": "https://unmas.un.org/sites/default/files/handbook_english.pdf",
+      "region": "001",
+      "published": "2015-01-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "icrcalive": {
+      "title": "Staying Alive",
+      "publisher": "International Committee of the Red Cross",
+      "url": "https://www.icrc.org/sites/default/files/external/doc/en/assets/files/other/icrc_002_0717.pdf",
+      "region": "001",
+      "published": "2005-12-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "phone": {
+      "amount": 100,
+      "unit": "metre",
+      "source": "icrcalive",
+      "quote": "proximity (within 100 metres) to a mine"
+    }
+  },
+  "title": {
+    "en": "Mine or unexploded shell",
+    "ru": "Мина или неразорвавшийся снаряд"
+  },
+  "scope": {
+    "en": "For an object that can explode: a mine, a shell, a grenade, a bomb or another suspicious object, also an abandoned one.",
+    "ru": "Для предмета, который может взорваться: мины, снаряда, гранаты, бомбы или другого подозрительного предмета, в том числе брошенного."
+  },
+  "terms": {
+    "en": "mine shell grenade bomb unexploded ordnance UXO minefield drone suspicious object",
+    "ru": "мина снаряд граната бомба неразорвавшийся боеприпас минное поле растяжка беспилотник дрон подозрительный предмет"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stop. Do not go near the object, do not touch it and do not move it. It can explode.",
+        "ru": "Остановитесь. Не подходите к предмету, не трогайте и не сдвигайте его. Он может взорваться."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "Movement stops immediately."
+        },
+        {
+          "source": "3rs",
+          "passage": "WHY do I need to know?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are not sure that you are on a safe road or path, act as if there are mines around you. Do not move your feet. Warn the people near you. Shout for help, but keep others away.",
+        "ru": "Если не уверены, что стоите на безопасной дороге или тропе, считайте, что вокруг мины. Не двигайте ногами. Предупредите людей рядом. Кричите, чтобы позвать на помощь, но не подпускайте других."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "Movement stops immediately."
+        },
+        {
+          "source": "unmas",
+          "passage": "you should assume you are in"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look around without moving: look for mines, thin wires and signs, and for the last place that was surely safe, such as a paved road. If you cannot reach it without stepping on unknown ground, stay still and wait for trained rescuers. Do not walk back in your own footprints, and do not probe the ground.",
+        "ru": "Осмотритесь, не сходя с места: ищите взглядом мины, растяжки из тонкой проволоки, знаки и последнее место, которое точно было безопасным, например дорогу с твёрдым покрытием. Если до него нельзя дойти, не ступая на неизвестную землю, не двигайтесь и ждите специалистов. Не возвращайтесь по своим следам и не прощупывайте землю."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "Note the area."
+        },
+        {
+          "source": "unmas",
+          "passage": "Do not move, if there is no indication of a safe area"
+        },
+        {
+          "source": "unmas",
+          "passage": "Retrace footsteps"
+        },
+        {
+          "source": "unmas",
+          "passage": "Prodding"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Only if you are surely on a safe road or path: go away carefully along it and do not step off it. Tell other people to stay away.",
+        "ru": "Только если вы точно на безопасной дороге или тропе: осторожно уйдите по ней и не сходите с неё. Скажите другим, чтобы не подходили."
+      },
+      "support": [
+        {
+          "source": "3rs",
+          "passage": "do not approach, touch, move or disturb it"
+        },
+        {
+          "source": "unmas",
+          "passage": "Never leave the safe path to make or place a warning sign"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not use a phone or a radio within {phone} metres of the object: the signal can set it off. When you are further away on a safe path, call the emergency number and say what you saw and where.",
+        "ru": "Ближе {phone} метров от предмета не пользуйтесь телефоном и рацией: сигнал может вызвать взрыв. Когда вы дальше и на безопасной дороге, звоните в экстренную службу и скажите, что и где видели."
+      },
+      "support": [
+        {
+          "source": "icrcalive",
+          "passage": "DEALING WITH THE MINE THREAT"
+        },
+        {
+          "source": "3rs",
+          "passage": "call 911 and advise the police"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If somebody is hurt in an explosion, do not go to that person: there can be more mines, and you endanger yourself and others. Call for help.",
+        "ru": "Если кто-то пострадал при взрыве, не идите к нему: рядом могут быть ещё мины, и вы подвергнете опасности себя и других. Зовите на помощь."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "you should not rush in to"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In places where there was fighting, use only paved roads and paths that people often use. Do not walk through high grass or bushes, and do not drive on the side of the road. Ask the local people about dangerous areas and obey the warning signs.",
+        "ru": "Там, где шли бои, ходите только по дорогам с твёрдым покрытием и хорошо протоптанным тропам. Не ходите по зарослям и не съезжайте на обочину. Спрашивайте местных жителей об опасных местах и соблюдайте предупреждающие знаки."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "Never walk through overgrown"
+        },
+        {
+          "source": "unmas",
+          "passage": "NEVER drive onto the shoulders or verges"
+        },
+        {
+          "source": "unmas",
+          "passage": "Be aware of local warning signs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not collect ammunition or war souvenirs. Do not go into abandoned buildings or near abandoned military vehicles. Do not step on or over holes or ground that somebody has dug up.",
+        "ru": "Не собирайте боеприпасы и военные сувениры. Не заходите в заброшенные здания и не подходите к брошенной военной технике. Не наступайте на ямы и перекопанную землю и не перешагивайте через них."
+      },
+      "support": [
+        {
+          "source": "unmas",
+          "passage": "Do not collect war souvenirs"
+        },
+        {
+          "source": "unmas",
+          "passage": "Do not enter abandoned buildings"
+        },
+        {
+          "source": "unmas",
+          "passage": "traces of digging"
+        }
+      ]
+    }
+  ]
+}
