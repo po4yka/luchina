@@ -114,6 +114,8 @@ private final class OutsideLinks: NSObject, WKScriptMessageHandler {
         root.classList.toggle('luchina-light', isLight)
     }
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', invert)
+    // The style sheets of the page can arrive after this script.
+    addEventListener('load', invert)
     invert()
     """
 

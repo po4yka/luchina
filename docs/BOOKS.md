@@ -42,16 +42,18 @@ A manual for programming or for the administration of computers does not help in
 
 ### Selected manuals
 
-The data is from the [Kiwix catalog](https://library.kiwix.org) on 26 December 2026. The licenses are from the sources that the table names. No file was downloaded, so the content of the files is not checked.
+The data is from the [Kiwix catalog](https://library.kiwix.org) on 26 December 2026. The licenses are from the sources that the table names. The files of Git, Python and ArchWiki were downloaded on 27 December 2026. Their SHA-256 values agree with the files that Kiwix publishes, and the table gives their real content. The file of Bash is not checked.
 
 | Manual | ID | Language | Date | Size | Index for the text | License | Reason |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Git, `devdocs_en_git` | `book.manual-git.en` | English | 2026-10-02 | 1.6 MB | No | GPL-2.0-only, [stated by Git](https://github.com/git/git/blob/master/COPYING) and [by DevDocs](https://github.com/freeCodeCamp/devdocs/blob/main/lib/docs/scrapers/git.rb) | The full reference of all commands |
-| Python, `devdocs_en_python` | `book.manual-python.en` | English | 2026-10-31 | 4.8 MB | No | [PSF-2.0](https://docs.python.org/3/license.html), code examples also 0BSD | The language and its standard library |
-| Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | No | [GFDL-1.3-or-later](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
+| Git, `devdocs_en_git` | `book.manual-git.en` | English | 2026-10-02 | 1.6 MB | Yes | GPL-2.0-only, [stated by Git](https://github.com/git/git/blob/master/COPYING) and [by DevDocs](https://github.com/freeCodeCamp/devdocs/blob/main/lib/docs/scrapers/git.rb) | The full reference of all commands |
+| Python, `devdocs_en_python` | `book.manual-python.en` | English | 2026-10-31 | 4.8 MB | Yes | [PSF-2.0](https://docs.python.org/3/license.html), code examples also 0BSD | The language and its standard library |
+| Bash, `devdocs_en_bash` | `book.manual-bash.en` | English | 2026-10-05 | 0.6 MB | Not checked | [GFDL-1.3-or-later](https://www.gnu.org/software/bash/manual/html_node/index.html) | The shell of most Linux systems |
 | ArchWiki, `archlinux_en_all_maxi` | `book.manual-linux.en` | English | 2026-10-21 | 38.3 MB | Yes | [GFDL-1.3-or-later](https://wiki.archlinux.org/title/ArchWiki:Copyrights) | The best text for Linux administration for its size. Most of it applies to other distributions too. |
 
 The four manuals need 45.2 MB together. Publish them first.
+
+The catalog gives English as the only language of ArchWiki, but the file also has translations: 665 pages in Russian, 657 in Spanish, 290 in French, 165 in Polish, 129 in Italian and 110 in Ukrainian. A package has one language, so the app shows this manual only with the English books.
 
 The next candidates are larger. They need a check with the real file first, because they use another page format:
 
@@ -63,7 +65,7 @@ The next candidates are larger. They need a check with the real file first, beca
 | Stack Overflow in Spanish, `es.stackoverflow.com_mul_all` | Spanish | 2026-10-19 | 1.4 GB | Yes | [CC BY-SA](https://es.stackoverflow.com/help/licensing), the version by the date of each text |
 | Gentoo Wiki, `gentoo_en_all_maxi` | English | 2026-07-03 | 96 MB | Yes | [CC BY-SA 4.0](https://wiki.gentoo.org). It has much of the same content as ArchWiki. |
 
-DevDocs has 243 manuals in the catalog, all in English and without an index for the text. PostgreSQL (2.6 MB), SQLite (3.5 MB), nginx (0.8 MB) and Rust (6.2 MB) have a clear license and can follow on request. The catalog has no selected manual in German, French, Italian, Polish, Ukrainian or Georgian.
+DevDocs has 243 manuals in the catalog, all in English. The catalog says that they have no index for the text, but the files of Git and Python have one. PostgreSQL (2.6 MB), SQLite (3.5 MB), nginx (0.8 MB) and Rust (6.2 MB) have a clear license and can follow on request. The catalog has no selected manual in German, French, Italian, Polish, Ukrainian or Georgian.
 
 ### Duties of the owner for a hosted copy
 
@@ -80,7 +82,7 @@ These are the duties that the license texts name. A lawyer has not checked them.
 - **Python, PSF-2.0** — Keep the license text and the copyright notice of the Python Software Foundation.
 - **Bash and ArchWiki, GFDL** — The footer of ArchWiki names version 1.3 or later. Its disclaimer page names only 1.3. Supply the license text and the copyright notices with the copy. Do not use technical protection against copies. The signature of a package does not prevent a copy.
 - **Stack Exchange, CC BY-SA** — Name each author and link to the question. Check that the pages of the ZIM file do this.
-- **License texts** — A DevDocs book contains only the license of DevDocs itself in `licenses.txt`. It does not contain the license text of the manual. The package format permits one file for a book, so the server must have the license texts, and the attribution must have their address.
+- **License texts** — The file `licenses.txt` of a DevDocs book contains only the license of DevDocs itself. The Python book has the text of its license on the page `license`. The Git book does not have the license text. Each page of the Git and Python books names the authors, the license and the address of the original, and each page of ArchWiki in the sample names its license. The package format permits one file for a book, so the server must have the license texts, and the attribution must have their address.
 
 ### Rejected manuals
 
@@ -166,4 +168,6 @@ A review with real taps, long presses and drags in the simulator found no connec
 
 The tests of software manuals use the synthetic manual. They check code that scrolls in its block, wide tables, links between pages, the dark appearance, the text size of 300% and a copy of code to another field. One page of the Git manual and the style of DevDocs were also read from the DevDocs site and put into a book that is not in the repository. Its text used the width of the iPhone, and the search for `git rebase --onto` found its page.
 
-Not checked: a physical iPhone, a book larger than 122 MB, a real file of a software manual, and VoiceOver by hand.
+On 27 December 2026 the real files of Git, Python and ArchWiki were read in the iPhone 17e simulator. The test opened ten pages, also in the dark appearance and with a text size of 235%. The search found `git rebase --onto`, `os.path` and `systemd`. The Git and Python pages did not become wider than the screen. Some ArchWiki pages scroll to the side as a whole, because a long link or a table is wider than the screen. The text stays in the width of the screen.
+
+Not checked: a physical iPhone, a book larger than 122 MB, the real file of the Bash manual, and VoiceOver by hand.
