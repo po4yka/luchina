@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "nhsfrost": {
       "title": "Frostbite",
@@ -25,6 +25,15 @@
       "published": "2026-08-25",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "nlmfrost": {
+      "title": "Frostbite",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000057.htm",
+      "region": "US",
+      "published": "2025-10-14",
+      "checked": "2026-12-27",
+      "license": "Copyright A.D.A.M. Facts only, in our own words."
     }
   },
   "values": {},
@@ -90,6 +99,22 @@
         {
           "source": "nhsfrost",
           "passage": "What to do while waiting for help with frostbite"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the frozen part can freeze again, do not warm it yet. If it thaws and freezes again, the damage is worse. First get to a warm place where you can stay.",
+        "ru": "Если обмороженное место может снова замёрзнуть, пока не отогревайте его. Повторное замерзание повреждает ткани сильнее. Сначала доберитесь до тёплого места, где можно остаться."
+      },
+      "support": [
+        {
+          "source": "nlmfrost",
+          "passage": "First Aid"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "DO NOT"
         }
       ]
     },
