@@ -226,7 +226,7 @@ func `invalid helplines reject the catalog`(old: String, new: String) {
     #expect(plan.cash(in: "GEL")?.expires == ExpirationDay(Date(timeIntervalSinceReferenceDate: 0)))
     try store.write(plan)
     let opened = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 6)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: opened).version == 7)
     #expect(try store.read() == plan)
     let unknown = try #require(AES.GCM.seal(Data(#"{"version":999}"#.utf8), using: key).combined)
     row.payload = unknown

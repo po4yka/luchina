@@ -23,6 +23,7 @@ import SwiftUI
         .phrasebook,
         .shelter,
         .books,
+        .sharing,
         .visualizations,
     ]
 }

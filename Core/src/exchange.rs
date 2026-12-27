@@ -3,7 +3,7 @@
 
 const EVENT_MAGIC: &[u8; 4] = b"LUE1";
 const RECEIPT_MAGIC: &[u8; 4] = b"LUR1";
-const ID: usize = 16;
+pub(crate) const ID: usize = 16;
 /// Enough for a plan with 99 members. A larger body is not an event.
 const MAX_BODY: usize = 128 * 1024;
 /// A trusted device can skip only this many events. This limits the list in a receipt.
@@ -98,24 +98,24 @@ pub struct EventPosition {
     pub counter: u64,
 }
 
-struct Reader<'a>(&'a [u8]);
+pub(crate) struct Reader<'a>(pub(crate) &'a [u8]);
 
 impl<'a> Reader<'a> {
-    fn take(&mut self, count: usize) -> Option<&'a [u8]> {
+    pub(crate) fn take(&mut self, count: usize) -> Option<&'a [u8]> {
         let (head, tail) = self.0.split_at_checked(count)?;
         self.0 = tail;
         Some(head)
     }
 
-    fn id(&mut self) -> Option<Vec<u8>> {
+    pub(crate) fn id(&mut self) -> Option<Vec<u8>> {
         self.take(ID).map(<[u8]>::to_vec)
     }
 
-    fn u64(&mut self) -> Option<u64> {
+    pub(crate) fn u64(&mut self) -> Option<u64> {
         Some(u64::from_be_bytes(self.take(8)?.try_into().ok()?))
     }
 
-    fn u32(&mut self) -> Option<u32> {
+    pub(crate) fn u32(&mut self) -> Option<u32> {
         Some(u32::from_be_bytes(self.take(4)?.try_into().ok()?))
     }
 }
