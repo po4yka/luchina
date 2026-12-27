@@ -51,7 +51,7 @@ struct GuideDocument: Decodable {
     let version: Int
     let urgency: Urgency
     let medical: Bool
-    /// Another person who picks up the phone must not see this guide.
+    /// The reader can be in danger if another person sees this guide open.
     let discreet: Bool?
     let symbol: String
     let license: String
@@ -159,10 +159,10 @@ struct GuideReview: Decodable {
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
-    static let interface = text("Guides")
-    static let discreetInterface = text("DiscreetGuides")
+    static let interface = catalog("Guides")
+    static let discreetInterface = catalog("DiscreetGuides")
 
-    private static func text(_ table: String) -> Data {
+    private static func catalog(_ table: String) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
             let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
