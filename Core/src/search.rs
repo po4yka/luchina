@@ -35,6 +35,9 @@ const STOP: &[&str] = &[
     "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
     // Georgian
     "da ar ra rogor ras tu aris aks",
+    // The husband, the wife or the partner. They tell who needs help and not what occurred.
+    "husband wife partner spouse муж мужа мужу мужем жена жены жене жену женой супруг супруга супругу супруге партнер партнера партнеру партнерша чоловік чоловіка чоловіку чоловікові дружина дружини дружині дружину",
+    "mann ehemann frau ehefrau partnerin mari femme épouse époux conjoint conjointe marido mujer esposo esposa pareja marito moglie compagno compagna mąż męża mężowi żona żony żonie żonę partnerka ქმარი ქმარს ქმრის ცოლი ცოლს ცოლის მეუღლე მეუღლეს მეუღლის",
     // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
     "high hohe hoher hohes haute alta alto высокая высокий висока wysoka very much more severe strong heavy heavily suddenly has had очень сильно сильный сильная сильное сейчас срочно много дуже сильна сильний сильне зараз терміново багато",
     "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
@@ -671,6 +674,41 @@ mod tests {
         assert_eq!(index.search("банку"), ["gas"]);
         assert_eq!(index.search("meters"), ["gas"]);
         assert_eq!(index.search("mete"), ["gas"]);
+    }
+
+    /// "My husband" tells who needs help. It must not lead to the guide on violence.
+    #[test]
+    fn a_word_for_a_spouse_is_not_a_subject() {
+        // A rare word is strong. The word for a spouse is in one guide, and "unconscious" is in many.
+        let unconscious = "help unconscious сознания inconscient";
+        let mut entries = vec![
+            entry("call", "Call", "help", true),
+            entry(
+                "escape",
+                "Leave home",
+                "violence hits бьет frappe husband wife муж жена mari",
+                false,
+            ),
+            entry("violence", "Violence at home", "hits бьет frappe", true),
+            entry(
+                "recovery",
+                "Recovery position",
+                "unconscious сознания inconscient",
+                true,
+            ),
+        ];
+        entries.extend(["heat", "cold", "gas", "drugs"].map(|id| entry(id, id, unconscious, true)));
+        let index = SearchIndex::new(entries);
+        for (query, id) in [
+            ("my husband is unconscious", "recovery"),
+            ("wife unconscious", "recovery"),
+            ("жена без сознания", "recovery"),
+            ("mon mari est inconscient", "recovery"),
+            ("my husband hits me", "violence"),
+            ("муж бьет меня", "violence"),
+        ] {
+            assert_eq!(index.search(query)[0], id, "{query}");
+        }
     }
 
     /// The recovery position is only for a person who breathes.
