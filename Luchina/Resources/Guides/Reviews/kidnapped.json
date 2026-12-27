@@ -1,0 +1,122 @@
+{
+  "content": "8a4066a328bc496c",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f2e22b4fa4c56927",
+      "findings": [
+        {
+          "text": "The Russian condition for an escape was weaker than the English one: it forbade an escape only if both conditions were missing.",
+          "resolution": "Corrected. The Russian text now permits an escape only if both conditions are true (BKA, page 34)."
+        },
+        {
+          "text": "The Security Service of Ukraine says not to try to escape and gives no exception. BKA and the Fairfax County Sheriff permit an attempt only with certainty of success. The card shows this condition.",
+          "resolution": "The sources differ. On 2026-12-27 the owner decided to keep the condition on the card: an attempt only with certainty of success. This is not an approval of the card."
+        },
+        {
+          "text": "The sources differ about the hands in a rescue: cover the head (Security Service of Ukraine) or keep the hands plainly visible (Fairfax).",
+          "resolution": "The card uses visible hands, because all sources warn that rescuers can take a hostage for a kidnapper. The advice to cover the head is not on the card."
+        },
+        {
+          "text": "Fairfax permits active resistance in imminent danger to life.",
+          "resolution": "Not on the card. The text is for trained staff of a jail, and BKA and the Security Service of Ukraine advise against resistance."
+        },
+        {
+          "text": "The Security Service of Ukraine advises a person in a locked room to break the window or set off the fire alarm.",
+          "resolution": "Not on the card. It conflicts with the advice not to provoke the kidnappers in the same source and in BKA."
+        },
+        {
+          "text": "Missing warnings: darkness, noise and shots in a rescue, do not help the rescuers, do not stand out in a group.",
+          "resolution": "Added from Fairfax and BKA, page 32."
+        },
+        {
+          "text": "“Point weapons at you” had no support, and the medical check was stronger than the source.",
+          "resolution": "The first text was removed. The medical check now has the condition “if you need it” (FCDO)."
+        },
+        {
+          "text": "Several Russian phrases were unclear or had grammar errors, and small details differed from the sources.",
+          "resolution": "Corrected from the cited passages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "20e2f279d9f866b5",
+      "findings": [
+        {
+          "text": "The Russian text about rough treatment by rescuers had a grammar error, and the word for the officers was not clear.",
+          "resolution": "Corrected in steps nine and ten."
+        },
+        {
+          "text": "“Interviews” could mean the interview with the police.",
+          "resolution": "The step now names journalists."
+        },
+        {
+          "text": "Fairfax also advises to stay where outside forces can see you, for example near a window.",
+          "resolution": "Not on the card. It conflicts with “stay away from doors and windows” in the same source and in the text of the Security Service of Ukraine."
+        },
+        {
+          "text": "The card omits smaller details of the sources: household work, the number of kidnappers and their weapons, solid walls, help for the remaining hostages.",
+          "resolution": "Left out on purpose. They do not change the main actions, and the card is already long."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "460c8cc2eeeebcb7",
+      "findings": [
+        {
+          "text": "Again: the conflicts about hands, escape, resistance and the locked room are not visible on the card.",
+          "resolution": "See the first round. The card shows one action, and the pull request names the conflicts for the owner."
+        },
+        {
+          "text": "Several Russian phrases were weaker or less clear than the English text.",
+          "resolution": "Corrected in steps four, five, nine and eleven. The word for special forces stays, because it is clear to the reader."
+        },
+        {
+          "text": "The review file did not seem to contain the FCDO passage.",
+          "resolution": "It does. The FCDO page helps to arrange a medical check if needed."
+        },
+        {
+          "text": "Small details of the sources are missing.",
+          "resolution": "Left out on purpose, as in the second round."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "8a4066a328bc496c",
+      "findings": [
+        {
+          "text": "The conflicts about hands, escape, resistance and the locked room are not visible on the card.",
+          "resolution": "See the first round. The card shows one action, and the pull request names the conflicts for the owner."
+        },
+        {
+          "text": "Step five can seem to contradict step four about lies.",
+          "resolution": "Step five covers only what the kidnappers order the person to say."
+        },
+        {
+          "text": "The choice of a place in step nine applies before the rescue, and irritant gas is missing.",
+          "resolution": "The step says “before”. The gas is left out to keep the step short."
+        },
+        {
+          "text": "Small details of the sources are missing, and some words are narrower or wider than in the sources.",
+          "resolution": "Left as is. The meaning and the actions do not change."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
