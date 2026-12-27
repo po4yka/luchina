@@ -112,6 +112,7 @@ private struct UrgentGuides: ViewModifier {
             .onAppear { session?.urgent = true }
             .onDisappear { session?.urgent = false }
         }
+        .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in isPresented = false }
     }
 }
 
