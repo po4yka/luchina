@@ -25,7 +25,8 @@ The ID of a book is `book.<topic>.<language>` with an optional edition, for exam
 1. Download the ZIM file and its `.sha256` file from Kiwix. Compare the hash.
 2. Run `zimcheck` from [zim-tools](https://github.com/openzim/zim-tools). Do not publish a file with an error.
 3. Open the book in the app from a test server. Read some pages without scripts, search in its language and check its license.
-4. Sign the package as [Packages](PACKAGES.md#create-a-key-and-sign) describes.
+4. Set `"redistribution": true` in the manifest only if the license permits a copy for another person. Without it, the user cannot [share](SHARING.md#share-nearby) the book.
+5. Sign the package as [Packages](PACKAGES.md#create-a-key-and-sign) describes.
 
 ## Suggested set
 

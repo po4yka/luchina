@@ -51,6 +51,12 @@ struct Vault {
             plan.members.append(member)
             plan.setOwner(plan.members[0].id)
             try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: member.name), member: member.id, knowsMeAs: plan.members[0].id)
+            if ProcessInfo.processInfo.arguments.contains("-secondPeer") {
+                var other = Member()
+                other.name = "Cid"
+                plan.members.append(other)
+                try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: other.name), member: other.id, knowsMeAs: plan.members[0].id)
+            }
             try vault.write(plan)
         }
         return vault
@@ -185,8 +191,13 @@ final class Session {
             let store = try await open(app)
             // The change from the locked screen to the plan would close the urgent guides.
             guard request == generation, !urgent else { return }
-            household = try store.read()
+            let plan = try store.read()
+            household = plan
             vault = store
+            // Nothing runs while the plan is locked, so old envelopes go now. A plan without them stays as it is.
+            var current = plan.exchange
+            current?.pruneRelay(at: .now)
+            if current != plan.exchange { update { $0.exchange = current } }
         } catch let error as LAError where [.userCancel, .systemCancel, .appCancel].contains(error.code) {
             return
         } catch is CancellationError {

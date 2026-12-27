@@ -291,7 +291,7 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-This register covers the original **80 cards and 655 steps**. The 42 later guides with 322 steps are outside this count. Each step counts once, across both languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
+This register covers the original **80 cards and 655 steps**. The 45 later guides with 353 steps are outside this count. Each step counts once across all languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |

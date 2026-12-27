@@ -60,6 +60,8 @@ A receipt proves that the trusted iPhone stored the event. It does not prove tha
 
 The keys exist only inside the encrypted snapshot and in memory while the plan is open. Locking the plan stops the search, closes the connections and hides the messages. iOS asks for the camera, Bluetooth and local network only after the user taps Scan a code, Connect nearby or Send. After a refusal, the other radio, the codes and SMS continue to work.
 
+[Relay, local sharing and large files](SHARING.md#threat-model) has the threat model of the carrier, the storage of received files and the public server for books.
+
 The exchange uses CryptoKit and the `snow` library. No independent person reviewed this protocol or its implementation. Get such a review before you rely on it against a capable attacker.
 
 ## Location and motion
