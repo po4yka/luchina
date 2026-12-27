@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "thermometer.high",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "fever": {
       "title": "High temperature (fever) in children",
@@ -93,6 +93,24 @@
       "unit": "year",
       "source": "fever",
       "quote": "do not give aspirin to children under 16 years of age"
+    },
+    "seizure": {
+      "amount": 5,
+      "unit": "minute",
+      "source": "febrile",
+      "quote": "it lasts more than 5 minutes"
+    },
+    "day": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "febrile",
+      "quote": "more than 1 seizure within 24 hours"
+    },
+    "sleepy": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "febrile",
+      "quote": "for more than 1 hour after the seizure stops"
     }
   },
   "title": {
@@ -100,18 +118,18 @@
     "ru": "Высокая температура у ребёнка"
   },
   "scope": {
-    "en": "For infants and children with a temperature of {fever} °C or more.",
-    "ru": "Для младенцев и детей с температурой {fever} °C и выше."
+    "en": "For infants and children with a high temperature: {fever} °C or more, or you think that it is high.",
+    "ru": "Для младенцев и детей с высокой температурой: {fever} °C и выше или если вы думаете, что она высокая."
   },
   "terms": {
-    "en": "fever temperature child baby infant hot rash meningitis paracetamol ibuprofen seizure",
-    "ru": "температура жар лихорадка ребёнок младенец горячий сыпь менингит парацетамол ибупрофен нурофен судороги"
+    "en": "fever temperature child baby infant hot rash meningitis paracetamol ibuprofen seizure thermometer armpit",
+    "ru": "температура жар лихорадка ребёнок младенец горячий сыпь менингит парацетамол ибупрофен нурофен судороги термометр градусник"
   },
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the child is hard to wake, confused, does not respond as usual, has no interest in feeding or normal activities, has a stiff neck, cannot bear light, or has a rash that does not fade when you press a glass on it.",
-        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, он сбит с толку или реагирует не как обычно, не интересуется едой и обычными занятиями, шея не сгибается, мешает свет или есть сыпь, которая не бледнеет, если прижать к ней стакан."
+        "en": "Call the emergency number if the child is hard to wake, is confused or does not respond as usual, is not interested in breast, bottle, food or normal activities, has a stiff neck, is bothered by light, or has a rash that does not fade when you press a glass on it.",
+        "ru": "Звоните в экстренную службу, если ребёнка трудно разбудить, у него спутанное сознание или он реагирует не как обычно, не интересуется грудью, бутылочкой, едой или обычными занятиями, шея плохо сгибается, свет ему мешает или есть сыпь, которая не бледнеет, если прижать к ней стакан."
       },
       "support": [
         {
@@ -122,8 +140,8 @@
     },
     {
       "text": {
-        "en": "Also call if the child has difficulty breathing or breathes very fast, has blue, grey, pale or blotchy skin or lips, has unusually cold hands and feet, or does not stop crying.",
-        "ru": "Также звоните, если ребёнку трудно дышать или он дышит очень часто, кожа или губы синие, серые, бледные или пятнистые, руки и ноги необычно холодные или ребёнок не перестаёт плакать."
+        "en": "Call also if the child has difficulty breathing or breathlessness (grunting, or the stomach sucking in under the ribs) or breathes very fast; has blue, grey, blotchy or paler than usual skin (harder to see on brown or black skin), or blue, grey or paler than usual lips or tongue; has unusually cold hands and feet; or is extremely agitated, for example does not stop crying.",
+        "ru": "Звоните и тогда, когда ребёнку трудно дышать или не хватает воздуха (кряхтит или живот втягивается под рёбрами) или он дышит очень часто. Также если кожа синяя, серая, пятнистая или бледнее обычного (на смуглой и тёмной коже это заметить труднее) либо губы или язык синие, серые или бледнее обычного. И если кисти и стопы необычно холодные или ребёнок крайне возбуждён, например не перестаёт плакать."
       },
       "support": [
         {
@@ -134,8 +152,28 @@
     },
     {
       "text": {
-        "en": "If a seizure starts, use the card “Seizure”. Call the emergency number if it is the first one. Do not undress the child or cool the child with water.",
-        "ru": "Если начались судороги, действуйте по карточке «Судороги (припадок)». Звоните в экстренную службу, если они случились впервые. Не раздевайте ребёнка и не охлаждайте его водой."
+        "en": "A seizure can look like stiffness, shaking or jerking, or no response. If you think that the child has a seizure, call the emergency number in any of these cases: it is the first one; it lasts more than {seizure} minutes; it affects only one side of the body; there is more than one within {day} hours; the child is sleepier than usual for more than {sleepy} hour after it. For any other seizure, get medical advice. Note when it starts and ends.",
+        "ru": "Судороги могут выглядеть так: тело напрягается, трясётся или дёргается, или ребёнок не реагирует. Если думаете, что у ребёнка судороги, звоните в экстренную службу в любом из этих случаев: это первые судороги в его жизни; они длятся больше {seizure} минут; захватывают только одну сторону тела; за {day} часов случились больше одного раза; после приступа ребёнок больше {sleepy} часа сонливее обычного. При любых других судорогах посоветуйтесь с медиком. Заметьте время начала и конца."
+      },
+      "support": [
+        {
+          "source": "febrile",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        },
+        {
+          "source": "febrile",
+          "passage": "What to do if your child is having a febrile seizure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "During a seizure, protect the head with your hands or something soft and remove dangerous things. Do not move the child or try to hold the child in place, put nothing in the mouth, and do not undress the child or cool the child with cold water. After it, check that breathing is normal, turn the child onto the side and make sure that nothing in the mouth or throat can hinder the breathing. After a first seizure the child must be checked in hospital. Use the card “Seizure”.",
+        "ru": "Во время судорог защищайте голову ребёнка руками или чем-то мягким и уберите опасные предметы. Не перемещайте ребёнка и не пытайтесь удерживать на месте, ничего не кладите в рот, не раздевайте и не охлаждайте холодной водой. После приступа проверьте, нормально ли он дышит, поверните на бок и убедитесь, что во рту и горле нет ничего, что может мешать дышать. После первых судорог ребёнка должны осмотреть в больнице. Действуйте по карточке «Судороги (припадок)»."
       },
       "support": [
         {
@@ -144,18 +182,14 @@
         },
         {
           "source": "febrile",
-          "passage": "Call 999 if"
-        },
-        {
-          "source": "fever",
-          "passage": "Call 999 if your child"
+          "passage": "Treatment for febrile seizures"
         }
       ]
     },
     {
       "text": {
-        "en": "Get medical help urgently for an infant under {young} months with {youngtemp} °C or more, or an infant of {low} to {high} months with {hightemp} °C or more. Without a thermometer, act in the same way if you think that the temperature is high.",
-        "ru": "Срочно обратитесь за медицинской помощью, если у младенца до {young} месяцев температура {youngtemp} °C и выше или у младенца от {low} до {high} месяцев температура {hightemp} °C и выше. Если термометра нет, поступайте так же, когда думаете, что температура высокая."
+        "en": "Get medical help urgently for an infant under {young} months with {youngtemp} °C or more, or an infant of {low} to {high} months with {hightemp} °C or more. Do the same if you think that an infant in one of these age groups has a high temperature, with or without a thermometer.",
+        "ru": "Срочно обратитесь за медицинской помощью, если у младенца до {young} месяцев температура {youngtemp} °C и выше или у младенца от {low} до {high} месяцев — {hightemp} °C и выше. То же, если вы думаете, что у младенца любого из этих возрастов высокая температура, с термометром или без него."
       },
       "support": [
         {
@@ -166,8 +200,8 @@
     },
     {
       "text": {
-        "en": "Get medical help urgently also if there is a rash, the child does not want to eat, the fever lasts {long} days or more, or there are signs of dehydration: few wet nappies, sunken eyes, no tears.",
-        "ru": "Срочно обратитесь за помощью и в том случае, если есть сыпь, ребёнок не хочет есть, температура держится {long} дней и дольше или есть признаки обезвоживания: мало мокрых подгузников, запавшие глаза, плач без слёз."
+        "en": "Get medical help urgently also in any of these cases: there are other signs of illness, such as a rash; the child does not want to eat, or is not their usual self and you are worried; the high temperature lasts {long} days or more; there are signs of dehydration, such as nappies that are not very wet, sunken eyes, no tears when crying. If there is a sign from the first three steps, call the emergency number.",
+        "ru": "Срочно обратитесь за медицинской помощью и в любом из этих случаев: есть другие признаки болезни, например сыпь; ребёнок не хочет есть или сам на себя не похож и вас это тревожит; высокая температура держится {long} дней и дольше; есть признаки обезвоживания, например подгузники не очень мокрые, запали глаза, плач без слёз. Если есть признак из первых трёх шагов, звоните в экстренную службу."
       },
       "support": [
         {
@@ -178,8 +212,20 @@
     },
     {
       "text": {
-        "en": "Give plenty of fluids. Continue to breastfeed. Give food if the child wants it. Check the child regularly, also at night.",
-        "ru": "Давайте много пить. Продолжайте кормить грудью. Давайте еду, если ребёнок хочет. Регулярно проверяйте ребёнка, в том числе ночью."
+        "en": "To measure the temperature, put a digital thermometer high in the armpit, hold the arm against the body and wait as the leaflet says. If the child has just had a bath or was wrapped in a blanket, wait a few minutes and measure again. Without a thermometer, signs can be a back or chest hotter than usual, sweating, or looking unwell.",
+        "ru": "Чтобы измерить температуру, поставьте электронный термометр в самый верх подмышки, прижмите руку ребёнка к телу и держите столько, сколько сказано в инструкции. Если ребёнка только что искупали или кутали в одеяло, подождите несколько минут и измерьте снова. Без термометра признаками жара могут быть: спина или грудь горячее обычного, потливость, нездоровый вид."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "Checking a high temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At home, give plenty of fluids and continue to breastfeed as usual. Give food if the child wants it. Check the child regularly, also at night, and watch for dehydration. Keep the child at home. Get medical advice if you are worried or the medicine does not help.",
+        "ru": "Дома давайте много пить и кормите грудью как обычно. Давайте еду, если ребёнок хочет. Регулярно проверяйте его, в том числе ночью, и следите за признаками обезвоживания. Оставьте ребёнка дома. Посоветуйтесь с медиком, если тревожитесь или лекарство не помогает."
       },
       "support": [
         {
@@ -191,7 +237,7 @@
     {
       "text": {
         "en": "Do not undress the child to cool the child and do not sponge with water. Do not use too much clothing or too many blankets.",
-        "ru": "Не раздевайте ребёнка, чтобы охладить, и не обтирайте водой. Но и не укутывайте его слишком тепло."
+        "ru": "Не раздевайте ребёнка, чтобы охладить, и не обтирайте водой. Не надевайте на него слишком много одежды и не укрывайте слишком тепло."
       },
       "support": [
         {
@@ -202,25 +248,33 @@
     },
     {
       "text": {
-        "en": "If the child is distressed, you can give paracetamol or ibuprofen that is suitable for the child’s age. Follow the leaflet. Do not alternate the two medicines without medical advice. Never give aspirin to a child under {aspirin} years.",
-        "ru": "Если ребёнку плохо от температуры, можно дать парацетамол или ибупрофен, который подходит ему по возрасту. Следуйте инструкции к лекарству. Не чередуйте эти два лекарства без совета медика. Никогда не давайте аспирин детям младше {aspirin} лет."
-      },
-      "support": [
-        {
-          "source": "fever",
-          "passage": "What to do if your child has a high temperature"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not give paracetamol to an infant under {paracetamol} months. Do not give ibuprofen to an infant under {ibuprofen} months or under {weight} kg, or to a child with chickenpox or dehydration. For a child with asthma, ask a doctor before you give ibuprofen.",
-        "ru": "Не давайте парацетамол младенцу до {paracetamol} месяцев. Не давайте ибупрофен младенцу до {ibuprofen} месяцев или весом меньше {weight} кг, а также при ветрянке и обезвоживании. Если у ребёнка астма, перед ибупрофеном посоветуйтесь с врачом."
+        "en": "Before any medicine: no paracetamol for an infant under {paracetamol} months. No ibuprofen for an infant under {ibuprofen} months, for any child under {weight} kg, for a child with chickenpox, or for a child with dehydration. No ibuprofen for a child with asthma, unless a doctor has recommended it. Never give aspirin to a child under {aspirin} years.",
+        "ru": "Прежде чем давать лекарство: парацетамол нельзя младенцу до {paracetamol} месяцев. Ибупрофен нельзя младенцу до {ibuprofen} месяцев, любому ребёнку весом меньше {weight} кг, ребёнку с ветрянкой или ребёнку с обезвоживанием. При астме ибупрофен нельзя, если его не рекомендовал врач. Никогда не давайте аспирин детям младше {aspirin} лет."
       },
       "support": [
         {
           "source": "fever",
           "passage": "What to do if your child has a high temperature: Don't"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the child is distressed or uncomfortable, you can give paracetamol or ibuprofen. Check on the package that the medicine is suitable for your child; if you are not sure, ask a pharmacist or a doctor. Use it as the leaflet says. Do not alternate the two medicines unless a doctor or nurse tells you to. They do not prevent seizures caused by fever.",
+        "ru": "Если ребёнок мучается или ему нехорошо, можно дать парацетамол или ибупрофен. Проверьте по упаковке, что это лекарство подходит вашему ребёнку; если не уверены, спросите фармацевта или врача. Давайте лекарство, как сказано в инструкции. Не чередуйте эти два лекарства, если так не велел врач или медсестра. Они не предотвращают судороги при высокой температуре."
+      },
+      "support": [
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature: Do"
+        },
+        {
+          "source": "fever",
+          "passage": "What to do if your child has a high temperature: Don't"
+        },
+        {
+          "source": "febrile",
+          "passage": "Preventing febrile seizures"
         }
       ]
     }

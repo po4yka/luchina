@@ -1,5 +1,5 @@
 {
-  "content": "085462190148b852",
+  "content": "cb6ca27dbb13a6dc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -25,6 +25,164 @@
       "date": "2026-12-26",
       "content": "085462190148b852",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "085462190148b852",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card omits the initial check that the scene is safe before approaching or helping the person.",
+          "resolution": "Corrected. Step 1 starts with safety (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 1, both, high: There is no immediate check for life-threatening bleeding or instruction to call for emergency help and apply firm direct pressure if it is present.",
+          "resolution": "Corrected. Step 2 gives heavy bleeding with the card Severe bleeding (RCUK)."
+        },
+        {
+          "text": "Step 1, both, 3 high, 1 low: Conditions of CPR, recovery position after a fall, operator and speaker.",
+          "resolution": "Corrected. Step 1 gives them (RCUK, Recovery position, Cardiac arrest, Key points)."
+        },
+        {
+          "text": "Step 1, both, medium: No endpoint of CPR.",
+          "resolution": "No change, left out on purpose. The card CPR for an adult holds it."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: Fracture emergency signs and fall from a height were missing.",
+          "resolution": "Corrected. Step 3 lists them (Healthdirect; RCUK, Cervical)."
+        },
+        {
+          "text": "Step 1, 7, both, 4 medium: Wording of possible injury, hip and reader as the injured person.",
+          "resolution": "Corrected. Step 3 is rewritten (NHS, Call 999 if)."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Deciding if able to get up and the two minutes.",
+          "resolution": "Corrected. Step 5 (NHS, What to do if you fall)."
+        },
+        {
+          "text": "Step 3, 7, both, 3 high: The spinal warning came too late, without neck care, airway priority or danger exception.",
+          "resolution": "Corrected. Step 4 comes before any getting up (Healthdirect; RCUK, Cervical)."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Russian comfort wording and what help means.",
+          "resolution": "Corrected. Step 6 (NHS)."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Condition not injured and Russian punctuation.",
+          "resolution": "Corrected. Step 7 uses the call signs and feel able (NHS)."
+        },
+        {
+          "text": "Step 4, both, medium: The card makes crawling mandatory and restricts the support to heavy furniture. The source says to look for any stable support, including a bath or sink, and crawl only if it is out of reach.",
+          "resolution": "Corrected. Step 7 names bath or sink and crawling only if out of reach (NHS)."
+        },
+        {
+          "text": "Step 5, en, low: “Stand up slowly and hold the furniture” can be read as taking hold after standing. The source and Russian text explicitly require holding the support while standing up.",
+          "resolution": "Corrected. Step 8 says to hold on while rising (NHS)."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 3 low: Call for help, no device, personal alarm and covering.",
+          "resolution": "Corrected. Step 9 (NHS, not able to get up)."
+        },
+        {
+          "text": "Step 7, both, 2 high, 3 medium, 2 low: Keep-still condition order, fractures, rolling, position change and pressure sores.",
+          "resolution": "Corrected. Step 10 puts the condition first (NHS; Healthdirect)."
+        },
+        {
+          "text": "Step 8, both, 2 high, 1 medium, 1 low: Urgent advice, fracture assessment, order and balance.",
+          "resolution": "Corrected. Step 11 puts urgent first (NHS; Healthdirect, Key facts)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "9f3b0d1fe6e1bd37",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction not to turn a normally breathing person assumes that every fall involves trauma. The source recommends the recovery position for reduced responsiveness without a need for CPR, except in cases of trauma or agonal breathing.",
+          "resolution": "No change, left out on purpose. A fall is a possible injury, so not turning a person who breathes normally is the safe side."
+        },
+        {
+          "text": "Step 1, 2, both, 1 high, 2 medium: Airway, CPR and bleeding details in the linked cards",
+          "resolution": "No change, the card already covers this. Unconscious but breathing, CPR for an adult and Severe bleeding hold them."
+        },
+        {
+          "text": "Step 2, both, medium: The source calls for immediate attention to life-threatening bleeding alongside safety and responsiveness. Placing the bleeding check after the entire CPR and airway branch may delay its recognition.",
+          "resolution": "No change, left out on purpose. Step 2 follows the unresponsive branch at once."
+        },
+        {
+          "text": "Step 2, ru, low: «Крепко прижмите рану» is an awkward instruction that could be understood as squeezing the wound together. The source specifies firm pressure directly on the bleeding site.",
+          "resolution": "No change, left out on purpose. The Russian is a usual expression for direct pressure."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Broader criteria for the emergency number",
+          "resolution": "No change, left out on purpose. The call is the safe side."
+        },
+        {
+          "text": "Step 3, both, 3 low: Visible bone and Russian wording of the call step",
+          "resolution": "Corrected. Step 3."
+        },
+        {
+          "text": "Step 4, both, 3 high, 1 medium, 1 low: Fall from a height, the danger condition and alertness for the neck",
+          "resolution": "Corrected. Step 4 (RCUK, Cervical spinal motion restriction; Healthdirect)."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Pushing a bone back and fracture care",
+          "resolution": "Corrected. Step 4 says not to push it and names the card Broken bone."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the source's instructions for immobilising a fractured limb with a splint or sling, securing the adjacent joints and checking bandages every 15 minutes for coldness or discolouration. The separate guidance restricting equipment use to trained helpers is relevant to this omission. Healthdirect: splint the limb. NHS leg and arm, as in the card Broken bone: no splint. Kept NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, low: The card omits Healthdirect's additional pre-treatment measures of ice, elevation and pain relief. The source on first aid competence limits medication and equipment use by helpers, and the card does not distinguish those circumstances.",
+          "resolution": "No change, left out on purpose. Ice, raising and medicines are not needed to prevent harm and sources differ."
+        },
+        {
+          "text": "Step 5, both, medium: The self-assessment for pain and injuries comes after the emergency call criteria and movement precautions. Readers who discover an injury during this assessment are not explicitly directed back to those instructions.",
+          "resolution": "No change, the card already covers this. Step 7 allows getting up only without a reason to call."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Double negative and the unclear condition to help the person up",
+          "resolution": "Corrected. Step 6."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 1 low: Getting up with a possible fracture, and unclear wording",
+          "resolution": "Corrected. Step 7 (Healthdirect, While waiting)."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Who calls for help and how",
+          "resolution": "Corrected. Step 9 (NHS, If you do not feel able to get up)."
+        },
+        {
+          "text": "Step 10, both, medium: The blanket instruction to keep still for any possible leg or hip injury extends the source's movement restrictions beyond suspected fracture or spinal injury. The NHS otherwise advises people unable to get up to keep moving while waiting.",
+          "resolution": "No change, left out on purpose. Keeping still with a possible leg or hip injury is the safe side."
+        },
+        {
+          "text": "Step 10, both, 1 high, 1 low: Position change against keeping still, and pressure sores",
+          "resolution": "Corrected. Step 10: the change of position is inside the condition."
+        },
+        {
+          "text": "Step 11, both, medium: Immediate medical attention for a possible fracture is first stated after the getting-up and waiting instructions. A reader with a suspected fracture could begin those actions before discovering the need for immediate assessment.",
+          "resolution": "No change, the card already covers this. Steps 3 and 4 send the reader to a call and to the card Broken bone."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not identify possible concussion symptoms such as confusion, memory problems, dizziness, vomiting or increased sleepiness, or advise stopping physical activity when concussion is suspected. Readers may not recognise these as signs of a possible head injury.",
+          "resolution": "No change, the card already covers this. Step 3 calls for any possible head injury."
+        },
+        {
+          "text": "Step 11, both, 2 low: Routine visit and the word walking",
+          "resolution": "No change, left out on purpose. The timing is clear enough."
+        },
+        {
+          "text": "Step 11, ru, low: «Если беспокоят равновесие или ходьба» is awkward Russian and does not clearly express concern about problems with balance or mobility.",
+          "resolution": "Corrected. Step 11 in Russian."
+        }
+      ]
     }
   ],
   "decision": null

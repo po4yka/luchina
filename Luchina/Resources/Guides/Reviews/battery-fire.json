@@ -1,5 +1,124 @@
 {
-  "content": "4f2482ab2164ddc6",
-  "checks": [],
+  "content": "9f6811ba79db6ccc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4f2482ab2164ddc6",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope did not say lithium-ion or that the devices are examples.",
+          "resolution": "Corrected. The scope now says both and names the hoverboard. The title is unchanged because other cards refer to it. Source: SFRS, What are Lithium-ion batteries."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 1 low: The card did not say to collect nothing, how to pass through smoke and doors, to use the stairs, or where the smoke comes from.",
+          "resolution": "Corrected. Steps 1 and 2 now do. Sources: SFRS, fire section; Fire Kills, escaping through smoke, flat or maisonette."
+        },
+        {
+          "text": "Step 3, both, 2 high: A trapped reader was not told to call or what to do.",
+          "resolution": "Corrected. Step 3 now has the room, the gap, the call, the window and do not jump. Source: Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 3, 4, both, 1 high, 3 medium, 1 low: The call and stay-out steps had no fire condition and missed the meeting place, the headcount and the other people calling.",
+          "resolution": "Corrected. Step 4 now has them. Sources: Fire Kills, Never go back inside and After you have escaped."
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 low: CPR did not require both signs, did not mention the operator and was not explained.",
+          "resolution": "Corrected. Step 5 now has all three. Source: RCUK, Cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, medium: The supplied passages explicitly state the combined CPR trigger of unresponsiveness and abnormal breathing under opioid poisoning, but do not explicitly establish that trigger for smoke exposure. The general cardiac arrest passage instead directs readers to call and follow the call handler’s instructions.",
+          "resolution": "No change, the card already covers this. No response with abnormal breathing is the trigger of the CPR cards, and RCUK states it under opioid poisoning."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 1 low: When to stop CPR, the side position exceptions, safety of the scene and the speaker are not repeated here.",
+          "resolution": "No change, the card already covers this. The CPR cards and \"Unconscious but breathing\" have them, to which step 5 refers."
+        },
+        {
+          "text": "Step 4, en, low: The English text calls for medical help for everyone who breathed smoke. This broadens the source's condition of being affected by smoke to any inhalation, regardless of whether an effect is apparent.",
+          "resolution": "Corrected. Step 5 now says affected by smoke. Source: Fire Kills, After you have escaped."
+        },
+        {
+          "text": "Step 4, ru, medium: «Надышался дымом» can suggest substantial smoke exposure, while the English text covers anyone who breathed smoke. The Russian statement that medical help is needed also gives a less direct instruction than the English imperative to obtain it.",
+          "resolution": "Corrected. The Russian step 5 now says to get help for all on whom the smoke had an effect."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium: Damage was limited to visible signs and missed slow charging, lumps and explosion.",
+          "resolution": "Corrected. Step 6 now has these. Source: SFRS, damaged battery and FAQ."
+        },
+        {
+          "text": "Step 5, both, low: The source recommends checking batteries regularly for damage and paying particular attention after a drop. The card only describes what to do once certain signs are noticed.",
+          "resolution": "No change, left out on purpose. Regular checks are preparation and do not change what to do now."
+        },
+        {
+          "text": "Step 5, both, 3 low: Disposal was in the damaged branch only and the Russian place was vague.",
+          "resolution": "Corrected. New step 7 covers every lithium-ion battery. Source: SFRS, How and where to recycle batteries."
+        },
+        {
+          "text": "Step 6, both, 7 medium, 2 low: The prevention step missed unplugging, flammable things, the device itself, escape routes, the approved charger, damaged chargers, sockets and storage.",
+          "resolution": "Corrected. Steps 8 and 9 now have them. Source: SFRS, Charging and Storing a lithium-ion battery."
+        },
+        {
+          "text": "Step 6, both, 2 low: Cool storage and buying advice are not on the card.",
+          "resolution": "No change, left out on purpose. They are preparation and do not remove a danger during an event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "07af2d9164109906",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 high, 1 medium: The door check was missing and the handle had no source.",
+          "resolution": "Corrected. Step 2 says to check the door and the handle; Ready.gov was added as a source. Sources: Fire Kills; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to open the window before calling for help is missing. Calling from the window does not explicitly tell the reader to open it.",
+          "resolution": "Corrected. Step 3 says to open the window and call for help. Source: Fire Kills, If you cannot escape."
+        },
+        {
+          "text": "Step 3, ru, 2 low: Two Russian phrases were unclear or narrow.",
+          "resolution": "Corrected. Step 3 says where you are, and names bedding."
+        },
+        {
+          "text": "Step 4, ru, high: «Если был пожар» uses the past tense, whereas the English says «If there is a fire». A reader could understand that the fire must be over before calling, although the source says to call as soon as safely outside.",
+          "resolution": "Corrected. The Russian step 4 no longer uses the past tense. Source: Fire Kills, If you discover a fire."
+        },
+        {
+          "text": "Step 5, both, high: «After a fire» and «После пожара» could suggest waiting until the fire is over before giving first aid. The passages call for medical attention after escape and prompt assessment of life-threatening conditions once the scene is safe.",
+          "resolution": "Corrected. Step 5 starts with \"When you are in a safe place\". Source: Resuscitation Council UK."
+        },
+        {
+          "text": "Step 5, both, 2 low: \"Follow the operator\" and one Russian phrase were unclear.",
+          "resolution": "Corrected. Step 5 is corrected."
+        },
+        {
+          "text": "Step 8, ru, medium: «Отключите зарядное устройство» can mean switching the charger off or disconnecting it from the device. The English text and source specifically require unplugging the charger.",
+          "resolution": "Corrected. The Russian step 8 says to take the charger out of the socket. Source: SFRS, Charging."
+        },
+        {
+          "text": "Step 9, both, 4 medium, 1 low: The replacement charger, the extension leads and shared areas were unclear or missing.",
+          "resolution": "Corrected. Step 9 now has them. Source: SFRS, Charging and Storing."
+        },
+        {
+          "text": "Step 3, both, medium: The source limits the warning against jumping to upper floors and explicitly says to wait for rescue. The card makes the prohibition unconditional and omits the instruction to wait.",
+          "resolution": "No change, the card already covers this. Waiting on an upper floor is in the card \"Trapped by a fire\", to which step 3 refers."
+        },
+        {
+          "text": "Step 5, 6, 7, 8, both, 1 high, 5 medium, 4 low: First aid details, disposal and overcharging are in the linked cards or in steps 5, 7 and 8.",
+          "resolution": "No change, the card already covers this. Cards \"Unconscious but breathing\" and the CPR cards; steps 7 and 8."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 6, 7, 8, 9, both, 3 medium, 18 low: Title wording, small wording differences and preparation advice.",
+          "resolution": "No change, left out on purpose. None changes what a person must do during a fire or removes a limit. The title is used by other cards."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "96031d92292dfad6",
+  "content": "f478b59c21265009",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -25,6 +25,172 @@
       "date": "2026-12-26",
       "content": "96031d92292dfad6",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "96031d92292dfad6",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 high, 1 medium, 1 low: Step 1 had no danger check, no confirmation that the power is off, no reason for the water warning, no plug-not-cord warning; the whole supply may need electricity personnel.",
+          "resolution": "Corrected. Step 1 checks danger, switches off only if safe, waits until the power is surely off, names water as a conductor and the plug. Step 2 names electricity workers for live wires. Sources: bhc, First aid for electric shock and Safety tips; hd, waiting for an ambulance."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 1 low: Step 2 was unconditional, the Russian forbade only hands, and \"does not conduct\" had no object.",
+          "resolution": "Corrected. Step 2 now applies only without danger to the helper, forbids contact with any part of the body and says \"does not conduct electricity\". Sources: hd; bhc, First aid."
+        },
+        {
+          "text": "Step 3, both, 2 high, 3 medium, 1 low: Step 3 did not treat every line as live, missed other metal objects and bystanders, the vehicle case and authority clearance, and the Russian was vague.",
+          "resolution": "Corrected. Step 3 has all of these and refers to the card \"Fallen power line\" for a burning vehicle. Sources: bhc, Fallen powerlines and Powerlines and vehicle accidents; hd."
+        },
+        {
+          "text": "Step 3, both, low: Sources give different distances for a fallen line. bhc: more than 8-10 metres; hd: at least 6 metres. Kept bhc ({line} = 10), the same as the card \"Fallen power line\". Applying it to objects that touch the line is the cautious choice. Owner decides.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 medium: The assessment needed the electricity to be off, gave no response check and no airway check.",
+          "resolution": "Corrected. Step 4 starts when it is safe (off or separated), talks and touches arm or shoulder, checks airway and breathing. Sources: hd, First aid; bhc, First aid."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: CPR did not require unresponsiveness, had no speaker or operator advice, and CPR was not expanded.",
+          "resolution": "Corrected. Step 5 requires no response and no normal breathing, turns on the speaker, expands CPR. Sources: hd; rcuk, Cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, high: The referral to the unconscious-but-breathing card gives no warning against moving a person with suspected trauma into the recovery position. A fall following the shock could make this exception relevant before the reader reaches step 5.",
+          "resolution": "Corrected. Step 6 says not to turn a possibly injured person onto the side while the airway stays open, as the card \"Unconscious but breathing\" does. Source: rcuk, Recovery position."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not state the side-lying recovery position for an unresponsive person breathing normally without suspected trauma. The linked card may supply this instruction, but its contents are not provided.",
+          "resolution": "No change, the card already covers this. Step 6 refers to the card \"Unconscious but breathing\", which gives the side position. Source: rcuk, Recovery position."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not say to continue CPR until professionals take over or instruct the rescuer to stop, the person shows signs of responsiveness or normal breathing, or the rescuer becomes exhausted. The linked CPR cards may cover this, but their contents are unavailable.",
+          "resolution": "No change, the card already covers this. The cards \"CPR for an adult\" and \"CPR for a child or an infant\" say when to end CPR. Source: rcuk, Cardiac arrest."
+        },
+        {
+          "text": "Step 5, both, medium: The sources differ on when to call for an ambulance. bhc, First aid: call for an ambulance as a general step; rcuk: call for help early; hd, When should I call: listed signs, otherwise see a doctor. Kept hd (step 7) plus step 10 for everybody. Owner decides.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: The call step missed fast or slow breathing, had an unclear heartbeat limit, did not ask for an ambulance and was hard to read in Russian.",
+          "resolution": "Corrected. Step 7 lists each sign separately and asks for an ambulance. Source: hd, When should I call an ambulance."
+        },
+        {
+          "text": "Step 5, both, high: The card says to call after a fall but omits the warning about possible spinal injury and the instruction to avoid moving the person unless there is further environmental danger. The UK guidance also says to minimise neck movement and prioritise opening the airway when necessary.",
+          "resolution": "Corrected. Step 7 warns of a spine injury after a fall, limits movement of head and neck and names the only reason to move. Sources: bhc, Treating burns; rcuk, Cervical spinal motion restriction."
+        },
+        {
+          "text": "Step 6, both, 1 high, 4 medium, 1 low: Burn care had no condition of response and breathing, no \"cool\" water, no time window, no substitute for running water, no removal of clothing and no calm talk.",
+          "resolution": "Corrected. Step 8 has all of these. Sources: bhc, Treating burns; NHS (burns), What to do."
+        },
+        {
+          "text": "Step 6, both, low: The fixed 20-minute instruction agrees with the NHS and Better Health Channel, but Healthdirect specifies at least 20 minutes. The timer may be understood as a strict upper limit.",
+          "resolution": "Corrected. Step 8 says \"at least\" the cooling time, as hd does; NHS and bhc give the same number. Source: hd, First aid."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 2 low: Loose wrapping around a part was implied, no dressing preference, no warning on ointments or blisters.",
+          "resolution": "Corrected. Step 9 has all of these. Sources: hd, First aid; bhc, Treating burns; NHS (burns)."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: No urgency, no heart check, and the Russian narrowed the injury to organs.",
+          "resolution": "Corrected. Step 10 says as soon as possible, the heart must be checked, and \"tissues inside the body\". Source: hd, complications and When should I call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "328df39b3f3df2e7",
+      "findings": [
+        {
+          "text": "Step 1, 2, both, 3 high, 1 medium: No early call when the power cannot be cut; the live-wire warning came after the action; authorised workers were not named; the Russian put the condition after the action.",
+          "resolution": "Corrected. Step 2 now has the call, then the wait, then the condition, then the action. Sources: RCUK, call for help early; Better Health Channel, First aid for electric shock."
+        },
+        {
+          "text": "Step 1, both, medium: The card presents switching off at the fuse box and unplugging as alternatives. Healthdirect specifies switching off at the mains, removing fuses, turning off all power points and unplugging cords before approaching, while Better Health Channel allows switching off or disconnecting the supply.",
+          "resolution": "No change, left out on purpose. Better Health Channel permits switching off or disconnecting the supply."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction never to touch the person until the power is off conflicts with step 4, which permits touching them once separated from the source. The reader is left uncertain whether to assess someone successfully separated in step 2.",
+          "resolution": "No change, left out on purpose. Step 4 states the exception for a person who is away from the source. The warning in step 1 is not made weaker."
+        },
+        {
+          "text": "Step 3, both, high: The explicit prohibition on using the separation method near fallen power lines appears only after that method has been described. A reader could act on step 2 before recognising that a fallen line is an exception, particularly if they do not know its voltage.",
+          "resolution": "No change, left out on purpose. Step 2 is limited to household electricity, the scope says to stay away from high-voltage lines, and step 3 forbids the method."
+        },
+        {
+          "text": "Step 3, both, low: The card selects more than 10 metres as a single minimum. Better Health Channel says more than 8–10 metres and Healthdirect says at least 6 metres, so the card adopts the more conservative end of the differing recommendations. As in the first check: the sources give different distances. The card keeps more than 10 metres.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, 5, both, 1 medium, 1 low: Clearance for objects near the line; end of CPR.",
+          "resolution": "No change, the card already covers this. Step 3 gives the distance from the line and anything that touches it; the CPR cards say when to stop."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to keep other people back does not explicitly give them the same minimum distance. The source specifically tells bystanders to stay more than 8–10 metres away.",
+          "resolution": "Corrected. Step 3 now keeps other people at the same distance. Source: Better Health Channel, Powerlines and vehicle accidents."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: No fire exception for people in the car; Russian wording under the wire; awkward Russian sentence.",
+          "resolution": "Corrected. Step 3 now has the fire exception, names the car that the line touches and refers to the other card for the way out. Source: Better Health Channel."
+        },
+        {
+          "text": "Step 3, both, medium: The source requires clearance from the proper authorities. The English card separately allows the electricity company to give clearance, and the Russian «электрики» is broader still and could mean individual electricians without authority to declare the scene safe.",
+          "resolution": "Corrected. The Russian step 3 now names the electricity company, not electricians."
+        },
+        {
+          "text": "Step 4, 5, 6, both, 3 medium, 1 low: Airway details, the word ambulance in steps 5 and 6, speakerphone wording, gasping.",
+          "resolution": "No change, left out on purpose. The linked cards give the technique; steps 5 and 6 call the number first and require normal breathing for step 6."
+        },
+        {
+          "text": "Step 4, both, medium: The initial assessment omits checking for life-threatening bleeding, which the UK guidelines prioritise alongside safety and responsiveness. This could matter after a fall or vehicle accident.",
+          "resolution": "Corrected. Step 4 now sends the reader to the card Severe bleeding. Source: RCUK, structured assessment."
+        },
+        {
+          "text": "Step 5, both, high: The card postpones the emergency call until after the airway and breathing checks and the choice between steps 5 and 6. Healthdirect says to make sure an ambulance has been called as soon as the person is found unresponsive.",
+          "resolution": "No change, the card already covers this. Steps 5 and 6 both call the emergency number first when there is no response."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the positive instruction to place a normally breathing person with reduced responsiveness in the recovery position when there is no trauma. It refers to another card and addresses only complete unresponsiveness, leaving partially responsive people outside this instruction.",
+          "resolution": "No change, left out on purpose. A person who lost consciousness is in step 7; the card Unconscious but breathing has the side position."
+        },
+        {
+          "text": "Step 6, both, high: The qualification 'while the airway stays open' could imply that a person with trauma should be turned onto their side if the airway closes. The UK guidance prohibits the recovery position in trauma and gives separate instructions for opening the airway while stabilising the neck, including rolling a face-down person onto their back with help if necessary.",
+          "resolution": "No change, left out on purpose. Owner decision 5: turn a possibly injured person only if the airway cannot be kept open."
+        },
+        {
+          "text": "Step 7, both, medium: The card requires a very fast or very slow heartbeat. This matches Healthdirect's detailed list but is narrower than its opening warning, which calls for an ambulance for a slow or fast heartbeat without the qualifier 'very'. As in the first check: the sources differ on when to call for an ambulance.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, low: The phrase 'fell from a height' may suggest a substantial height, whereas Healthdirect includes anyone who fell from above ground level without specifying a minimum height.",
+          "resolution": "Corrected. Step 7 now says any height, even a low one. Source: Healthdirect, When should I call an ambulance."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Emergency department instead of an ambulance for a burn; place of the spine warning; details for an alert person.",
+          "resolution": "No change, left out on purpose. Step 7 is stricter and names the fall; asking the person means the person is awake."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 low: Movement was limited to danger only and the Russian said new danger.",
+          "resolution": "Corrected. Step 7 now also allows movement to keep the airway open. Source: RCUK, Cervical spinal motion restriction."
+        },
+        {
+          "text": "Step 8, both, medium: The card makes complete power disconnection an absolute condition for burn care, even after safe separation from the source under step 2. The burn passages require safety, responsiveness and steady breathing and do not explicitly impose this additional condition after separation.",
+          "resolution": "No change, left out on purpose. Water near a live source is dangerous, so the card keeps the power-off condition for cooling."
+        },
+        {
+          "text": "Step 8, 9, 10, both, 3 medium, 5 low: Start of the time window, reassurance, tight film, plasters, butter, doctor or ambulance, driving, medicines.",
+          "resolution": "No change, left out on purpose. The card already says as soon as possible, not to wrap the film, a non-stick dressing, and calls an ambulance for every burn."
+        },
+        {
+          "text": "Step 8, 9, ru, 2 low: The Russian forbade tearing and puncturing instead of removing and bursting.",
+          "resolution": "Corrected. Steps 8 and 9 now agree with the English and the NHS."
+        }
+      ]
     }
   ],
   "decision": null

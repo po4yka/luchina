@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.walk",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "arm": {
       "title": "Broken arm or wrist",
@@ -43,6 +43,15 @@
       "published": "2024-10-01",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -51,6 +60,24 @@
       "unit": "minute",
       "source": "arm",
       "quote": "injured area for up to 20 minutes every 2 to 3 hours"
+    },
+    "gap-min": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "arm",
+      "quote": "injured area for up to 20 minutes every 2 to 3 hours"
+    },
+    "gap-max": {
+      "amount": 3,
+      "unit": "hour",
+      "source": "arm",
+      "quote": "injured area for up to 20 minutes every 2 to 3 hours"
+    },
+    "check": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "fracture",
+      "quote": "Check every 15 minutes that the bandages aren't too tight"
     }
   },
   "title": {
@@ -58,18 +85,34 @@
     "ru": "Перелом"
   },
   "scope": {
-    "en": "For a possible broken arm, wrist, leg or hip. It is often not possible to see whether a bone is broken.",
-    "ru": "Для возможного перелома руки, запястья, ноги или шейки бедра. Часто нельзя понять по виду, сломана ли кость."
+    "en": "For a possible broken arm, wrist, leg or hip. Signs are pain, swelling, bruising, difficulty moving, a twisted or unusual shape, or a shorter leg. A young child may cry and not move the injured part. It can be hard to tell: if you think a bone is broken, get medical help at once, also if it does not look serious.",
+    "ru": "При подозрении на перелом руки, запястья, ноги или бедра у тазобедренного сустава. Признаки: боль, отёк, синяк, трудно двигать повреждённым местом, искривление или необычная форма, нога стала короче. Маленький ребёнок может плакать и не двигать повреждённой рукой или ногой. Понять это бывает трудно: если думаете, что кость сломана, сразу получите медицинскую помощь, даже если всё выглядит несерьёзно."
   },
   "terms": {
-    "en": "fracture broken bone arm wrist leg hip sling splint sprain dislocation",
-    "ru": "перелом сломал кость рука запястье нога бедро шейка бедра шина косынка вывих растяжение ушиб"
+    "en": "fracture broken bone arm wrist leg hip sling splint sprain dislocation swelling bruise cast",
+    "ru": "перелом сломал кость рука запястье нога бедро шейка бедра шина косынка вывих растяжение ушиб отёк синяк гипс"
   },
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number or go to hospital at once if a bone comes through the skin, the arm or leg is bent or has changed colour, there is numbness or tingling, or a wound bleeds heavily. After a serious accident, or if the head, neck or back can be injured, call and do not move the person unless there is danger.",
-        "ru": "Сразу звоните в экстренную службу или отправляйтесь в больницу, если кость вышла через кожу, рука или нога искривлена либо изменила цвет, есть онемение или покалывание или рана сильно кровоточит. После серьёзной аварии или если могли пострадать голова, шея или спина, звоните и не перемещайте человека, если ему ничего не угрожает."
+        "en": "Call for an ambulance if there was a major accident, the person is unconscious, or the head, neck or back may be injured. If the head, neck or back may be injured, do not move the person unless they are in danger. If the person does not respond and does not breathe normally, start CPR (cardiopulmonary resuscitation). Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
+        "ru": "Вызывайте скорую, если произошла крупная авария, человек без сознания либо могли пострадать голова, шея или спина. Если могли пострадать голова, шея или спина, перемещайте человека, только если ему угрожает опасность. Если он не реагирует и не дышит нормально, начинайте сердечно-лёгочную реанимацию (СЛР). Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "fracture",
+          "passage": "Introduction"
+        },
+        {
+          "source": "fracture",
+          "passage": "When should I call for an ambulance or go to the emergency department?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call for an ambulance or go to a hospital emergency department at once if there is severe pain, the arm or leg is twisted, bent, has an odd shape or has changed colour, the injured part is numb or tingles, a wound bleeds heavily, or there is any bad cut or wound on an injured leg. If a bone comes through the skin or the hip may be broken, call an ambulance.",
+        "ru": "Сразу вызывайте скорую или отправляйтесь в приёмное отделение больницы, если боль сильная, рука или нога вывернута, искривлена, необычной формы или изменила цвет, повреждённое место онемело или покалывает, рана сильно кровоточит либо на повреждённой ноге есть любая серьёзная рана или порез. Если кость вышла через кожу или возможен перелом бедра у тазобедренного сустава, вызывайте скорую."
       },
       "support": [
         {
@@ -83,13 +126,21 @@
         {
           "source": "fracture",
           "passage": "When should I call for an ambulance or go to the emergency department?"
+        },
+        {
+          "source": "sjabone",
+          "passage": "What to do"
+        },
+        {
+          "source": "hip",
+          "passage": "Call 999 or go to A&E if: Information"
         }
       ]
     },
     {
       "text": {
-        "en": "Also call if there is severe pain in the hip or groin after a fall, or the person cannot walk or put weight on the leg. Call if the skin is cold and sweaty, pale, blue or grey, or the breathing is fast or difficult.",
-        "ru": "Также звоните, если после падения сильно болит тазобедренный сустав или пах либо человек не может ходить и опираться на ногу. Звоните, если кожа холодная и потная, бледная, синяя или серая либо дыхание частое или затруднённое."
+        "en": "Also call an ambulance if, after a fall or injury, there is severe hip pain, or the person cannot walk or cannot put weight on the leg. Call an ambulance if the skin is cold and sweaty, or the skin, lips or tongue are pale, blue, grey or blotchy (on brown or black skin, look at the palms and soles). Call an ambulance for a fast or weak pulse, difficult breathing, or fast and shallow breathing.",
+        "ru": "Также вызывайте скорую, если после падения или травмы сильно болит у тазобедренного сустава либо человек не может ходить или не может опираться на ногу. Вызывайте скорую, если кожа холодная и потная или кожа, губы или язык бледные, синие, серые или в пятнах (на смуглой или тёмной коже смотрите на ладони и подошвы). Вызывайте скорую при частом или слабом пульсе, затруднённом либо частом и поверхностном дыхании."
       },
       "support": [
         {
@@ -108,10 +159,66 @@
     },
     {
       "text": {
-        "en": "If there is a wound, stop the bleeding: press on it with a clean cloth or dressing. Never try to push a bone back into place.",
-        "ru": "Если есть рана, остановите кровь: прижмите её чистой тканью или повязкой. Никогда не пытайтесь вправить кость."
+        "en": "A broken hip needs hospital at once: call an ambulance, do not go by car. Hip pain after a fall needs urgent medical help, also if it is not severe. Pain in the groin or upper leg can also be a sign of a broken hip. With other breaks, the injured person must not drive: somebody else drives, or call an ambulance. Bring the medicines that the person takes.",
+        "ru": "Перелом бедра у тазобедренного сустава нужно сразу лечить в больнице: вызывайте скорую, не везите пострадавшего на обычной машине. Боль у этого сустава после падения требует срочной медицинской помощи, даже если она не сильная. На такой перелом может указывать и боль в паху или в верхней части ноги. При других переломах пострадавшему нельзя садиться за руль: пусть отвезёт кто-то другой, или вызовите скорую. Возьмите с собой лекарства, которые принимает пострадавший."
       },
       "support": [
+        {
+          "source": "hip",
+          "passage": "Introduction"
+        },
+        {
+          "source": "hip",
+          "passage": "When and where to get medical help"
+        },
+        {
+          "source": "hip",
+          "passage": "Call 999 or go to A&E if: Information"
+        },
+        {
+          "source": "arm",
+          "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "hip",
+          "passage": "Symptoms of a broken hip"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the injured person as still as possible. Check for other broken bones. Never try to push a bone back into place.",
+        "ru": "Пострадавший должен двигаться как можно меньше. Проверьте, нет ли других переломов. Никогда не пытайтесь вправить кость."
+      },
+      "support": [
+        {
+          "source": "leg",
+          "passage": "While you're waiting to get medical help"
+        },
+        {
+          "source": "arm",
+          "passage": "Things to do while you're waiting to see a doctor"
+        },
+        {
+          "source": "fracture",
+          "passage": "What should I do while waiting for the ambulance?"
+        },
+        {
+          "source": "sjabone",
+          "passage": "What to do"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is a wound, cover it with a sterile dressing or a clean cloth without fluff. If it bleeds, press on it. But if a bone comes through the skin, or the break can be under the wound, press around the wound, never on the bone or on the place of the possible break. Then hold the dressing with a bandage. Every {check} minutes, check that the bandage is not too tight: the hand or foot must not feel cold or change colour.",
+        "ru": "Если есть рана, накройте её стерильной повязкой или чистой тканью без ворса. Если рана кровоточит, прижмите её. Но если кость вышла через кожу или перелом может быть под раной, нажимайте вокруг раны, ни в коем случае не на кость и не на место возможного перелома. Затем закрепите повязку бинтом. Каждые {check} минут проверяйте, не слишком ли тугая повязка: кисть или стопа не должны холодеть или менять цвет."
+      },
+      "support": [
+        {
+          "source": "sjabone",
+          "passage": "What to do"
+        },
         {
           "source": "leg",
           "passage": "While you're waiting to get medical help"
@@ -128,8 +235,8 @@
     },
     {
       "text": {
-        "en": "Arm or wrist: take off rings, bracelets and a watch before it swells. Support the arm with a sling, for example from a towel. Do not use the arm.",
-        "ru": "Рука или запястье: снимите кольца, браслеты и часы, пока не начался отёк. Подвяжите руку, например полотенцем. Не двигайте этой рукой и не нагружайте её."
+        "en": "Arm or wrist: remove a watch and all jewellery, such as rings and bracelets, because the fingers, wrist and hand can swell. Support the arm with a sling, for example from a towel. Do not use the injured arm or wrist.",
+        "ru": "Рука или запястье: снимите часы и все украшения, например кольца и браслеты, потому что пальцы, запястье и кисть могут отечь. Подвесьте руку на косынку, например из полотенца. Не пользуйтесь повреждённой рукой и запястьем."
       },
       "support": [
         {
@@ -140,8 +247,8 @@
     },
     {
       "text": {
-        "en": "Hold a cold pack in a cloth gently on the injured arm or wrist for not more than {cold} minutes at a time.",
-        "ru": "Осторожно прикладывайте к повреждённой руке или запястью холод, завёрнутый в ткань, не дольше чем на {cold} минут за один раз."
+        "en": "Gently hold an ice pack or a bag of frozen peas, wrapped in a cloth, on the injured arm or wrist for up to {cold} minutes at a time, every {gap-min} to {gap-max} hours.",
+        "ru": "Осторожно прикладывайте к повреждённой руке или запястью пакет со льдом или замороженным горошком, завёрнутый в ткань: не дольше {cold} минут за раз, каждые {gap-min}–{gap-max} часа."
       },
       "support": [
         {
@@ -153,8 +260,8 @@
     },
     {
       "text": {
-        "en": "Leg: do not move the leg, raise it or stand on it. Put clothing or a blanket around it for support.",
-        "ru": "Нога: не двигайте ногой, не поднимайте её и не вставайте на неё. Обложите ногу одеждой или одеялом для опоры."
+        "en": "Leg: do not move the leg. Do not put weight on it. Do not raise it. Put clothing or a blanket around it for support.",
+        "ru": "Нога: не двигайте ногой. Не опирайтесь на неё. Не поднимайте её. Обложите ногу одеждой или одеялом для опоры."
       },
       "support": [
         {
@@ -165,21 +272,13 @@
     },
     {
       "text": {
-        "en": "Do not eat or drink while you wait: surgery can be necessary. The injured person must not drive. Get medical help for any possible break, also if it does not look serious.",
-        "ru": "Пока ждёте помощи, не ешьте и не пейте: может понадобиться операция. Пострадавшему нельзя садиться за руль. При любом подозрении на перелом обратитесь за медицинской помощью, даже если он не выглядит серьёзным."
+        "en": "The injured person must not eat or drink while waiting: surgery can be necessary.",
+        "ru": "В ожидании помощи пострадавшему нельзя есть и пить: может понадобиться операция."
       },
       "support": [
         {
           "source": "arm",
           "passage": "Things to do while you're waiting to see a doctor"
-        },
-        {
-          "source": "arm",
-          "passage": "Go to A&E or call 999 if: Information"
-        },
-        {
-          "source": "arm",
-          "passage": "Introduction"
         },
         {
           "source": "leg",

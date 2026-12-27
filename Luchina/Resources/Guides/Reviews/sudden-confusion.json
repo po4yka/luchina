@@ -1,5 +1,5 @@
 {
-  "content": "b9a96b8ce4b92bd6",
+  "content": "402bf46e9fba8d31",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -29,6 +29,79 @@
       "date": "2026-12-26",
       "content": "b9a96b8ce4b92bd6",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b9a96b8ce4b92bd6",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card makes emergency help conditional on uncertainty or failure to answer the questions. The source requires immediate medical help for any sudden confusion, even if the person answers correctly.",
+          "resolution": "Corrected. Step 3 says to call for any sudden confusion, also with correct answers (NHS, Go to A&E or call 999)."
+        },
+        {
+          "text": "Step 1, both, high: The card puts questions before checking immediate safety and responsiveness. The first aid guidelines give these checks priority, which matters particularly if carbon monoxide is present or the person is already unresponsive.",
+          "resolution": "Corrected. Safety and response are steps 1 and 2 (RCUK, Expectations, Structured assessment)."
+        },
+        {
+          "text": "Step 2, both, 2 high, 3 medium: Carbon monoxide order, condition, medical advice, appliances and no smell.",
+          "resolution": "Corrected. Step 1: stop the suspected appliance, go outside, call, no re-entry without medical advice, no colour or smell; other ill people are an example (NHS, Carbon monoxide)."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Stroke referral lacks a call, the time window and signs.",
+          "resolution": "Corrected. Step 5 lists the signs, says to call an ambulance and gives the window (NHS, Stroke)."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: No ban on sugar by mouth when unresponsive, no sugar limit, only diabetes.",
+          "resolution": "Corrected. Steps 2 and 6 give no food when unresponsive, the limit and undernourishment (NHS Low blood sugar; RCUK, Hypoglycaemia)."
+        },
+        {
+          "text": "Step 5, both, 2 high, 2 medium: Recovery position and CPR branch: condition, call, operator, injury, abbreviation.",
+          "resolution": "Corrected. Step 2 gives both branches with conditions and names the CPR cards (RCUK)."
+        },
+        {
+          "text": "Card, both, 2 medium, 1 low: The scope had an unsupported age claim and missed forms of confusion.",
+          "resolution": "Corrected. The scope now follows NHS, How to tell if someone is confused."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Emergency department and another driver were missing.",
+          "resolution": "Corrected. Steps 3 and 4 name them (NHS)."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Reassurance, where the person is, and the time limit of no questions.",
+          "resolution": "Corrected. Step 7 follows the NHS waiting list."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Medicines: take them, and write them down only if possible.",
+          "resolution": "Corrected. Step 8 says so (NHS)."
+        },
+        {
+          "text": "Step 6, both, low: Giving the list to the medical team is an inference.",
+          "resolution": "No change, left out on purpose. Kept from the earlier card: it is a reasonable and harmless use of the list."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Self-diagnosis limit and short cause list.",
+          "resolution": "Corrected. Step 9 lists the NHS causes and says not to find the cause yourself."
+        },
+        {
+          "text": "Card, both, low: The card omits the explicit warning that some causes of sudden confusion can be life-threatening and require assessment and treatment as soon as possible.",
+          "resolution": "Corrected. Step 3 says it can be life-threatening (NHS)."
+        },
+        {
+          "text": "Step 1, both, 2 low: It was unclear whom to ask.",
+          "resolution": "Corrected. Step 3 asks the person their own name and age."
+        },
+        {
+          "text": "Step 2, both, 2 low: Who gives the advice was unclear.",
+          "resolution": "Corrected. Step 1 says medical advice."
+        },
+        {
+          "text": "Step 3, both, 2 low: Unclear stroke sign wording.",
+          "resolution": "Corrected. Step 5 is rewritten."
+        }
+      ]
     }
   ],
   "decision": null

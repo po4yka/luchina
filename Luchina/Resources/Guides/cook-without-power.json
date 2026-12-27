@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cooktop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "foodstock": {
       "title": "Food",
@@ -106,6 +106,15 @@
       "published": "2025-10-28",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -132,6 +141,54 @@
       "unit": "fahrenheit",
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot-f": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "grill-feet": {
+      "amount": 10,
+      "unit": "foot",
+      "source": "fires",
+      "quote": "at least 10 feet away from siding and deck railings"
+    },
+    "bleach": {
+      "amount": 1,
+      "unit": "count",
+      "source": "foodstock",
+      "quote": "one part bleach to 10 parts water"
+    },
+    "water": {
+      "amount": 10,
+      "unit": "count",
+      "source": "foodstock",
+      "quote": "one part bleach to 10 parts water"
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "fridge": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "after 4 hours without power"
     }
   },
   "title": {
@@ -143,14 +200,14 @@
     "ru": "Как безопасно поесть, когда плита не работает."
   },
   "terms": {
-    "en": "cook food grill camping stove power cut warm meal",
-    "ru": "готовить еда мангал горелка туристическая плитка нет света разогреть консервы"
+    "en": "cook food grill camping stove power cut warm meal carbon monoxide can grill outdoors",
+    "ru": "готовить еда мангал горелка туристическая плитка нет света разогреть консервы угарный газ гриль банка на улице"
   },
   "steps": [
     {
       "text": {
-        "en": "If you can, eat food that needs no cooking. You can eat factory-made canned food cold.",
-        "ru": "Если можно, ешьте то, что не нужно готовить. Заводские консервы можно есть холодными."
+        "en": "If you can, eat food that needs no cooking and no fridge. You can eat factory-made canned food cold only if it does not need a fridge, the can was not open and it has no damage.",
+        "ru": "Если можно, ешьте то, что не нужно ни готовить, ни держать в холодильнике. Заводские консервы можно есть холодными, только если им не нужен холодильник, банка не была открыта и не повреждена."
       },
       "support": [
         {
@@ -158,15 +215,39 @@
           "passage": "Cooking"
         },
         {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        },
+        {
           "source": "powercut",
           "passage": "Actions to take to prepare for a power cut"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
         }
       ]
     },
     {
       "text": {
-        "en": "Use a grill or a camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows. Never use it in a home, a vehicle, a garage, a shed or a tent.",
-        "ru": "Мангал и туристическую горелку зажигайте только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, гараже, сарае или палатке."
+        "en": "Throw away food from a can that is swollen, dented, rusty or leaking, even if the food looks good. Also throw away food with an unusual look, smell, colour or texture. If flood water may have touched food, do not eat it before you check it with the card “Food after a flood”.",
+        "ru": "Выбросьте еду из вздутой, помятой, ржавой или протекающей банки, даже если она выглядит хорошо. Выбросьте и еду с необычным видом, запахом, цветом или консистенцией. Если паводковая вода могла попасть на еду, не ешьте её, пока не проверите по карточке «Еда после наводнения»."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        },
+        {
+          "source": "foodpower",
+          "passage": "If Flooding Occurs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a charcoal grill, a barbecue or a camping stove only outdoors, at least {away} metres ({away-feet} feet) from windows. Never use it in a home, a vehicle, a camper, a garage, a shed or a tent: it gives off carbon monoxide, a poison gas that you cannot see or smell.",
+        "ru": "Угольным грилем, мангалом и туристической горелкой пользуйтесь только на улице, не ближе {away} метров ({away-feet} футов) от окон. Никогда не пользуйтесь ими в доме, машине, автодоме, гараже, сарае или палатке: они выделяют угарный газ. Это яд без цвета и запаха."
       },
       "support": [
         {
@@ -176,6 +257,10 @@
         {
           "source": "co",
           "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
         },
         {
           "source": "cohome",
@@ -189,10 +274,14 @@
     },
     {
       "text": {
-        "en": "Change a gas cartridge only outdoors, away from flames and sparks.",
-        "ru": "Меняйте газовый картридж только на улице, вдали от огня и искр."
+        "en": "Put a grill or barbecue at least {grill-feet} feet from walls and deck railings, and not below a roof edge or branches. Change a gas cartridge only outdoors, away from flames, sparks and all other things that can light the gas. If you smell gas, use the card “Smell of gas”.",
+        "ru": "Ставьте гриль или мангал не ближе {grill-feet} футов от стен и перил террасы, не под краем крыши и не под ветками. Газовый баллончик (картридж) меняйте только на улице, вдали от пламени, искр и всего другого, что может поджечь газ. Если пахнет газом, действуйте по карточке «Пахнет газом»."
       },
       "support": [
+        {
+          "source": "fires",
+          "passage": "Cooking"
+        },
         {
           "source": "cuts",
           "passage": "Cooking"
@@ -201,13 +290,17 @@
     },
     {
       "text": {
-        "en": "Stay near the flame. Keep children away. Keep a lid near the pan. If the pan catches fire, use the card “Kitchen fire”.",
-        "ru": "Не отходите от огня. Не подпускайте детей. Держите рядом крышку. Если еда загорелась, действуйте по карточке «Пожар на кухне»."
+        "en": "Stay near the flame and watch the food. If you go away, even for a short time, turn off the burner. Turn it off also if you see smoke or the grease starts to boil. Turn pot handles to the back so that no one can bump or pull them. Never leave children alone near the stove or the grill. Keep a lid or a baking tray near you.",
+        "ru": "Не отходите от огня и следите за едой. Если отходите даже ненадолго, выключайте горелку. Выключите её и тогда, когда пошёл дым или закипел жир. Поворачивайте ручки кастрюль и сковород назад, чтобы их нельзя было задеть или потянуть. Не оставляйте детей одних рядом с горелкой, грилем или мангалом. Держите рядом крышку или противень."
       },
       "support": [
         {
           "source": "pan",
           "passage": "Messages to share"
+        },
+        {
+          "source": "fires",
+          "passage": "Cooking"
         },
         {
           "source": "fires",
@@ -217,32 +310,84 @@
     },
     {
       "text": {
-        "en": "Before you heat food in a can, remove the label, wash and disinfect the can, and open it.",
-        "ru": "Прежде чем греть еду в банке, снимите этикетку, вымойте и обеззаразьте банку и откройте её."
+        "en": "If a pan catches fire and the fire is very small and the way out is clear, cover the pan with the lid or the baking tray at once. If not, get everyone out and call the emergency number. Then use the card “Kitchen fire”.",
+        "ru": "Если загорелась сковорода или кастрюля, огонь совсем маленький и путь к выходу свободен, сразу накройте её крышкой или противнем. Если это не так, выведите всех на улицу и позвоните в экстренную службу. Затем действуйте по карточке «Пожар на кухне»."
+      },
+      "support": [
+        {
+          "source": "pan",
+          "passage": "Messages to share"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you heat food in a can, remove the label and wash the can well with safe water. Disinfect it with {bleach} part bleach to {water} parts water. Then open the can. Do not use this method for a can that flood water may have touched: use the card “Food after a flood”.",
+        "ru": "Прежде чем греть еду в банке, снимите этикетку и хорошо вымойте банку безопасной водой. Обеззаразьте её раствором: {bleach} часть отбеливателя на {water} частей воды. Затем откройте банку. Для банки, которой могла коснуться паводковая вода, этот способ не подходит: действуйте по карточке «Еда после наводнения»."
       },
       "support": [
         {
           "source": "foodstock",
           "passage": "Cooking"
+        },
+        {
+          "source": "foodpower",
+          "passage": "How To Save Undamaged Food Packages Exposed to Flood Water"
         }
       ]
     },
     {
       "text": {
-        "en": "Cook meat, fish and eggs from the fridge or freezer only if they stayed at {cold} °C ({cold-f} °F) or below. Then cook them completely. If you are not sure, use the card “Food after a power cut”.",
-        "ru": "Мясо, рыбу и яйца из холодильника или морозильника готовьте, только если они оставались не теплее {cold} °C ({cold-f} °F). Готовьте их до полной готовности. Если не уверены, действуйте по карточке «Еда после отключения электричества»."
+        "en": "Throw away meat, poultry, fish, eggs, leftovers and other food that spoils quickly if it was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more. At room temperature the limit is also {warm} hours, and {heat} hour in great heat, above {hot} °C ({hot-f} °F) outdoors. If you have no thermometer and nothing kept the food cold, throw away this food from the fridge after {fridge} hours without power. Cooking does not make such food safe.",
+        "ru": "Мясо, птицу, рыбу, яйца, остатки блюд и другие скоропортящиеся продукты выбросьте, если они {warm} часа или дольше были при {cold} °C ({cold-f} °F) или теплее. При комнатной температуре срок тоже {warm} часа, а в сильную жару, когда на улице выше {hot} °C ({hot-f} °F), — {heat} час. Если нет термометра и холод ничем не поддерживали, выбросьте такие продукты из холодильника после {fridge} часов без электричества. Тепловая обработка не сделает такую еду безопасной."
+      },
+      "support": [
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        },
+        {
+          "source": "outage",
+          "passage": "Returning After A Power Outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        },
+        {
+          "source": "foodhot",
+          "passage": "Check Time and Temperatures"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cook meat, poultry, fish and eggs from the fridge or freezer only if the step above does not make you throw them away. Cook them completely, to a safe temperature inside, and check with a food thermometer. You cannot judge by look or smell, and never taste food to check it. If you are not sure, throw it away. The card “Food after a power cut” tells you more.",
+        "ru": "Мясо, птицу, рыбу и яйца из холодильника или морозильника готовьте, только если по предыдущему шагу их не нужно выбросить. Доводите их до полной готовности: внутри должна быть безопасная температура. Проверяйте пищевым термометром. По виду и запаху судить нельзя, и пробовать еду для проверки тоже нельзя. Если не уверены, выбросьте. Подробнее — в карточке «Еда после отключения электричества»."
       },
       "support": [
         {
           "source": "foodpower",
           "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
         }
       ]
     },
     {
       "text": {
-        "en": "If anyone gets a headache or feels dizzy or sick near a flame, go into the fresh air at once and use the card “Carbon monoxide”.",
-        "ru": "Если рядом с огнём у кого-то заболела или закружилась голова или его тошнит, сразу выйдите на свежий воздух и действуйте по карточке «Угарный газ»."
+        "en": "If a carbon monoxide alarm sounds, or anyone gets a headache, feels dizzy, sick (nausea), weak or confused, vomits, finds it hard to breathe, has chest or muscle pain or loses consciousness, get out into the fresh air at once, away from the grill or stove, and take everyone with you. Do not look for the source. Turn off the burner only if this does not delay you. Call the emergency number from outside. Do not go back inside, even if the alarm stops or you feel better. Use the card “Carbon monoxide”.",
+        "ru": "Сразу выйдите на свежий воздух, подальше от гриля или горелки, и выведите всех, если сработал датчик угарного газа или у кого-то головная боль, головокружение, тошнота, рвота, слабость, спутанность сознания, одышка, боль в груди или мышцах либо потеря сознания. Не ищите источник газа. Выключайте горелку, только если это вас не задержит. С улицы позвоните в экстренную службу. Не возвращайтесь в помещение, даже если датчик замолчал или стало лучше. Действуйте по карточке «Угарный газ»."
       },
       "support": [
         {
@@ -252,6 +397,14 @@
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ]
     }

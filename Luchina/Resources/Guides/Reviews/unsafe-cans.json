@@ -1,5 +1,79 @@
 {
-  "content": "b5b3b0831cbf7dff",
-  "checks": [],
+  "content": "c8960613f1323c5c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b5b3b0831cbf7dff",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card omits the instruction not to drive yourself to the emergency department.",
+          "resolution": "Corrected. Step 1: do not drive yourself to hospital. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: The emergency step lacked signs, the call on suspicion and clear English.",
+          "resolution": "Corrected. Step 1 adds slurred speech, face and eye muscles, call on suspicion, and new wording. Source: NHS; CDC, symptoms."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Early and digestive signs and the time of onset were missing.",
+          "resolution": "Corrected. New step 3. Source: WHO, symptoms; CDC; FDA, Take Action."
+        },
+        {
+          "text": "Step 1, both, low: The card says to call for any difficulty breathing, whereas the NHS standalone emergency criterion specifies severe difficulty breathing. The broader advice is consistent with CDC guidance for suspected botulism, but the distinction is lost.",
+          "resolution": "No change, left out on purpose. NHS names severe breathing difficulty for the separate trigger, but CDC treats any suspected botulism as an emergency. The card keeps the broader, safer trigger."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Infant and child signs were incomplete or changed.",
+          "resolution": "Corrected. Step 2: floppy parts, quieter, always sleepy, less facial expression, constipation; any child. Source: NHS; CDC. Slow pupils are left out because a parent cannot judge them reliably."
+        },
+        {
+          "text": "Step 3, both, low: The instruction prohibits tasting food that the reader already distrusts. The CDC gives the broader warning never to taste food to determine whether it is safe.",
+          "resolution": "Corrected. Step 4: never taste food to check it. Source: CDC, after a power outage."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 5 low: The discard step had unclear open containers and lacked use-by date, bottles, texture, damage examples and the container.",
+          "resolution": "Corrected. Step 5 is rewritten. Source: NHS, lower your risk; CDC; FDA."
+        },
+        {
+          "text": "Step 4, both, low: The detailed list of open containers, spurting liquid or foam and mould comes from a passage about flooding. The card presents the entire list as general guidance without preserving that context, although other passages support rejecting contaminated food generally.",
+          "resolution": "No change, left out on purpose. CDC botulism prevention gives the general rule to discard contaminated food, so the list does not need a flood condition."
+        },
+        {
+          "text": "Step 4, both, medium: The card gives an unconditional disposal instruction even though its scope includes suspected illness. WHO says food samples associated with suspected cases must be obtained immediately, sealed and sent for testing, so immediate disposal could prevent investigation.",
+          "resolution": "Corrected. New step 6: keep the rest of the food sealed and marked when someone is ill. Source: WHO, foodborne botulism."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium, 2 low: The home-preserve step made an unsupported risk claim and lacked pressure canning, shop food and discard.",
+          "resolution": "Corrected. Step 7. Source: CDC, Botulism Prevention."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: The boiling list was not the CDC list.",
+          "resolution": "Corrected. Step 8 names home-canned tomatoes, low-acid home-canned food and fermented Alaska Native food. Source: CDC."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium, 1 low: Boiling could seem to rescue suspect food, and the timer and altitude were unclear.",
+          "resolution": "Corrected. Step 8 says boil the food, even if it seems good, that the timer excludes altitude time, and that boiling does not make suspect food safe. Source: CDC; WHO."
+        },
+        {
+          "text": "Step 6, both, medium: The altitude adjustment is given only in feet, which may be difficult to use offline in countries where elevation is given in metres. Neither the card nor the supplied CDC footnote explains how to handle a partial 1,000-foot increment.",
+          "resolution": "No change, left out on purpose. The source gives feet only; conversion is not permitted."
+        },
+        {
+          "text": "Step 7, both, low: The card does not explicitly identify pickled foods as requiring refrigeration after opening. The CDC names both canned and pickled foods.",
+          "resolution": "Corrected. Step 9 adds pickled food. Source: CDC."
+        },
+        {
+          "text": "Step 8, both, medium: The warning omits products made with honey, including honey pacifiers. A caregiver could interpret the instruction as applying only to honey given directly.",
+          "resolution": "Corrected. Step 10 adds honey products and dummies. Source: CDC, Infant botulism."
+        },
+        {
+          "text": "Card, both, 2 low: The scope did not say after eating.",
+          "resolution": "Corrected. Scope is rewritten in both languages."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

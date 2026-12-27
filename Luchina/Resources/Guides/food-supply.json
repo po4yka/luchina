@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "powercut": {
       "title": "Power cuts",
@@ -68,14 +68,14 @@
     "ru": "Как подготовить еду на несколько дней без магазинов, электричества и воды из крана."
   },
   "terms": {
-    "en": "food supply stock emergency kit canned water storage",
-    "ru": "запас еды продукты консервы вода тревожный чемоданчик чс крупа хранение"
+    "en": "food supply stock emergency kit canned water storage water shelf expiry",
+    "ru": "запас еды продукты консервы вода тревожный чемоданчик чс крупа хранение запас воды срок годности"
   },
   "steps": [
     {
       "text": {
-        "en": "Keep food for at least {days} days that needs no fridge and no cooking.",
-        "ru": "Держите запас еды не меньше чем на {days} дня: такой, которую не нужно готовить и хранить в холодильнике."
+        "en": "Keep enough food for at least {days} days that does not spoil and needs no fridge, cooking, water or special preparation.",
+        "ru": "Держите запас еды не меньше чем на {days} дня: это должны быть продукты, которые не портятся и для которых не нужны холодильник, готовка, вода или особое приготовление."
       },
       "support": [
         {
@@ -90,8 +90,8 @@
     },
     {
       "text": {
-        "en": "Choose food that your family eats: canned meat, fruit and vegetables, dried fruit, dry cereal, protein or fruit bars, peanut butter.",
-        "ru": "Выбирайте то, что ест ваша семья: мясные, овощные и фруктовые консервы, сухофрукты, сухие завтраки, протеиновые и фруктовые батончики, арахисовую пасту."
+        "en": "Choose food that your family eats: ready-to-eat canned meat, fruit and vegetables, dried fruit, dry cereal, protein or fruit bars, peanut butter.",
+        "ru": "Выбирайте то, что ест ваша семья: готовые к употреблению мясные, овощные и фруктовые консервы, сухофрукты, сухие завтраки, протеиновые или фруктовые батончики, арахисовую пасту."
       },
       "support": [
         {
@@ -102,8 +102,8 @@
     },
     {
       "text": {
-        "en": "Keep a can opener that works by hand with the food.",
-        "ru": "Держите рядом с едой ручной консервный нож."
+        "en": "Keep a can opener that works by hand, and eating utensils, with the food.",
+        "ru": "Держите рядом с едой ручной консервный нож и столовые приборы."
       },
       "support": [
         {
@@ -118,8 +118,8 @@
     },
     {
       "text": {
-        "en": "Keep at least {water} litres of bottled water for each person for each day, for at least {days} days.",
-        "ru": "Держите не меньше {water} литров бутилированной воды на человека в день, минимум на {days} дня."
+        "en": "Keep {water} litres of bottled water for each person for each day, for at least {days} days.",
+        "ru": "Держите по {water} литра бутилированной воды на человека в день, не меньше чем на {days} дня."
       },
       "support": [
         {
@@ -130,8 +130,8 @@
     },
     {
       "text": {
-        "en": "Add food for special diets, ready-made infant formula and pet food. Use the card “Feed an infant without safe water” and the card “Pets in an emergency”.",
-        "ru": "Добавьте продукты для тех, кому нужна особая диета, готовую детскую смесь и корм для животных. Помогут карточка «Как кормить младенца без безопасной воды» и карточка «Домашние животные в чрезвычайной ситуации»."
+        "en": "If you need them, add food for special diets, food for babies, ready-to-feed infant formula that needs no water, feeding bottles, pet food and extra water for pets. Use the card “Feed an infant without safe water” and the card “Pets in an emergency”.",
+        "ru": "Если нужно, добавьте продукты для особой диеты, детское питание, готовую жидкую детскую смесь, не требующую воды, бутылочки, корм и дополнительную воду для животных. Действуйте по карточке «Как кормить младенца без безопасной воды» и по карточке «Домашние животные в чрезвычайной ситуации»."
       },
       "support": [
         {
@@ -141,13 +141,17 @@
         {
           "source": "foodstock",
           "passage": "Suggested Emergency Food Supplies"
+        },
+        {
+          "source": "kit",
+          "passage": "Additional Emergency Supplies"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep cans in a cool, dry place. If floods are possible, keep food on high shelves.",
-        "ru": "Храните консервы в прохладном сухом месте. Если возможно наводнение, держите еду на верхних полках."
+        "en": "Keep cans in a cool, dry place and boxed food in tightly closed plastic or metal containers. If floods are possible, keep food and water on shelves that flood water cannot reach. Do not drink or use bottled water that has an odour or that flood water has reached.",
+        "ru": "Храните консервы в прохладном сухом месте, а коробки с продуктами убирайте в плотно закрытые пластиковые или металлические ёмкости. Если возможно наводнение, держите еду и воду на полках, до которых вода не поднимется. Не пейте и не используйте бутилированную воду с запахом или ту, до которой дошла паводковая вода."
       },
       "support": [
         {
@@ -162,8 +166,8 @@
     },
     {
       "text": {
-        "en": "Check the dates and replace old food. Do not eat from swollen, dented or rusty cans: use the card “Unsafe canned food and botulism”.",
-        "ru": "Проверяйте сроки годности и заменяйте старые продукты. Не ешьте из вздутых, помятых или ржавых банок: действуйте по карточке «Опасные консервы и ботулизм»."
+        "en": "Check the expiry dates and replace food that is out of date. Once a year, check what your household needs and update the supply.",
+        "ru": "Проверяйте сроки годности и заменяйте просроченные продукты. Раз в год проверяйте, что нужно вашей семье, и обновляйте запас."
       },
       "support": [
         {
@@ -173,6 +177,22 @@
         {
           "source": "foodstock",
           "passage": "Food Safety and Sanitation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away cans that are swollen, dented, cracked, rusty, leaking or have holes, even if the food looks good. Also throw away food with an unusual smell, colour or texture, and food that you are not sure about. Use the card “Unsafe canned food and botulism” and, after a flood, the card “Food after a flood”. After a power cut, use the card “Food after a power cut”.",
+        "ru": "Выбрасывайте банки, которые вздулись, помяты, треснули, заржавели, текут или пробиты, даже если еда выглядит хорошо. Выбрасывайте и еду с необычным запахом, цветом или консистенцией. Если не уверены, что еда безопасна, выбросьте её. Действуйте по карточке «Опасные консервы и ботулизм», а после наводнения — по карточке «Еда после наводнения». После отключения электричества действуйте по карточке «Еда после отключения электричества»."
+      },
+      "support": [
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Keep Food Safe"
         }
       ]
     }

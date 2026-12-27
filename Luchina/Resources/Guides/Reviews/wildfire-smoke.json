@@ -1,5 +1,107 @@
 {
-  "content": "5957921451be822b",
-  "checks": [],
+  "content": "846989cd4aa566e6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5957921451be822b",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope explicitly includes peat fires. The passages describe wildfires in forests, grasslands and prairies but do not specifically address peat fires.",
+          "resolution": "No change, left out on purpose. Smoke advice is the same for a peat fire, and people search for it."
+        },
+        {
+          "text": "Card, ru, 2 low: The Russian title and scope named a forest or steppe fire only.",
+          "resolution": "Corrected. Title is now about a natural fire; the scope says forest, grass or peat."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium, 2 low: Evacuation near a fire was stronger than the source, alerts were missing and the Russian text was unclear.",
+          "resolution": "Corrected. Step 1: follow alerts and authorities; leave at once if told; near fire it can be best to leave. Source: Ready.gov; EPA."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: The delay of rescue and the use of the lights were missing.",
+          "resolution": "Corrected. Step 2. Source: Ready.gov, If trapped."
+        },
+        {
+          "text": "Step 1, both, low: There is no advice to know evacuation routes or identify a safe destination, including checking with local authorities for available shelters.",
+          "resolution": "No change, left out on purpose. Routes and shelters are preparation, not an action in smoke."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction not to return home until authorities say it is safe is missing. The later advice to open windows when the air improves could be mistaken for permission to return.",
+          "resolution": "Corrected. Step 12 says not to return until the authorities say it is safe. Source: Ready.gov, Returning Home."
+        },
+        {
+          "text": "Step 2, both, 1 high, 3 medium, 4 low: Adult emergency signs missed choking and severe difficulty, had weak Russian wording, no \"at once\", no driving rule and no clear asthma priority.",
+          "resolution": "Corrected. Step 3. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 2, both, low: The card changes the NHS wording about pain spreading to the arms, back, neck «and» jaw to «or». This makes any one destination sufficient in the card, although the passage does not clarify whether its conjunction is intended literally.",
+          "resolution": "No change, left out on purpose. One place of spreading pain is enough to call; \"or\" is the safer reading."
+        },
+        {
+          "text": "Step 2, both, 1 high, 3 medium: Child signs were incomplete.",
+          "resolution": "Corrected. New step 4. Source: NHS, Immediate action required if your child."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 4 low: Urgent signs and common smoke signs were missing, and the risk groups were vague.",
+          "resolution": "Corrected. Step 5. Source: NHS, Urgent advice; CDC, Protect yourself from smoke."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the NHS criteria for routine medical assessment, including breathlessness that worsens during normal activities or when lying down, breathlessness with swollen ankles, and a cough lasting at least 3 weeks. These can apply even when symptoms are no longer new or worsening.",
+          "resolution": "No change, left out on purpose. Routine visit criteria do not change an action during smoke."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Staying inside had no condition and smoke leakage was not said.",
+          "resolution": "Corrected. Step 6. Source: Ready.gov; EPA."
+        },
+        {
+          "text": "Step 4, 8, both, 3 medium: Cooling came late, without fans, and a community building was missing.",
+          "resolution": "Corrected. Step 7. Source: EPA, stay indoors; Ready.gov."
+        },
+        {
+          "text": "Step 4, both, low: The card does not distinguish substantial local smoke from reports of a very distant wildfire with little effect on local air quality. The EPA advises monitoring local air quality and managing indoor air normally in the latter situation.",
+          "resolution": "No change, left out on purpose. The card is for smoke outdoors; a far fire needs no other action here."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Cleaner size, ozone, time in the room, speed and the home-made filter were missing.",
+          "resolution": "Corrected. Step 8. Source: EPA; CDC."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Filters, window units, portable units and evaporative coolers were missing or unclear.",
+          "resolution": "Corrected. Step 9. Source: CDC; EPA."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Fan mode of a central system and filter checks were missing.",
+          "resolution": "No change, left out on purpose. Fan mode and filter changes are system care; step 8 already asks for the highest speed."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium: Several indoor sources and hard activity were missing.",
+          "resolution": "Corrected. Step 10. Source: EPA; CDC."
+        },
+        {
+          "text": "Step 6, both, low: The prohibition on vacuuming omits the EPA exception for a vacuum with a HEPA filter. The CDC gives the broader advice to avoid vacuuming, so the card follows the stricter of the two passages. Card keeps CDC: do not vacuum. EPA excepts \"a vacuum with a HEPA filter\". Kept the stricter rule, the reader may not know the filter class.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, low: The card presents all listed activities as absolute prohibitions. The CDC qualifies its advice about indoor burning with «as much as possible», and the EPA advises avoiding these activities.",
+          "resolution": "No change, left out on purpose. A short card gives the rule without \"as much as possible\"."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Approval, fit for children and a mask as second choice were missing.",
+          "resolution": "Corrected. Step 11. Source: CDC."
+        },
+        {
+          "text": "Step 7, both, low: The categorical statement about children under 2 is inferred from the CDC statement that children aged 2 and older can wear respirators and masks. The supplied passage does not explicitly state a prohibition for younger children.",
+          "resolution": "No change, left out on purpose. CDC says respirators are for children from the age of 2; the card keeps this limit for younger children."
+        },
+        {
+          "text": "Step 9, both, 2 low: The air intake, exhaust fans and closing again were missing.",
+          "resolution": "Corrected. Step 12. Source: EPA, When the air quality improves."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

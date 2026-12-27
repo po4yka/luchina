@@ -1,5 +1,220 @@
 {
-  "content": "b10af0d19b78626a",
-  "checks": [],
+  "content": "3d4efbdc61d5d4f1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b10af0d19b78626a",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 low: The word torch is ambiguous and wind-up lights were missing.",
+          "resolution": "Corrected. Step 1 says torches (flashlights), batteries or wind-up, not candles. Source: Be Ready, prepare; US Fire Administration."
+        },
+        {
+          "text": "Step 1, both, low: The warning that using a phone as a flashlight drains its battery more quickly is missing.",
+          "resolution": "No change, left out on purpose. Saving the phone battery is in card \"Power cut\"; it is not a fire or gas danger."
+        },
+        {
+          "text": "Step 2, both, medium: The card permits candles as a last resort, consistent with the Scottish guidance. The US Fire Administration gives stricter advice to use flashlights instead of candles during a power outage. US Fire Administration: use flashlights, not candles, in a power outage. Scottish FRS, Lighting: if you must use candles, follow these rules. The card says torches and not candles (as card \"Power cut\" does) and keeps the fallback. The owner decides.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, medium: “Far from” and “подальше” replace the specified minimum candle clearance of 12 inches. Readers have no measurable minimum distance to follow.",
+          "resolution": "No change, left out on purpose. The only limit is 12 inches, and the app has no inch unit; conversion is not permitted. The card keeps \"far from everything that can burn\". The owner decides."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: Candle placement lacked knock-over safety, heat resistance and the room prohibition.",
+          "resolution": "Corrected. Step 2 says heat-resistant surface, where no one can knock it over, not in bedrooms, bathrooms or sleeping places. Source: US Fire Administration; Scottish FRS."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to light candles only in a room currently in use is omitted. The later instruction about extinguishing candles on departure covers only part of this precaution.",
+          "resolution": "No change, left out on purpose. Step 3 puts out all candles on leaving a room, which covers this."
+        },
+        {
+          "text": "Step 2, both, high: The oxygen warning concerns lighting a flame nearby. The FDA requires battery-powered lighting whenever oxygen is in use, which also rules out using an already-lit gas lamp or torch even if it was lit elsewhere.",
+          "resolution": "Corrected. Step 1: where oxygen is in use, only battery lights. Source: FDA medical devices, General Safety."
+        },
+        {
+          "text": "Step 2, ru, low: “Не ходите с ней по дому” limits the movement warning to the home, while the English wording has no location restriction. The Scottish passage specifically addresses movement between rooms.",
+          "resolution": "Corrected. Russian now says not to walk with a lit candle, without \"in the home\"."
+        },
+        {
+          "text": "Step 3, both, 2 low: The supervision rule did not say lit candle, adult, leaving home or sleeping.",
+          "resolution": "Corrected. Step 3 says all of them. Source: Scottish FRS; US Fire Administration."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Children near operating heaters and matches were not covered.",
+          "resolution": "Corrected. Step 3. Source: Ready.gov Home Fires, Keeping Children Safe."
+        },
+        {
+          "text": "Step 4, ru, low: “Комнаты, где никого нет” means rooms that are currently empty. The English version and source refer to unused rooms, which may differ from rooms that someone has temporarily left.",
+          "resolution": "Corrected. Russian now says rooms that you do not use."
+        },
+        {
+          "text": "Step 5, both, high: “Air the room” and “проветривайте комнату” can suggest occasional airing. The sources require a well-ventilated area while fuel-burning lamps and heaters are in use.",
+          "resolution": "Corrected. Step 6 requires a well-ventilated room while the equipment is used. Source: Ready.gov Home Fires; Scottish FRS, lamps."
+        },
+        {
+          "text": "Step 5, both, high: The card replaces the minimum portable-heater clearance of three feet with an unspecified distance. It also names only curtains and furniture, while the source covers all combustible objects.",
+          "resolution": "Corrected. Step 6 gives at least 1 metre (3 feet) from everything that can burn. Source: Ready.gov Home Fires, Portable Space Heaters."
+        },
+        {
+          "text": "Step 5, both, 3 medium: Lamp fabric, stable position and flammable liquids were missing.",
+          "resolution": "Corrected. Step 6. Source: Scottish FRS; Ready.gov Home Fires."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Bulb wattage, heater purchase features, kerosene grade and regular servicing were omitted.",
+          "resolution": "No change, left out on purpose. Preparation or equipment maintenance; the card is for use during the cut and already requires indoor-rated equipment and an alarm."
+        },
+        {
+          "text": "Step 5, both, high: The instruction to change gas cylinders only in the open air is missing. Readers using permitted cylinder heaters outside high-rise flats receive no cylinder-change warning.",
+          "resolution": "Corrected. Step 7: change a gas cylinder only in the open air. Source: Scottish FRS."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: The moving and high-rise rules were broader than the source.",
+          "resolution": "Corrected. Step 7 names gas and oil heaters that are lit, and a portable cylinder heater in a high-rise flat. Source: Scottish FRS."
+        },
+        {
+          "text": "Step 5, ru, 2 low: Two Russian expressions were unclear.",
+          "resolution": "Corrected. Steps 6 and 7 are rewritten. Source: Health Canada; Scottish FRS."
+        },
+        {
+          "text": "Step 6, both, 2 low: The switch-off rule did not say when.",
+          "resolution": "Corrected. Step 6: leave the room, go out or go to bed. Source: Scottish FRS."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the power-cut instruction to switch off electrical heating and cooking equipment, including electric fires and ovens. The instruction to turn off a heater on leaving the room does not cover equipment left switched on when power fails.",
+          "resolution": "No change, left out on purpose. Card \"Power cut\" tells the reader to turn off cookers, ovens and irons."
+        },
+        {
+          "text": "Step 7, both, 3 high, 3 medium: Indoor use of cookers, grills, stoves and generators and the outdoor distance were incomplete.",
+          "resolution": "Corrected. Step 8 separates heating with a cooker from indoor use of grill, stove and generator, and gives 6 metres (20 feet). Source: Ready.gov Power Outages; Health Canada; FDA."
+        },
+        {
+          "text": "Step 7, both, medium: The warning to let a generator cool before refueling and to refuel only outdoors in a well-ventilated area is missing.",
+          "resolution": "Corrected. Step 8: let a generator cool before you add fuel. Source: Ready.gov Power Outages, Generator Safety."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning never to change camping-stove gas cartridges indoors or near ignition sources, even when the stove itself is used outdoors.",
+          "resolution": "No change, left out on purpose. The camping-stove cartridge rule is in card \"Cook without power\"; this card does not use a stove."
+        },
+        {
+          "text": "Step 8, both, 3 high, 4 medium: The alarm came late and lacked battery, placement, testing, the gas properties and a sound.",
+          "resolution": "Corrected. New step 5 comes before the heater steps. Placement follows NHS (each room with a fuel appliance); Ready.gov and Health Canada name other places. Source: NHS; Health Canada; Ready.gov."
+        },
+        {
+          "text": "Step 8, both, 4 high: Danger signs, leaving at once, not looking for the source, the emergency call and not going back were missing.",
+          "resolution": "Corrected. Step 9. Source: NHS, Immediate action required; Health Canada, alarm."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Some minor symptoms are not listed and \"sick\" can mean two things.",
+          "resolution": "No change, left out on purpose. The step lists the common and urgent signs; the action is the same. Card \"Carbon monoxide\" has the rest."
+        },
+        {
+          "text": "Step 8, ru, low: The repeated “или” and the shift from “у кого-то” to “его” make the symptom list difficult to parse quickly. The switch from past-tense “заболела или закружилась” to present-tense “тошнит” also makes the list less consistent.",
+          "resolution": "Corrected. Russian symptom list is rewritten with nouns."
+        },
+        {
+          "text": "Step 8, both, high: For suspected poisoning, the card omits the instruction to get medical advice as soon as possible and the separate requirement for immediate emergency help with severe symptoms. It also omits the warning against driving oneself to emergency care.",
+          "resolution": "No change, left out on purpose. Card \"Carbon monoxide\", which step 9 opens, tells each ill person to get medical advice and not to drive."
+        },
+        {
+          "text": "Step 8, both, medium: The card combines suspected poisoning and an alarm into one response. For suspected poisoning the NHS advises stopping suspected appliances if possible before going outside, while Health Canada directs immediate evacuation when an alarm sounds.",
+          "resolution": "No change, left out on purpose. One response (leave at once) is safe for both cases; a search for the appliance delays the exit."
+        },
+        {
+          "text": "Step 9, both, medium: The card changes the trigger for going to a community location from extreme cold to being unable to keep warm. It also omits checking with local officials which heating locations are open and have power.",
+          "resolution": "Corrected. Step 10 adds extreme cold and local officials. Source: Ready.gov Power Outages."
+        },
+        {
+          "text": "Step 9, both, medium: The unconditional instruction to go to a heated public place omits the UK passage's caution that staying inside may be safer in severe weather.",
+          "resolution": "No change, the source does not support this. The Be Ready sentence about staying inside in severe weather is about the car radio, not about heated public places."
+        },
+        {
+          "text": "Step 9, both, 1 medium, 1 low: The risk groups and the statement about cold were inexact.",
+          "resolution": "Corrected. Step 10 names long-term health problems and \"most likely to become ill\". Source: Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the advice to check on neighbours and, if possible, share blankets and clothing during a power cut.",
+          "resolution": "No change, left out on purpose. Card \"Power cut\" has the check on neighbours."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "cbdb042f2f3dcc2d",
+      "findings": [
+        {
+          "text": "Step 1, 2, 3, 4, both, 2 medium, 9 low: Preparation, phone battery, the word torch, candle distance and holder, supervision wording, matches cabinet, style.",
+          "resolution": "No change, left out on purpose. As in the first check, or no action or limit changes. The candle distance has no unit in the app."
+        },
+        {
+          "text": "Step 1, 2, ru, 1 medium, 1 low: The Russian allowed only hand lights and spoke of lighting candles, not of using them.",
+          "resolution": "Corrected. Steps 1 and 2 now agree with the English. Source: FDA; US Fire Administration."
+        },
+        {
+          "text": "Step 3, both, medium: The child-supervision warning substitutes flames and operating heaters for the source's operating stoves and burning candles. This omits an explicit warning about operating stoves without a visible flame and adds a heater-specific rule not stated in that passage.",
+          "resolution": "Corrected. Step 3 now names a stove that is on. Source: Ready.gov, Keeping Children Safe."
+        },
+        {
+          "text": "Step 5, both, high: The placement rule omits carbon monoxide alarms in central locations on every level of the home and the especially important location in hallways outside sleeping areas. Installing alarms only in rooms where fuel burns can leave those locations without an alarm.",
+          "resolution": "Corrected. Step 5 now also puts alarms near sleeping places. Source: Health Canada; Ready.gov."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Scope of the alarm condition, loudness, regular tests, smoke alarms.",
+          "resolution": "No change, left out on purpose. The card for carbon monoxide prevention has these; step 5 asks for a working tested alarm."
+        },
+        {
+          "text": "Step 5, 9, ru, 1 medium, 2 low: Russian grammar, and vomiting was not named.",
+          "resolution": "Corrected. Steps 5 and 9 now have correct lists and name vomiting. Source: NHS, Symptoms."
+        },
+        {
+          "text": "Step 6, 7, both, 1 high, 4 medium, 7 low: Heater distances and purchase features, fuel grade, servicing, wording, cartridges.",
+          "resolution": "No change, left out on purpose. The distance is on the safe side; the card requires indoor equipment; cartridges are in the card \"Cook without power\"."
+        },
+        {
+          "text": "Step 8, both, high: The heating prohibition names only gas cookers and ovens, leaving out other stovetops. The Home Fires passage prohibits using any stove range or oven to heat the home.",
+          "resolution": "Corrected. Step 8 now forbids heating with any cooker or oven. Source: Ready.gov, Home Fires."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explicitly prohibit using outdoor fuel-burning equipment inside vehicles or campers. The list of prohibited locations could be mistaken for a complete list.",
+          "resolution": "Corrected. Step 8 now names vehicles and campers. Source: Health Canada."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: The word grill, door distance for grills, barbecue placement, vented equipment.",
+          "resolution": "No change, left out on purpose. The wording is the safe side."
+        },
+        {
+          "text": "Step 8, both, 4 high, 2 medium: Generator distance from buildings and the other generator rules.",
+          "resolution": "Corrected. Step 8 keeps a generator away from buildings and garages and refers to the card \"Use a generator safely\"."
+        },
+        {
+          "text": "Step 9, both, high: The symptom list omits tiredness, vomiting, a hot and flushed face and loss of vision. A person experiencing only an omitted symptom may not recognize the need to leave or seek help.",
+          "resolution": "Corrected. Step 9 now also names tiredness and vomiting. Source: NHS, Symptoms. Rarer signs are in the card \"Carbon monoxide\"."
+        },
+        {
+          "text": "Step 9, both, 7 medium, 1 low: Changing symptoms, level of care, return conditions, medical advice, driving, order.",
+          "resolution": "No change, left out on purpose. Leaving and calling is the safe side; the card \"Carbon monoxide\" has the rest."
+        },
+        {
+          "text": "Step card, 10, both, 1 medium, 2 low: Cold that is not extreme, long-term problems, switching off appliances.",
+          "resolution": "No change, left out on purpose. No unsafe reading; appliances are in the card \"Power cut\"."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: The card sent people out before the check of open places, and the Russian said severe frost.",
+          "resolution": "Corrected. Step 10 now checks first and says very cold."
+        },
+        {
+          "text": "Card, both, high: Despite discussing gas heaters, cylinders and lamps, the card gives no instructions for a suspected gas leak. The Scottish passage says to turn off appliances and the main cylinder valve, open doors and windows, avoid smoking and report the leak.",
+          "resolution": "Corrected. Step 7 now refers to the card \"Smell of gas\". Source: Scottish Fire and Rescue Service, During a power cut."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

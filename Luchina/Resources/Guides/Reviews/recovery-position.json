@@ -1,5 +1,5 @@
 {
-  "content": "60af45462ff33e41",
+  "content": "097fddeeca6b24e2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -21,6 +21,152 @@
       "date": "2026-12-26",
       "content": "60af45462ff33e41",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "60af45462ff33e41",
+      "findings": [
+        {
+          "text": "Card, both, medium: The title does not say normal breathing.",
+          "resolution": "No change, left out on purpose. The title is kept because other cards refer to it; the scope and steps 1 and 2 say normal breathing."
+        },
+        {
+          "text": "Card, both, low: The scope requires complete unresponsiveness. RCUK also includes people with a decreased level of responsiveness who do not meet the criteria for CPR, although the narrower scope matches St John Ambulance.",
+          "resolution": "Corrected. The scope includes a person who responds poorly (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 1, both, 2 high: No scene safety or check for life-threatening bleeding.",
+          "resolution": "Corrected. Step 1 gives both (RCUK, Expectations, Structured assessment)."
+        },
+        {
+          "text": "Step 1, both, medium: How to check response and breathing is not explained.",
+          "resolution": "No change, left out on purpose. The sources of this card give only the primary survey by name; no method is invented."
+        },
+        {
+          "text": "Step 1, both, 2 high: The CPR sentence could apply to everyone and had no call.",
+          "resolution": "Corrected. Step 2 is one condition with call, CPR and operator instructions (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 2, both, low: The call comes before positioning.",
+          "resolution": "No change, left out on purpose. RCUK says to call for help early (Key points)."
+        },
+        {
+          "text": "Step 2, both, low: Speakerphone use becomes an unconditional instruction. RCUK describes it as preferable, especially when alone.",
+          "resolution": "Corrected. The speaker is used if possible (RCUK, Key points)."
+        },
+        {
+          "text": "Step 3, both, high: The card limits the restriction on turning to serious injury. RCUK excludes trauma without a severity threshold, and St John Ambulance bases its special instructions on suspected spinal injury. A reader who considers an injury minor could proceed with the ordinary roll.",
+          "resolution": "Corrected. Step 4 applies to any possible injury (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 3, both, high: Turning an injured person when the airway does not stay open. RCUK: \"In cases of agonal breathing or trauma, do NOT move the person into the recovery position.\" SJA: with a suspected spinal injury and no open airway, place in the recovery position. The card keeps the SJA airway exception; RCUK also says airway opening has priority over immobilisation.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, high: No jaw thrust for a person on the back.",
+          "resolution": "No change, left out on purpose. Jaw thrust needs training and the sources do not explain it. Step 4 says to keep the neck still and not tilt the head; step 5 says to hold head and neck."
+        },
+        {
+          "text": "Step 3, both, high: The card does not distinguish a person lying face down. RCUK says to stabilise the neck and, if the airway needs opening, get help to roll the person as a unit onto their back, whereas the card directs a turn onto the side.",
+          "resolution": "Corrected. Step 5 gives the face-down case (RCUK, Cervical spinal motion restriction)."
+        },
+        {
+          "text": "Step 3, both, high: There is no clear instruction to skip the subsequent positioning steps when an injured person’s airway stays open. A reader following the numbered sequence could still pick up an infant, straighten the legs, roll the person or tilt the head back.",
+          "resolution": "Corrected. Step 4 sends an injured person with an open airway to the last step."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Head support and rolling order were not clear.",
+          "resolution": "Corrected. Step 5 says to hold head and neck before and during the turn while the other turns, and to use the technique below (SJA, Spinal)."
+        },
+        {
+          "text": "Step 3, both, 2 low: Injury examples and the Russian word for road accident.",
+          "resolution": "Corrected. Step 4 lists diving, sport, crush and road traffic accident (RCUK)."
+        },
+        {
+          "text": "Step 3, both, low: No log roll.",
+          "resolution": "No change, left out on purpose. It needs a trained person and four people (SJA)."
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 medium: Infant support, monitoring of response and CPR on change were missing.",
+          "resolution": "Corrected. Step 6 says cradle, the reason, check breathing and response until help, and CPR (SJA baby; RCUK)."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The age boundary for the next steps was unclear.",
+          "resolution": "Corrected. Step 6 says adults and children from the infant age."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: Pocket warning, whose glasses and palm wording.",
+          "resolution": "Corrected. Step 7 says it (SJA, step 2 and 3)."
+        },
+        {
+          "text": "Step 6, ru, 1 medium, 1 low: Russian wording of the hand and the flat foot.",
+          "resolution": "Corrected. Step 8 names the back of the hand and the whole sole (SJA)."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the option to adjust the hand under the cheek to help keep the airway open.",
+          "resolution": "Corrected. Step 9 says the hand under the cheek can be adjusted (SJA step 7)."
+        },
+        {
+          "text": "Step 7, both, high: The head-tilt instruction has no exception for suspected cervical spine injury. A reader who followed the spinal injury branch could tilt the head back despite RCUK’s guidance to minimise neck movement and consider a jaw thrust in a neutral position.",
+          "resolution": "Corrected. Steps 4, 5 and 9 forbid head tilt for an injured person (RCUK, Cervical)."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium: No end of monitoring, the other side position and injured people at the timer.",
+          "resolution": "Corrected. Step 10 says until help arrives, same position on the other side, only if not injured (SJA, RCUK)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "31010139e3e5946f",
+      "findings": [
+        {
+          "text": "Step 2, 6, 10, both, 2 high, 1 medium: CPR did not require that the person does not respond.",
+          "resolution": "Corrected. Step 2 calls and follows the operator, and starts CPR if the person also does not respond; the infant step and the last step have the same condition. Sources: RCUK, Cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, 2 high: No way to hold the neck and no warning against force.",
+          "resolution": "Corrected. New step 5: hold the head and neck of a person who does not respond, never force a person who responds. Source: RCUK, Cervical spinal motion restriction."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to skip to step 10 gives no direction to return to step 5 if the airway later fails to stay open. Step 10 mentions monitoring breathing and responsiveness but gives no action for a newly obstructed airway while breathing continues.",
+          "resolution": "Corrected. New step 5 sends the reader to the next step if the airway later does not stay open. Source: SJA, Spinal recovery position."
+        },
+        {
+          "text": "Step 5, both, 3 high: Airway priority, lone helper and the duty of the second helper.",
+          "resolution": "Corrected. Step 6: the helper at the head also keeps the airway open; alignment as far as possible, the open airway comes first. Sources: SJA, Spinal; RCUK, Cervical."
+        },
+        {
+          "text": "Step 5, both, 2 high, 1 medium: The face-down case came after the turn onto the side.",
+          "resolution": "Corrected. It is now in step 5, before the turn, with a clearer Russian sentence. Source: RCUK, Cervical."
+        },
+        {
+          "text": "Step 4, 6, ru, 4 low: Russian wording of the sport accident, the head tilt of an infant, inhaled vomit and the steps for older people.",
+          "resolution": "Corrected. Corrected in step 4 and the infant step. Source: SJA baby; RCUK."
+        },
+        {
+          "text": "Step 5, both, high: The card directs the reader to put any injured person whose airway does not stay open into the recovery position. RCUK explicitly excludes trauma, while St John describes an exception for suspected spinal injury with an airway that cannot be maintained. The card broadens that exception and leaves the conflict unresolved. Same as the first check: RCUK excludes trauma, SJA permits the position if the airway does not stay open. The card keeps the SJA exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The instruction to turn an injured person onto their side also appears to cover infants, but step 6 excludes infants from the rolling technique and directs cradling instead. The supplied passages do not resolve which procedure to use for an injured infant whose airway will not stay open.",
+          "resolution": "No change, left out on purpose. The sources give no method for an injured infant whose airway does not stay open; no method is invented. Sources: SJA baby; SJA spinal."
+        },
+        {
+          "text": "Step 2, 4, 9, 10, both, 3 medium, 3 low: End of CPR, airway check, airway after the roll, gentle tilt, 30 minutes, \"this position\".",
+          "resolution": "No change, the card already covers this. The CPR cards, step 6 (vomit as example) and the last step give these."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 9 medium, 14 low: Title, infant who responds poorly, airway and bleeding order, bleeding detail, checks, gasping, abbreviation, call order, speakerphone, wider spine rule, crush wording, log roll, infant alignment, cradle wording, monitoring word, age limit, bulky wording, cheek, top leg.",
+          "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does; the card stays short."
+        }
+      ]
     }
   ],
   "decision": null

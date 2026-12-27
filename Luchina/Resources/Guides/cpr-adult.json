@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "heart.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "abls": {
       "title": "Adult basic life support Guidelines 2025",
@@ -73,6 +73,12 @@
         100,
         120
       ]
+    },
+    "attempts": {
+      "amount": 2,
+      "unit": "count",
+      "source": "abls",
+      "quote": "unable to ventilate the chest after two attempts"
     }
   },
   "title": {
@@ -80,8 +86,8 @@
     "ru": "СЛР взрослому"
   },
   "scope": {
-    "en": "For adults. For a child or an infant, use the card “CPR for a child or an infant”.",
-    "ru": "Для взрослых. Ребёнку или младенцу помогайте по карточке «СЛР ребёнку или младенцу»."
+    "en": "For adults. CPR is chest compressions and, if you are trained, rescue breaths. For a child or an infant, use the card “CPR for a child or an infant”.",
+    "ru": "Для взрослых. СЛР (сердечно-лёгочная реанимация) — это нажатия на грудь и, если вы обучены, искусственное дыхание. Ребёнку или младенцу помогайте по карточке «СЛР ребёнку или младенцу»."
   },
   "terms": {
     "en": "cpr resuscitation not breathing unconscious heart cardiac arrest compressions massage aed defibrillator rhythm metronome",
@@ -90,8 +96,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you. Check whether the person responds.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек."
+        "en": "Make sure that the place is safe for you, the person and people nearby. Check whether the person responds.",
+        "ru": "Убедитесь, что вам, пострадавшему и людям рядом ничего не угрожает. Проверьте, реагирует ли человек."
       },
       "support": [
         {
@@ -106,8 +112,8 @@
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number at once. Turn on the speaker. Check the breathing while you wait for an answer. If you are alone and have no phone or signal, shout for help and check the breathing. If you think that nobody will come, go and call as quickly as possible. When you return, start CPR if the person still does not respond and does not breathe normally.",
-        "ru": "Если человек не реагирует, сразу звоните в экстренную службу. Включите громкую связь. Пока ждёте ответа, проверьте дыхание. Если вы одни и нет телефона или связи, зовите на помощь и проверьте дыхание. Если думаете, что никто не придёт, как можно быстрее сходите вызвать помощь. Когда вернётесь, начинайте СЛР, если человек всё ещё не реагирует и не дышит нормально."
+        "en": "If the person does not respond, call the emergency number at once. Turn on the speaker. The operator can help you check the breathing and do CPR. Check the breathing while you wait for an answer. If you are alone and have no phone or signal, shout for help and check the breathing. If you think that nobody will come, go and call as quickly as possible. When you return, start CPR if the person still does not respond and does not breathe normally.",
+        "ru": "Если человек не реагирует, сразу звоните в экстренную службу. Включите громкую связь. Оператор поможет оценить дыхание и подскажет, как делать СЛР. Пока ждёте ответа, проверьте дыхание. Если вы одни и нет телефона или связи, зовите на помощь и проверьте дыхание. Если думаете, что никто не придёт, как можно быстрее сходите вызвать помощь. Когда вернётесь, начинайте СЛР, если человек всё ещё не реагирует и не дышит нормально."
       },
       "support": [
         {
@@ -118,8 +124,8 @@
     },
     {
       "text": {
-        "en": "Start CPR if the person does not breathe or the breathing is not normal. Slow, laboured, gasping or panting breathing is not normal. If you are in doubt, start CPR. If the breathing is normal, turn the person onto the side, but not after an injury. Cardiac arrest can begin with something like a short seizure. When the seizure stops, check the breathing.",
-        "ru": "Начинайте СЛР, если человек не дышит или дышит ненормально. Медленное, затруднённое или очень частое дыхание и судорожные вздохи — это ненормально. Если сомневаетесь, начинайте СЛР. Если дыхание нормальное, поверните человека на бок, но не после травмы. Остановка сердца может начаться с чего-то похожего на короткие судороги. Когда они прекратятся, проверьте дыхание."
+        "en": "If the person does not respond and does not breathe normally, start CPR immediately. Slow, laboured, gasping or panting breathing is not normal. If you are in doubt, start CPR. If the person does not respond but clearly breathes normally, turn the person onto the side, but not after an injury. Cardiac arrest can begin with something like a short seizure. When the seizure stops, check the breathing.",
+        "ru": "Если человек не реагирует и не дышит нормально, сразу начинайте СЛР. Медленное или затруднённое дыхание, частое дыхание, как при одышке, и судорожные вздохи — это ненормально. Если сомневаетесь, начинайте СЛР. Если человек не реагирует, но явно дышит нормально, поверните человека на бок, но не после травмы. Остановка сердца может начаться с чего-то похожего на короткие судороги. Когда они прекратятся, проверьте дыхание."
       },
       "support": [
         {
@@ -134,8 +140,8 @@
     },
     {
       "text": {
-        "en": "Put the heel of one hand on the centre of the chest, on the lower half of the breastbone. Move clothing if it hides this place. Put the heel of your other hand on top and interlock your fingers. Keep your arms straight and your shoulders directly above the chest. If the person is on a bed, do not move the person to the floor. Do CPR on the bed. A soft mattress sinks, so press deeper to move the chest itself.",
-        "ru": "Положите основание ладони на центр груди, на нижнюю половину грудины. Сдвиньте одежду, если она мешает найти это место. Основание другой ладони положите сверху и сцепите пальцы. Руки держите прямыми, плечи — прямо над грудью человека. Если человек лежит на кровати, не перекладывайте его на пол. Делайте СЛР на кровати. Мягкий матрас прогибается, поэтому нажимайте глубже, чтобы сама грудь опускалась на нужную глубину."
+        "en": "Move clothing if it hides the centre of the chest. Put the heel of one hand on the centre of the chest, on the lower half of the breastbone. Put the heel of your other hand on top and interlock your fingers. Keep your arms straight and your shoulders directly above the chest. If the person is on a bed or another soft surface, do not move the person to the floor. Do CPR there. If the soft surface sinks, press deeper, so that the chest itself goes down far enough.",
+        "ru": "Сдвиньте одежду, если она мешает найти центр груди. Положите основание ладони на центр груди, на нижнюю половину грудины. Основание другой ладони положите сверху и сцепите пальцы. Руки держите прямыми, плечи — прямо над грудью человека. Если человек лежит на кровати или другой мягкой поверхности, не перекладывайте его на пол. Делайте СЛР там. Если мягкая поверхность прогибается, нажимайте глубже, чтобы сама грудь опускалась на нужную глубину."
       },
       "support": [
         {
@@ -159,21 +165,25 @@
     },
     {
       "text": {
-        "en": "If you are trained in rescue breaths, give {breaths} breaths after every {compressions} compressions. Blow in just enough air to make the chest start to rise. If you are not trained, continue compressions without pauses.",
-        "ru": "Если вы обучены искусственному дыханию, делайте {breaths} вдоха после каждых {compressions} нажатий. Вдувайте ровно столько воздуха, чтобы грудь начала подниматься. Если не обучены, продолжайте нажатия без пауз."
+        "en": "If you are trained in rescue breaths, give {breaths} breaths after every {compressions} compressions. Blow in just enough air to make the chest start to rise. If the chest does not rise after {attempts} attempts, an object may block the airway. Do not search the mouth blindly with a finger. Continue CPR. If you are not trained, continue compressions without pauses.",
+        "ru": "Если вы обучены искусственному дыханию, делайте {breaths} искусственных вдоха после каждых {compressions} нажатий. Вдувайте ровно столько воздуха, чтобы грудь начала подниматься. Если после {attempts} попыток грудь не поднимается, дыхательные пути может закрывать посторонний предмет. Не ищите его во рту пальцем вслепую. Продолжайте СЛР. Если не обучены, продолжайте нажатия без пауз."
       },
       "support": [
         {
           "source": "abls",
           "passage": "Rescue breaths"
+        },
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
         }
       ],
       "rhythm": "rhythm"
     },
     {
       "text": {
-        "en": "Ask somebody to bring a defibrillator (AED). Use it as soon as it is available. You do not need training. Open it, turn it on if it does not start by itself, and follow its instructions. Attach the pads to the bare chest as the pictures show. Move or remove a bra if it prevents this. If you have a helper, continue compressions while the helper attaches the pads.",
-        "ru": "Попросите кого-то принести дефибриллятор (АНД). Используйте его, как только он появится. Обучение не нужно. Откройте прибор, включите его, если он не включился сам, и следуйте указаниям. Наклейте электроды на голую грудь, как показано на рисунках. Если бюстгальтер мешает, сдвиньте или снимите его. Если есть помощник, продолжайте нажатия, пока он клеит электроды."
+        "en": "Ask somebody to bring a defibrillator (AED). Use it as soon as it is available. You do not need training. Open it, turn it on if it does not start by itself, and follow its instructions. Attach the pads to the bare chest as the pictures on the device or the pads show. Move or remove a bra if it prevents this. If you have a helper, continue CPR while the helper attaches the pads.",
+        "ru": "Попросите кого-то принести дефибриллятор (АНД). Используйте его, как только он появится. Обучение не нужно. Откройте прибор, включите его, если он не включился сам, и следуйте указаниям. Наклейте электроды на голую грудь, как показано на приборе или на самих электродах. Если бюстгальтер мешает, сдвиньте или снимите его. Если есть помощник, продолжайте СЛР, пока он клеит электроды."
       },
       "support": [
         {
@@ -185,8 +195,8 @@
     },
     {
       "text": {
-        "en": "Do not let anybody touch the person while the AED checks the heart rhythm or gives a shock. If the AED tells you to press the shock button, press it. Restart compressions immediately after the shock, or if the AED advises no shock. Continue to follow the AED and the emergency operator. Do not stop CPR until professional help takes over or tells you to stop, the person speaks, opens the eyes, moves on purpose or breathes normally, or you are exhausted.",
-        "ru": "Никто не должен касаться человека, пока прибор проверяет ритм сердца или наносит разряд. Если прибор просит нажать кнопку разряда, нажмите её. Сразу после разряда или если разряд не нужен, снова начинайте нажатия. Дальше следуйте указаниям прибора и оператора экстренной службы. Не прекращайте СЛР, пока вас не сменят специалисты или не скажут остановиться, пока человек не заговорит, не откроет глаза, не начнёт осмысленно двигаться или нормально дышать либо пока у вас не кончатся силы."
+        "en": "Do not let anybody touch the person while the AED checks the heart rhythm or gives a shock. If the AED advises a shock, make sure that nobody touches the person. Then press the shock button if the AED tells you to. Some AEDs give the shock by themselves. Restart compressions immediately after the shock, or if the AED advises no shock. Continue to follow the AED and the emergency operator. Do not stop CPR until professional help takes over or tells you to stop, the person speaks, opens the eyes, moves on purpose or breathes normally, or you are exhausted.",
+        "ru": "Никто не должен касаться человека, пока прибор проверяет ритм сердца или наносит разряд. Если прибор сообщает, что нужен разряд, убедитесь, что никто не касается человека. Затем нажмите кнопку разряда, если прибор просит. Некоторые приборы наносят разряд сами. После разряда или если прибор сообщает, что разряд не нужен, сразу возобновляйте нажатия. Дальше следуйте указаниям прибора и оператора экстренной службы. Не прекращайте СЛР, пока специалисты не сменят вас или не скажут остановиться, пока человек не заговорит, не откроет глаза, не начнёт осмысленно двигаться или нормально дышать либо пока у вас не кончатся силы."
       },
       "support": [
         {

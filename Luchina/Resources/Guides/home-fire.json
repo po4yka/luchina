@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.run",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "escape": {
       "title": "Escape",
@@ -67,8 +67,8 @@
     "ru": "Пожар дома"
   },
   "scope": {
-    "en": "For fire or smoke in your home. For a fire in another part of the building, follow the fire plan of your building.",
-    "ru": "Если огонь или дым у вас дома. Если горит в другой части здания, действуйте по плану эвакуации здания."
+    "en": "For fire or smoke in your home. If the fire is elsewhere in the building and has not reached your home, follow the fire plan of your building.",
+    "ru": "Если огонь или дым у вас дома. Если горит в другой части здания, а огонь и дым до вашего жилья не дошли, действуйте по правилам своего здания на случай пожара."
   },
   "terms": {
     "en": "fire smoke house flat burning alarm evacuate escape flames",
@@ -77,8 +77,8 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone out now. Do not collect things and do not look for the fire. If you cannot reach someone, get out and tell the emergency service where they are. After the smoke alarm sounds, you can have less than {escape} minutes to get out.",
-        "ru": "Сразу выводите всех на улицу. Не собирайте вещи и не ищите, где горит. Если до кого-то не добраться, выходите и скажите экстренной службе, где этот человек. После сигнала датчика дыма на выход может остаться меньше {escape} минут."
+        "en": "Get everyone out now. Wake people: some children do not wake up at a smoke alarm. After the alarm sounds, you can have less than {escape} minutes to get out.",
+        "ru": "Сразу выводите всех на улицу. Разбудите спящих: некоторые дети не просыпаются от сигнала датчика дыма. После сигнала датчика на выход может остаться меньше {escape} минут."
       },
       "support": [
         {
@@ -86,8 +86,8 @@
           "passage": "If you discover a fire:"
         },
         {
-          "source": "fires",
-          "passage": "During a Fire"
+          "source": "homefire",
+          "passage": "Choosing your smoke alarms"
         },
         {
           "source": "plan",
@@ -97,8 +97,28 @@
     },
     {
       "text": {
+        "en": "Do not collect things and do not look for the fire. Do not try to put it out unless it is very small and your way out is clear. For a burning pan, use the card “Kitchen fire”. For a burning battery, use the card “Lithium battery fire”. If you cannot reach someone, get out and tell the emergency service where they are.",
+        "ru": "Не собирайте вещи и не ищите, где горит. Не тушите огонь. Исключение: он совсем маленький и путь к выходу свободен. Если горит сковорода или кастрюля, действуйте по карточке «Пожар на кухне». Если горит аккумулятор, действуйте по карточке «Горит литиевый аккумулятор». Если до кого-то не добраться, выходите и скажите экстренной службе, где этот человек."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        },
+        {
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
         "en": "In smoke, crawl low, below the smoke, where the air is clearer. Cover your nose and mouth with a cloth if you can.",
-        "ru": "В дыму двигайтесь ползком: внизу воздух чище. Если можете, прикройте нос и рот тканью."
+        "ru": "В дыму двигайтесь ползком, ниже дыма: там воздух чище. Если можете, прикройте нос и рот тканью."
       },
       "support": [
         {
@@ -113,8 +133,8 @@
     },
     {
       "text": {
-        "en": "Before you open a door, touch it with the back of your hand. If it is warm, or if smoke comes around it, keep it closed and use another way out. Open other doors slowly and be ready to shut them.",
-        "ru": "Прежде чем открыть дверь, коснитесь её тыльной стороной ладони. Если дверь тёплая или из щелей идёт дым, не открывайте её, ищите другой выход. Остальные двери открывайте медленно, чтобы успеть закрыть."
+        "en": "Before you open a door, touch the door and the handle with the back of your hand. If either is warm, or if smoke comes around the door, keep it closed and use another way out. If you open a door, open it slowly and be ready to shut it. If you see heavy smoke or fire, shut the door at once.",
+        "ru": "Прежде чем открыть дверь, коснитесь двери и ручки тыльной стороной ладони. Если дверь или ручка тёплая либо из-за двери идёт дым, не открывайте, ищите другой выход. Открывая дверь, делайте это медленно и будьте готовы сразу закрыть. Если за дверью густой дым или огонь, сразу закройте её."
       },
       "support": [
         {
@@ -129,8 +149,8 @@
     },
     {
       "text": {
-        "en": "Close the doors behind you. If there is a fire alarm button on your way out, press it to warn the neighbours. Use the stairs, never the lift.",
-        "ru": "Закрывайте за собой двери. Если по пути к выходу есть кнопка пожарной тревоги, нажмите её, чтобы предупредить соседей. Выходите по лестнице, никогда не пользуйтесь лифтом."
+        "en": "Close the doors behind you. If there is a manual fire alarm on your way out, set it off to warn the neighbours. Use the stairs, never the lift. Do not go onto a balcony.",
+        "ru": "Закрывайте за собой двери. Если по пути есть ручная пожарная сигнализация, включите её, чтобы предупредить соседей. Выходите по лестнице, никогда не пользуйтесь лифтом. Не выходите на балкон."
       },
       "support": [
         {
@@ -144,13 +164,17 @@
         {
           "source": "plan",
           "passage": "High-rise residents"
+        },
+        {
+          "source": "homefire",
+          "passage": "How to escape from a high level building"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out, use the card “Trapped by a fire”. If your clothes catch fire, use the card “Clothes on fire”.",
-        "ru": "Если выйти нельзя, действуйте по карточке «Пожар отрезал выход». Если загорелась одежда, действуйте по карточке «Горит одежда»."
+        "en": "If you cannot get out, get everyone into one room, with a window if possible, and close the door. Use bedding, towels, cloth or tape to block the gaps around the door and the air vents. Call the emergency number, say where you are and signal at the window. Do not jump. Then use the card “Trapped by a fire”.",
+        "ru": "Если выйти нельзя, соберите всех в одной комнате, лучше с окном, и закройте дверь. Закройте щели вокруг двери и вентиляционные отверстия постельным бельём, полотенцами, тканью или скотчем. Звоните в экстренную службу, скажите, где вы находитесь, и подавайте из окна сигналы. Не прыгайте. Дальше действуйте по карточке «Пожар отрезал выход»."
       },
       "support": [
         {
@@ -158,15 +182,35 @@
           "passage": "If you can’t escape:"
         },
         {
+          "source": "fires",
+          "passage": "During a Fire"
+        },
+        {
           "source": "homefire",
-          "passage": "What to do if your clothes catch fire"
+          "passage": "What to do if your escape is blocked"
         }
       ]
     },
     {
       "text": {
-        "en": "When you are outside, call the emergency number at once. Do not assume that someone else has called. If a person or an animal is still inside, say where.",
-        "ru": "Как только вышли, сразу звоните в экстренную службу. Не думайте, что кто-то уже позвонил. Если внутри остались люди или животные, скажите, где они."
+        "en": "If your clothes catch fire, do not run: drop to the ground, cover your face with your hands and roll until the fire is out. Then use the card “Clothes on fire”.",
+        "ru": "Если загорелась одежда, не бегите: лягте на землю, закройте лицо руками и перекатывайтесь по земле, пока огонь не погаснет. Затем действуйте по карточке «Горит одежда»."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if your clothes catch fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "As soon as you are outside the building, call the emergency number. Do not assume that someone else has called. If a person or an animal is still inside, say where.",
+        "ru": "Как только вышли из здания, сразу звоните в экстренную службу. Не думайте, что кто-то уже позвонил. Если внутри остались люди или животные, скажите, где они."
       },
       "support": [
         {
@@ -185,8 +229,8 @@
     },
     {
       "text": {
-        "en": "Stay out and keep away from the building. Do not go back for people, animals or things. Tell the firefighters at once if someone is missing.",
-        "ru": "Не заходите обратно ни за людьми, ни за животными, ни за вещами. Держитесь подальше от здания. Если кого-то не хватает, сразу скажите пожарным."
+        "en": "Stay out and keep away from the building. Do not go back for people, animals or things. Go to your meeting place and check that everyone is there. Tell the firefighters at once if someone is missing.",
+        "ru": "Оставайтесь снаружи. Не заходите обратно ни за людьми, ни за животными, ни за вещами. Держитесь подальше от здания. Идите к месту встречи и проверьте, все ли на месте. Если кого-то не хватает, сразу скажите пожарным."
       },
       "support": [
         {
@@ -196,13 +240,17 @@
         {
           "source": "escape",
           "passage": "After you’ve escaped"
+        },
+        {
+          "source": "plan",
+          "passage": "High-rise residents"
         }
       ]
     },
     {
       "text": {
-        "en": "If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Get medical help for each person who breathed smoke.",
-        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Всем, кто надышался дымом, нужна медицинская помощь."
+        "en": "If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If someone does not respond and does not breathe normally, call the emergency number, do what the operator says and start CPR (cardiopulmonary resuscitation) with the card “CPR for an adult” or the card “CPR for a child or an infant”. Get medical help for each person affected by smoke.",
+        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не реагирует и не дышит нормально, звоните в экстренную службу, выполняйте указания диспетчера и начинайте СЛР (сердечно-лёгочную реанимацию): действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Обратитесь за медицинской помощью для каждого, кто пострадал от дыма."
       },
       "support": [
         {

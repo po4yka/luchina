@@ -1,5 +1,5 @@
 {
-  "content": "4cbf40e385c72f44",
+  "content": "b455c74274bbc328",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -25,6 +25,128 @@
       "date": "2026-12-26",
       "content": "4cbf40e385c72f44",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4cbf40e385c72f44",
+      "findings": [
+        {
+          "text": "Step 2, both, 2 high: Puff schedules and maximums for blue and AIR or MART inhalers",
+          "resolution": "No change, left out on purpose. The app does not name medicine doses. The card says so, sends the reader to the asthma plan, and to call the emergency number if there is no plan or the maximum is unknown (NHS, How to treat)."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to stop taking puffs when the person feels better is missing. Readers could interpret the maximum as the required dose.",
+          "resolution": "Corrected. New step 3: stop the puffs when the person feels better (NHS, How to treat)."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to shake a blue reliever inhaler between puffs is missing.",
+          "resolution": "Corrected. Step 2: shake a blue reliever between puffs (NHS, How to treat)."
+        },
+        {
+          "text": "Step 2, 3, both, 2 high, 2 medium: Leaflet fallback and unknown maximum",
+          "resolution": "Corrected. The leaflet is removed. Order now: asthma plan; if no plan or maximum unknown, call at once and ask (NHS, How to treat; Call 999 information)."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain that an inhaler used for prevention can also be a reliever in a MART regimen. A reader could overlook the correct inhaler because the person also uses it every day.",
+          "resolution": "Corrected. Step 2: for some people the reliever is the same inhaler as the daily one (NHS, Asthma inhalers, MART)."
+        },
+        {
+          "text": "Step 2, ru, medium: «Числа вдохов» means the number of breaths, whereas the English counts inhaler puffs. A reader could count breaths instead of doses released by the inhaler.",
+          "resolution": "Corrected. Russian no longer says \"числа вдохов\"; it says \"числа впрысков лекарства\"."
+        },
+        {
+          "text": "Step 3, ru, low: «После наибольшего количества» leaves out what is being counted and whether the person has taken it. «После приёма максимальной дозы» would express the condition more clearly.",
+          "resolution": "Corrected. \"после наибольшей допустимой дозы\"."
+        },
+        {
+          "text": "Step 4, both, 3 medium: Repeat treatment: condition, manner and who does it",
+          "resolution": "Corrected. Step 6: help the person use the inhaler again if there is one, same way, same maximum (NHS, Call 999)."
+        },
+        {
+          "text": "Step 4, both, low: The timer has no explicit starting point. Readers could count 10 minutes from the first puff, the completion of the initial treatment or the emergency call, although the NHS places this instruction after the call criteria.",
+          "resolution": "Corrected. Step 6 counts the time from the call (NHS, Call 999: the sentence follows the call criteria and speaks of the ambulance)."
+        },
+        {
+          "text": "Step 5, both, 3 high: CPR condition, place and call",
+          "resolution": "Corrected. Moved before the repeat step, \"at any time\", needs no response and no normal breathing, make sure the call is made (RCUK, Cardiac arrest, Opioid)."
+        },
+        {
+          "text": "Step 5, both, medium: The card refers readers to another card without stating the side-lying recovery position or the warning against using it in trauma or agonal breathing. The supplied material does not establish whether the linked card contains these safeguards.",
+          "resolution": "No change, the card already covers this. Card \"Unconscious but breathing\" has the side position and the trauma and gasping exceptions."
+        },
+        {
+          "text": "Step 5, both, medium: The recovery-position referral requires complete lack of response. The source also covers people with decreased responsiveness who do not meet the criteria for CPR.",
+          "resolution": "No change, left out on purpose. Sitting upright and calling already cover a person who still responds; the recovery card is for no response (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 5, ru, low: «Больному нельзя садиться за руль» prohibits driving without specifying the destination or duration. The English and NHS warning specifically concern driving oneself to hospital for emergency care.",
+          "resolution": "Corrected. \"Самому ехать в больницу за рулём человеку нельзя\" (NHS, Call 999 information)."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 2 low: Follow-up visit",
+          "resolution": "Corrected. Last step: the person needs an urgent appointment within the value, to review treatment and prevent another attack (NHS, urgent GP appointment)."
+        },
+        {
+          "text": "Card, both, medium: The card does not state that an asthma attack can be life-threatening or explain that the NHS describes an attack as severe symptoms with difficulty breathing. The broader scope matches the RCUK assistance guidance but does not distinguish an attack from milder symptoms.",
+          "resolution": "Corrected. Scope says an attack can be life-threatening (NHS, Symptoms)."
+        },
+        {
+          "text": "Step 1, both, low: The initial instruction omits checking that the scene is safe before helping the person.",
+          "resolution": "No change, left out on purpose. A general scene check does not change what to do in an asthma attack (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the general recommendation to use a speakerphone when calling for help, especially when alone.",
+          "resolution": "Corrected. Step 4: speaker if possible (RCUK, Key points)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "84a502f92dd6c88b",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 high, 1 low: A preventer could be taken for the reliever; elliptical Russian.",
+          "resolution": "Corrected. Step 2 says that a preventer inhaler is not a reliever. Source: NHS, Asthma inhalers."
+        },
+        {
+          "text": "Step 3, ru, 3 low: Russian wording of the plan and of the number of puffs.",
+          "resolution": "Corrected. Step 3 says \"план действий при астме\" and \"не сказано, сколько впрысков делать\"."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not resolve what to do if the person has a daily preventer but no reliever. The phrase 'no inhaler' may lead a reader to think that possession of any inhaler rules out this reason to call, even though the treatment instructions require a reliever.",
+          "resolution": "Corrected. Step 4 now says \"no reliever inhaler\". Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 5, en, medium: The parenthetical 'chest compressions' can be read as a complete definition of CPR. The Russian version uses the full term for cardiopulmonary resuscitation, and the supplied cardiac arrest passage does not define CPR as compressions alone.",
+          "resolution": "Corrected. English now says cardiopulmonary resuscitation, not only chest compressions. Source: RCUK, Cardiac arrest."
+        },
+        {
+          "text": "Step 6, ru, low: 'Так же и не больше той же наибольшей дозы' is cumbersome and grammatically incomplete as an instruction about using the inhaler. 'Тем же способом, не превышая прежнюю максимальную дозу' would make the limit clearer.",
+          "resolution": "Corrected. Russian step 6 has a complete sentence with the same limit."
+        },
+        {
+          "text": "Step 8, en, low: 'An urgent appointment with a doctor, within 2 days' could be understood as a deadline for arranging the appointment. The source requires seeing the doctor within 2 days, which the Russian version makes explicit.",
+          "resolution": "Corrected. English step 8 now says to see a doctor within the time. Source: NHS, Urgent advice."
+        },
+        {
+          "text": "Step 3, 6, both, 4 high, 2 medium: Puff schedules, maximum of the plan, call without a plan, no fallback dose.",
+          "resolution": "No change, left out on purpose. The owner decided on 27 December to name no puff numbers; step 3 says to follow the plan or call and ask."
+        },
+        {
+          "text": "Step 2, 4, 5, 6, both, 1 high, 7 medium: Own inhaler, order of the call criteria, operator CPR instructions, end of CPR, side position, call, 10 minutes, timer.",
+          "resolution": "No change, the card already covers this. Steps 2, 4, 5 and 6 and the referenced cards give these."
+        },
+        {
+          "text": "Step card, 1, 2, 5, 7, 8, both, 4 medium, 5 low: Scope width, scene check, spacer, word for puff, reduced response, English wording, Russian word order, GP, interface text.",
+          "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does."
+        }
+      ]
     }
   ],
   "decision": null

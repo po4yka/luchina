@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "exclamationmark.triangle.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "botsigns": {
       "title": "Botulism",
@@ -87,6 +87,30 @@
       "unit": "foot",
       "source": "botulism",
       "quote": "Add 1 minute for each additional 1,000 feet of elevation"
+    },
+    "early": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "botwho",
+      "quote": "Symptoms usually appear within 12 to 36 hours"
+    },
+    "late": {
+      "amount": 36,
+      "unit": "hour",
+      "source": "botwho",
+      "quote": "Symptoms usually appear within 12 to 36 hours"
+    },
+    "min": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "botwho",
+      "quote": "minimum and maximum range of 4 hours to 8 days"
+    },
+    "max": {
+      "amount": 8,
+      "unit": "day",
+      "source": "botwho",
+      "quote": "minimum and maximum range of 4 hours to 8 days"
     }
   },
   "title": {
@@ -94,18 +118,18 @@
     "ru": "Опасные консервы и ботулизм"
   },
   "scope": {
-    "en": "For cans, jars and home-made preserves, and for a person who feels ill after them.",
-    "ru": "О банках, консервах и домашних заготовках и о том, что делать, если после них стало плохо."
+    "en": "For cans, jars and home-made preserves, and for a person who feels ill after eating from them.",
+    "ru": "О банках, консервах и домашних заготовках и о том, что делать, если кому-то стало плохо после еды из них."
   },
   "terms": {
-    "en": "botulism cans jars preserves canned swollen mushrooms home-made double vision",
-    "ru": "ботулизм консервы банка вздулась закрутки заготовки грибы домашние двоится в глазах отравление"
+    "en": "botulism cans jars preserves canned swollen mushrooms home-made double vision jar bottle use-by date blurred vision",
+    "ru": "ботулизм консервы банка вздулась закрутки заготовки грибы домашние двоится в глазах отравление бутылка срок годности двоится в глазах"
   },
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number at once if someone sees double or blurred, has drooping eyelids or weak muscles, cannot move a part of the body, or finds it hard to speak, swallow or breathe. Do not wait: botulism can stop the breathing.",
-        "ru": "Сразу звоните в экстренную службу, если у человека двоится или расплывается в глазах, опускаются веки, слабеют мышцы, не двигается часть тела или ему трудно говорить, глотать или дышать. Не ждите: ботулизм может остановить дыхание."
+        "en": "Call the emergency number at once if someone has double or blurred vision, drooping eyelids, slurred speech, weak muscles (also in the face), cannot move the eyes or a part of the body, or finds it hard to speak, swallow or breathe. Call also if you think it can be botulism: not all signs occur together. Do not wait: botulism can stop a person from breathing. Do not drive yourself to hospital.",
+        "ru": "Сразу звоните в экстренную службу, если у человека двоится или расплывается в глазах, опущены веки, невнятная речь, слабые мышцы (в том числе лица), не двигаются глаза или часть тела, трудно говорить, глотать или дышать. Звоните и тогда, когда просто подозреваете ботулизм: все признаки сразу бывают не всегда. Не ждите: при ботулизме человек может перестать дышать. Не садитесь за руль, чтобы доехать до больницы самому."
       },
       "support": [
         {
@@ -124,8 +148,8 @@
     },
     {
       "text": {
-        "en": "Also call if a baby or a small child is limp or floppy, has a weak or unusual cry, feeds badly or is very sleepy.",
-        "ru": "Звоните и в том случае, если младенец или маленький ребёнок обмяк, плачет слабо или необычно, плохо ест или стал очень сонным."
+        "en": "Also call if a baby or a child is limp or floppy (head, neck, arms or legs), has a weak or unusual cry, feeds badly, is quieter than usual or always sleepy, or has a face with less expression than usual. Constipation in a baby can also be a sign.",
+        "ru": "Звоните и тогда, когда младенец или ребёнок вялый и обмякший (голова, шея, руки или ноги), плачет слабо или необычно, плохо ест, ведёт себя тише обычного или всё время спит, а его лицо стало менее выразительным. У младенца признаком может быть и запор."
       },
       "support": [
         {
@@ -140,20 +164,44 @@
     },
     {
       "text": {
-        "en": "Never taste food that you do not trust. You cannot see, smell or taste this poison, and a very small amount can kill.",
-        "ru": "Никогда не пробуйте подозрительную еду. Этот яд нельзя увидеть, почувствовать по запаху или на вкус, а убить может даже крошечное количество."
+        "en": "If someone who ate suspect food has other complaints, such as strong tiredness, dizziness, nausea, vomiting, stomach pain or diarrhoea, get medical advice at once. Signs usually start {early} to {late} hours after the food, but can start after {min} hours or up to {max} days.",
+        "ru": "Если после подозрительной еды появились другие жалобы, например сильная усталость, головокружение, тошнота, рвота, боль в животе или понос, сразу обратитесь к врачу. Обычно признаки появляются через {early}–{late} часов после еды, но бывает, что уже через {min} часа или только через {max} дней."
       },
       "support": [
         {
-          "source": "botulism",
-          "passage": "Foodborne botulism"
+          "source": "botwho",
+          "passage": "Symptoms of foodborne botulism"
+        },
+        {
+          "source": "botsymptoms",
+          "passage": "Common signs and symptoms"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Take Action"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not eat from a can or a jar that is swollen, open, leaking or damaged, or that sprays liquid or foam when you open it. Do not eat food that is discoloured, mouldy or smells bad. Throw it away.",
-        "ru": "Не ешьте из банки, которая вздулась, открыта, течёт или повреждена или из которой при открывании брызнула жидкость или пена. Не ешьте еду, которая изменила цвет, заплесневела или плохо пахнет. Выбросьте всё это."
+        "en": "Never taste food to check if it is safe. You cannot see, smell or taste this poison, and a very small amount can kill.",
+        "ru": "Никогда не пробуйте еду, чтобы проверить, можно ли её есть. Этот яд нельзя увидеть, почувствовать по запаху или на вкус, а убить может даже очень малое количество."
+      },
+      "support": [
+        {
+          "source": "botulism",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat from a can, jar or bottle that is swollen, leaking or damaged (holes, cracks, rust, dents), that was already open when you got it, or that sprays liquid or foam when you open it. Do not eat food that is past its use-by date, has changed colour or texture, is mouldy or smells unusual. Throw away the food with its container.",
+        "ru": "Не ешьте из банки или бутылки, если она вздулась, течёт или повреждена (дыры, трещины, ржавчина, вмятины). Не ешьте и тогда, когда она уже была открыта, хотя вы её не открывали, или при открывании из неё брызнула жидкость или пена. Не ешьте еду, у которой вышел срок «употребить до», изменились цвет или консистенция, появилась плесень или необычный запах. Выбросьте еду вместе с упаковкой."
       },
       "support": [
         {
@@ -167,17 +215,37 @@
         {
           "source": "foodpower",
           "passage": "Keep Food Safe"
+        },
+        {
+          "source": "botsigns",
+          "passage": "Do not eat food from tins that are bulging or damaged, or past its use-by date"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not eat home-made preserves if you do not know that they were made safely. The highest risk is in vegetables, mushrooms, meat and fish.",
-        "ru": "Не ешьте домашние заготовки, если не знаете, что их сделали безопасно. Больше всего риска в овощах, грибах, мясе и рыбе."
+        "en": "If someone is already ill, do not throw the rest of the food away. Close it in a sealed container, mark it as not to be eaten, keep it away from children and tell the doctors, so that it can be tested.",
+        "ru": "Если кому-то уже плохо, не выбрасывайте остатки еды. Закройте их в герметичной ёмкости, подпишите «не есть», уберите от детей и скажите о них врачам, чтобы еду можно было проверить."
+      },
+      "support": [
+        {
+          "source": "botwho",
+          "passage": "Foodborne botulism"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not eat canned, preserved or fermented food, home-made or from a shop, if you are not sure that it was made safely: throw it away. Vegetables, mushrooms, figs, meat, poultry, fish, seafood and some tomatoes are low in acid. Only a pressure canner cans them safely at home.",
+        "ru": "Не ешьте консервированные, заготовленные или заквашенные продукты, домашние или магазинные, если не уверены, что их сделали безопасно: выбросьте их. В овощах, грибах, инжире, мясе, птице, рыбе, морепродуктах и некоторых помидорах мало кислоты. Дома их безопасно консервируют только в автоклаве или скороварке для консервирования под давлением."
       },
       "support": [
         {
           "source": "botulism",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "botwho",
           "passage": "Foodborne botulism"
         },
         {
@@ -188,12 +256,16 @@
     },
     {
       "text": {
-        "en": "Boil home-made preserves of vegetables, tomatoes, mushrooms, meat or fish for {boil} minutes before you eat them. At a height above sea level, boil longer: add {more} minute for each {climb} feet. Boiling does not make a swollen or damaged can safe to use.",
-        "ru": "Домашние заготовки из овощей, помидоров, грибов, мяса или рыбы кипятите {boil} минут, прежде чем есть. На высоте кипятите дольше: прибавляйте {more} минуту на каждые {climb} футов над уровнем моря. Вздутую или повреждённую банку кипячением не спасти."
+        "en": "Before you eat home-canned tomatoes or food with them, home-canned low-acid food (also mushrooms), or home-fermented Alaska Native food, boil the food for {boil} minutes, even if it seems good. At a height above sea level, add {more} minute for each {climb} feet: the timer does not count this. Boiling does not make suspect food or a damaged can safe.",
+        "ru": "Домашние консервированные помидоры и блюда с ними, домашние консервы из продуктов с низкой кислотностью (в том числе грибов) и домашние ферментированные блюда коренных народов Аляски перед едой прокипятите {boil} минут, даже если они выглядят хорошо. На высоте над уровнем моря добавляйте по {more} минуте на каждые {climb} футов: таймер это время не считает. Кипячение не делает подозрительную еду или еду из повреждённой банки безопасной."
       },
       "support": [
         {
           "source": "botulism",
+          "passage": "Foodborne botulism"
+        },
+        {
+          "source": "botwho",
           "passage": "Foodborne botulism"
         }
       ],
@@ -201,8 +273,8 @@
     },
     {
       "text": {
-        "en": "After you open a can or a jar, keep the food in the fridge.",
-        "ru": "Открытые консервы и заготовки держите в холодильнике."
+        "en": "After you open canned or pickled food, keep it in the fridge.",
+        "ru": "Открытые консервы и маринованные продукты держите в холодильнике."
       },
       "support": [
         {
@@ -213,8 +285,8 @@
     },
     {
       "text": {
-        "en": "Never give honey to a child below {honey} year of age.",
-        "ru": "Никогда не давайте мёд ребёнку младше {honey} года."
+        "en": "Never give honey or anything made with honey, also a honey dummy, to a child below {honey} year of age.",
+        "ru": "Никогда не давайте ребёнку младше {honey} года мёд и всё, что сделано с мёдом, в том числе пустышку с мёдом."
       },
       "support": [
         {

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "waterbottle",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "formula": {
       "title": "Infant Formula Preparation and Storage",
@@ -32,6 +32,24 @@
       "url": "https://www.cdc.gov/breastfeeding/php/guidelines-recommendations/feeding-your-child-safely-during-a-disaster.html",
       "region": "US",
       "published": "2025-02-20",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "epa": {
+      "title": "Emergency Disinfection of Drinking Water",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/ground-water-and-drinking-water/emergency-disinfection-drinking-water",
+      "region": "US",
+      "published": "2026-02-24",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "foodchart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
       "checked": "2026-12-26",
       "license": "US public domain"
     }
@@ -60,6 +78,66 @@
       "unit": "hour",
       "source": "formula",
       "quote": "within one hour from when feeding begins"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "disaster",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    },
+    "weeks": {
+      "amount": 37,
+      "unit": "count",
+      "source": "formula",
+      "quote": "meaning before 37 weeks of pregnancy"
+    },
+    "hot": {
+      "amount": 70,
+      "unit": "celsius",
+      "source": "formula",
+      "quote": "Very hot water (around 158°F/70°C) is needed"
+    },
+    "boil": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "special",
+      "quote": "Boil water for 1 minute"
+    },
+    "boil-high": {
+      "amount": 3,
+      "unit": "minute",
+      "source": "special",
+      "quote": "3 minutes at altitudes above 6,500 feet"
+    },
+    "altitude": {
+      "amount": 1000,
+      "unit": "metre",
+      "source": "epa",
+      "quote": "(1,000 meters)"
+    },
+    "chilled": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "formula",
+      "quote": "store the bottle in the fridge and use it within 24 hours"
+    },
+    "off": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "special",
+      "quote": "power has been off for 4 hours or more"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
     }
   },
   "title": {
@@ -71,14 +149,14 @@
     "ru": "Для младенца, если вода из крана опасна, воды нет или нет электричества."
   },
   "terms": {
-    "en": "baby infant feeding formula milk bottle breastfeeding powder water emergency power cut",
-    "ru": "младенец грудничок кормление смесь молоко бутылочка грудное вскармливание порошок вода отключение"
+    "en": "baby infant feeding formula milk bottle breastfeeding powder water emergency power cut breast milk fridge sterile",
+    "ru": "младенец грудничок кормление смесь молоко бутылочка грудное вскармливание порошок вода отключение грудное молоко холодильник"
   },
   "steps": [
     {
       "text": {
-        "en": "If you breastfeed, continue. Breast milk is the safest food for an infant in an emergency. Stay together with the child.",
-        "ru": "Если вы кормите грудью, продолжайте. Грудное молоко — самая безопасная еда для младенца в чрезвычайной ситуации. Оставайтесь вместе с ребёнком."
+        "en": "If you breastfeed, continue: it is the best food for most infants and the safest way to feed in an emergency. Stay with the child, during the disaster and after it. If you also use formula, you can breastfeed more often. If you need to express milk and there is no electricity, do it by hand or with a manual pump.",
+        "ru": "Если вы кормите грудью, продолжайте: для большинства младенцев это лучшая еда и самый безопасный способ кормить в чрезвычайной ситуации. Оставайтесь с ребёнком и во время бедствия, и после него. Если вы докармливаете смесью, можно чаще прикладывать к груди. Если нужно сцедить молоко, а электричества нет, делайте это руками или ручным молокоотсосом."
       },
       "support": [
         {
@@ -86,15 +164,79 @@
           "passage": "Evacuation considerations"
         },
         {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies"
+        },
+        {
           "source": "disaster",
           "passage": "Breastfeeding"
+        },
+        {
+          "source": "disaster",
+          "passage": "Breastfeeding and formula feeding"
         }
       ]
     },
     {
       "text": {
-        "en": "If you use formula, ready-to-feed liquid formula is the safest: you do not add water. Check the date on the package.",
-        "ru": "Если вы кормите смесью, безопаснее всего готовая жидкая смесь: в неё не нужно добавлять воду. Проверьте срок годности на упаковке."
+        "en": "If the water can contain harmful chemicals or toxins, do not use it, not even to wash feeding items: boiling, disinfecting or filtering does not make it safe. Also do not use water with floating material, a dark colour or a strange smell. Use bottled water or ready-to-feed formula and follow the advice of the local health authority.",
+        "ru": "Если в воде могут быть вредные химические вещества или токсины, не берите её, даже чтобы мыть посуду для кормления: ни кипячение, ни обеззараживание, ни фильтр не сделают её безопасной. Не берите также воду с плавающим мусором, тёмную или со странным запахом. Возьмите бутилированную воду или готовую жидкую смесь и следуйте советам местной службы здравоохранения."
+      },
+      "support": [
+        {
+          "source": "formula",
+          "passage": "Chemicals in water"
+        },
+        {
+          "source": "epa",
+          "passage": "Additional Water Guidance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you prepare food or feed, wash your hands well with soap and safe water. If you do not have soap and safe water, use a hand sanitizer with at least {alcohol}% alcohol. Clean and disinfect the place where you prepare formula.",
+        "ru": "Перед приготовлением еды и перед кормлением хорошо мойте руки с мылом безопасной водой. Если мыла или безопасной воды нет, обработайте руки антисептиком, в котором не меньше {alcohol}% спирта. Очистите и продезинфицируйте место, где готовите смесь."
+      },
+      "support": [
+        {
+          "source": "disaster",
+          "passage": "Formula feeding"
+        },
+        {
+          "source": "disaster",
+          "passage": "Breastfeeding"
+        },
+        {
+          "source": "formula",
+          "passage": "Preparation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before each use, wash bottles, teats, breast pump parts and other feeding items with soap and bottled, boiled or disinfected water, then sanitize them. If you cannot, use a clean disposable cup: the child laps the milk from it. Use the cup once. Throw away teats, dummies and other hard-to-clean items that touched floodwater. Also throw away food that could have touched floodwater or storm water. If in doubt, throw it out.",
+        "ru": "Перед каждым использованием мойте бутылочки, соски, части молокоотсоса и другие предметы для кормления с мылом бутилированной, кипячёной или обеззараженной водой, затем дезинфицируйте. Если это невозможно, кормите из чистого одноразового стаканчика: ребёнок понемногу сам слизывает из него молоко. Стаканчик используйте один раз. Выбросьте соски, пустышки и другие трудно отмываемые вещи, которых коснулась паводковая вода. Выбросьте и еду, которая могла соприкоснуться с паводковой или ливневой водой. Если сомневаетесь, выбрасывайте."
+      },
+      "support": [
+        {
+          "source": "formula",
+          "passage": "Preparation"
+        },
+        {
+          "source": "disaster",
+          "passage": "Breastfeeding and formula feeding"
+        },
+        {
+          "source": "special",
+          "passage": "Water safety considerations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you use formula, ready-to-feed liquid formula is the safest: you do not add water. Liquid concentrate and powder need water. Never use any formula after the “Use By” date. Unopened ready-to-feed formula needs no refrigerator; follow the storage directions on the package.",
+        "ru": "Если вы кормите смесью, безопаснее всего готовая жидкая смесь: в неё не добавляют воду. Жидкий концентрат и сухую смесь нужно разводить водой. Никогда не используйте смесь после окончания срока годности. Невскрытой готовой смеси холодильник не нужен; храните её так, как указано на упаковке."
       },
       "support": [
         {
@@ -113,45 +255,8 @@
     },
     {
       "text": {
-        "en": "Is the infant younger than {premature} months, born too early, or has the infant a weak immune system? Read the next step before you mix the powder. For powder, use bottled water. If you have none, boil the water and let it cool. If you cannot boil it, disinfect it. Use the card “Make water safer”. If the water can contain chemicals, do not use it, not even after boiling.",
-        "ru": "Младенцу меньше {premature} месяцев, он родился раньше срока или у него слабый иммунитет? Прежде чем разводить порошок, прочитайте следующий шаг. Для сухой смеси берите воду из бутылки. Если её нет, вскипятите воду и дайте ей остыть. Если вскипятить нельзя, обеззаразьте воду. Действуйте по карточке «Как сделать воду безопаснее». Если в воде могут быть химические вещества, не используйте её даже после кипячения."
-      },
-      "support": [
-        {
-          "source": "special",
-          "passage": "Water safety considerations"
-        },
-        {
-          "source": "formula",
-          "passage": "Extra steps in an emergency"
-        },
-        {
-          "source": "formula",
-          "passage": "Chemicals in water"
-        },
-        {
-          "source": "formula",
-          "passage": "Extra precautions for some infants"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Exception: an infant younger than {premature} months, born too early or with a weak immune system needs hotter water. Boil the water, wait about {wait} minutes, then mix in the powder while the water is still very hot. Let the formula cool before you feed.",
-        "ru": "Исключение: если младенцу меньше {premature} месяцев, он родился раньше срока или у него слабый иммунитет, нужна более горячая вода. Вскипятите воду, подождите около {wait} минут и смешайте с порошком, пока вода ещё очень горячая. Перед кормлением дайте смеси остыть."
-      },
-      "support": [
-        {
-          "source": "formula",
-          "passage": "Extra precautions for some infants"
-        }
-      ],
-      "timer": "wait"
-    },
-    {
-      "text": {
-        "en": "Measure the water first, then add the powder. Use the amounts on the package. Never add more water to make the formula last longer, and never use less water.",
-        "ru": "Сначала отмерьте воду, затем добавьте порошок. Берите количество, указанное на упаковке. Никогда не добавляйте больше воды, чтобы растянуть смесь, и не берите воды меньше."
+        "en": "Make the water safe first: see the next two steps. Use exactly the amounts of water and formula that the package gives. For powder, measure the water first, then add the powder. Never add more water to make the formula last longer, and never use less water.",
+        "ru": "Сначала сделайте воду безопасной: смотрите два следующих шага. Берите ровно столько воды и смеси, сколько указано на упаковке. Для сухой смеси сначала отмерьте воду, потом добавьте порошок. Никогда не добавляйте больше воды, чтобы смеси хватило надольше, и не берите воды меньше."
       },
       "support": [
         {
@@ -162,45 +267,90 @@
     },
     {
       "text": {
-        "en": "Before you feed, always put a few drops on your wrist. The formula must feel warm, not hot.",
-        "ru": "Перед кормлением капните немного смеси себе на запястье. Она должна быть тёплой, а не горячей."
+        "en": "These steps are for an infant who is younger than {premature} months, was born before {weeks} full weeks of pregnancy, or has a weak immune system. Powder is not sterile and needs very hot water, about {hot} °C, even if the water is safe. Boil the water (boil unsafe water for the time that the next step gives), wait about {wait} minutes, then mix in the powder. The formula is then too hot: let it cool before you feed. Water that was disinfected but not boiled is not enough. Do not let the boiled water cool to room temperature before you mix. If you cannot boil water, use ready-to-feed formula.",
+        "ru": "Это для младенца, который младше {premature} месяцев, родился на сроке меньше {weeks} недель беременности или имеет слабый иммунитет. Сухая смесь не стерильна: ей нужна очень горячая вода, около {hot} °C, даже если вода безопасна. Вскипятите воду (небезопасную кипятите столько, сколько сказано в следующем шаге), подождите около {wait} минут и всыпьте порошок. Смесь будет слишком горячей: перед кормлением остудите её. Воду, которую обеззаразили, но не кипятили, не используйте. Не остужайте кипяток до комнатной температуры перед разведением. Если вскипятить воду нельзя, возьмите готовую жидкую смесь."
+      },
+      "support": [
+        {
+          "source": "formula",
+          "passage": "Extra precautions for some infants"
+        },
+        {
+          "source": "formula",
+          "passage": "Recommendations for Preparing Powdered Infant Formula"
+        },
+        {
+          "source": "special",
+          "passage": "Transporting infant formula and supplies"
+        }
+      ],
+      "timer": "wait"
+    },
+    {
+      "text": {
+        "en": "For other infants, use bottled water, or tap water that local authorities say is safe. Follow boil water notices. If you have neither, boil water for {boil} minute, above {altitude} metres for {boil-high} minutes. If you cannot boil it, disinfect it: use the card “Make water safer”. Let the water cool to room temperature before you mix. Keep treated water in a clean, disinfected container with a tight cover.",
+        "ru": "Для остальных младенцев берите бутилированную воду или водопроводную, если местные власти называют её безопасной. Соблюдайте предписания кипятить воду. Если нет ни той, ни другой, кипятите воду {boil} минуту, а на высоте больше {altitude} метров — {boil-high} минуты. Если вскипятить нельзя, обеззаразьте воду по карточке «Как сделать воду безопаснее». Перед разведением смеси остудите воду до комнатной температуры. Обработанную воду храните в чистой обеззараженной посуде с плотной крышкой."
       },
       "support": [
         {
           "source": "formula",
           "passage": "Extra steps in an emergency"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Wash your hands before you prepare the food and before you feed. Clean bottles and teats with soap and safe water. If you cannot clean them, let the child lap the milk from a clean disposable cup.",
-        "ru": "Мойте руки перед приготовлением еды и перед кормлением. Мойте бутылочки и соски мылом и безопасной водой. Если помыть их нельзя, дайте ребёнку лакать молоко из чистого одноразового стаканчика."
-      },
-      "support": [
+        },
+        {
+          "source": "special",
+          "passage": "Water safety considerations"
+        },
         {
           "source": "disaster",
           "passage": "Formula feeding"
         },
         {
-          "source": "disaster",
-          "passage": "Breastfeeding and formula feeding"
-        },
-        {
-          "source": "special",
-          "passage": "Water safety considerations"
+          "source": "epa",
+          "passage": "Boil water, if you do not have bottled water"
         }
       ]
     },
     {
       "text": {
-        "en": "Use the prepared formula within {use} hours, and within {begin} hour after the feed begins. Throw away what is left in the bottle or cup.",
-        "ru": "Используйте готовую смесь в течение {use} часов после приготовления и в течение {begin} часа от начала кормления. Остатки из бутылочки или стаканчика вылейте."
+        "en": "Formula does not need to be warm. Never warm it in a microwave. To warm a bottle, hold it under running warm water; keep water out of the bottle and off the teat. Before every feed, put a few drops on your wrist. Very hot formula must cool first: it must feel warm, not hot.",
+        "ru": "Подогревать смесь не обязательно. Никогда не грейте её в микроволновке. Чтобы согреть бутылочку, держите её под струёй тёплой воды; следите, чтобы вода не попала внутрь и на соску. Перед каждым кормлением капните несколько капель себе на запястье. Очень горячей смеси сначала дайте остыть: она должна быть тёплой, а не горячей."
+      },
+      "support": [
+        {
+          "source": "formula",
+          "passage": "Preparation"
+        },
+        {
+          "source": "formula",
+          "passage": "Extra precautions for some infants"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use prepared formula within {use} hours of preparation, and within {begin} hour after the feed begins. Throw away what is left as soon as the feed ends. If you will not start to feed within {use} hours, put the bottle at once into a working refrigerator and use it within {chilled} hours.",
+        "ru": "Используйте приготовленную смесь в течение {use} часов после приготовления и в течение {begin} часа от начала кормления. Остатки вылейте сразу после кормления. Если не начнёте кормить в течение {use} часов, сразу уберите бутылочку в работающий холодильник и используйте в течение {chilled} часов."
       },
       "support": [
         {
           "source": "formula",
           "passage": "Use quickly or store safely"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "While the power is off, keep the refrigerator and freezer doors closed as much as possible. After a power cut of {off} hours or more, or if the refrigerator is warmer than {cold} °C ({cold-f} °F), throw away opened or prepared formula from it. Frozen breast milk that still has ice crystals can be frozen again. Fully thawed milk that is still cold: keep it in the refrigerator and use within {chilled} hours from the time it thawed completely, or throw it away. If in doubt, throw it out. Do not freeze it again.",
+        "ru": "Пока нет электричества, по возможности не открывайте холодильник и морозильник. Если электричества не было {off} часа или дольше либо в холодильнике теплее {cold} °C ({cold-f} °F), выбросьте оттуда вскрытую или приготовленную смесь. Замороженное грудное молоко, в котором ещё есть кристаллы льда, можно заморозить снова. Полностью оттаявшее, но ещё холодное молоко держите в холодильнике и используйте в течение {chilled} часов с момента полного оттаивания или вылейте. Если сомневаетесь, вылейте. Повторно не замораживайте."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Power outage considerations"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
         }
       ]
     }

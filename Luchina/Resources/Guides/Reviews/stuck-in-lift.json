@@ -1,5 +1,51 @@
 {
-  "content": "e03bab799cb4328f",
-  "checks": [],
+  "content": "297734fae3a53822",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e03bab799cb4328f",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The instruction to use the stairs could make someone already trapped in a lift attempt to escape during a fire, contradicting steps 4 and 5. The fire passage gives general evacuation advice and does not address people trapped in a lift.",
+          "resolution": "Corrected. The stairs advice is now the last step and says that it is for people who are not in a lift. New step 2 tells a trapped person to call, say that they are in the lift and stay inside. Sources: Fire Kills, flat or maisonette and mobility; Technical Safety BC, Do Not Try to Escape."
+        },
+        {
+          "text": "Step 1, ru, medium: The Russian version mentions only the dispatcher call button. It omits the alarm button offered as an alternative in English and the emergency bell mentioned in the source.",
+          "resolution": "Corrected. The Russian step 1 now names the alarm button too."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to wait for an answer could encourage an indefinite wait, particularly the Russian «дождитесь ответа», which implies waiting until an answer comes. The source provides a fallback when nobody answers.",
+          "resolution": "No change, the card already covers this. Step 1 keeps the wait for an answer and step 3 says what to do if nobody answers. Source: Technical Safety BC, Press the Call Button."
+        },
+        {
+          "text": "Step 2, 3, both, 1 medium, 1 low: The call and the shouting had no conditions.",
+          "resolution": "Corrected. Steps 3 and 4 now have them. Source: Technical Safety BC, Press the Call Button."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Kicking was missing.",
+          "resolution": "Corrected. Step 4 now names banging and kicking."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the explanation that damaging the lift by banging or kicking the doors can make rescue harder.",
+          "resolution": "No change, left out on purpose. The reason does not change the action."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The severity and the general ban on leaving were missing and the English was awkward.",
+          "resolution": "Corrected. Step 5 is rewritten. Source: Technical Safety BC, Do Not Try to Escape."
+        },
+        {
+          "text": "Step 5, both, low: The source puts calming down and taking deep breaths before pressing the call button. The card moves breathing to step 5 and omits the explicit instruction not to panic or act rashly.",
+          "resolution": "No change, the card already covers this. Slow, deep breaths are in step 6 and the call button is the first action."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the source’s reassurance that in most cases the door opens within a few minutes. This removes context intended to help a trapped person remain calm.",
+          "resolution": "No change, left out on purpose. \"A few minutes\" could make the reader delay the call and does not change an action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "c93ce44ee5f1e5d0",
+  "content": "0030f93116dcdda6",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -21,6 +21,216 @@
       "date": "2026-12-26",
       "content": "c93ce44ee5f1e5d0",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c93ce44ee5f1e5d0",
+      "findings": [
+        {
+          "text": "Step card, 1, both, 2 medium: Nothing on formula or breast milk after a power cut.",
+          "resolution": "Corrected. Step 11. Source: Special Considerations, Power outage considerations."
+        },
+        {
+          "text": "Card, both, low: The title suggests that feeding without safe water is the only situation covered. The scope also includes power outages when safe water may still be available.",
+          "resolution": "No change, left out on purpose. The title names the main danger; the scope already names power cuts. Source: Special Considerations, Power outage."
+        },
+        {
+          "text": "Step 1, both, low: The card describes breast milk as the safest food without qualification. One passage describes breastfeeding as the best option for most infants, although another calls breastfeeding the safest way to feed a child during an emergency.",
+          "resolution": "Corrected. Step 1 says best for most infants and safest way to feed in an emergency. Sources: Feeding Safely, Breastfeeding; Special Considerations, Evacuation."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 2 low: Staying together after the disaster, milk expression without power and more breastfeeding were missing.",
+          "resolution": "Corrected. Step 1. Sources: Feeding Safely; Special Considerations, Transporting breast milk."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: No ban after the Use By date, no concentrate, no storage of ready-to-feed.",
+          "resolution": "Corrected. Step 4. Sources: Formula page, Use quickly; Special Considerations, Transporting formula. Single-serving containers are left out: they matter for preparation before an emergency."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Premature was not defined and the question was awkward.",
+          "resolution": "Corrected. Step 7 has the week of pregnancy and three separate conditions. Source: Formula page, Extra precautions."
+        },
+        {
+          "text": "Step 3, both, 2 high, 3 medium, 2 low: The general water rule could be applied to high-risk infants and lacked boiling time, cooling, safe source, local advice and storage.",
+          "resolution": "Corrected. Step 7 comes first and forbids disinfected-only and cooled water; step 8 is for other infants. Sources: Formula page, Extra steps; Special Considerations, Water safety."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium: The chemical warning came late and named no substitute.",
+          "resolution": "Corrected. Step 5 comes before all water steps. Source: Formula page, Chemicals in water."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to mix the powder and cool the formula appears before the instruction in step 5 to measure the water first and use the package quantities. A caregiver following the steps in order could mix an incorrect concentration before reaching the measurement instructions.",
+          "resolution": "Corrected. Step 6, measuring water first, comes before both mixing steps. Source: Formula page, Preparation."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: No reason for hot water, no temperature, timer placed after cooling.",
+          "resolution": "Corrected. Step 7 has the reason and temperature and ends at mixing; cooling is in step 9. Source: Formula page, Extra precautions and Recommendations."
+        },
+        {
+          "text": "Step 5, both, 3 low: The amount rule was unclear in Russian.",
+          "resolution": "Corrected. Step 6 says exactly the package amounts of water and formula. Source: Formula page, Preparation."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the explanation that too little water can overload the infant's kidneys and digestive system and cause dehydration.",
+          "resolution": "No change, left out on purpose. The instruction is absolute; the reason does not change the action. Source: Formula page, Preparation."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 2 low: No warming advice or microwave ban; Russian lost \"always\".",
+          "resolution": "Corrected. Step 9. Source: Formula page, Preparation."
+        },
+        {
+          "text": "Step 7, both, 3 high, 4 medium: Hygiene came after preparation and lacked sanitizer, workspace, sanitizing and safe cleaning water.",
+          "resolution": "Corrected. Steps 2 and 3 come before preparation. Sources: Feeding Safely; Formula page, Preparation; Special Considerations, Water safety."
+        },
+        {
+          "text": "Step 7, both, 2 high: No floodwater rule.",
+          "resolution": "Corrected. Step 3. Source: Special Considerations, Water safety."
+        },
+        {
+          "text": "Step 7, ru, low: “Дайте ребёнку лакать молоко” follows the source's wording closely, but “лакать” can sound unnatural or confusing in Russian instructions about feeding an infant. The wording does not make the intended cup-feeding action easy to understand.",
+          "resolution": "Corrected. Step 3 says the child laps milk from the cup by itself, in plainer Russian. Source: Feeding Safely, Breastfeeding and formula feeding."
+        },
+        {
+          "text": "Step 8, both, 3 medium: The start of the time limit, refrigeration and discard at once were missing.",
+          "resolution": "Corrected. Step 10. Source: Formula page, Use quickly or store safely."
+        },
+        {
+          "text": "Step 8, both, low: The card omits storage instructions for powdered formula, including keeping the opened container tightly closed in a cool, dry place outside the refrigerator, checking the label for the time limit after opening, and recording the opening date. The source says most formulas must be used within one month of opening.",
+          "resolution": "No change, left out on purpose. Storage of an opened powder container is household storage, not an action in the emergency; the Use By ban is in step 4. Source: Formula page, Use quickly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7fa064dc87b7299e",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card recommends a manual breast pump but omits the instruction to wash pump parts with soap and clean water between uses. Step 3 does not explicitly identify pump parts.",
+          "resolution": "Corrected. The washing step now names breast pump parts (CDC Special Considerations)."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the instruction to label expressed milk for storage and the advice to ask emergency responders for a clean pumping area, washing facilities and safe storage.",
+          "resolution": "No change, left out on purpose. Labels and responders change no safety action of the card."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to express milk whenever electricity is unavailable sounds mandatory for everyone who breastfeeds. The passage presents hand expression and manual pumping as options when expression is needed.",
+          "resolution": "Corrected. Step 1 applies when milk must be expressed."
+        },
+        {
+          "text": "Step 2, both, low: The fallback condition 'If you have none' or 'Если их нет' is ambiguous when either soap or safe water is missing. The passage makes sanitizer the alternative when washing with soap and safe water is unavailable.",
+          "resolution": "Corrected. The hand step names what is missing (CDC Feeding Safely)."
+        },
+        {
+          "text": "Step 2, 3, 4, both, 1 medium, 6 low: Small differences of cleaning and storage wording.",
+          "resolution": "No change, left out on purpose. No change of action; the step says to throw away the listed items."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Storm water and doubt were missing; Russian suggested immersion.",
+          "resolution": "Corrected. The washing step (CDC Special Considerations, Water safety)."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Storage of an opened powder container.",
+          "resolution": "No change, left out on purpose. As in the first check: household storage, not an action of the emergency; the Use By ban is given."
+        },
+        {
+          "text": "Step 5, both, medium: The chemical contamination warning comes after instructions to wash feeding items with boiled or disinfected water. A reader following the steps in order could use chemically contaminated water for cleaning before learning that treatment cannot make it safe.",
+          "resolution": "Corrected. The chemical water step is now step 2, before all washing and mixing, and covers washing (CDC; EPA)."
+        },
+        {
+          "text": "Step 5, ru, medium: The phrase 'готовую смесь' can mean formula already mixed by the caregiver. The English and the passage specifically identify commercially packaged ready-to-feed formula that requires no added water.",
+          "resolution": "Corrected. Russian says ready-to-feed liquid formula."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to measure water and add formula comes before the water preparation and infant risk checks in steps 7 and 8. A reader could mix the powder before learning that the water must first be treated or heated to about 70 °C.",
+          "resolution": "Corrected. The mixing step starts with making the water safe."
+        },
+        {
+          "text": "Step 6, both, low: The card prescribes measuring water first and adding liquid concentrate afterward. The supplied passages specify this order for powdered formula only.",
+          "resolution": "Corrected. The water-first order applies only to powder (CDC Formula page)."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the general instruction to read and follow the manufacturer's preparation instructions carefully. It refers only to the specified amounts and storage directions.",
+          "resolution": "No change, the card already covers this. The card says to use the package amounts."
+        },
+        {
+          "text": "Step 6, 7, both, 2 low: Consequences and reasons.",
+          "resolution": "No change, left out on purpose. The instructions are absolute."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 low: Week 37 could be read wrong and the question was awkward.",
+          "resolution": "Corrected. The high-risk step says before 37 full weeks, as one statement."
+        },
+        {
+          "text": "Step 7, ru, low: The phrase 'которую только обеззаразили' can mean water that was disinfected just now or water that was only disinfected. The intended distinction is that disinfection alone does not replace boiling for this preparation method.",
+          "resolution": "Corrected. It says disinfected but not boiled."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not explicitly tell caregivers in the higher-risk group to start with water from a safe source or to follow local water advisories. The general water selection instructions in step 8 are expressly limited to other infants.",
+          "resolution": "No change, the card already covers this. The chemical water step comes before, and boiling covers germs."
+        },
+        {
+          "text": "Step 7, both, medium: The higher-risk instructions say only to boil the water, while the emergency boiling durations appear under 'other infants' in step 8. Readers who must also make unsafe water suitable for use may miss the required boiling duration before the five-minute wait.",
+          "resolution": "Corrected. The high-risk step gives the boiling time for unsafe water from the next step."
+        },
+        {
+          "text": "Step 7, both, low: The card turns ready-to-feed formula into a specific instruction whenever boiling is impossible. The passages identify it as the safest option and require very hot water for higher-risk powdered feeding, but do not explicitly state this fallback rule.",
+          "resolution": "No change, left out on purpose. Ready-to-feed formula is the safest option of the source when water cannot be boiled."
+        },
+        {
+          "text": "Step 7, both, high: The warning to cool freshly mixed hot formula before feeding is delayed until step 9, after a separate preparation method for other infants. The passage places this warning immediately after hot mixing and states that the resulting formula will be too hot to feed.",
+          "resolution": "Corrected. The high-risk step says to let the formula cool before feeding (CDC Formula page)."
+        },
+        {
+          "text": "Step 8, both, medium: The altitude threshold is inconsistent across the supplied sources. The card uses the EPA's stated 1,000 metres, but the same EPA sentence gives 5,000 feet, and CDC specifies 6,500 feet. The card does not acknowledge this conflict. EPA: longer boiling above 5,000 feet (1,000 metres). CDC Special Considerations: above 6,500 feet. The card keeps EPA, the stricter one, which is given in metres.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: Boiling and filtering details.",
+          "resolution": "No change, left out on purpose. The card Make water safer gives them."
+        },
+        {
+          "text": "Step 8, both, medium: The fallback instruction to boil or disinfect 'water' does not exclude sources with floating material, dark color or questionable odor. The EPA explicitly says not to use such water.",
+          "resolution": "Corrected. The water step excludes floating material, dark colour and strange smell (EPA)."
+        },
+        {
+          "text": "Step 8, both, 2 low: Wells and local advice.",
+          "resolution": "No change, left out on purpose. The water step already refers to the local authority."
+        },
+        {
+          "text": "Step 8, both, low: The instruction to boil whenever bottled water is absent appears to apply even when local authorities have confirmed that tap water is safe. The preceding sentence permits that tap water, leaving the intended condition unclear.",
+          "resolution": "Corrected. Boiling applies when there is neither bottled water nor tap water declared safe."
+        },
+        {
+          "text": "Step 9, 10, both, 5 low: Order of the wrist test, reasons and the two time limits.",
+          "resolution": "No change, left out on purpose. The steps already give the actions."
+        },
+        {
+          "text": "Step 11, both, high: The card omits the instruction to keep refrigerator and freezer doors closed as much as possible during a power cut. CDC's estimate that a refrigerator stays cold for about four hours assumes it remains unopened.",
+          "resolution": "Corrected. The power cut step says to keep the doors closed (CDC, Power outage)."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the instruction to check the refrigerator temperature and inspect stored breast milk when power returns. It also omits the advice to use an appliance thermometer when the temperature cannot otherwise be checked.",
+          "resolution": "No change, left out on purpose. A thermometer check is preparation; the rule on time and temperature is given."
+        },
+        {
+          "text": "Step 11, both, medium: The card follows CDC's discard rule but omits a different exposure condition in the FoodSafety.gov chart. That chart calls for discarding opened formula exposed to 40 °F (4 °C) or above for more than two hours, which includes the exact threshold and can apply even if the refrigerator later cools.",
+          "resolution": "No change, the card already covers this. The card discards formula warmer than the limit at once, which is stricter than two hours."
+        },
+        {
+          "text": "Step 11, both, 1 high, 1 medium: No start of the time for thawed milk and nothing for doubt.",
+          "resolution": "Corrected. The power cut step (CDC Special Considerations)."
+        },
+        {
+          "text": "Step 11, both, 3 low: Freezer packing, evacuation cooler, tasting.",
+          "resolution": "No change, left out on purpose. Preparation or transport; the card discards by rule."
+        }
+      ]
     }
   ],
   "decision": null

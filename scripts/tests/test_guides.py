@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import io
+import re
 import runpy
 import tempfile
 import unittest
@@ -85,6 +86,23 @@ class GuideTests(unittest.TestCase):
         verifier["check_value"](guide, "salt", salt)
         with self.assertRaisesRegex(ValueError, "not in the quote"):
             verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
+
+    def test_a_number_has_its_unit(self):
+        """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
+        units = {
+            "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час", "day": "day|дн|сут", "week": "week|недел",
+            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
+            "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
+        }
+        for path in sorted(GUIDES.glob("*.json")):
+            guide = verifier["load"](path)
+            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech")]:
+                for words in (text or {}).values():
+                    for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
+                        unit = guide["values"][match[1]]["unit"]
+                        if unit != "count":
+                            self.assertRegex(words[match.end():match.end() + 45], units[unit], f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
 
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))

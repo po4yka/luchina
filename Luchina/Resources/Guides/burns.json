@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flame.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "nhs": {
       "title": "Burns and scalds",
@@ -59,16 +59,28 @@
       "quote": "within 3 hours of it happening"
     },
     "child": {
-      "amount": 5,
+      "amount": 10,
       "unit": "year",
-      "source": "nhs",
-      "quote": "a child under 5 years old"
+      "source": "nidirect",
+      "quote": "children under 10 years of age"
     },
     "rinse": {
       "amount": 1,
       "unit": "hour",
       "source": "nhs-chemical",
       "quote": "pour lots of water over it for about 1 hour"
+    },
+    "adult": {
+      "amount": 49,
+      "unit": "year",
+      "source": "nidirect",
+      "quote": "adults over 49 years of age"
+    },
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "nidirect",
+      "quote": "temperature of 38 degrees Celsius or higher"
     }
   },
   "title": {
@@ -76,8 +88,8 @@
     "ru": "Ожоги"
   },
   "scope": {
-    "en": "For burns from heat, hot liquid or steam. If such a burn is very large, deep, white or charred, or is on the face, genitals or buttocks, call the emergency number at once and cool the burn while you wait. If a chemical is on the skin or in the eyes, call the emergency number at once and use the step “Chemical burn”. For an electrical burn, switch off the power if this is safe. Do not touch the person until the power is off, and call the emergency number at once. Never go near a high-voltage source.",
-    "ru": "Для ожогов от огня, горячих предметов, жидкостей и пара. Если такой ожог очень большой, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы, сразу звоните в экстренную службу и охлаждайте ожог, пока ждёте. Если химическое вещество попало на кожу или в глаза, сразу звоните в экстренную службу и выполняйте шаг «Химический ожог». При электрическом ожоге отключите ток, если это безопасно. Не прикасайтесь к человеку, пока ток не отключён, и сразу звоните в экстренную службу. Никогда не приближайтесь к источнику высокого напряжения."
+    "en": "For burns from heat, chemicals and electricity. Call the emergency number at once and cool the burn while you wait if a burn from fire, a hot object, hot liquid or steam is larger than the hand of the injured person, is deep, white or charred, or is on the face, genitals or buttocks. Also call at once if the person breathed in smoke or fumes. If a chemical is on the skin or in the eyes, call the emergency number at once and use the step “Chemical burn”. If electricity caused the injury, never go near a high-voltage source or a person who is still connected to it: call the emergency number at once and say that the voltage is high. With household electricity, call the emergency number at once and switch off the power if this is safe. Do not touch the person until the power is off.",
+    "ru": "Для ожогов от тепла, химических веществ и электричества. Сразу звоните в экстренную службу и охлаждайте ожог, пока ждёте, если ожог от огня, пара, горячей жидкости или горячего предмета больше кисти руки пострадавшего, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы. Сразу звоните и в том случае, если человек вдохнул дым или испарения. Если химическое вещество попало на кожу или в глаза, сразу звоните в экстренную службу и выполняйте шаг «Химический ожог». Если человек пострадал от электричества, никогда не приближайтесь к источнику высокого напряжения и к человеку, который с ним соприкасается: сразу звоните в экстренную службу и скажите, что напряжение высокое. Если это домашняя сеть, сразу звоните в экстренную службу и отключите ток, если это безопасно. Не прикасайтесь к человеку, пока ток не отключён."
   },
   "terms": {
     "en": "burn scald fire hot water steam skin blister cooling chemical electric acid bleach alkali",
@@ -86,8 +98,8 @@
   "steps": [
     {
       "text": {
-        "en": "Burn from heat: move the person away from the heat source. Hold the burn under cool running water for at least {cooling} minutes. Start as soon as possible, within {window} hours of the injury. If you have no running water, use cool bottled water or a wet towel. While you cool the burn, remove clothing and jewellery near it, also a baby’s nappy, before the skin swells. Do not remove anything that is stuck to the burn. Keep the person warm.",
-        "ru": "Ожог от огня, горячей жидкости, пара или предмета: уведите человека от источника жара. Держите ожог под прохладной проточной водой не меньше {cooling} минут. Начните как можно скорее, не позже чем через {window} часа после травмы. Если проточной воды нет, используйте прохладную воду из бутылки или мокрое полотенце. Пока охлаждаете ожог, снимите одежду и украшения рядом с ним, у младенца также подгузник, прежде чем появится отёк. Не снимайте то, что прилипло к ожогу. Следите, чтобы человек не замёрз."
+        "en": "Burn from heat: move the person away from the heat source. Hold the burn under cool running water for at least {cooling} minutes. Start as soon as possible, within {window} hours of the injury. Do not use ice or ice water. If you have no running water, use cool bottled water, a wet towel, cold milk or a cold canned drink. While you cool the burn, remove clothing and jewellery near it before the skin swells. Take off a baby’s nappy if it is near the burn. Do not move anything that is stuck to the burn. Keep the person warm, but do not rub the burn with a blanket.",
+        "ru": "Ожог от огня, пара, горячей жидкости или горячего предмета: уберите человека от источника жара. Держите ожог под прохладной проточной водой не меньше {cooling} минут. Начните как можно скорее, не позже чем через {window} часа после травмы. Не используйте лёд и ледяную воду. Если проточной воды нет, используйте прохладную воду из бутылки, мокрое полотенце, холодное молоко или холодный напиток из банки. Пока охлаждаете ожог, снимите одежду и украшения рядом с ожогом, прежде чем появится отёк. Если рядом с ожогом подгузник, снимите и его. Не трогайте то, что прилипло к ожогу. Следите, чтобы человек не замёрз, но не трите ожог одеялом."
       },
       "support": [
         {
@@ -107,8 +119,8 @@
     },
     {
       "text": {
-        "en": "Chemical burn: call the emergency number. If possible, wear gloves to protect yourself. Carefully remove clothing that has the chemical on it, if possible. Carefully brush a dry chemical off the skin. Then hold the affected skin or eyes under cool or lukewarm running water, or pour a lot of water over them, for about {rinse} hour. Do not put anything on the burn, such as cream. Do not try to neutralise the chemical with another chemical.",
-        "ru": "Химический ожог: позвоните в экстренную службу. По возможности наденьте перчатки, чтобы защитить себя. Если возможно, осторожно снимите одежду, на которую попало вещество. Сухое вещество осторожно смахните с кожи. Затем держите поражённую кожу или глаза под прохладной или чуть тёплой проточной водой либо обильно поливайте их водой. Делайте это около {rinse} часа. Ничего не наносите на ожог, в том числе крем. Не пытайтесь нейтрализовать вещество другим химическим веществом."
+        "en": "Chemical burn: call the emergency number. Do not get the chemical on yourself: wear gloves if possible. Carefully remove clothing that has the chemical on it, if possible. Carefully brush a dry chemical off the skin. Then hold the affected skin or eyes under cool or lukewarm running water, or pour a lot of water over them, for about {rinse} hour. Do not put anything on the burn, such as cream. Do not try to neutralise the chemical with another chemical. If possible, find out which chemical it was.",
+        "ru": "Химический ожог: позвоните в экстренную службу. Следите, чтобы вещество не попало на вас: по возможности наденьте перчатки. Если возможно, осторожно снимите одежду, на которую попало вещество. Сухое вещество осторожно смахните с кожи. Затем держите поражённую кожу или глаза под прохладной или чуть тёплой проточной водой либо обильно поливайте их водой. Делайте это около {rinse} часа. Ничего не наносите на ожог, в том числе крем. Не пытайтесь нейтрализовать вещество другим химическим веществом. Если возможно, выясните, что это было за вещество."
       },
       "support": [
         {
@@ -123,8 +135,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number or get to a hospital emergency department if the burn is larger than the hand of the injured person, is deep, white or charred, or is on the face, genitals or buttocks. Do the same if there are blisters on the hands, arms, feet or legs, if electricity caused the burn, or if the person breathed in smoke or fumes. For a chemical burn, call the emergency number and continue to rinse. If the face or eyes are burned, the person should sit up as much as possible, not lie down. The injured person must not drive: somebody else can drive, or call an ambulance.",
-        "ru": "Звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, если ожог больше кисти руки пострадавшего, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы. Сделайте то же самое, если есть волдыри на руках или ногах, ожог вызван электричеством или человек надышался дымом либо испарениями. При химическом ожоге звоните в экстренную службу и продолжайте промывать. Если обожжены лицо или глаза, пострадавшему лучше сидеть, а не лежать. Пострадавшему нельзя садиться за руль: пусть его отвезут, или вызовите скорую."
+        "en": "Call the emergency number or get to a hospital emergency department if the burn is larger than the hand of the injured person, is deep, white or charred, or is on the face, genitals or buttocks. Do the same if there are blisters on the hands, arms, feet or legs, or if the person breathed in smoke or fumes. A cough, a sore throat or difficult breathing can start later. For every chemical or electrical burn, call the emergency number, because it needs treatment in hospital. If the face or eyes are burned, the person should sit up as much as possible, not lie down. The injured person must not drive: somebody else can drive, or call an ambulance.",
+        "ru": "Звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, если ожог больше кисти руки пострадавшего, глубокий, белый или обугленный либо затронул лицо, половые органы или ягодицы. Сделайте то же самое, если волдыри появились на кистях, руках, стопах или ногах либо человек вдохнул дым или испарения. Кашель, боль в горле или затруднённое дыхание могут начаться позже. При любом химическом или электрическом ожоге звоните в экстренную службу: его нужно лечить в больнице. Если обожжены лицо или глаза, пострадавший должен по возможности сидеть, а не лежать. Пострадавшему нельзя садиться за руль: попросите кого-нибудь отвезти его или вызовите скорую."
       },
       "support": [
         {
@@ -152,7 +164,7 @@
     {
       "text": {
         "en": "When a burn from heat has cooled, lay cling film loosely over it if you have some. Do not wrap the film around the burn.",
-        "ru": "Когда ожог от огня, горячей жидкости, пара или предмета остынет, свободно накройте его пищевой плёнкой, если она есть. Не обматывайте плёнкой обожжённое место."
+        "ru": "Когда ожог от огня, пара, горячей жидкости или горячего предмета остынет, свободно накройте его пищевой плёнкой, если она есть. Не обматывайте плёнкой обожжённое место."
       },
       "support": [
         {
@@ -167,8 +179,8 @@
     },
     {
       "text": {
-        "en": "Do not put ice, ice water, cream, gel, oil or butter on the burn. Do not use plasters or sticky dressings. Do not burst blisters.",
-        "ru": "Не прикладывайте к ожогу лёд и не лейте ледяную воду. Не наносите ни крем, ни гель, ни масло, в том числе сливочное. Не заклеивайте ожог пластырем или липкой повязкой. Не вскрывайте волдыри."
+        "en": "Do not put ice, ice water, cream, gel, oil, butter or any other grease on the burn. Do not use wet dressings, plasters or sticky dressings. Do not burst blisters.",
+        "ru": "Не используйте лёд и ледяную воду. Не наносите на ожог крем, гель, растительное, сливочное или любое другое масло и жир. Не накладывайте мокрые повязки, не закрывайте ожог пластырем или липкой повязкой. Не вскрывайте волдыри."
       },
       "support": [
         {
@@ -178,13 +190,17 @@
         {
           "source": "sja",
           "passage": "What to do, step 3"
+        },
+        {
+          "source": "nidirect",
+          "passage": "Treating burns and scalds"
         }
       ]
     },
     {
       "text": {
-        "en": "If you are not sure what to do, or need advice about a child under {child} years, get medical advice urgently. A child, an older adult, a pregnant woman and a person with a long-term illness or a weak immune system also need medical care.",
-        "ru": "Если не знаете, что делать, или нужен совет по поводу ребёнка младше {child} лет, срочно обратитесь за медицинской консультацией. Медицинская помощь нужна также ребёнку, пожилому человеку, беременной и человеку с хронической болезнью или слабым иммунитетом."
+        "en": "Watch how the person feels. If you are not sure what to do, get medical advice urgently. These people need medical care also for a smaller burn: a child under {child} years, an adult over {adult} years, a pregnant woman, and a person with a medical problem, such as heart, lung or liver disease, diabetes or a problem with the immune system.",
+        "ru": "Следите за состоянием человека. Если не уверены, что делать, срочно обратитесь за медицинской консультацией. Даже при небольшом ожоге медицинская помощь нужна ребёнку младше {child} лет, взрослому старше {adult} лет, беременной и человеку с заболеванием. Это, например, болезни сердца, лёгких или печени, диабет и нарушения иммунитета."
       },
       "support": [
         {
@@ -194,6 +210,18 @@
         {
           "source": "nidirect",
           "passage": "When to get medical attention: people at greater risk"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Later, get medical advice if the wound becomes painful or smells bad, if fluid from the wound soaks the dressing, if the temperature is {fever} °C or higher, or if the wound does not heal.",
+        "ru": "Позже обратитесь к врачу, если рана начала болеть или неприятно пахнуть, повязка промокла от жидкости из раны, температура поднялась до {fever} °C или выше либо рана не заживает."
+      },
+      "support": [
+        {
+          "source": "nidirect",
+          "passage": "When to seek further medical advice"
         }
       ]
     }

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.turn.right",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "sjababy": {
       "title": "How to put a baby in the recovery position",
@@ -55,8 +55,8 @@
     "ru": "Без сознания, но дышит"
   },
   "scope": {
-    "en": "For an adult, a child or an infant who does not respond but breathes normally.",
-    "ru": "Для взрослого, ребёнка или младенца, который не реагирует, но дышит нормально."
+    "en": "For an adult, a child or an infant who does not respond or responds poorly, but breathes normally.",
+    "ru": "Для взрослого, ребёнка или младенца, который не реагирует или реагирует плохо, но дышит нормально."
   },
   "terms": {
     "en": "unconscious recovery position faint collapsed not responding breathing side vomit airway",
@@ -65,8 +65,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check that the person does not respond but breathes normally. Gasping is not normal breathing. If the person does not breathe or the breathing is not normal, do not use this position. Start CPR with the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Убедитесь, что человек не реагирует, но дышит нормально. Судорожные вздохи — это не нормальное дыхание. Если человек не дышит или дышит ненормально, не используйте это положение. Начинайте СЛР по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "Make sure that it is safe for you. Check the response and the breathing. Check for life-threatening bleeding: if there is any, use the card “Severe bleeding”.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек и как дышит. Проверьте, нет ли опасного для жизни кровотечения: если есть, действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
@@ -80,13 +80,37 @@
         {
           "source": "sja",
           "passage": "When to put someone in the recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number now or have somebody call. Turn on the speaker.",
-        "ru": "Сразу звоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь."
+        "en": "If the person does not breathe or the breathing is not normal, do not use this position. Call the emergency number and do what the operator says. If the person also does not respond, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. Gasping is not normal breathing.",
+        "ru": "Если человек не дышит или дышит ненормально, не используйте это положение. Звоните в экстренную службу и делайте то, что говорит оператор. Если человек к тому же не реагирует, начинайте сердечно-лёгочную реанимацию: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Судорожные вздохи — это не нормальное дыхание."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the breathing is normal, call the emergency number now or have somebody call. If you can, turn on the speaker.",
+        "ru": "Если дыхание нормальное, сразу звоните в экстренную службу или попросите кого-то позвонить. Если можете, включите громкую связь."
       },
       "support": [
         {
@@ -101,8 +125,8 @@
     },
     {
       "text": {
-        "en": "After a serious injury, such as a fall from a height or a road accident, do not turn the person if the airway stays open. If the airway does not stay open, for example because of vomit, turn the person onto the side. Keep the head, neck and back in line as much as possible. If you have a helper, one of you holds the head and neck steady.",
-        "ru": "После серьёзной травмы, например падения с высоты или аварии, не поворачивайте человека, если дыхательные пути остаются свободными. Если они не остаются свободными, например из-за рвоты, поверните человека на бок. Старайтесь держать голову, шею и спину на одной линии. Если есть помощник, один из вас придерживает голову и шею."
+        "en": "If the person may be injured, for example after a fall or dive from a height, a road traffic or sport accident, or being crushed, do not turn them while the airway stays open. Do not tilt the head back.",
+        "ru": "Если возможна травма, например после падения или прыжка в воду с высоты, дорожной аварии, несчастного случая в спорте, сдавливания тяжестью, не поворачивайте человека, пока дыхательные пути свободны. Не запрокидывайте голову."
       },
       "support": [
         {
@@ -125,20 +149,52 @@
     },
     {
       "text": {
-        "en": "Hold an infant under {infant} year in your arms with the head tilted downwards. Keep checking the breathing. The next steps are for adults and older children.",
-        "ru": "Младенца до {infant} года держите на руках так, чтобы голова была наклонена вниз. Постоянно проверяйте дыхание. Следующие шаги — для взрослых и детей старше."
+        "en": "Keep the neck of an injured person still. Ask a person who responds not to move it, but never force them into a position. If the person does not respond and lies on the back, kneel behind the head and hold the head and neck with your hands, in line with the body. If the person lies face down, hold the neck still. If you must open the airway, get others to help you roll them as one unit onto the back, with the neck in line with the body. Then go to the last step about staying with them. If the airway later does not stay open, go to the next step.",
+        "ru": "Не давайте шее пострадавшего с травмой двигаться. Человека, который реагирует, попросите не двигать шеей, но никогда не заставляйте его силой принимать какое-либо положение. Если человек не реагирует и лежит на спине, встаньте на колени у его головы и держите руками голову и шею на одной линии с телом. Если он лежит лицом вниз, удерживайте шею неподвижно. Если нужно открыть дыхательные пути, позовите других и вместе переверните всё тело сразу на спину, держа шею на одной линии с телом. Затем переходите к последнему шагу о том, как оставаться рядом. Если позже дыхательные пути перестанут быть свободными, переходите к следующему шагу."
       },
       "support": [
         {
-          "source": "sjababy",
-          "passage": "What to do: steps 2 and 3"
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
         }
       ]
     },
     {
       "text": {
-        "en": "Kneel beside the person and straighten the legs. Take off glasses and remove bulky things from the pockets. Put the arm that is nearest to you at a right angle to the body, with the elbow bent and the palm up.",
-        "ru": "Встаньте на колени рядом с человеком и выпрямите ему ноги. Снимите очки и достаньте из карманов крупные предметы. Ближнюю к вам руку положите под прямым углом к телу, согните в локте, ладонью вверх."
+        "en": "If an injured person’s airway does not stay open, for example because of vomit, turn them onto the side as below, but do not tilt the head back. With a helper, one of you holds the head and neck steady and keeps the airway open before and during the turn, and the other turns the person. Keep the head, neck and back in line as far as you can, but the open airway comes first.",
+        "ru": "Если у человека с травмой дыхательные пути не остаются свободными, например из-за рвоты, поверните его на бок, как описано ниже, но не запрокидывайте голову. Если есть помощник, один из вас придерживает голову и шею и следит, чтобы дыхательные пути оставались открытыми, до и во время поворота, а другой поворачивает. По возможности держите голову, шею и спину на одной линии, но открытые дыхательные пути важнее."
+      },
+      "support": [
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Hold an infant under {infant} year cradled in your arms with the head tilted downwards, so that the infant does not choke or breathe in vomit. Until help arrives, keep checking the breathing and the response. If the breathing stops or is not normal and the infant does not respond, start CPR. The kneeling and rolling steps are for adults and for children from {infant} year.",
+        "ru": "Младенца до {infant} года держите на руках, поддерживая его, с наклонённой вниз головой, чтобы он не подавился и не вдохнул рвотные массы. Пока не приедет помощь, постоянно проверяйте дыхание и реакцию. Если дыхание остановилось или стало ненормальным и младенец не реагирует, начинайте сердечно-лёгочную реанимацию. Шаги, где нужно встать на колени и перевернуть человека, — для взрослых и детей от {infant} года."
+      },
+      "support": [
+        {
+          "source": "sjababy",
+          "passage": "What to do: steps 2 and 3"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Kneel beside the person and straighten their legs. Take off their glasses and remove bulky things from their pockets. Do not search the pockets for small items. Put the arm that is nearest to you at a right angle to the body, with the elbow bent. Turn the palm up.",
+        "ru": "Встаньте на колени рядом с человеком и выпрямите ему ноги. Снимите с него очки и достаньте из его карманов крупные предметы. Не обыскивайте карманы в поисках мелочей. Ближнюю к вам руку положите под прямым углом к телу и согните в локте. Ладонь поверните вверх."
       },
       "support": [
         {
@@ -150,7 +206,7 @@
     {
       "text": {
         "en": "Bring the other arm across the chest. Hold the back of that hand against the cheek that is nearest to you. With your other hand, pull up the far knee until the foot is flat on the floor.",
-        "ru": "Другую руку человека перенесите через грудь. Прижмите её тыльной стороной к щеке, которая ближе к вам, и держите. Свободной рукой поднимите дальнее от вас колено, чтобы стопа стояла на полу."
+        "ru": "Другую руку человека перенесите через грудь. Прижмите тыльную сторону его кисти к щеке, которая ближе к вам, и держите. Свободной рукой поднимите дальнее от вас колено, чтобы стопа всей подошвой стояла на полу."
       },
       "support": [
         {
@@ -161,8 +217,8 @@
     },
     {
       "text": {
-        "en": "Keep the hand against the cheek. Pull the far leg to roll the person towards you onto the side. Bend the top leg at a right angle. Gently tilt the head back and lift the chin so that the airway stays open.",
-        "ru": "Держите руку прижатой к щеке. Потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Осторожно запрокиньте голову и поднимите подбородок, чтобы дыхательные пути оставались открытыми."
+        "en": "Keep the hand against the cheek. Pull the far leg to roll the person towards you onto the side. Bend the top leg at a right angle. If the person is not injured, gently tilt the head back and lift the chin so that the airway stays open. You can adjust the hand under the cheek for this.",
+        "ru": "Держите руку прижатой к щеке. Потяните за дальнюю ногу и поверните человека к себе на бок. Согните верхнюю ногу под прямым углом. Если травмы нет, осторожно запрокиньте голову и поднимите подбородок, чтобы дыхательные пути оставались открытыми. Для этого можно поправить кисть под щекой."
       },
       "support": [
         {
@@ -173,8 +229,8 @@
     },
     {
       "text": {
-        "en": "Stay with the person. Keep checking the breathing and the response. If the breathing stops or is not normal, start CPR. If the person stays in this position for {turn} minutes, turn the person onto the other side.",
-        "ru": "Не оставляйте человека. Постоянно проверяйте дыхание и реакцию. Если дыхание остановилось или стало ненормальным, начинайте СЛР. Если человек лежит в этом положении {turn} минут, поверните его на другой бок."
+        "en": "Stay with the person until help arrives. Keep checking the breathing and the response. If the breathing stops or is not normal and the person does not respond, start CPR. If a person who is not injured stays in this position for {turn} minutes, roll them into the same position on the other side.",
+        "ru": "Оставайтесь рядом, пока не приедет помощь. Постоянно проверяйте дыхание и реакцию. Если дыхание остановилось или стало ненормальным и человек не реагирует, начинайте сердечно-лёгочную реанимацию. Если человек без травмы лежит в этом положении {turn} минут, переверните его в такое же положение на другом боку."
       },
       "support": [
         {

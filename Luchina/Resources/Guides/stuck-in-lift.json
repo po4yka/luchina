@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "arrow.up.arrow.down.square.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "lift": {
       "title": "Stuck in an Elevator? 3 Things You Must Know",
@@ -37,14 +37,14 @@
     "ru": "Когда лифт остановился между этажами или двери не открываются."
   },
   "terms": {
-    "en": "lift elevator stuck trapped doors power cut",
-    "ru": "лифт застрял застряли двери не открываются кабина остановился диспетчер"
+    "en": "lift elevator stuck trapped doors power cut fire",
+    "ru": "лифт застрял застряли двери не открываются кабина остановился диспетчер пожар тревожная кнопка"
   },
   "steps": [
     {
       "text": {
-        "en": "Press the alarm button or the call button and wait for an answer.",
-        "ru": "Нажмите кнопку вызова диспетчера и дождитесь ответа."
+        "en": "Press the alarm button or the call button to get help, and wait for an answer.",
+        "ru": "Нажмите тревожную кнопку или кнопку вызова диспетчера, чтобы позвать на помощь, и ждите ответа."
       },
       "support": [
         {
@@ -55,8 +55,24 @@
     },
     {
       "text": {
-        "en": "If nobody answers, call the emergency number.",
-        "ru": "Если никто не отвечает, звоните в экстренную службу."
+        "en": "If you are stuck and know that there is a fire in the building, call the emergency number at once and say that you are in the lift. Stay inside, do not try to get out on your own.",
+        "ru": "Если вы застряли и знаете, что в здании пожар, сразу звоните в экстренную службу и скажите, что вы в лифте. Оставайтесь внутри, не пытайтесь выбраться самостоятельно."
+      },
+      "support": [
+        {
+          "source": "lift",
+          "passage": "Do Not Try to Escape on Your Own"
+        },
+        {
+          "source": "escape",
+          "passage": "If you’re older or have mobility issues"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If nobody answers and you have a phone, call the emergency number.",
+        "ru": "Если никто не отвечает и у вас есть телефон, звоните в экстренную службу."
       },
       "support": [
         {
@@ -67,8 +83,8 @@
     },
     {
       "text": {
-        "en": "If you have no phone or no signal, shout so that people in the building hear you. Do not bang on the doors.",
-        "ru": "Если нет телефона или связи, кричите, чтобы вас услышали в здании. Не стучите и не бейте по дверям."
+        "en": "If you cannot call and nobody comes to help, shout so that people in the building hear you. Do not bang or kick the doors.",
+        "ru": "Если позвонить нельзя и никто не идёт на помощь, кричите, чтобы вас услышали в здании. Не бейте по дверям ни руками, ни ногами."
       },
       "support": [
         {
@@ -79,8 +95,8 @@
     },
     {
       "text": {
-        "en": "Do not force the doors open and do not climb out, also not through the hatch in the ceiling. The lift can start to move at any time.",
-        "ru": "Не раздвигайте двери силой и не вылезайте из кабины, в том числе через люк в потолке. Лифт может поехать в любой момент."
+        "en": "Do not try to get out on your own. Do not force the doors and do not climb out through the hatch in the ceiling. The lift can start to move at any time, and you can be seriously injured or die.",
+        "ru": "Не пытайтесь выбраться самостоятельно. Не раздвигайте двери силой и не вылезайте через люк в потолке. Лифт может поехать в любой момент: это грозит тяжёлой травмой или гибелью."
       },
       "support": [
         {
@@ -107,8 +123,8 @@
     },
     {
       "text": {
-        "en": "In a fire, never use a lift. Use the stairs.",
-        "ru": "При пожаре никогда не пользуйтесь лифтом. Идите по лестнице."
+        "en": "This is for people who are not in a lift: in a fire, never get into a lift. Take the stairs.",
+        "ru": "Это для тех, кто не в лифте: при пожаре никогда не заходите в лифт. Идите по лестнице."
       },
       "support": [
         {

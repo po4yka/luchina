@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "inhaler.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "asthma": {
       "title": "Asthma",
@@ -46,8 +46,8 @@
     "ru": "Приступ астмы"
   },
   "scope": {
-    "en": "For a person with asthma who has difficulty breathing.",
-    "ru": "Для человека с астмой, которому трудно дышать."
+    "en": "For a person with asthma who has difficulty breathing. An asthma attack can be life-threatening.",
+    "ru": "Для человека с астмой, которому трудно дышать. Приступ астмы может быть опасен для жизни."
   },
   "terms": {
     "en": "asthma attack inhaler wheeze breath breathing spacer puffer salbutamol",
@@ -68,8 +68,8 @@
     },
     {
       "text": {
-        "en": "Help the person use their own inhaler for attacks (reliever), with a spacer if there is one. Follow the person’s asthma plan. This card does not state the number of puffs: without a plan, follow the leaflet of the inhaler or ask the emergency operator.",
-        "ru": "Помогите человеку воспользоваться его собственным ингалятором для снятия приступа, со спейсером, если он есть. Следуйте личному плану лечения астмы. В этой карточке нет числа вдохов: если плана нет, следуйте инструкции к ингалятору или спросите оператора экстренной службы."
+        "en": "Help the person use their own reliever inhaler, with a spacer if there is one. For some people, this is the same inhaler that they use every day. A preventer inhaler is not a reliever. Shake a blue reliever inhaler between puffs.",
+        "ru": "Помогите человеку воспользоваться его собственным ингалятором для снятия приступа, со спейсером, если он есть. У некоторых это тот же ингалятор, которым они пользуются каждый день. Ингалятор только для профилактики приступов не снимает приступ. Синий ингалятор для снятия приступа встряхивайте после каждого впрыска, перед следующим."
       },
       "support": [
         {
@@ -79,44 +79,47 @@
         {
           "source": "asthma",
           "passage": "How to treat an asthma attack"
+        },
+        {
+          "source": "asthma",
+          "passage": "Asthma inhalers"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number at once if the person has no inhaler, gets worse at any time, or does not feel better after the maximum amount from the plan or the leaflet.",
-        "ru": "Сразу звоните в экстренную службу, если ингалятора нет, если в любой момент становится хуже или если не стало лучше после наибольшего количества, указанного в плане или инструкции."
+        "en": "Follow the person’s asthma plan. Stop the puffs when the person feels better. This card does not state the number of puffs. If there is no plan or you do not know the maximum, call the emergency number at once and ask.",
+        "ru": "Следуйте личному плану действий при астме. Когда человеку станет лучше, прекратите впрыски. В этой карточке не сказано, сколько впрысков делать. Если плана нет или вы не знаете, сколько впрысков можно сделать самое большее, сразу звоните в экстренную службу и спросите."
       },
       "support": [
         {
           "source": "asthma",
-          "passage": "Call 999 if"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If it is no better after {again} minutes and the ambulance has not arrived, use the inhaler again, up to the same maximum.",
-        "ru": "Если через {again} минут не стало лучше, а скорая ещё не приехала, снова используйте ингалятор, не превышая того же максимума."
-      },
-      "support": [
-        {
-          "source": "asthma",
-          "passage": "Call 999 if"
-        }
-      ],
-      "timer": "again"
-    },
-    {
-      "text": {
-        "en": "The person must not drive to hospital. If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Больному нельзя садиться за руль. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
-      },
-      "support": [
+          "passage": "How to treat an asthma attack"
+        },
         {
           "source": "asthma",
           "passage": "Call 999 if: Information"
-        },
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number at once if the person has no reliever inhaler, gets worse at any time, or does not feel better after the maximum dose. Turn on the speaker if possible.",
+        "ru": "Сразу звоните в экстренную службу, если нет ингалятора для снятия приступа, если в любой момент становится хуже или если после наибольшей допустимой дозы не стало лучше. По возможности включите громкую связь."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At any time, also while you wait: if the person does not respond and does not breathe normally, make sure that the emergency number is called and start CPR (cardiopulmonary resuscitation). Use the card “CPR for an adult” or the card “CPR for a child or an infant”. If the person does not respond but breathes normally, use the card “Unconscious but breathing”.",
+        "ru": "В любой момент, в том числе во время ожидания: если человек не реагирует и не дышит нормально, убедитесь, что экстренную службу вызвали, и начинайте сердечно-лёгочную реанимацию (СЛР). Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
@@ -129,8 +132,33 @@
     },
     {
       "text": {
-        "en": "After an attack, see a doctor within {doctor} days, even if the person feels better.",
-        "ru": "После приступа обратитесь к врачу в течение {doctor} дней, даже если стало лучше."
+        "en": "If the person is no better {again} minutes after the call and the ambulance has not arrived, help them use the inhaler again, if there is one, in the same way and up to the same maximum dose.",
+        "ru": "Если через {again} минут после звонка не стало лучше, а скорая ещё не приехала, помогите человеку снова использовать ингалятор, если он есть: так же, как в первый раз, и не больше наибольшей допустимой дозы."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if"
+        }
+      ],
+      "timer": "again"
+    },
+    {
+      "text": {
+        "en": "The person must not drive themselves to hospital.",
+        "ru": "Самому ехать в больницу за рулём человеку нельзя."
+      },
+      "support": [
+        {
+          "source": "asthma",
+          "passage": "Call 999 if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person recovers, they must get an urgent appointment and see a doctor within {doctor} days, even if they feel better. The doctor reviews the treatment and helps to prevent another attack.",
+        "ru": "Если приступ прошёл, человеку нужно срочно записаться к врачу и побывать у него в течение {doctor} дней, даже если стало лучше. Врач проверит лечение и подскажет, как избежать нового приступа."
       },
       "support": [
         {

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cylinder.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "cylinder": {
       "title": "LPG cylinder safety at home",
@@ -43,6 +43,15 @@
       "published": "2026-10-28",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gasleak": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-26",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -51,8 +60,8 @@
     "ru": "Утечка или пожар у газового баллона"
   },
   "scope": {
-    "en": "For a propane or butane cylinder of a cooker, a heater or a barbecue.",
-    "ru": "Для баллона с пропаном или бутаном: плита, обогреватель, гриль."
+    "en": "For a propane or butane cylinder of a cooker, a heater or a barbecue. This gas often smells like rotten eggs.",
+    "ru": "Для баллона с пропаном или бутаном: плита, обогреватель, гриль. Этот газ часто пахнет тухлыми яйцами."
   },
   "terms": {
     "en": "gas cylinder bottle propane butane lpg leak hiss barbecue camping",
@@ -61,41 +70,57 @@
   "steps": [
     {
       "text": {
-        "en": "If the smell is strong, the cylinder hisses or something burns near it, take everyone away at once. Call the emergency number from a distance.",
-        "ru": "Если пахнет сильно, баллон шипит или рядом горит, сразу уведите всех подальше. Звоните в экстренную службу издалека."
+        "en": "Do not light a flame, do not smoke, and do not switch lights or other electrical devices on or off. Do not use a phone where gas can be.",
+        "ru": "Не зажигайте огонь, не курите, не включайте и не выключайте свет и другие электроприборы. Не пользуйтесь телефоном там, где может быть газ."
       },
       "support": [
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you smell gas inside:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take everyone away at once if there is a fire, an explosion or an uncontrolled gas leak, if the cylinder hisses, if the smell is strong or if you are not sure. Then call the emergency number, away from the gas. Ask for the fire service.",
+        "ru": "Сразу уведите всех, если начался пожар, произошёл взрыв или газ выходит неконтролируемо, если баллон шипит, сильно пахнет газом или вы не уверены. Затем сразу позвоните в экстренную службу подальше от газа. Попросите направить пожарных."
+      },
+      "support": [
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        },
         {
           "source": "cylinder",
           "passage": "In an emergency"
         },
         {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "source": "gasleak",
+          "passage": "If you smell gas inside:"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not light a flame, do not smoke and do not touch light switches or other electrical devices.",
-        "ru": "Не зажигайте огонь, не курите, не трогайте выключатели и другие электроприборы."
+        "en": "Only if the smell is weak, you are sure, the cylinder does not hiss and there is no fire, do this quickly: turn off the gas appliances, close the valve of the cylinder, and open all doors and windows. If the valve does not turn smoothly, leave, call the emergency number and contact the supplier.",
+        "ru": "Только если пахнет слабо, вы в этом уверены, баллон не шипит и нет пожара, быстро сделайте так: выключите газовые приборы, закройте вентиль баллона, откройте все двери и окна. Если вентиль поворачивается с трудом или заедает, уходите, звоните в экстренную службу и свяжитесь с поставщиком."
       },
       "support": [
         {
           "source": "gassafe",
           "passage": "What to do if you smell gas or if there is a fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Only if the smell is weak, the cylinder does not hiss, nothing burns and you can do it quickly: turn off the appliance and close the valve of the cylinder. Open the windows and doors.",
-        "ru": "Только если пахнет слабо, баллон не шипит, ничего не горит и это можно сделать быстро: выключите прибор и закройте вентиль баллона. Откройте окна и двери."
-      },
-      "support": [
+        },
         {
-          "source": "gassafe",
-          "passage": "What to do if you smell gas or if there is a fire"
+          "source": "cuts",
+          "passage": "During a power cut"
+        },
+        {
+          "source": "cylinder",
+          "passage": "Using LPG safely"
         }
       ]
     },
@@ -113,8 +138,8 @@
     },
     {
       "text": {
-        "en": "This gas is heavier than air. It collects in cellars, pits and drains. Keep people out of low places.",
-        "ru": "Этот газ тяжелее воздуха. Он скапливается в подвалах, ямах и канализации. Не пускайте людей в низкие места."
+        "en": "This gas is heavier than air. It can collect in cellars, pits and drains, where it can burn, explode or suffocate a person. Keep people out of these and other low places.",
+        "ru": "Этот газ тяжелее воздуха. Он может скапливаться в подвалах, ямах и стоках, где способен загореться, взорваться или вызвать удушье. Не пускайте людей туда и в другие низкие места."
       },
       "support": [
         {
@@ -129,8 +154,28 @@
     },
     {
       "text": {
-        "en": "Do not use the cylinder until a gas specialist or the supplier has checked it.",
-        "ru": "Не пользуйтесь баллоном, пока его не проверит специалист или поставщик газа."
+        "en": "Do not go back until the fire service or the gas supplier says that it is safe. After a leak or a fire, do not use the cylinder, the hose or the appliance until a licensed gas fitter has repaired the leak and the fitter or the supplier has checked them.",
+        "ru": "Не возвращайтесь, пока пожарные или поставщик газа не скажут, что это безопасно. После утечки или пожара не пользуйтесь баллоном, шлангом и прибором, пока газовый мастер с лицензией не устранит утечку и пока он или поставщик их не проверит."
+      },
+      "support": [
+        {
+          "source": "cylinder",
+          "passage": "Maintenance"
+        },
+        {
+          "source": "gassafe",
+          "passage": "How to do to leak check of your gas system"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you hear the sound of escaping gas, follow these steps:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "A leak test is a routine check, not an emergency action. Do it only when you smell no gas, hear no hiss and nothing burns. Never use a flame. Open the valve but do not light the appliance. Put soapy water on the valve, the regulator, the hose and all connections. Bubbles show a leak: close the valve at once, do not use the gas until the leak is repaired, and call the supplier or a licensed gas fitter. After the check, wipe off the soap with clean water.",
+        "ru": "Проверка мыльной водой — это плановая проверка, а не действие при аварии. Делайте её, только когда газом не пахнет, шипения нет и ничего не горит. Никогда не подносите пламя. Откройте вентиль, но не зажигайте горелку прибора. Нанесите мыльную воду на вентиль, редуктор, шланг и все соединения. Пузыри означают утечку: сразу закройте вентиль, не пользуйтесь газом, пока утечку не устранят, и вызовите поставщика или газового мастера с лицензией. После проверки сотрите мыльную воду чистой влажной тканью."
       },
       "support": [
         {
@@ -145,24 +190,8 @@
     },
     {
       "text": {
-        "en": "Check for a leak only when there is no strong smell, no hiss and no fire. Never use a flame. Open the valve of the cylinder but do not light the appliance: with a closed valve you do not see a leak. Put soapy water on the connections and the hose. If you see bubbles, close the valve at once and do not use the gas until the leak is repaired.",
-        "ru": "Проверяйте баллон на утечку, только когда нет сильного запаха, шипения и огня. Никогда не подносите пламя. Откройте вентиль баллона, но не зажигайте прибор: при закрытом вентиле утечку не видно. Нанесите мыльную воду на соединения и шланг. Если видны пузыри, сразу закройте вентиль и не пользуйтесь газом, пока утечку не устранят."
-      },
-      "support": [
-        {
-          "source": "cylinder",
-          "passage": "Maintenance"
-        },
-        {
-          "source": "gassafe",
-          "passage": "How to do to leak check of your gas system"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Keep cylinders upright, outdoors, away from heat. Close the valve when you do not use the gas. Change a cylinder only in the open air.",
-        "ru": "Храните баллоны стоя, на улице, подальше от тепла. Закрывайте вентиль, когда не пользуетесь газом. Меняйте баллон только на открытом воздухе."
+        "en": "Keep cylinders upright and secured at all times. Store them outdoors in a secure place with good air flow, away from flames, sparks, heat, petrol, aerosols and things that burn. Point the pressure relief valve away from buildings and things that burn. Close the valve when you do not use the gas, also on an empty cylinder.",
+        "ru": "Всегда держите баллоны стоя и закреплёнными. Храните их на улице, в надёжном проветриваемом месте, подальше от огня, искр, тепла, бензина, аэрозолей и горючих вещей. Направляйте предохранительный клапан в сторону от зданий и горючих вещей. Закрывайте вентиль, когда не пользуетесь газом, в том числе на пустом баллоне."
       },
       "support": [
         {
@@ -170,12 +199,44 @@
           "passage": "Storing LPG cylinders"
         },
         {
-          "source": "cuts",
-          "passage": "Heating your home"
+          "source": "cylinder",
+          "passage": "Using LPG safely"
+        },
+        {
+          "source": "gassafe",
+          "passage": "Storing cylinders"
         },
         {
           "source": "gassafe",
           "passage": "Do a safety check today"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Close the valve before you disconnect the appliance. Change a cylinder or a gas cartridge only in the open air, away from flames and sparks. Check regularly for rust and damage. Do not refill a dented or rusty cylinder. Never tamper with the safety valve or other fittings. Follow the instructions of the manufacturer.",
+        "ru": "Закрывайте вентиль, прежде чем отсоединять прибор. Меняйте баллон или газовый картридж только на открытом воздухе, вдали от огня и искр. Регулярно проверяйте, нет ли ржавчины и повреждений. Не заправляйте помятый или ржавый баллон. Никогда не вмешивайтесь в устройство предохранительного клапана и другой арматуры и не переделывайте их. Следуйте инструкции производителя."
+      },
+      "support": [
+        {
+          "source": "cylinder",
+          "passage": "Using LPG safely"
+        },
+        {
+          "source": "cylinder",
+          "passage": "Maintenance"
+        },
+        {
+          "source": "gassafe",
+          "passage": "Do a safety check today"
+        },
+        {
+          "source": "cuts",
+          "passage": "Cooking"
+        },
+        {
+          "source": "cuts",
+          "passage": "Heating your home"
         }
       ]
     }

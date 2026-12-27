@@ -1,5 +1,75 @@
 {
-  "content": "afd62cc39f2ecfa9",
-  "checks": [],
+  "content": "2b1cb1264e9872dd",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "afd62cc39f2ecfa9",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope extends the advice to any building. All three passages concern home fires, and the UK guidance also refers to building-specific fire procedures.",
+          "resolution": "No change, left out on purpose. A building fire plan is preparation and the actions on the card apply in any building once every way out is blocked. Source: Home Office, How to escape from a high level building."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the precautions for opening doors while moving everyone into one room. Check the door and handle for heat, leave the door closed if it is warm or smoke comes around it, and open it slowly otherwise, ready to close it quickly.",
+          "resolution": "Corrected. Step 2 now says to check the door and the handle, keep a warm or smoky door closed, open slowly and shut at once. Sources: Ready.gov, During a Fire; Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to gather everyone gives no alternative if someone cannot be reached. The passages say to report the person's location to the emergency operator and immediately tell firefighters if anyone is missing.",
+          "resolution": "Corrected. Step 5 now says to report where a missing person is. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 2, both, 3 low: Towels, the purpose of sealing and the Russian word for air vents were missing or vague.",
+          "resolution": "Corrected. Step 4 now has all three. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3, both, low: Explicitly telling the operator that you cannot get out is a reasonable addition, but the trapped-person passage explicitly instructs callers only to say where they are.",
+          "resolution": "No change, the source does not support this. Telling the operator that you cannot get out follows from the condition of the passage and does not contradict it. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3, ru, low: The comma before «и» in «Точно скажите, где вы, и что выйти не можете» is unnecessary because the two subordinate clauses are coordinated by a single «и».",
+          "resolution": "Corrected. The Russian sentence of step 5 is rewritten."
+        },
+        {
+          "text": "Step 4, both, medium: The sequence may suggest that readers must complete the phone call and open the window before signalling. Fire Kills gives a call-for-help instruction without requiring a phone, and Ready.gov gives a window signal without requiring the window to open.",
+          "resolution": "No change, left out on purpose. The order of the call and the window follows the Home Office. A person with no phone goes on to the next step. Source: Home Office, What to do if your escape is blocked."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The signal had no place and \"torch\" could mean a burning torch.",
+          "resolution": "Corrected. Step 6 now says at the window and a battery torch. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium: The smoke advice came late, did not say to crawl, had no cover for nose and mouth and was limited to the room in Russian.",
+          "resolution": "Corrected. It is now step 1 with these points. Sources: Fire Kills, If you are escaping through smoke; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, low: The passages describe teaching children beforehand never to hide. The card changes this into an immediate instruction for adults during a fire and places it late in the sequence, after everyone should already have gathered.",
+          "resolution": "Corrected. The advice about children is now in step 3 with the instruction to keep them with you. Source: Fire Kills, If you have young children."
+        },
+        {
+          "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 to 9).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, 7, ru, 2 high: The Russian floor numbers could be read one floor too high.",
+          "resolution": "Corrected. Steps 7 to 9 now count from the floor at ground level and add the Russian floor numbers. Source: Home Office, What to do if your escape is blocked (British ground or first floor)."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: The bedding at the door could be removed, \"постель\" was ambiguous and the lowering was vague.",
+          "resolution": "Corrected. Step 8 now says not to take the bedding at the door and to lower yourself from the window. Source: Home Office, What to do if your escape is blocked."
+        },
+        {
+          "text": "Step 8, both, medium: The glass-breaking instruction relies on «this window» or «это окно» to carry forward the height restriction from step 7. A reader scanning directly to step 8 could miss that restriction and apply the instruction on a higher floor.",
+          "resolution": "Corrected. Step 9 now starts with the height limit."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 1 low: The card ended without what to do after getting out.",
+          "resolution": "Corrected. New step 10 has stay out, keep away, meeting place, report the missing and medical help. Source: Fire Kills, Never go back inside and After you have escaped."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

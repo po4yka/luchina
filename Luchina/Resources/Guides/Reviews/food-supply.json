@@ -1,5 +1,108 @@
 {
-  "content": "de77abf620d16367",
-  "checks": [],
+  "content": "eef188949214b83b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "de77abf620d16367",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Food that does not spoil and needs no water or preparation was not fully required, and the Russian was awkward.",
+          "resolution": "Corrected. Step 1. Source: Ready.gov Food, introduction; Be Ready, prepare."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Canned food was not called ready to eat and Russian said and instead of or.",
+          "resolution": "Corrected. Step 2. Source: Ready.gov Food; Be Ready."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits eating utensils, which the source explicitly tells readers to include alongside the manual can opener.",
+          "resolution": "Corrected. Step 3 adds eating utensils. Source: Ready.gov Food."
+        },
+        {
+          "text": "Step 4, both, medium: The 3-litre daily figure follows the UK guidance, but the US source recommends one gallon per person per day for drinking and sanitation. The card does not acknowledge the different recommendations or explain whether the stated supply covers sanitation. Be Ready: 3 litres per person per day of bottled water. Ready.gov kit: one gallon per person per day for drinking and sanitation. The card keeps 3 litres. The owner decides.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, low: The card makes 3 litres a daily minimum. The UK passage specifies 3 litres per person per day and explicitly applies 'at least' to the number of days.",
+          "resolution": "Corrected. Step 4 no longer puts at least on the litres; at least applies to the days. Source: Be Ready."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: Optional supplies sounded mandatory; pet water, ready-to-feed formula and bottles were missing.",
+          "resolution": "Corrected. Step 5 starts with if you need them. The powder warning is in card \"Feed an infant without safe water\". Source: Ready.gov kit; Be Ready; FDA."
+        },
+        {
+          "text": "Step 5, ru, low: «Помогут карточка … и карточка …» presents the linked cards as helpful suggestions, whereas the English text directly instructs readers to use them.",
+          "resolution": "Corrected. Russian now says называет обе карточки по точным названиям."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium: Containers, flood height, water protection and odour were missing.",
+          "resolution": "Corrected. Step 6. Source: Ready.gov kit, Maintaining Your Kit; FDA, prepare before emergencies."
+        },
+        {
+          "text": "Step 6, both, high: The card gives preventive flood-storage advice but no warning against eating food that may have contacted floodwater. The FDA requires disposal of potentially exposed food in non-waterproof packaging and a specific cleaning and sanitizing procedure for eligible undamaged waterproof packages.",
+          "resolution": "Corrected. Step 8 sends to card \"Food after a flood\". Source: FDA."
+        },
+        {
+          "text": "Step 7, both, 2 low: Old food was vague and the yearly review was missing.",
+          "resolution": "Corrected. Step 7. Source: Ready.gov kit, Maintaining Your Kit."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium: The can warning was narrow and said only do not eat from.",
+          "resolution": "Corrected. New step 8: throw away, leaking and holes, even if it looks good, smell, colour, texture, doubt. Source: FDA, Keep Food Safe; Ready.gov Food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "9c37f3bfbe8df039",
+      "findings": [
+        {
+          "text": "Step card, 1, 3, 6, 7, both, 1 medium, 9 low: Scope, covered containers, utensils, storage place, replacing and review wording.",
+          "resolution": "No change, left out on purpose. None of the five types: step 7 covers expiry and the yearly check; step 6 keeps food and water above flood water."
+        },
+        {
+          "text": "Step 1, both, 3 low: The quantity of food and two Russian phrases were unclear.",
+          "resolution": "Corrected. Step 1. Source: Ready.gov Food; Be Ready."
+        },
+        {
+          "text": "Step 4, 8, both, 1 medium, 1 low: Water quantity and the limit for dented cans differ between sources. Same decisions as before: 3 litres (Be Ready) and the stricter can rule (Ready.gov).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, low: The card specifically lists infant formula but omits the broader recommendation to stock food for infants. Readers may overlook infant food other than formula.",
+          "resolution": "Corrected. Step 5 adds food for babies. Source: Ready.gov Food, suggested supplies."
+        },
+        {
+          "text": "Step 5, 8, both, 1 medium, 2 low: Formula preparation and the linked cards.",
+          "resolution": "No change, the card already covers this. The linked cards exist offline and carry their own sources."
+        },
+        {
+          "text": "Step 6, 8, ru, 2 low: Russian wording about boxed food and the doubt sentence.",
+          "resolution": "Corrected. Steps 6 and 8."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly say to use only bottled water that has not been exposed to floodwater. Readers could mistake the absence of an odour for evidence that a flood-exposed bottle is safe.",
+          "resolution": "Corrected. Step 6 rejects bottled water that flood water has reached. Source: FDA, Keep Water Safe."
+        },
+        {
+          "text": "Step 8, both, medium: The list of damaged cans omits fractures or cracks that have not produced an obvious hole or leak. It also substitutes rust for the broader term corrosion used by Ready.gov.",
+          "resolution": "Corrected. Step 8 adds cracked cans. Source: FDA, damaged cans."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the explicit warning against eating food that may have contacted floodwater. Referring readers to another card leaves out the immediate precaution and the distinction between packages that must be discarded and those that can be sanitized.",
+          "resolution": "No change, the card already covers this. Step 8 sends to the card \"Food after a flood\", which gives the full rule."
+        },
+        {
+          "text": "Step 8, both, medium: The disposal instructions omit the time limit for perishable food left at room temperature, including leftovers. The FDA specifies two hours or more, reduced to one hour when outdoor temperatures exceed 90°F. The listed sensory checks do not address this risk.",
+          "resolution": "Corrected. Step 8 sends to the card \"Food after a power cut\", which gives the time limits."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

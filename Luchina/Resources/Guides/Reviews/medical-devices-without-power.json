@@ -1,5 +1,172 @@
 {
-  "content": "e5e623405e6d8d19",
-  "checks": [],
+  "content": "712c4af48b67e9cb",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e5e623405e6d8d19",
+      "findings": [
+        {
+          "text": "Card, ru, low: «Прибор от сети» limits the scope to mains-powered devices. The English scope and the sources cover devices that use electricity, including those powered by batteries.",
+          "resolution": "Corrected. The Russian scope now says a device that works on electricity. Sources: Ready.gov, Medical Needs; FDA, Power Outage."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to call even if the battery still works is an added clarification. The FDA requires immediate emergency assistance for anyone who depends on a device to stay alive but does not explicitly discuss a working backup battery.",
+          "resolution": "No change, left out on purpose. The call with a working battery is a cautious reading of \"seek emergency services immediately\" and was kept. Source: FDA devices, General Safety."
+        },
+        {
+          "text": "Step 2, both, 2 low: Order and the maker as a source of information.",
+          "resolution": "Corrected. Steps 2 and 3. Source: FDA devices, Power Outage."
+        },
+        {
+          "text": "Step 2, 3, both, 2 medium: No instruction to find a generator or to contact the supplier about a damaged or spare device.",
+          "resolution": "Corrected. Step 3. Source: FDA devices, General Safety and Power Outage."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 1 low: Generator distance, enclosed spaces, gas danger and Russian wording.",
+          "resolution": "Corrected. Step 4; the detector is on the generator card. Sources: Ready.gov, Generator Safety; FDA, carbon monoxide warning."
+        },
+        {
+          "text": "Step 2, both, medium: The generator advice omits protection from rain and flooding, the shock risk from touching connected equipment, heavy-duty extension cords, cooling before refueling and following the manufacturer's instructions. The linked card cannot be checked for these precautions.",
+          "resolution": "No change, the card already covers this. The card \"Use a generator safely\" has these points, and step 4 refers to it. Source: Ready.gov, Generator Safety."
+        },
+        {
+          "text": "Step 4, both, 2 low: Oxygen condition and lights.",
+          "resolution": "Corrected. Step 6 says where oxygen is in use, flashlights and lanterns; candles stay prohibited. Source: FDA devices, General Safety."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium: No water check, breaker, clean and dry, good light.",
+          "resolution": "Corrected. Step 5. Source: FDA devices, General Safety and Power Outage."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 1 low: No plan without a cold fridge, no guidance for critical medicines, vague \"warm\".",
+          "resolution": "Corrected. Step 7. Source: Ready.gov, Food Storage and Know Your Medical Needs."
+        },
+        {
+          "text": "Step 7, both, 2 high, 1 medium, 2 low: Disposal was missing and the exception was wider than the source.",
+          "resolution": "Corrected. Step 8 says throw away unless the label says otherwise, after more than a day. Source: Ready.gov, Returning After A Power Outage."
+        },
+        {
+          "text": "Step 8, both, 2 high, 1 medium: No normal storage limits for insulin and diluted insulin.",
+          "resolution": "Corrected. Step 10. Source: FDA insulin, Insulin for Injection."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the special storage rules for once-weekly Awiqli pens. The FDA permits up to 12 weeks below 86°F at room temperature, counting combined time, and limits an in-use pen to 12 weeks even if refrigerated.",
+          "resolution": "No change, left out on purpose. The once-weekly pen may be stored longer; the card names vials and cartridges, so it does not shorten or lengthen its limit wrongly. Source: FDA insulin, Awiqli."
+        },
+        {
+          "text": "Step 8, both, 2 high, 3 medium: \"Warm\" was undefined, no direct heat, no end point, a doctor was required.",
+          "resolution": "Corrected. Steps 10 and 11. Source: FDA insulin, Extreme Temperatures."
+        },
+        {
+          "text": "Step 8, both, 4 high, 1 medium: Pump threshold, set change time, instructions, order and pump failure.",
+          "resolution": "Corrected. Step 9 comes before the general insulin steps. Source: FDA insulin, Insulin Pumps and Special Storage."
+        },
+        {
+          "text": "Step 8, both, medium: The card gives no warning that heat and humidity can damage glucose meters and test strips and produce inaccurate results. The FDA advises checking their instructions and performing quality-control checks.",
+          "resolution": "Corrected. Step 11. Source: FDA devices, blood glucose meters."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the explanation that a power interruption can reset a device to its default mode. Naming this possibility would clarify what readers should look for when checking settings.",
+          "resolution": "Corrected. Step 12. Source: FDA devices, Power Outage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1a5195ef1b190966",
+      "findings": [
+        {
+          "text": "Step 1, 8, both, 1 medium, 1 low: The call while the battery works, and the call before a life-critical medicine is missed, are cautious readings.",
+          "resolution": "No change, left out on purpose. As in the first check; the call is the safe side."
+        },
+        {
+          "text": "Step 1, 3, both, 1 medium, 1 low: Evacuation before bad weather, and a backup plan made in advance.",
+          "resolution": "No change, left out on purpose. The card is for a power cut that has started."
+        },
+        {
+          "text": "Step 3, 9, both, 3 medium, 1 low: Russian wording if possible; other reservoir limits; a pump that works badly; no doctor.",
+          "resolution": "No change, left out on purpose. Step 9 says to follow the insulin and pump instructions and to get a doctor's guidance."
+        },
+        {
+          "text": "Step 4, both, 2 high: The generator distance left out buildings, and the direction of the exhaust.",
+          "resolution": "Corrected. Step 4 now says both. Source: Health Canada, Generator safety."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The gas was not named and the Russian was vague.",
+          "resolution": "Corrected. Step 4 now names carbon monoxide in the exhaust. Source: Ready.gov; Health Canada."
+        },
+        {
+          "text": "Step 4, both, 2 high, 3 medium: Alarm, wet generator, cords, fuel, people and pets.",
+          "resolution": "No change, the card already covers this. Step 4 refers to the card \"Use a generator safely\", which has the generator rules."
+        },
+        {
+          "text": "Step 4, 5, both, 4 medium, 3 low: Vented fixed equipment, the breaker condition, good light, pests, re-use, water for devices, care of devices.",
+          "resolution": "No change, left out on purpose. The wording is the safe side or the case is rare."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: The Russian said before switching on; the device itself was not checked for water.",
+          "resolution": "Corrected. Step 5 now says before plugging in and names the device. Source: FDA devices, Power Outage."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning against using wet disposable devices or products from wet or damaged sterile packaging. Keeping supplies dry does not explain what to do after they get wet.",
+          "resolution": "Corrected. Step 5 now says not to use single-use supplies that got wet. Source: FDA devices, Re-use and Sterility."
+        },
+        {
+          "text": "Step 6, en, low: In some English-speaking countries, 'torch' means a battery flashlight. Readers could understand the prohibition as contradicting the preceding instruction.",
+          "resolution": "Corrected. Step 6 says flaming torches, so that it is not read as flashlights."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium, 1 low: Candles and flames; a cooler for medicines; ice from unsafe water.",
+          "resolution": "No change, left out on purpose. The wider ban is safe; step 7 asks a pharmacist about each medicine."
+        },
+        {
+          "text": "Step 7, ru, low: «Сколько каждое может пробыть» leaves the time unit and the noun implicit. «Как долго каждое лекарство можно хранить» would make the question clearer under stress.",
+          "resolution": "Corrected. The Russian step 7 now says how long each medicine can be kept."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 low: The order let a person throw away the only life-critical medicine before the call; unclear object; packaging instead of label.",
+          "resolution": "Corrected. Step 8 now puts the call first. Source: Ready.gov, Returning After A Power Outage; FDA devices, General Safety."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium: The discard temperature for pump insulin.",
+          "resolution": "No change, left out on purpose. The source gives it only in Fahrenheit and the card does not convert. \"Became hot\" is on the safe side."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium: The exception for the infusion set also removed the freezing warning; the set was not explained.",
+          "resolution": "Corrected. Step 9 now excepts only the storage times and names the parts. Source: FDA insulin, Special Storage: Insulin Pumps."
+        },
+        {
+          "text": "Step 9, both, high: The card omits checking compatibility before using a different insulin in a pump and the explicit warnings against pump use of Humalog U-200, Lyumjev U-200 and insulin icodec. The FDA also notes that Merilog is not labeled for pump use.",
+          "resolution": "No change, left out on purpose. The card never tells the person to put a different insulin in the pump."
+        },
+        {
+          "text": "Step 9, ru, low: «Расходники» is informal technical shorthand that an untrained reader may not understand. «Расходные материалы для помпы» is more explicit.",
+          "resolution": "Corrected. The Russian step 9 now says consumable materials in full words."
+        },
+        {
+          "text": "Step 10, both, medium: The 25°C and 28-day rule for insulin in use matches NDSS, but the FDA also permits opened or unopened manufacturer-supplied vials and cartridges at 15–30°C for up to 28 days. The card does not explain the different limits or give a storage duration for unopened insulin without refrigeration. NDSS says up to 25 degrees; FDA says up to 86 degrees Fahrenheit, both for 28 days. The card keeps the stricter NDSS limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10, 11, 12, both, 2 high, 3 medium, 2 low: The once-weekly pen, unopened insulin, extreme cold, replacement, a different insulin type, meter storage, power surges.",
+          "resolution": "No change, left out on purpose. The card limits are on the safe side, forbids frozen insulin and refers to the instructions and a doctor."
+        },
+        {
+          "text": "Step 10, both, 3 medium: After two weeks instead of within; Russian poured into another container.",
+          "resolution": "Corrected. Step 10 now says within, and removed from the factory vial. Source: FDA insulin, Insulin for Injection."
+        },
+        {
+          "text": "Step 11, both, high: The card mentions possible damage to glucose meters and strips but omits that readings may be inaccurate and that users should perform quality-control checks. This matters because step 9 relies on close blood sugar monitoring.",
+          "resolution": "Corrected. Step 11 now says that readings can be wrong. Source: FDA devices, Dealing with Heat and Humidity."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

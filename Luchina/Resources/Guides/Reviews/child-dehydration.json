@@ -1,5 +1,5 @@
 {
-  "content": "d103f71734b7e151",
+  "content": "75ea163e89dd2e9c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -29,6 +29,220 @@
       "date": "2026-12-26",
       "content": "d103f71734b7e151",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "d103f71734b7e151",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope did not say that either symptom counts or that young children are at more risk.",
+          "resolution": "Corrected. The scope says both or either and the higher risk. Sources: NHS Diarrhoea and vomiting, introduction; NHS Dehydration, Important."
+        },
+        {
+          "text": "Step 1, both, 3 high, 1 medium: Yellow-green vomit, coffee grounds, lips and tongue, palms and soles were missing.",
+          "resolution": "Corrected. Steps 1 and 2 have them. Source: NHS D&V, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 2 low: Sleepiness, breathing, cold skin, poisoning and sudden pain did not match the conditions of the source.",
+          "resolution": "Corrected. Steps 1 and 2 use the conditions of both NHS pages; signs of dehydration limit cold skin and sleepiness. Sources: NHS D&V and Dehydration, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, medium: The source specifies a stiff neck together with pain when looking at bright lights. The card drops the light-related symptom and makes neck stiffness alone an emergency criterion.",
+          "resolution": "No change, left out on purpose. The card stays stricter than the source on purpose: a stiff neck alone and pain from bright light alone each lead to a call, until the owner decides. NHS High temperature in children also names a stiff neck alone. Source: NHS D&V, Immediate action required."
+        },
+        {
+          "text": "Step 1, ru, 1 medium, 2 low: The Russian wording for stiff neck, sudden pain and confusion was unclear or wrong.",
+          "resolution": "Corrected. Steps 1 and 2 are rewritten in Russian."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: No transport advice and no medicines.",
+          "resolution": "Corrected. Step 2. Source: NHS D&V, Information."
+        },
+        {
+          "text": "Step 2, both, 5 high, 2 medium, 2 low: The dehydration signs were narrowed or missing and the list looked complete.",
+          "resolution": "Corrected. Step 4 says any sign, with fewer nappies or urine, dark urine, few or no tears when crying, fontanelle explained, fast heart and breathing, dry mouth, dizziness. Sources: NHS Dehydration, Symptoms and Urgent advice; NHS D&V, Call 111."
+        },
+        {
+          "text": "Step 2, 3, both, 1 high, 3 medium, 3 low: Feeding stop, urgency, repeated vomiting, bleeding from the bottom and the Russian wording were unclear.",
+          "resolution": "Corrected. Step 5. Source: NHS D&V, Call 111 now if."
+        },
+        {
+          "text": "Step 3, 6, both, 3 high: No separate cholera advice.",
+          "resolution": "Corrected. Step 3 starts rehydration at once and gives the WHO emergency signs. Source: WHO cholera, signs; caring for someone."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: Plenty of fluid, feeds when vomiting, usual food and rest were missing.",
+          "resolution": "Corrected. Step 6. Sources: NHS D&V, How to treat; NHS Dehydration, Keeping your child hydrated."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to give extra water between feeds applies to any child receiving formula or solid food. The source specifies babies for this particular feeding instruction.",
+          "resolution": "No change, the card already covers this. Step 7 limits extra water to a child with formula or solid food, as the sources do for babies; step 6 asks for plenty of fluid for every child. Sources: NHS D&V, Do; NHS Dehydration, Keeping your child hydrated."
+        },
+        {
+          "text": "Step 5, both, medium: «Safe water» is undefined. In a cholera outbreak, the WHO passage specifies filtering dirty or cloudy water before boiling or disinfecting it and boiling for at least one minute, details absent from the card.",
+          "resolution": "Corrected. Step 7 refers to the card \"Make water safer\", which covers filtering and boiling."
+        },
+        {
+          "text": "Step 6, both, 2 high, 2 medium, 2 low: Powder advice had no safe water, no pharmacist, no warning that water is not enough, and an unsupported \"fast\" for a missing powder.",
+          "resolution": "Corrected. Step 8. The \"fast\" for cholera is now in step 3. Sources: NHS Dehydration, pharmacist; WHO cholera, ORS."
+        },
+        {
+          "text": "Step 6, both, high: The fallback instruction to continue giving water does not repeat the restriction to babies receiving formula or solid food. It could be read as an instruction to give water to an exclusively breastfed infant.",
+          "resolution": "Corrected. Step 8 says \"continue the feeds and the sips of water\"; step 7 limits water to formula or solid food."
+        },
+        {
+          "text": "Step 6, both, medium: For suspected cholera, the card skips the WHO fallback of preparing oral rehydration solution from safe water, sugar and salt when sachets are unavailable. WHO gives the general drinking fallback when neither sachets nor the ingredients are available.",
+          "resolution": "No change, left out on purpose. A home recipe for a child under 5 is left out on purpose: an error with salt is dangerous and the WHO text is for cholera. Step 3 sends the child to a health centre fast. Source: WHO cholera, ORS. Owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The reason for avoiding fruit juice and fizzy drinks is missing. The NHS passages explain that they can make diarrhoea or vomiting worse.",
+          "resolution": "Corrected. Step 9 gives the reason. Source: NHS D&V, Don't."
+        },
+        {
+          "text": "Step 7, both, low: The unconditional restriction on juice and fizzy drinks follows the NHS child guidance, but the WHO cholera passage lists juice and soda among alternative fluids. The card does not distinguish the circumstances of these different recommendations. NHS: no juice or fizzy drinks for young children. WHO cholera: juice and soda are listed as other fluids. Kept NHS (step 9). Sources: NHS Dehydration, Don't; WHO cholera, caring for someone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Water for handwashing, hot wash, daily cleaning, no sharing and cholera precautions were missing.",
+          "resolution": "Corrected. Step 10. Sources: NHS D&V, spread; WHO cholera, household."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the advice to avoid preparing food for others if possible and to avoid contact with others while feverish or too unwell for normal activities.",
+          "resolution": "No change, left out on purpose. A child under 5 does not cook for others. Staying home is in step 11. Source: NHS D&V, spread."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the exclusion periods of at least two days without vomiting or diarrhoea before returning to school and at least 48 hours after symptoms stop before using a swimming pool.",
+          "resolution": "Corrected. Step 11 gives both periods. Source: NHS D&V, spread."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "48d93bcd90aafad0",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium: With dehydration the breathing threshold was too high and the sentence was hard to read.",
+          "resolution": "Corrected. Step 1 lists, for a child with signs of dehydration, any difficulty or quick breathing, sleepiness and cold skin (NHS Dehydration, Immediate action required)."
+        },
+        {
+          "text": "Step 1, 2, 3, both, 2 medium, 1 low: Explanations of shock, severe pain and cholera danger.",
+          "resolution": "No change, left out on purpose. They change no action of the card."
+        },
+        {
+          "text": "Step 2, both, medium: The source requires a stiff neck AND pain when looking at bright lights. The card makes either symptom alone a reason to call the emergency number.",
+          "resolution": "No change, left out on purpose. The owner decided to keep the stricter rule: a stiff neck alone or pain from light alone leads to a call (owner choice 8)."
+        },
+        {
+          "text": "Step 2, 3, both, 1 medium, 3 low: Small wording.",
+          "resolution": "No change, left out on purpose. The meaning and the action are clear."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Fuller description of cholera.",
+          "resolution": "No change, left out on purpose. Step 3 also applies wherever there is cholera, and it gives the emergency signs."
+        },
+        {
+          "text": "Step 3, en, low: «Very much watery diarrhoea» is awkward and can obscure whether the criterion concerns the amount of diarrhoea or how watery it is.",
+          "resolution": "Corrected. English step 3 says a large amount of watery diarrhoea."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to seek the nearest treatment facility and does not identify cholera treatment centres or oral rehydration points as possible destinations.",
+          "resolution": "No change, left out on purpose. A health centre is the destination; the kinds of centre change no action."
+        },
+        {
+          "text": "Step 3, ru, medium: «Доберитесь до медиков» means reach medical personnel, whereas the English card and the source direct the caregiver to a health facility. The Russian wording leaves the destination unclear.",
+          "resolution": "Corrected. Russian step 3 names a medical facility (WHO cholera)."
+        },
+        {
+          "text": "Step 3, both, medium: The card tells caregivers to keep the child drinking but omits the explicit goal of replacing the amount of fluid the child is losing.",
+          "resolution": "Corrected. Step 3 says to replace the lost fluid (WHO cholera, caring for someone)."
+        },
+        {
+          "text": "Step 4, both, 2 medium: More signs of dehydration.",
+          "resolution": "No change, left out on purpose. Step 4 says any sign and gives examples."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Two levels of help for the same signs.",
+          "resolution": "Corrected. Step 4 applies only when the emergency signs above are absent (NHS Dehydration)."
+        },
+        {
+          "text": "Step 4, ru, low: «Частое дыхание или сердцебиение» can be read as frequent breathing or simply a heartbeat. Repeating the adjective before «сердцебиение» would make the fast-heart-rate criterion explicit.",
+          "resolution": "Corrected. Russian step 4 repeats the adjective."
+        },
+        {
+          "text": "Step 4, ru, low: «Например, мокрых подгузников или мочи меньше обычного или моча тёмно-жёлтая» combines two different sentence structures without a comma before the final «или». The repeated conjunction also makes the alternatives difficult to scan.",
+          "resolution": "Corrected. Russian punctuation of the alternatives corrected."
+        },
+        {
+          "text": "Step 5, both, medium: The source says to call for urgent advice now and specifically directs caregivers of children under five to use telephone advice. «Get medical help urgently» and «срочно обратитесь за помощью» do not specify an immediate call or an equivalent local urgent medical advice service.",
+          "resolution": "No change, left out on purpose. Step 4 says urgently; the service differs by region."
+        },
+        {
+          "text": "Step 5, ru, low: «Постоянно рвёт» can suggest continuous vomiting, whereas «keeps being sick» also covers repeated episodes with intervals. This could raise the perceived threshold for seeking help.",
+          "resolution": "Corrected. Russian step 5 says that the vomiting keeps coming back."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the general instruction to start with small sips when nauseated or after vomiting and then gradually increase the amount. Small feeds and small sips of specific drinks in later instructions do not fully convey this progression.",
+          "resolution": "Corrected. Step 6 starts with small sips after vomiting (NHS Dehydration, treat)."
+        },
+        {
+          "text": "Step 6, both, 3 low: Feeding and drink details.",
+          "resolution": "No change, left out on purpose. No change of a key action for a child of this age."
+        },
+        {
+          "text": "Step 6, both, medium: The unqualified instruction to rest at home can appear to conflict with the earlier instructions to seek urgent or emergency care, particularly for suspected cholera. The source describes home treatment as usually appropriate and separately identifies situations requiring medical care.",
+          "resolution": "Corrected. Step 6 no longer says at home, which contradicted the reasons to go to medical help."
+        },
+        {
+          "text": "Step 7, both, medium: For possible cholera, the card gives no minimum boiling time and does not say to filter dirty or cloudy water before boiling or disinfecting it. WHO specifies at least one minute of boiling and safe storage in a clean, tightly sealed container; the referenced water card cannot be verified from the supplied passages.",
+          "resolution": "No change, the card already covers this. The card Make water safer gives filtering and boiling."
+        },
+        {
+          "text": "Step 7, both, low: The source limits the specific instruction about extra water between feeds to babies on formula or solid foods. The card extends it to all children in its under-five scope who receive formula or solid food.",
+          "resolution": "No change, left out on purpose. Formula or solid food covers every child of this age who is not only breastfed."
+        },
+        {
+          "text": "Step 8, both, high: The no-powder fallback omits the WHO home preparation for suspected cholera using 1 litre of safe drinking water, 6 teaspoons of sugar and half a teaspoon of salt. The card instead directs caregivers to continue feeds and water without explaining this available alternative.",
+          "resolution": "No change, left out on purpose. As in the first check: no home recipe for a child under five; owner point."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to continue giving water if powder is unavailable does not repeat the restriction in step 7 to babies receiving formula or solid food. It can be read as an instruction to give extra water to exclusively breastfed infants as well.",
+          "resolution": "Corrected. Step 8 limits water to a child with formula or solid food. The first check relied on step 7, which a reader of step 8 can miss."
+        },
+        {
+          "text": "Step 8, both, high: For suspected cholera when neither sachets nor homemade solution ingredients are available, WHO says to keep the patient drinking anything and seek care fast. The fallback limits the options to feeds and water and weakens the urgency to getting medical advice.",
+          "resolution": "No change, the card already covers this. Step 3 says to get to a health centre as fast as possible."
+        },
+        {
+          "text": "Step 8, both, 2 low: Packet quantity and maintenance.",
+          "resolution": "No change, left out on purpose. The packet instructions are used."
+        },
+        {
+          "text": "Step 9, both, medium: The blanket prohibition on fruit juice and fizzy drinks follows the NHS child guidance but conflicts with WHO's cholera advice, which lists juice and soda among alternative fluids and prioritizes continued drinking when rehydration solution is unavailable. The card does not acknowledge the different contexts. As in the first check: the card keeps the NHS rule on juice and fizzy drinks.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10, both, 4 medium: Cholera hygiene was incomplete.",
+          "resolution": "Corrected. Step 10 adds safe water, stool into the toilet, cleaning after each use and laundry away from drinking water (WHO cholera, household)."
+        },
+        {
+          "text": "Step 10, 11, both, 1 medium, 3 low: Small hygiene and school details.",
+          "resolution": "No change, left out on purpose. A child under five does not cook; the rest changes no action."
+        },
+        {
+          "text": "Step 10, ru, low: «Салфетки для лица» can mean disposable facial tissues rather than the reusable washcloths meant by «flannels» in the English text.",
+          "resolution": "Corrected. Russian step 10 says washcloths."
+        },
+        {
+          "text": "Step 11, both, 2 medium: Contact with others was missing and Russian said too weak.",
+          "resolution": "Corrected. Step 11 (NHS, spread)."
+        }
+      ]
     }
   ],
   "decision": null

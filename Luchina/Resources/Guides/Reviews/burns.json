@@ -1,5 +1,5 @@
 {
-  "content": "3b12ff2a3d5f7287",
+  "content": "b990e9f8c7f5df1e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -312,6 +312,216 @@
         {
           "text": "Step 2, both, low: Other sources give a shorter time to rinse a chemical burn.",
           "resolution": "No change. NHS and nidirect both give 1 hour."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3b12ff2a3d5f7287",
+      "findings": [
+        {
+          "text": "Card, both, 2 high, 1 medium: The warning about high voltage came after the instruction to switch off the power, the caller was not told to name the high voltage, and the text applied only to a visible burn.",
+          "resolution": "Corrected. The scope now starts with high voltage, covers each injury from electricity and says what to tell the operator. Source: nidirect, Electrical burns."
+        },
+        {
+          "text": "Card, both, high: The card omits the definition of high voltage as 1,000 volts or more. It also omits the example of domestic electricity at 220–240 volts as a low-voltage source.",
+          "resolution": "No change, left out on purpose. A helper cannot measure the voltage. The scope separates household electricity from high voltage. Source: nidirect, Electrical burns."
+        },
+        {
+          "text": "Card, both, medium: The card omits the last-resort option of separating the person from a harmful low-voltage source with a non-conductive object if the power cannot be switched off. The source explicitly warns that this can endanger the rescuer.",
+          "resolution": "No change, left out on purpose. The source calls it a last resort with a risk for the helper. This card is about burns, so it keeps only the safe action. Source: nidirect, Electrical burns."
+        },
+        {
+          "text": "Card, both, medium: The scope requires an immediate emergency call for specified severe thermal burns, while step 3 permits going directly to an emergency department instead. The two instructions give readers different choices for the same injury.",
+          "resolution": "No change, the card already covers this. NHS permits both ways. The scope uses the faster one, and step 3 adds the hospital for a reader who can get there. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step card, 3, both, 1 high, 1 medium: The limit of the size and the smoke were only in step 3, after the long cooling.",
+          "resolution": "Corrected. The scope now has both. Source: nidirect, When to get medical attention."
+        },
+        {
+          "text": "Card, both, low: The scope does not explicitly mention burns from sun exposure, which the source includes among burns caused by dry heat. The Russian list of causes is particularly restrictive.",
+          "resolution": "No change, left out on purpose. Sunburn has other advice, and the card has no source for it. Source: St John Ambulance, What are burns and scalds."
+        },
+        {
+          "text": "Step card, 1, 4, ru, 3 low: The Russian text did not clearly say that the liquid and the object are hot.",
+          "resolution": "Corrected. The scope and steps 1 and 4 now say it. Source: NHS, How burns and scalds happen."
+        },
+        {
+          "text": "Step 1, both, medium: The 20-minute timer agrees with NHS and the minimum duration in St John Ambulance, but nidirect specifies 30 minutes. The card does not acknowledge this difference or give the St John Ambulance endpoint based on pain relief.",
+          "resolution": "No change, the card already covers this. \"At least 20 minutes\" agrees with NHS and St John Ambulance and permits the 30 minutes of nidirect. The owner file names the difference."
+        },
+        {
+          "text": "Step 1, both, low: The card specifies only cool running water for thermal burns. Nidirect also permits lukewarm running water.",
+          "resolution": "No change, the card already covers this. Cool water agrees with all three sources, and a towel or bottled water is in the step. Source: NHS, What to do."
+        },
+        {
+          "text": "Step 1, 5, both, 2 medium, 4 low: Step 1 had no option without water, no warning about a blanket and ice, a weaker rule about stuck material and two unclear Russian expressions.",
+          "resolution": "Corrected. Step 1 now has these points. Sources: St John Ambulance, What to do, step 1; nidirect, Treating burns and scalds."
+        },
+        {
+          "text": "Step 2, both, 2 medium: The step about a chemical did not warn about contact with your own skin and did not ask which chemical it was.",
+          "resolution": "Corrected. Step 2 now has both. Source: nidirect, Chemical burns."
+        },
+        {
+          "text": "Step 2, both, low: The warning against neutralising chemicals omits the explanation that the reaction can generate additional heat and increase skin damage.",
+          "resolution": "No change, left out on purpose. The reason does not change the action. Source: nidirect, Chemical burns."
+        },
+        {
+          "text": "Step 2, both, low: The chemical rinse lasts about an hour, but only the thermal burn step has a timer. A reader could mistakenly reuse the 20-minute timer for the chemical rinse.",
+          "resolution": "No change, the card already covers this. Only step 1 shows the timer, and step 2 says about 1 hour. Source: NHS, First aid for an acid or chemical burn."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium: Step 3 permitted the way to hospital for an electrical burn, did not say that each chemical burn needs a hospital, and left the time of the rinse unclear.",
+          "resolution": "Corrected. Step 3 now says to call for each chemical or electrical burn and gives the reason. The time of the rinse is only in step 2. Sources: nidirect, Electrical burns; NHS, Treatment for acid and chemical burns."
+        },
+        {
+          "text": "Step 3, both, medium: The card requires an emergency call or emergency department visit for any smoke or fume inhalation. The passage requires medical attention but does not specify that level of emergency response for every exposure.",
+          "resolution": "No change, the card already covers this. A helper cannot judge the damage from smoke, and signs can start later, so the card uses the safer action. Source: nidirect, When to get medical attention."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: The later signs after smoke were missing, and the Russian text could mean only a large quantity of smoke.",
+          "resolution": "Corrected. Step 3 now names the signs and says \"вдохнул\". Source: nidirect, When to get medical attention."
+        },
+        {
+          "text": "Step 3, ru, 1 medium, 2 low: Three Russian expressions in step 3 were less exact than English: the hands and feet, the upright position and the drive to hospital.",
+          "resolution": "Corrected. The Russian text now agrees with English and the sources. Sources: nidirect; NHS."
+        },
+        {
+          "text": "Step 3, 5, both, 2 low: The reasons for the upright position and for the rules about blisters and ice are missing.",
+          "resolution": "No change, left out on purpose. The reasons do not change the action. Sources: nidirect; St John Ambulance."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to take the injured person's medicines with them to hospital is missing.",
+          "resolution": "No change, left out on purpose. It does not change the first aid, and the search for medicines can delay the way to hospital. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 4, both, 2 low: The direction of the film and the plastic bag for a hand or foot are missing.",
+          "resolution": "No change, left out on purpose. \"Loosely\" and \"do not wrap\" already give the space for the swelling. Source: St John Ambulance, What to do, step 3."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: Wet dressings and other grease were missing, and the Russian text forbade only to pour ice water.",
+          "resolution": "Corrected. Step 5 now has these points. Source: nidirect, Treating burns and scalds."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the instruction to keep a minor burn clean.",
+          "resolution": "No change, left out on purpose. The cover protects the burn, and a stressed reader can understand \"clean\" as \"wash with a product\". Source: nidirect, When to get medical attention."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to monitor the injured person. St John Ambulance also advises seeking medical advice generally, while the card limits that advice to specified circumstances and groups.",
+          "resolution": "Corrected. Step 6 now starts with it. General advice for each small burn is left out, because NHS says that a small burn can often be treated at home. Sources: St John Ambulance, What to do, step 4; NHS."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium, 2 low: The groups with a higher risk had no ages and used narrower words for an illness, and a second age for advice confused the rule.",
+          "resolution": "Corrected. Step 6 now uses the groups and ages of nidirect. The advice for a child under 5 is inside the wider rule for a child under 10. Source: nidirect, When to get medical attention."
+        },
+        {
+          "text": "Step 6, ru, low: «Если не знаете, что делать» suggests having no idea what to do. The English version and NHS also cover someone who has an idea but is uncertain.",
+          "resolution": "Corrected. The Russian text now says \"не уверены\". Source: NHS, Urgent advice."
+        },
+        {
+          "text": "Step 6, both, 3 medium: The later signs that need a doctor were missing.",
+          "resolution": "Corrected. New step 7 has them. It says \"does not heal\" without the two weeks, because the format has no unit for weeks. Source: nidirect, When to seek further medical advice."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the option of using painkillers such as paracetamol or ibuprofen for pain relief.",
+          "resolution": "No change, left out on purpose. The cards give no medicines. Source: NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "26c8b92c2be93e37",
+      "findings": [
+        {
+          "text": "Card, both, medium: The opening scope limits the card to heat burns, although it also contains emergency instructions for chemical and electrical injuries. Readers with those injuries may stop reading before they reach the relevant instructions.",
+          "resolution": "Corrected. The scope now says burns from heat, chemicals and electricity; the size criteria name the heat burns."
+        },
+        {
+          "text": "Card, both, low: The list of heat sources excludes exposure to the sun, which one passage explicitly identifies as a cause of burns.",
+          "resolution": "No change, left out on purpose. Sunburn has other advice and the card has no source for it, as before."
+        },
+        {
+          "text": "Card, both, medium: The scope requires an immediate emergency call for serious heat burns, whereas step 3 also permits travel to an emergency department. Readers receive conflicting instructions about whether they must call.",
+          "resolution": "No change, the card already covers this. NHS permits both ways; the scope uses the faster one, as before."
+        },
+        {
+          "text": "Step card, 3, both, 2 medium: Smoke: call against any medical attention",
+          "resolution": "No change, the card already covers this. A helper cannot judge smoke damage, so the card keeps the safer action, as before."
+        },
+        {
+          "text": "Card, both, high: The high-voltage warning omits the threshold of 1,000 volts or more. An untrained reader may not know which sources qualify as high voltage.",
+          "resolution": "No change, left out on purpose. A helper cannot measure the voltage, as before."
+        },
+        {
+          "text": "Card, both, high: The warning says never to approach the high-voltage source but does not explicitly prohibit approaching a person who is still connected to it. A reader could think it is safe to approach the casualty from another direction.",
+          "resolution": "Corrected. The scope now forbids going near the person who is connected to high voltage (nidirect, Electrical burns)."
+        },
+        {
+          "text": "Card, both, medium: The electrical instructions cover household electricity and high voltage but omit other low-voltage sources. The passage gives domestic electricity at 220–240 volts as an example of low voltage and advises approaching any suspected electrical shock with care.",
+          "resolution": "No change, left out on purpose. The scope tells the reader not to touch the person until the power is off."
+        },
+        {
+          "text": "Card, both, medium: The card omits the last-resort option for ongoing harm when a low-voltage supply cannot be switched off. The passage describes separating the person from the source with non-conductive material and explicitly warns of the risk to the rescuer.",
+          "resolution": "No change, left out on purpose. A last resort with a risk for the helper, as before."
+        },
+        {
+          "text": "Card, both, medium: For household electricity, the emergency call appears after the instructions to switch off the power and avoid touching the person. Readers who cannot switch off the power may think they must wait before calling.",
+          "resolution": "Corrected. The call now comes first for household electricity (nidirect, Electrical burns)."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the explicit instruction to move the person away from the heat source immediately. The instruction to start as soon as possible appears later and refers to cooling.",
+          "resolution": "No change, the card already covers this. Step 1 begins with moving the person away from the heat."
+        },
+        {
+          "text": "Step 1, both, medium: The passages disagree on cooling duration. The card uses the St John Ambulance minimum of 20 minutes but does not mention nidirect's 30-minute instruction or St John Ambulance's alternative endpoint based on pain relief.",
+          "resolution": "No change, the card already covers this. At least 20 minutes permits the 30 minutes of nidirect, as before."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 2 low: Options for cooling water and time of removal",
+          "resolution": "No change, the card already covers this. Step 1 gives cool water and the substitutes of the sources."
+        },
+        {
+          "text": "Step 1, 3, 5, 6, ru, 5 low: Unclear or narrower Russian wording",
+          "resolution": "Corrected. Steps 1, 3, 5 and 6."
+        },
+        {
+          "text": "Step 1, ru, low: The Russian instruction refers to any nearby nappy, whereas the English text and passage specifically refer to babies' nappies.",
+          "resolution": "No change, left out on purpose. A nappy is understood as the nappy of a small child."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Protective clothing and the reason against neutralising",
+          "resolution": "No change, left out on purpose. Gloves and the prohibition are in the step; the rest does not change the action."
+        },
+        {
+          "text": "Step 3, both, medium: The emergency assessment instructions come after both lengthy cooling procedures. Readers who rely on the numbered steps may delay seeking emergency care, particularly for limb blisters, which are absent from the opening emergency criteria.",
+          "resolution": "No change, left out on purpose. The large and deep burns that need a call are in the scope; cooling comes first and blisters can appear later."
+        },
+        {
+          "text": "Step 3, both, low: Facial burns are missing from the list of possible delayed signs after smoke or fume inhalation. The card separately identifies facial burns as an emergency but does not explain that they may appear later.",
+          "resolution": "No change, left out on purpose. A burn of the face is already an emergency in the scope and in step 3."
+        },
+        {
+          "text": "Step 3, 4, both, 3 low: Medicines for hospital, direction of film and a plastic bag",
+          "resolution": "No change, left out on purpose. Not needed to prevent harm, as before."
+        },
+        {
+          "text": "Step 5, both, medium: The prohibition on wet dressings is not distinguished from the wet towel allowed in step 1. A stressed reader may misunderstand whether a wet towel is permitted for cooling or may leave it on as a dressing.",
+          "resolution": "No change, left out on purpose. The wet towel is for cooling in step 1; step 5 forbids wet dressings."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium, 4 low: Extra advice on later care",
+          "resolution": "No change, left out on purpose. No change of the urgent action."
+        },
+        {
+          "text": "Step 7, both, medium: The card replaces the specific threshold of a wound that has not healed after two weeks with the indefinite condition that it does not heal. Readers may delay seeking advice because they do not know when to act.",
+          "resolution": "No change, left out on purpose. The format has no unit for weeks, as before; step 7 says to get advice if the wound does not heal."
         }
       ]
     }

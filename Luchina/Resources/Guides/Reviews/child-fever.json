@@ -1,5 +1,5 @@
 {
-  "content": "633413495a1a6912",
+  "content": "eccf2dfe083f4000",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -21,6 +21,140 @@
       "date": "2026-12-26",
       "content": "633413495a1a6912",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "633413495a1a6912",
+      "findings": [
+        {
+          "text": "Card, both, medium: The scope appears to require a temperature of at least 38 °C. This may exclude infants with suspected fever for whom the source recommends urgent help even without a confirmed reading.",
+          "resolution": "Corrected. The scope includes a temperature that the reader thinks is high. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Card, both, 2 medium, 1 low: No way to recognise or measure fever.",
+          "resolution": "Corrected. Step 7. Source: NHS fever, Checking a high temperature."
+        },
+        {
+          "text": "Step 1, both, 3 high, 1 medium: Light, stiff neck and feeding wording was stronger or wrong.",
+          "resolution": "Corrected. Step 1. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 1, both, low: The card lists difficulty waking alone, while the source describes a child who is drowsy and hard to wake. This changes the stated combination of signs.",
+          "resolution": "No change, left out on purpose. \"Hard to wake\" alone is broader than \"drowsy and hard to wake\" and cannot delay a call. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 4 medium, 2 low: Tongue, brown skin, paler than usual, breathing examples, agitation and hands and feet were missing or inexact.",
+          "resolution": "Corrected. Step 2. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 3, both, 6 high, 1 medium: Seizure call conditions, signs and timing were missing and the call came after a card link.",
+          "resolution": "Corrected. Step 3. Source: NHS febrile seizures, Immediate action and What to do."
+        },
+        {
+          "text": "Step 3, both, 3 high, 1 medium, 1 low: Protection, things not to do, care after the seizure and hospital check were missing.",
+          "resolution": "Corrected. Step 4. Source: NHS febrile seizures, What to do and Treatment."
+        },
+        {
+          "text": "Step 4, both, medium: The card limits action on suspected fever to situations without a thermometer. The source does not impose that restriction, so a caregiver who has a thermometer but doubts the reading may delay seeking help.",
+          "resolution": "Corrected. Step 5 applies with or without a thermometer. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 1 low: Other signs, not usual self, nappy wording, tears and priority of emergency signs.",
+          "resolution": "Corrected. Step 6. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Step 6, both, 3 low: Keep at home, watch dehydration, breastfeed as usual.",
+          "resolution": "Corrected. Step 8. Source: NHS fever, Do."
+        },
+        {
+          "text": "Step 7, ru, low: “Не укутывайте его слишком тепло” is less specific than the English instruction and may be understood as referring only to wrapping the child in blankets. The source explicitly covers both excessive clothing and bedclothes.",
+          "resolution": "Corrected. Step 9 names clothes and covers in Russian. Source: NHS fever, Don't."
+        },
+        {
+          "text": "Step 8, both, 4 medium, 3 low: Medicine conditions were inexact.",
+          "resolution": "Corrected. Steps 8 and 11. Sources: NHS fever, Do and Don't; febrile seizures, Preventing."
+        },
+        {
+          "text": "Step 9, both, 3 high: Weight limit, either condition and asthma were weaker than the source.",
+          "resolution": "Corrected. Step 10, placed before the permission. Source: NHS fever, Don't."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f242e212f37799d5",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The emergency criterion is reduced from being drowsy and hard to wake to being hard to wake alone. This removes one part of the source condition.",
+          "resolution": "No change, left out on purpose. As in the first check: hard to wake alone is broader and cannot delay a call."
+        },
+        {
+          "text": "Step 1, 2, both, 1 medium, 1 low: Stiff neck wording and skin colour examples.",
+          "resolution": "No change, left out on purpose. The card lists the colours of the source; no action changes."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Breathing examples looked joint and two Russian sentences had no main clause.",
+          "resolution": "Corrected. Step 2 (NHS fever, Immediate action)."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 1 low: A later seizure without a listed sign had no advice; more than one seizure and the list of cases were unclear.",
+          "resolution": "Corrected. Step 3 is a list of cases and ends with medical advice for any other seizure (NHS febrile seizures)."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: Fuller seizure description.",
+          "resolution": "No change, left out on purpose. No response covers loss of consciousness; the one-sided rule of the card is wider and safer."
+        },
+        {
+          "text": "Step 3, ru, medium: The comma before «ребёнок не реагирует» can make lack of response sound like a required accompanying symptom. The English version explicitly presents it as an alternative.",
+          "resolution": "Corrected. Russian step 3 says or before no response."
+        },
+        {
+          "text": "Step 4, both, medium: «Do not hold» and «не удерживайте» can be understood as prohibiting all physical support, including the instructed protection of the head. The source specifically prohibits trying to hold the child in place.",
+          "resolution": "Corrected. Step 4 says not to hold the child in place, so head protection stays (NHS febrile seizures)."
+        },
+        {
+          "text": "Step 4, both, medium: The mouth and throat check is narrowed to things that block or interfere with breathing. The source also requires checking for anything that might affect breathing, even before an obstruction is apparent.",
+          "resolution": "Corrected. Step 4 says nothing that can hinder breathing."
+        },
+        {
+          "text": "Step 4, both, 2 low: Name of the recovery position and the linked card.",
+          "resolution": "No change, left out on purpose. Step 4 says to turn the child onto the side."
+        },
+        {
+          "text": "Step 5, both, low: The suspected-fever condition is separated from both age groups and refers back to «such an infant» or «такого младенца». Readers may mistakenly apply it only to the second age group, whereas the source repeats it for each group.",
+          "resolution": "Corrected. Step 5 names both age groups (NHS fever, Urgent advice)."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 1 low: The list was unclear, omitted the seizure step, and Russian narrowed the nappy sign.",
+          "resolution": "Corrected. Step 6 (NHS fever, Urgent advice)."
+        },
+        {
+          "text": "Step 7, both, 3 low: Small measurement details.",
+          "resolution": "No change, left out on purpose. The leaflet of the thermometer covers them."
+        },
+        {
+          "text": "Step 7, ru, 3 low: Russian placement, repeat measurement and grammar.",
+          "resolution": "Corrected. Step 7 (NHS fever, take the temperature)."
+        },
+        {
+          "text": "Step 8, 9, 11, both, 7 low: Course of the fever and wording of warnings.",
+          "resolution": "No change, left out on purpose. No change of action."
+        },
+        {
+          "text": "Step 11, ru, medium: «Принимайте, как сказано в инструкции» tells the person reading the card to take the medicine. The instruction should address giving it to the child, for example «Давайте ребёнку лекарство согласно инструкции».",
+          "resolution": "Corrected. Russian step 11 tells the reader to give the medicine."
+        },
+        {
+          "text": "Step 11, both, medium: «They do not prevent seizures» and «Они не предотвращают судороги» generalize the claim to all seizures. The source specifically says that paracetamol and ibuprofen do not prevent febrile seizures.",
+          "resolution": "Corrected. Step 11 limits the claim to seizures caused by fever (NHS febrile seizures, Preventing)."
+        }
+      ]
     }
   ],
   "decision": null

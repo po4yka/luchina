@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "lightbulb.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "candle": {
       "title": "Candle Fire Safety",
@@ -79,9 +79,43 @@
       "published": "2025-12-16",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "heaters": {
+      "title": "Heating safety",
+      "publisher": "Gloucestershire Fire and Rescue Service",
+      "url": "https://www.gloucestershire.gov.uk/glosfire/your-safety/safety-in-the-home/heating-safety/",
+      "region": "GB",
+      "published": "2025-11-05",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "clear": {
+      "amount": 3,
+      "unit": "foot",
+      "source": "fires",
+      "quote": "at least three feet away from portable heating devices"
+    },
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cohome",
+      "quote": "at least 6 metres (20 feet) from buildings"
+    },
+    "clear-metre": {
+      "amount": 1,
+      "unit": "metre",
+      "source": "heaters",
+      "quote": "Keep heaters away from curtains and furniture and fixings by 1m (3')"
+    }
+  },
   "title": {
     "en": "Light and heat without power",
     "ru": "Свет и тепло без электричества"
@@ -91,63 +125,63 @@
     "ru": "Чтобы свечи, лампы и обогреватели не привели к пожару или отравлению угарным газом."
   },
   "terms": {
-    "en": "candle lamp heater cold light heating power cut paraffin kerosene",
-    "ru": "свеча лампа керосинка обогреватель холод освещение отопление нет света греться"
+    "en": "candle lamp heater cold light heating power cut paraffin kerosene flashlight generator carbon monoxide alarm cold",
+    "ru": "свеча лампа керосинка обогреватель холод освещение отопление нет света греться генератор датчик угарного газа холодно"
   },
   "steps": [
     {
       "text": {
-        "en": "Use torches and lamps with batteries. They are safer than candles.",
-        "ru": "Пользуйтесь фонарями и лампами на батарейках. Они безопаснее свечей."
+        "en": "Use torches (flashlights) and lamps with batteries or a wind-up handle, not candles. Where medical oxygen is in use, never use a candle, a gas light or a burning torch: use only battery lights.",
+        "ru": "Пользуйтесь фонарями и лампами на батарейках или с ручным заводом, а не свечами. Там, где используют медицинский кислород, не пользуйтесь свечами, газовыми лампами и факелами: только фонарями и лампами на батарейках."
       },
       "support": [
         {
           "source": "candle",
           "passage": "Messages to share"
-        },
-        {
-          "source": "cuts",
-          "passage": "Lighting your home"
         },
         {
           "source": "powercut",
           "passage": "Actions to take to prepare for a power cut"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you must use a candle, put it in a stable holder on a surface that does not burn, far from everything that can burn. Do not walk around with it. Never light a flame near medical oxygen.",
-        "ru": "Если без свечи не обойтись, поставьте её в устойчивый подсвечник на негорючую поверхность, подальше от всего, что может загореться. Не ходите с ней по дому. Никогда не зажигайте огонь рядом с медицинским кислородом."
-      },
-      "support": [
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting your home"
+        },
         {
           "source": "devices",
           "passage": "General Safety"
-        },
-        {
-          "source": "cuts",
-          "passage": "Lighting your home"
-        },
-        {
-          "source": "candle",
-          "passage": "Messages to share"
         }
       ]
     },
     {
       "text": {
-        "en": "Never leave a candle alone: put it out when you leave the room or go to bed. Do not leave children alone with a flame.",
-        "ru": "Не оставляйте свечу без присмотра: гасите её, когда выходите из комнаты или ложитесь спать. Не оставляйте детей одних рядом с огнём."
+        "en": "If you must use a candle, put it in a stable holder on a heat-resistant surface, far from everything that can burn and where no one can knock it over. Do not use candles in bedrooms, bathrooms or places where people sleep. Do not walk around with a lit candle.",
+        "ru": "Если без свечи не обойтись, поставьте её в устойчивый подсвечник на жаропрочную поверхность, подальше от всего, что может загореться, и там, где её не опрокинут. Не пользуйтесь свечами в спальне, ванной и там, где спят. Не ходите с зажжённой свечой."
       },
       "support": [
         {
+          "source": "candle",
+          "passage": "Messages to share"
+        },
+        {
           "source": "cuts",
           "passage": "Lighting your home"
-        },
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never leave a lit candle without an adult: put out all candles when you leave the room or the home, or go to sleep. Never leave children alone near a flame, or a heater or stove that is on, even for a short time. Keep matches and lighters out of their reach and sight.",
+        "ru": "Не оставляйте зажжённую свечу без присмотра взрослого: гасите все свечи, когда выходите из комнаты или из дома и перед сном. Даже ненадолго не оставляйте детей одних рядом с огнём, включённым обогревателем или плитой. Держите спички и зажигалки там, где дети их не видят и не достанут."
+      },
+      "support": [
         {
           "source": "candle",
           "passage": "Messages to share"
+        },
+        {
+          "source": "cuts",
+          "passage": "Lighting your home"
         },
         {
           "source": "fires",
@@ -158,7 +192,7 @@
     {
       "text": {
         "en": "Keep warm with blankets and several layers of clothes. Close the doors of rooms that you do not use, and close the curtains.",
-        "ru": "Грейтесь одеялами и несколькими слоями одежды. Закройте двери в комнаты, где никого нет, и задёрните шторы."
+        "ru": "Грейтесь одеялами и несколькими слоями одежды. Закройте двери комнат, которыми не пользуетесь, и задёрните шторы."
       },
       "support": [
         {
@@ -169,10 +203,42 @@
     },
     {
       "text": {
-        "en": "Use only a heater or a fuel lamp that is made for indoor use, and air the room. Keep it far from curtains and furniture. Do not dry clothes on a heater and do not move it while it burns. In a high-rise flat, never use a heater with a gas cylinder.",
-        "ru": "Берите только обогреватель или топливную лампу, которые предназначены для помещений, и проветривайте комнату. Ставьте их подальше от штор и мебели. Не сушите на обогревателе одежду и не передвигайте его, пока он горит. В многоэтажном доме никогда не пользуйтесь обогревателем с газовым баллоном."
+        "en": "Before you burn any fuel indoors, make sure that a carbon monoxide alarm with a battery works in each room where fuel burns, and near the places where people sleep. Test it. You cannot see or smell this gas, and a smoke alarm does not detect it.",
+        "ru": "Прежде чем жечь в помещении любое топливо, убедитесь, что в каждой такой комнате и возле мест, где спят, есть работающий датчик угарного газа со звуковым сигналом и батарейкой. Проверьте его. Этот газ нельзя увидеть, у него нет запаха, а датчик дыма его не обнаружит."
       },
       "support": [
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Test carbon monoxide alarms regularly"
+        },
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use only a heater or a fuel lamp made for indoor use, in a well-ventilated room. Stand it firmly, at least {clear-metre} metre ({clear} feet) from curtains, furniture and everything that can burn, flammable liquids too. Never cover a lamp with fabric or dry clothes on a heater. Turn the heater off when you leave the room, go out or go to bed.",
+        "ru": "Используйте только обогреватель или топливную лампу, предназначенные для помещений, и только в хорошо проветриваемой комнате. Ставьте их устойчиво, не ближе {clear-metre} метра ({clear} футов) от штор, мебели и всего, что может гореть, в том числе горючих жидкостей. Не накрывайте лампу тканью и не сушите одежду на обогревателе. Выключайте обогреватель, когда выходите из комнаты или из дома и перед сном."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
         {
           "source": "cuts",
           "passage": "Heating your home"
@@ -182,27 +248,39 @@
           "passage": "Gas and paraffin lamps"
         },
         {
-          "source": "cohome",
-          "passage": "Keep carbon monoxide out"
+          "source": "fires",
+          "passage": "Portable Space Heaters"
+        },
+        {
+          "source": "fires",
+          "passage": "More Fire Prevention Tips"
+        },
+        {
+          "source": "heaters",
+          "passage": "Storage heaters/fan heaters/convection heaters"
         }
       ]
     },
     {
       "text": {
-        "en": "Turn off the heater when you leave the room or go to bed.",
-        "ru": "Выключайте обогреватель, когда выходите из комнаты или ложитесь спать."
+        "en": "Do not move a heater that burns bottled gas or oil while it is lit. Change a gas cylinder only in the open air. In a high-rise flat, never use a portable heater with a gas cylinder. If you smell gas, use the card “Smell of gas”.",
+        "ru": "Не передвигайте обогреватель на газе из баллона или на жидком топливе, пока в нём горит огонь. Меняйте газовый баллон только на открытом воздухе. В квартире высотного дома не пользуйтесь переносным обогревателем с газовым баллоном. Если пахнет газом, действуйте по карточке «Пахнет газом»."
       },
       "support": [
         {
           "source": "cuts",
           "passage": "Heating your home"
+        },
+        {
+          "source": "cuts",
+          "passage": "During a power cut"
         }
       ]
     },
     {
       "text": {
-        "en": "Never heat the home with a gas cooker, an oven, a grill, a camping stove or a generator.",
-        "ru": "Никогда не обогревайте дом газовой плитой, духовкой, мангалом, туристической горелкой или генератором."
+        "en": "Never heat the home with a cooker or an oven. Never use a grill, a camping stove or a generator indoors, in a garage, a shed, a vehicle, a camper or a tent, even with doors open. Outdoors, keep them at least {away} metres ({away-feet} feet) from windows and doors, and a generator also from buildings and garages. Let a generator cool before you add fuel. For a generator, use the card “Use a generator safely”.",
+        "ru": "Не обогревайте дом кухонной плитой или духовкой. Не пользуйтесь грилем, мангалом, туристической горелкой и генератором в доме, гараже, сарае, машине, кемпере и палатке, даже при открытых дверях. На улице ставьте их не ближе {away} метров ({away-feet} футов) от окон и дверей, а генератор — и от зданий и гаражей. Перед заправкой дайте генератору остыть. О генераторе читайте в карточке «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
@@ -210,21 +288,29 @@
           "passage": "Using Appliances During Power Outages"
         },
         {
+          "source": "outage",
+          "passage": "Generator Safety"
+        },
+        {
           "source": "co",
           "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "cohome",
+          "passage": "Generator safety"
+        },
+        {
+          "source": "devices",
+          "passage": "Warning about Potential Carbon Monoxide Problems when Using Generators"
         }
       ]
     },
     {
       "text": {
-        "en": "If fuel burns in the room, use a carbon monoxide alarm. If it sounds, or if anyone gets a headache or feels dizzy or sick, take everyone outside and use the card “Carbon monoxide”.",
-        "ru": "Если в комнате горит топливо, нужен датчик угарного газа. Если он сработал или у кого-то заболела или закружилась голова или его тошнит, выведите всех на улицу и действуйте по карточке «Угарный газ»."
+        "en": "If a carbon monoxide alarm sounds, or anyone gets a headache, feels dizzy, sick, weak, very tired or confused, vomits, finds it hard to breathe, has chest or muscle pain or loses consciousness, take everyone outside at once. Do not look for the source. Call the emergency number from outside, do not go back in, and use the card “Carbon monoxide”.",
+        "ru": "Если сработал датчик угарного газа или у кого-то появился хотя бы один из признаков: головная боль, головокружение, тошнота или рвота, слабость, сильная усталость, спутанность сознания, одышка, боль в груди или мышцах, потеря сознания, сразу выведите всех на улицу. Не ищите источник газа. С улицы позвоните в экстренную службу, не возвращайтесь внутрь и действуйте по карточке «Угарный газ»."
       },
       "support": [
-        {
-          "source": "cuts",
-          "passage": "Heating your home"
-        },
         {
           "source": "co",
           "passage": "Symptoms of carbon monoxide poisoning"
@@ -232,15 +318,27 @@
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot keep warm, go to a heated public place. The cold is most dangerous for babies, small children, older people and people who are ill.",
-        "ru": "Если согреться не получается, идите в отапливаемое общественное место. Холод опаснее всего для младенцев, маленьких детей, пожилых и больных."
+        "en": "If you cannot keep warm or the cold is extreme, find out from local officials which heated public places are open, and go to one. Babies, young children, older people and people with long-term health problems are most likely to become ill from cold.",
+        "ru": "Если согреться не получается или очень холодно, узнайте у местных властей, какие отапливаемые общественные места открыты, и идите в одно из них. Чаще всего от холода заболевают младенцы, маленькие дети, пожилые и люди с хроническими болезнями."
       },
       "support": [
+        {
+          "source": "outage",
+          "passage": "Power Outage Tips"
+        },
         {
           "source": "outage",
           "passage": "How to Protect Yourself During A Power Outage"

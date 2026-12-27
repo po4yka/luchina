@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "allergens.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "anaph": {
       "title": "Anaphylaxis",
@@ -40,18 +40,18 @@
     "ru": "Тяжёлая аллергическая реакция"
   },
   "scope": {
-    "en": "For anaphylaxis: a sudden reaction to a food, a medicine or a sting that makes breathing difficult or causes faintness.",
-    "ru": "Для анафилаксии: внезапной реакции на еду, лекарство или укус насекомого, при которой трудно дышать или человек близок к обмороку."
+    "en": "For anaphylaxis: a sudden, life-threatening allergic reaction, for example to a food, a medicine, an insect sting or latex. Sometimes the cause is not known.",
+    "ru": "Анафилаксия — это внезапная аллергическая реакция, опасная для жизни, например на еду, лекарство, ужаливание насекомого или латекс. Иногда причина неизвестна."
   },
   "terms": {
-    "en": "anaphylaxis allergy allergic sting bee wasp nuts swelling throat tongue adrenaline epinephrine epipen hives rash",
-    "ru": "анафилаксия анафилактический шок аллергия укус пчела оса орехи отёк квинке горло язык адреналин эпинефрин эпипен крапивница сыпь"
+    "en": "anaphylaxis allergy allergic sting bee wasp nuts swelling throat tongue adrenaline epinephrine epipen hives rash wheezing hoarse fainting latex",
+    "ru": "анафилаксия анафилактический шок аллергия укус пчела оса орехи отёк квинке горло язык адреналин эпинефрин эпипен крапивница сыпь хрипы осиплость обморок латекс жало"
   },
   "steps": [
     {
       "text": {
-        "en": "Signs: swelling of the lips, tongue or throat, fast, noisy or difficult breathing, difficulty swallowing, faintness, sudden confusion, or cold, pale, blue or grey skin. A child can become limp or not respond as usual. There can also be a rash, belly pain, vomiting or diarrhoea. If you think that it is this reaction, do not wait: go to the next step.",
-        "ru": "Признаки: отёк губ, языка или горла, частое, шумное или затруднённое дыхание, трудно глотать, слабость и предобморочное состояние, внезапная спутанность сознания, холодная, бледная, синяя или серая кожа. Ребёнок может обмякнуть или реагировать не как обычно. Также бывают сыпь, боль в животе, рвота или понос. Если думаете, что это такая реакция, не ждите: переходите к следующему шагу."
+        "en": "If the person does not respond and does not breathe normally, go to the CPR step below at once. Breathing signs: sudden swelling of the lips, mouth, throat or tongue, a tight throat or a hoarse voice, difficulty swallowing, very fast or difficult breathing, wheezing, coughing, noisy breathing, a choking feeling or gasping.",
+        "ru": "Если человек не реагирует и не дышит нормально, сразу переходите к шагу о СЛР ниже. Признаки со стороны дыхания: внезапный отёк губ, рта, горла или языка, сдавленность в горле или осиплый голос, затруднённое глотание, очень частое или затруднённое дыхание, свистящие хрипы, кашель, шумное дыхание, ощущение удушья или судорожные вдохи."
       },
       "support": [
         {
@@ -70,13 +70,21 @@
     },
     {
       "text": {
-        "en": "If the person has an adrenaline auto-injector, use it at once in the outer thigh. Follow the instructions on the injector.",
-        "ru": "Если у человека есть автоинъектор с адреналином, сразу введите его в наружную часть бедра. Следуйте инструкции на автоинъекторе."
+        "en": "Other signs: feeling faint or dizzy, fainting, tiredness, sudden confusion or drowsiness, cold or clammy skin, or blue, grey or pale skin, lips or tongue (on brown or black skin, look at the palms and soles). A child can become limp or not respond as usual. There can also be a swollen, raised or itchy rash, flushing, belly pain, vomiting or diarrhoea. Do not wait for more signs: one breathing sign, blue, grey or pale skin, sudden strong confusion or drowsiness, fainting or a limp child is enough. If you think that it is this reaction, even if the signs are mild, do not wait: go to the next step. Do not let the person stand or walk.",
+        "ru": "Другие признаки: предобморочное состояние или головокружение, обморок, усталость, внезапная спутанность сознания или сонливость, холодная или липкая кожа. Кожа, губы или язык могут стать синими, серыми или бледными (на смуглой или тёмной коже смотрите на ладони и подошвы). Ребёнок может обмякнуть или реагировать не как обычно. Также бывают сыпь (отёчная, выпуклая или зудящая), покраснение кожи, боль в животе, рвота или понос. Не ждите других признаков: достаточно одного признака со стороны дыхания, синей, серой или бледной кожи, внезапной сильной спутанности сознания или сонливости, обморока или того, что ребёнок обмяк. Если думаете, что это такая реакция, даже с лёгкими признаками, не ждите: переходите к следующему шагу. Не позволяйте человеку вставать или ходить."
       },
       "support": [
         {
           "source": "anaph",
-          "passage": "What to do if you have anaphylaxis"
+          "passage": "Symptoms of anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "anaph",
+          "passage": "Things you can do to help prevent anaphylaxis"
         },
         {
           "source": "rcuk",
@@ -86,56 +94,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number at once, also if you have no injector. Say that you think it is anaphylaxis.",
-        "ru": "Сразу звоните в экстренную службу, даже если автоинъектора нет. Скажите, что подозреваете анафилаксию."
-      },
-      "support": [
-        {
-          "source": "anaph",
-          "passage": "What to do if you have anaphylaxis"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Anaphylaxis"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "The person must lie down and can raise the legs. If breathing is difficult, the person can sit up slowly with the legs stretched out. A pregnant person lies on the left side. Do not let the person stand or walk, even if they feel better.",
-        "ru": "Человек должен лечь, ноги можно приподнять. Если трудно дышать, можно медленно сесть, вытянув ноги. Беременным нужно лечь на левый бок. Не давайте человеку вставать и ходить, даже если стало лучше."
-      },
-      "support": [
-        {
-          "source": "anaph",
-          "passage": "What to do if you have anaphylaxis"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Anaphylaxis"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Remove the cause if you can. For example, take out an insect sting that is still in the skin.",
-        "ru": "Если можно, уберите причину реакции. Например, удалите жало, если оно осталось в коже."
-      },
-      "support": [
-        {
-          "source": "rcuk",
-          "passage": "Anaphylaxis"
-        },
-        {
-          "source": "anaph",
-          "passage": "What to do if you have anaphylaxis"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If there is no improvement {second} minutes after the injection, use a second auto-injector if there is one, ideally in the other leg.",
-        "ru": "Если через {second} минут после укола лучше не стало, используйте второй автоинъектор, если он есть, лучше в другую ногу."
+        "en": "If the person has an adrenaline auto-injector, use it at once. The person can inject, or you can help. Different injectors are used differently: follow the instructions on this one. If you do not know how to use it, call the emergency number first and follow their instructions. Inject into the outer thigh. Note the time and start the timer.",
+        "ru": "Если у человека есть автоинъектор с адреналином, используйте его сразу. Человек может сделать укол сам, или вы можете ему помочь. Разные автоинъекторы используют по-разному: следуйте инструкции на этом устройстве. Если вы не знаете, как им пользоваться, сначала позвоните в экстренную службу и выполняйте её указания. Укол делают в наружную часть бедра. Заметьте время и включите таймер."
       },
       "support": [
         {
@@ -151,14 +111,58 @@
     },
     {
       "text": {
-        "en": "Hospital treatment is necessary even if the person feels better. If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Лечение в больнице нужно, даже если стало лучше. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "Call the emergency number at once, if you have not called yet, and ask for an ambulance, even if there is no injector. Say that you think it is anaphylaxis. Turn on the speaker if possible.",
+        "ru": "Если ещё не звонили, сразу звоните в экстренную службу и вызывайте скорую, даже если автоинъектора нет. Скажите, что подозреваете анафилаксию. По возможности включите громкую связь."
       },
       "support": [
         {
           "source": "anaph",
-          "passage": "Treatment for anaphylaxis"
+          "passage": "What to do if you have anaphylaxis"
         },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The person must lie down and can raise the legs. If breathing is difficult, the person can raise the shoulders or sit up slowly with the legs stretched out. A pregnant person lies on the left side. Do not let the person stand or walk at any time, even if they feel better.",
+        "ru": "Человек должен лежать, ноги можно приподнять. Если трудно дышать, можно приподнять плечи или медленно сесть, вытянув ноги. Беременным нужно лежать на левом боку. Не позволяйте человеку вставать или ходить, даже если стало лучше."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you know the cause and it is possible, remove it. For example, try to remove an insect sting that is still in the skin.",
+        "ru": "Если причина известна и её можно устранить, уберите её. Например, попробуйте удалить жало, если оно осталось в коже."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        },
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At any time, also before the second injection: if the person does not respond and does not breathe normally, call the emergency number, if this is not done yet, start CPR (cardiopulmonary resuscitation) and follow the instructions of the operator. Gasping is not normal breathing. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. If the person does not respond but breathes normally, use the card “Unconscious but breathing”.",
+        "ru": "В любой момент, в том числе до второго укола: если человек не реагирует и не дышит нормально, позвоните в экстренную службу, если ещё не позвонили, начинайте сердечно-лёгочную реанимацию (СЛР) и выполняйте указания оператора. Судорожные вздохи — это не нормальное дыхание. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
@@ -166,6 +170,34 @@
         {
           "source": "rcuk",
           "passage": "Recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the signs do not go away {second} minutes after the first injection, use a second auto-injector if there is one, ideally into the other thigh.",
+        "ru": "Если через {second} минут после первого укола признаки не прошли, используйте второй автоинъектор, если он есть. Второй укол лучше сделать в другое бедро."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "What to do if you have anaphylaxis"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Anaphylaxis"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "The person needs hospital treatment immediately, even if they feel better.",
+        "ru": "Человеку нужно немедленное лечение в больнице, даже если ему стало лучше."
+      },
+      "support": [
+        {
+          "source": "anaph",
+          "passage": "Treatment for anaphylaxis"
         }
       ]
     }

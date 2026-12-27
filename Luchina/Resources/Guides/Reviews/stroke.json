@@ -1,5 +1,5 @@
 {
-  "content": "23741528f2b05941",
+  "content": "a8ed1a0612f46cf7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -8,6 +8,99 @@
       "date": "2026-12-26",
       "content": "23741528f2b05941",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "23741528f2b05941",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The instruction to start CPR requires abnormal breathing alone. It omits the condition that the person must also be unresponsive, so a reader could start CPR on a conscious person.",
+          "resolution": "Corrected. Step 1 says CPR only if the person does not respond and does not breathe normally (RCUK, Cardiac arrest, Opioid criteria)."
+        },
+        {
+          "text": "Step 6, both, high: The card leaves responsiveness and breathing until after the stroke assessment, timing and transport instructions. The source prioritises immediate assessment of responsiveness and life-threatening conditions.",
+          "resolution": "Corrected. The response and breathing check is now step 1 (RCUK, Structured assessment)."
+        },
+        {
+          "text": "Step 4, both, high: The qualification 'if an ambulance can come' creates an unsupported exception to the driving prohibition. The CDC explicitly prohibits both driving yourself and having someone else drive you, and the NHS prohibits driving yourself without this qualification.",
+          "resolution": "Corrected. The exception was removed: wait for the ambulance, do not drive and do not be driven (CDC, Signs and symptoms; NHS)."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explicitly say to call immediately if a stroke is suspected to have already occurred, independently of the 24-hour rule. Readers could interpret 24 hours as a cutoff after which a suspected past stroke no longer requires an emergency call.",
+          "resolution": "Corrected. Step 2 says to call if a stroke is happening or has happened; the time window applies to signs that stopped (NHS, Immediate action required)."
+        },
+        {
+          "text": "Step 5, both, high: The additional signs appear after the immediate call instructions, and the later instruction only says to call if the reader thinks it is a stroke. This can delay emergency help for someone with only these signs and leaves the 24-hour instruction for resolved additional signs unclear.",
+          "resolution": "Corrected. The call is step 2 and says that one sudden sign on the card is enough; all signs follow it (NHS, CDC)."
+        },
+        {
+          "text": "Step 6, both, high: The CPR instruction does not explicitly ensure that emergency services have been called or tell the reader to follow the call handler's CPR instructions. An unresponsive person may be unable to complete the earlier stroke checks that trigger the call.",
+          "resolution": "Corrected. Step 1 says to call, start CPR and follow the operator (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Arm check does not name failure to lift fully; Russian wording is awkward.",
+          "resolution": "Corrected. Step 3 asks to lift both arms fully and keep them up (NHS, Check for signs)."
+        },
+        {
+          "text": "Step 1, 5, both, 5 medium: Speech, walking and balance, face or leg weakness, vision and memory signs are missing.",
+          "resolution": "Corrected. Step 4 lists them (NHS, Other symptoms; CDC, Signs and symptoms)."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Recovery position referral misses reduced response and the trauma warning.",
+          "resolution": "Corrected. Step 1 covers a poor response and says not to move an injured person (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 6, both, medium: CPR is given only as an unexplained abbreviation, with no linked CPR instructions or indication of when to continue or stop. An untrained reader may not know what action to take or how long to continue.",
+          "resolution": "Corrected. Step 1 explains the abbreviation and names the CPR card."
+        },
+        {
+          "text": "Card, both, medium: The scope highlights only weakness, facial droop and speech problems. A reader with isolated vision, balance or other symptoms may conclude that the card does not apply before reaching step 5.",
+          "resolution": "Corrected. The scope names sight, balance and other sudden signs."
+        },
+        {
+          "text": "Step 2, both, medium: The instructions are framed around observing another person and do not explicitly tell readers to call immediately if they suspect a stroke in themselves. Both stroke sources expressly cover self-recognition.",
+          "resolution": "Corrected. Step 2 names yourself or another person (NHS; CDC, Key points)."
+        },
+        {
+          "text": "Step 1, both, low: No scene safety check.",
+          "resolution": "No change, left out on purpose. Stroke is a medical problem; the line would delay the call."
+        },
+        {
+          "text": "Step 2, both, 2 low: No request for an ambulance, operator advice or speakerphone.",
+          "resolution": "Corrected. Step 2 asks for an ambulance and the speakerphone; the last step says to do what the operator says (CDC, NHS, RCUK Key points)."
+        },
+        {
+          "text": "Step 2, both, low: The card preserves the instruction to call after symptoms stop but omits the explanation that even symptoms lasting only a few minutes may indicate a serious condition requiring medical help. This explanation could help readers understand why the call remains urgent.",
+          "resolution": "Corrected. Step 2 says that signs that pass can still mean a serious condition (CDC, TIA)."
+        },
+        {
+          "text": "Step 3, both, low: The treatment statement is more categorical than the source. The CDC says that the onset time helps clinicians determine the best treatment, while the card says that the choice depends on it.",
+          "resolution": "Corrected. The time step says that the time helps choose the best treatment (CDC)."
+        },
+        {
+          "text": "Step 3, both, low: No three-hour treatment window.",
+          "resolution": "No change, left out on purpose. It changes no action, and a reader could think that a later call is useless (CDC)."
+        },
+        {
+          "text": "Step 5, both, low: Headache is not limited to no known cause.",
+          "resolution": "No change, left out on purpose. NHS names a severe headache without this limit; the wider wording is safer."
+        },
+        {
+          "text": "Step 5, both, low: No oxygen restriction.",
+          "resolution": "No change, left out on purpose. The card does not tell the reader to give oxygen (RCUK, Stroke)."
+        },
+        {
+          "text": "Step card, 1, 5, ru, 3 low: Russian wording of the scope, arm check and vision signs.",
+          "resolution": "Corrected. All three are rewritten."
+        },
+        {
+          "text": "Card, both, low: Interface labels could look like a medical review.",
+          "resolution": "No change, left out on purpose. This is interface text, not part of the card file."
+        }
+      ]
     }
   ],
   "decision": null

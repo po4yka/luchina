@@ -1,5 +1,160 @@
 {
-  "content": "9e275051f5f5c4dd",
-  "checks": [],
+  "content": "e17dd5bf22c47bf9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "9e275051f5f5c4dd",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: The line between a fire at home and elsewhere in the building was unclear and the Russian said evacuation plan.",
+          "resolution": "Corrected. The scope now applies the building plan only when the fire has not reached your home. Source: Home Office, How to escape from a high level building."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the warning against fighting the fire yourself. The Home Office says to leave this to professionals, while Fire Kills allows an exception only for a very small fire with a clear escape route. Home Office, What to do if there is a fire, says not to tackle fires. Fire Kills, If you discover a fire, permits it only for a very small fire with a clear way out. Step 2 keeps Fire Kills and sends a burning battery to its own card.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, low: The card does not warn that some children may sleep through a smoke alarm. A reader getting everyone out could assume that the alarm has already awakened them.",
+          "resolution": "Corrected. Step 1 now says to wake people. Source: Home Office, Choosing your smoke alarms."
+        },
+        {
+          "text": "Step 2, 3, both, 1 high, 1 medium, 2 low: The smoke and door advice lost \"below the smoke\", the handle and when to shut the door.",
+          "resolution": "Corrected. Steps 3 and 4 now have these points. Sources: Fire Kills, If you are escaping through smoke; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 4, both, medium: The card specifies pressing an alarm button, whereas the source says to pull the fire alarm. A reader could overlook an alarm operated by a pull handle.",
+          "resolution": "Corrected. Step 5 now says set off the fire alarm and not only press a button. Source: USFA, High-rise residents."
+        },
+        {
+          "text": "Step 4, both, low: The card mentions warning neighbours but omits the source’s stated purpose of notifying the fire department through the building alarm.",
+          "resolution": "No change, left out on purpose. The alarm also calls the fire service in some buildings, but the card tells the reader to call anyway."
+        },
+        {
+          "text": "Step 4, both, medium: The absolute ban on using a lift agrees with Fire Kills but omits the USFA exception when the fire department directs residents to use it. USFA, High-rise residents, permits a lift when the fire department directs it. Fire Kills says never use a lift. The card keeps Fire Kills.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, medium: The high-rise escape instructions omit the warning to avoid balconies during a fire.",
+          "resolution": "Corrected. Step 5 now says not to go onto a balcony. Source: Home Office, How to escape from a high level building."
+        },
+        {
+          "text": "Step 5, both, 3 high: A trapped reader got no action before the reference to another card.",
+          "resolution": "Corrected. Step 6 now has the room, the door, the gap, the call, the signal and do not jump. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, high: The instruction to open another card replaces the immediate actions for burning clothes. The passages say not to run, to stop immediately, drop, cover the face and roll until the flames are out, or smother the flames if rolling is impossible.",
+          "resolution": "Corrected. Step 7 now gives the actions for burning clothes before the reference. Source: Home Office, What to do if your clothes catch fire."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the subsequent burn care specified by Ready.gov: use cool water immediately for three to five minutes, cover with a clean dry cloth and obtain immediate medical help. The contents of the linked card are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The card \"Clothes on fire\", to which step 7 refers, cools the burn and sends the reader to the burns card."
+        },
+        {
+          "text": "Step 6, ru, medium: «Как только вышли» does not specify that the reader must be outside the building. In a block of flats, it could be understood as leaving the apartment, whereas the English text says outside and the Home Office says clear of the building.",
+          "resolution": "Corrected. The Russian step 8 now says out of the building."
+        },
+        {
+          "text": "Step 6, both, low: The card extends the instruction about trapped pets to all animals and directs readers to report their location to the emergency operator. Ready.gov specifically says to tell firefighters immediately about trapped pets and reserves the explicit location instruction for people.",
+          "resolution": "No change, the card already covers this. Reporting animals to the emergency operator does no harm and the source asks to tell firefighters, which the card does not prevent. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: The meeting place, the check that all are there and the Russian \"stay out\" were missing.",
+          "resolution": "Corrected. Step 9 now has them. Sources: Fire Kills, After you have escaped; USFA, High-rise residents."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium, 1 low: CPR did not require both no response and abnormal breathing, did not mention the operator and did not explain the abbreviation.",
+          "resolution": "Corrected. Step 10 now has all three. Source: RCUK, Cardiac arrest."
+        },
+        {
+          "text": "Step 8, both, 2 medium: When to stop CPR and the exceptions for the side position are not on this card.",
+          "resolution": "No change, the card already covers this. The CPR cards and \"Unconscious but breathing\" have them, checked in those cards."
+        },
+        {
+          "text": "Step 8, both, low: The recovery-position referral is limited to people who do not respond. The source also covers people with decreased responsiveness who do not meet CPR criteria.",
+          "resolution": "No change, left out on purpose. A person with a lower level of response can still answer; the referenced card is for a person who does not respond. Source: RCUK, Recovery position."
+        },
+        {
+          "text": "Step 8, en, low: The English instruction to obtain medical help for everyone who breathed smoke broadens the source’s condition of being affected by smoke. The passage does not explicitly equate every exposure with being affected.",
+          "resolution": "Corrected. Step 10 now says affected by smoke, as the source does. Source: Fire Kills, After you have escaped."
+        },
+        {
+          "text": "Step 8, ru, 1 medium, 1 low: The Russian text could miss a small exposure and did not tell the reader to get help.",
+          "resolution": "Corrected. Step 10 now says to get medical help for all on whom the smoke had an effect."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b9255fc927754e5a",
+      "findings": [
+        {
+          "text": "Card, ru, low: The Russian scope switches from «дома» to «квартиры», narrowing the English reference to a home to an apartment. The pronoun «это» also leaves unclear whether the condition refers to fire, smoke or both.",
+          "resolution": "Corrected. The Russian scope now says that the fire and the smoke have not reached your dwelling. Source: the English scope."
+        },
+        {
+          "text": "Step 1, ru, low: «Не просыпаются от датчика дыма» refers to the detector itself rather than its sound. «Не просыпаются от сигнала датчика дыма» would be clearer.",
+          "resolution": "Corrected. The Russian step 1 now says the signal of the smoke alarm. Source: Home Office, Choosing your smoke alarms."
+        },
+        {
+          "text": "Step 2, ru, high: «Тушите огонь, только если…» is a positive command to extinguish the fire when the conditions are met. The English wording and Fire Kills make this an exception to a prohibition, without instructing readers to fight the fire.",
+          "resolution": "Corrected. The Russian step 2 now says not to fight the fire, with the exception after it. Source: Fire Kills, If you discover a fire."
+        },
+        {
+          "text": "Step 2, both, high: The small-fire exception does not exclude burning pans. The Home Office specifically says never to throw water on a pan fire, not to tackle it yourself and to turn off the heat only if safe.",
+          "resolution": "Corrected. Step 2 sends a burning pan to the card \"Kitchen fire\", which forbids water. Source: Home Office, What to do if a pan catches fire."
+        },
+        {
+          "text": "Step 4, both, 2 low: \"Other doors\" could mean open all doors, and the Russian lost \"at once\".",
+          "resolution": "Corrected. Step 4 says: if you open a door, open it slowly; shut it at once. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, en, low: «If there is a fire alarm … set it off» does not identify a manual alarm that can be pulled or activated. The Russian wording is more specific, and the source expressly says to pull the alarm.",
+          "resolution": "Corrected. Step 5 says manual fire alarm in both languages. Source: USFA, High-rise residents."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 1 low: The trapped step required a window, blocked only the gap below the door and said blanket only in Russian.",
+          "resolution": "Corrected. Step 6: a window if possible, gaps around the door and air vents, bedding, towels, cloth or tape. Sources: Home Office, escape blocked; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 6, ru, low: «Назовите, где вы» is awkward Russian and does not clearly ask for the caller's location. «Скажите, где вы находитесь» is more direct.",
+          "resolution": "Corrected. The Russian step 6 now says where you are. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 7, both, low: The card does not explain that the person should roll over and over or back and forth. The Russian «катайтесь» is particularly vague about the required movement.",
+          "resolution": "Corrected. The Russian step 7 names the rolling movement. The card \"Clothes on fire\" gives both ways of rolling. Source: Ready.gov."
+        },
+        {
+          "text": "Step 10, en, low: «Follow the operator» is less precise than «follow the operator’s instructions» and could be confusing in isolation. The Russian text explicitly refers to the dispatcher's instructions.",
+          "resolution": "Corrected. Step 10 says do what the operator says. Source: Resuscitation Council UK, Cardiac arrest."
+        },
+        {
+          "text": "Step 10, ru, low: «Для всех, на кого подействовал дым, обратитесь за медицинской помощью» is awkward and can obscure who needs care. «Обратитесь за медицинской помощью для каждого, кто пострадал от дыма» makes the intended meaning clearer.",
+          "resolution": "Corrected. The Russian step 10 now names each person who suffered from the smoke. Source: Fire Kills, After you have escaped."
+        },
+        {
+          "text": "Step 2, both, high: The exception allowing people to tackle a very small fire with a clear escape route follows Fire Kills, but the Home Office instructs people to leave firefighting to professionals. The card gives untrained readers the more permissive advice without explaining this conflict. Same decision as before and of the owner (choice 4): Fire Kills permits it for a very small fire with a clear way out, Home Office does not. The card keeps Fire Kills.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The absolute prohibition on using a lift follows Fire Kills but omits the US Fire Administration's exception when the fire department directs residents to use one. Readers could interpret the card as requiring them to disregard that direction. Same decision as before: USFA permits a lift when the fire department directs it, Fire Kills says never. The card keeps Fire Kills.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, 6, 7, 8, 10, both, 5 high, 6 medium, 3 low: The call, the unknown location, the trapped case, burning clothes, burns and first aid details are in other steps or in the linked cards.",
+          "resolution": "No change, the card already covers this. Steps 8 and 9 and the cards \"Trapped by a fire\", \"Clothes on fire\", \"Unconscious but breathing\" and the CPR cards, read now or in the first check."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 8 medium, 9 low: Preparation advice, explanations, small differences of wording or interface text.",
+          "resolution": "No change, left out on purpose. None changes what a person must do or removes a limit of the five types. The balcony rule (17) is stricter than its high-rise source and stays."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

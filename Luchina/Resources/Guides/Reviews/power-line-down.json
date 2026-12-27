@@ -1,5 +1,136 @@
 {
-  "content": "a345e0e6474efb0d",
-  "checks": [],
+  "content": "2058c81ff77952a1",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "a345e0e6474efb0d",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 1 medium: The scope sent the reader to the shock card too early and missed accidents with a pole.",
+          "resolution": "Corrected. The scope now says not to approach and when to use that card, and names the pole. Source: BC Hydro, first section and power pole section."
+        },
+        {
+          "text": "Card, both, low: The card applies all its instructions to low-hanging wires. The CDC advises avoiding overhead lines, but the passages do not explicitly establish the same clearance and movement instructions for every low-hanging wire.",
+          "resolution": "No change, the source does not support this. A line that hangs low is a damaged line, for which BC Hydro gives the same distance."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: The card did not say to always treat the line as live, and named noise in general.",
+          "resolution": "Corrected. Step 1 now says both, with smoke and buzzing. Source: BC Hydro, first section."
+        },
+        {
+          "text": "Step 2, both, low: The card uses 10 metres for someone already near a fallen line on foot. Seattle City Light gives a minimum of 20 feet for this situation, while BC Hydro supports the more conservative 10-metre clearance. Seattle City Light says at least 20 feet away, BC Hydro says 10 metres. The card keeps the longer BC Hydro distance.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: The Russian condition and the shuffle technique were unclear.",
+          "resolution": "Corrected. Step 2 now covers anyone on foot, with sliding and heel to toe. Sources: BC Hydro, shuffling; Seattle City Light."
+        },
+        {
+          "text": "Step 3, both, 2 high: Other objects and other vehicles were not covered.",
+          "resolution": "Corrected. Step 3 now has both. Sources: Seattle City Light, Remember; BC Hydro, first section."
+        },
+        {
+          "text": "Step 3, both, medium: The card prohibits both walking and driving into any water containing the line. The CDC passage specifically addresses driving through standing water containing downed lines and does not explicitly give this broader instruction.",
+          "resolution": "No change, left out on purpose. The source names driving; the card keeps the wider ban on walking too, which is inside the 10 metres anyway."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: The Russian text said under the wire, a burning car had no exception and water was not named.",
+          "resolution": "Corrected. Step 4 is rewritten. Source: BC Hydro, witness section."
+        },
+        {
+          "text": "Step 5, both, 2 medium: A suspected shock and the distance from the casualty were missing.",
+          "resolution": "Corrected. Step 5 now has both. Sources: BC Hydro, first section; CDC, First aid."
+        },
+        {
+          "text": "Step 6, both, medium: The numbered sequence tells everyone to call in step 4 before telling drivers to drive clear, stop and call in step 6. There is no clear indication that drivers should go directly to the vehicle instructions.",
+          "resolution": "Corrected. Step 1 now sends a person in the vehicle to the car steps."
+        },
+        {
+          "text": "Step 6, both, low: The card changes the driving distance from about 10 metres of travel before stopping to a minimum clearance of 10 metres from the line. BC Hydro gives a minimum clearance elsewhere, but the driving instruction itself uses an approximate travel distance.",
+          "resolution": "Corrected. Step 6 gives the distance from the line, which is not less safe than the travel distance of BC Hydro."
+        },
+        {
+          "text": "Step 6, 7, both, 1 high, 3 medium, 1 low: The car steps missed who to call, the stalled engine, the line and bystanders, and the reasons for not driving.",
+          "resolution": "Corrected. Steps 6 and 7 now have them, with the fire exception. Sources: BC Hydro, power pole; CDC, Outside the home."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 1 low: The exit step missed body and clothing, examples, the door position and safe landing.",
+          "resolution": "Corrected. Steps 8 and 9 now have them. Source: BC Hydro, power pole."
+        },
+        {
+          "text": "Step 9, both, 2 high, 1 medium, 1 low: The final step missed the reference point of the distance, the technique and the call.",
+          "resolution": "Corrected. Step 10 now has them. Source: BC Hydro, power pole."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1aad5d31da740ef1",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope extends the full procedure to low-hanging lines. The CDC advises avoiding overhead lines, but the passages do not explicitly apply the full downed-line procedure to an intact low-hanging line.",
+          "resolution": "No change, the source does not support this. As in the first check: a line that hangs low is a damaged line, and BC Hydro gives the same distance for it."
+        },
+        {
+          "text": "Step 1, 4, 6, both, 1 high, 2 medium: A car that hit a power pole, with no line seen on it, was not covered by the stay-inside and drive-away advice.",
+          "resolution": "Corrected. Steps 1, 4, 6 now name the pole; step 6 gives the distance from the line and the pole. Source: BC Hydro, power pole and witness sections."
+        },
+        {
+          "text": "Step 2, ru, medium: The Russian version omits the English condition 'on foot'. Someone inside a vehicle within 10 metres could interpret the instruction as a reason to get out and shuffle away.",
+          "resolution": "Corrected. The Russian step 2 now says that it is for a person on foot. Source: BC Hydro; Seattle City Light."
+        },
+        {
+          "text": "Step 2, 10, both, 2 medium, 2 low: Wording of the shuffle technique and of the distance.",
+          "resolution": "No change, left out on purpose. Steps 2 and 10 require the feet to touch and not to lift, and the distance from the line. No unsafe reading."
+        },
+        {
+          "text": "Step 3, both, high: The card prohibits touching objects in contact with the line but omits the explicit warning against approaching those objects. A reader could stay 10 metres from the wire while approaching an object that touches it.",
+          "resolution": "Corrected. Step 3 now says not to go near the line or anything that touches it. Source: Seattle City Light, Remember."
+        },
+        {
+          "text": "Step 3, both, low: The prohibition on walking into water containing a fallen line is inferred. The CDC explicitly prohibits driving through such water and separately prohibits entering standing water to reach a main power switch.",
+          "resolution": "No change, left out on purpose. As in the first check: the wider ban on walking into the water is kept."
+        },
+        {
+          "text": "Step 4, both, medium: The card tells witnesses that occupants must get out if the car is on fire. BC Hydro gives witnesses no explicit instruction to order an exit and tells occupants to exit only when absolutely necessary, with fire as an example.",
+          "resolution": "No change, left out on purpose. BC Hydro gives fire as the reason to get out; the witness advice agrees with the driver section."
+        },
+        {
+          "text": "Step 4, 6, 7, 8, both, 3 medium, 3 low: Reasons, the bus comparison, the place of the engine sentence, the scope of the warnings, the word for rescuers, body or clothes.",
+          "resolution": "No change, left out on purpose. The action and the limit are already in the card; no unsafe reading."
+        },
+        {
+          "text": "Step 5, both, medium: The shock-specific step omits the instruction to call emergency services or have someone else call. Although step 4 contains a general call instruction, a reader going directly to the shock advice could wait for the electricity company without summoning medical help.",
+          "resolution": "Corrected. Step 5 now says to call the emergency number. Source: BC Hydro, first section; CDC, First aid."
+        },
+        {
+          "text": "Step 6, both, medium: The card changes the driving instruction from travelling about 10 metres before stopping to reaching at least 10 metres from the line. These are different stopping criteria, especially when the line extends along the road or remains on the vehicle.",
+          "resolution": "No change, left out on purpose. As in the first check: the distance from the line is not less safe than the travel distance."
+        },
+        {
+          "text": "Step 7, both, medium: For an immobilized vehicle, the card puts waiting for help and the fire instructions before calling for help. BC Hydro directs occupants to call first and stay where they are until help arrives.",
+          "resolution": "Corrected. Step 7 now puts the call before waiting for help. Source: BC Hydro, power pole, second point."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to exit if the car catches fire is unconditional here, while step 8 says to exit only if absolutely necessary. The source treats fire as an example of a secondary emergency that may require an exit.",
+          "resolution": "No change, left out on purpose. Step 8 gives fire as the example of the only reason to get out; steps 7 and 8 agree."
+        },
+        {
+          "text": "Step 8, 9, ru, 2 low: Russian: loose things instead of loose clothes, and try not to stumble instead of do not stumble.",
+          "resolution": "Corrected. Steps 8 and 9 now agree with the English and BC Hydro."
+        },
+        {
+          "text": "Step 10, both, medium: The card requires reaching 10 metres from both the vehicle and the line before calling. BC Hydro specifies 10 metres from the vehicle before calling and gives a separate general clearance requirement for the line. Combining them can delay the call if the line extends along the escape route.",
+          "resolution": "No change, left out on purpose. BC Hydro asks for the distance from the vehicle and from the line; the card keeps both."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

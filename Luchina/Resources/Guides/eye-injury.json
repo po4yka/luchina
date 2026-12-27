@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "eye.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "eye": {
       "title": "Eye injuries",
@@ -50,33 +50,20 @@
     "ru": "Если в глаз попали химическое вещество, пыль или предмет либо был удар в глаз."
   },
   "terms": {
-    "en": "eye chemical bleach cleaner splash dust metal glass blow vision",
-    "ru": "глаз глаза химия хлорка отбеливатель брызги пыль стружка стекло удар зрение соринка"
+    "en": "eye chemical bleach cleaner splash dust metal glass blow vision contact lens make-up",
+    "ru": "глаз глаза химия хлорка отбеливатель брызги пыль стружка стекло удар зрение соринка линзы макияж осколок"
   },
   "steps": [
     {
       "text": {
-        "en": "If a chemical is in the eye, start to rinse at once. Hold the eye open. Let a lot of clean water, not hot, run gently over the eye for at least {rinse} minutes. Use a tap, a shower or bottled water.",
-        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать. Держите глаз открытым. Пусть по глазу мягко течёт много чистой, не горячей воды не меньше {rinse} минут. Подойдёт вода из крана, душа или бутылки."
+        "en": "If a chemical is in the eye, start to rinse at once and call the emergency number for any chemical, such as bleach, oven cleaner, acid or detergent (for shampoo, see the step about dust and shampoo). Do not get the chemical on yourself: wear gloves if they are at hand. If you are alone, turn on the speaker and call while you rinse. Hold the eye open. Use a lot of clean, cool or lukewarm water from a tap, shower or bottle, without a strong flow, for at least {rinse} minutes. Continue until medical help takes over.",
+        "ru": "Если в глаз попало химическое вещество, сразу начинайте промывать и звоните в экстренную службу при любом химическом веществе, например отбеливателе, средстве для духовки, кислоте или моющем средстве (о шампуне — в шаге о пыли и шампуне). Следите, чтобы вещество не попало на вас: если перчатки под рукой, наденьте их. Если вы одни, включите громкую связь и звоните во время промывания. Держите глаз открытым. Промывайте большим количеством чистой прохладной или чуть тёплой воды из крана, душа или бутылки, без сильной струи, не меньше {rinse} минут. Продолжайте, пока вас не сменят медики."
       },
       "support": [
         {
           "source": "eye",
           "passage": "How to wash your eye"
         },
-        {
-          "source": "eye",
-          "passage": "Go to A&E or call 999 if"
-        }
-      ],
-      "timer": "rinse"
-    },
-    {
-      "text": {
-        "en": "Then call the emergency number for any chemical that can burn, such as bleach, oven cleaner, acid or detergent. If somebody is with you, that person calls while you rinse. Continue to rinse until medical help takes over. Keep the container for the medical team.",
-        "ru": "Затем звоните в экстренную службу, если вещество может вызвать ожог: например, отбеливатель, средство для духовки, кислота или моющее средство. Если рядом кто-то есть, пусть звонит он, а вы промывайте. Продолжайте промывать, пока не поможет медик. Сохраните упаковку для медиков."
-      },
-      "support": [
         {
           "source": "eye",
           "passage": "Go to A&E or call 999 if"
@@ -87,14 +74,55 @@
         },
         {
           "source": "acid",
-          "passage": "How acid or chemical burns happen"
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ],
+      "timer": "rinse"
+    },
+    {
+      "text": {
+        "en": "Carefully take off clothing with the chemical on it, if possible. Follow the advice on the product packaging and take the container to the hospital. Put nothing on the burn, such as creams or other chemicals. A chemical burn must be checked in hospital, even if it feels better.",
+        "ru": "Если возможно, осторожно снимите одежду, на которую попало вещество. Выполняйте указания на упаковке средства и возьмите ёмкость с веществом в больницу. Ничего не наносите на ожог, в том числе кремы и другие химические средства. Химический ожог должны осмотреть в больнице, даже если стало легче."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        },
+        {
+          "source": "acid",
+          "passage": "Treatment for acid and chemical burns"
+        },
+        {
+          "source": "eye",
+          "passage": "How to treat an eye injury at home"
+        },
+        {
+          "source": "eye",
+          "passage": "Go to A&E or call 999 if"
         }
       ]
     },
     {
       "text": {
-        "en": "If a sharp object is in the eye, do not remove it. Do not touch or rub the eye. Call the emergency number or go to hospital at once.",
-        "ru": "Если в глаз вонзился острый предмет, не вынимайте его. Не трогайте и не трите глаз. Сразу звоните в экстренную службу или отправляйтесь в больницу."
+        "en": "Do not drive yourself to hospital: somebody else drives, or call an ambulance. Take your medicines with you.",
+        "ru": "Не садитесь за руль сами, чтобы ехать в больницу: пусть отвезёт кто-то другой, или вызовите скорую. Возьмите с собой свои лекарства."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Go to A&E or call 999 if: Information"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If something has pierced the eye, do not try to remove it. Do not touch or rub the eye. Call the emergency number or go to a hospital emergency department at once.",
+        "ru": "Если что-то проткнуло глаз, не пытайтесь это вынуть. Не трогайте и не трите глаз. Сразу звоните в экстренную службу или отправляйтесь в приёмное отделение больницы."
       },
       "support": [
         {
@@ -109,8 +137,8 @@
     },
     {
       "text": {
-        "en": "Also get emergency help if something hit the eye at high speed, the sight changes, the pain is severe, light hurts, there is a headache or nausea, the eye does not move or stay open, or blood or pus comes from it.",
-        "ru": "Экстренная помощь нужна и тогда, когда что-то попало в глаз на большой скорости, изменилось зрение, боль сильная, больно смотреть на свет, болит голова или тошнит, глаз не двигается или не открывается либо из него идёт кровь или гной."
+        "en": "Also call the emergency number or go to a hospital emergency department at once for any one of these: something hit the eye at high speed, for example from a power tool or a lawn mower, there is any change in vision, there is severe pain in the eye, a headache or sensitivity to light, the person feels sick or vomits, cannot move the eye or cannot keep it open, or blood or pus comes from the eye.",
+        "ru": "Также сразу звоните в экстренную службу или отправляйтесь в приёмное отделение при любом из этих признаков: по глазу что-то ударило на большой скорости (например, при работе электроинструментом или газонокосилкой), изменилось зрение, в глазу сильная боль, болит голова или есть чувствительность к свету, тошнит или рвёт, человек не может двигать глазом или держать его открытым либо из него идёт кровь или гной."
       },
       "support": [
         {
@@ -121,8 +149,8 @@
     },
     {
       "text": {
-        "en": "If only dust or shampoo is in the eye, rinse it with clean water and do not rub. If it is not better after {better} hours, get medical help.",
-        "ru": "Если в глаз попала только пыль или шампунь, промойте его чистой водой и не трите. Если через {better} часа не стало лучше, обратитесь за медицинской помощью."
+        "en": "If there is only dust or shampoo, or something else that has not pierced the eye, hold the eye open and wash it with a lot of clean water, not hot, without a strong flow, for at least {rinse} minutes. Do not rub the eye. Follow the advice on the packaging.",
+        "ru": "Если в глазу только пыль, шампунь или что-то другое, что не проткнуло глаз, держите глаз открытым и промывайте большим количеством чистой негорячей воды без сильной струи не меньше {rinse} минут. Не трите глаз. Выполняйте указания на упаковке."
       },
       "support": [
         {
@@ -131,7 +159,7 @@
         },
         {
           "source": "eye",
-          "passage": "Ask for an urgent GP appointment or get help from NHS 111 if"
+          "passage": "How to wash your eye"
         },
         {
           "source": "eye",
@@ -141,14 +169,22 @@
     },
     {
       "text": {
-        "en": "Do not drive to hospital yourself. Do not wear contact lenses until the eye is better.",
-        "ru": "Не садитесь за руль, чтобы ехать в больницу. Не носите контактные линзы, пока глаз не заживёт."
+        "en": "Get medical advice urgently if an eye injury of any kind is not better after {better} hours, or worries you, especially in a child.",
+        "ru": "Срочно получите медицинскую консультацию, если после любой травмы глаза не стало лучше через {better} часа или травма вас беспокоит, особенно если пострадал ребёнок."
       },
       "support": [
         {
           "source": "eye",
-          "passage": "Go to A&E or call 999 if: Information"
-        },
+          "passage": "Ask for an urgent GP appointment or get help from NHS 111 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Until the eye is better, do not touch or rub it, do not wear contact lenses and do not wear make-up around it.",
+        "ru": "Пока глазу не станет лучше, не трогайте и не трите его, не носите контактные линзы и не красьте область вокруг глаза."
+      },
+      "support": [
         {
           "source": "eye",
           "passage": "How to treat an eye injury at home: Don't"

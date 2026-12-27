@@ -1,5 +1,5 @@
 {
-  "content": "94c85126b35a4c51",
+  "content": "c40d4cfcbca29cfc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -21,6 +21,212 @@
       "date": "2026-12-26",
       "content": "94c85126b35a4c51",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "94c85126b35a4c51",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 3 medium, 2 low: Major accident, unconsciousness, spine and movement",
+          "resolution": "Corrected. New first step: ambulance, no moving unless in danger, CPR cards (Healthdirect, warning and When to call)."
+        },
+        {
+          "text": "Step 1, both, high: Severe pain alone is missing as a reason to seek emergency care immediately. Step 2 covers only severe hip or groin pain after a fall. Healthdirect: severe pain means emergency department or ambulance at once. NHS arm and leg: very painful is urgent advice (111). Kept Healthdirect, the stricter rule.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, 2 high, 2 medium: Emergency signs in the limb",
+          "resolution": "Corrected. Step 2: leg wound or bad cut, twisted or odd shape, numbness in the injured part, emergency department (NHS arm, leg)."
+        },
+        {
+          "text": "Step 2, both, 4 high, 3 medium, 2 low: Hip and general emergency signs",
+          "resolution": "Corrected. Step 3: hip pain after fall or injury, either inability, pulse, blotchy skin, lips and tongue, palms and soles, breathing; groin removed as separate trigger (NHS hip, leg)."
+        },
+        {
+          "text": "Step card, 7, both, 1 high, 2 medium, 3 low: Signs, scope wording, children and urgency of assessment",
+          "resolution": "Corrected. Scope lists signs, child behaviour, \"can be hard to tell\" and help at once (Healthdirect, Key facts and symptoms; NHS)."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 1 low: Hip urgency, driving and medicines came late",
+          "resolution": "Corrected. New step 4 (NHS hip and arm, Information)."
+        },
+        {
+          "text": "Card, ru, medium: «Шейки бедра» narrows the scope to the femoral neck. The English card and NHS passage cover hip fractures generally.",
+          "resolution": "Corrected. Russian no longer says femoral neck."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: Keep still, cover wounds, check other fractures, wording",
+          "resolution": "Corrected. Step 5 (Healthdirect, While waiting)."
+        },
+        {
+          "text": "Step 3, both, medium: The pressure instruction applies to every wound, including a wound with protruding bone, without distinguishing where to press in that situation. The supplied passages also leave this specific situation unresolved, so an untrained reader may be uncertain how to combine the two instructions.",
+          "resolution": "Corrected. Step 5 now says to press around the wound and never on the bone. Source: St John Ambulance, Broken bones and fractures, What to do (new source)."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits Healthdirect's ambulance-waiting instructions to splint the fractured limb and secure it with a bandage so the joints above and below the fracture cannot move. The sling and leg padding are supported by the NHS passages but do not convey that full procedure. Healthdirect: splint and bandage joints above and below. NHS leg and arm: padding around the leg, sling for the arm, no splint. Kept NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to check bandage tightness every 15 minutes and look for a cold or discoloured hand or foot. This matters if a bandage has been applied.",
+          "resolution": "No change, left out on purpose. The card has no bandage or splint step, so the tightness check does not apply."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Cold interval and wording",
+          "resolution": "Corrected. Step 7: up to 20 minutes every 2 to 3 hours, cold pack or peas (NHS arm)."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Leg restrictions",
+          "resolution": "Corrected. Separate sentences, no weight (NHS leg)."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Urgent advice criteria",
+          "resolution": "No change, the card already covers this. The card asks for medical help at once for every suspected break (Healthdirect, Key facts), which is stricter than urgent advice."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits urgent hip assessment criteria for sudden severe pain without injury, a hot swollen hip, colour change around the hip, or hip pain with illness and fever or chills.",
+          "resolution": "No change, left out on purpose. Hip problems without an injury are outside this card (NHS hip, Urgent advice)."
+        },
+        {
+          "text": "Step 4, both, 5 low: Jewellery and arm use",
+          "resolution": "Corrected. Step 6 (NHS arm)."
+        },
+        {
+          "text": "Step 5, both, low: Cold application is limited to arm and wrist injuries. Healthdirect recommends ice on the injured area generally, although the NHS broken-leg waiting instructions do not include it.",
+          "resolution": "No change, left out on purpose. NHS gives cold only for arm and wrist; for the leg it does not, and the card keeps NHS."
+        },
+        {
+          "text": "Step 6, both, low: The sources disagree about elevation. The card follows the specific NHS instruction not to raise an injured leg, while Healthdirect recommends elevation generally, and the card omits that general advice for other injured areas. NHS leg: avoid raising the leg. Healthdirect: elevate the injured area. Kept NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, low: The card omits pain-relief advice while waiting. The NHS arm and wrist passage makes this conditional on professional advice, while the NHS leg and Healthdirect passages give more general advice.",
+          "resolution": "No change, left out on purpose. Pain medicine advice differs between sources and is not needed to prevent harm."
+        },
+        {
+          "text": "Step 7, both, low: The instruction not to eat or drink is applied to all injuries in scope. The supplied NHS passages explicitly give this instruction for arm, wrist and leg fractures, while the hip passage does not state it.",
+          "resolution": "No change, left out on purpose. Not eating before possible surgery is safe for a hip too (NHS arm, leg)."
+        },
+        {
+          "text": "Step 7, both, low: The instructions switch between addressing a helper and addressing the injured person without identifying who must refrain from eating or drinking. The explicit identification of the injured person in the following driving instruction makes this inconsistency more noticeable.",
+          "resolution": "Corrected. Last step names the injured person."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "93fcfb1151b1336e",
+      "findings": [
+        {
+          "text": "Card, both, medium: The symptom list omits pain in the groin or upper leg and inability to stand, which can help readers recognise a broken hip even when they do not identify the pain as hip pain.",
+          "resolution": "Corrected. Step 4 now says pain in the groin or upper leg can also be a sign of a broken hip (NHS hip, Symptoms)."
+        },
+        {
+          "text": "Card, both, 3 low: Grating noise, stress fracture and babies are missing",
+          "resolution": "No change, left out on purpose. Extra signs, stress fractures and babies do not change the action: the card asks for help for every suspected break."
+        },
+        {
+          "text": "Card, ru, 2 low: Unclear Russian in the scope, three different words for the hip",
+          "resolution": "Corrected. Object added in both languages; one term for the hip in Russian."
+        },
+        {
+          "text": "Step 1, both, medium: The prohibition on moving the person unless they are in danger is unconditional. The source applies this prohibition to suspected spinal injury, and the broader wording conflicts with later instructions to travel to hospital.",
+          "resolution": "Corrected. Step 1: the ban on moving now has the condition of a possible head, neck or back injury (Healthdirect, When to call)."
+        },
+        {
+          "text": "Step 1, ru, low: «Крупная авария или сильная травма» adds severe injury as an independent ambulance criterion and may suggest a narrower meaning of accident than the English wording. The source specifies a fracture caused by a major accident.",
+          "resolution": "Corrected. Russian no longer adds severe injury as a separate criterion (Healthdirect, Warning)."
+        },
+        {
+          "text": "Step 1, both, high: None of the supplied passages gives the CPR criteria or instructions. The advice to start CPR when the person is unresponsive and not breathing normally cannot be verified from these sources.",
+          "resolution": "No change, left out on purpose. The criterion is the one of the CPR cards that the step names, with their own sources; removing it would remove a life-saving action."
+        },
+        {
+          "text": "Step 1, en, medium: The parenthesis equates CPR with chest compressions, including immediately before the reference to child and infant CPR. The Russian version expands the abbreviation without making this equivalence, and the passages do not establish it.",
+          "resolution": "Corrected. English now expands CPR as cardiopulmonary resuscitation."
+        },
+        {
+          "text": "Step 2, both, high: For a bone protruding through the skin, the card permits going to the emergency department without calling an ambulance. St John specifically requires immediate transfer by calling emergency services, although the other passages offer either route. St John: open fracture needs transfer by calling 999. NHS arm and leg: go to A&E or call 999. Kept St John (stricter) in step 2.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Wrist and numbness after injury",
+          "resolution": "No change, the card already covers this. Arm includes the wrist, and the whole card is about an injury."
+        },
+        {
+          "text": "Step 2, both, 2 medium: Urgent warning signs and fever are missing",
+          "resolution": "No change, left out on purpose. The card already asks for medical help at once for every suspected break (Healthdirect, Key facts)."
+        },
+        {
+          "text": "Step 3, both, medium: The opening condition about a fall or injury can be read as applying to inability to walk or bear weight as well as severe hip pain. The source lists inability to walk or bear weight independently.",
+          "resolution": "No change, left out on purpose. In a card about a possible broken bone the condition of a fall or injury is correct."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: It was not clear whom to call",
+          "resolution": "Corrected. Step 3 says call an ambulance each time."
+        },
+        {
+          "text": "Step 3, ru, low: «Смуглой или тёмной коже» is a less precise description than the English reference to brown or black skin. «Смуглой» can also describe a tan.",
+          "resolution": "No change, left out on purpose. The Russian is understandable."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to call an ambulance for a possible broken hip is immediately followed by permission for someone else to drive. A reader could apply that alternative to the hip injury, whereas the hip passage specifically directs the person to call for an ambulance.",
+          "resolution": "Corrected. Step 4: for a broken hip call an ambulance, do not go by car; the drive option is for other breaks (NHS hip, Information)."
+        },
+        {
+          "text": "Step 4, both, medium: The card requires an ambulance and immediate hospital attendance for any hip pain after a fall, even if mild. The source calls for urgent medical help for such pain but lists severe pain or other specific signs for immediate emergency action.",
+          "resolution": "Corrected. Step 4: ambulance for a broken hip; hip pain after a fall needs urgent medical help (NHS hip, When to get help)."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits urgent hip warning signs including sudden severe pain without injury, a hot swollen hip, skin colour changes around the hip, and hip pain with illness and fever or chills. Step 2 also treats severe pain generally as an emergency without distinguishing the source's separate advice for sudden hip pain without injury.",
+          "resolution": "No change, left out on purpose. Hip problems without an injury are outside this card."
+        },
+        {
+          "text": "Step 4, en, 1 high, 1 low: Medicines sentence and awkward wording",
+          "resolution": "Corrected. Bring the medicines; sentences rewritten."
+        },
+        {
+          "text": "Step 5, both, 2 high, 1 medium, 1 low: Order of open fracture first aid, pressure over a break, other wounds, unclear pronoun",
+          "resolution": "Corrected. New step 6: cover, press (around the wound if the break can be under it), then bandage (St John, What to do)."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the ambulance-waiting instructions to splint the fractured limb and bandage the splint so the joints above and below the fracture cannot move. The later sling and leg padding instructions do not describe these steps. Healthdirect: splint and bandage the joints. NHS leg and arm: padding and sling, no splint. Kept NHS, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The card omits the instruction to check bandages every 15 minutes and the warning that the hand or foot should not feel cold or look discoloured. The card does instruct readers to apply a bandage.",
+          "resolution": "Corrected. Step 6 has a bandage, so the check every 15 minutes was added (Healthdirect, While waiting). The earlier reason (no bandage step) was wrong."
+        },
+        {
+          "text": "Step 6, both, low: The card puts jewellery removal before arm support and cooling. The NHS list places the sling and cooling first, although it does not expressly require a fixed sequence.",
+          "resolution": "No change, left out on purpose. No source gives a required order."
+        },
+        {
+          "text": "Step 6, 7, 9, both, 3 low: Russian wording of jewellery, sling and waiting; cold pack against ice pack",
+          "resolution": "Corrected. Steps 7, 8 and 10."
+        },
+        {
+          "text": "Step 7, 8, both, 3 low: Cold and elevation advice Healthdirect: ice and elevation in general; NHS leg: avoid raising. Kept NHS, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, medium: The specific warnings against moving, raising or bearing weight on an injured leg come after transport instructions and two arm-care steps. The NHS leg passage puts these precautions first in its waiting instructions, so readers may act on transport advice before seeing them.",
+          "resolution": "No change, left out on purpose. Step 5 says to keep still before the leg step."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the sources' pain-relief advice. The NHS arm or wrist passage specifically conditions painkiller use on advice from a healthcare professional, while the leg passage and Healthdirect give more general advice.",
+          "resolution": "No change, left out on purpose. Pain medicine advice differs and is not needed to prevent harm."
+        },
+        {
+          "text": "Step 9, both, low: The prohibition on eating and drinking is extended to suspected hip fractures. The arm and leg passages support this precaution, but the supplied hip passage does not explicitly give it.",
+          "resolution": "No change, the card already covers this. Not eating before possible surgery is safe for a hip too."
+        }
+      ]
     }
   ],
   "decision": null

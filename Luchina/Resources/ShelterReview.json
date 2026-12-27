@@ -1,6 +1,6 @@
 {
-  "content": "eb32b6bb919ce48e10ac67185fe2f615e2631224df356744b5520db24911772d",
-  "checked": "2026-12-26",
+  "content": "3d95f8d2c4100304221b9f6098b7c93604f93abed69c9d4a055aa3e0f4391cfa",
+  "checked": "2026-12-27",
   "reviews": [
     {
       "vendor": "Anthropic",
@@ -57,8 +57,15 @@
       "date": "2026-12-26",
       "findings": "Review of pull request 15: 1 major and 1 minor. Major: the card did not permit going outside for food or water, although ICRP permits it for life-sustaining reasons after the first 24 hours. The card now permits it only then, if nothing is left, tap water included, and no official instructions exist. Minor: the warning about gas heaters did not name poorly ventilated rooms. Both were corrected from ICRP and EPA.",
       "content": "eb32b6bb919ce48e10ac67185fe2f615e2631224df356744b5520db24911772d"
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-27",
+      "findings": "66 remarks: 4 high, 33 medium and 29 low. From the sources, 59 were corrected, 2 were already covered, 2 were not used and 3 are differences between the sources for the owner. This changed the text.",
+      "content": "eb32b6bb919ce48e10ac67185fe2f615e2631224df356744b5520db24911772d"
     }
   ],
-  "open": "A review of the current content by a model from a second vendor. The second vendor's service reached its usage limit on 2026-12-26.",
+  "open": "The text changed after the check by the second vendor. New checks of the current content by models from two vendors are necessary. The owner must also decide two differences between the sources: the injury that permits a person to leave shelter, and the time before fallout arrives.",
   "ownerApproved": null
 }

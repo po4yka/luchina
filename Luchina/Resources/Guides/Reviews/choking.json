@@ -1,5 +1,5 @@
 {
-  "content": "f278f2ade1b0f2f5",
+  "content": "e9d393d864de2464",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -262,6 +262,188 @@
         {
           "text": "Step 7, both, low: The card does not say to use a firm, flat surface.",
           "resolution": "No change. The step opens the CPR card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f278f2ade1b0f2f5",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope excludes children exactly 1 year old, but the passages describe infants as under 1 year. The card does not tell readers which instructions to use at that boundary.",
+          "resolution": "No change, the card already covers this. The infant card is for an infant under 1 year, so a child of one year is not an infant. The sources use the same limits. Source: NHS, How to give back blows, chest thrusts and abdominal thrusts."
+        },
+        {
+          "text": "Step 1, both, medium: The initial instruction to check that the scene is safe for the rescuer and the person is missing.",
+          "resolution": "No change, left out on purpose. The choking section of the source does not ask for it, and the CPR cards start with it. Source: RCUK First Aid, Choking in an adult."
+        },
+        {
+          "text": "Step 1, both, high: The card omits inability to cry aloud as a sign of choking in smaller children. Inability to speak alone may be difficult to assess in a child who has not yet learned to speak.",
+          "resolution": "Corrected. Step 1 now names a child who cannot cry aloud. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 1, both, low: The card omits feeding as a specific context for suspected choking and drops the qualification that the child may be playing unsupervised.",
+          "resolution": "No change, left out on purpose. \"Eating or playing\" includes these cases, and play with an adult near can also cause choking. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 2 low: The first step did not separate a strong cough from a weak one, had no warning against blows during a strong cough and did not say how long to stay.",
+          "resolution": "Corrected. Step 1 now has these points. The question \"Can you speak?\" is left out, because the first sentence asks the reader to check it. Sources: RCUK algorithm, Effective cough; NHS, Tips; MedlinePlus, First Aid."
+        },
+        {
+          "text": "Step 2, both, high: For children, the card makes the emergency call conditional on breathing or coughing difficulties. The paediatric guideline calls for an ambulance as soon as possible after choking is suspected, before encouraging coughing, although the NHS passage gives a later call threshold.",
+          "resolution": "Corrected. Step 2 now says to call for a child as soon as the reader suspects choking. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 2, both, medium: For adults, calling before back blows follows the adult algorithm but conflicts with the First Aid Guidelines, which specify calling after five unsuccessful abdominal thrusts. MedlinePlus also places the call after repeated unsuccessful attempts.",
+          "resolution": "No change, the card already covers this. The card uses the earlier call. The algorithm supports it, and with the speaker on it does not delay the blows. Source: RCUK algorithm, Severe airway obstruction."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: A person who can take some air or who cannot speak was not included, and the shout for help was missing.",
+          "resolution": "Corrected. Step 2 now has these signs and the shout. Sources: NHS, Tips; MedlinePlus, First Aid."
+        },
+        {
+          "text": "Step 2, both, high: The card does not instruct the rescuer to assess responsiveness before giving back blows or thrusts. Someone who is already unconscious could receive these interventions because step 7 only addresses someone who becomes unresponsive.",
+          "resolution": "Corrected. Step 2 now sends the reader to CPR if the person does not respond. Step 3 starts with \"conscious\". Source: RCUK algorithm."
+        },
+        {
+          "text": "Step 2, 7, both, 2 high, 2 medium: Details of CPR for a child are not on this card: a helper without a phone, the technique of the breaths, a chest that does not rise, and compressions without breaths.",
+          "resolution": "No change, the card already covers this. The CPR card for a child has all of them, and step 8 names it. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 3, both, 6 medium: The back blows had an incomplete condition and did not give the position behind the person, how far to lean, the option for a small child, the force and the check after each blow.",
+          "resolution": "Corrected. Step 3 now has these points. Sources: MedlinePlus, To perform back blows; NHS, How to give back blows."
+        },
+        {
+          "text": "Step 3, both, medium: The paediatric guideline says to stop immediately at signs of relief, including coughing. The card instead requires the obstruction to have cleared and qualifies coughing as effective, which could delay stopping when a child first starts coughing again.",
+          "resolution": "No change, the card already covers this. NHS separates an effective cough from a silent one. A weak cough is not a sign of relief. Source: NHS, Tips."
+        },
+        {
+          "text": "Step 3, both, medium: The card applies the paediatric signs of relief, including loud breathing and crying, to adults as well. The adult passages do not identify loud breathing or crying as evidence that an adult's obstruction has cleared.",
+          "resolution": "No change, the card already covers this. An adult who breathes loudly gets air again. The owner list already names this cautious conclusion. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 3, ru, medium: “Шумно дышит” means breathing noisily, which can suggest abnormal breathing even when it is not loud. The English card and paediatric passage specify loud breathing as a sign of relief.",
+          "resolution": "Corrected. The Russian text now says \"громко дышит\". Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: The abdominal thrusts did not say to kneel for a child, how to hold the fist and to check after each thrust, and the Russian text could mean one long pull.",
+          "resolution": "Corrected. Step 5 now has these points. Sources: NHS, How to give abdominal thrusts; MedlinePlus, To perform abdominal thrusts."
+        },
+        {
+          "text": "Step 4, both, low: The card does not specify that the rescuer's arms should pass under the child's arms when reaching around the upper abdomen.",
+          "resolution": "No change, left out on purpose. The arms around the upper abdomen give the same position. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 4, both, low: The card warns against placing the fist on the ribs but omits the broader warning against applying pressure to the lower ribcage and the associated risk of injury.",
+          "resolution": "No change, the card already covers this. Step 5 says not to put the fist on the ribs. Source: NHS, How to give abdominal thrusts."
+        },
+        {
+          "text": "Step 4, both, medium: The card gives no alternative technique for a conscious person lying on their back who cannot be positioned as described. MedlinePlus provides separate instructions for this situation.",
+          "resolution": "No change, left out on purpose. Only MedlinePlus gives this method. RCUK gives none, and one method is easier to use under stress. Source: MedlinePlus, To perform abdominal thrusts."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the additional landmark “between the nipples” for locating the middle of the breastbone.",
+          "resolution": "No change, left out on purpose. \"The middle of the breastbone\" gives the same place. Source: MedlinePlus, For pregnant or obese people."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to hold the fist with the other hand during chest thrusts is not explicitly stated in the supplied chest-thrust passage. That grip is described for abdominal thrusts.",
+          "resolution": "No change, the card already covers this. The passage changes only the place of the fist, so the grip stays the same. Source: MedlinePlus, To perform abdominal thrusts."
+        },
+        {
+          "text": "Step 5, ru, low: “С силой тяните на себя” can suggest a sustained forceful pull. The source specifies distinct firm backward thrusts.",
+          "resolution": "Corrected. The Russian text now describes separate thrusts. Source: MedlinePlus, For pregnant or obese people."
+        },
+        {
+          "text": "Step 6, both, medium: The adult sources specify alternating sets of five after the initial attempts. The card uses “up to 5” throughout, which could suggest switching methods after fewer attempts even when there are no signs of relief.",
+          "resolution": "No change, the card already covers this. \"Up to\" permits a stop when the object comes out. RCUK First Aid uses the same words. Source: RCUK First Aid, Choking in an adult."
+        },
+        {
+          "text": "Step 6, both, 3 medium: The rules about the finger and a visible object came late and did not name the danger, a repeated attempt and an object that is easy to grasp.",
+          "resolution": "Corrected. New step 4 has these rules directly after the first blows. Sources: NHS, Tips and Unconscious child with choking; RCUK Paediatric."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to call out or send for help if repeated attempts fail and the rescuer is still alone. It also does not explicitly repeat the warning against leaving the child during this phase.",
+          "resolution": "No change, the card already covers this. Step 1 says to stay with the person, and step 2 now says to shout for help. Source: NHS, Reassessing your child."
+        },
+        {
+          "text": "Step 7, both, 3 high: For an unconscious child the card did not name a firm, flat surface, the look into the mouth and the compressions after the breaths.",
+          "resolution": "Corrected. Step 8 now has these points in the order of NHS. Sources: NHS, Unconscious child with choking; RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian instruction says to open the child CPR card, while the English instruction says to use it. Opening the card alone does not explicitly direct the rescuer to follow its instructions.",
+          "resolution": "Corrected. The Russian sentence now says that the card shows how to do it."
+        },
+        {
+          "text": "Step 8, both, 2 low: The card asks for an examination after each thrust or compression, the source after successful treatment and without chest thrusts.",
+          "resolution": "No change, the card already covers this. The wider rule is the safer one, and NHS asks for medical help after each procedure for a child. Sources: RCUK First Aid, Choking in an adult; NHS, Reassessing your child."
+        },
+        {
+          "text": "Card, ru, low: The interface instruction “Следите за ударами на экране” translates the visible beat as strikes or blows, which could be confused with the back blows described on this card. The English interface refers to following a visible rhythm.",
+          "resolution": "No change, the card already covers this. This card has no rhythm, so the text does not show here."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "9d9a22b30ec6967e",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The instruction to withhold blows for a strong cough does not address a person who coughs forcefully but cannot speak or breathe properly. MedlinePlus requires both forceful coughing and the ability to speak before withholding first aid, while the RCUK algorithm uses cough effectiveness.",
+          "resolution": "Corrected. Step 1 now withholds blows only if the cough is strong and the person can speak or cry. Source: MedlinePlus, First Aid."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to call as soon as choking is suspected in a child appears only after the instruction to stay with a strongly coughing person until the obstruction clears. A reader may remain at step 1 and delay the call.",
+          "resolution": "Corrected. The early call for a child moved from step 2 to step 1. Source: RCUK Paediatric, Foreign body airway obstruction."
+        },
+        {
+          "text": "Step 2, ru, low: The abbreviation «СЛР» appears before it is explained in step 8. A reader unfamiliar with it may have difficulty identifying the required action.",
+          "resolution": "Corrected. Russian step 2 now says \"реанимации\", not the abbreviation before its explanation."
+        },
+        {
+          "text": "Step 3, both, high: Inability to speak triggers the emergency call in step 2 but is absent from the criteria for starting back blows in step 3. A conscious person who cannot speak but can still cough or breathe in may leave the reader unsure whether to act.",
+          "resolution": "Corrected. Step 3 now includes a person who cannot speak. Sources: NHS, Tips; MedlinePlus, First Aid."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Head support of a small child and the standing instructions.",
+          "resolution": "Corrected. Step 3 separates the standing position from the lap position and supports the head. Source: NHS, back blows."
+        },
+        {
+          "text": "Step 5, 6, both, 2 high: Thrusts needed a condition of consciousness.",
+          "resolution": "Corrected. Steps 5 and 6 now say \"still conscious\". Sources: NHS; RCUK algorithm."
+        },
+        {
+          "text": "Step 5, 6, 7, both, 1 high, 2 medium: Thrusts did not stop at signs of relief.",
+          "resolution": "Corrected. Steps 5 and 6 now stop at the object, an effective cough, loud breathing or crying. Source: RCUK Paediatric, signs of relief."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to make sure somebody has called before starting CPR can be read as requiring confirmation first. The adult guidance calls for starting CPR and ensuring help has been called, and the paediatric choking guidance requires immediate CPR on loss of consciousness.",
+          "resolution": "Corrected. Step 8 now starts CPR at once and ensures the call, in the order of the source. Source: RCUK First Aid, Choking in an adult."
+        },
+        {
+          "text": "Step 8, both, high: The card proceeds from opening the mouth to rescue breaths without explaining how to open the airway with a head tilt and chin lift. Opening the mouth alone does not convey the manoeuvre described in the paediatric guidance.",
+          "resolution": "Corrected. Step 8 now says to tilt the head back and lift the chin before the breaths. Source: RCUK Paediatric, Airway."
+        },
+        {
+          "text": "Step 2, both, 2 low: Moment of the emergency call. Same as the first check: the card uses the earlier call of the RCUK algorithm and paediatric text; RCUK First Aid and NHS put it later.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 2 high, 2 medium, 1 low: Details of CPR for a child: chest that does not rise, length of a breath, compressions without breaths, breathing after relief, dispatcher and AED.",
+          "resolution": "No change, the card already covers this. Same as the first check: step 8 names the CPR card for a child, which has these."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 7, 8, 9, both, 6 medium, 6 low: Cough assessment, child signs, lone helper without phone, consciousness for blows, signs of relief for adults, child cough, visible object, easy grasp, chest thrust grip, up to five, own call, examination.",
+          "resolution": "No change, the card already covers this. Steps 1, 2, 3, 4, 7, 8 and 9 give these; same decisions as the first check."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 5, 6, 7, 8, 9, both, 7 medium, 10 low: Scene safety, age of one year, extra question, response check, step number, angle of lean, fist landmark, arms under arms, reason for rib warning, lying position, short thrusts, nipple line, second call for help, not leaving, firm surface, strong wording of examination, interface text.",
+          "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does."
         }
       ]
     }
