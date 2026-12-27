@@ -32,6 +32,7 @@ struct Guide: Identifiable {
     var license = "GPL-3.0-or-later"
     var updated: String?
     var version = 0
+    var bundledContent: String?
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -76,6 +77,7 @@ extension Guide {
         license = guide.license
         updated = guide.updated
         version = guide.version
+        bundledContent = guide.bundledContent
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
@@ -305,6 +307,9 @@ struct GuideView: View {
                     let speech = AVSpeechUtterance(string: guide.steps[step].speech ?? guide.steps[step].text)
                     speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
                     speaker.speak(speech)
+                }
+                if let scene = VisualScene.guideScene(id: guide.id, version: guide.version, content: guide.bundledContent, step: step) {
+                    VisualizationDisclosure(scene: scene, guideLanguage: true)
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
