@@ -1,5 +1,111 @@
 {
-  "content": "21e394f941cfd71f",
-  "checks": [],
+  "content": "fc3ce82b91ae0e83",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "21e394f941cfd71f",
+      "findings": [
+        {
+          "text": "Step 1, both, minor: The card puts moving to a safe place before the call and drops the urgency; the cited Toronto passage says to call immediately and names the call first. A person who cannot leave may delay the call.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The call is a separate sentence with no condition, so it is unclear whether a person who is no longer in danger must also call. The source limits the emergency call to a crime in progress or a need for police quickly.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The instruction for strong bleeding comes last, after the request to record injuries, and the step does not say to call the emergency service for a serious injury. A badly injured reader can lose time on documentation first.",
+          "resolution": "Corrected. The link to the guide about bleeding is now first in the step, and the call is in the first step."
+        },
+        {
+          "text": "Step 2, both, minor: The card omits that, in some places, injuries can be documented anonymously and without a duty to file a police report. A person who is afraid to report may avoid the doctor. This varies by country, so it would need a condition.",
+          "resolution": "No change. This service exists only in some places."
+        },
+        {
+          "text": "Step 3, both, major: The cited passage tells a person who cannot keep photos safely at home or on the phone to ask a trusted person to store them; the card omits this. If the attacker lives with the reader or can open the phone, found photos can put the reader in more danger.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The source also says to photograph damage in the home, not only injuries. The card omits this evidence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The source says to change nothing in the home: do not clean, do not wash, do not put things away. The card keeps only one of these actions, so a reader may still move objects or wash other items.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: English \"tidy\" means to put things in order and does not clearly forbid cleaning, for example washing away blood. Russian «не убирайте» covers both cleaning and tidying, so the English is weaker than the Russian and the source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The cited passage name occurs twice on the source page. Steps 3 and 4 use the same name, but the clothes and home advice is only under the second heading, so the citation is ambiguous.",
+          "resolution": "Corrected. The citation names the first or the second list."
+        },
+        {
+          "text": "Step 5, both, minor: The source gives the description advice for an unknown attacker; the card drops this condition. A reader who knows the attacker is not told to give the name or relation and can find the step confusing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The list omits details that another given source asks for: height, age, scars, direction of travel, time, weapons and vehicles. Weapons and direction matter for the police response.",
+          "resolution": "Partly corrected. The direction is added. The robbery guide has the full list."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits the advice to keep messages, video clips and diary notes that show earlier threats or violence. This matters when the attack is not a single event.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: Neither cited passage says that time limits depend on the country. The only limit in the sources is the German three months for a request to prosecute, in a different passage that is not cited.",
+          "resolution": "Corrected. The sentence about time limits is removed."
+        },
+        {
+          "text": "Step 6, both, minor: \"The time limits\" / «Сроки» does not say what the limits apply to, and the step does not say to report soon. The Russian can also be read as the time that the police need. A reader can miss a real deadline.",
+          "resolution": "Corrected. The sentence about time limits is removed."
+        },
+        {
+          "text": "Step 6, both, minor: The police report comes sixth, after photos, clothes and notes, but the German ministry list puts notifying the police first. A reader can think that all evidence steps must be complete before a report.",
+          "resolution": "No change in the order of the steps. The first step has the urgent call, and the last steps have no urgent action."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits that the reader must tell the police about threats or pressure, and about fear of an attacker who is free, so that the police can arrange protection. This is a safety step after an attack.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The source says that a trusted person can usually come with you. The card has no such limit, although police practice can differ between countries.",
+          "resolution": "Corrected. The text tells the reader to ask."
+        },
+        {
+          "text": "Step 6, both, minor: The cited passage gives two ways to report, by telephone or at a station. \"Take a person with you\" implies that a visit is necessary, which can stop an injured or frightened person.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The source says \"feel unsure or unsafe\" or \"have questions\"; the card narrows this to \"not sure what to do\". A reader who is afraid because the attacker can return is sent only to friends or a support service, not back to the police.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The card does not say that an attack can cause psychological harm or that early professional treatment can prevent lasting harm. The sources stress this.",
+          "resolution": "No change. The guide names the support service. It gives no advice about treatment."
+        },
+        {
+          "text": "Scope, both, minor: The languages differ: English says \"hit, kicked or hurt in another way\", Russian says «ударили, избили или ранили». «Ранили» usually means wounded, often with a weapon, so a Russian reader with pain or bruises can think that the card does not apply; \"kicked\" is also lost.",
+          "resolution": "Corrected in both languages."
+        },
+        {
+          "text": "Scope, both, minor: \"Hurt in another way\" can include sexual violence, but the card gives no direction for it. Such a reader can assume that these steps are complete.",
+          "resolution": "No change. A separate guide has the medical help after sexual violence."
+        },
+        {
+          "text": "Interface, both, minor: The published date of toronto, proppk and bmj is the same as the check date, but the supplied source texts show no publication date. If the app shows it, the reader gets a false impression of how recent the source is.",
+          "resolution": "No change. The page prints no date. The format then uses the date checked, and the pull request names these pages."
+        },
+        {
+          "text": "Interface, ru, minor: Russian uses the same word for the source check date («Проверено %@») and the missing expert review («Не проверено медицинским специалистом»). A reader can see a contradiction or think that an expert checked the card; English separates \"checked\" and \"reviewed\".",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides, and this guide does not show it."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

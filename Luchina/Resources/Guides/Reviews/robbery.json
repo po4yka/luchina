@@ -1,5 +1,95 @@
 {
-  "content": "be9644f71426dce7",
-  "checks": [],
+  "content": "970dbab9b6b544eb",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "be9644f71426dce7",
+      "findings": [
+        {
+          "text": "Scope, en, minor: \"For a person who takes your things by force or threat\" can be read as saying that the card is written for the robber. The Russian text (\"If things are being taken from you by force or threat\") addresses the victim, so the two languages also differ.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The step does not say that it applies after the robber has gone or after the reader has got away. A frightened person can take out the phone and call in front of the robber, which can escalate the violence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The order is changed: the card puts the safe place first and the call second, while Toronto names the immediate call first. The card order is defensible for safety, but a reader who cannot find a safe place quickly can delay the call.",
+          "resolution": "Corrected. The call comes as soon as the robber is gone, then the safe place."
+        },
+        {
+          "text": "Step 3, both, minor: The step assumes that the reader still has a phone, although a phone is a likely stolen item and is in the card's search terms. It does not tell the reader to ask another person for help or for a phone; the sources give only related advice about seeking help when followed.",
+          "resolution": "No change. The reader has the phone with this guide. The source has no advice for this case."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits the Toronto instruction to make noise and scream to create witnesses and deter the robber, which is in the same ALWAYS list as the cited advice. If the omission is deliberate because noise can provoke the robber, that decision needs a record.",
+          "resolution": "No change. Noise conflicts with the advice of two sources to comply and not to resist. The guide keeps the safer advice."
+        },
+        {
+          "text": "Step 1, both, minor: The card tells the reader to give up the item and not to argue or fight, but it omits the general instruction to cooperate and not resist in any form. Toronto also gives the reason, that any resistance can escalate the violence, and the card does not.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The source limits this advice to chasing a suspect out of a business or home, but the card gives it as a general rule for any robbery, including in the street. The advice is sensible, but the cited passage does not fully support the wider claim.",
+          "resolution": "No change. The reason in the source, that the police must catch the suspect, applies in each place."
+        },
+        {
+          "text": "Step 2, en, minor: The English text says only \"chase\" and omits \"follow\", so a reader can think that following at a distance is acceptable. The Russian \"преследуйте\" is wider and can cover both.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, minor: \"Если вы ранены\" suggests a wound, while the English \"hurt\" and the source \"injured\" cover all injuries. A reader with a blow to the head or a bruise can think that the step does not apply; \"Если вы пострадали\" or \"Если вы получили травму\" is closer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The sentence about strong bleeding and the other card is not supported by the cited passage, which only says to seek medical attention. It is a cross-reference inside the app, not a claim from the source.",
+          "resolution": "No change. This is a link in the app. The owner must approve the other guide first."
+        },
+        {
+          "text": "Step 4, en, minor: The text says \"strong bleeding\" but the card that it names is \"Severe bleeding\". The Russian text uses the same term in both places; the English text should also use one term.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits the word \"immediately\", which the source gives for writing down the details. Without it, the reader can delay and forget details.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The list of details follows the Toronto list but omits weight (build).",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: Toronto tells the victim to make a mental note of the description, but the card mentions the details only as something to write down later. The reader does not learn to notice them during the robbery.",
+          "resolution": "No change. The step for the time after the robbery is sufficient, and safety is first during it."
+        },
+        {
+          "text": "Step 5, ru, minor: The English text says \"vehicles\", which covers any type and number, but the Russian says \"машину\", one car. A motorcycle, scooter or second vehicle can be left out; \"транспорт\" is closer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, en, minor: \"Tell your bank\" does not say what to tell the bank, while the Russian text says to report the theft (\"Сообщите о краже\"). The English text should also name the theft.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The source links the notice to stolen documents, but the card tells every reader to contact the bank, without the condition that a bank card, phone or document was stolen.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, ru, minor: \"Следите за ударами на экране\" can be read as \"watch the blows on the screen\", which is confusing on a card about violence. This matters only if the rhythm control can appear on this card, which has no rhythm step.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides, and this guide does not show it."
+        },
+        {
+          "text": "Interface, ru, minor: \"Включить звук снова\" means \"turn the sound on again\", while the English \"Try the sound again\" means a new attempt after a failure. The Russian text promises a result that may not occur.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides, and this guide does not show it."
+        },
+        {
+          "text": "Interface, both, minor: The card metadata gives 2026-12-27 as the publication date of all three sources, the same as the check date. The supplied source texts show no publication date; for Toronto this date appears only as the capture time.",
+          "resolution": "No change. The page prints no date. The format then uses the date checked, and the pull request names these pages."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
