@@ -1,6 +1,6 @@
 # Czech phrases (cs)
 
-Version 1, content code `11eefa18d8f57624`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `249971b10047a80c`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -19,6 +19,8 @@ Return the table with the content code, the date, and one line about you, for ex
 | police | Please call the police. |  | Zavolejte prosím policii. | |
 | fire | There is a fire here. |  | Tady hoří. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Jsem v nebezpečí. | |
+| followed | Someone is following me. | A person goes after the speaker now and can be a threat. Not a follower on a social network. | Někdo mě sleduje. | |
+| stay-with-me | Please stay with me. | To a stranger, for protection in this place. Not an invitation to stay for the night. | Zůstaňte prosím se mnou. | |
 | danger-here | Is it dangerous here? |  | Je to tu nebezpečné? | |
 | exit | Where is the exit? | The way out of a building. | Kde je východ? | |
 | allergy-severe | I have a severe allergy. |  | Mám těžkou alergii. | |
@@ -29,6 +31,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Ztratila se mi dcera. | |
 | call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Zavolejte prosím na toto číslo. | |
 | phone | May I use your phone? | It can be a call for help. | Mohu použít váš telefon? | |
+| speak-to-woman | I would like to speak to a woman. | To a doctor, the police or staff. The speaker wants a woman to help. Not a wish to meet a woman, and not the wife of the speaker. | Mohu mluvit s nějakou ženou? | |
 | yes | Yes | Also the answer to a question about health or danger. | Ano | |
 | no | No | Also the answer to a question about health or danger. | Ne | |
 
