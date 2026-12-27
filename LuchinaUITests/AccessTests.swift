@@ -38,7 +38,7 @@ final class AccessTests: XCTestCase {
             let call = app.descendants(matching: .any)["guide.call"].firstMatch
             if locale != "setup" { XCTAssertTrue(call.isHittable && call.label.contains("112")) }
             attach(app, "CPR-\(locale)")
-            for _ in 0 ..< 4 { next.tap() }
+            for _ in 0 ..< 7 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
             XCTAssertTrue(rhythm.appears(timeout: 4))
             // The button must be on the first screen, also with large text.
@@ -121,10 +121,10 @@ final class AccessTests: XCTestCase {
         app.buttons["guide.next"].tap()
         attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 4))
+            XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears(timeout: 4))
             app.sendToBackground()
             app.activate()
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
+            XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears(timeout: 8))
         }
         app.buttons["Previous step"].tap()
         // The text of the first step can fill the screen above the timer.
@@ -177,7 +177,7 @@ final class AccessTests: XCTestCase {
             }
             let card = app.buttons["guide.cpr-adult"].firstMatch
             open(card, in: app)
-            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
+            for _ in 0 ..< 7 { app.buttons["guide.next"].tap() }
             let rhythm = app.buttons["guide.rhythm"]
             open(rhythm, in: app)
             // The card must stay open while the rhythm runs.

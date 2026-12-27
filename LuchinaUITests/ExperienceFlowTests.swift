@@ -69,14 +69,14 @@ final class ExperienceFlowTests: XCTestCase {
         // Here the request arrives before the app is active. The guides replace the step that returns after a call.
         tap(app.buttons["guide.burns"].firstMatch)
         app.buttons["guide.next"].tap()
-        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears())
+        XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears())
         app.sendToBackground()
         request("urgent")
         app.activate()
         XCTAssertTrue(app.navigationBars["Urgent"].appears(timeout: 12))
-        XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Step 2 of 6"].exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Step 2 of 9"].exists)
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
+        XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears(timeout: 8))
     }
 
     /// The search shows a record of the plan above the tabs, and its field can contain a name.
