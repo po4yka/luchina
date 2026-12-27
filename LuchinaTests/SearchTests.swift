@@ -9,6 +9,9 @@ private struct Queries: Decodable {
     let urgent: [[String]]
     let other: [[String]]
     let none: [String]
+    /// Who needs help, and life-threatening conditions.
+    let people: [String]
+    let conditions: [String]
 
     static func load(_ language: AppLanguage) throws -> Self {
         let all = try JSONDecoder().decode([String: Self].self, from: sample("search-queries", "json"))
@@ -36,6 +39,19 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         for query in queries.other {
             let found = search.find(query[0]).prefix(3).map(\.id)
             #expect(query[1].split(separator: "|").contains { found.contains(String($0)) }, "\(query) -> \(found)")
+        }
+    }
+
+    /// "Mon mari s'étouffe" found "raz-de-marée" first.
+    @Test(arguments: AppLanguage.allCases)
+    func aWordForAPersonDoesNotChangeTheFirstGuide(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language), search = GuideSearch(app(language), library: complete)
+        #expect(queries.people.count >= 8 && queries.conditions.count >= 8)
+        for condition in queries.conditions {
+            let first = try #require(search.find(condition).first, "\(condition)").id
+            for person in queries.people {
+                #expect(search.find("\(person) \(condition)").first?.id == first, "\(person) \(condition)")
+            }
         }
     }
 

@@ -40,6 +40,18 @@ const STOP: &[&str] = &[
     "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
 ];
 
+/// Who needs help. Such a word only helps an entry that also has another word of the query: "nonna caduta" is a fall, but "nonna infarto" is not. And "mon mari" does not find "raz-de-marée".
+/// They are spellings and not keys: "Vater" and "water" have one key, and also "друг" and "drug". A child is not here, because a child needs other guides.
+const PEOPLE: &str = "husband husbands wife wifes mother mothers mom moms mum mums mommy father fathers dad dads daddy brother brothers sister sisters grandmother grandmothers grandma grandmas granny grandfather grandfathers grandpa grandpas friend friends boyfriend girlfriend partner partners neighbour neighbours neighbor neighbors colleague colleagues coworker man mans woman womans aunt uncle \
+муж мужа мужу мужем жена жены жене жену мама мамы маме маму мать матери папа папы папе папу отец отца отцу брат брата брату сестра сестры сестре сестру бабушка бабушки бабушке бабушку бабуля дедушка дедушки дедушке дедушку дед деда деду друг друга другу подруга подруги подруге подругу сосед соседа соседу соседка соседки соседке соседку коллега коллеги коллеге коллегу мужчина мужчины мужчине мужчину женщина женщины женщине женщину дядя дяди дяде дядю тетя тети тете тетю мой моя моего моему моей мою \
+чоловік чоловіка чоловіку чоловікові дружина дружини дружині дружину мами мамі матір батько батька батьку батькові тато тата тату татові братові сестри сестрі бабуся бабусі бабусю дідусь дідуся дідусю дідусеві дід діда другові подрузі сусід сусіда сусіду сусідові сусідка сусідки сусідці сусідку колега колеги колезі колегу жінка жінки жінці жінку дядько дядька тітка тітки тітці тітку мій мого моєму моєї моїй \
+mann mannes ehemann frau ehefrau mutter mama vater papa bruder schwester großmutter oma großvater opa freund freundes freundin nachbar nachbarn nachbarin kollege kollegen kollegin tante onkel partnerin meine meinem meinen meiner meines \
+mari femme époux épouse mère maman père frère sœur soeur grand mamie papi ami amie copain copine compagnon compagne voisin voisine collègue homme oncle mes \
+marido esposo esposa mujer madre mamá padre papá hermano hermana abuela abuelo amigo amiga vecino vecina compañero compañera colega novio novia pareja hombre tía tío señor señora mis \
+marito moglie mamma babbo fratello sorella nonna nonno amico amica vicino vicina collega compagno compagna fidanzato fidanzata uomo donna zia zio signore signora miei mie \
+mąż męża mężowi żona żony żonie żonę matka matki matce matkę mamy mamie mamę ojciec ojca ojcu tata taty tacie tatę brat brata bratu siostra siostry siostrze siostrę babcia babci babcię dziadek dziadka dziadkowi przyjaciel przyjaciela przyjacielowi przyjaciółka przyjaciółki przyjaciółce kolega kolegi koledze kolegę koleżanka koleżanki koleżance koleżankę sąsiad sąsiada sąsiadowi sąsiadka sąsiadki sąsiadce sąsiadkę mężczyzna mężczyzny mężczyźnie kobieta kobiety kobiecie ciocia wujek mojej mojego mojemu moją \
+ქმარი ქმარს ქმარმა მეუღლე მეუღლეს მეუღლემ ცოლი ცოლს ცოლმა დედა დედას დედამ დედაჩემი დედაჩემს მამა მამას მამამ მამაჩემი მამაჩემს ძმა ძმას ძმამ დას დამ ბებია ბებიას ბებიამ ბაბუა ბაბუას ბაბუამ მეგობარი მეგობარს მეგობარმა მეზობელი მეზობელს მეზობელმა კოლეგა კოლეგას კოლეგამ თანამშრომელი თანამშრომელს კაცი კაცს კაცმა ქალი ქალს ქალმა ჩემი ჩემს ჩემმა";
+
 /// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
 const BABY: &str = "baby babies newborn infant toddler младенец младенцу младенца грудничок новорожденный малыш малышу немовля немовляті малюк säugling baby neugeborenes kleinkind bébé nourrisson bebé lactante neonato lattante niemowlę niemowlak noworodek ჩვილი ჩვილს ახალშობილი";
 const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сыну сынок дочь дочка дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku syn synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
@@ -189,6 +201,8 @@ struct Meanings {
     can: Vec<Word>,
 }
 
+static RELATED: LazyLock<HashSet<Word>> = LazyLock::new(|| words(PEOPLE).into_iter().collect());
+
 static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
     groups: vec![
         (IS_BABY, words(BABY)),
@@ -282,9 +296,9 @@ fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     {
         return FORM;
     }
-    // The last part of a compound tells the subject, for example in "Pilzvergiftung".
+    // The last part of a compound tells the subject, for example in "Pilzvergiftung". It is weaker than the full word: "кровотечение" is not "течение".
     if typos && word.len() > 5 && query.ends_with(word) {
-        return FORM;
+        return TYPO;
     }
     // A short word can have another vowel at its end, for example in "вода" and "воду".
     let vowel = |word: &[char]| word.last().is_some_and(|c| "aeiou".contains(*c));
@@ -433,10 +447,13 @@ impl SearchIndex {
         let query: String = query.chars().take(QUERY_LIMIT).collect();
         let typing = query.chars().next_back().is_some_and(char::is_alphanumeric);
         let all = words(&query);
-        let only_stop = all.iter().all(|word| self.stop.contains(&word.0));
+        let only_stop = all
+            .iter()
+            .all(|word| self.stop.contains(&word.0) || RELATED.contains(word));
         let last = all.last().map(|word| &word.0[..]);
-        let mut terms: Vec<(Option<&[char]>, Option<char>)> = Vec::new();
+        let mut terms: Vec<(Option<&[char]>, Option<char>, bool)> = Vec::new();
         for (word, meanings) in all.iter().zip(MEANINGS.find(&all)) {
+            let is_related = !only_stop && RELATED.contains(word);
             let is_used = only_stop || !self.stop.contains(&word.0) || !meanings.is_empty();
             let word = is_used.then_some(&word.0[..]);
             // "Not breathing" is more than "breathing", so it is a term of its own.
@@ -447,23 +464,33 @@ impl SearchIndex {
             // The start of a longer word can look like a word with a meaning, for example "son" in "Sonja".
             let word = word.filter(|_| same.is_none() || typing && word == last);
             if is_used {
-                terms.push((word, same));
+                terms.push((word, same, is_related));
             }
             let others = meanings.iter().skip(usize::from(same.is_some()));
-            terms.extend(others.map(|&meaning| (None, Some(meaning))));
+            terms.extend(others.map(|&meaning| (None, Some(meaning), false)));
         }
+        // The subjects first, because a word for a person needs them.
+        terms.sort_by_key(|term| term.2);
         let mut subject = vec![0f32; self.cards.len()];
         let mut score = vec![0f32; self.cards.len()];
         let mut found = vec![0f32; self.cards.len()];
         let mut in_title = vec![0; self.cards.len()];
         let mut has_topic = vec![false; self.cards.len()];
         let (mut total, mut known) = (0., 0);
-        for (word, meaning) in terms {
+        for (word, meaning, is_related) in terms {
             let typing = typing && word == last;
             let matches: Vec<Match> = self
                 .cards
                 .iter()
-                .map(|card| card.find(word, meaning, typing))
+                .zip(&has_topic)
+                .map(|(card, &has_topic)| {
+                    let found = card.find(word, meaning, typing);
+                    // Without a spelling error, and not in the text of a step.
+                    if is_related && !(has_topic && found.subject >= 1.) {
+                        return Match::default();
+                    }
+                    found
+                })
                 .collect();
             let count = matches.iter().filter(|m| m.score > 0.).count();
             if count == 0 {
@@ -611,6 +638,38 @@ mod tests {
                 "{query}"
             );
         }
+    }
+
+    #[test]
+    fn a_word_for_a_person_helps_only_an_entry_with_another_match() {
+        let index = SearchIndex::new(vec![
+            entry("wave", "Tsunami", "tsunami raz de marée", true),
+            entry("choking", "Étouffement", "étouffe", true),
+            entry("stroke", "AVC", "avc", true),
+            entry("fall", "Chute", "chute grand mère", false),
+            entry("water", "Water", "water", false),
+        ]);
+        for (query, id) in [
+            ("mon mari s'étouffe", "choking"),
+            ("ma grand-mère AVC", "stroke"),
+            ("chute de ma grand-mère", "fall"),
+            // One key, but another word than "Vater".
+            ("water", "water"),
+            ("no water", "water"),
+        ] {
+            assert_eq!(index.search(query)[0], id, "{query}");
+        }
+        // Alone, the word is the subject.
+        assert_eq!(index.search("grand-mère")[0], "fall");
+    }
+
+    #[test]
+    fn the_end_of_a_compound_is_weaker_than_the_full_word() {
+        let mut rip = entry("rip", "Отбойное течение", "течение", true);
+        rip.text = "большая волна".into();
+        let blood = entry("blood", "Сильное кровотечение", "кровотечение", true);
+        let index = SearchIndex::new(vec![rip, blood]);
+        assert_eq!(index.search("большое кровотечение")[0], "blood");
     }
 
     #[test]
