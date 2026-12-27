@@ -184,6 +184,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
+                XCTAssertTrue(app.buttons["public.close"].appears(), start)
                 XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
                 app.buttons["public.close"].tap()
                 XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
