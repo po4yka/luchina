@@ -35,6 +35,8 @@ The search uses the words in the language of the interface, in the language of t
 - Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious.
 - The guides for a child and for an infant have all the words of the guide for an adult. Thus a text about a child never gives the guide for an adult first. The word "son" can also be about an adult. The guide for a child is first then, and its title tells this.
 - A word for a person, such as "husband" or "neighbour", helps only a guide that also has another word of the text. Thus "mon mari s'étouffe" finds the guide for choking and not "raz-de-marée", and "nonna caduta" still finds the guide for a fall. These words are compared by spelling, because "Vater" and "water" have one form in the index.
+- A word for a blow, such as "hit", "удар" or "golpe", follows the same rule, because it is a part of many emergencies. The other word tells the subject: the current, the lightning, the heat or the head.
+- Two words that together are a word of a title or a name count as this word. Thus "heat stroke" finds the guide for heatstroke, and "stroke" finds the guide for a stroke.
 - The last part of a compound word has the value of a spelling error. Thus "кровотечение" is stronger than "течение".
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
@@ -68,7 +70,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1025 queries: 749 urgent texts, 149 other texts and 127 texts that have no guide. Each language has between 79 and 91 urgent texts with spelling errors, other word forms and other writing systems. The file also has 79 texts about a fall, and ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1025 queries: 749 urgent texts, 149 other texts and 127 texts that have no guide. Each language has between 79 and 91 urgent texts with spelling errors, other word forms and other writing systems. The file also has 164 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, and ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 

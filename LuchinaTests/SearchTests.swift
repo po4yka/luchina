@@ -12,8 +12,8 @@ private struct Queries: Decodable {
     /// Who needs help, and life-threatening conditions.
     let people: [String]
     let conditions: [String]
-    /// A fall alone, and a fall together with another danger.
-    let falls: [[String]]
+    /// Texts that need more than one word: falls, blows and a person who chokes.
+    let phrases: [[String]]
 
     static func load(_ language: AppLanguage) throws -> Self {
         let all = try JSONDecoder().decode([String: Self].self, from: sample("search-queries", "json"))
@@ -44,12 +44,12 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
-    /// "My mother fell and cannot get up" found the guide for thin ice first.
+    /// "My mother fell and cannot get up" found the guide for thin ice first, and "heat stroke" found the stroke.
     @Test(arguments: AppLanguage.allCases)
-    func aFallGivesTheFallGuideAndADangerComesBeforeIt(_ language: AppLanguage) throws {
-        let falls = try Queries.load(language).falls, search = GuideSearch(app(language), library: complete)
-        #expect(falls.count >= 6)
-        for query in falls {
+    func theFullTextTellsTheSubject(_ language: AppLanguage) throws {
+        let phrases = try Queries.load(language).phrases, search = GuideSearch(app(language), library: complete)
+        #expect(phrases.count >= 16)
+        for query in phrases {
             let first = try #require(search.find(query[0]).first, "\(query)").id
             #expect(query[1].split(separator: "|").contains(Substring(first)), "\(query) -> \(first)")
         }

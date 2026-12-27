@@ -32,7 +32,7 @@ const STOP: &[&str] = &[
     // Russian and Ukrainian
     "bez bi chto diak do dlia esli est ego ee eto i iak iakso ia ie iz kak koli mene mi mne moi na ne net ni nema o ot pid po pod pri pro pri s sho sto to ti u v vid vin vona vse z za ze zi delat robiti shcho sho",
     // German, French, Spanish, Italian, Polish
-    "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
+    "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sich sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
     // Georgian
     "da ar ra rogor ras tu aris aks",
     // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
@@ -53,6 +53,12 @@ mąż męża mężowi żona żony żonie żonę matka matki matce matkę mamy ma
 ქმარი ქმარს ქმარმა მეუღლე მეუღლეს მეუღლემ ცოლი ცოლს ცოლმა დედა დედას დედამ დედაჩემი დედაჩემს მამა მამას მამამ მამაჩემი მამაჩემს ძმა ძმას ძმამ დას დამ ბებია ბებიას ბებიამ ბაბუა ბაბუას ბაბუამ მეგობარი მეგობარს მეგობარმა მეზობელი მეზობელს მეზობელმა კოლეგა კოლეგას კოლეგამ თანამშრომელი თანამშრომელს კაცი კაცს კაცმა ქალი ქალს ქალმა ჩემი ჩემს ჩემმა";
 
 /// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
+/// A blow of any kind. The other word tells the subject: the current, the lightning, the heat or the head. These words are spellings too, and they follow the rule for a person.
+const BLOW: &str = "hit hits hitting struck strike strikes blow knocked \
+удар удара ударил ударила ударило ударили ударился ударилась вдарив вдарила вдарило вдарили вдарився вдарилась \
+schlag schläge geschlagen getroffen angeschlagen coup coups frappé frappée heurté cogné \
+golpe golpes golpeado golpeada golpeó golpeé colpo colpi colpito colpita battuto \
+uderzenie uderzył uderzyła uderzyło uderzony დარტყმა დაარტყა დაარტყეს";
 const BABY: &str = "baby babies newborn infant toddler младенец младенцу младенца грудничок новорожденный малыш малышу немовля немовляті малюк säugling baby neugeborenes kleinkind bébé nourrisson bebé lactante neonato lattante niemowlę niemowlak noworodek ჩვილი ჩვილს ახალშობილი";
 const CHILD: &str = "child children kid kids son daughter ребенок ребёнок ребенка ребенку дети детей детям дитя дите сын сыну сынок дочь дочка дочери дитина дитини дитині діти дітей син донька kind kinder kindes sohn tochter enfant enfants fils fille niño niña niños hijo hija bambino bambina bambini bimbo bimba figlio figlia dziecko dziecka dzieci dziecku syn synek córka ბავშვი ბავშვს ბავშვები შვილი შვილს";
 const PAIN: &str = "pain pains hurt hurts ache aching боль боли болит болят біль болю болить schmerz schmerzen douleur douleurs mal dolor duele dolores dolore dolori male ból bóle boli ტკივილი მტკივა სტკივა";
@@ -201,7 +207,8 @@ struct Meanings {
     can: Vec<Word>,
 }
 
-static RELATED: LazyLock<HashSet<Word>> = LazyLock::new(|| words(PEOPLE).into_iter().collect());
+static RELATED: LazyLock<HashSet<Word>> =
+    LazyLock::new(|| words(&format!("{PEOPLE} {BLOW}")).into_iter().collect());
 
 static MEANINGS: LazyLock<Meanings> = LazyLock::new(|| Meanings {
     groups: vec![
@@ -417,6 +424,33 @@ pub struct SearchIndex {
     stop: HashSet<Vec<char>>,
 }
 
+impl SearchIndex {
+    /// Two words that together are a word of a title or a name: "heat stroke" is "heatstroke" and not a stroke.
+    fn join(&self, words: Vec<Word>) -> Vec<Word> {
+        let mut joined: Vec<Word> = Vec::with_capacity(words.len());
+        for word in words {
+            if let Some(last) = joined.last_mut()
+                && last.0.len() > 2
+                && word.0.len() > 2
+            {
+                let is_latin = last.2 && word.2;
+                let text = format!("{}{}", last.1, word.1);
+                let whole = key(&text, is_latin);
+                if self.cards.iter().any(|card| {
+                    [&card.title, &card.names]
+                        .iter()
+                        .any(|part| part.words.binary_search(&whole).is_ok())
+                }) {
+                    *last = (whole, text, is_latin);
+                    continue;
+                }
+            }
+            joined.push(word);
+        }
+        joined
+    }
+}
+
 #[uniffi::export]
 impl SearchIndex {
     #[uniffi::constructor]
@@ -446,7 +480,7 @@ impl SearchIndex {
     pub fn search(&self, query: &str) -> Vec<String> {
         let query: String = query.chars().take(QUERY_LIMIT).collect();
         let typing = query.chars().next_back().is_some_and(char::is_alphanumeric);
-        let all = words(&query);
+        let all = self.join(words(&query));
         let only_stop = all
             .iter()
             .all(|word| self.stop.contains(&word.0) || RELATED.contains(word));
@@ -661,6 +695,40 @@ mod tests {
         }
         // Alone, the word is the subject.
         assert_eq!(index.search("grand-mère")[0], "fall");
+    }
+
+    #[test]
+    fn the_other_word_tells_the_subject_of_a_blow() {
+        let index = SearchIndex::new(vec![
+            entry("shock", "Удар током", "ударило удар ток", true),
+            entry("heat", "Тепловой удар", "тепловой удар", true),
+            entry("head", "Травма головы", "голова", true),
+        ]);
+        for (query, id) in [
+            ("удар по голове", "head"),
+            ("удар током", "shock"),
+            ("тепловой удар", "heat"),
+            // Alone, the word is the subject.
+            ("ударило", "shock"),
+        ] {
+            assert_eq!(index.search(query)[0], id, "{query}");
+        }
+    }
+
+    #[test]
+    fn two_words_can_be_one_name() {
+        let index = SearchIndex::new(vec![
+            entry("stroke", "Stroke", "stroke", true),
+            entry("heatstroke", "Too much heat", "heatstroke", true),
+        ]);
+        for (query, id) in [
+            ("heat stroke", "heatstroke"),
+            ("heatstroke", "heatstroke"),
+            ("stroke", "stroke"),
+            ("stroke heat", "stroke"),
+        ] {
+            assert_eq!(index.search(query)[0], id, "{query}");
+        }
     }
 
     #[test]
