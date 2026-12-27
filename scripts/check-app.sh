@@ -21,16 +21,7 @@ if [[ "$phase" != build ]]; then
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
-        probe)
-            # Finds the group of tests after which the question closes.
-            question=LuchinaUITests/PrivacyFlowTests/testSwitcherHidesADialogAndKeepsIt
-            for group in "" LuchinaUITests/PhrasebookFlowTests LuchinaUITests/PackageFlowTests LuchinaUITests/ConnectivityFlowTests LuchinaUITests/MapFlowTests LuchinaTests; do
-                echo "PROBE GROUP ${group:-alone}"
-                if [[ -n "$group" ]]; then run "$DESTINATION" -parallel-testing-enabled NO -only-testing:"$group" test-without-building > "$RUNNER_TEMP/group.log" 2>&1 || true; fi
-                run "$DESTINATION" -parallel-testing-enabled NO -only-testing:"$question" test-without-building 2>&1 | tee "$RUNNER_TEMP/question.log" || true
-                echo "PROBE RESULT ${group:-alone} $(grep -oE "KeepsIt\]' (passed|failed)" "$RUNNER_TEMP/question.log" | head -1)"
-            done
-            exit 1 ;;
+        ui) tests=(-only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests
             "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
