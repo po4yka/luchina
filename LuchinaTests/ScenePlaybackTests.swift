@@ -1,6 +1,7 @@
 import Foundation
 @testable import Luchina
 import Testing
+import UIKit
 
 @Suite struct ScenePlaybackTests {
     @Test func seekPauseReplayAndReduceMotion() {
@@ -136,8 +137,29 @@ import Testing
                             .emberSoak, .beadSweep, .airIntakes, .floodFloors,
                             .probeLine, .ripEscape, .snowBed, .waveSeries,
                             .tickLift, .forwardSeat, .roomSurvey, .insideLatch,
-                            .shopOrPasserby, .bookedTaxi, .paperBag]
-        #expect(all.filter(\.firstAidStudy).count == 102)
+                            .shopOrPasserby, .bookedTaxi, .paperBag,
+                            .campDaylight, .creekRise, .deadLimb, .fallPaths, .ridgeExposure,
+                            .tentAspect, .sparkGap, .bearSpacing,
+                            .fireVeto, .coveredAir, .fireClearance, .clearRing, .toolsFirst, .woodLayers,
+                            .flameLimits, .brushAlarm, .fireToWater,
+                            .lastHeat, .buriedGlow, .scrapeLogs, .pourAgain, .ashHover, .rimAlarm,
+                            .tentExit, .passengerHelp, .tentFlap, .coolingGrill, .levelCooksite,
+                            .outsideCylinder, .cabinAlarm,
+                            .stoveExit, .fluePath, .stoveSurvey, .stoveGap, .stoveStarters, .fuelBasket,
+                            .stoveService, .ashLid,
+                            .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot,
+                            .wildfireDrill, .buriedHeat, .wetRubble,
+                            .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch,
+                            .wasteLayers, .airAfterSpill,
+                            .innerShelter, .coverThenMove, .dustyCoat, .washAfterDust, .shelterWait,
+                            .wipeSeals, .returnNotice,
+                            .dryRefuge, .leaveTrailer, .roadCover, .wheelGap, .reportWire, .stormKit,
+                            .wetEquipment,
+                            .crashPerimeter, .crashIgnition, .crashReport, .crashCabin, .crashResponse,
+                            .crashDressing, .crashCover,
+                            .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp,
+                            .fieldVerge, .fieldBoundaries]
+        #expect(all.filter(\.firstAidStudy).count == 110)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
@@ -151,13 +173,33 @@ import Testing
         #expect(hazards.count == 15)
         #expect(hazards == VisualScene.hazardGroups.flatMap(\.scenes))
         #expect(hazards.filter { $0.comparison != nil } == [.snowBed, .waveSeries, .shopOrPasserby, .bookedTaxi])
-        struct Source: Decodable { let guide: String, version: Int, content: String }
+        let home = all.filter(\.homeStudy)
+        #expect(home.count == 81)
+        #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
+        #expect(home.filter { $0.comparison != nil }.count == 36)
+        let hidden = GuideLibrary(files: files, withdrawals: list)
+        for scene in home {
+            #expect(scene.homeSource(in: hidden, language: .english) == nil)
+        }
+        struct Source: Decodable { let guide: String, step: Int, version: Int, content: String }
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
         #expect(Set(sources.keys) == Set(all.map(\.id)))
         let codes = files.mapValues { GuideReview.content($0) }
         let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
         #expect(studies == current)
+        for scene in current.filter(\.homeStudy) {
+            let id = try #require(sources[scene.id]?.guide)
+            let guide = try #require(review.guides.first { $0.id == id })
+            let step = try #require(sources[scene.id]?.step)
+            let scope = try #require(guide.scope)
+            for language in AppLanguage.guideLanguages {
+                let label = try #require(scene.homeSource(in: review, language: language))
+                #expect(label.contains(guide.render(scope, language)))
+                #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))
+                #expect(!label.contains("{"))
+            }
+        }
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
         guard let source = current.first.flatMap({ sources[$0.id] }) else { return }
         let id = source.guide
@@ -178,6 +220,24 @@ import Testing
         #expect(VisualScene(rawValue: "alarmPress") == nil)
         #endif
     }
+
+    #if DEBUG
+    @Test(arguments: VisualScene.homeGroups.flatMap(\.scenes))
+    func homeModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
+        #expect(UIImage(systemName: scene.symbol) != nil)
+        guard scene.comparison != nil else { return }
+        // The still positions must expose the comparison even with Reduce Motion.
+        let differs = [Float(0), 0.5, 1].contains { t in
+            let first = scene.drawing(at: t).parts.filter(\.visible)
+            let second = scene.drawing(at: t, alternate: true).parts.filter(\.visible)
+            return !first.elementsEqual(second) { a, b in
+                a.center == b.center && a.size == b.size && a.shape == b.shape && a.tint == b.tint
+                    && a.rotation.vector == b.rotation.vector
+            }
+        }
+        #expect(differs)
+    }
+    #endif
 
     @Test(arguments: VisualScene.allCases)
     func zoomAndLocalization(_ scene: VisualScene) {

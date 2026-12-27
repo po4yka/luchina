@@ -99,6 +99,81 @@ extension SceneDrawing {
         rod([1.095, 0.253, -1], [1.121, 0.307, -1], radius: 0.013, .leather)
     }
 
+    /// A person already on the ground. A reply stops the check at the shoulders.
+    mutating func crashResponse(_ t: Float, alternate: Bool) {
+        let touch = phase(t, 0.035, 0.213)
+        let speak = phase(t, 0.19, 0.322)
+        let shift = alternate ? 0 : phase(t, 0.37, 0.564)
+        let lift = alternate ? 0 : phase(t, 0.573, 0.697)
+        let listen = alternate ? 0 : phase(t, 0.705, 0.896)
+        let reply = alternate ? phase(t, 0.348, 0.61) : 0
+        let move = 0.018 * (phase(t, 0.214, 0.256) - phase(t, 0.27, 0.324))
+        let breath = phase(t, 0.782, 0.89) - phase(t, 0.907, 0.992)
+        restingAdult(padding: 0, chin: lift, answer: reply, shoulderRise: move, breath: breath)
+        box([-2.15, -0.054, -0.511], [0.85, 0.108, 2.611], .silver, radius: 0.045)
+        let retreat = 0.14 + 0.063 * listen
+        let height = sqrt(0.57 * 0.57 - 0.079 * 0.079 - retreat * retreat)
+        let hip = V3(-1.641 - retreat, 0.126 + height, 0)
+        let lean = 1.106 + 0.237 * touch + 0.396 * listen - 0.247 * reply
+        let toward = simd_quatf(angle: .pi / 2, axis: rise)
+        let frame = toward * simd_quatf(angle: lean, axis: acrossFloor)
+        recoveryTorso(hip, frame, .blue)
+        let center = hip + frame.act([0, 0.641, 0])
+        let head = hip + frame.act([0, 0.924, -0.054]) + V3(0, 0.01, -0.146) * listen
+        let turn = toward * simd_quatf(angle: 1.228 - listen * 0.726, axis: acrossFloor)
+        rod(center, head, radius: 0.074, .skin)
+        face(at: head, look: turn, tiedHair: true)
+        for side: Float in [-1, 1] {
+            let shoulder = center - towardViewer * (side * 0.293)
+            let knee = V3(-1.641, 0.126, -side * 0.225)
+            let ankle = knee - acrossFloor * 0.553
+            recoveryLeg(hip - towardViewer * (0.146 * side), knee, ankle)
+            box([knee.x, 0.011, knee.z], [0.237, 0.022, 0.216], .rubber, radius: 0.01)
+            ball([knee.x, 0.062, knee.z], [0.213, 0.089, 0.197], .fabric)
+            turned(ankle + [-0.104, -0.027, 0], [0.202, 0.352, 0.198], .shoe, .fabric,
+                   rotation: toward * simd_quatf(angle: .pi / 2, axis: acrossFloor))
+            contact(knee + [-0.311, -0.126, 0], width: 0.889, depth: 0.282)
+            let atShoulder = V3(-0.789, 0.367 + move + 0.301 * (1 - touch + reply), -0.294 * side)
+            let atFace: V3 = side < 0 ? [-0.757, 0.27 + 0.035 * lift, 0.201] : [-1.122, 0.415, -0.202]
+            let wrist = atShoulder + (atFace - atShoulder) * shift + rise * (0.128 * sin(.pi * shift))
+            let elbow = recoveryElbow(shoulder, wrist, [-0.08, 0.13, -side])
+            recoveryArmLinks(shoulder, elbow, wrist, .blue)
+            let angle = 1.34 * side * shift
+            let palm = side < 0 ? V3(shift * 0.79, -1 + 1.59 * shift, 0) : -rise
+            recoveryHands(wrist, [cos(angle), 0, sin(angle)], palm, side)
+        }
+        for i in 0 ... 2 {
+            let p = head + V3(0.174 + Float(i) * 0.068, 0.023, 0.11)
+            group(visible: speak > Float(i) / 3 && shift == 0 && reply < 0.1) { d in
+                d.rod(p, p + [0.065, 0.107, 0], radius: 0.017, .amber)
+            }
+        }
+    }
+
+    /// The edge of the blanket settles first. The companion stays with the person.
+    mutating func crashCover(_ t: Float) {
+        restingAdult(padding: 0)
+        let drop = phase(t, 0.04, 0.584)
+        let release = phase(t, 0.61, 0.825)
+        let look = phase(t, 0.75, 0.979)
+        let edge = coverEdge(drop)
+        let wrap = simd_quatf(angle: 0.665 - 1.332 * drop, axis: acrossFloor)
+        let hand = edge + wrap.act([0, 0.053, -0.049]) + V3(0, 0.216, -0.148) * release
+        let head = watcher(x: -0.19, lean: 0.861 + 0.449 * drop - 0.296 * release, gaze: 0.268 - 0.975 * look,
+                           left: hand - acrossFloor * 0.293, right: hand + acrossFloor * 0.293, grip: wrap)
+        box([-0.078, -0.056, 1.108], [3.29, 0.108, 0.653], .graphite, radius: 0.024)
+        box([-0.078, 0.006, 0.893], [3.24, 0.014, 0.066], .porcelain)
+        for n in -2 ... 2 {
+            box([Float(n) * 0.663, 0.005, 1.362], [0.39, 0.012, 0.037], .sand)
+        }
+        group(visible: look > 0.11) { d in
+            for i in -1 ... 1 {
+                let a = head + V3(-0.221, Float(i) * 0.037, 0.135)
+                d.rod(a, a + [-0.119 * look, Float(i) * look * 0.052, 0.03], radius: 0.011, .amber)
+            }
+        }
+    }
+
     /// The near edge of the cover rotates down. The hands release only after it settles.
     mutating func coverAtRest(_ t: Float) {
         restingAdult(padding: 0.086)
@@ -173,7 +248,8 @@ extension SceneDrawing {
 
 private extension SceneDrawing {
     /// Hips, shoulders and heels keep their floor coordinates throughout the five floor studies.
-    mutating func restingAdult(padding: Float, loosen: Float = 0, flex: Float = 0) {
+    mutating func restingAdult(padding: Float, loosen: Float = 0, flex: Float = 0,
+                               chin: Float = 0, answer: Float = 0, shoulderRise: Float = 0, breath: Float = 0) {
         box([-0.081, -0.054, -0.511], [3.29, 0.108, 2.611], .silver, radius: 0.048)
         contact([-0.081, -0.108, -0.511], width: 3.53, depth: 2.85)
         contact([0.088, 0, 0], width: 2.748, depth: 1.29)
@@ -181,16 +257,17 @@ private extension SceneDrawing {
         let head = V3(-0.941, 0.204 + padding, 0)
         ball(hip, [0.515, 0.302, 0.368], .graphite, rotation: lying)
         turned([-0.036, 0.21, 0], [0.517, 0.085, 0.366], .knuckle, .ink, rotation: lying)
-        turned([-0.364, 0.21, 0], [0.631, 0.773, 0.419], .jacket, .teal, rotation: lying)
+        turned([-0.364, 0.21 + 0.017 * breath, 0], [0.631, 0.773, 0.419 + 0.034 * breath], .jacket, .teal, rotation: lying)
         rod([-0.663, 0.212, 0], head, radius: 0.082, .skin)
-        face(at: head, look: lying, tiedHair: false, closedEyes: true)
+        let tilt = simd_quatf(angle: 0.215 * chin - 0.079 * answer, axis: towardViewer)
+        face(at: head, look: tilt * lying, tiedHair: false, closedEyes: answer < 0.4)
         let tab = V3(-0.602 + 0.191 * loosen, 0.425 - 0.025 * loosen, 0)
         rod([-0.071, 0.386, 0], tab, radius: 0.012, .graphite)
         box(tab, [0.069, 0.022, 0.045], .amber, radius: 0.009)
         for sign: Float in [-1, 1] {
             let end = V3(-0.693, 0.386, sign * (0.047 + 0.082 * loosen))
             rod(tab, end, radius: 0.016, .fabric)
-            let shoulder = hip + V3(-0.634, 0.01, sign * 0.293)
+            let shoulder = hip + V3(-0.634, 0.01 + shoulderRise, sign * 0.293)
             let elbow = recoverySegment(shoulder, 0.415, 0.082, 0.405 * sign)
             let angle = flex * (sign > 0 ? 0.79 : 1) - 0.061
             let arm = V3(cos(angle), sin(angle), 0)

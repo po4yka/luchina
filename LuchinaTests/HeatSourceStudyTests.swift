@@ -1,0 +1,188 @@
+#if DEBUG
+import simd
+@testable import Luchina
+import Testing
+
+@Suite struct HeatSourceStudyTests {
+    private let tolerance: Float = 0.0001
+
+    private func part(_ scene: VisualScene, _ t: Float, _ size: V3, alternate: Bool = false) throws -> SceneDrawing.Part {
+        let parts = scene.drawing(at: t, alternate: alternate).parts
+        return try #require(parts.first { $0.visible && simd_distance($0.size, size) < tolerance })
+    }
+
+    @Test func openingTheTentNeverMovesAnyApplianceThroughTheDoor() throws {
+        let start = VisualScene.tentFlap.drawing(at: 0).parts
+        let outside = start.indices.filter { start[$0].center.x > 0 }
+        try #require(outside.count > 15)
+        for frame in 0 ... 40 {
+            let draw = VisualScene.tentFlap.drawing(at: Float(frame) / 40)
+            for i in outside {
+                #expect(draw.parts[i].center == start[i].center)
+                #expect(draw.parts[i].rotation.vector == start[i].rotation.vector)
+            }
+        }
+    }
+
+    @Test func cylinderValveClosesBeforeTheExchangeAndTheNewFootLandsOnThePad() throws {
+        let first = try part(.outsideCylinder, 0, [0.509, 0.088, 0.124])
+        for frame in 0 ... 60 {
+            let t = Float(frame) / 60
+            let draw = VisualScene.outsideCylinder.drawing(at: t)
+            let valve = try part(.outsideCylinder, t, first.size)
+            let feet = draw.parts.filter { $0.tint == .slate && $0.shape == .cylinder && $0.size.y == 0.094 }
+            try #require(feet.count == 2)
+            if valve.center.x < first.center.x {
+                #expect(abs(valve.rotation.act([1, 0, 0]).x) < tolerance)
+            }
+            if feet[1].center.x < 1.338 - tolerance {
+                #expect(abs(feet[0].center.y - 0.047) < tolerance)
+            }
+            if frame == 60 {
+                #expect(simd_distance(feet[1].center, [0.166, 0.112, 0.314]) < tolerance)
+            }
+        }
+    }
+
+    @Test func aButtonPressAndAnAlarmResponseAreDifferentEvents() throws {
+        func button(_ t: Float, _ alternate: Bool) throws -> Float {
+            let parts = VisualScene.cabinAlarm.drawing(at: t, alternate: alternate).parts
+            return try #require(parts.first { $0.tint == .teal }).center.z
+        }
+        let start = try button(0, false)
+        let down = try button(0.34, false)
+        #expect(down < start)
+        for frame in 0 ... 40 {
+            let t = Float(frame) / 40
+            let press = try button(t, false), silentPress = try button(t, true)
+            #expect(press == silentPress)
+            for silent in [true, false] {
+                let parts = VisualScene.cabinAlarm.drawing(at: t, alternate: silent).parts
+                let rings = parts.filter { $0.visible && $0.tint == .amber }
+                if silent || t <= 0.35 { #expect(rings.isEmpty) }
+                if !silent && t > 0.8 { #expect(rings.count == 18) }
+            }
+        }
+    }
+
+    @Test func bothStartersClearTheSillAndSettleOnTheHearth() throws {
+        for paper in [false, true] {
+            let size: V3 = paper ? [0.636, 0.022, 0.366] : [0.663, 0.066, 0.057]
+            for frame in 0 ... 40 {
+                let t = Float(frame) / 40
+                let fuel = try part(.stoveStarters, t, size, alternate: paper)
+                let bottom = fuel.center.y - size.y / 2
+                if frame == 0 { #expect(abs(bottom) < tolerance) }
+                if abs(fuel.center.z + 0.17) < 0.2 { #expect(bottom > 0.37) }
+                if frame == 40 { #expect(abs(bottom - 0.37) < tolerance) }
+            }
+        }
+    }
+
+    @Test func serviceDoorKeepsItsPivotAndClosesOnlyAfterTheLogClearsTheFrame() throws {
+        let pivot = V3(-0.557, 0.684, -0.185)
+        for frame in 0 ... 80 {
+            let t = Float(frame) / 80
+            let pane = try part(.stoveService, t, [0.961, 0.622, 0.024])
+            let log = try part(.stoveService, t, [0.764, 0.094, 0.258])
+            let hinge = pane.center - pane.rotation.act([0.55, 0, 0])
+            #expect(simd_distance(hinge, pivot) < tolerance)
+            if abs(log.center.z - pivot.z) < 0.172 {
+                #expect(pane.center.x < pivot.x && log.center.y - 0.047 > 0.37)
+            }
+            if frame == 80 {
+                #expect(abs(log.center.y - 0.047 - 0.37) < tolerance)
+                #expect(abs(pane.center.z - pivot.z) < tolerance)
+            }
+        }
+    }
+
+    @Test func basketTransferClearsTheSideWallsAndLeavesTheRejectedTrayInPlace() throws {
+        let tray = try part(.fuelBasket, 0, [1.064, 0.138, 0.352])
+        for frame in 0 ... 60 {
+            let t = Float(frame) / 60
+            let logs = VisualScene.fuelBasket.drawing(at: t).parts.filter { $0.tint == .leather && $0.size.y == 0.094 }
+            let rejected = try part(.fuelBasket, t, tray.size)
+            #expect(rejected.center == tray.center)
+            try #require(logs.count == 3)
+            for log in logs {
+                if abs(log.center.x - 0.273) < 0.574 {
+                    #expect(log.center.y - 0.047 > 0.7575)
+                }
+                if frame == 60 { #expect(abs(log.center.y - 0.047 - 0.102) < tolerance) }
+            }
+        }
+    }
+
+    @Test func ashSettlesBeforeTheCoverDescendsAndTheCoverMeetsTheMetalRim() throws {
+        let bin = try part(.ashLid, 0, [1.123, 1.062, 1.123])
+        let top = bin.center.y + bin.size.y / 2
+        for frame in 0 ... 60 {
+            let t = Float(frame) / 60
+            let cover = try part(.ashLid, t, [1.176, 0.084, 1.176])
+            let bottom = cover.center.y - cover.size.y / 2
+            #expect(bottom >= top - tolerance)
+            if bottom < top + 0.74 {
+                let ash = VisualScene.ashLid.drawing(at: t).parts.filter { $0.tint == .grayHair }
+                #expect(ash.count == 9 && ash.allSatisfy { $0.center.y < top })
+                #expect(abs(cover.center.x - bin.center.x) < tolerance)
+            }
+            if frame == 60 { #expect(abs(bottom - top) < tolerance) }
+        }
+    }
+
+    @Test func theDistantBagStaysBehindWithoutDelayingAnyone() throws {
+        let bag: V3 = [0.221, 0.288, 0.169]
+        let away = try part(.wildfireLeave, 0, bag, alternate: true)
+        for frame in 0 ... 40 {
+            let t = Float(frame) / 40
+            let carried = try part(.wildfireLeave, t, bag)
+            let left = try part(.wildfireLeave, t, bag, alternate: true)
+            let person = try part(.wildfireLeave, t, [0.212, 0.255, 0.212])
+            let other = try part(.wildfireLeave, t, person.size, alternate: true)
+            #expect(person.center == other.center && carried.center.z == person.center.z)
+            #expect(left.center == away.center)
+        }
+    }
+
+    @Test func practiceRoutesSplitAroundTheTreesAndMeetAtTheSamePoint() throws {
+        for t: Float in [0, 0.5, 1] {
+            let first = try part(.wildfireDrill, t, [0.212, 0.255, 0.212])
+            let other = try part(.wildfireDrill, t, first.size, alternate: true)
+            if t == 0.5 {
+                #expect(first.center.x < -1 && other.center.x > 1)
+            } else {
+                #expect(first.center == other.center)
+            }
+        }
+    }
+
+    @Test func retractingTheNoticeDoesNotUnplugThePhone() throws {
+        for frame in 0 ... 40 {
+            let t = Float(frame) / 40
+            let plug = try part(.shelterBulletin, t, [0.268, 0.138, 0.353])
+            let other = try part(.shelterBulletin, t, plug.size, alternate: true)
+            #expect(plug.center == other.center)
+            for withdrawn in [true, false] {
+                let draw = VisualScene.shelterBulletin.drawing(at: t, alternate: withdrawn)
+                let fill = try #require(draw.parts.first { $0.tint == .gold })
+                if fill.size.x > 0.088 {
+                    #expect(abs(plug.center.z - plug.size.z / 2 - 0.5785) < tolerance)
+                }
+                if t > 0.3 { #expect(draw.parts.contains { $0.visible && $0.tint == .teal } != withdrawn) }
+            }
+        }
+    }
+
+    @Test func liftingTheBarrierDoesNotRemoveBuriedEmbers() throws {
+        for permission in [false, true] {
+            let draw = VisualScene.buriedHeat.drawing(at: 1, alternate: permission)
+            let embers = draw.parts.filter { $0.visible && $0.tint == .amber }
+            #expect(embers.count == 7 && embers.allSatisfy { $0.center.y < 0.474 })
+            #expect(!draw.parts.contains { $0.visible && $0.tint == .silver })
+            let arm = try part(.buriedHeat, 1, [1.393, 0.133, 0.071], alternate: permission)
+            #expect((arm.center.y > 1.4) == permission)
+        }
+    }
+}
+#endif

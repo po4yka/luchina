@@ -597,7 +597,7 @@
     "start": "The outdoor figure is beside available cover, with the building fixed in the background.",
     "motion": "The figure lowers behind cover and turns face down. A separate route appears after the wave has passed.",
     "check": "The exposed side faces the ground. The approach to the building cannot start during the wave.",
-    "scene": null
+    "scene": "coverThenMove"
   },
   "radiation-emergency/5": {
     "content": "02c048c8975f2fb2",
@@ -605,7 +605,7 @@
     "start": "The arms support the outer layer with the bag open beside the body.",
     "motion": "The layer loosens without shaking and lowers into the bag. The bag moves away from the occupied area.",
     "check": "No fabric sweeps across the face and no airborne dust effect suggests vigorous handling.",
-    "scene": null
+    "scene": "dustyCoat"
   },
   "rip-current/2": {
     "content": "e1d00dd2a733750f",
@@ -677,6 +677,6 @@
     "start": "The observer has stopped on ground of unknown safety. Others stand apart.",
     "motion": "Only the voice cue changes. Both feet and the surrounding people remain where they are.",
     "check": "The voice cue causes no step, turn of the feet or approach by a bystander.",
-    "scene": null
+    "scene": "fieldVoice"
   }
 }

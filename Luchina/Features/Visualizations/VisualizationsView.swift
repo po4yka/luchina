@@ -33,10 +33,14 @@ private struct VisualizationsView: View {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
             let interactions = studies.filter(\.interactionStudy)
-            let other = studies.filter { !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy && !$0.hazardStudy }
+            let other = studies.filter {
+                !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy && !$0.hazardStudy && !$0.homeStudy
+            }
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
             #if DEBUG
+            studyGroups(VisualScene.homeGroups, in: studies, title: "Home, camp and roadside",
+                        symbol: "tent", id: "scene.homeStudies")
             studyGroups(VisualScene.hazardGroups, in: studies, title: "Safety examples",
                         symbol: "house.and.flag", id: "scene.hazardStudies")
             studyGroups(VisualScene.handGroups, in: studies, title: "Hands and objects",
@@ -133,6 +137,15 @@ private struct VisualizationsView: View {
                         if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
                         if scene.availableNow {
                             VisualizationPlayer(scene: scene, gallery: true)
+                            #if DEBUG
+                            if let source = scene.homeSource(in: .bundled, language: app.guides.language) {
+                                Divider()
+                                Text(verbatim: source)
+                                    .font(.body)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .accessibilityIdentifier("scene.homeSource")
+                            }
+                            #endif
                         } else {
                             ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
                         }

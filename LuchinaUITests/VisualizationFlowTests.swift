@@ -117,6 +117,11 @@ import XCTest
         capture("hand-contact-comparison")
     }
 
+    func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() {
+        checkSideView(group: "scene.homeStudies", scene: "scene.campDaylight", image: "camp-daylight")
+        XCTAssertTrue(app.reach(app.staticTexts["scene.homeSource"].firstMatch))
+    }
+
     func testSafetyGalleryKeepsTheSelectedWaterLevel() {
         checkSideView(group: "scene.hazardStudies", scene: "scene.floodFloors", image: "upper-floor-side")
     }

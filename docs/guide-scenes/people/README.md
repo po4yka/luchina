@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), 41 other proposals for motion and one step that keeps the text first. No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), eight models in [Home, camp and roadside](../README.md#home-camp-and-roadside), 33 other proposals for motion and one step that keeps the text first. No study has approval for use in a guide.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,10 +13,12 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 
 | Family | New steps | All steps | All Debug models |
 | --- | ---: | ---: | ---: |
-| Hands and objects | 6 | 43 | 37 |
-| Body position and movement | 23 | 85 | 63 |
-| People together | 14 | 60 | 46 |
-| Total | 43 | 188 | 146 |
+| Hands and objects | 6 | 43 | 40 |
+| Body position and movement | 23 | 85 | 66 |
+| People together | 14 | 60 | 48 |
+| Total | 43 | 188 | 154 |
+
+The new hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 
 In `nosebleed/2`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
 

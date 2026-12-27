@@ -50,6 +50,28 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case probeLine, ripEscape, snowBed, waveSeries
     case tickLift, forwardSeat, roomSurvey, insideLatch
     case shopOrPasserby, bookedTaxi, paperBag
+    case campDaylight, creekRise, deadLimb, fallPaths, ridgeExposure
+    case tentAspect, sparkGap, bearSpacing
+    case fireVeto, coveredAir, fireClearance, clearRing, toolsFirst
+    case woodLayers, flameLimits, brushAlarm, fireToWater
+    case lastHeat, buriedGlow, scrapeLogs, pourAgain, ashHover
+    case rimAlarm
+    case tentExit, passengerHelp, tentFlap, coolingGrill, levelCooksite
+    case outsideCylinder, cabinAlarm
+    case stoveExit, fluePath, stoveSurvey, stoveGap, stoveStarters
+    case fuelBasket, stoveService, ashLid
+    case wildfireLeave, wildfireLights, smokeRoom, shelterBulletin, clearLot
+    case wildfireDrill, buriedHeat, wetRubble
+    case spillExit, spreadBlocks, shardWrap, beadLift, absorbentPatch
+    case wasteLayers, airAfterSpill
+    case innerShelter, coverThenMove, dustyCoat, washAfterDust, shelterWait
+    case wipeSeals, returnNotice
+    case dryRefuge, leaveTrailer, roadCover, wheelGap, reportWire
+    case stormKit, wetEquipment
+    case crashPerimeter, crashIgnition, crashReport, crashCabin, crashResponse
+    case crashDressing, crashCover
+    case fieldStop, fieldVoice, fieldSurvey, fieldRetreat, fieldHelp
+    case fieldVerge, fieldBoundaries
     #endif
 
     var id: String { rawValue }
@@ -147,6 +169,60 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }
 
     #if DEBUG
+    static let homeGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("Campsite", [
+            .campDaylight, .creekRise, .deadLimb, .fallPaths, .ridgeExposure, .tentAspect, .sparkGap,
+            .bearSpacing,
+        ]),
+        ("Campfire", [
+            .fireVeto, .coveredAir, .fireClearance, .clearRing, .toolsFirst, .woodLayers, .flameLimits,
+            .brushAlarm, .fireToWater,
+        ]),
+        ("Putting out a campfire", [
+            .lastHeat, .buriedGlow, .scrapeLogs, .pourAgain, .ashHover, .rimAlarm,
+        ]),
+        ("Carbon monoxide at camp", [
+            .tentExit, .passengerHelp, .tentFlap, .coolingGrill, .levelCooksite, .outsideCylinder,
+            .cabinAlarm,
+        ]),
+        ("Wood stove", [
+            .stoveExit, .fluePath, .stoveSurvey, .stoveGap, .stoveStarters, .fuelBasket, .stoveService,
+            .ashLid,
+        ]),
+        ("Wildfire near home", [
+            .wildfireLeave, .wildfireLights, .smokeRoom, .shelterBulletin, .clearLot, .wildfireDrill,
+            .buriedHeat, .wetRubble,
+        ]),
+        ("Mercury spill", [
+            .spillExit, .spreadBlocks, .shardWrap, .beadLift, .absorbentPatch, .wasteLayers,
+            .airAfterSpill,
+        ]),
+        ("Radiation emergency", [
+            .innerShelter, .coverThenMove, .dustyCoat, .washAfterDust, .shelterWait, .wipeSeals,
+            .returnNotice,
+        ]),
+        ("Strong wind", [
+            .dryRefuge, .leaveTrailer, .roadCover, .wheelGap, .reportWire, .stormKit, .wetEquipment,
+        ]),
+        ("Road crash", [
+            .crashPerimeter, .crashIgnition, .crashReport, .crashCabin, .crashResponse, .crashDressing,
+            .crashCover,
+        ]),
+        ("Suspected explosive object", [
+            .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp, .fieldVerge,
+            .fieldBoundaries,
+        ]),
+    ]
+
+    // A review model may isolate one condition. Keep the original scope and full step together.
+    func homeSource(in library: GuideLibrary, language: AppLanguage) -> String? {
+        guard homeStudy, let source = Self.studySources[id],
+              let guide = library.guides.first(where: source.matches), let scope = guide.scope else { return nil }
+        let step = guide.steps[source.step - 1]
+        let heading = guide.render(guide.title, language) + " · \(source.step)/\(guide.steps.count)"
+        return [heading, guide.render(scope, language), guide.render(step.text, language)].joined(separator: "\n\n")
+    }
+
     static let hazardGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("At home and at camp", [.emberSoak, .beadSweep, .airIntakes, .floodFloors]),
         ("Snow and water", [.probeLine, .ripEscape, .snowBed, .waveSeries]),
@@ -175,6 +251,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
     ]
     #endif
+
+    var homeStudy: Bool {
+        #if DEBUG
+        Self.homeGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
 
     var hazardStudy: Bool {
         #if DEBUG
@@ -245,6 +329,42 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .waveSeries: "Officials permit return"
         case .shopOrPasserby: "Towards a passerby"
         case .bookedTaxi: "Different car details"
+        case .fireVeto: "Strong wind"
+        case .clearRing: "New pit permitted"
+        case .brushAlarm: "Flying ember"
+        case .fireToWater: "Hot ash"
+        case .buriedGlow: "Snowfall"
+        case .pourAgain: "Cold, no smoke or steam"
+        case .ashHover: "No heat felt"
+        case .rimAlarm: "Embers beyond the rim"
+        case .tentExit: "Caravan exit"
+        case .cabinAlarm: "No alarm sound"
+        case .stoveExit: "Confusion as well"
+        case .stoveStarters: "Use newspaper"
+        case .wildfireLeave: "Bag out of reach"
+        case .smokeRoom: "Order to leave"
+        case .shelterBulletin: "Opening notice withdrawn"
+        case .wildfireDrill: "Other practice route"
+        case .buriedHeat: "Return permitted"
+        case .beadLift: "Two pieces of cardboard"
+        case .absorbentPatch: "Whole curtain"
+        case .airAfterSpill: "Illness during ventilation"
+        case .innerShelter: "Basement view"
+        case .washAfterDust: "No washing facilities"
+        case .shelterWait: "Officials allow exit"
+        case .returnNotice: "Later return notice"
+        case .dryRefuge: "Possible flooding"
+        case .roadCover: "No car nearby"
+        case .wheelGap: "No sturdy building"
+        case .wetEquipment: "Standing in water"
+        case .crashPerimeter: "Fire at the scene"
+        case .crashIgnition: "No first aid kit"
+        case .crashReport: "Three cars, opposite direction"
+        case .crashCabin: "Fire inside the car"
+        case .crashResponse: "The person replies"
+        case .crashDressing: "No embedded object"
+        case .fieldRetreat: "Uncertain ground"
+        case .fieldVerge: "Warning on the road"
         #endif
         default: nil
         }
@@ -281,6 +401,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .soapInstead, .tapDecision, .wipeAndGel, .floodSkin,
              .cleanupHands, .separateBedding, .workClothes: true
         case .tickLift, .forwardSeat: true
+        case .tentExit, .passengerHelp, .stoveExit, .airAfterSpill, .washAfterDust, .crashResponse,
+             .crashDressing, .crashCover: true
         default: false
         }
         #else
@@ -464,6 +586,87 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shopOrPasserby: "storefront.fill"
         case .bookedTaxi: "car.fill"
         case .paperBag: "bag.fill"
+        case .campDaylight: "sun.max"
+        case .creekRise: "water.waves"
+        case .deadLimb: "tree"
+        case .fallPaths: "mountain.2"
+        case .ridgeExposure: "cloud.bolt"
+        case .tentAspect: "tent"
+        case .sparkGap: "sparkles"
+        case .bearSpacing: "ruler"
+        case .fireVeto: "wind"
+        case .coveredAir: "tent"
+        case .fireClearance: "arrow.up.and.down"
+        case .clearRing: "circle.dashed"
+        case .toolsFirst: "waterbottle"
+        case .woodLayers: "tree"
+        case .flameLimits: "ruler"
+        case .brushAlarm: "phone"
+        case .fireToWater: "drop"
+        case .lastHeat: "flame"
+        case .buriedGlow: "cloud.rain"
+        case .scrapeLogs: "arrow.left.arrow.right"
+        case .pourAgain: "arrow.triangle.2.circlepath"
+        case .ashHover: "hand.raised"
+        case .rimAlarm: "phone"
+        case .tentExit: "tent"
+        case .passengerHelp: "cross.case"
+        case .tentFlap: "tent.2"
+        case .coolingGrill: "clock"
+        case .levelCooksite: "tent.2"
+        case .outsideCylinder: "cylinder"
+        case .cabinAlarm: "speaker.wave.2"
+        case .stoveExit: "door.left.hand.open"
+        case .fluePath: "window.casement"
+        case .stoveSurvey: "house"
+        case .stoveGap: "ruler"
+        case .stoveStarters: "newspaper"
+        case .fuelBasket: "basket"
+        case .stoveService: "door.left.hand.closed"
+        case .ashLid: "cylinder"
+        case .wildfireLeave: "figure.walk"
+        case .wildfireLights: "lightbulb"
+        case .smokeRoom: "window.casement"
+        case .shelterBulletin: "cable.connector"
+        case .clearLot: "house"
+        case .wildfireDrill: "point.topleft.down.to.point.bottomright.curvepath"
+        case .buriedHeat: "tree"
+        case .wetRubble: "tshirt"
+        case .spillExit: "door.left.hand.open"
+        case .spreadBlocks: "nosign"
+        case .shardWrap: "hand.raised.fill"
+        case .beadLift: "eyedropper"
+        case .absorbentPatch: "scissors"
+        case .wasteLayers: "bag.fill"
+        case .airAfterSpill: "wind"
+        case .innerShelter: "building.2"
+        case .coverThenMove: "figure.fall"
+        case .dustyCoat: "jacket"
+        case .washAfterDust: "shower.fill"
+        case .shelterWait: "clock"
+        case .wipeSeals: "takeoutbag.and.cup.and.straw"
+        case .returnNotice: "radio"
+        case .dryRefuge: "house.fill"
+        case .leaveTrailer: "building"
+        case .roadCover: "car.fill"
+        case .wheelGap: "steeringwheel"
+        case .reportWire: "bolt.trianglebadge.exclamationmark"
+        case .stormKit: "battery.100.bolt"
+        case .wetEquipment: "powerplug.fill"
+        case .crashPerimeter: "exclamationmark.triangle"
+        case .crashIgnition: "engine.combustion"
+        case .crashReport: "arrow.left.arrow.right"
+        case .crashCabin: "car.side"
+        case .crashResponse: "person.2"
+        case .crashDressing: "bandage"
+        case .crashCover: "person.2"
+        case .fieldStop: "hand.raised"
+        case .fieldVoice: "person.wave.2"
+        case .fieldSurvey: "eye"
+        case .fieldRetreat: "arrow.left"
+        case .fieldHelp: "person.wave.2"
+        case .fieldVerge: "car.side"
+        case .fieldBoundaries: "building.2"
         #endif
         }
     }
@@ -646,6 +849,87 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shopOrPasserby: app.text("Two ways to reach people", table: "Visualizations")
         case .bookedTaxi: app.text("Compare the taxi with the booking", table: "Visualizations")
         case .paperBag: app.text("Clothes in a paper bag", table: "Visualizations")
+        case .campDaylight: app.text("Before dusk", table: "Visualizations")
+        case .creekRise: app.text("Flood marks", table: "Visualizations")
+        case .deadLimb: app.text("Below a dead branch", table: "Visualizations")
+        case .fallPaths: app.text("Below the slope", table: "Visualizations")
+        case .ridgeExposure: app.text("Exposed ground", table: "Visualizations")
+        case .tentAspect: app.text("Wind and slope", table: "Visualizations")
+        case .sparkGap: app.text("Sparks and fabric", table: "Visualizations")
+        case .bearSpacing: app.text("Two distances", table: "Visualizations")
+        case .fireVeto: app.text("When fire is ruled out", table: "Visualizations")
+        case .coveredAir: app.text("Enclosed shelters", table: "Visualizations")
+        case .fireClearance: app.text("Space above a fire", table: "Visualizations")
+        case .clearRing: app.text("The cleared circle", table: "Visualizations")
+        case .toolsFirst: app.text("Water and shovel first", table: "Visualizations")
+        case .woodLayers: app.text("Layers of dry wood", table: "Visualizations")
+        case .flameLimits: app.text("Height and width", table: "Visualizations")
+        case .brushAlarm: app.text("Fire in vegetation", table: "Visualizations")
+        case .fireToWater: app.text("Before leaving camp", table: "Visualizations")
+        case .lastHeat: app.text("Heat after the flame", table: "Visualizations")
+        case .buriedGlow: app.text("Heat under the surface", table: "Visualizations")
+        case .scrapeLogs: app.text("Edge of the shovel", table: "Visualizations")
+        case .pourAgain: app.text("Water, then stir", table: "Visualizations")
+        case .ashHover: app.text("Above the ash", table: "Visualizations")
+        case .rimAlarm: app.text("Beyond the fire ring", table: "Visualizations")
+        case .tentExit: app.text("Out of the tent", table: "Visualizations")
+        case .passengerHelp: app.text("The passenger seat", table: "Visualizations")
+        case .tentFlap: app.text("Open entrance", table: "Visualizations")
+        case .coolingGrill: app.text("After cooking", table: "Visualizations")
+        case .levelCooksite: app.text("Cooking in the open", table: "Visualizations")
+        case .outsideCylinder: app.text("Outdoor gas supply", table: "Visualizations")
+        case .cabinAlarm: app.text("Alarm test", table: "Visualizations")
+        case .stoveExit: app.text("Out of the stove room", table: "Visualizations")
+        case .fluePath: app.text("Window and flue", table: "Visualizations")
+        case .stoveSurvey: app.text("Two stove rooms", table: "Visualizations")
+        case .stoveGap: app.text("Space by the stove", table: "Visualizations")
+        case .stoveStarters: app.text("Dry kindling", table: "Visualizations")
+        case .fuelBasket: app.text("Split wood", table: "Visualizations")
+        case .stoveService: app.text("Stove door travel", table: "Visualizations")
+        case .ashLid: app.text("Covered ash container", table: "Visualizations")
+        case .wildfireLeave: app.text("Leaving without delay", table: "Visualizations")
+        case .wildfireLights: app.text("Location and lights", table: "Visualizations")
+        case .smokeRoom: app.text("Smoke or an order to leave", table: "Visualizations")
+        case .shelterBulletin: app.text("Bulletin and charging", table: "Visualizations")
+        case .clearLot: app.text("Clear zone and hose", table: "Visualizations")
+        case .wildfireDrill: app.text("Two practice routes", table: "Visualizations")
+        case .buriedHeat: app.text("Heat below ground", table: "Visualizations")
+        case .wetRubble: app.text("Clothing and dust", table: "Visualizations")
+        case .spillExit: app.text("Clear of the spill", table: "Visualizations")
+        case .spreadBlocks: app.text("How mercury spreads", table: "Visualizations")
+        case .shardWrap: app.text("Glass in a towel", table: "Visualizations")
+        case .beadLift: app.text("Beads and tape", table: "Visualizations")
+        case .absorbentPatch: app.text("Carpet or curtain", table: "Visualizations")
+        case .wasteLayers: app.text("Outer waste bag", table: "Visualizations")
+        case .airAfterSpill: app.text("After the cleanup", table: "Visualizations")
+        case .innerShelter: app.text("Walls around shelter", table: "Visualizations")
+        case .coverThenMove: app.text("Behind cover", table: "Visualizations")
+        case .dustyCoat: app.text("Outer layer and bag", table: "Visualizations")
+        case .washAfterDust: app.text("Dust on hair and skin", table: "Visualizations")
+        case .shelterWait: app.text("Waiting for clearance", table: "Visualizations")
+        case .wipeSeals: app.text("Sealed food container", table: "Visualizations")
+        case .returnNotice: app.text("Two permissions", table: "Visualizations")
+        case .dryRefuge: app.text("Flood risk below", table: "Visualizations")
+        case .leaveTrailer: app.text("Before the gusts", table: "Visualizations")
+        case .roadCover: app.text("Off the roadside", table: "Visualizations")
+        case .wheelGap: app.text("Grip and distance", table: "Visualizations")
+        case .reportWire: app.text("Wire on the ground", table: "Visualizations")
+        case .stormKit: app.text("Before the wind rises", table: "Visualizations")
+        case .wetEquipment: app.text("Water and electricity", table: "Visualizations")
+        case .crashPerimeter: app.text("Approaching traffic", table: "Visualizations")
+        case .crashIgnition: app.text("Two engines at rest", table: "Visualizations")
+        case .crashReport: app.text("Details from the road", table: "Visualizations")
+        case .crashCabin: app.text("Cabin and helmet", table: "Visualizations")
+        case .crashResponse: app.text("Response at the scene", table: "Visualizations")
+        case .crashDressing: app.text("Space between pads", table: "Visualizations")
+        case .crashCover: app.text("A companion stays", table: "Visualizations")
+        case .fieldStop: app.text("An object in the distance", table: "Visualizations")
+        case .fieldVoice: app.text("Warning by voice", table: "Visualizations")
+        case .fieldSurvey: app.text("Looking from one spot", table: "Visualizations")
+        case .fieldRetreat: app.text("Confirmed path", table: "Visualizations")
+        case .fieldHelp: app.text("Calling out from a stop", table: "Visualizations")
+        case .fieldVerge: app.text("Road and shoulder", table: "Visualizations")
+        case .fieldBoundaries: app.text("Beyond the boundary", table: "Visualizations")
         #endif
         }
     }
@@ -846,6 +1130,87 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shopOrPasserby: app.text("The marker leads into an open shop or to a passerby. Both paths avoid the narrow phone box.", table: "Visualizations")
         case .bookedTaxi: app.text("Shapes stand for the car details in the booking and on the taxi. Compare them before getting in. They cannot confirm a licence.", table: "Visualizations")
         case .paperBag: app.text("An unwashed shirt goes into a paper bag. The cutaway shows it inside. The other objects stay in place.", table: "Visualizations")
+        case .campDaylight: app.text("The tent rises after the ground check, while the sun is still up.", table: "Visualizations")
+        case .creekRise: app.text("The island floods. Water can rise above the driftwood.", table: "Visualizations")
+        case .deadLimb: app.text("The lines connect dead wood to the ground below.", table: "Visualizations")
+        case .fallPaths: app.text("The example paths end below the cliff and snow slope.", table: "Visualizations")
+        case .ridgeExposure: app.text("The ridge and the centre of the field stay empty in a storm.", table: "Visualizations")
+        case .tentAspect: app.text("The entrance faces away from the wind. The pillow marks the uphill end.", table: "Visualizations")
+        case .sparkGap: app.text("The tent stands apart from the fire and cooking area. The sketch has no scale.", table: "Visualizations")
+        case .bearSpacing: app.text("Both distances start at the sleeping area. The guide gives the minimums.", table: "Visualizations")
+        case .fireVeto: app.text("Both examples leave the ground intact and the matches unused.", table: "Visualizations")
+        case .coveredAir: app.text("No fire inside. Clear air cannot rule out carbon monoxide.", table: "Visualizations")
+        case .fireClearance: app.text("The vertical guide spans three flame heights. The side gap is separate.", table: "Visualizations")
+        case .clearRing: app.text("The marked diameter extends beyond the rim. Only the second example shows permitted digging.", table: "Visualizations")
+        case .toolsFirst: app.text("Both tools arrive before the flame. The adult stays beside the pit.", table: "Visualizations")
+        case .woodLayers: app.text("Fine tinder reaches the centre before the sticks and larger pieces.", table: "Visualizations")
+        case .flameLimits: app.text("Two guides frame the fire. Discarded items stay apart.", table: "Visualizations")
+        case .brushAlarm: app.text("Either event reveals the emergency call symbol. No call is made.", table: "Visualizations")
+        case .fireToWater: app.text("The pack stays in place. The water and shovel move to the pit.", table: "Visualizations")
+        case .lastHeat: app.text("The flame and smoke fade. The heat symbol remains above the ash.", table: "Visualizations")
+        case .buriedGlow: app.text("The section shows an ember beneath a wet surface.", table: "Visualizations")
+        case .scrapeLogs: app.text("The blade stirs the wet ash and scrapes embers off the wood.", table: "Visualizations")
+        case .pourAgain: app.text("Heat can remain after stirring. The example sets no number of repeats.", table: "Visualizations")
+        case .ashHover: app.text("The back of the hand stays clear of the ash. The model cannot sense heat.", table: "Visualizations")
+        case .rimAlarm: app.text("The fire crosses the rim or throws embers. The phone shows the call symbol only.", table: "Visualizations")
+        case .tentExit: app.text("Both people move into the open air.", table: "Visualizations")
+        case .passengerHelp: app.text("Someone else takes the wheel in this example.", table: "Visualizations")
+        case .tentFlap: app.text("The flap opens. Portable appliances stay outside.", table: "Visualizations")
+        case .coolingGrill: app.text("The grill stays outside. Gas can still escape for hours.", table: "Visualizations")
+        case .levelCooksite: app.text("The line measures the gap between the tent and the caravan.", table: "Visualizations")
+        case .outsideCylinder: app.text("The gas supply closes before the cylinder moves.", table: "Visualizations")
+        case .cabinAlarm: app.text("The arcs represent a sound after the test button goes in.", table: "Visualizations")
+        case .stoveExit: app.text("Both people leave. The call symbol shows the urgent case.", table: "Visualizations")
+        case .fluePath: app.text("The stove goes out. The window opens. The flue stays open.", table: "Visualizations")
+        case .stoveSurvey: app.text("A detector in each room and a separate chimney inspection.", table: "Visualizations")
+        case .stoveGap: app.text("The gap starts at the outer face of the stove.", table: "Visualizations")
+        case .stoveStarters: app.text("Dry sticks or newspaper move through the stove opening.", table: "Visualizations")
+        case .fuelBasket: app.text("Only the dry split logs go in the basket. Appearance alone cannot show dryness.", table: "Visualizations")
+        case .stoveService: app.text("The door opens for the log and closes behind it.", table: "Visualizations")
+        case .ashLid: app.text("Ash enters the metal container before the lid meets the rim.", table: "Visualizations")
+        case .wildfireLeave: app.text("Both departures start at once, even with the bag out of reach.", table: "Visualizations")
+        case .wildfireLights: app.text("Lights mark the blocked house. No rescue is confirmed.", table: "Visualizations")
+        case .smokeRoom: app.text("Staying inside applies to smoke alone without an order to leave.", table: "Visualizations")
+        case .shelterBulletin: app.text("The cable connects independently of the shelter notice.", table: "Visualizations")
+        case .clearLot: app.text("The zone starts at the wall. The hose extends from the tap.", table: "Visualizations")
+        case .wildfireDrill: app.text("Both practice routes lead the household and pet to one place.", table: "Visualizations")
+        case .buriedHeat: app.text("Heat can remain below the surface even after permission to return.", table: "Visualizations")
+        case .wetRubble: app.text("The clothing is in place before the water reaches the debris.", table: "Visualizations")
+        case .spillExit: app.text("The family and pet leave without crossing the beads.", table: "Visualizations")
+        case .spreadBlocks: app.text("Bars mark four things to avoid. The beads stay still.", table: "Visualizations")
+        case .shardWrap: app.text("Gloved hands fold the paper around the glass before it enters the bag.", table: "Visualizations")
+        case .beadLift: app.text("The larger beads go onto damp paper. Tape lifts the smaller ones.", table: "Visualizations")
+        case .absorbentPatch: app.text("Only the affected carpet patch moves. The curtain comes away whole.", table: "Visualizations")
+        case .wasteLayers: app.text("The closed bag and used gloves go into a second bag before labelling.", table: "Visualizations")
+        case .airAfterSpill: app.text("The window stays open. The child and pet stay outside the room.", table: "Visualizations")
+        case .innerShelter: app.text("The person and pet move behind the inner walls, away from windows.", table: "Visualizations")
+        case .coverThenMove: app.text("The person lies face down. The route appears only after the wave passes.", table: "Visualizations")
+        case .dustyCoat: app.text("The outer layer goes into the bag without passing over the face.", table: "Visualizations")
+        case .washAfterDust: app.text("Compare soap and water with a clean damp cloth when washing is not possible.", table: "Visualizations")
+        case .shelterWait: app.text("The clock alone does not open the exit. Immediate danger is a separate case.", table: "Visualizations")
+        case .wipeSeals: app.text("The damp cloth wipes the closed can and goes into a separate bag.", table: "Visualizations")
+        case .returnNotice: app.text("The departure notice alone does not allow a return.", table: "Visualizations")
+        case .dryRefuge: app.text("If flooding is possible, the route ends in an interior room above ground.", table: "Visualizations")
+        case .leaveTrailer: app.text("The person reaches the solid building before the wind picks up.", table: "Visualizations")
+        case .roadCover: app.text("With no solid building nearby, compare a car and cover away from trees and lines.", table: "Visualizations")
+        case .wheelGap: app.text("Both hands hold the wheel as speed falls and the gap to the truck grows.", table: "Visualizations")
+        case .reportWire: app.text("The person stops well short of the fallen wire. The phone only illustrates a report.", table: "Visualizations")
+        case .stormKit: app.text("The outdoor chair moves inside while the phone charges and supplies come together.", table: "Visualizations")
+        case .wetEquipment: app.text("Wet equipment or standing in water rules out touching the equipment.", table: "Visualizations")
+        case .crashPerimeter: app.text("The marker stops short of the vehicles when there is a fire.", table: "Visualizations")
+        case .crashIgnition: app.text("Both shafts stop before the kit opens to reveal gloves.", table: "Visualizations")
+        case .crashReport: app.text("Match the pin, direction and vehicle count to the diagram.", table: "Visualizations")
+        case .crashCabin: app.text("The danger inside changes. The separate helmet example stays the same.", table: "Visualizations")
+        case .crashResponse: app.text("Only the example with no reply continues to the breathing check.", table: "Visualizations")
+        case .crashDressing: app.text("The pads leave a gap. Only the view without an object shows pressure at the centre.", table: "Visualizations")
+        case .crashCover: app.text("The cover settles while the helper stays beside the person.", table: "Visualizations")
+        case .fieldStop: app.text("The stop sign rises. The gap to the object stays open.", table: "Visualizations")
+        case .fieldVoice: app.text("The voice carries between two people. Both keep their feet still.", table: "Visualizations")
+        case .fieldSurvey: app.text("The gaze turns towards the road. The ground between remains uncertain.", table: "Visualizations")
+        case .fieldRetreat: app.text("The marker moves back only on the confirmed safe path.", table: "Visualizations")
+        case .fieldHelp: app.text("The call goes out. The observer stays clear of the uncertain area.", table: "Visualizations")
+        case .fieldVerge: app.text("The car stops before a warning sign. It stays off the shoulder.", table: "Visualizations")
+        case .fieldBoundaries: app.text("The building, vehicle, object and pit stay beyond the line.", table: "Visualizations")
         #endif
         }
     }
@@ -854,7 +1219,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
         // These studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy || handStudy || hazardStudy ? p : p * p * (3 - 2 * p)
+        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -1032,6 +1397,87 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shopOrPasserby: drawing.shopOrPasserby(t, alternate: alternate)
         case .bookedTaxi: drawing.bookedTaxi(t, alternate: alternate)
         case .paperBag: drawing.paperBag(t)
+        case .campDaylight: drawing.campDaylight(t)
+        case .creekRise: drawing.creekRise(t)
+        case .deadLimb: drawing.deadLimb(t)
+        case .fallPaths: drawing.fallPaths(t)
+        case .ridgeExposure: drawing.ridgeExposure(t)
+        case .tentAspect: drawing.tentAspect(t)
+        case .sparkGap: drawing.sparkGap(t)
+        case .bearSpacing: drawing.bearSpacing(t)
+        case .fireVeto: drawing.fireVeto(t, alternate: alternate)
+        case .coveredAir: drawing.coveredAir(t)
+        case .fireClearance: drawing.fireClearance(t)
+        case .clearRing: drawing.clearRing(t, alternate: alternate)
+        case .toolsFirst: drawing.toolsFirst(t)
+        case .woodLayers: drawing.woodLayers(t)
+        case .flameLimits: drawing.flameLimits(t)
+        case .brushAlarm: drawing.brushAlarm(t, alternate: alternate)
+        case .fireToWater: drawing.fireToWater(t, alternate: alternate)
+        case .lastHeat: drawing.lastHeat(t)
+        case .buriedGlow: drawing.buriedGlow(t, alternate: alternate)
+        case .scrapeLogs: drawing.scrapeLogs(t)
+        case .pourAgain: drawing.pourAgain(t, alternate: alternate)
+        case .ashHover: drawing.ashHover(t, alternate: alternate)
+        case .rimAlarm: drawing.rimAlarm(t, alternate: alternate)
+        case .tentExit: drawing.tentExit(t, alternate: alternate)
+        case .passengerHelp: drawing.passengerHelp(t)
+        case .tentFlap: drawing.tentFlap(t)
+        case .coolingGrill: drawing.coolingGrill(t)
+        case .levelCooksite: drawing.levelCooksite(t)
+        case .outsideCylinder: drawing.outsideCylinder(t)
+        case .cabinAlarm: drawing.cabinAlarm(t, alternate: alternate)
+        case .stoveExit: drawing.stoveExit(t, alternate: alternate)
+        case .fluePath: drawing.fluePath(t)
+        case .stoveSurvey: drawing.stoveSurvey(t)
+        case .stoveGap: drawing.stoveGap(t)
+        case .stoveStarters: drawing.stoveStarters(t, alternate: alternate)
+        case .fuelBasket: drawing.fuelBasket(t)
+        case .stoveService: drawing.stoveService(t)
+        case .ashLid: drawing.ashLid(t)
+        case .wildfireLeave: drawing.wildfireLeave(t, alternate: alternate)
+        case .wildfireLights: drawing.wildfireLights(t)
+        case .smokeRoom: drawing.smokeRoom(t, alternate: alternate)
+        case .shelterBulletin: drawing.shelterBulletin(t, alternate: alternate)
+        case .clearLot: drawing.clearLot(t)
+        case .wildfireDrill: drawing.wildfireDrill(t, alternate: alternate)
+        case .buriedHeat: drawing.buriedHeat(t, alternate: alternate)
+        case .wetRubble: drawing.wetRubble(t)
+        case .spillExit: drawing.spillExit(t)
+        case .spreadBlocks: drawing.spreadBlocks(t)
+        case .shardWrap: drawing.shardWrap(t)
+        case .beadLift: drawing.beadLift(t, alternate: alternate)
+        case .absorbentPatch: drawing.absorbentPatch(t, alternate: alternate)
+        case .wasteLayers: drawing.wasteLayers(t)
+        case .airAfterSpill: drawing.airAfterSpill(t, alternate: alternate)
+        case .innerShelter: drawing.innerShelter(t, alternate: alternate)
+        case .coverThenMove: drawing.coverThenMove(t)
+        case .dustyCoat: drawing.dustyCoat(t)
+        case .washAfterDust: drawing.washAfterDust(t, alternate: alternate)
+        case .shelterWait: drawing.shelterWait(t, alternate: alternate)
+        case .wipeSeals: drawing.wipeSeals(t)
+        case .returnNotice: drawing.returnNotice(t, alternate: alternate)
+        case .dryRefuge: drawing.dryRefuge(t, alternate: alternate)
+        case .leaveTrailer: drawing.leaveTrailer(t)
+        case .roadCover: drawing.roadCover(t, alternate: alternate)
+        case .wheelGap: drawing.wheelGap(t, alternate: alternate)
+        case .reportWire: drawing.reportWire(t)
+        case .stormKit: drawing.stormKit(t)
+        case .wetEquipment: drawing.wetEquipment(t, alternate: alternate)
+        case .crashPerimeter: drawing.crashPerimeter(t, alternate: alternate)
+        case .crashIgnition: drawing.crashIgnition(t, alternate: alternate)
+        case .crashReport: drawing.crashReport(t, alternate: alternate)
+        case .crashCabin: drawing.crashCabin(t, alternate: alternate)
+        case .crashResponse: drawing.crashResponse(t, alternate: alternate)
+        case .crashDressing: drawing.crashDressing(t, alternate: alternate)
+        case .crashCover: drawing.crashCover(t)
+        case .fieldStop: drawing.fieldStop(t)
+        case .fieldVoice: drawing.fieldVoice(t)
+        case .fieldSurvey: drawing.fieldSurvey(t)
+        case .fieldRetreat: drawing.fieldRetreat(t, alternate: alternate)
+        case .fieldHelp: drawing.fieldHelp(t)
+        case .fieldVerge: drawing.fieldVerge(t, alternate: alternate)
+        case .fieldBoundaries: drawing.fieldBoundaries(t)
         #endif
         }
         return drawing

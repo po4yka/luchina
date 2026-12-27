@@ -106,6 +106,43 @@ extension SceneDrawing {
                     rotation: WoundSite.reach(0.48), scale: 0.61)
     }
 
+    /// Keep the centre clear when an object projects from the site.
+    mutating func crashDressing(_ t: Float, alternate: Bool) {
+        washStand()
+        supportedForearm()
+        let approach = phase(t, 0.152, 0.639)
+        let press = phase(t, 0.661, 0.923)
+        let y = WoundSite.top
+        ball([0, y + 0.002, 0], [0.211, 0.015, 0.164], .clay)
+        group(visible: !alternate) { d in
+            d.box([0, y + 0.211, 0], [0.099, 0.441, 0.148], .slate, radius: 0.015,
+                  rotation: simd_quatf(angle: -0.071, axis: [0, 0, 1]))
+            for side: Float in [-1, 1] {
+                let u = side < 0 ? phase(t, 0.15, 0.48) : phase(t, 0.49, 0.821)
+                let x = (0.234 + 0.188 * (1 - u)) * side
+                let surface = y + 0.345 * (1 - u)
+                for k in 0 ... 3 {
+                    d.box([x, surface + 0.035 + Float(k) * 0.067, 0], [0.27, 0.07, 0.396],
+                          k == 1 ? .silver : .porcelain, radius: 0.028)
+                }
+                d.foldGrip([x, surface + 0.271, 0], .sky, left: side < 0,
+                           release: phase(t, side < 0 ? 0.48 : 0.83, side < 0 ? 0.627 : 0.985), glove: true)
+            }
+        }
+        group(visible: alternate) { d in
+            let thickness = 0.112 - 0.049 * press
+            let offset = 0.011 + 0.305 * (1 - approach)
+            for i in -4 ... 4 {
+                let angle = Float(i) * 0.154
+                let center = WoundSite.point(0, angle, offset + thickness / 2)
+                d.box(center, [0.578, thickness, 0.059], .porcelain, radius: 0.011,
+                      rotation: WoundSite.roll(angle))
+            }
+            d.workingHand(at: [0, y + offset + thickness, 0], .palm(curl: 0.022, spread: 0.086),
+                          scale: 0.55, glove: true)
+        }
+    }
+
     mutating func bitePressure(_ t: Float) {
         washStand()
         supportedForearm()
