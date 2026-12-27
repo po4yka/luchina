@@ -92,7 +92,7 @@ Follow 019–023 with 024–026, then connect purchases, reminders and views. Te
 
 These items do not block the 0.3 exit. Start with LUC-045 through LUC-049. Every tool must work in airplane mode without a download. Ask for a permission only when the user opens a tool that needs it. Explain what still works after a refusal. Check sensors, light and sound on a physical iPhone.
 
-Status on 26 December 2026: LUC-045 through LUC-055 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. LUC-056 and LUC-057 are not started.
+Status on 27 December 2026: LUC-045 through LUC-057 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. The buttons for water and hospital need a map, and no map is available to users yet. See [Preparedness experience](EXPERIENCE.md).
 
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
@@ -225,6 +225,8 @@ P0. Allow 2–3 weeks. Complete the five mode workflows in the [specification](S
 
 Test widgets, Shortcuts, App Intents, the Action button, timers, notifications and Live Activities without private lock screen data. Confirm the user can always decline suggested modes.
 
+Status on 27 December 2026: the modes, the optional setup, the readiness check, the simple view, one widget, one control and one App Intent are implemented and pass the simulator checks. The widget, the control and the intent open only public functions. Open: the lock screen, the Action button and Siri phrases on a physical iPhone, and signing of the widget extension. The evacuation guide stays hidden until the owner approves it. No Live Activity exists. See [Preparedness experience](EXPERIENCE.md).
+
 ## 1.0 — Release decision
 
 Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52 engineering weeks for one developer. This estimate excludes waiting for independent reviewers, content production and translations.
@@ -256,7 +258,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
 
-Status on 26 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals, adds them to a set only on request and shows code and tables, but this was tested only with a book that the project made. No real manual was opened, and the Git manual needs its exact source text beside the file before publication. The other items of this table are not started.
+Status on 27 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals and adds them to a set only on request. The real files of Git, Python and ArchWiki open in the simulator, and their search works. The Git manual needs its version, the license text and its exact source text beside the file before publication. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and native speakers for the search words. See [Search](SEARCH.md). The other items of this table are not started.
 
 ## Language rollout
 

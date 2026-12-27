@@ -13,7 +13,6 @@ After a change of the libraries, run `./scripts/collect-licenses.py`. It writes 
 | Routes | [valhalla-mobile](https://github.com/Rallista/valhalla-mobile) 0.6.6 | MIT, Valhalla MIT | LUC-069 | Calculates walking and driving routes from local tiles. The version is below 1.0, so expect interface changes. The app uses the released binary through `Packages/RouteLibrary`, not the package of the project. |
 | Books in ZIM format | [CoreKiwix](https://github.com/kiwix/kiwix-apple) 15.0.0 with libkiwix and libzim | GPL-3.0-or-later, GPL-2.0-or-later | LUC-072, 073, 075, 080 | Reads the book files of Kiwix and the search index inside them. The app does not read the [Kiwix catalog](BOOKS.md#books-and-packages). Requires the [project license](#project-license) to be GPL-3.0-or-later. |
 | Books in EPUB format | [Readium](https://github.com/readium/swift-toolkit) 3.11.1 | BSD-3-Clause | LUC-073 | Add it only if the catalog contains EPUB books. |
-| Search in guides and places | [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 | MIT | LUC-068, 075 | Runs in the Rust core. See the [language gaps](#language-gaps). |
 | Local model | [LiteRT-LM](https://github.com/google-ai-edge/LiteRT-LM) 0.21.0 | Apache-2.0 | LUC-076, 077 | Has a Swift package and can be built from source. Compare it with [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) in the experiments. |
 | Live connection between phones | [snow](https://github.com/mcginty/snow) 0.10.3 | Apache-2.0 or MIT | LUC-058, 079 | In the app since 0.6. Implements the Noise protocol in Rust. Trail of Bits audited an earlier version in 2024. |
 | Transfer with several QR codes | [ur](https://github.com/dspicher/ur-rs) 0.5.2 | MIT | 0.6 QR transfer | In the app since 0.6. Restores the data when the camera misses some frames. The core checks the number of frames in a code before the library reads it, because the library reserves memory for that number. |
@@ -55,14 +54,14 @@ The table shows the nine interface languages. System results come from macOS 27.
 | System translation from Russian | English, German, French, Spanish, Italian, Polish, Ukrainian | Georgian |
 | System dictation (`DictationTranscriber`) | English, Russian, German, French, Spanish, Italian, Polish, Ukrainian | Georgian |
 | Apple language model | English, German, French, Spanish, Italian | Russian, Polish, Ukrainian, Georgian |
-| Word forms in Tantivy | English, Russian, German, French, Spanish, Italian | Polish, Ukrainian, Georgian |
 
-The [rust-stemmers](https://github.com/CurrySoftware/rust-stemmers) 2.0 library (MIT or BSD-3-Clause) adds Polish and Ukrainian. Georgian needs search by parts of words. Use the checked phrasebook instead of machine translation for Georgian.
+Use the checked phrasebook instead of machine translation for Georgian.
 
 ## Not selected
 
 | Library | Reason |
 | --- | --- |
+| [Tantivy](https://github.com/quickwit-oss/tantivy) 0.27.0 for search | Adds 4.86 MB to the test library and has no word forms for Polish, Ukrainian and Georgian. The search uses `Core/src/search.rs`. See the [comparison](SEARCH.md#decision-no-tantivy). |
 | [zim](https://github.com/dignifiedquire/zim) for Rust | Reads ZIM files under MIT or Apache-2.0, but does not search the index inside them. It uses an old `memmap` library. Keep it as the replacement if the app must remove GPL code. |
 | [bitchat](https://github.com/permissionlesstech/bitchat) | Use its public domain Bluetooth code as a reference. Its fixed device ID lets a nearby radio recognize a phone. Do not copy that part. |
 | [OpenMLS](https://github.com/openmls/openmls) | Encrypts large groups. A family needs only a separate key for each device. |
