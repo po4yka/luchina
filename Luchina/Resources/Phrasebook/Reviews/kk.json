@@ -1,8 +1,8 @@
 {
-  "content": "454df23e46f4f8e5",
+  "content": "831bbd1528483733",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
     "date": "2026-12-27",
     "findings": [
       {
@@ -39,6 +39,16 @@
         "phrase": "followed",
         "text": "(low) the new text is colloquial and can also mean to pester; better: Біреу мені аңдып жүр.",
         "resolution": "Not changed: it shows an unwanted pursuit, and the alternative can mean only watching."
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) 'соңына түсу' can mean to pester or to court a person; better: Біреу артымнан қалмай келе жатыр.",
+        "resolution": "Changed to: Біреу артымнан қалмай келе жатыр. This text has no further check."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(medium) 'көмектескенін қалаймын' is heavy and blunt; better: Өтінемін, маған әйел адам көмектессе екен.",
+        "resolution": "Changed to: Өтінемін, маған әйел адам көмектессе екен."
       }
     ]
   },

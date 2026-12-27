@@ -1,6 +1,6 @@
 # Kazakh phrases (kk)
 
-Version 1, content code `454df23e46f4f8e5`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `831bbd1528483733`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -19,8 +19,9 @@ Return the table with the content code, the date, and one line about you, for ex
 | police | Please call the police. |  | Полиция шақырыңызшы. | |
 | fire | There is a fire here. |  | Мұнда өрт шықты. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Маған қауіп төніп тұр. | |
-| followed | Someone is following me. | A person goes after the speaker now and can be a threat. Not a follower on a social network. | Біреу соңыма түсіп алды. | |
+| followed | Someone is following me. | A person goes after the speaker now and can be a threat. Not a follower on a social network. | Біреу артымнан қалмай келе жатыр. | |
 | stay-with-me | Please stay with me. | To a stranger, for protection in this place. Not an invitation to stay for the night. | Қасымда бола тұрыңызшы. | |
+| woman-help | I would like a woman to help me. | To a doctor, the police or staff. The speaker asks for a woman as the helper. It must not mean the wife of the speaker or a wish to meet a woman. | Өтінемін, маған әйел адам көмектессе екен. | |
 | danger-here | Is it dangerous here? |  | Бұл жер қауіпті ме? | |
 | exit | Where is the exit? | The way out of a building. | Шығатын есік қайда? | |
 | allergy-severe | I have a severe allergy. |  | Менде қатты аллергия бар. | |
@@ -31,7 +32,6 @@ Return the table with the content code, the date, and one line about you, for ex
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Қызым жоғалып кетті. | |
 | call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Осы нөмірге қоңырау шалыңызшы. | |
 | phone | May I use your phone? | It can be a call for help. | Телефоныңызды пайдалануға бола ма? | |
-| speak-to-woman | I would like to speak to a woman. | To a doctor, the police or staff. The speaker wants a woman to help. Not a wish to meet a woman, and not the wife of the speaker. | Әйел адаммен сөйлескім келеді. | |
 | yes | Yes | Also the answer to a question about health or danger. | Иә | |
 | no | No | Also the answer to a question about health or danger. | Жоқ | |
 
