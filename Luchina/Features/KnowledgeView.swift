@@ -307,6 +307,8 @@ struct GuideView: View {
     private func closeQuickly() {
         speaker.stopSpeaking(at: .immediate)
         rhythm.stop()
+        // The keyboard of the search would stay on the start screen.
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         // An animation would show the guide for a moment longer.
         var transaction = Transaction()
         transaction.disablesAnimations = true
@@ -350,10 +352,12 @@ struct GuideView: View {
                     if guide.discreet { asksToRead = true } else { readAloud() }
                 }
                 .accessibilityIdentifier("guide.read")
-                .confirmationDialog(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead, titleVisibility: .visible) {
-                    Button(app.text("Read aloud"), action: readAloud).accessibilityIdentifier("guide.confirmRead")
-                    // The question covers the button at the bottom, and a tap outside only closes the question.
-                    Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly).accessibilityIdentifier("guide.questionClose")
+                // A dialog at the row is too small for large text.
+                .alert(app.text("Read aloud? People nearby can hear it.", table: "DiscreetGuides"), isPresented: $asksToRead) {
+                    Button(app.text("Read aloud"), action: readAloud)
+                    // The question covers the button at the bottom.
+                    Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
+                    Button(app.text("Cancel"), role: .cancel) {}
                 }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {

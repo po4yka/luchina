@@ -37,6 +37,7 @@ final class DiscreetFlowTests: XCTestCase {
     private func checkStart(file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(start.appears() && start.becomesHittable(timeout: 6), file: file, line: line)
         XCTAssertFalse(app.buttons["public.close"].exists || app.buttons["guide.next"].exists || quickClose.exists, file: file, line: line)
+        XCTAssertTrue(app.keyboards.firstMatch.disappears(timeout: 4), file: file, line: line)
     }
 
     private func capture(_ name: String) {
@@ -48,16 +49,14 @@ final class DiscreetFlowTests: XCTestCase {
 
     func testADiscreetGuideDoesNotReturnFromTheBackground() {
         launch()
-        openUrgent()
-        tap(app.buttons["guide.burns"].firstMatch)
+        openBurns()
         app.buttons["guide.next"].tap()
         XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears())
         app.sendToBackground()
         app.activate()
         checkStart()
         // The request for Urgent does not bring it back either.
-        openUrgent()
-        tap(app.buttons["guide.burns"].firstMatch)
+        openBurns()
         XCTAssertTrue(app.navigationBars["Step 1 of 6"].appears())
         app.sendToBackground()
         notify_post("luchina.function.urgent")
@@ -94,8 +93,7 @@ final class DiscreetFlowTests: XCTestCase {
         app.tabBars.buttons["Family"].tap()
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(app.buttons["private.unlock"].disappears())
-        openUrgent()
-        tap(app.buttons["guide.burns"].firstMatch)
+        openBurns()
         XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
         quickClose.tap()
         checkStart()
@@ -110,8 +108,7 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Settings"].appears())
         tap(app.descendants(matching: .any)["settings.tour"].firstMatch)
         XCTAssertTrue(app.buttons["tour.skip"].appears())
-        openUrgent()
-        tap(app.buttons["guide.burns"].firstMatch)
+        openBurns()
         XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
         app.sendToBackground()
         app.activate()
@@ -125,8 +122,7 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(start.appears(timeout: 12))
         notify_post("luchina.function.light")
         XCTAssertTrue(app.buttons["function.close"].appears(timeout: 12))
-        openUrgent()
-        tap(app.buttons["guide.burns"].firstMatch)
+        openBurns()
         XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
         quickClose.tap()
         checkStart()
@@ -144,6 +140,7 @@ final class DiscreetFlowTests: XCTestCase {
         notify_post("luchina.function.urgent")
         app.activate()
         XCTAssertTrue(app.navigationBars["Urgent"].appears(timeout: 12))
+        search("burns")
         tap(app.buttons["guide.burns"].firstMatch)
         XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
         quickClose.tap()
@@ -155,8 +152,7 @@ final class DiscreetFlowTests: XCTestCase {
     func testSetupClosesADiscreetGuide() {
         launch(setup: true)
         for background in [false, true] {
-            openUrgent()
-            tap(app.buttons["guide.burns"].firstMatch)
+            openBurns()
             XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
             if background {
                 app.sendToBackground()
@@ -170,33 +166,73 @@ final class DiscreetFlowTests: XCTestCase {
         }
     }
 
+    /// With large text, a full swipe can jump over a button. A short drag cannot.
+    private func pull(to element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) -> XCUIElement {
+        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.65)), to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+        func isVisible() -> Bool { element.exists && element.isHittable && element.frame.midY < quickClose.frame.minY }
+        for _ in 0 ..< 40 where !isVisible() {
+            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .default, thenHoldForDuration: 0.1)
+        }
+        XCTAssertTrue(isVisible(), "\(element)", file: file, line: line)
+        return element
+    }
+
+    /// The list is long and its order can change, so the search finds the guide.
+    private func openBurns(_ language: String = "en") {
+        openUrgent()
+        search(language == "ru" ? "ожоги" : "burns")
+        tap(app.buttons["guide.burns"].firstMatch)
+    }
+
     func testReadingAsksAndLargeTextKeepsTheControls() {
         for (locale, language) in [("en-GE", "en"), ("ru-GE", "ru"), ("ru-DE", "ru")] {
             launch(locale, language: language, large: true)
-            openUrgent()
-            tap(app.buttons["guide.burns"].firstMatch)
+            openBurns(language)
             XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
             XCTAssertTrue(app.staticTexts["guide.callNote"].isHittable && app.buttons["guide.next"].isHittable)
             capture("Discreet-\(locale)-top")
-            tap(app.buttons["guide.read"])
-            let confirm = app.buttons["guide.confirmRead"].firstMatch
+            pull(to: app.buttons["guide.read"]).tap()
+            let confirm = app.alerts.buttons[language == "ru" ? "Прочитать вслух" : "Read aloud"].firstMatch
             XCTAssertTrue(confirm.appears())
             capture("Discreet-\(locale)-question")
             confirm.tap()
             XCTAssertTrue(confirm.disappears())
-            tap(app.buttons["guide.read"])
-            let close = app.buttons["guide.questionClose"].firstMatch
+            pull(to: app.buttons["guide.read"]).tap()
+            let close = app.alerts.buttons[language == "ru" ? "Быстро закрыть" : "Quick close"].firstMatch
             XCTAssertTrue(close.appears() && close.becomesHittable(timeout: 4))
             close.tap()
             checkStart()
-            openUrgent()
-            tap(app.buttons["guide.burns"].firstMatch)
-            XCTAssertTrue(app.reach(app.staticTexts["guide.supportDisclaimer"]))
+            openBurns(language)
+            _ = pull(to: app.staticTexts["guide.supportDisclaimer"])
             XCTAssertTrue(app.staticTexts["guide.disclaimer"].exists)
             capture("Discreet-\(locale)-disclaimer")
             quickClose.tap()
             checkStart()
             capture("Discreet-\(locale)-closed")
+        }
+    }
+
+    /// A landscape screen has one row for all buttons. The instruction must be there without a scroll.
+    func testDiscreetGuideFitsInLandscape() {
+        addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
+        for (locale, language) in [("en-GE", "en"), ("ru-GE", "ru")] {
+            launch(locale, language: language)
+            openBurns(language)
+            XCUIDevice.shared.orientation = .landscapeLeft
+            // The frames are wrong while the screen turns.
+            let turned = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in MainActor.assumeIsolated { self.app.frame.width > self.app.frame.height } }, object: nil)
+            XCTAssertEqual(XCTWaiter.wait(for: [turned], timeout: 8), .completed)
+            XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
+            app.buttons["guide.next"].tap()
+            XCTAssertTrue(app.navigationBars[language == "ru" ? "Шаг 2 из 6" : "Step 2 of 6"].appears())
+            let instruction = app.staticTexts["guide.instruction"].firstMatch
+            XCTAssertTrue(instruction.appears() && quickClose.becomesHittable(timeout: 6))
+            XCTAssertLessThanOrEqual(min(instruction.frame.maxY, instruction.frame.minY + 60), quickClose.frame.minY, locale)
+            XCTAssertTrue(app.staticTexts["guide.callNote"].isHittable && app.buttons["guide.next"].isHittable)
+            capture("Discreet-\(locale)-landscape")
+            quickClose.tap()
+            checkStart()
+            XCUIDevice.shared.orientation = .portrait
         }
     }
 }
