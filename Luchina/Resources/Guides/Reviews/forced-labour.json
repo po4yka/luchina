@@ -1,5 +1,5 @@
 {
-  "content": "06c1d88ae2ff0738",
+  "content": "1ea709ca4b8deefb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -115,6 +115,43 @@
         {
           "text": "Step 11, both, low: no source supports the general advice to turn on the phone.",
           "resolution": "Limited to danger without another phone. This exception stays as advice of the card."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5fbe70072edf115c",
+      "findings": [
+        {
+          "text": "Step 3, both, high: no warning that a monitoring program also records private browsing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: for a child, exploitation counts without force or threats.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, ru, medium: a grammar error.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, medium: no advice for the time of an attack.",
+          "resolution": null
+        },
+        {
+          "text": "Step 12, both, medium: the wishes of the other person are not mentioned.",
+          "resolution": "Not added. Another source says not to alert the victim."
+        },
+        {
+          "text": "Steps 3 and 12, one language, low: the helpline number and the confrontation are not clear.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Steps 1, 4, 6, 7, 9, 10 and 11, one or both languages, low: details of the sources are missing or the wording can be better.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
     }

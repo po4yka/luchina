@@ -1,5 +1,5 @@
 {
-  "content": "1863bc34655e8c6e",
+  "content": "3a1a42dedc5ee017",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -131,6 +131,47 @@
         {
           "text": "Step 8, ru, low: the label of Find My iPhone in System Services was not found on a Russian page of Apple.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "27ef7627ac42ffca",
+      "findings": [
+        {
+          "text": "Step 9, both, high: the tap and the screenshot are not safe on a monitored phone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: no warning about home if the tracker was not found.",
+          "resolution": "Not added. The step already sends the reader to a safe public place."
+        },
+        {
+          "text": "Step 8, both, medium: a tracker away from its owner can make a sound.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, medium: the reader can lose access to important information.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 14, both, medium: the passcode is missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 14, both, medium: the person can notice that the spyware stopped, and the old phone can stay in use.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 3, 10 and 12, one or both languages, low: the wording is not clear.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Steps 5, 6, 7, 8, 9, 10 and 12, both, low: other details of the sources are missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
     }
