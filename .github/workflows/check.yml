@@ -97,4 +97,7 @@ jobs:
           xcrun simctl spawn "${DESTINATION##*id=}" log stream --style compact --predicate 'subsystem == "probe" OR (subsystem == "com.apple.nsurlsessiond" AND eventMessage CONTAINS "luchina") OR (process == "Luchina" AND subsystem == "com.apple.UIKit" AND (eventMessage CONTAINS[c] "dismiss" OR eventMessage CONTAINS[c] "snapshot" OR eventMessage CONTAINS[c] "lifecycle"))' > "$RUNNER_TEMP/probe.log" &
           ./scripts/check-app.sh test
       - if: always()
-        run: cut -c12-1900 "$RUNNER_TEMP/probe.log" | grep -vE 'xpc|XPC' | tail -8000
+        run: |
+          cut -c12-1900 "$RUNNER_TEMP/probe.log" | grep -F '[probe:luchina]' | tail -3000
+          echo "PROBE OTHER"
+          cut -c12-500 "$RUNNER_TEMP/probe.log" | grep -F 'com.apple.UIKit' | tail -9000

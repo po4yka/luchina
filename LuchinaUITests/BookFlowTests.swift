@@ -4,11 +4,9 @@ import XCTest
 @MainActor
 final class BookFlowTests: XCTestCase {
     private let app = XCUIApplication()
-    private var probeServer: PackageServer?
 
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
         continueAfterFailure = false
-        probeServer = server
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
         if let server {
             app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
@@ -31,18 +29,11 @@ final class BookFlowTests: XCTestCase {
         element.tap()
     }
 
-    /// A new book is above the other rows, and `reach` scrolls only down. So wait at the top of the list for the end of the download.
+    /// The system can start a background download late. A new book is above the other rows, and `reach` scrolls only down.
+    /// So wait at the top of the list.
     private func openBook(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
         let row = app.buttons["book.\(id)"]
-        for _ in 0 ..< 6 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
-        if !row.exists {
-            let button = app.buttons["books.download"]
-            var texts = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "|")
-            let state = "button \(button.exists) enabled \(button.exists && button.isEnabled) frame \(button.exists ? button.frame : .zero) screen \(app.frame)"
-            let late = row.waitForExistence(timeout: 60)
-            texts += " LATER " + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "|")
-            XCTFail("PROBE BOOK \(id) \(state) late \(late) connections \(probeServer?.connections ?? -1) requests \(probeServer?.requests.map(\.path) ?? []) texts \(texts)", file: file, line: line)
-        }
+        for _ in 0 ..< 12 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
         tap(row, file: file, line: line)
     }
 
