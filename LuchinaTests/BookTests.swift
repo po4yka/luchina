@@ -5,7 +5,7 @@ import WebKit
 
 private final class BookMarker {}
 
-private func fixture() throws -> URL { try #require(Bundle(for: BookMarker.self).url(forResource: "book", withExtension: "zim")) }
+private func fixture(_ name: String = "book") throws -> URL { try #require(Bundle(for: BookMarker.self).url(forResource: name, withExtension: "zim")) }
 
 private func damaged(_ change: (inout Data) -> Void) throws -> URL {
     var data = try Data(contentsOf: fixture())
@@ -46,6 +46,24 @@ private func use(_ url: URL) async -> Bool {
         let both = try #require(await reader.search("озеро"))
         #expect(both.titles.map(\.path) == ["Горное_озеро"] && !both.text.map(\.path).contains("Горное_озеро"))
         for query in ["", "  ", "\u{0}", "\"", "AND OR NOT", "озеро*", String(repeating: "я ", count: 5000)] { #expect(await reader.search(query)?.failed == false, "\(query.prefix(20))") }
+    }
+
+    /// The manuals of DevDocs have no text index, so a user finds a page only by its title.
+    @Test func findsManualPagesByTitle() async throws {
+        let reader = try #require(await BookReader.open(fixture("manual")))
+        #expect(!reader.searchesText)
+        for (query, title) in [("os.path", "os.path"), ("sample-rebase", "sample-rebase"), ("sample rebase", "sample-rebase"), ("SAMPLE", "sample-commit"), ("sample rebase --onto main", "sample-rebase"), ("path", "pathlib.Path"), ("C++", "C++")] {
+            let hits = try #require(await reader.search(query))
+            #expect(hits.titles.map(\.title).contains(title) && !hits.failed, "\(query): \(hits)")
+        }
+        #expect(await reader.search("unknown words") == BookHits())
+        // The user sees which words the titles match.
+        #expect(await reader.search("sample rebase --onto main")?.fewer == "sample rebase")
+        #expect(await reader.search("sample rebase")?.fewer == nil)
+        // The longest search with no result.
+        let start = ContinuousClock.now
+        #expect(await reader.search(String(repeating: "z ", count: 100)) == BookHits())
+        #expect(ContinuousClock.now - start < .seconds(2))
     }
 
     /// The offsets are the fields of the ZIM header.
@@ -213,6 +231,125 @@ private func use(_ url: URL) async -> Bool {
         for (large, small) in zip(try await measure(), usual) { #expect(abs(large / small - 2) < 0.1, "\(small) \(large)") }
     }
 
+    /// The appearance of a white page, a page with its own dark colors and a page without colors.
+    @Test func invertsOnlyLightPagesInTheDarkAppearance() async throws {
+        let pages = ["light": "<body style='background: #fff'>x", "own": "<style>@media (prefers-color-scheme: dark) { body { background: #111; color: #eee } }</style>x",
+                     "plain": "x", "wide": "<body style='background: oklch(20% 0 0); color: white'>x", "display": "<body style='background: color(display-p3 0.1 0.1 0); color: white'>x",
+                     "scheme": "<meta name='color-scheme' content='light dark'><style>:root { color-scheme: light dark }</style>x"]
+        let browser = BookBrowser(isManual: true, resolve: { $0 }, load: { path in pages[path].map { BookPage(path: path, type: "text/html", data: Data("<!doctype html>\($0)<img>".utf8)) } })
+        let filter = "String(document.readyState == 'complete' && location.pathname) + getComputedStyle(document.documentElement).filter.includes('invert')"
+        // A web view gets the appearance only in a window.
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.addSubview(browser.view)
+        window.isHidden = false
+        for style in [UIUserInterfaceStyle.dark, .light] {
+            browser.view.overrideUserInterfaceStyle = style
+            for path in pages.keys.sorted() {
+                browser.open(path)
+                let inverted = style == .dark && ["light", "plain"].contains(path)
+                try await wait { await value(browser.view, filter) == "/\(path)\(inverted)" }
+            }
+        }
+        // The appearance changes while a page is open.
+        browser.view.overrideUserInterfaceStyle = .dark
+        browser.open("own")
+        try await wait { await value(browser.view, filter) == "/ownfalse" }
+        browser.open("light")
+        try await wait { await value(browser.view, filter) == "/lighttrue" }
+        browser.view.overrideUserInterfaceStyle = .light
+        try await wait { await value(browser.view, filter) == "/lightfalse" }
+    }
+
+    /// The text, a picture with black lines on a transparent background and a page of text must stay visible.
+    @Test(arguments: [true, false]) func showsEachPartInTheDarkAppearance(isManual: Bool) async throws {
+        let lines = "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><path d='M0 100 H200' stroke='black' stroke-width='60'/></svg>"
+        let format = UIGraphicsImageRendererFormat()
+        format.opaque = false
+        let png = UIGraphicsImageRenderer(size: CGSize(width: 200, height: 200), format: format).pngData { $0.fill(CGRect(x: 0, y: 70, width: 200, height: 60)) }
+        let text = "<div style='font: 90px/200px sans-serif'>MMM</div>"
+        let pages: [String: (String, String)] = [
+            "png": ("text/html", "<img src='a.png'>"), "svg": ("text/html", "<img src='a.svg'>"), "drawn": ("text/html", lines), "text": ("text/html", text),
+            "scheme": ("text/html", "<meta name='color-scheme' content='light dark'>" + text), "plain": ("text/plain", String(repeating: "MMMMMMMMMMMMMMMMMMMMMMMMMMMM\n", count: 12)),
+        ]
+        let browser = BookBrowser(isManual: isManual, resolve: { $0 }, load: { path in
+            switch path {
+            case "a.png": BookPage(path: path, type: "image/png", data: png)
+            case "a.svg": BookPage(path: path, type: "image/svg+xml", data: Data(lines.utf8))
+            default: pages[path].map { BookPage(path: path, type: $0.0, data: Data(($0.0 == "text/html" ? "<!doctype html><style>body { margin: 0 }</style>" + $0.1 : $0.1).utf8)) }
+            }
+        })
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        browser.view.frame = CGRect(x: 0, y: 0, width: 200, height: 400)
+        browser.view.scrollView.contentInsetAdjustmentBehavior = .never
+        browser.view.overrideUserInterfaceStyle = .dark
+        window.addSubview(browser.view)
+        window.isHidden = false
+        for path in pages.keys.sorted() {
+            browser.open(path)
+            try await wait { await value(browser.view, "document.readyState + location.pathname + [...document.images].every(item => item.complete && item.naturalWidth > 0)") == "complete/\(path)true" }
+            var contrast = 0
+            for _ in 0..<20 where contrast < 150 {
+                contrast = try await contrastOfTheTop(browser.view)
+                if contrast < 150 { try await Task.sleep(for: .milliseconds(100)) }
+            }
+            #expect(contrast >= 150, "\(path): \(contrast)")
+        }
+    }
+
+    /// The difference between the lightest and the darkest point.
+    private func contrastOfTheTop(_ view: WKWebView) async throws -> Int {
+        let setup = WKSnapshotConfiguration()
+        setup.rect = CGRect(x: 0, y: 0, width: 200, height: 200)
+        let image = try #require(try await view.takeSnapshot(configuration: setup).cgImage)
+        var points = [UInt8](repeating: 0, count: 100 * 100)
+        let context = try #require(CGContext(data: &points, width: 100, height: 100, bitsPerComponent: 8, bytesPerRow: 100, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: 100, height: 100))
+        return Int(points.max() ?? 0) - Int(points.min() ?? 0)
+    }
+
+    @Test(arguments: [100, 300]) func showsCodeAndTablesOfAManual(size: Int) async throws {
+        let reader = try #require(await BookReader.open(fixture("manual")))
+        let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
+        browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        browser.setTextSize(size)
+        browser.open("sample-rebase")
+        try await wait { await value(browser.view, "document.readyState + document.querySelector('h1')?.innerText + innerWidth") == "completesample-rebase390" }
+        #expect(await value(browser.view, "getComputedStyle(document.querySelector('._container')).marginLeft") == "0px")
+        // The code scrolls to the side in its own block, keeps its lines and has a font with a fixed width.
+        #expect(await value(browser.view, "String((pre => pre.scrollWidth > pre.clientWidth && getComputedStyle(pre).overflowX == 'auto')(document.querySelector('pre')))") == "true")
+        #expect(await value(browser.view, "String(document.querySelector('pre').getBoundingClientRect().right <= innerWidth)") == "true")
+        #expect(await value(browser.view, "(() => { const c = document.createElement('canvas').getContext('2d'); c.font = getComputedStyle(document.querySelector('pre')).font; return String(c.measureText('iiii').width == c.measureText('MMMM').width) })()") == "true")
+        #expect(await value(browser.view, "String((table => table.scrollWidth > table.clientWidth && table.getBoundingClientRect().right <= innerWidth)(document.querySelector('table')))") == "true")
+        #expect(await value(browser.view, "getSelection().selectAllChildren(document.querySelector('pre')); getSelection().toString().split('\\n').slice(0, 2).join('|')")?.hasPrefix("git rebase --onto main topic|    # A long line") == true)
+        // The script of the page did not run.
+        #expect(await value(browser.view, "document.title") == "sample-rebase")
+        // A link to a section of another page.
+        _ = await value(browser.view, "document.querySelector('a[href$=\"#join\"]').click()")
+        try await wait { await value(browser.view, "document.readyState + location.pathname + location.hash") == "complete/os.path#join" }
+        try await wait { await value(browser.view, "String((top => top >= -1 && top < innerHeight)(document.getElementById('join').getBoundingClientRect().top))") == "true" }
+        #expect(browser.canGoBack && browser.external == nil && !browser.pageFailed)
+    }
+
+    /// `docs/BOOKS.md` tells where to get a manual. The test prints the results of the search and the layout.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["ZIM_MANUAL"] != nil))
+    func readsARealManual() async throws {
+        let environment = ProcessInfo.processInfo.environment
+        let path = try #require(environment["ZIM_MANUAL"])
+        let reader = try #require(await BookReader.open(URL(filePath: path)))
+        for query in (environment["ZIM_QUERIES"] ?? "git rebase --onto,os.path,Path,path,C++").split(separator: ",").map(String.init) {
+            let hits = try #require(await reader.search(query))
+            print("MANUAL \(query) | titles \(hits.titles.prefix(5).map(\.title)) | text \(hits.text.prefix(5).map(\.title))")
+            #expect(!hits.failed)
+        }
+        let browser = BookBrowser(resolve: reader.resolve, load: reader.page)
+        browser.view.frame = CGRect(x: 0, y: 0, width: 390, height: 700)
+        browser.open(reader.home)
+        try await wait { await value(browser.view, "document.readyState + (document.querySelector('h1, p') != null)") == "completetrue" }
+        #expect(await value(browser.view, "String(document.querySelector('h1, p').getBoundingClientRect().width > 250)") == "true")
+    }
+
     @Test(arguments: ["application/x-webarchive", "text/rtf", "text/xml", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"])
     func refusesOtherFormats(type: String) async throws {
         let browser = BookBrowser(resolve: { $0 }, load: { BookPage(path: $0, type: type, data: Data("x".utf8)) })
@@ -259,5 +396,18 @@ private func use(_ url: URL) async -> Bool {
         #expect(BookSet.suggestion([], limit: 1).isEmpty)
         // The user has the small Wikipedia. The limit includes it, and the large edition is not suggested.
         #expect(BookSet.suggestion(books, owned: [books[1]], limit: 490) == ["book.wikimed.ru", "book.wikivoyage.ru"])
+    }
+
+    @Test func suggestsManualsOnlyOnRequestAndLast() throws {
+        let books = try [book("book.manual-git.ru", 2), book("book.manual-python.ru", 5), book("book.wikipedia.ru.mini", 230), book("book.wikimed.ru", 140)]
+        #expect(books.map { BookSet.isManual($0.id) } == [true, true, false, false])
+        #expect(BookSet.suggestion(books, limit: 20000) == ["book.wikipedia.ru.mini", "book.wikimed.ru"])
+        #expect(BookSet.suggestion(books, manuals: true, limit: 20000) == Set(books.map(\.id)))
+        #expect(BookSet.suggestion(books, manuals: true, limit: 373) == ["book.wikipedia.ru.mini", "book.wikimed.ru", "book.manual-git.ru"])
+        #expect(!BookSet.isManual("book.manual"))
+        // A manual does not replace a larger edition of a book, and the books that the user selected stay.
+        let editions = try books + [book("book.wikipedia.ru.maxi", 1000)]
+        #expect(BookSet.suggestion(editions, manuals: true, limit: 1141) == ["book.wikipedia.ru.maxi", "book.wikimed.ru"])
+        #expect(BookSet.addManuals(to: ["book.wikimed.ru"], from: editions, limit: 20000) == ["book.wikimed.ru", "book.manual-git.ru", "book.manual-python.ru"])
     }
 }
