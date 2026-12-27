@@ -113,6 +113,7 @@ private let line = #"{"number": "116 000", "audience": ["missingChild"], "guides
     #expect(numbers("PL") == ["800 120 002"])
     #expect(numbers("BE") == ["0800 30 030", "1712"])
     #expect(numbers("BG") == ["+359 2 981 76 86"])
+    #expect(numbers("RU") == ["8 800 7000 600", "8 800 2000 122"])
     #expect(numbers("BY").isEmpty)
     for country in eu {
         let resources = bundled.resources(for: country)

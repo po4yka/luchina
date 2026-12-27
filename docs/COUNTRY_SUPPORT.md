@@ -56,6 +56,7 @@ A guide shows the helplines of the selected region that name this guide. The lin
 | MD | 0 8008 8008 | Domestic violence, and violence against women and girls | [National agency against violence](https://anpcv.gov.md/en/asistenta.html): free, 24 hours. The specialized service covers domestic and sexual violence. |
 | MD | 116 111 | Children and parents who need support | Same page: free, 24 hours. Protection from all forms of violence, also online. |
 | MD | 0 800 77777 | People affected by human trafficking | Same page: free, 8:00 to 20:00 each day. Advice about safe migration. |
+| RU | 8 800 7000 600 | Women and girls who face violence | [Helpline for women](https://woman-help.online/): domestic violence, 24 hours, free, anonymous. A non-governmental organization, and the screen says so. The page has notices for December 2026. Older pages of others give shorter hours. |
 | RU | 8 800 2000 122 | Children and parents who need support | [Fund for children in difficult situations](https://fond-detyam.ru/detskiy-telefon-doveriya/): free, psychological support in 87 regions, 24 hours in 82 of them. This line does not specialize in violence. |
 | UA | 1547 | Domestic violence and human trafficking | [Government contact center](https://1547.ukc.gov.ua). The page gives no hours. A [ministry text from 2023](https://www.kmu.gov.ua/news/yakshcho-vy-postrazhdaly-vid-domashnoho-nasylstva-abo-staly-ioho-svidkom-telefonuite-na-hariachu-liniiu-15-47) gives 24 hours, but it is too old to show. |
 | UZ | 1146 | Domestic violence and human trafficking | [National Agency for Social Protection](https://ihma.uz/en/contact/boglanish). [Decree UP-146](https://lex.uz/en/docs/8371302) adds human trafficking from 2026-09-01. A [note to the law](https://lex.uz/acts/4494712) gives 24 hours. |
@@ -64,7 +65,7 @@ The countries of the common EU profile have their own lines for violence. The fi
 
 | Code | Number | Who it helps | Hours | Languages | Source |
 | --- | --- | --- | --- | --- | --- |
-| AT | 0800 222 555 | Women and girls who face violence | 24 hours | Not shown | [oesterreich.gv.at](https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/hilfe-bei-gewalt/2/Seite.290501/frauenhelpline) |
+| AT | 0800 222 555 | Women and girls who face violence | 24 hours | de, en | [oesterreich.gv.at](https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/hilfe-bei-gewalt/2/Seite.290501/frauenhelpline). The [operator](https://www.frauenhelpline.at/de/unsere-sprachen) gives the languages. |
 | BE | 0800 30 030 | Domestic violence | 08:00–20:00 | fr | [ecouteviolencesconjugales.be](https://www.ecouteviolencesconjugales.be/qui-sommes-nous/presentation/) |
 | BE | 1712 | People who face violence | weekdays 09:00–18:00 | nl | [1712.be](https://www.1712.be/nl) |
 | BG | +359 2 981 76 86 | People who face domestic or sexual violence, and people affected by human trafficking | 24 hours | Not shown | [animusassociation.org](https://animusassociation.org/programi-uslugi/goreshta-linia/) |
@@ -95,7 +96,12 @@ The countries of the common EU profile have their own lines for violence. The fi
 
 The Bulgarian line belongs to the association Animus. Its [contact page](https://animusassociation.org/kontakt/) gives the same number for urgent help, and its [notice of 2025-10-28](https://animusassociation.org/фондация-асоциация-анимус-набира-8/) names it again. It is a Sofia number, so the international form works from a Bulgarian mobile phone and from abroad. The sources do not say that this number is free. The app does not show the free number 0800 18 676, by an owner decision, because its sources disagree. The government announced its contract for one year on 2024-06-18. A [prosecutor’s office page](https://prb.bg/sgp/bg/8415) under an order of 2025-09-18 and the [services page](https://animusassociation.org/programi-uslugi/) of the association still list it, but the hotline page and the contact page do not. The number 116 016 is not common to the EU: it is confirmed only in Czechia, Germany, Finland and Sweden.
 
-Belarus, Tajikistan and Turkmenistan have no line, and Russia has no line for violence. The Belarus sources have no date and name no responsible national authority. Reports about 1313 in Tajikistan disagree. No number of an authority was found for Turkmenistan. The number 860 in Azerbaijan needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022. Do not add these numbers without a current source.
+Belarus, Tajikistan and Turkmenistan have no line. Do not add these numbers without a current page of an authority or of the line:
+
+- **Belarus, 8 801 100 8 801** — the operator, Gender Perspectives, was [liquidated by a court on 2021-09-28](https://wave-network.org/statement-from-belarusian-wave-member-gender-perspectives/). Clinic websites still show the number, but no page was found that names a new operator.
+- **Tajikistan, 1313** — the news agency Asia-Plus reported that [it stopped](https://asiaplustj.info/en/node/355238) and that the state committee opened a [contact center](https://asiaplustj.info/ru/node/352687) in September 2025. Its number, (37) 221-40-30, occurs only in the news.
+- **Turkmenistan, +993 12 229389** — [UK advice](https://www.gov.uk/guidance/turkmenistan-information-for-victims-of-rape-and-sexual-assault) lists it without hours. The only hours, Monday to Friday, are from a [UNFPA text of 2022](https://turkmenistan.unfpa.org/en/news/ngo-keyik-okara-bring-critical-relief-women-amid-domestic-violence).
+- **Azerbaijan, 860** — it needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022.
 
 A line names a guide only if a source confirms help in that case. Guides about kidnapping for ransom, a street attack, strangulation, a spiked drink or a safer meeting have no line.
 
