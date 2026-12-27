@@ -4,7 +4,7 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/.." && pwd)"
 tool="$root/.build/package-tool"
 rules="$root/Luchina/Data/Packages"
-sources=("$root/scripts/package/main.swift" "$rules/PackageManifest.swift" "$rules/PackageFolder.swift" "$rules/PackageTrust.swift")
+sources=("$root/scripts/package/main.swift" "$rules/PackageManifest.swift" "$rules/PackageFolder.swift" "$rules/PackageTrust.swift" "$root/Luchina/Data/Bulletin.swift")
 mkdir -p "$root/.build"
 for source in "${sources[@]}"; do
     if [[ ! -x "$tool" || "$source" -nt "$tool" ]]; then
