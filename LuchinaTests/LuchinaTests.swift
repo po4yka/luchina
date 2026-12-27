@@ -3,6 +3,7 @@ import Foundation
 import LocalAuthentication
 @testable import Luchina
 import SwiftData
+import SwiftUI
 import Testing
 
 @Test func `household recalculates with pets and expiration`() throws {
@@ -93,4 +94,50 @@ import Testing
     await session.unlock(app) { _ in store }
     #expect(session.household == plan)
     #expect(session.error == nil)
+}
+
+@MainActor @Observable private final class ScenePhaseModel { var phase = ScenePhase.active }
+
+private struct QuestionScreen: View {
+    let model: ScenePhaseModel
+    @State private var asks = true
+
+    var body: some View {
+        Color.clear
+            .confirmationDialog("Send this status to Ben?", isPresented: $asks, titleVisibility: .visible) { Button("Send") {} }
+            .modifier(SceneCover())
+            .environment(\.scenePhase, model.phase)
+    }
+}
+
+@MainActor @Test func `the cover hides an open question and keeps it`() async throws {
+    let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+    let model = ScenePhaseModel()
+    let host = UIHostingController(rootView: QuestionScreen(model: model))
+    let window = UIWindow(windowScene: scene)
+    defer { window.isHidden = true }
+    window.rootViewController = host
+    window.isHidden = false
+    func cover() -> UIWindow? { scene.windows.first { $0.windowLevel > .alert && !$0.isHidden } }
+    func wait(_ condition: () -> Bool) async throws {
+        let end = ContinuousClock.now + .seconds(20)
+        while !condition(), ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+    }
+
+    // UIKit ignores a request to close the question while it appears.
+    try await wait { host.presentedViewController.map { $0.viewIfLoaded?.window != nil && !$0.isBeingPresented } ?? false }
+    let question = try #require(host.presentedViewController)
+    #expect(cover() == nil)
+
+    model.phase = .inactive
+    try await wait { cover() != nil }
+    let shown = try #require(cover())
+    #expect(shown.frame == scene.screen.bounds)
+    #expect(try shown.windowLevel > #require(question.view.window).windowLevel)
+    #expect(host.presentedViewController === question && !question.isBeingDismissed)
+
+    model.phase = .active
+    try await wait { cover() == nil }
+    #expect(cover() == nil)
+    #expect(host.presentedViewController === question && !question.isBeingDismissed)
 }
