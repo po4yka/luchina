@@ -1,0 +1,248 @@
+{
+  "format": 1,
+  "id": "spiked-drink",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "wineglass.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "rcuk": {
+      "title": "First Aid Guidelines 2025",
+      "publisher": "Resuscitation Council UK",
+      "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
+      "region": "GB",
+      "published": "2025-10-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "hivgov": {
+      "title": "Post-Exposure Prophylaxis",
+      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
+      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
+      "region": "US",
+      "published": "2026-10-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "spiking": {
+      "title": "Spiking: advice and support",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/spiking-advice-and-support",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ouh": {
+      "title": "Drink and needle spiking",
+      "publisher": "Oxford University Hospitals NHS Foundation Trust",
+      "url": "https://www.ouh.nhs.uk/media/dzonsjhz/116449spiking.pdf",
+      "region": "GB",
+      "published": "2025-10-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "southwark": {
+      "title": "Tackling drink spiking: venue guide",
+      "publisher": "Southwark Council",
+      "url": "https://www.southwark.gov.uk/sites/default/files/2025-08/Tackling-drink-spiking-venue-guide.pdf",
+      "region": "GB",
+      "published": "2025-08-04",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "avonspiking": {
+      "title": "Spiking guidance",
+      "publisher": "Avon and Somerset Police",
+      "url": "https://www.avonandsomerset.police.uk/victims-witnesses-and-offenders/spiking-guidance/",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "watch": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "ouh",
+      "quote": "Stay with a responsible adult for at least 24 hours"
+    },
+    "trace": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "spiking",
+      "quote": "Some drugs leave the body quite quickly – in less than 12 hours."
+    }
+  },
+  "title": {
+    "en": "Something in a drink",
+    "ru": "Что-то подмешали"
+  },
+  "scope": {
+    "en": "If you think that someone put alcohol or a drug into your drink or gave you a drug in another way. Also for a person who helps.",
+    "ru": "Если вам кажется, что вам в напиток добавили алкоголь или наркотик либо ввели что-то другим способом. Подойдёт и тому, кто помогает."
+  },
+  "terms": {
+    "en": "spiked drink drugged date rape drug roofie bar club party dizzy woman women",
+    "ru": "подмешали подсыпали в напиток клофелин опоили наркотик бар клуб вечеринка плохо женщина женщине"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not drink any more of it. Go to a person whom you trust or to the staff, and say what you suspect.",
+        "ru": "Больше не пейте этот напиток. Подойдите к тому, кому доверяете, или к сотрудникам заведения и скажите, что подозреваете."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "If you witness spiking"
+        },
+        {
+          "source": "spiking",
+          "passage": "If you’ve been spiked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get medical help as soon as possible if you feel unwell. Signs are confusion, vomiting, hallucinations, poor balance or vision, difficulty with speech and loss of memory. Call the emergency number if they are strong or get worse.",
+        "ru": "Если вам плохо, как можно скорее обратитесь за медицинской помощью. Признаки: спутанность сознания, рвота, галлюцинации, плохая координация или зрение, трудно говорить, провалы в памяти. Если они сильные или нарастают, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "Recognise spiking"
+        },
+        {
+          "source": "spiking",
+          "passage": "Get medical help"
+        },
+        {
+          "source": "southwark",
+          "passage": "Help collect evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you help another person, stay with this person and call for medical help. The person is possibly not able to make decisions.",
+        "ru": "Если вы помогаете другому, оставайтесь рядом и вызовите медицинскую помощь. Человек может быть не в состоянии принимать решения."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "If you’re with someone who has been spiked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is normal, use the card “Unconscious but breathing”. If it is not, use the card “CPR for an adult”.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно нормальное, откройте карточку «Без сознания, но дышит». Если нет, откройте карточку «СЛР взрослому»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not leave with a person whom you just met. Ask a person whom you trust to take you home.",
+        "ru": "Не уходите с тем, с кем только что познакомились. Попросите того, кому доверяете, проводить вас домой."
+      },
+      "support": [
+        {
+          "source": "avonspiking",
+          "passage": "How to stay safe from spiking"
+        },
+        {
+          "source": "spiking",
+          "passage": "If you’re with someone who has been spiked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with a responsible adult for at least {watch} hours. Do not drink alcohol. Get medical help again if you feel worse, become drowsy or behave in an unusual way.",
+        "ru": "Не меньше {watch} часов оставайтесь с ответственным взрослым. Не пейте алкоголь. Снова обратитесь за помощью, если вам хуже, вы сонные или ведёте себя необычно."
+      },
+      "support": [
+        {
+          "source": "ouh",
+          "passage": "Self-care after a suspected spiking incident"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you can, keep the drink with its glass or bottle and cover it. Give it to the police.",
+        "ru": "Если можете, сохраните напиток вместе со стаканом или бутылкой и накройте его. Отдайте его полиции."
+      },
+      "support": [
+        {
+          "source": "southwark",
+          "passage": "Help collect evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you want to report this, do it as soon as possible and ask the police about a test. Some drugs leave the body in less than {trace} hours. You can also report it later. It is not your fault.",
+        "ru": "Если хотите заявить об этом, сделайте это как можно скорее и спросите полицию об анализе. Некоторые вещества выходят из организма меньше чем за {trace} часов. Заявить можно и позже. Это не ваша вина."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "Report it"
+        },
+        {
+          "source": "spiking",
+          "passage": "What happens when you report spiking to the police"
+        },
+        {
+          "source": "spiking",
+          "passage": "If you’ve been spiked"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you think that there was a sexual assault, open the card “Medical help in the first days”. Some help has a time limit.",
+        "ru": "Если думаете, что было сексуальное насилие, откройте карточку «Помощь врача в первые дни». Для части помощи важны сроки."
+      },
+      "support": [
+        {
+          "source": "spiking",
+          "passage": "If you think you have been sexually assaulted"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "If your drink has been spiked"
+        },
+        {
+          "source": "hivgov",
+          "passage": "Summary"
+        }
+      ]
+    }
+  ]
+}

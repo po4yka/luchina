@@ -1,0 +1,218 @@
+{
+  "format": 1,
+  "id": "after-sexual-assault",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "discreet": true,
+  "symbol": "clock.badge.checkmark.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "ifas": {
+      "title": "Information for Victims of Strangulation",
+      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
+      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhsassault": {
+      "title": "Help after rape and sexual assault",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/live-well/sexual-health/help-after-rape-and-sexual-assault/",
+      "region": "GB",
+      "published": "2024-11-06",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nhshiv": {
+      "title": "HIV and AIDS",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/hiv-and-aids/",
+      "region": "GB",
+      "published": "2025-07-09",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "hivgov": {
+      "title": "Post-Exposure Prophylaxis",
+      "publisher": "HIV.gov, U.S. Department of Health and Human Services",
+      "url": "https://www.hiv.gov/hiv-basics/hiv-prevention/using-hiv-medication-to-reduce-risk/post-exposure-prophylaxis",
+      "region": "US",
+      "published": "2026-10-28",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "whoec": {
+      "title": "Emergency contraception",
+      "publisher": "World Health Organization",
+      "url": "https://www.who.int/news-room/fact-sheets/detail/emergency-contraception",
+      "region": "001",
+      "published": "2021-11-09",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "hiv": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "hivgov",
+      "quote": "PEP must be started within 72 hours of a possible exposure."
+    },
+    "contraception": {
+      "amount": 120,
+      "unit": "hour",
+      "source": "whoec",
+      "quote": "as early as possible after unprotected intercourse, within 120 hours"
+    }
+  },
+  "title": {
+    "en": "Medical help in the first days",
+    "ru": "Помощь врача в первые дни"
+  },
+  "scope": {
+    "en": "After rape or other sexual assault. For women, men and also for a person who helps.",
+    "ru": "После изнасилования или другого сексуального насилия. Для женщин, мужчин и для тех, кто помогает."
+  },
+  "terms": {
+    "en": "rape raped sexual assault abuse emergency contraception morning after pill hiv pep forensic examination woman women",
+    "ru": "изнасилование изнасиловали сексуальное насилие экстренная контрацепция таблетка вич профилактика экспертиза женщина женщине"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "What happened is not your fault. If you are in danger, go to a safe place and call the emergency number.",
+        "ru": "Вы не виноваты в том, что произошло. Если вам угрожает опасность, идите в безопасное место и звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "Help after rape and sexual assault"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Where to get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "See a doctor as soon as possible because of injuries, possible pregnancy and infections. Some treatment works only in the first days.",
+        "ru": "Как можно скорее обратитесь к врачу из-за травм, возможной беременности и инфекций. Часть средств помогает только в первые дни."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "Help after rape and sexual assault"
+        },
+        {
+          "source": "hivgov",
+          "passage": "Summary"
+        },
+        {
+          "source": "whoec",
+          "passage": "In what situations can emergency contraception be used?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask at once about medicine that helps to prevent HIV. It must start within {hiv} hours. The sooner it starts, the better.",
+        "ru": "Сразу спросите о лекарствах, которые помогают предотвратить ВИЧ. Приём нужно начать в течение {hiv} часов. Чем раньше, тем лучше."
+      },
+      "support": [
+        {
+          "source": "hivgov",
+          "passage": "Summary"
+        },
+        {
+          "source": "nhshiv",
+          "passage": "Urgent advice: Go to a sexual health clinic"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If pregnancy is possible, ask about emergency contraception. Use it as early as possible, within {contraception} hours. The doctor helps to choose the method.",
+        "ru": "Если возможна беременность, спросите об экстренной контрацепции. Её применяют как можно раньше, в течение {contraception} часов. Метод поможет выбрать врач."
+      },
+      "support": [
+        {
+          "source": "whoec",
+          "passage": "Emergency contraception pills: Effectiveness"
+        },
+        {
+          "source": "whoec",
+          "passage": "Copper-bearing intrauterine devices: Effectiveness"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "See a doctor also if more time passed. You can still get tests, treatment and support.",
+        "ru": "Обратитесь к врачу, даже если прошло больше времени. Обследование, лечение и поддержка всё ещё возможны."
+      },
+      "support": [
+        {
+          "source": "nhshiv",
+          "passage": "Non-urgent advice"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "About sexual assault referral centres (SARCs)"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you possibly want an investigation, try not to wash or change your clothes, and ask for a forensic examination as soon as possible. If you already washed, you can still go to the police.",
+        "ru": "Если вы, возможно, захотите расследования, постарайтесь не мыться и не переодеваться и как можно скорее попросите о судебно-медицинском осмотре. Если вы уже помылись, обратиться в полицию всё равно можно."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "Help after rape and sexual assault"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Looking for forensic evidence"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "You decide about the examination and can refuse a part of it. You also decide about a report to the police. Rules are different in each country, so first ask the doctor who will get your information.",
+        "ru": "Осматриваться или нет, решаете вы. От части осмотра можно отказаться. Заявлять ли в полицию, тоже решаете вы. В каждой стране свои правила, поэтому сначала спросите врача, кому он передаст сведения о вас."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "Having a medical examination at a SARC"
+        },
+        {
+          "source": "nhsassault",
+          "passage": "Confidentiality"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the doctor if you think that someone gave you a drug or if someone squeezed your neck. Open the card “Something in a drink” or the card “Pressure on the neck”.",
+        "ru": "Скажите врачу, если думаете, что вам что-то подмешали, или если вам сдавили шею. Откройте карточку «Что-то подмешали» или карточку «Сдавили шею»."
+      },
+      "support": [
+        {
+          "source": "nhsassault",
+          "passage": "If your drink has been spiked"
+        },
+        {
+          "source": "ifas",
+          "passage": "Forensic medical examination"
+        }
+      ]
+    }
+  ]
+}

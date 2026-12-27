@@ -1,0 +1,202 @@
+{
+  "format": 1,
+  "id": "violence-at-home-now",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "discreet": true,
+  "symbol": "door.left.hand.open",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "ifas": {
+      "title": "Information for Victims of Strangulation",
+      "publisher": "Institute for Addressing Strangulation, published by Lincolnshire County Council",
+      "url": "https://professionals.lincolnshire.gov.uk/downloads/file/2905/non-fatal-strangulation-leaflet",
+      "region": "GB",
+      "published": "2023-03-16",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "ojd": {
+      "title": "Domestic Violence Safety Plan",
+      "publisher": "Oregon Judicial Department",
+      "url": "https://www.courts.oregon.gov/programs/family/domestic-violence/Documents/DVSafetyPlan.pdf",
+      "region": "US",
+      "published": "2020-04-17",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mnpd": {
+      "title": "Domestic Violence Separation Safety Plan",
+      "publisher": "Metropolitan Nashville Police Department",
+      "url": "https://www.nashville.gov/departments/police/investigative-services/interpersonal-crimes-branch/domestic-violence/separation-safety-plan",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "paovs": {
+      "title": "Safety Planning",
+      "publisher": "Office of Victim Services, Commonwealth of Pennsylvania",
+      "url": "https://www.pa.gov/agencies/pcv/resources/safety-planning",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "leaving": {
+      "title": "Leaving an abusive relationship",
+      "publisher": "Office on Women's Health, U.S. Department of Health and Human Services",
+      "url": "https://womenshealth.gov/relationships-and-safety/domestic-violence/leaving-abusive-relationship",
+      "region": "US",
+      "published": "2026-12-07",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "govuk": {
+      "title": "Domestic abuse: how to get help",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/domestic-abuse-how-to-get-help",
+      "region": "GB",
+      "published": "2026-11-25",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Danger at home now",
+    "ru": "Опасность дома сейчас"
+  },
+  "scope": {
+    "en": "If a person in your home hurts you or threatens you at this moment.",
+    "ru": "Если человек у вас дома прямо сейчас бьёт вас или угрожает вам."
+  },
+  "terms": {
+    "en": "domestic violence partner husband hits me beats me threatens fight at home abuse now help woman women",
+    "ru": "домашнее насилие бьёт муж бьёт партнёр избивает угрожает убить драка дома помогите женщина женщине"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you can, leave now and go to a safe place. Do not collect your things.",
+        "ru": "Если можете, уходите сейчас в безопасное место. Не собирайте вещи."
+      },
+      "support": [
+        {
+          "source": "leaving",
+          "passage": "How can I plan to leave and keep myself safe?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot leave, try to be in a room with a door or a window to the outside. Keep away from the kitchen, the bathroom, the garage and places near weapons.",
+        "ru": "Если уйти нельзя, постарайтесь быть в комнате, откуда можно выйти наружу через дверь или окно. Держитесь подальше от кухни, ванной, гаража и мест, где есть оружие."
+      },
+      "support": [
+        {
+          "source": "ojd",
+          "passage": "Safety During an Incident"
+        },
+        {
+          "source": "mnpd",
+          "passage": "Step 1: Safety during a violent incident"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number as soon as you can. If you cannot call, give your code word or signal to a person who can call for you.",
+        "ru": "При первой возможности позвоните в экстренную службу. Если позвонить нельзя, подайте условный сигнал или скажите кодовое слово тому, кто вызовет помощь за вас."
+      },
+      "support": [
+        {
+          "source": "govuk",
+          "passage": "If you are in immediate danger"
+        },
+        {
+          "source": "ojd",
+          "passage": "Safety During an Incident"
+        },
+        {
+          "source": "paovs",
+          "passage": "What is a safety plan?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot speak during the call, listen to the operator and answer in the way that the operator asks. Each country has its own rules. Do not rely on a silent call.",
+        "ru": "Если во время звонка говорить нельзя, слушайте оператора и отвечайте так, как он просит. В каждой стране свои правила. Не рассчитывайте на молчаливый звонок."
+      },
+      "support": [
+        {
+          "source": "govuk",
+          "passage": "How to call the police when you can’t speak"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell children to go to the safe place that you agreed on, such as a room with a lock or a neighbour. Their task is to stay safe, not to protect you.",
+        "ru": "Скажите детям идти в безопасное место, о котором вы договорились: в комнату с замком или к соседям. Их задача — быть в безопасности, а не защищать вас."
+      },
+      "support": [
+        {
+          "source": "paovs",
+          "passage": "What is a safety plan?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Trust your own judgement. The most important thing is to protect yourself until the danger is over.",
+        "ru": "Доверяйте своему чутью. Главное — уберечь себя, пока опасность не пройдёт."
+      },
+      "support": [
+        {
+          "source": "ojd",
+          "passage": "Safety During an Incident"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are injured, see a doctor. You can ask the doctor to write down your injuries. If someone squeezed your neck, open the card “Pressure on the neck”, also if you see no marks.",
+        "ru": "Если вы ранены, обратитесь к врачу. Можно попросить врача записать травмы. Если вам сдавили шею, откройте карточку «Сдавили шею», даже если следов не видно."
+      },
+      "support": [
+        {
+          "source": "paovs",
+          "passage": "What is a safety plan?"
+        },
+        {
+          "source": "ifas",
+          "passage": "When to seek help?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Calls can stay in a phone bill, and the other person can check a shared phone. When you look for help later, use the phone of a person whom you trust, if you can.",
+        "ru": "Звонки могут остаться в счёте за телефон, а общий телефон может проверить другой человек. Когда позже будете искать помощь, по возможности звоните с телефона того, кому доверяете."
+      },
+      "support": [
+        {
+          "source": "mnpd",
+          "passage": "Step 2: Safety when preparing to leave"
+        },
+        {
+          "source": "leaving",
+          "passage": "How can I plan to leave and keep myself safe?"
+        },
+        {
+          "source": "leaving",
+          "passage": "Warning"
+        }
+      ]
+    }
+  ]
+}
