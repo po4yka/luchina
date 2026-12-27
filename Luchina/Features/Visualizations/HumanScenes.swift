@@ -349,7 +349,7 @@ extension SceneDrawing {
         box(point(0.569, 0.217), [0.035, 0.074, 0.026], .brass, radius: 0.012, rotation: actor.torso)
     }
 
-    mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool) {
+    mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false) {
         func point(_ offset: V3) -> V3 { head + look.act(offset) }
         turned(head, [0.289, 0.362, 0.345], .face, .skin, rotation: look)
         let hair: SceneTint = tiedHair ? .leather : .ink
@@ -369,8 +369,12 @@ extension SceneDrawing {
             let brow = look * simd_quatf(angle: -side * 0.17, axis: [0, 0, 1])
             ball(point([side * 0.054, 0.042, 0.155]), [0.051, 0.013, 0.014], hair, rotation: brow)
             let eye = point([side * 0.055, 0.008, 0.158])
-            ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
-            ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
+            if closedEyes {
+                ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
+            } else {
+                ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
+                ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
+            }
             ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look)
         }
         let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])

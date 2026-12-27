@@ -91,6 +91,22 @@ import XCTest
     }
 
     #if DEBUG
+    func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
+        launch("ru-GE", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.adultHeel")
+        let warning = app.staticTexts["scene.medicalNotice"].firstMatch
+        XCTAssertTrue(warning.appears())
+        XCTAssertEqual(warning.label, "Не проверено медицинским специалистом.")
+        let slider = app.sliders["scene.progress"]
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 1)
+        slider.adjust(toNormalizedSliderPosition: 0.5)
+        XCTAssertEqual(app.buttons["scene.play"].label, "Воспроизвести")
+        capture("adult-hand-contact")
+    }
+
     func testMovementStudyOpensPausedAndCanBeReplayed() {
         launch("en-001", review: true)
         tap("now.tools")

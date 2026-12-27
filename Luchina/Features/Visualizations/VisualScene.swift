@@ -9,6 +9,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case alarmPress, pipeTap, canOpener, sealPouch
     case seatedCover, pillowCover, cabinBreath, floorReach
     case exitRehearsal, quietCorner, petExit, waterOffer
+    case adultResponse, adultHeel, adultRecoil
+    case recoveryArm, recoveryCheek, recoveryRoll
+    case childResponse, childAirway, childPalm, childPads
+    case infantSupport, infantBack, infantTurn, infantHold
+    case bleedContact, clothContact, clearWrist, legSupport
     #endif
 
     var id: String { rawValue }
@@ -65,6 +70,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }()
     #endif
 
+    var firstAidStudy: Bool {
+        #if DEBUG
+        switch self {
+        case .adultResponse, .adultHeel, .adultRecoil,
+             .recoveryArm, .recoveryCheek, .recoveryRoll,
+             .childResponse, .childAirway, .childPalm, .childPads,
+             .infantSupport, .infantBack, .infantTurn, .infantHold,
+             .bleedContact, .clothContact, .clearWrist, .legSupport: true
+        default: false
+        }
+        #else
+        false
+        #endif
+    }
+
     // Kept separate from guideScene and available. A study can illustrate only part of a step.
     static func studies(in library: GuideLibrary) -> [Self] {
         #if DEBUG
@@ -115,6 +135,24 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: "person.2"
         case .petExit: "pawprint"
         case .waterOffer: "drop"
+        case .adultResponse: "person.wave.2"
+        case .adultHeel: "hand.raised"
+        case .adultRecoil: "arrow.up.and.down"
+        case .recoveryArm: "figure.arms.open"
+        case .recoveryCheek: "hand.raised"
+        case .recoveryRoll: "arrow.turn.down.right"
+        case .childResponse: "person.wave.2"
+        case .childAirway: "person.crop.circle"
+        case .childPalm: "hand.raised"
+        case .childPads: "square.on.square"
+        case .infantSupport: "hand.raised"
+        case .infantBack: "hand.tap"
+        case .infantTurn: "arrow.triangle.2.circlepath"
+        case .infantHold: "figure.and.child.holdinghands"
+        case .bleedContact: "hand.raised"
+        case .clothContact: "bandage"
+        case .clearWrist: "watch.analog"
+        case .legSupport: "figure.stand"
         #endif
         }
     }
@@ -149,6 +187,24 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: app.text("Quiet corner", table: "Visualizations")
         case .petExit: app.text("Leaving with pets", table: "Visualizations")
         case .waterOffer: app.text("A neighbour’s offer", table: "Visualizations")
+        case .adultResponse: app.text("Adult response", table: "Visualizations")
+        case .adultHeel: app.text("Two hands", table: "Visualizations")
+        case .adultRecoil: app.text("Chest recoil", table: "Visualizations")
+        case .recoveryArm: app.text("Near arm", table: "Visualizations")
+        case .recoveryCheek: app.text("Cheek and knee", table: "Visualizations")
+        case .recoveryRoll: app.text("Side turn", table: "Visualizations")
+        case .childResponse: app.text("Child response", table: "Visualizations")
+        case .childAirway: app.text("Forehead and chin", table: "Visualizations")
+        case .childPalm: app.text("One hand", table: "Visualizations")
+        case .childPads: app.text("Front and back", table: "Visualizations")
+        case .infantSupport: app.text("Infant support", table: "Visualizations")
+        case .infantBack: app.text("Between the shoulder blades", table: "Visualizations")
+        case .infantTurn: app.text("Supported turn", table: "Visualizations")
+        case .infantHold: app.text("In the adult’s arms", table: "Visualizations")
+        case .bleedContact: app.text("Palm contact", table: "Visualizations")
+        case .clothContact: app.text("Dressing", table: "Visualizations")
+        case .clearWrist: app.text("Watch and ring", table: "Visualizations")
+        case .legSupport: app.text("Leg support", table: "Visualizations")
         #endif
         }
     }
@@ -195,6 +251,30 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: app.text("The two people stay together with a familiar blanket, away from the exit.", table: "Visualizations")
         case .petExit: app.text("The person and the pets cross the threshold together.", table: "Visualizations")
         case .waterOffer: app.text("The neighbours talk before one of them offers to bring water.", table: "Visualizations")
+        case .adultResponse: app.text("The helper looks around, then addresses the adult in a safe setting.", table: "Visualizations")
+        case .adultHeel: app.text("Adult CPR model. The heels of the hands meet over the marker. The fingers interlock.", table: "Visualizations")
+        case .adultRecoil: app.text("The adult model’s chest returns to the fixed line after one movement.", table: "Visualizations")
+        case .recoveryArm:
+            app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
+                + " " + app.text("The near arm moves out. The elbow bends and the palm turns up.", table: "Visualizations")
+        case .recoveryCheek:
+            app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
+                + " " + app.text("The back of the hand stays at the cheek while the far knee rises.", table: "Visualizations")
+        case .recoveryRoll:
+            app.text("Adult with no response, normal breathing and no injury.", table: "Visualizations")
+                + " " + app.text("The adult rolls towards the helper. The hand stays at the cheek.", table: "Visualizations")
+        case .childResponse: app.text("In a safe setting, the helper speaks, then gently touches the child’s shoulder.", table: "Visualizations")
+        case .childAirway: app.text("School-age model. The forehead and chin move together. This is not the infant position.", table: "Visualizations")
+        case .childPalm: app.text("One-hand CPR example on a child model. Only the contact point is shown.", table: "Visualizations")
+        case .childPads: app.text("The guide’s lower weight group only. Two views of the same child model show the pad locations.", table: "Visualizations")
+        case .infantSupport: app.text("Ineffective or absent cough. The adult’s thigh supports the forearm. The hand supports the infant’s head.", table: "Visualizations")
+        case .infantBack: app.text("Infant with no effective cough. The hand shows the contact point only. No blow is simulated.", table: "Visualizations")
+        case .infantTurn: app.text("If back blows did not help the conscious infant. The model shows support and hand placement only.", table: "Visualizations")
+        case .infantHold: app.text("The infant is unresponsive but breathing normally. The adult watches the chest while supporting the head.", table: "Visualizations")
+        case .bleedContact: app.text("The palm covers the marker on the forearm. The model does not show whether bleeding stops.", table: "Visualizations")
+        case .clothContact: app.text("The dressing lies between the hand and the forearm. The arm stays still.", table: "Visualizations")
+        case .clearWrist: app.text("The strap opens and the ring slides clear. The wrist stays on the support.", table: "Visualizations")
+        case .legSupport: app.text("Rolled blankets move in from both sides. The knee and ankle stay still.", table: "Visualizations")
         #endif
         }
     }
@@ -232,6 +312,24 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .quietCorner: drawing.quietCorner(t)
         case .petExit: drawing.petExit(t)
         case .waterOffer: drawing.waterOffer(t)
+        case .adultResponse: drawing.adultResponse(t)
+        case .adultHeel: drawing.adultHeel(t)
+        case .adultRecoil: drawing.adultRecoil(t)
+        case .recoveryArm: drawing.recoveryArm(t)
+        case .recoveryCheek: drawing.recoveryCheek(t)
+        case .recoveryRoll: drawing.recoveryRoll(t)
+        case .childResponse: drawing.childResponse(t)
+        case .childAirway: drawing.childAirway(t)
+        case .childPalm: drawing.childPalm(t)
+        case .childPads: drawing.childPads(t)
+        case .infantSupport: drawing.infantSupport(t)
+        case .infantBack: drawing.infantBack(t)
+        case .infantTurn: drawing.infantTurn(t)
+        case .infantHold: drawing.infantHold(t)
+        case .bleedContact: drawing.bleedContact(t)
+        case .clothContact: drawing.clothContact(t)
+        case .clearWrist: drawing.clearWrist(t)
+        case .legSupport: drawing.legSupport(t)
         #endif
         }
         return drawing

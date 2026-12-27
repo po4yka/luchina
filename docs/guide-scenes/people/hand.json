@@ -13,7 +13,7 @@
     "start": "Retain the supported infant pose from the preceding step. Use a separately reviewed infant model.",
     "motion": "Show a single contact and release between the shoulder blades. Check each stop condition before the next contact. Take the limit from the guide.",
     "check": "Select effective coughing, crying or loud breathing. Each stops the hand. Keep fingers away from the mouth. Do not infer force from speed.",
-    "scene": null
+    "scene": "infantBack"
   },
   "cpr-child/6": {
     "content": "2b6a4f2a856e30fd",
@@ -53,7 +53,7 @@
     "start": "Keep the injured region supported and the hand clear. Retain the scene check and emergency call ahead of contact.",
     "motion": "Track the palm down to the marker and hold its position. Keep the contact visible in the side view when the hand hides the marker from above.",
     "check": "Project the contact onto the marker. The animation must not specify a force or confirm that bleeding has stopped.",
-    "scene": null
+    "scene": "bleedContact"
   },
   "trapped-under-rubble/5": {
     "content": "7949d66bc6b83795",
@@ -101,7 +101,7 @@
     "start": "On the wound branch, show the clean cloth or dressing above the bleeding site. Lock the position of the limb.",
     "motion": "Follow hand contact through the cloth at the surface. Keep each bone landmark visible as the hand covers the wound.",
     "check": "Compare the bone positions before and during contact. Show no attempt to realign the bone and no claim that bleeding has stopped.",
-    "scene": null
+    "scene": "clothContact"
   },
   "broken-bone/4": {
     "content": "94c85126b35a4c51",
@@ -109,7 +109,7 @@
     "start": "Keep the injured arm at rest. Identify the rings, bracelet and watch separately.",
     "motion": "Follow each item clear of the fingers or wrist. The towel then comes under the forearm and forms the sling.",
     "check": "Check the wrist and fingers before the sling takes the weight. The injured hand never grips or lifts an item.",
-    "scene": null
+    "scene": "clearWrist"
   },
   "burns/2": {
     "content": "3b12ff2a3d5f7287",

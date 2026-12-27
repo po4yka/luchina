@@ -32,9 +32,20 @@ private struct VisualizationsView: View {
         List {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
-            if !studies.isEmpty {
+            let aid = studies.filter(\.firstAidStudy)
+            let movement = studies.filter { !$0.firstAidStudy }
+            if !aid.isEmpty {
                 Section {
-                    links(studies, preview: true)
+                    links(aid, preview: true)
+                } header: {
+                    Text(app.text("First aid studies", table: "Visualizations"))
+                } footer: {
+                    PreviewNotice(firstAid: true)
+                }
+            }
+            if !movement.isEmpty {
+                Section {
+                    links(movement, preview: true)
                 } header: {
                     Text(app.text("Movement studies", table: "Visualizations"))
                 } footer: {
@@ -61,7 +72,7 @@ private struct VisualizationsView: View {
             NavigationLink {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        if preview { PreviewNotice() }
+                        if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
                         if scene.availableNow {
                             VisualizationPlayer(scene: scene, gallery: true)
                         } else {
@@ -84,10 +95,22 @@ private struct VisualizationsView: View {
 
 private struct PreviewNotice: View {
     @Environment(\.appLocale) private var app
+    var firstAid = false
+
     var body: some View {
-        Text(app.text("For design review only. These examples give no safety instructions.", table: "Visualizations"))
-            .font(.subheadline).foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+        VStack(alignment: .leading, spacing: 4) {
+            if firstAid {
+                Text(app.text("Not reviewed by a medical professional.", table: "Guides"))
+                    .bold().accessibilityIdentifier("scene.medicalNotice")
+                Text(app.text("Motion study only. Playback does not show actual timing or force.", table: "Visualizations"))
+                    .foregroundStyle(.secondary)
+            } else {
+                Text(app.text("For design review only. These examples give no safety instructions.", table: "Visualizations"))
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .font(.subheadline)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }
 

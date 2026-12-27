@@ -95,7 +95,13 @@ import Testing
         let studies = VisualScene.studies(in: review)
         #if DEBUG
         #expect(studies == [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
-                            .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer])
+                            .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer,
+                            .adultResponse, .adultHeel, .adultRecoil,
+                            .recoveryArm, .recoveryCheek, .recoveryRoll,
+                            .childResponse, .childAirway, .childPalm, .childPads,
+                            .infantSupport, .infantBack, .infantTurn, .infantHold,
+                            .bleedContact, .clothContact, .clearWrist, .legSupport])
+        #expect(studies.filter(\.firstAidStudy).count == 18)
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
         let id = "stuck-in-lift"
         let original = try #require(files[id])
