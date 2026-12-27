@@ -70,7 +70,7 @@ struct FamilyView: View {
                         Button(kind.title(app), systemImage: kind.symbol) { checkIn = kind }
                     }
                 } label: {
-                    Label(app.text("Add status"), systemImage: "plus.circle.fill")
+                    Label(app.text("Add status"), systemImage: "plus.circle.fill").menuRow()
                 }.accessibilityIdentifier("family.addStatus")
                 ForEach(plan.myUpdates.reversed()) { event in
                     NavigationLink { ReportView(id: event.id) } label: {
@@ -125,7 +125,7 @@ struct OwnerPicker: View {
                 Button(plan.name(of: member.id, app)) { failed = !session.update { $0.setOwner(member.id) } }
             }
         } label: {
-            Label(app.text("Who uses this iPhone?", table: "Family"), systemImage: "iphone")
+            Label(app.text("Who uses this iPhone?", table: "Family"), systemImage: "iphone").menuRow()
         }.accessibilityIdentifier("family.owner").saveFailureAlert($failed)
     }
 }

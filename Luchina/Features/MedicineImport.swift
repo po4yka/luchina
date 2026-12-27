@@ -134,7 +134,7 @@ private struct LabelReview: View {
                             }
                         } label: {
                             Label(candidate.value, systemImage: candidate.isCode ? "barcode" : "text.alignleft")
-                                .fixedSize(horizontal: false, vertical: true)
+                                .fixedSize(horizontal: false, vertical: true).menuRow()
                         }
                     }
                 } header: {

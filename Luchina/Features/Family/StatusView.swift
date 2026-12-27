@@ -156,10 +156,12 @@ struct ReportView: View {
                         member.id != report.author && !report.acknowledgements.contains { $0.member == member.id }
                     }
                     if !waiting.isEmpty {
-                        Menu(app.text("Record an acknowledgement", table: "Family"), systemImage: "checkmark.message") {
+                        Menu {
                             ForEach(waiting) { member in
                                 Button(plan.name(of: member.id, app)) { acknowledge(member.id) }
                             }
+                        } label: {
+                            Label(app.text("Record an acknowledgement", table: "Family"), systemImage: "checkmark.message").menuRow()
                         }.accessibilityIdentifier("report.acknowledge")
                     }
                 } header: {

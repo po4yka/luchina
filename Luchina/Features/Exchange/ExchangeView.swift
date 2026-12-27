@@ -36,9 +36,7 @@ struct ExchangeView: View {
                                 Button(plan.name(of: member.id, app)) { guest = member }
                             }
                         } label: {
-                            // A menu accepts a tap only on its label, so the label must fill the row.
-                            Label(app.text("Invite a member", table: "Exchange"), systemImage: "qrcode")
-                                .frame(maxWidth: .infinity, alignment: .leading).contentShape(.rect)
+                            Label(app.text("Invite a member", table: "Exchange"), systemImage: "qrcode").menuRow()
                         }.disabled(plan.members.count < 2).accessibilityIdentifier("exchange.invite")
                         Button(app.text("Scan a code", table: "Exchange"), systemImage: "qrcode.viewfinder") { scanning = true }
                             .accessibilityIdentifier("exchange.scan")
