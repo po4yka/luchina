@@ -58,12 +58,9 @@ struct Guide: Identifiable {
                      sources: [Source(title: source.host ?? "", publisher: "", region: app.region, checked: checked, url: source)])
     }
 
+    /// The best guide first. Without a text, the complete catalog.
     static func matching(_ text: String, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
-        let terms = text.lowercased().split { !$0.isLetter && !$0.isNumber }
-        return catalog(app, library: library).filter { card in
-            let content = ([card.title, card.keywords, card.scope ?? ""] + card.steps.map(\.text)).joined(separator: " ").lowercased()
-            return terms.allSatisfy { content.contains($0) }
-        }
+        text.trimmed.isEmpty ? catalog(app, library: library) : GuideSearch(app, library: library).find(text)
     }
 }
 
@@ -92,29 +89,38 @@ extension Guide {
     }
 }
 
+/// The guides, and one search field for the guides, the unlocked plan, the saved maps and the books. `docs/SEARCH.md` describes the order.
 struct KnowledgeView: View {
     @Environment(\.appLocale) private var app
+    var store = PackageStore.shared
     @State private var query = ""
+    @State private var cache = GuideSearchCache()
+    @State private var sources = SearchSources()
+    @State private var opened: SearchTarget?
+
+    private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
+
     var body: some View {
         // A signed update can withdraw a guide while this list is open.
-        let _ = PackageStore.shared.guideRevision
+        let revision = PackageStore.shared.guideRevision
+        let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
             EmergencyCall()
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
-                let cards = Guide.matching(query, in: app)
+                let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
                 if cards.isEmpty {
-                    ContentUnavailableView(app.text("No results"), systemImage: "magnifyingglass",
-                                           description: Text(Guide.catalog(app).contains(where: \.medical)
-                                               ? app.text("Try another word.", table: "Guides")
-                                               : app.text("Try another word. This set has no medical instructions.")))
+                    // One row, because the next sections can have results.
+                    DetailLabel(title: app.text("No results"),
+                                detail: Guide.catalog(app).contains(where: \.medical)
+                                    ? app.text("Try another word.", table: "Guides")
+                                    : app.text("Try another word. This set has no medical instructions."),
+                                symbol: "magnifyingglass", color: .secondary)
                 }
                 ForEach(cards) { guide in
-                    NavigationLink {
-                        GuideView(guide: guide)
-                    } label: {
+                    NavigationLink(value: SearchTarget.guide(guide)) {
                         DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
                                     color: guide.urgency == .immediate ? .red : .blue)
                     }
@@ -123,8 +129,17 @@ struct KnowledgeView: View {
             } header: {
                 Text(app.text("Offline guides"))
             }
+            if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
-        .searchable(text: $query, prompt: Text(app.text("Search guides")))
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
+        // A correction can replace the name of a place or a person.
+        .autocorrectionDisabled()
+        .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {
+            await sources.search(.init(words: words, packages: packages, app: app))
+        }
+        // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
+        .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
+        .fullScreenCover(item: $opened) { SearchCover(target: $0) }
     }
 }
 

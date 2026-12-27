@@ -14,7 +14,7 @@ One check sends at most five requests. All start together, so a slow network nee
 | --- | --- |
 | `GET http://captive.apple.com/hotspot-detect.html` | Compares the page with the known page of Apple. The app reads at most 4096 bytes. |
 | `HEAD https://<regional site>/`, one or two | Gives evidence for DNS, TLS and HTTP. |
-| `HEAD https://www.wikipedia.org/` and `HEAD https://www.apple.com/` | Gives the same evidence for sites that are not specific to a country. |
+| `HEAD https://www.who.int/` and `HEAD https://www.apple.com/` | Gives the same evidence for sites that are not specific to a country. |
 
 The app does not follow redirects. It has no cookies and no cache. The headers `User-Agent: NetworkCheck` and `Accept-Language: *` replace the default values, which contain the name of the app and the languages of the user. No household value is in a request.
 
@@ -82,13 +82,15 @@ Each host sees the IP address, the time, the header values above and the paramet
 | Ukraine | `kpi.ua`, `www.nbuv.gov.ua` | University, national library |
 | Moldova | `usm.md`, `www.bnrm.md` | University, national library |
 | Belarus | `www.gstu.by`, `www.belstu.by` | Universities |
-| All regions | `www.wikipedia.org`, `www.apple.com` | Sites with a worldwide audience |
+| All regions | `www.who.int`, `www.apple.com` | World Health Organization, and a site with a worldwide audience |
 | All regions, sign-in page | `captive.apple.com` | Apple uses this page for the same purpose |
 
 On 26 December 2026, each site gave status 200 with a valid certificate to a `HEAD` request at least one time. All requests came from one connection. No site was checked from inside its country.
 
 These sites were not selected:
 
+- `www.wikipedia.org`: Turkmenistan [blocked Wikipedia in 2019](https://www.accessnow.org/turkmenistan-internet-shutdowns/), and its current state is not known. A request could show an attempt to open a blocked site. A search on 27 December 2026 found no report of a block of `www.who.int`.
+- `www.un.org` refused the request with status 403.
 - `bsu.by`, `utm.md`, `krsu.edu.kg` and `www.unec.edu.az` refused the request with status 403.
 - `www.knu.ua` did not give a stable answer to these headers.
 - `www.kaznu.kz` did not give an answer in time. `www.nuu.uz` had a certificate problem, and `nuu.uz` was not stable.
@@ -99,7 +101,6 @@ Tajikistan, Turkmenistan and Uzbekistan have one site each, because no second si
 
 A review on 27 December 2026 looked at 15 of the hosts. It found no legal ban on a visit to one of these home pages, but it is not a legal opinion. These risks remain:
 
-- Turkmenistan [blocked Wikipedia in 2019](https://www.accessnow.org/turkmenistan-internet-shutdowns/), and its current state is not known. A request to `www.wikipedia.org` can show an attempt to open a blocked site.
 - In the occupied territories of Ukraine, [people report phone checks and a filter for Ukrainian services](https://kyivindependent.com/russias-digital-crackdown-in-occupied-ukraine-is-further-cutting-families-off-from-each-other/). A request to `kpi.ua` or `www.nbuv.gov.ua` can show an interest in Ukraine. The app makes no history of the requests, but the network can see the names.
 - `iliauni.edu.ge` belongs to a university in a [public dispute about the state reform](https://www.timeshighereducation.com/node/742173). Its address can change, and its name is less neutral than the name of a library.
 

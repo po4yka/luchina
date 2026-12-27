@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [access, flows]
+        part: [access, plan, flows]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -58,6 +58,12 @@ jobs:
             .build/LuchinaCore.xcframework
             .build/luchina_core.swift
           key: core-xcode-27.3-${{ hashFiles('Core/**', 'rust-toolchain.toml', 'scripts/build-core.sh') }}
+      # The script reads the version file in the folder and downloads nothing if it is correct.
+      - name: Restore CoreKiwix
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build/CoreKiwix.xcframework
+          key: corekiwix-xcode-27.3-${{ hashFiles('scripts/fetch-corekiwix.sh') }}
       - name: Select Xcode and install build tools
         env:
           CORE_IS_CACHED: ${{ steps.core.outputs.cache-hit == 'true' && '1' || '' }}

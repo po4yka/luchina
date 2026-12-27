@@ -6,6 +6,7 @@ mod measure;
 mod morse;
 mod network;
 mod pressure;
+mod search;
 mod sky;
 mod storm;
 mod units;

@@ -61,7 +61,7 @@ struct RegionalResources: Decodable {
     static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil)
 
     /// Sites that people use in many countries. `docs/CONNECTIVITY.md` gives the reasons for each site.
-    static let internationalProbes = ["www.wikipedia.org", "www.apple.com"]
+    static let internationalProbes = ["www.who.int", "www.apple.com"]
 
     var valid: Bool {
         let hosts = (probes ?? []) + Self.internationalProbes

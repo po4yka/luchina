@@ -1,0 +1,254 @@
+import CryptoKit
+import Foundation
+@testable import Luchina
+import SwiftData
+import Testing
+
+private struct Queries: Decodable {
+    /// A text and the guides that can be first, separated by a line.
+    let urgent: [[String]]
+    let other: [[String]]
+    let none: [String]
+
+    static func load(_ language: AppLanguage) throws -> Self {
+        let all = try JSONDecoder().decode([String: Self].self, from: sample("search-queries", "json"))
+        return try #require(all[language.rawValue])
+    }
+}
+
+private func app(_ language: AppLanguage, _ region: String = "GE") -> AppLocale { AppLocale(language: language, region: region) }
+
+/// All guides, as after an approval by the owner.
+private let complete = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+/// The guides that need no approval.
+private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: false)
+
+@Suite struct GuideSearchTests {
+    /// The terms and the queries have the same author. `docs/SEARCH.md` gives the result of the first run with new queries.
+    @Test(arguments: AppLanguage.allCases)
+    func theUrgentGuideIsFirst(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language), search = GuideSearch(app(language), library: complete)
+        #expect(queries.urgent.count >= 45)
+        for query in queries.urgent {
+            let first = try #require(search.find(query[0]).first, "\(query)").id
+            #expect(query[1].split(separator: "|").contains(Substring(first)), "\(query) -> \(first)")
+        }
+        for query in queries.other {
+            let found = search.find(query[0]).prefix(3).map(\.id)
+            #expect(query[1].split(separator: "|").contains { found.contains(String($0)) }, "\(query) -> \(found)")
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func theEmergencyCallIsFirstWithoutApprovedGuides(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: reviewed), shown = Set(reviewed.guides.map(\.id) + ["emergency-call"])
+        for query in try Queries.load(language).urgent {
+            let found = search.find(query[0]).map(\.id)
+            #expect(found.first == "emergency-call", "\(query)")
+            #expect(shown.isSuperset(of: found), "\(query)")
+        }
+    }
+
+    /// The owner can approve only a part of the guides. A guide with a similar name must not replace a hidden one.
+    @Test(arguments: AppLanguage.allCases)
+    func aHiddenGuideGivesTheCallAndNotASimilarGuide(_ language: AppLanguage) throws {
+        for (answers, queries) in Dictionary(grouping: try Queries.load(language).urgent, by: { $0[1] }) {
+            let hidden = Set(answers.split(separator: "|").map(String.init))
+            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+            let search = GuideSearch(app(language), library: library)
+            for query in queries { #expect(search.find(query[0]).first?.id == "emergency-call", "\(query)") }
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func otherTextsFindNoUrgentGuide(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language).none, search = GuideSearch(app(language), library: complete)
+        let found = queries.filter { !search.find($0).isEmpty }
+        // A word such as "hotel" is in the text of a guide.
+        #expect(found.count * 3 <= queries.count, "\(found)")
+    }
+
+    @Test func eachGuideHasWordsInEachLanguage() throws {
+        let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
+        let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])
+        let languages = Set(AppLanguage.allCases.map(\.rawValue))
+        let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") })
+        #expect(guides.symmetricDifference(GuideLibrary.bundledFiles.keys) == ["emergency-call"])
+        #expect(Set(terms.keys).subtracting(guides) == Set(PlaceKind.allCases.map { "place." + $0.rawValue }))
+        for (id, words) in terms {
+            // The guide itself has terms in English and Russian. An urgent guide needs a name in each language.
+            let isUrgent = GuideLibrary.urgentOrder.contains(id)
+            for language in languages {
+                let fields = words[language]
+                #expect(fields?["names"]?.trimmed.isEmpty == false || !isUrgent && (fields?["terms"]?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
+            }
+        }
+    }
+
+    @Test(arguments: AppLanguage.allCases)
+    func theControlSetNamesOnlyKnownGuides(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language)
+        let named = Set((queries.urgent + queries.other).flatMap { $0[1].split(separator: "|").map(String.init) })
+        #expect(named.subtracting(GuideLibrary.bundledFiles.keys).subtracting(["emergency-call"]).isEmpty)
+    }
+
+    /// The guide for an adult is never before the guide for a child or an infant.
+    @Test(arguments: [(AppLanguage.english, "child", "baby"), (.russian, "ребёнок", "младенец"), (.german, "Kind", "Säugling"), (.french, "enfant", "bébé"), (.spanish, "niño", "bebé"),
+                      (.italian, "bambino", "neonato"), (.polish, "dziecko", "niemowlę"), (.ukrainian, "дитина", "немовля"), (.georgian, "ბავშვი", "ჩვილი")])
+    func aChildNeverGetsTheGuideForAnAdult(_ language: AppLanguage, _ child: String, _ baby: String) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for query in try Queries.load(language).urgent {
+            let answers = query[1].split(separator: "|")
+            if answers.contains("cpr-adult") {
+                for word in [child, baby] {
+                    let found = search.find(word + " " + query[0]).map(\.id)
+                    if let adult = found.firstIndex(of: "cpr-adult") {
+                        #expect(found.firstIndex(of: "cpr-child") ?? .max < adult, "\(word) \(query)")
+                    }
+                }
+            }
+            if answers.contains("choking") {
+                let found = search.find(baby + " " + query[0]).map(\.id)
+                let first = try #require(found.firstIndex(of: "choking-infant"), "\(query)")
+                #expect(first < found.firstIndex(of: "choking") ?? .max, "\(query)")
+            }
+        }
+    }
+
+    @Test func aRegionWithoutNumbersShowsNoEmergencyCall() {
+        #expect(!GuideSearch(app(.english, "001"), library: complete).find("heart attack").contains { $0.id == "emergency-call" })
+    }
+
+    /// Without a number to call, no guide is better than a guide for another person or another injury.
+    @Test func aRegionWithoutNumbersShowsNoSimilarGuide() throws {
+        for query in try Queries.load(.english).urgent {
+            let hidden = Set(query[1].split(separator: "|").map(String.init))
+            let library = GuideLibrary(files: GuideLibrary.bundledFiles.filter { !hidden.contains($0.key) }, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+            #expect(GuideSearch(app(.english, "001"), library: library).find(query[0]).isEmpty, "\(query)")
+        }
+    }
+}
+
+@MainActor private func openSession() async throws -> Session {
+    let session = Session()
+    let container = try ModelContainer(for: EncryptedPlan.self, configurations: ModelConfiguration(isStoredInMemoryOnly: true))
+    let vault = Vault(context: ModelContext(container), key: SymmetricKey(size: .bits256))
+    await session.unlock(.suggested) { _ in vault }
+    return session
+}
+
+@MainActor @Suite struct PlanSearchTests {
+    @Test func findsTheRecordsOfTheUnlockedPlan() async throws {
+        let session = try await openSession()
+        #expect(session.update {
+            var member = Member()
+            (member.name, member.duties) = ("Саша", "вода")
+            $0.members.append(member)
+            var pet = Pet()
+            pet.name = "Rex"
+            $0.pets = [pet]
+            var contact = TrustedContact()
+            (contact.name, contact.phone) = ("Synthetic Neighbour", "+995 555 010 203")
+            $0.contacts = [contact]
+            $0.points = [MeetingPoint(name: "Old oak", latitude: 42.5, longitude: 1.5)]
+        })
+        let plan = try #require(session.searchable)
+        func find(_ text: String) -> [PlanRecord] { PlanRecord.find(text, in: plan, app(.english)) }
+        // Another writing system and a spelling error.
+        #expect(find("sasha").first?.target == .members)
+        #expect(find("neighbor").first?.target == .contacts)
+        #expect(find("rex").first?.title == "Rex" && find("oak").first?.target == .points)
+        #expect(find("zebra").isEmpty && find("").isEmpty)
+    }
+
+    @Test func aHiddenOrLockedPlanIsNotSearched() async throws {
+        let session = try await openSession()
+        #expect(session.searchable != nil)
+        session.hide()
+        #expect(session.household != nil && session.searchable == nil)
+        session.lock()
+        #expect(session.searchable == nil)
+    }
+}
+
+@MainActor @Suite struct SearchSourcesTests {
+    private func book(_ data: Data) throws -> InstalledPackage {
+        let folder = URL.temporaryDirectory.appending(path: "book \(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder.appending(path: "Files"), withIntermediateDirectories: true)
+        try data.write(to: folder.appending(path: "Files/book.zim"))
+        let manifest = try TestPackage(id: "book.test.\(data.count)", type: "book", files: ["book.zim": data], changes: ["languages": ["ru"]]).manifest
+        return try InstalledPackage(manifest: PackageManifest.read(manifest, app: "9.0.0"), folder: folder)
+    }
+
+    private func search(_ words: String, _ packages: [InstalledPackage]) async throws -> SearchSources {
+        let sources = SearchSources(timeout: .seconds(20))
+        await sources.search(.init(words: words, packages: packages, app: app(.russian)))
+        let end = ContinuousClock.now + .seconds(20)
+        while sources.isSearching, ContinuousClock.now < end { try await Task.sleep(for: .milliseconds(20)) }
+        return sources
+    }
+
+    @Test func aDamagedSourceDoesNotStopTheOthers() async throws {
+        let packages = try [
+            package(id: "map.damaged", ["places.json": Data("{".utf8)]), package(id: "map.good"),
+            book(Data("damaged".utf8)), book(sample("book", "zim")),
+        ]
+        let places = try await search("meritxell", packages)
+        #expect(places.places.first { $0.id == "map.damaged" }?.isDamaged == true)
+        let good = try #require(places.places.first { $0.id == "map.good" })
+        #expect(!good.isDamaged && !good.hits.isEmpty && good.date != nil)
+        let books = try await search("фонари", packages)
+        #expect(books.books.first { $0.package.manifest.size < 100 }?.state == .damaged)
+        #expect(books.books.first { $0.package.manifest.size > 100 }?.hits.map(\.title) == ["Старый маяк"])
+        // A manual without a text index names the words that its titles match.
+        let manual = try #require(await search("sample rebase --onto main", [book(sample("manual", "zim"))]).books.first)
+        #expect(manual.fewer == "sample rebase" && !manual.hits.isEmpty)
+    }
+
+    /// The kind in another word form and in another writing system.
+    @Test(arguments: [("воду", AppLanguage.russian), ("apteka", .russian), ("бензин", .ukrainian), ("agua", .spanish), ("წყალი", .georgian), ("petrol", .english), ("Trinkwasser", .german), ("médicaments", .french), ("acqua", .italian), ("lekarz", .polish)])
+    func findsPlacesByTheirKind(_ text: String, _ language: AppLanguage) throws {
+        #expect(try !SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).isEmpty)
+    }
+
+    @Test(arguments: [("water", AppLanguage.english), ("Wasser", .german), ("вода", .russian), ("eau", .french), ("agua", .spanish), ("acqua", .italian), ("woda", .polish), ("вода", .ukrainian), ("წყალი", .georgian), ("font", .english)])
+    func waterThatIsNotForDrinkingIsLast(_ text: String, _ language: AppLanguage) throws {
+        let found = try SearchSources.find(text, in: PlaceIndex(sample("andorra-places", "json")), app(language)).map { $0.notForDrinking == true }
+        let safe = try #require(found.lastIndex(of: false)), unsafe = try #require(found.firstIndex(of: true))
+        #expect(safe < unsafe)
+    }
+
+    @Test func aRepeatedDownloadRepairsTheSource() async throws {
+        let sources = SearchSources(), damaged = try package(["places.json": Data("{".utf8)])
+        let query = SearchSources.Query(words: "meritxell", packages: [damaged], app: app(.english))
+        await sources.search(query)
+        #expect(sources.places.first?.isDamaged == true)
+        try sample("andorra-places", "json").write(to: #require(damaged.url("places.json")))
+        await sources.search(query)
+        #expect(sources.places.first?.isDamaged == false)
+    }
+
+    @Test func worksWithoutMapsAndBooks() async throws {
+        let sources = try await search("вода", [])
+        #expect(sources.places.isEmpty && sources.books.isEmpty && sources.searched == "вода")
+    }
+
+    @Test func aNewerTextReplacesAnEarlierOne() async throws {
+        let sources = SearchSources(), packages = [try package()]
+        async let first: Void = sources.search(.init(words: "meritxell", packages: packages, app: app(.english)))
+        await Task.yield()
+        await sources.search(.init(words: "zzzzzz", packages: packages, app: app(.english)))
+        await first
+        #expect(sources.searched == "zzzzzz" && sources.places.allSatisfy(\.hits.isEmpty))
+        await sources.search(.init(words: "", packages: packages, app: app(.english)))
+        #expect(sources.places.isEmpty)
+    }
+
+    @Test func aPlaceWithTheSameNameIsFirst() throws {
+        func place(_ id: String, _ name: String) -> String { #"{"id":"\#(id)","kind":"pharmacy","lat":42.5,"lon":1.5,"name":"\#(name)"}"# }
+        let names = [("1", "Farmacia Vella"), ("2", "Vella Nova"), ("3", "Vella"), ("4", "Novella")]
+        let data = #"{"format":1,"date":"2026-12-25","places":[\#(names.map(place).joined(separator: ","))]}"#
+        let found = try SearchSources.find("vella", in: PlaceIndex(Data(data.utf8)), app(.english))
+        #expect(found.map(\.id) == ["3", "2", "1", "4"])
+    }
+}
