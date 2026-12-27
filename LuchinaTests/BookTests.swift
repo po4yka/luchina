@@ -231,12 +231,19 @@ private func use(_ url: URL) async -> Bool {
         for (large, small) in zip(try await measure(), usual) { #expect(abs(large / small - 2) < 0.1, "\(small) \(large)") }
     }
 
-    /// The appearance of a white page, a page with its own dark colors and a page without colors.
+    /// The appearance of a white page, a page with its own dark colors and a page without colors. The style sheets of `linked` and `linkedLight` arrive after the document, as in ArchWiki.
     @Test func invertsOnlyLightPagesInTheDarkAppearance() async throws {
         let pages = ["light": "<body style='background: #fff'>x", "own": "<style>@media (prefers-color-scheme: dark) { body { background: #111; color: #eee } }</style>x",
                      "plain": "x", "wide": "<body style='background: oklch(20% 0 0); color: white'>x", "display": "<body style='background: color(display-p3 0.1 0.1 0); color: white'>x",
-                     "scheme": "<meta name='color-scheme' content='light dark'><style>:root { color-scheme: light dark }</style>x"]
-        let browser = BookBrowser(isManual: true, resolve: { $0 }, load: { path in pages[path].map { BookPage(path: path, type: "text/html", data: Data("<!doctype html>\($0)<img>".utf8)) } })
+                     "scheme": "<meta name='color-scheme' content='light dark'><style>:root { color-scheme: light dark }</style>x",
+                     "linked": "<link rel='stylesheet' href='own.css'>x", "linkedLight": "<link rel='stylesheet' href='light.css'>x"]
+        let browser = BookBrowser(isManual: true, resolve: { $0 }, load: { path in
+            if path.hasSuffix(".css") {
+                try? await Task.sleep(for: .milliseconds(300))
+                return BookPage(path: path, type: "text/css", data: Data(("body { background: #fff }" + (path == "own.css" ? "@media (prefers-color-scheme: dark) { body { background: #111; color: #eee } }" : "")).utf8))
+            }
+            return pages[path].map { BookPage(path: path, type: "text/html", data: Data("<!doctype html>\($0)<img>".utf8)) }
+        })
         let filter = "String(document.readyState == 'complete' && location.pathname) + getComputedStyle(document.documentElement).filter.includes('invert')"
         // A web view gets the appearance only in a window.
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -247,7 +254,7 @@ private func use(_ url: URL) async -> Bool {
             browser.view.overrideUserInterfaceStyle = style
             for path in pages.keys.sorted() {
                 browser.open(path)
-                let inverted = style == .dark && ["light", "plain"].contains(path)
+                let inverted = style == .dark && ["light", "plain", "linkedLight"].contains(path)
                 try await wait { await value(browser.view, filter) == "/\(path)\(inverted)" }
             }
         }
