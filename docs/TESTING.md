@@ -48,6 +48,7 @@ For a complete integration check, run [scripts/check.sh](../scripts/check.sh). I
 | [Package UI tests](../LuchinaUITests/PackageFlowTests.swift) | The closed state in three languages, a background download that continues after the app ends, pause, a damaged file, missing space and an unavailable list |
 | [Book tests](../LuchinaTests/BookTests.swift) and [book UI tests](../LuchinaUITests/BookFlowTests.swift) | See [Books](BOOKS.md#checks). |
 | [Route tests](../LuchinaTests/RouteTests.swift) | Routes in Andorra against known roads, one reason for each failure, and a damaged file. |
+| [Connectivity](../LuchinaTests/ConnectivityTests.swift), [energy](../LuchinaTests/EnergyTests.swift) and [UI tests](../LuchinaUITests/ConnectivityFlowTests.swift) | The [network check and energy](CONNECTIVITY.md) with a local server and a locked plan |
 | [Map tests](../LuchinaTests/MapTests.swift) and [map UI tests](../LuchinaUITests/MapFlowTests.swift) | The [map](MAPS.md) without network requests, damaged files, the search in several scripts, the letters, and a hospital, a water point and a meeting point with a locked plan. |
 | [Phrasebook tests](../LuchinaTests/PhrasebookTests.swift) | Files and review records of 22 languages, hidden urgent phrases, suggested language, direction, fonts and voices |
 | [Tool tests](../LuchinaTests/ToolTests.swift) | SOS pulse lengths, repeats, stop, plan lock, background entry, light failure and tool registration |

@@ -48,6 +48,8 @@ final class PackageServer: Sendable {
         var connections = 0
         var sent: Set<String> = []
         var catalog: [String: [String: String]] = [:]
+        var answers: [String: String] = [:]
+        var heads: [String: String] = [:]
     }
 
     private let state = Mutex(State())
@@ -95,10 +97,19 @@ final class PackageServer: Sendable {
     /// Sends only this number of bytes until the hold is nil.
     func hold(_ path: String, _ bytes: Int?) { state.withLock { $0.holds[path] = bytes } }
 
+    /// Sends this complete HTTP answer. An empty text keeps the connection open without an answer.
+    func answer(_ path: String, _ text: String?) { state.withLock { $0.answers[path] = text } }
+
+    /// The last request for this path with its headers.
+    func head(_ path: String) -> String? { state.withLock { $0.heads[path] } }
+
     private func receive(_ connection: NWConnection, _ earlier: Data) {
         connection.receive(minimumIncompleteLength: 1, maximumLength: 1 << 16) { [self] data, _, done, error in
             let all = earlier + (data ?? Data())
-            if all.range(of: Data("\r\n\r\n".utf8)) != nil {
+            if all.first == 0x16 {
+                // A client that starts TLS gets text, which is not a valid handshake.
+                send(connection, Data("HTTP/1.1 400 Bad Request\r\n\r\n".utf8), last: true)
+            } else if all.range(of: Data("\r\n\r\n".utf8)) != nil {
                 answer(connection, String(decoding: all, as: UTF8.self))
             } else if done || error != nil {
                 connection.cancel()
@@ -115,9 +126,14 @@ final class PackageServer: Sendable {
             lines.first { $0.lowercased().hasPrefix(name + ":") }.map { $0.dropFirst(name.count + 1).trimmingCharacters(in: .whitespaces) }
         }
         let start = header("range").flatMap { Int($0.dropFirst("bytes=".count).prefix { $0.isNumber }) }
-        let data = state.withLock {
+        let (data, text) = state.withLock {
             $0.requests.append(Request(path: path, range: start))
-            return $0.files[path]
+            $0.heads[path] = request
+            return ($0.files[path], $0.answers[path])
+        }
+        if let text {
+            if !text.isEmpty { send(connection, Data(text.utf8), last: true) }
+            return
         }
         guard let data else {
             send(connection, Data("HTTP/1.1 404 Not Found\r\nContent-Length: 7\r\nConnection: close\r\n\r\nmissing".utf8), last: true)

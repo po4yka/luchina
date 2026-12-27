@@ -85,19 +85,10 @@ struct NowView: View {
     @State private var status: StatusKind?
     @State private var saved: UUID?
     @State private var sending: CheckIn?
-    @State private var battery = UIDevice.current.batteryLevel
 
     var body: some View {
         // A timeline inside the list is one row for all its content, so it must be around the list.
         TimelineView(.everyMinute) { tick in list(at: tick.date) }
-        .onAppear {
-            UIDevice.current.isBatteryMonitoringEnabled = true
-            battery = UIDevice.current.batteryLevel
-        }
-        .onReceive(NotificationCenter.default.publisher(for: UIDevice.batteryLevelDidChangeNotification)) { _ in
-            battery = UIDevice.current.batteryLevel
-        }
-        .onDisappear { UIDevice.current.isBatteryMonitoringEnabled = false }
         .sheet(item: $status, onDismiss: {
             // With a trusted iPhone, the next step after saving is to select the recipient.
             defer { saved = nil }
@@ -181,13 +172,7 @@ struct NowView: View {
                     overviewButton(.stocks, detail: stockSummary(at: time.date), color: .orange)
                 }
                 overviewButton(.family, detail: familySummary, color: .purple)
-                if battery >= 0 {
-                    LabeledContent {
-                        Text(battery, format: .percent.precision(.fractionLength(0))).monospacedDigit()
-                    } label: {
-                        Label(app.text("iPhone battery"), systemImage: batteryIcon)
-                    }
-                }
+                BatteryBudgetCard()
             }
         }
     }
@@ -269,15 +254,5 @@ struct NowView: View {
     private var familySummary: String {
         guard let plan = session.household else { return app.text("Plan and meeting points") }
         return (plan.points.first { $0.kind == .primary } ?? plan.points.first)?.name ?? app.text("Set a meeting point")
-    }
-
-    private var batteryIcon: String {
-        switch battery {
-        case ..<0.15: "battery.0percent"
-        case ..<0.4: "battery.25percent"
-        case ..<0.65: "battery.50percent"
-        case ..<0.9: "battery.75percent"
-        default: "battery.100percent"
-        }
     }
 }

@@ -170,6 +170,11 @@ final class PackageStore {
 
     @discardableResult func pause(_ id: String) -> Task<Void, Never> { enqueue(id) { await $0.stop(id, nil) } }
 
+    /// Low power mode stops the downloads. The user can continue each one.
+    func pauseAll() {
+        for (id, transfer) in transfers where transfer.state == .downloading { pause(id) }
+    }
+
     /// Deletes the received files. The installed version stays.
     @discardableResult func cancel(_ id: String) -> Task<Void, Never> {
         enqueue(id) { store in

@@ -1,8 +1,10 @@
 mod codes;
+mod energy;
 mod exchange;
 mod link;
 mod measure;
 mod morse;
+mod network;
 mod pressure;
 mod sky;
 mod storm;
@@ -141,29 +143,6 @@ pub fn readiness(supplies: Vec<Supply>, people: u32, pets: u32, target_days: u32
     }
 }
 
-#[derive(Debug, PartialEq, Eq, uniffi::Enum)]
-pub enum Connectivity {
-    BothReachable,
-    LocalOnly,
-    ForeignOnly,
-    CallsOnly,
-    PossibleOutage,
-    Inconclusive,
-}
-
-// A failed HTTPS check alone says nothing about voice service or the cause.
-#[uniffi::export]
-pub fn diagnose(local: Option<bool>, foreign: Option<bool>, calls: Option<bool>) -> Connectivity {
-    match (local, foreign, calls) {
-        (Some(true), Some(true), _) => Connectivity::BothReachable,
-        (Some(true), Some(false), _) => Connectivity::LocalOnly,
-        (Some(false), Some(true), _) => Connectivity::ForeignOnly,
-        (Some(false), Some(false), Some(true)) => Connectivity::CallsOnly,
-        (Some(false), Some(false), Some(false)) => Connectivity::PossibleOutage,
-        _ => Connectivity::Inconclusive,
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -296,19 +275,5 @@ mod tests {
         s.amount = 1.;
         s.per_person = 0.;
         assert!(coverage(&s, 1, 0, 3).is_none());
-    }
-
-    #[test]
-    fn only_observed_results_support_a_conclusion() {
-        use Connectivity::*;
-        let yes = Some(true);
-        let no = Some(false);
-        assert_eq!(diagnose(yes, yes, None), BothReachable);
-        assert_eq!(diagnose(yes, no, None), LocalOnly);
-        assert_eq!(diagnose(no, yes, None), ForeignOnly);
-        assert_eq!(diagnose(no, no, yes), CallsOnly);
-        assert_eq!(diagnose(no, no, no), PossibleOutage);
-        assert_eq!(diagnose(no, no, None), Inconclusive);
-        assert_eq!(diagnose(None, no, no), Inconclusive);
     }
 }
