@@ -10,13 +10,6 @@ extension Tool {
 }
 
 extension VisualScene {
-    static func available(in library: GuideLibrary) -> [Self] {
-        guard let guide = library.guides.first(where: { $0.id == "meeting-point" }),
-              let scene = guideScene(id: guide.id, version: guide.version, content: guide.bundledContent, step: 0)
-        else { return examples }
-        return examples + [scene]
-    }
-
     static var previews: [Self] {
         #if DEBUG
         [.backpack, .apartment, .filter, .hand, .body, .pair]

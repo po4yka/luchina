@@ -43,18 +43,20 @@ struct VisualizationPlayer: View {
     @State private var highlight = false
     @State private var visible = false
     @State private var unavailable = false
+    @State private var showReply = false
     private var camera: SceneViewpoint { viewpoint ?? .overview(scene) }
     private var canvasHeight: CGFloat { gallery ? 334 : 268 }
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(scene.description(guideLanguage ? app.guides : app))
+            Text(scene.description(guideLanguage ? app.guides : app, withReply: showReply))
+                .accessibilityIdentifier("scene.description")
                 .font(.body).fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if unavailable {
                 ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
             } else if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.progress,
+                SceneSurface(scene: scene, progress: playback.progress, withReply: showReply,
                              viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
                              unavailable: $unavailable)
                     .frame(height: canvasHeight)
@@ -68,6 +70,11 @@ struct VisualizationPlayer: View {
                 Color.clear.frame(height: canvasHeight)
             }
             if !unavailable {
+                if scene == .awaitReply {
+                    Toggle(app.text("Example with a reply", table: "Visualizations"), isOn: $showReply)
+                        .onChange(of: showReply) { playback.seek(1) }
+                        .accessibilityIdentifier("scene.reply")
+                }
                 cameraButtons
                 Divider()
                 if reducedMotion {
@@ -190,6 +197,7 @@ struct VisualizationPlayer: View {
 private struct SceneSurface: View {
     let scene: VisualScene
     let progress: Float
+    let withReply: Bool
     @Binding var viewpoint: SceneViewpoint
     @Binding var highlight: Bool
     @Binding var unavailable: Bool
@@ -207,10 +215,12 @@ private struct SceneSurface: View {
                     return
                 }
                 session.install(in: &content)
-                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight)
+                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                                 withReply: withReply)
                 renderer = session
             } update: { _ in
-                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight)
+                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                                 withReply: withReply)
             } placeholder: {
                 ProgressView()
             }

@@ -4,6 +4,70 @@ import simd
 import Testing
 
 @Suite struct SceneModelTests {
+    @Test func clockGlobeAndContactLandInOrder() throws {
+        func elevations(_ t: Float) throws -> V3 {
+            let parts = VisualScene.checkInTime.drawing(at: t).parts
+            let clock = try #require(parts.first { $0.tint == .blue && $0.size.x == 0.974 })
+            let globe = try #require(parts.first { $0.tint == .teal && $0.size.x == 0.806 })
+            let contact = try #require(parts.first { $0.tint == .blue && $0.size.x == 0.99 })
+            return [clock.center.y, globe.center.y, contact.center.y]
+        }
+        let start = try elevations(0), middle = try elevations(0.5), end = try elevations(1)
+        #expect(start.x > middle.x && middle.x == end.x)
+        #expect(start.y > middle.y && middle.y > end.y)
+        #expect(start.z == middle.z && middle.z > end.z)
+        #expect(simd_distance(end, [0.28, 0.709, 0.242]) < 0.0001)
+    }
+
+    @Test func threeCopiesMoveFromOneStackToThreePeople() throws {
+        func copies(_ t: Float) -> [V3] {
+            VisualScene.planCopies.drawing(at: t).parts.filter {
+                $0.tint == .porcelain && $0.size.x == 1.033
+            }.map(\.center)
+        }
+        let start = copies(0), end = copies(1)
+        try #require(start.count == 3 && end.count == 3)
+        #expect(start.allSatisfy { $0.x == 0 })
+        #expect(end.map(\.x).sorted() == [-1.237, 0, 1.237])
+        #expect(end.allSatisfy { $0.y == end[0].y && $0.z == end[0].z })
+    }
+
+    @Test func theStatusSettlesBeforeTheLockClosesAndTheDraftNeverLeaves() throws {
+        func tile(_ t: Float) throws -> V3 {
+            let parts = VisualScene.localStatus.drawing(at: t).parts
+            return try #require(parts.first { $0.tint == .porcelain && $0.size.x == 1.15 }).center
+        }
+        let start = try tile(0), seated = try tile(0.6), end = try tile(1)
+        #expect(start.x < seated.x && seated == end)
+        for frame in 0 ... 20 {
+            let parts = VisualScene.messageDraft.drawing(at: Float(frame) / 20).parts
+            let envelope = try #require(parts.first { $0.tint == .blue })
+            let recipient = try #require(parts.first { $0.tint == .amber })
+            #expect(envelope.center == [-0.29, 0.791, 0.129])
+            if frame == 20 { #expect(recipient.center.x == envelope.center.x) }
+        }
+    }
+
+    @Test func onlyAnExplicitReplyReturnsToTheSender() throws {
+        var previous: Float = 1.28
+        for frame in 0 ... 32 {
+            let t = Float(frame) / 32
+            let unknown = VisualScene.awaitReply.drawing(at: t).parts
+            let example = VisualScene.awaitReply.drawing(at: t, withReply: true).parts
+            let outgoing = try #require(unknown.first { $0.tint == .blue && $0.size.x == 0.724 })
+            #expect(outgoing.center.x <= 0)
+            #expect(unknown.map(\.shape) == example.map(\.shape))
+            #expect(unknown.contains { $0.visible && $0.tint == .amber })
+            #expect(!example.contains { $0.visible && $0.tint == .amber })
+            let reply = try #require(example.last { $0.tint == .teal && $0.size.x > $0.size.y })
+            #expect(reply.visible == (t > 0.48))
+            #expect(reply.center.x <= previous)
+            if frame <= 16 { #expect(reply.center.x == 1.28) }
+            if frame == 32 { #expect(reply.center.x == -1.28) }
+            previous = reply.center.x
+        }
+    }
+
     @Test func aHollowRimHasAnOpenBoreAndOppositeWindingOnTheInside() {
         let rim = SceneProfile([[0, 1], [1, 1], [1, 0.7], [0, 0.7]], hollow: true)
         let mesh = ProfileSurface(rim, sides: 12)

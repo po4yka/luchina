@@ -32,6 +32,7 @@ struct SceneDrawing {
         let size: V3
         let rotation: simd_quatf
         let tint: SceneTint
+        var visible = true
     }
 
     private(set) var parts: [Part] = []
@@ -43,6 +44,15 @@ struct SceneDrawing {
         let depth: Float
         let strength: Float
         let yaw: Float
+    }
+
+    /// Keep the same mesh slots in both branches of an interactive comparison.
+    mutating func group(visible: Bool, draw: (inout SceneDrawing) -> Void) {
+        let start = parts.count
+        draw(&self)
+        if !visible {
+            for index in start ..< parts.count { parts[index].visible = false }
+        }
     }
 
     /// Place a soft footprint on a support surface. It must not affect framing or selection.

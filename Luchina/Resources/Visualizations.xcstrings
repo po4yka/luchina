@@ -886,61 +886,592 @@
         }
       }
     },
-    "The marker at the clock tower lowers and the one at the fountain rises.": {
+    "The main meeting point is at the clock tower. The backup is at the fountain.": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The marker at the clock tower lowers and the one at the fountain rises."
+            "value": "The main meeting point is at the clock tower. The backup is at the fountain."
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Метка у башни с часами опускается, а метка у фонтана поднимается."
+            "value": "Основное место встречи — у башни с часами. Запасное — у фонтана."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Die Markierung am Uhrturm sinkt und die am Brunnen steigt."
+            "value": "Der Haupttreffpunkt ist am Uhrturm. Der Ersatztreffpunkt ist am Brunnen."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Le repère près de la tour de l’horloge descend et celui près de la fontaine monte."
+            "value": "Le point de rendez-vous principal est à la tour de l’horloge. Celui de secours est à la fontaine."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "El marcador junto a la torre del reloj baja y el de la fuente sube."
+            "value": "El punto de encuentro principal está en la torre del reloj. El alternativo está en la fuente."
           }
         },
         "it": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il segnaposto della torre dell’orologio si abbassa e quello della fontana si alza."
+            "value": "Il punto di incontro principale è alla torre dell’orologio. Quello di riserva è alla fontana."
           }
         },
         "pl": {
           "stringUnit": {
             "state": "translated",
-            "value": "Znacznik przy wieży zegarowej opada, a znacznik przy fontannie się unosi."
+            "value": "Główne miejsce spotkania jest przy wieży zegarowej. Zapasowe jest przy fontannie."
           }
         },
         "uk": {
           "stringUnit": {
             "state": "translated",
-            "value": "Позначка біля годинникової вежі опускається, а позначка біля фонтана піднімається."
+            "value": "Основне місце зустрічі — біля вежі з годинником. Запасне — біля фонтана."
           }
         },
         "ka": {
           "stringUnit": {
             "state": "translated",
-            "value": "საათის კოშკთან ნიშნული დაბლა ეშვება, შადრევანთან კი მაღლა იწევა."
+            "value": "შეხვედრის მთავარი ადგილი საათის კოშკთანაა, სათადარიგო კი შადრევანთან."
+          }
+        }
+      }
+    },
+    "Check-in time": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check-in time"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Время связи"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meldezeit"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heure de contact"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hora de contacto"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ora di contatto"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Godzina kontaktu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Час зв’язку"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "კავშირის დრო"
+          }
+        }
+      }
+    },
+    "The clock shows when to check in. The globe marks the time zone. The card identifies a contact in another region.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The clock shows when to check in. The globe marks the time zone. The card identifies a contact in another region."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Часы показывают время связи, глобус — часовой пояс. На карточке указан контакт в другом регионе."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Uhr zeigt die Meldezeit, der Globus die Zeitzone. Auf der Karte steht ein Kontakt in einer anderen Region."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’horloge indique l’heure de contact et le globe le fuseau horaire. La fiche indique qui contacter dans une autre région."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El reloj indica la hora de contacto y el globo terráqueo, la zona horaria. La ficha indica a quién contactar en otra región."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’orologio indica l’ora del contatto e il globo il fuso orario. La scheda indica chi contattare in un’altra regione."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zegar wskazuje godzinę kontaktu, a globus strefę czasową. Na karcie jest osoba do kontaktu w innym regionie."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Годинник показує час зв’язку, а глобус — часовий пояс. На картці вказано контакт в іншому регіоні."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "საათი აჩვენებს კავშირის დროს, გლობუსი კი დროის სარტყელს. ბარათზე მითითებულია საკონტაქტო პირი სხვა რეგიონში."
+          }
+        }
+      }
+    },
+    "Plan copies": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan copies"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копии плана"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plankopien"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copies du plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copias del plan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copie del piano"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie planu"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Копії плану"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "გეგმის ასლები"
+          }
+        }
+      }
+    },
+    "Each copy shows how long to wait and what to do next. The hourglass and the fork mark these decisions.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each copy shows how long to wait and what to do next. The hourglass and the fork mark these decisions."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В каждой копии плана песочные часы показывают, сколько ждать, а развилка — что делать дальше."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Kopie zeigt, wie lange man wartet und was danach zu tun ist. Die Sanduhr steht für die Wartezeit, die Weggabelung für die nächsten Schritte."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chaque copie indique combien de temps attendre et quoi faire ensuite. Le sablier représente l’attente et la bifurcation le choix à faire."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cada copia indica cuánto esperar y qué hacer después. El reloj de arena representa la espera y la bifurcación, la decisión que se debe tomar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ogni copia indica quanto aspettare e cosa fare dopo. La clessidra indica l’attesa e il bivio la scelta da fare."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Każda kopia wskazuje, jak długo czekać i co robić dalej. Klepsydra oznacza czas oczekiwania, a rozwidlenie dróg wybór działania."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У кожній копії плану вказано, скільки чекати й що робити далі. Пісочний годинник позначає час очікування, а розвилка — вибір дій."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "თითოეულ ასლში წერია, რამდენ ხანს უნდა დაელოდოთ და შემდეგ როგორ მოიქცეთ. ქვიშის საათი ლოდინის დროს აღნიშნავს, გზის გასაყარი კი მოქმედების არჩევანს."
+          }
+        }
+      }
+    },
+    "Local status": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local status"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальный статус"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lokaler Status"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statut local"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estado local"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stato locale"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status lokalny"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальний статус"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ლოკალური სტატუსი"
+          }
+        }
+      }
+    },
+    "Saving the status on this phone does not send a message.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saving the status on this phone does not send a message."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы сохраняете статус на этом телефоне, сообщение не отправляется."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn Sie den Status auf diesem Telefon speichern, wird keine Nachricht gesendet."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer le statut sur ce téléphone n’envoie aucun message."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al guardar el estado en este teléfono, no se envía ningún mensaje."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando salvi lo stato su questo telefono, non viene inviato alcun messaggio."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zapisanie statusu na tym telefonie nie powoduje wysłania wiadomości."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Коли ви зберігаєте статус на цьому телефоні, повідомлення не надсилається."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ამ ტელეფონში სტატუსის შენახვისას შეტყობინება არ იგზავნება."
+          }
+        }
+      }
+    },
+    "SMS draft": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SMS draft"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Черновик SMS"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SMS-Entwurf"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Brouillon de SMS"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrador de SMS"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bozza SMS"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Szkic SMS-a"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чернетка SMS"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SMS-ის მონახაზი"
+          }
+        }
+      }
+    },
+    "Check the text and recipient. The draft stays here until you confirm.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check the text and recipient. The draft stays here until you confirm."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверьте текст и получателя. До подтверждения черновик остаётся здесь."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prüfen Sie Text und Empfänger. Der Entwurf bleibt hier, bis Sie bestätigen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez le texte et le destinataire. Le brouillon reste ici jusqu’à votre confirmation."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa el texto y el destinatario. El borrador se queda aquí hasta que confirmes."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Controlla il testo e il destinatario. La bozza resta qui finché non confermi."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprawdź treść i odbiorcę. Szkic pozostaje tutaj do czasu potwierdzenia."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перевірте текст і одержувача. До підтвердження чернетка залишається тут."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "შეამოწმეთ ტექსტი და მიმღები. დადასტურებამდე მონახაზი აქ რჩება."
+          }
+        }
+      }
+    },
+    "Waiting for a reply": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a reply"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ожидание ответа"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf Antwort warten"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attente de réponse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esperando respuesta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attesa di risposta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Czekanie na odpowiedź"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очікування відповіді"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "პასუხის მოლოდინი"
           }
         }
       }
@@ -2652,6 +3183,183 @@
           "stringUnit": {
             "state": "translated",
             "value": "მოძრავი ნაწილების გამოკვეთა"
+          }
+        }
+      }
+    },
+    "Without a reply, the app cannot confirm delivery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without a reply, the app cannot confirm delivery."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без ответа приложение не может подтвердить доставку."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Antwort kann die App die Zustellung nicht bestätigen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans réponse, l’app ne peut pas confirmer la réception."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin respuesta, la app no puede confirmar la entrega."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Senza una risposta, l’app non può confermare la consegna."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bez odpowiedzi aplikacja nie może potwierdzić dostarczenia."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Без відповіді застосунок не може підтвердити доставку."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "პასუხის გარეშე აპი ვერ დაადასტურებს შეტყობინების მიღებას."
+          }
+        }
+      }
+    },
+    "A separate reply travels back to the sender.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A separate reply travels back to the sender."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответ возвращается отправителю отдельным сообщением."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Antwort geht als eigene Nachricht an den Absender zurück."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La réponse revient à l’expéditeur dans un message distinct."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La respuesta vuelve al remitente en otro mensaje."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La risposta torna al mittente in un messaggio separato."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odpowiedź wraca do nadawcy w osobnej wiadomości."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Відповідь повертається відправнику окремим повідомленням."
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "პასუხი გამომგზავნს ცალკე შეტყობინებად უბრუნდება."
+          }
+        }
+      }
+    },
+    "Example with a reply": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Example with a reply"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пример с ответом"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beispiel mit Antwort"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Exemple avec réponse"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejemplo con respuesta"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esempio con risposta"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przykład z odpowiedzią"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приклад із відповіддю"
+          }
+        },
+        "ka": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "მაგალითი პასუხით"
           }
         }
       }

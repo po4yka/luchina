@@ -50,6 +50,11 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 | Tools | Flashlight | Separate the lens, reflector, battery and cap along one axis. |
 | Tools | Compass | Turn the housing while the needle keeps its direction. |
 | Tools and guide | Meeting points | Raise the marker at the fountain as the marker at the clock tower lowers. Distinguish the two places by shape. |
+| Tools and guide | Check-in time | Bring the clock, time zone and contact onto the same plan in order. |
+| Tools and guide | Plan copies | Give each person a sheet with the same wait and decision symbols. |
+| Tools and guide | Local status | Seat the entry on one phone before the lock closes. Keep it on that phone. |
+| Tools and guide | SMS draft | Add the recipient to the written message. Keep the draft in its tray. |
+| Tools and guide | Waiting for a reply | Stop at a question mark when no reply is available. Let the reader select an example with a separate return message. |
 | Debug | Packing a backpack | Move a bottle, a radio and a flashlight into separate compartments. |
 | Debug | Apartment | Fold the roof back and lower the front walls to reveal the rooms. |
 | Debug | Water filter | Show drops in a cutaway. The model cannot establish water safety. |
@@ -57,7 +62,9 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 | Debug | Body movement | Bend the knees and move the arms forward. |
 | Debug | Passing a case | Show the contact between two pairs of hands and the case during the transfer. |
 
-Show Meeting points only when the exact bundled [meeting guide](Luchina/Resources/Guides/meeting-point.json), version 1, is available. Link it to step 1. Hide the example if the content changes or the guide is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
+Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
+
+Start with the [viewer test for the step](docs/ROADMAP.md#phase-4-guide-coverage). The reader must be able to trace a cause, find a contact or distinguish two outcomes. When the outcome depends on a choice, let the reader compare it without changing real data. Keep a result unknown until the example supplies the missing evidence. Do not use a countdown, a check mark or a moving decoration to imply success.
 
 Use a three-quarter view with an orthographic camera. Keep the full movement in view at the initial scale. Use soft light, rounded edges and a neutral background. Mark the active part with amber and a change of shape or position. Reserve Liquid Glass for the controls. Give the model more space in the gallery. Keep its view compact inside a guide.
 

@@ -14,6 +14,11 @@ struct SceneViewpoint: Equatable {
         case .compass: (0, 1.08)
         case .flashlight: (-0.58, 0.37)
         case .apartment, .meeting: (0.47, 0.68)
+        case .checkInTime: (0.28, 0.68)
+        case .planCopies: (0.25, 0.78)
+        case .localStatus: (-0.31, 0.25)
+        case .messageDraft: (0.31, 0.28)
+        case .awaitReply: (0.2, 0.21)
         case .backpack: (0.41, 0.36)
         case .hand: (-0.43, 0.21)
         case .body: (0.44, 0.16)
@@ -73,6 +78,7 @@ struct SceneLayout {
     private var ratio: Float = 0
     private var pose: SceneDrawing
     private var progress: Float?
+    private var withReply = false
     private var highlight: Bool?
 
     init(_ scene: VisualScene) throws {
@@ -121,9 +127,9 @@ struct SceneLayout {
         content.add(model)
     }
 
-    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool) {
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool, withReply: Bool) {
         let changed = darkMode != dark
-        let moved = progress != time
+        let moved = progress != time || self.withReply != withReply
         let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
@@ -131,11 +137,13 @@ struct SceneLayout {
         }
         if moved || repaint {
             if moved {
-                if progress != nil || time != 0 { pose = scene.drawing(at: time) }
+                if progress != nil || time != 0 || withReply { pose = scene.drawing(at: time, withReply: withReply) }
+                self.withReply = withReply
                 updateContacts()
             }
             for (index, part) in pose.parts.enumerated() {
                 let node = nodes[index]
+                if moved && node.isEnabled != part.visible { node.isEnabled = part.visible }
                 let moving = layout.moving.contains(index)
                 if progress == nil || (moved && moving) {
                     node.transform = Transform(scale: part.size / baseSizes[index], rotation: part.rotation, translation: part.center)

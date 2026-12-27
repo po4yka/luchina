@@ -27,7 +27,8 @@ import XCTest
         launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
-        for name in ["height", "flashlight", "compass", "meeting", "backpack", "apartment", "filter", "hand", "body", "pair"] {
+        for name in ["height", "flashlight", "compass", "meeting", "checkInTime", "planCopies", "localStatus",
+                     "messageDraft", "awaitReply", "backpack", "apartment", "filter", "hand", "body", "pair"] {
             tap("scene.\(name)")
             let play = app.buttons["scene.play"]
             XCTAssertTrue(play.appears())
@@ -70,9 +71,48 @@ import XCTest
         XCTAssertLessThanOrEqual(reset.frame.maxX, app.frame.maxX - 16)
         capture("meeting-large")
         next.tap()
-        XCTAssertTrue(app.buttons["scene.disclosure"].disappears())
-        XCTAssertFalse(app.buttons["scene.play"].exists)
+        XCTAssertTrue(app.buttons["scene.play"].disappears())
+        XCTAssertTrue(app.reach(app.buttons["scene.disclosure"]))
         XCTAssertTrue(next.isHittable)
+    }
+
+    func testEachStepOpensItsOwnPausedModel() {
+        launch("en-GE")
+        app.openTab(4)
+        for (id, titles) in [
+            ("meeting-point", ["Meeting points", "Check-in time", "Plan copies"]),
+            ("share-status", ["Local status", "SMS draft", "Waiting for a reply"]),
+        ] {
+            tap("guide.\(id)")
+            for title in titles {
+                let play = app.buttons["scene.play"]
+                XCTAssertTrue(app.buttons["scene.disclosure"].appears())
+                XCTAssertFalse(play.exists)
+                tap("scene.disclosure")
+                let model = app.descendants(matching: .any)["scene.surface"].firstMatch
+                XCTAssertTrue(model.appears())
+                XCTAssertEqual(model.label, title)
+                XCTAssertEqual(play.label, "Play")
+                tap("scene.play")
+                XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
+                if title == "Waiting for a reply" {
+                    let reply = app.switches["scene.reply"].firstMatch
+                    XCTAssertTrue(reply.isHittable)
+                    reply.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+                    XCTAssertTrue(reply.shows("1"))
+                    XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
+                    let description = app.staticTexts["scene.description"].firstMatch
+                    if !description.isHittable { app.swipeDown() }
+                    XCTAssertTrue(description.wait(for: \.label, toEqual: "A separate reply travels back to the sender.", timeout: 3))
+                    capture("reply")
+                }
+                XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable)
+                let next = app.buttons["guide.next"]
+                XCTAssertTrue(next.isHittable)
+                next.tap()
+                XCTAssertTrue(play.disappears())
+            }
+        }
     }
 
     func testExamplesOpenInsideTools() {

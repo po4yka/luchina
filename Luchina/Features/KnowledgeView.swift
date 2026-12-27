@@ -308,7 +308,7 @@ struct GuideView: View {
                     speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
                     speaker.speak(speech)
                 }
-                if let scene = VisualScene.guideScene(id: guide.id, version: guide.version, content: guide.bundledContent, step: step) {
+                if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
                 }
             } footer: {

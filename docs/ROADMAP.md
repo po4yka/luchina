@@ -271,7 +271,7 @@ The baseline on 27 December 2026 is 80 [bundled guides](../Luchina/Resources/Gui
 | LUC-081 | 1. Engine and style | Build scenes in Swift with RealityKit, a virtual orthographic camera and common materials. Verify that play, pause, seek and replay give the same pose at the same time. Stop updates when hidden. Check the button controls and Reduce Motion. |
 | LUC-082 | 2. Reference scenes | Inspect all ten [scenes](../Luchina/Features/Visualizations/VisualScene.swift) at the start, middle and end from each viewpoint. Check the three tool examples and the exact meeting guide while locked and offline. Verify that users cannot open any of the six internal previews in Beta, RC or Release. |
 | LUC-083 | 3. Model library | Reuse human joints, equipment, rooms and terrain. Add selection, cutaways and separate parts where they explain an action. Test joint limits, hand contact and part alignment. Evaluate Blender and USDZ for detailed models. Record each asset's source, license and installed size. |
-| LUC-084 | 4. Guide coverage | Map each step to a scene, a variant or a position in a sequence. Check for missing or stale links after each update. Review geometry, motion, timing, viewpoints and translations against the source. Test a changed scene and withdrawal during playback. |
+| LUC-084 | 4. Guide coverage | Use the [step register](#phase-4-guide-coverage). Give each model a viewer task. Check the result against the exact step, including conditions, timing, viewpoints and translations. Test a changed source and withdrawal during playback. |
 | LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
 | LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
 
@@ -286,6 +286,32 @@ We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 v
 We inspected all ten models in Debug on the iPhone 17e simulator with iOS 27.3. We checked the overview, front, side and top views at the start, middle and end. The last three views used Reduce Motion. Use the overview or top view to check both grips. In the side view, one person hides the other. Checks of distribution builds, VoiceOver and performance on a physical iPhone remain open.
 
 Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-gate) and the [medical content review](SPECIFICATION.md#medical-content-review) where applicable. Record a separate decision for the exact scene and guide content. A failed scene must leave approved text available. A withdrawn guide must also hide its scene.
+
+### Phase 4. Guide coverage
+
+The register covers all **80 bundled cards and 653 steps**. Each step counts once, across both languages. Six steps have a working model in the app. The other entries are design proposals outside the app. They have no effect on the guide review or visibility.
+
+| Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Immediate](guide-scenes/immediate.json) | 33 | 255 | 0 | 254 | 1 |
+| [Soon](guide-scenes/soon.json) | 32 | 279 | 0 | 276 | 3 |
+| [Plan](guide-scenes/plan.json) | 15 | 119 | 6 | 110 | 3 |
+| Total | 80 | 653 | 6 | 640 | 7 |
+
+Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
+
+The seven entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
+
+#### Delivery order
+
+1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. These examples use no household data.
+2. **Objects and places, 330 steps.** Reuse equipment (98), supplies (78), home (93) and terrain (61). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
+3. **Communication and decisions, 179 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
+4. **People, 144 steps.** Check the body (61), hand (37) and two-person (46) scenes at each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Keep unreleased safety work outside the public gallery.
+
+These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
+
+Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, stale content codes and activation of a hidden guide. They cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) ship with the app. A source change requires a new review of the full sequence before its content code can change.
 
 ## Language rollout
 

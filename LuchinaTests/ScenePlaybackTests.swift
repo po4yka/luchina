@@ -30,25 +30,55 @@ import Testing
         #expect(player.progress == 1)
     }
 
-    @Test func onlyTheExactBundledMeetingStepHasAnExample() throws {
-        let data = try #require(GuideLibrary.bundledFiles["meeting-point"])
+    @Test(arguments: ["meeting-point", "share-status"])
+    func onlyCurrentBundledStepsHaveScenes(_ id: String) throws {
+        let expected: [VisualScene] = id == "meeting-point"
+            ? [.meeting, .checkInTime, .planCopies] : [.localStatus, .messageDraft, .awaitReply]
+        let data = try #require(GuideLibrary.bundledFiles[id])
         let list = Data(#"{"format":1,"withdrawn":[]}"#.utf8)
-        let files = ["meeting-point": data]
+        let files = [id: data]
         let library = GuideLibrary(files: files, withdrawals: list)
-        let guide = try #require(library.guides.first)
-        #expect(VisualScene.available(in: library) == [.height, .flashlight, .compass, .meeting])
-        #expect(VisualScene.guideScene(id: guide.id, version: 1, content: guide.bundledContent, step: 0) == .meeting)
-        #expect(VisualScene.guideScene(id: guide.id, version: 2, content: guide.bundledContent, step: 0) == nil)
-        #expect(VisualScene.guideScene(id: guide.id, version: 1, content: guide.bundledContent, step: 1) == nil)
-        #expect(VisualScene.guideScene(id: "share-status", version: 1, content: guide.bundledContent, step: 0) == nil)
-        let changed = GuideLibrary(files: [guide.id: data + Data([32])], withdrawals: list)
-        #expect(changed.guides.count == 1)
-        #expect(VisualScene.available(in: changed) == VisualScene.examples)
-        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
+        let document = try #require(library.guides.first)
+        #expect(VisualScene.available(in: library) == VisualScene.examples + expected)
+        for language in AppLanguage.guideLanguages {
+            let open = Guide(document, language)
+            #expect(open.steps.count == expected.count)
+            for step in expected.indices {
+                #expect(VisualScene.guideScene(for: open, step: step, in: library) == expected[step])
+            }
+            #expect(VisualScene.guideScene(for: open, step: -1, in: library) == nil)
+            #expect(VisualScene.guideScene(for: open, step: expected.count, in: library) == nil)
+        }
+
+        var snapshot = Guide(document, .english)
+        snapshot.version += 1
+        #expect(VisualScene.guideScene(for: snapshot, step: 0, in: library) == nil)
+        snapshot.version -= 1
+        snapshot.bundledContent = nil
+        #expect(VisualScene.guideScene(for: snapshot, step: 0, in: library) == nil)
+        let changed = GuideLibrary(files: [id: data + Data([32])], withdrawals: list)
+        let replacement = try #require(changed.guides.first)
+        #expect(VisualScene.guideScene(for: Guide(replacement, .english), step: 0, in: changed) == nil)
+        let withdrawal = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
         let removed = GuideLibrary(files: files, withdrawals: withdrawal, showHidden: true)
-        #expect(removed.withdrawals.contains(guide.id, guide.version))
-        #expect(VisualScene.available(in: removed) == VisualScene.examples)
-        #expect(VisualScene.available(in: GuideLibrary(files: files, withdrawals: Data())) == VisualScene.examples)
+        #expect(removed.withdrawals.contains(id, document.version))
+        for current in [changed, removed, GuideLibrary(files: files, withdrawals: Data())] {
+            #expect(VisualScene.available(in: current) == VisualScene.examples)
+            for step in expected.indices {
+                #expect(VisualScene.guideScene(for: Guide(document, .english), step: step, in: current) == nil)
+            }
+        }
+    }
+
+    @Test func showingHiddenGuidesNeverEnablesTheirModels() {
+        let library = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals,
+                                   showHidden: true)
+        #expect(VisualScene.available(in: library) == VisualScene.examples +
+                [.meeting, .checkInTime, .planCopies, .localStatus, .messageDraft, .awaitReply])
+        for document in library.guides where document.medical {
+            let guide = Guide(document, .english)
+            #expect(guide.steps.indices.allSatisfy { VisualScene.guideScene(for: guide, step: $0, in: library) == nil })
+        }
         #if DEBUG
         #expect(VisualScene.previews == [.backpack, .apartment, .filter, .hand, .body, .pair])
         #else
