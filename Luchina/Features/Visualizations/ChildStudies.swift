@@ -5,7 +5,7 @@ import simd
 // Schematic school-age model. Child coordinates are left, towards the crown, anterior.
 // The head length, head width and shoulder span follow the ratios in FC 4-740-14N,
 // table B-1, age six. These proportions do not determine the child's weight.
-private struct ChildPose {
+struct ChildPose {
     let tilt: Float
     static let flat = simd_quatf(simd_float3x3(columns: (V3(0, 0, -1), V3(-1, 0, 0), V3(0, 1, 0))))
     static let support: Float = 0.075
@@ -46,6 +46,16 @@ private extension SceneProfile {
 }
 
 extension SceneDrawing {
+    mutating func childBreathing(_ t: Float) {
+        let rise = 0.033 * (1 - cos(3 * .pi * t))
+        let pose = ChildPose(tilt: 0)
+        childOnSupport(pose, full: false, rise: rise)
+        let mark = pose.body([-0.274, 0.526, 0.158])
+        rod(mark - [0.107, 0, 0], mark + [0.107, 0, 0], radius: 0.006, .silver)
+        let seam = pose.body([0, 0.53, 0.162 + rise])
+        rod(seam - [0.081, 0, 0], seam + [0.081, 0, 0], radius: 0.009, .amber)
+    }
+
     // The clear location is already selected. The voice cue comes from the helper's side.
     mutating func childResponse(_ t: Float) {
         let pose = ChildPose(tilt: 0)
@@ -138,8 +148,8 @@ extension SceneDrawing {
     }
 }
 
-private extension SceneDrawing {
-    mutating func childOnSupport(_ pose: ChildPose, full: Bool, showLandmark: Bool = false) {
+extension SceneDrawing {
+    mutating func childOnSupport(_ pose: ChildPose, full: Bool, showLandmark: Bool = false, rise: Float = 0) {
         let x: Float = full ? 0 : -0.611
         let width: Float = full ? 2.58 : 1.345
         let top = ChildPose.support
@@ -149,7 +159,7 @@ private extension SceneDrawing {
         box([x, top - 0.014, 0], [width - 0.021, 0.028, 1.086], .silver, radius: 0.014)
         contact([x, top, 0], width: width * 0.993, depth: 0.806, strength: 0.58)
         contact([pose.center.x, top, 0], width: 0.481, depth: 0.444, strength: 0.54)
-        turned(pose.body([0, 0.38, 0]), [0.47, 0.76, 0.316], .schoolChest, .teal, rotation: frame)
+        turned(pose.body([0, 0.38, rise / 2]), [0.47, 0.76, 0.316 + rise], .schoolChest, .teal, rotation: frame)
         turned(pose.body([0, 0.047, 0]), [0.398, 0.081, 0.291], .knuckle, .fabric, rotation: frame)
         rod(pose.body([0, 0.687, 0]), pose.head([0, -0.112, -0.023]), radius: 0.074, .skin)
         turned(pose.body([0, 0.726, 0]), [0.229, 0.069, 0.237], .knuckle, .fabric, rotation: frame)
@@ -182,7 +192,7 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func childLeg(_ pose: ChildPose, side: Float) {
+    private mutating func childLeg(_ pose: ChildPose, side: Float) {
         let frame = ChildPose.flat
         ball(pose.body([side * 0.076, -0.017, -0.017]), [0.251, 0.251, 0.281], .graphite)
         let hip = pose.body([side * 0.108, -0.049, -0.025])
@@ -198,7 +208,7 @@ private extension SceneDrawing {
         contact([ankle.x, ChildPose.support, ankle.z], width: 0.264, depth: 0.197, strength: 0.45)
     }
 
-    mutating func childSternum(at root: V3, frame: simd_quatf) {
+    private mutating func childSternum(at root: V3, frame: simd_quatf) {
         let center = root + frame.act([0, 0.512, 0.158])
         box(center, [0.034, 0.28, 0.022], .bone, radius: 0.011, rotation: frame)
         box(center + frame.act([0, 0.109, 0]), [0.061, 0.062, 0.019], .bone, radius: 0.009, rotation: frame)
@@ -206,7 +216,9 @@ private extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    mutating func schoolFace(at center: V3, rotation frame: simd_quatf, closedEyes: Bool = false, scale: Float = 1) {
+    mutating func schoolFace(
+        at center: V3, rotation frame: simd_quatf, closedEyes: Bool = false, scale: Float = 1, recess: Float = 0
+    ) {
         func point(_ offset: V3) -> V3 { center + frame.act(offset * scale) }
         func feature(_ p: V3, _ size: V3, _ tint: SceneTint,
                      rotation: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
@@ -222,7 +234,7 @@ extension SceneDrawing {
             feature(point([side * 0.123, 0.069, 0.018]), [0.052, 0.122, 0.116], .leather, rotation: frame)
             let brow = frame * simd_quatf(angle: -0.145 * side, axis: [0, 0, 1])
             feature(point([side * 0.054, 0.025, 0.158]), [0.049, 0.012, 0.014], .leather, rotation: brow)
-            let eye = point([side * 0.054, -0.02, 0.156])
+            let eye = point([side * 0.054, -0.02 - 0.004 * recess, 0.156 - 0.008 * recess])
             if closedEyes {
                 feature(eye, [0.045, 0.009, 0.012], .ink, rotation: frame)
             } else {

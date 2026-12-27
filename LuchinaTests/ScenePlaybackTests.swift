@@ -110,9 +110,27 @@ import Testing
                             .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation,
                             .sharedSeat, .freshAir, .shelteredRoute,
                             .selfCheck, .neighbourOffer, .contactMatch,
-                            .routePartner, .watchPan, .petCarer]
-        #expect(all.filter(\.firstAidStudy).count == 40)
+                            .routePartner, .watchPan, .petCarer,
+                            .quakeDrop, .tableGrip, .aftershockHold, .householdDrill,
+                            .smokeCrawl, .strideStop, .faceCoverDrop, .coveredRoll,
+                            .dustCloth, .stillSurvey, .shelteredHead, .soleShuffle,
+                            .sillJump, .landingShuffle, .restAfterFall, .rollToSupport,
+                            .riseToSeat, .hipLandmarks, .supportedRest, .cabinMobility,
+                            .mealAtRest, .lipContour, .irritationSites, .armDrift,
+                            .oneBodySide, .mouthCorner, .droopingLids, .chestPaths,
+                            .chestToBack, .neckReference, .wakefulness, .earLandmarks,
+                            .biteLocations, .ribReturn, .infantScalp, .infantTone,
+                            .childEyeContour, .childBreathing, .feverLayers, .spongeWash,
+                            .eyewearAside, .eyeFlow, .openEye, .dustRinse,
+                            .coolPatch, .looseCuff, .heatSkin, .coolCloth,
+                            .evacuationWear, .winterLayers, .coldDoorway, .seatedShiver,
+                            .underArms, .dressedHand, .feetAtRest]
+        #expect(all.filter(\.firstAidStudy).count == 77)
         #expect(all.filter(\.interactionStudy).count == 31)
+        let body = all.filter(\.bodyStudy)
+        #expect(body.count == 55)
+        #expect(body == VisualScene.bodyGroups.flatMap(\.scenes))
+        #expect(body.filter { $0.comparison != nil } == [.supportedRest, .mealAtRest])
         struct Source: Decodable { let guide: String, version: Int, content: String }
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))

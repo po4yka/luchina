@@ -85,7 +85,9 @@ extension SceneDrawing {
 }
 
 extension SceneDrawing {
-    mutating func clothedInfant(_ baby: InfantPose, resting: Bool = false, breath: Float = 0) {
+    mutating func clothedInfant(
+        _ baby: InfantPose, resting: Bool = false, breath: Float = 0, relaxArms: Float = 0
+    ) {
         let p = baby.point
         let look = baby.upright
         let head = p(-0.393, 0, 0)
@@ -114,8 +116,21 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             // Flexion leaves both the mid-back and the sternum in view.
             let shoulder = p(-0.161, 0, 0.133 * side)
-            let elbow = resting ? p(-0.049, -0.107, 0.143 * side) : p(-0.148, -0.092, 0.26 * side)
-            let wrist = resting ? p(-0.142, -0.182, 0.078 * side) : p(-0.277, -0.131, 0.231 * side)
+            var elbow = resting ? p(-0.049, -0.107, 0.143 * side) : p(-0.148, -0.092, 0.26 * side)
+            var wrist = resting ? p(-0.142, -0.182, 0.078 * side) : p(-0.277, -0.131, 0.231 * side)
+            if relaxArms > 0 {
+                // Rotate both segments at constant length. The elbows open before the fists settle.
+                func swing(_ v: V3, towards local: V3, by amount: Float) -> V3 {
+                    let target = baby.frame.act(simd_normalize(local))
+                    let rotation = simd_quatf(from: simd_normalize(v), to: target)
+                    return simd_slerp(simd_quatf(real: 1, imag: .zero), rotation, amount).act(v)
+                }
+                let forearm = wrist - elbow
+                elbow = shoulder + swing(elbow - shoulder, towards: [0.063, 0.109, 0.091 * side],
+                                          by: phase(relaxArms, 0.02, 0.92))
+                wrist = elbow + swing(forearm, towards: [0.132, 0.0106, 0.03 * side],
+                                      by: phase(relaxArms, 0.19, 1))
+            }
             ball(shoulder, V3(repeating: 0.108), .teal)
             limb(shoulder, elbow, width: 0.108, overlap: 0.061, profile: .sleeve, tint: .teal)
             ball(elbow, V3(repeating: 0.09), .teal)

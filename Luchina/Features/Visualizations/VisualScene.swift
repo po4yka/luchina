@@ -23,6 +23,21 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case sharedSeat, freshAir, shelteredRoute
     case selfCheck, neighbourOffer, contactMatch
     case routePartner, watchPan, petCarer
+    case quakeDrop, tableGrip, aftershockHold, householdDrill
+    case smokeCrawl, strideStop, faceCoverDrop, coveredRoll
+    case dustCloth, stillSurvey, shelteredHead
+    case soleShuffle, sillJump, landingShuffle, restAfterFall
+    case rollToSupport, riseToSeat, hipLandmarks, supportedRest
+    case cabinMobility, mealAtRest
+    case lipContour, irritationSites, armDrift, oneBodySide
+    case mouthCorner, droopingLids, chestPaths, chestToBack
+    case neckReference, wakefulness, earLandmarks, biteLocations
+    case ribReturn, infantScalp, infantTone, childEyeContour
+    case childBreathing, feverLayers, spongeWash
+    case eyewearAside, eyeFlow, openEye, dustRinse
+    case coolPatch, looseCuff, heatSkin, coolCloth
+    case evacuationWear, winterLayers, coldDoorway, seatedShiver
+    case underArms, dressedHand, feetAtRest
     #endif
 
     var id: String { rawValue }
@@ -79,6 +94,46 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }()
     #endif
 
+    #if DEBUG
+    static let bodyGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("Taking cover", [
+            .quakeDrop, .tableGrip, .aftershockHold, .householdDrill,
+            .smokeCrawl, .strideStop, .faceCoverDrop, .coveredRoll,
+            .dustCloth, .stillSurvey, .shelteredHead,
+        ]),
+        ("Footing and balance", [
+            .soleShuffle, .sillJump, .landingShuffle, .restAfterFall,
+            .rollToSupport, .riseToSeat, .hipLandmarks, .supportedRest,
+            .cabinMobility, .mealAtRest,
+        ]),
+        ("Face, breathing and posture", [
+            .lipContour, .irritationSites, .armDrift, .oneBodySide,
+            .mouthCorner, .droopingLids, .chestPaths, .chestToBack,
+            .neckReference, .wakefulness, .earLandmarks, .biteLocations,
+        ]),
+        ("Children and infants", [
+            .ribReturn, .infantScalp, .infantTone, .childEyeContour,
+            .childBreathing, .feverLayers, .spongeWash,
+        ]),
+        ("Water and skin", [
+            .eyewearAside, .eyeFlow, .openEye, .dustRinse,
+            .coolPatch, .looseCuff, .heatSkin, .coolCloth,
+        ]),
+        ("Clothing and warmth", [
+            .evacuationWear, .winterLayers, .coldDoorway, .seatedShiver,
+            .underArms, .dressedHand, .feetAtRest,
+        ]),
+    ]
+    #endif
+
+    var bodyStudy: Bool {
+        #if DEBUG
+        Self.bodyGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
+
     var interactionStudy: Bool {
         #if DEBUG
         switch self {
@@ -110,6 +165,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .neighbourOffer: "No time to stop"
         case .watchPan: "Pan on fire"
         case .petCarer: "Leave with the dog"
+        case .supportedRest: "Rest on a chair"
+        case .mealAtRest: "Not ready to eat"
         #endif
         default: nil
         }
@@ -129,6 +186,16 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .uprightSeat, .responseWatch, .conversationCheck, .introduction,
              .coolingWatch, .rinseAndCall, .handSupervision,
              .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation: true
+        case .stillSurvey, .restAfterFall, .rollToSupport, .riseToSeat,
+             .hipLandmarks, .supportedRest, .mealAtRest, .lipContour,
+             .irritationSites, .armDrift, .oneBodySide, .mouthCorner,
+             .droopingLids, .chestPaths, .chestToBack, .neckReference,
+             .wakefulness, .earLandmarks, .biteLocations, .ribReturn,
+             .infantScalp, .infantTone, .childEyeContour, .childBreathing,
+             .feverLayers, .spongeWash, .eyewearAside, .eyeFlow,
+             .openEye, .dustRinse, .coolPatch, .looseCuff,
+             .heatSkin, .seatedShiver, .underArms, .dressedHand,
+             .feetAtRest: true
         default: false
         }
         #else
@@ -213,6 +280,61 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .sharedSeat, .freshAir, .shelteredRoute: "car"
         case .selfCheck, .neighbourOffer, .contactMatch: "person.2"
         case .routePartner, .watchPan, .petCarer: "figure.walk"
+        case .quakeDrop: "house"
+        case .tableGrip: "table.furniture"
+        case .aftershockHold: "table.furniture"
+        case .householdDrill: "person.2"
+        case .smokeCrawl: "smoke"
+        case .strideStop: "figure.walk"
+        case .faceCoverDrop: "figure.fall"
+        case .coveredRoll: "arrow.triangle.2.circlepath"
+        case .dustCloth: "wind"
+        case .stillSurvey: "scope"
+        case .shelteredHead: "shield"
+        case .soleShuffle: "shoeprints.fill"
+        case .sillJump: "car"
+        case .landingShuffle: "car.side"
+        case .restAfterFall: "figure.fall"
+        case .rollToSupport: "chair"
+        case .riseToSeat: "chair"
+        case .hipLandmarks: "figure.fall"
+        case .supportedRest: "chair"
+        case .cabinMobility: "car"
+        case .mealAtRest: "fork.knife"
+        case .lipContour: "face.smiling"
+        case .irritationSites: "eye"
+        case .armDrift: "figure.arms.open"
+        case .oneBodySide: "figure.stand"
+        case .mouthCorner: "face.smiling"
+        case .droopingLids: "eye"
+        case .chestPaths: "heart"
+        case .chestToBack: "lungs"
+        case .neckReference: "person"
+        case .wakefulness: "eye"
+        case .earLandmarks: "ear"
+        case .biteLocations: "scope"
+        case .ribReturn: "lungs"
+        case .infantScalp: "figure.child"
+        case .infantTone: "figure.child"
+        case .childEyeContour: "eye"
+        case .childBreathing: "lungs"
+        case .feverLayers: "bed.double"
+        case .spongeWash: "drop"
+        case .eyewearAside: "eyeglasses"
+        case .eyeFlow: "eye"
+        case .openEye: "eye"
+        case .dustRinse: "eye"
+        case .coolPatch: "drop"
+        case .looseCuff: "drop"
+        case .heatSkin: "sun.max"
+        case .coolCloth: "drop"
+        case .evacuationWear: "figure.stand"
+        case .winterLayers: "snowflake"
+        case .coldDoorway: "door.left.hand.open"
+        case .seatedShiver: "snowflake"
+        case .underArms: "figure.arms.open"
+        case .dressedHand: "bandage"
+        case .feetAtRest: "shoeprints.fill"
         #endif
         }
     }
@@ -296,6 +418,61 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .routePartner: app.text("Evacuation partners", table: "Visualizations")
         case .watchPan: app.text("At the stove", table: "Visualizations")
         case .petCarer: app.text("A carer for the dog", table: "Visualizations")
+        case .quakeDrop: app.text("Hands and knees", table: "Visualizations")
+        case .tableGrip: app.text("Moving with the table", table: "Visualizations")
+        case .aftershockHold: app.text("A second tremor", table: "Visualizations")
+        case .householdDrill: app.text("Rehearsal in pairs", table: "Visualizations")
+        case .smokeCrawl: app.text("Below the smoke", table: "Visualizations")
+        case .strideStop: app.text("The last step", table: "Visualizations")
+        case .faceCoverDrop: app.text("Hands over the face", table: "Visualizations")
+        case .coveredRoll: app.text("Rolling from side to side", table: "Visualizations")
+        case .dustCloth: app.text("A cloth in a small space", table: "Visualizations")
+        case .stillSurvey: app.text("Within sight", table: "Visualizations")
+        case .shelteredHead: app.text("Space above the head", table: "Visualizations")
+        case .soleShuffle: app.text("Sliding feet", table: "Visualizations")
+        case .sillJump: app.text("Clear of the car", table: "Visualizations")
+        case .landingShuffle: app.text("After landing", table: "Visualizations")
+        case .restAfterFall: app.text("A pause after a fall", table: "Visualizations")
+        case .rollToSupport: app.text("From the floor to a support", table: "Visualizations")
+        case .riseToSeat: app.text("From one knee to the seat", table: "Visualizations")
+        case .hipLandmarks: app.text("Hip and groin", table: "Visualizations")
+        case .supportedRest: app.text("Rest with support", table: "Visualizations")
+        case .cabinMobility: app.text("Movement in the seat", table: "Visualizations")
+        case .mealAtRest: app.text("A separate tray", table: "Visualizations")
+        case .lipContour: app.text("Lip contour", table: "Visualizations")
+        case .irritationSites: app.text("Eyes, nose and throat", table: "Visualizations")
+        case .armDrift: app.text("Holding both arms up", table: "Visualizations")
+        case .oneBodySide: app.text("One side of the body", table: "Visualizations")
+        case .mouthCorner: app.text("Corners of the mouth", table: "Visualizations")
+        case .droopingLids: app.text("Drooping eyelids", table: "Visualizations")
+        case .chestPaths: app.text("From chest to jaw", table: "Visualizations")
+        case .chestToBack: app.text("From chest to back", table: "Visualizations")
+        case .neckReference: app.text("Head and shoulder", table: "Visualizations")
+        case .wakefulness: app.text("Eyes closing", table: "Visualizations")
+        case .earLandmarks: app.text("Around the ear", table: "Visualizations")
+        case .biteLocations: app.text("Four sites on the body", table: "Visualizations")
+        case .ribReturn: app.text("Two chest profiles", table: "Visualizations")
+        case .infantScalp: app.text("Infant scalp", table: "Visualizations")
+        case .infantTone: app.text("Infant posture", table: "Visualizations")
+        case .childEyeContour: app.text("A child’s eye sockets", table: "Visualizations")
+        case .childBreathing: app.text("A child’s breathing", table: "Visualizations")
+        case .feverLayers: app.text("Clothes stay on", table: "Visualizations")
+        case .spongeWash: app.text("Sponge on the hand", table: "Visualizations")
+        case .eyewearAside: app.text("Glasses beside the basin", table: "Visualizations")
+        case .eyeFlow: app.text("First water contact", table: "Visualizations")
+        case .openEye: app.text("The open eye", table: "Visualizations")
+        case .dustRinse: app.text("No rubbing", table: "Visualizations")
+        case .coolPatch: app.text("Water on the forearm", table: "Visualizations")
+        case .looseCuff: app.text("The loose cuff", table: "Visualizations")
+        case .heatSkin: app.text("Dry and damp skin", table: "Visualizations")
+        case .coolCloth: app.text("A damp sleeve", table: "Visualizations")
+        case .evacuationWear: app.text("Sleeves and shoes", table: "Visualizations")
+        case .winterLayers: app.text("Winter layers", table: "Visualizations")
+        case .coldDoorway: app.text("Across the threshold", table: "Visualizations")
+        case .seatedShiver: app.text("Shivering while seated", table: "Visualizations")
+        case .underArms: app.text("Hands under the arms", table: "Visualizations")
+        case .dressedHand: app.text("The raised hand", table: "Visualizations")
+        case .feetAtRest: app.text("Both feet at rest", table: "Visualizations")
         #endif
         }
     }
@@ -397,6 +574,61 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .routePartner: app.text("Each helper moves beside the assigned person and faces the same route.", table: "Visualizations")
         case .watchPan: app.text("The adult watches the pan. The child stays away from the heat.", table: "Visualizations")
         case .petCarer: app.text("The chosen helper stays with the dog or leaves with it.", table: "Visualizations")
+        case .quakeDrop: app.text("From standing, the person lowers onto hands and knees in place.", table: "Visualizations")
+        case .tableGrip: app.text("One hand follows the table leg. The other arm covers the head and neck.", table: "Visualizations")
+        case .aftershockHold: app.text("The hand stays on the table leg as the table shifts again.", table: "Visualizations")
+        case .householdDrill: app.text("Two adults lower themselves in turn. Each has a separate support.", table: "Visualizations")
+        case .smokeCrawl: app.text("Hands and knees take turns supporting the body. The face stays low.", table: "Visualizations")
+        case .strideStop: app.text("The last foot lands. Both feet stay still as the helper speaks.", table: "Visualizations")
+        case .faceCoverDrop: app.text("The hips lower to the floor. Both hands cover the face.", table: "Visualizations")
+        case .coveredRoll: app.text("The shoulders and hips roll together. Both hands stay over the face.", table: "Visualizations")
+        case .dustCloth: app.text("The hand brings the cloth to the nose and mouth. The eyes remain visible.", table: "Visualizations")
+        case .stillSurvey: app.text("Markers show visible areas. The body stays still and hidden areas remain unknown.", table: "Visualizations")
+        case .shelteredHead: app.text("As the slab shakes, the forearms cover the head and neck. The hips stay in place.", table: "Visualizations")
+        case .soleShuffle: app.text("Near a fallen line, both soles stay on the ground as the feet slide away.", table: "Visualizations")
+        case .sillJump: app.text("Only for an unavoidable exit. Both feet leave the car before they touch the ground.", table: "Visualizations")
+        case .landingShuffle: app.text("The feet slide together away from the car without leaving the ground.", table: "Visualizations")
+        case .restAfterFall: app.text("The focus moves along the body. The person stays on the floor.", table: "Visualizations")
+        case .rollToSupport: app.text("Only if uninjured and able to rise. The person rolls onto one side and moves on hands and knees to a fixed support.", table: "Visualizations")
+        case .riseToSeat: app.text("Only if uninjured and able to rise. One foot takes the load, then the seat supports the pelvis.", table: "Visualizations")
+        case .hipLandmarks: app.text("The markers distinguish two areas after a fall. The legs stay on the floor.", table: "Visualizations")
+        case .supportedRest: app.text("The back stays supported. Compare bent knees on the floor with the chair position.", table: "Visualizations")
+        case .cabinMobility: app.text("The arms bend first, then the legs move. The pelvis stays on the seat.", table: "Visualizations")
+        case .mealAtRest: app.text("The tray can slide closer when the person feels able to eat. The person remains seated.", table: "Visualizations")
+        case .lipContour: app.text("The lips swell beyond the reference outline.", table: "Visualizations")
+        case .irritationSites: app.text("The marks show separate areas of irritation.", table: "Visualizations")
+        case .armDrift: app.text("Both arms rise. One arm then drops below the other.", table: "Visualizations")
+        case .oneBodySide: app.text("The marks show the arm and leg on the same side.", table: "Visualizations")
+        case .mouthCorner: app.text("One corner of the mouth falls below the reference line.", table: "Visualizations")
+        case .droopingLids: app.text("The upper eyelids drop. A separate example shows double vision.", table: "Visualizations")
+        case .chestPaths: app.text("Lines show where chest pain may spread.", table: "Visualizations")
+        case .chestToBack: app.text("The line shows how chest pain may spread to the back.", table: "Visualizations")
+        case .neckReference: app.text("The ear and shoulder stay in place during speech nearby.", table: "Visualizations")
+        case .wakefulness: app.text("After a head injury, the eyes close again.", table: "Visualizations")
+        case .earLandmarks: app.text("The marks show the nose, ear and area behind the ear.", table: "Visualizations")
+        case .biteLocations: app.text("One marker shows the hand, foot, face and scalp in turn. The person stays still.", table: "Visualizations")
+        case .ribReturn: app.text("The child and adolescent models have separate guides. Each chest returns to its own starting level.", table: "Visualizations")
+        case .infantScalp: app.text("The outline shows an example of swelling on an infant’s head.", table: "Visualizations")
+        case .infantTone: app.text("The infant’s arms relax. The head stays supported.", table: "Visualizations")
+        case .childEyeContour: app.text("The outline shows how the eyes can appear sunken.", table: "Visualizations")
+        case .childBreathing: app.text("The chest moves while the child’s back stays supported.", table: "Visualizations")
+        case .feverLayers: app.text("The child rests on the bed. The sponge and extra covers stay to one side.", table: "Visualizations")
+        case .spongeWash: app.text("Boil water notice. A damp sponge touches the infant’s hand, away from the mouth.", table: "Visualizations")
+        case .eyewearAside: app.text("The glasses stay aside while both hands turn under the tap.", table: "Visualizations")
+        case .eyeFlow: app.text("The stream reaches the eye before the guide symbol appears.", table: "Visualizations")
+        case .openEye: app.text("The lids stay apart while water passes over the eye.", table: "Visualizations")
+        case .dustRinse: app.text("Dust only. The hand stays clear of the eye during the rinse.", table: "Visualizations")
+        case .coolPatch: app.text("After the fire is out, water crosses the marked area. The mark remains visible.", table: "Visualizations")
+        case .looseCuff: app.text("Water keeps flowing as the loose cuff moves away from the marked area.", table: "Visualizations")
+        case .heatSkin: app.text("The two examples show dry and damp skin in heatstroke.", table: "Visualizations")
+        case .coolCloth: app.text("Water runs down the loose sleeve as the elbow bends.", table: "Visualizations")
+        case .evacuationWear: app.text("The elbow bends to show the end of the sleeve. Both shoes stay on the ground.", table: "Visualizations")
+        case .winterLayers: app.text("The scarf covers the mouth. A cutaway shows the space between layers.", table: "Visualizations")
+        case .coldDoorway: app.text("The person moves indoors. The shoulders still tremble after the crossing.", table: "Visualizations")
+        case .seatedShiver: app.text("The shoulders shake. The feet stay on the floor.", table: "Visualizations")
+        case .underArms: app.text("Both forearms cross. The hands settle under the opposite arms inside the wrap.", table: "Visualizations")
+        case .dressedHand: app.text("The towel lifts away. A light dressing stays on the hand as the forearm rises.", table: "Visualizations")
+        case .feetAtRest: app.text("The seat supports the body. Neither foot starts a step.", table: "Visualizations")
         #endif
         }
     }
@@ -404,8 +636,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     func drawing(at progress: Float, alternate: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
-        // The interaction studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy ? p : p * p * (3 - 2 * p)
+        // Body and interaction studies ease each reach, hold and release on its own interval.
+        let t = interactionStudy || bodyStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -484,6 +716,61 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .routePartner: drawing.routePartner(t)
         case .watchPan: drawing.watchPan(t, alternate: alternate)
         case .petCarer: drawing.petCarer(t, alternate: alternate)
+        case .quakeDrop: drawing.quakeDrop(t)
+        case .tableGrip: drawing.tableGrip(t)
+        case .aftershockHold: drawing.aftershockHold(t)
+        case .householdDrill: drawing.householdDrill(t)
+        case .smokeCrawl: drawing.smokeCrawl(t)
+        case .strideStop: drawing.strideStop(t)
+        case .faceCoverDrop: drawing.faceCoverDrop(t)
+        case .coveredRoll: drawing.coveredRoll(t)
+        case .dustCloth: drawing.dustCloth(t)
+        case .stillSurvey: drawing.stillSurvey(t)
+        case .shelteredHead: drawing.shelteredHead(t)
+        case .soleShuffle: drawing.soleShuffle(t)
+        case .sillJump: drawing.sillJump(t)
+        case .landingShuffle: drawing.landingShuffle(t)
+        case .restAfterFall: drawing.restAfterFall(t)
+        case .rollToSupport: drawing.rollToSupport(t)
+        case .riseToSeat: drawing.riseToSeat(t)
+        case .hipLandmarks: drawing.hipLandmarks(t)
+        case .supportedRest: drawing.supportedRest(t, alternate: alternate)
+        case .cabinMobility: drawing.cabinMobility(t)
+        case .mealAtRest: drawing.mealAtRest(t, alternate: alternate)
+        case .lipContour: drawing.lipContour(t)
+        case .irritationSites: drawing.irritationSites(t)
+        case .armDrift: drawing.armDrift(t)
+        case .oneBodySide: drawing.oneBodySide(t)
+        case .mouthCorner: drawing.mouthCorner(t)
+        case .droopingLids: drawing.droopingLids(t)
+        case .chestPaths: drawing.chestPaths(t)
+        case .chestToBack: drawing.chestToBack(t)
+        case .neckReference: drawing.neckReference(t)
+        case .wakefulness: drawing.wakefulness(t)
+        case .earLandmarks: drawing.earLandmarks(t)
+        case .biteLocations: drawing.biteLocations(t)
+        case .ribReturn: drawing.ribReturn(t)
+        case .infantScalp: drawing.infantScalp(t)
+        case .infantTone: drawing.infantTone(t)
+        case .childEyeContour: drawing.childEyeContour(t)
+        case .childBreathing: drawing.childBreathing(t)
+        case .feverLayers: drawing.feverLayers(t)
+        case .spongeWash: drawing.spongeWash(t)
+        case .eyewearAside: drawing.eyewearAside(t)
+        case .eyeFlow: drawing.eyeFlow(t)
+        case .openEye: drawing.openEye(t)
+        case .dustRinse: drawing.dustRinse(t)
+        case .coolPatch: drawing.coolPatch(t)
+        case .looseCuff: drawing.looseCuff(t)
+        case .heatSkin: drawing.heatSkin(t)
+        case .coolCloth: drawing.coolCloth(t)
+        case .evacuationWear: drawing.evacuationWear(t)
+        case .winterLayers: drawing.winterLayers(t)
+        case .coldDoorway: drawing.coldDoorway(t)
+        case .seatedShiver: drawing.seatedShiver(t)
+        case .underArms: drawing.underArms(t)
+        case .dressedHand: drawing.dressedHand(t)
+        case .feetAtRest: drawing.feetAtRest(t)
         #endif
         }
         return drawing

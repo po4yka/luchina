@@ -33,8 +33,38 @@ private struct VisualizationsView: View {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
             let interactions = studies.filter(\.interactionStudy)
-            let aid = studies.filter { $0.firstAidStudy && !$0.interactionStudy }
-            let movement = studies.filter { !$0.firstAidStudy && !$0.interactionStudy }
+            let other = studies.filter { !$0.bodyStudy && !$0.interactionStudy }
+            let aid = other.filter(\.firstAidStudy)
+            let movement = other.filter { !$0.firstAidStudy }
+            #if DEBUG
+            if studies.contains(where: \.bodyStudy) {
+                Section {
+                    NavigationLink {
+                        List {
+                            ForEach(VisualScene.bodyGroups.indices, id: \.self) { index in
+                                let group = VisualScene.bodyGroups[index]
+                                let scenes = group.scenes.filter(studies.contains)
+                                if !scenes.isEmpty {
+                                    Section {
+                                        links(scenes, preview: true)
+                                    } header: {
+                                        Text(app.text(group.title, table: "Visualizations"))
+                                    }
+                                }
+                            }
+                        }
+                        .navigationTitle(app.text("Body movements", table: "Visualizations"))
+                        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                    } label: {
+                        Label(app.text("Body movements", table: "Visualizations"), systemImage: "figure.stand")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("scene.bodyStudies")
+                } footer: {
+                    PreviewNotice()
+                }
+            }
+            #endif
             if !interactions.isEmpty {
                 Section {
                     NavigationLink {

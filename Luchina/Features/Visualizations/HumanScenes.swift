@@ -290,14 +290,15 @@ struct Mannequin {
         chest + right * (side * 0.293) + forward * (0.028 * reach) + vertical * (0.018 * reach)
     }
 
-    init(x: Float, yaw: Float, shirt: SceneTint, shin: Float, thigh: Float, lean: Float, gaze: Float) {
+    init(x: Float, yaw: Float, shirt: SceneTint, shin: Float, thigh: Float, lean: Float, gaze: Float,
+         floorY: Float = 0.09) {
         self.yaw = yaw
         self.shirt = shirt
         facing = simd_quatf(angle: yaw, axis: vertical)
         torso = facing * simd_quatf(angle: lean, axis: [1, 0, 0])
         look = facing * simd_quatf(angle: gaze, axis: [1, 0, 0])
         let front = facing.act([0, 0, 1])
-        ankle = [x, 0.199, 0]
+        ankle = [x, floorY + 0.109, 0]
         knee = ankle + (front * sin(shin) + vertical * cos(shin)) * 0.553
         hip = knee + (vertical * cos(thigh) - front * sin(thigh)) * 0.57
         chest = hip + torso.act([0, 0.64, 0])
@@ -350,7 +351,7 @@ extension SceneDrawing {
     }
 
     mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false,
-                       grayHair: Bool = false) {
+                       grayHair: Bool = false, customExpression: Bool = false) {
         func point(_ offset: V3) -> V3 { head + look.act(offset) }
         turned(head, [0.289, 0.362, 0.345], .face, .skin, rotation: look)
         let hair: SceneTint = grayHair ? .grayHair : (tiedHair ? .leather : .ink)
@@ -369,21 +370,25 @@ extension SceneDrawing {
             ball(point([side * 0.134, 0.045, 0.038]), [0.038, 0.108, 0.071], hair, rotation: tilt)
             let brow = look * simd_quatf(angle: -side * 0.17, axis: [0, 0, 1])
             ball(point([side * 0.054, 0.042, 0.155]), [0.051, 0.013, 0.014], hair, rotation: brow)
-            let eye = point([side * 0.055, 0.008, 0.158])
-            // A comparison can change the expression without replacing the face mesh.
-            group(visible: closedEyes) { draw in
-                draw.ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
-            }
-            group(visible: !closedEyes) { draw in
-                draw.ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
-                draw.ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
+            if !customExpression {
+                let eye = point([side * 0.055, 0.008, 0.158])
+                // A comparison can change the expression without replacing the face mesh.
+                group(visible: closedEyes) { draw in
+                    draw.ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
+                }
+                group(visible: !closedEyes) { draw in
+                    draw.ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
+                    draw.ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
+                }
             }
             ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look)
         }
         let bridge = look * simd_quatf(angle: -0.32, axis: [1, 0, 0])
         ball(point([0, -0.006, 0.165]), [0.032, 0.079, 0.041], .skin, rotation: bridge)
         ball(point([0, -0.033, 0.174]), [0.048, 0.034, 0.046], .skin, rotation: look)
-        ball(point([0, -0.077, 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
+        if !customExpression {
+            ball(point([0, -0.077, 0.152]), [0.059, 0.01, 0.011], .leather, rotation: look)
+        }
         ball(point([0, -0.123, 0.101]), [0.124, 0.08, 0.08], .skin, rotation: look)
     }
 

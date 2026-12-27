@@ -98,6 +98,25 @@ import XCTest
         button.tap()
     }
 
+    func testBodyGalleryLetsTheViewerSeekAndChangeTheView() {
+        launch("ru-GE", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.bodyStudies")
+        tap("scene.quakeDrop")
+        let slider = app.sliders["scene.progress"]
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 0.55)
+        let middle = slider.value as? String
+        tap("scene.viewpoint")
+        app.buttons["Сбоку"].firstMatch.tap()
+        XCTAssertNotNil(middle)
+        XCTAssertEqual(slider.value as? String, middle)
+        slider.adjust(toNormalizedSliderPosition: 0.1)
+        XCTAssertNotEqual(slider.value as? String, middle)
+        capture("body-review-side")
+    }
+
     func testInteractionComparisonKeepsTheCurrentPose() throws {
         launch("en-001", review: true)
         tap("now.tools")
