@@ -45,7 +45,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [access, plan, flows]
+        part: [probe]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -93,3 +93,7 @@ jobs:
       - run: ./scripts/check-app.sh test
         env:
           TEST_PART: ${{ matrix.part }}
+      - if: always()
+        run: |
+          df -h / | tail -1
+          xcrun simctl spawn "${DESTINATION##*id=}" log show --last 50m --style compact --predicate '(process == "Luchina" OR process == "nsurlsessiond") AND subsystem == "com.apple.CFNetwork" AND eventMessage CONTAINS[c] "background"' | cut -c1-260 | tail -1500

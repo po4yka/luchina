@@ -21,6 +21,9 @@ if [[ "$phase" != build ]]; then
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         access) tests=(-only-testing:LuchinaUITests/AccessTests) ;;
+        probe) tests=(-test-iterations 3)
+            for name in A B C D E F; do tests+=("-only-testing:LuchinaUITests/PrivacyFlowTests/testProbe$name"); done
+            tests+=(-only-testing:LuchinaUITests/BookFlowTests "-only-testing:LuchinaTests/PackageReviewTests") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests -skip-testing:LuchinaUITests/AccessTests
             "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;

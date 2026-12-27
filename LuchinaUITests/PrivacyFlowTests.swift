@@ -57,6 +57,29 @@ final class PrivacyFlowTests: XCTestCase {
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), file: file, line: line)
     }
 
+    private func probe(_ hold: Double, _ dy: Double, _ speed: XCUIGestureVelocity = .slow, _ end: Double = 0.6) {
+        launch()
+        tap(any("now.safe"))
+        tap(any("editor.save"))
+        tap(any("send.peer"))
+        XCTAssertTrue(any("send.confirm").appears())
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: dy))
+            .press(forDuration: hold, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: end)), withVelocity: speed, thenHoldForDuration: 1)
+        let open = any("send.confirm").exists, state = app.state.rawValue
+        let text = (try? visibleText())?.replacingOccurrences(of: "\n", with: "|") ?? ""
+        app.activate()
+        _ = app.wait(for: .runningForeground, timeout: 10)
+        let after = any("send.confirm").appears(), sheet = any("send.peer").exists
+        XCTFail("PROBE hold \(hold) dy \(dy) speed \(speed.rawValue) end \(end) state \(state) open \(open) after \(after) sheet \(sheet) text \(text)")
+    }
+    func testProbeA() { probe(0.05, 0.999) }
+    func testProbeB() { probe(0.5, 0.999) }
+    func testProbeC() { probe(1.0, 0.999) }
+    func testProbeD() { probe(0.05, 1.0) }
+    func testProbeE() { probe(0.5, 1.0) }
+    func testProbeF() { probe(0.5, 0.999, .default) }
+
     func testSwitcherHidesADialogAndKeepsIt() throws {
         try checkSwitcher(hides: "Ben", keeps: any("send.confirm")) {
             tap(any("now.safe"))

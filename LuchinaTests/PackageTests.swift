@@ -633,7 +633,15 @@ private let part = "tiles/a.bin"
         try await test.feed(paths, until: 1_000_000)
         await (remove ? test.store.remove("map.test") : test.store.cancel("map.test")).value
         paths.forEach { test.server.hold($0, nil) }
-        #expect(await test.store.tasks().isEmpty)
+        let left = await test.store.tasks().map { "\($0.state.rawValue) \($0.error.map { String(describing: ($0 as NSError).code) } ?? "-")" }
+        if !left.isEmpty {
+            var log: [String] = []
+            for _ in 0 ..< 10 {
+                try await Task.sleep(for: .milliseconds(200))
+                log.append(await test.store.tasks().map { String($0.state.rawValue) }.joined(separator: ","))
+            }
+            Issue.record("PROBE left \(left) then \(log)")
+        }
         #expect(test.store.transfers.isEmpty && test.store.installed["map.test"]?.manifest.version == (remove ? nil : 1))
         #expect(try FileManager.default.subpathsOfDirectory(atPath: test.root.appending(path: "Staging").path) == [])
     }

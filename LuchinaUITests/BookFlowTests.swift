@@ -4,9 +4,11 @@ import XCTest
 @MainActor
 final class BookFlowTests: XCTestCase {
     private let app = XCUIApplication()
+    private var probeServer: PackageServer?
 
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
         continueAfterFailure = false
+        probeServer = server
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
         if let server {
             app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
@@ -27,6 +29,21 @@ final class BookFlowTests: XCTestCase {
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
+    }
+
+    /// A new book is above the other rows, and `reach` scrolls only down. So wait at the top of the list for the end of the download.
+    private func openBook(_ id: String, file: StaticString = #filePath, line: UInt = #line) {
+        let row = app.buttons["book.\(id)"]
+        for _ in 0 ..< 6 where !row.waitForExistence(timeout: 5) { app.swipeDown() }
+        if !row.exists {
+            let button = app.buttons["books.download"]
+            var texts = app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "|")
+            let state = "button \(button.exists) enabled \(button.exists && button.isEnabled) frame \(button.exists ? button.frame : .zero) screen \(app.frame)"
+            let late = row.waitForExistence(timeout: 60)
+            texts += " LATER " + app.staticTexts.allElementsBoundByIndex.map(\.label).joined(separator: "|")
+            XCTFail("PROBE BOOK \(id) \(state) late \(late) connections \(probeServer?.connections ?? -1) requests \(probeServer?.requests.map(\.path) ?? []) texts \(texts)", file: file, line: line)
+        }
+        tap(row, file: file, line: line)
     }
 
     private func capture(_ name: String) {
@@ -60,7 +77,7 @@ final class BookFlowTests: XCTestCase {
         }
         capture("set")
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.wikivoyage.ru"])
+        openBook("book.wikivoyage.ru")
         XCTAssertTrue(app.descendants(matching: .any)["book.notice"].firstMatch.waitForExistence(timeout: 10))
         // The book works without the server.
         server.stop()
@@ -111,7 +128,7 @@ final class BookFlowTests: XCTestCase {
         XCTAssertEqual(travel.value as? String, "0")
         capture("manuals")
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.manual-git.en"])
+        openBook("book.manual-git.en")
         tap(app.webViews.links["sample-rebase"])
         let code = app.webViews.staticTexts.matching(NSPredicate(format: "label CONTAINS 'rebase --onto main'")).firstMatch
         XCTAssertTrue(code.waitForExistence(timeout: 8))
@@ -165,7 +182,7 @@ final class BookFlowTests: XCTestCase {
         tap(app.buttons["books.choose"])
         tap(app.buttons["books.check"])
         tap(app.buttons["books.download"])
-        tap(app.buttons["book.book.damaged.en"])
+        openBook("book.damaged.en")
         XCTAssertTrue(app.descendants(matching: .any)["book.damaged"].firstMatch.waitForExistence(timeout: 10))
         capture("damaged")
         app.navigationBars.buttons.element(boundBy: 0).tap()
