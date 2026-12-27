@@ -61,9 +61,31 @@
       "published": "2025-07-17",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "outageko": {
+      "title": "정전 (Power Outages, Korean edition)",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/ko/power-outages",
+      "region": "US",
+      "published": "2025-10-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cdceqafter",
+      "quote": "at least 20 feet from any window, door, or vent"
+    }
+  },
   "title": {
     "en": "After an earthquake",
     "ru": "После землетрясения"
@@ -163,8 +185,8 @@
     },
     {
       "text": {
-        "en": "Do not light a flame and do not touch switches or appliances until you are sure that there is no gas leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove in the home, the basement or the garage, or near windows, doors and vents.",
-        "ru": "Не зажигайте огонь и не трогайте выключатели и приборы, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь генератором, мангалом или походной плиткой в доме, подвале или гараже, а также у окон, дверей и вентиляции."
+        "en": "Do not light a flame and do not touch switches or appliances until you are sure that there is no gas leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove in the home, the basement or the garage, or near windows, doors and vents. Keep it at least {away} metres ({away-feet} feet) away from them.",
+        "ru": "Не зажигайте огонь и не трогайте выключатели и приборы, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь генератором, мангалом или походной плиткой в доме, подвале или гараже, а также у окон, дверей и вентиляции. Ставьте их не ближе {away} метров ({away-feet} футов) от них."
       },
       "support": [
         {
@@ -174,6 +196,10 @@
         {
           "source": "cdceqafter",
           "passage": "Prevent carbon monoxide poisoning."
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
         }
       ]
     },
@@ -195,8 +221,8 @@
     },
     {
       "text": {
-        "en": "If people are trapped under rubble, tell the rescuers where they are. Do not dig them out yourself: rubble can shift and hurt them and you. If you are trapped, use the card “Trapped under rubble”.",
-        "ru": "Если люди под завалом, сообщите спасателям, где они. Не разбирайте завал сами: обломки могут сместиться и ранить пострадавших и вас. Если под завалом вы сами, действуйте по карточке «Под завалом»."
+        "en": "If people are trapped under rubble, call the emergency number and say where they are. Do not dig them out yourself: rubble can shift and hurt them and you. If you are trapped, use the card “Trapped under rubble”.",
+        "ru": "Если люди под завалом, звоните в экстренную службу и скажите, где они. Не разбирайте завал сами: обломки могут сместиться и ранить пострадавших и вас. Если под завалом вы сами, действуйте по карточке «Под завалом»."
       },
       "support": [
         {
