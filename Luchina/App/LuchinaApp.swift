@@ -344,6 +344,8 @@ struct UnlockView: View {
                 }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("private.unlock")
             }
         }
+        // At the largest size, a long word is wider than a small iPhone and breaks before its last letter.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility4)
     }
 }
 
