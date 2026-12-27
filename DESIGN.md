@@ -59,11 +59,18 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 
 Show Meeting points only when the exact bundled [meeting guide](Luchina/Resources/Guides/meeting-point.json), version 1, is available. Link it to step 1. Hide the example if the content changes or the guide is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
 
-Use a three-quarter view with an orthographic camera. Keep the full movement in view at the initial scale. Use matte surfaces, soft light, rounded edges and a neutral background. Mark the active part with amber and a change of shape or position. Reserve Liquid Glass for the controls. Reuse the [scene geometry and palette](Luchina/Features/Visualizations/SceneDrawing.swift) across examples.
+Use a three-quarter view with an orthographic camera. Keep the full movement in view at the initial scale. Use soft light, rounded edges and a neutral background. Mark the active part with amber and a change of shape or position. Reserve Liquid Glass for the controls. Give the model more space in the gallery. Keep its view compact inside a guide.
 
 Start with a still view. Let the user play, pause, replay, slow down or move to a specific position. Drag horizontally to rotate and pinch to zoom. Tap the view or use **Highlight moving parts** beside the viewpoint menu. Show the same parts throughout the motion, including when the user pauses. Offer viewpoint and zoom buttons, and a way to reset the view. Preserve progress when the view changes.
 
 With Reduce Motion, offer three still positions at the start, middle and end. Keep descriptions and controls in SwiftUI for VoiceOver and Dynamic Type. Stop playback when the example goes out of view or the app becomes inactive.
+
+### Model library
+
+- Define the outline of a round part in [SceneDrawing.swift](Luchina/Features/Visualizations/SceneDrawing.swift). Trace height from bottom to top and measure radius as a fraction of the outer radius. Return along the inside of a hollow part. The [mesh builder](Luchina/Features/Visualizations/SceneMeshes.swift) keeps the bore open, splits sharp edges and shares the same geometry at different scales.
+- Use [surface finishes](Luchina/Features/Visualizations/SceneMaterials.swift) to distinguish metal, glass, rubber, fabric, wood and skin. Keep bright highlights small enough to see the shape through them. Keep the lens transparent so the reflector remains visible. Use a soft contact shadow at each support. Move it with the object and keep it on the receiving plane. The main light casts shadows onto other parts.
+- In the [human models](Luchina/Features/Visualizations/HumanScenes.swift), keep the soles on the platform and rotate each finger segment around the previous joint. When two people pass a case, keep the first grip closed until the second person grasps both rails. Check the hold from above. A side view can hide a gap between a palm and the handle.
+- In the [equipment models](Luchina/Features/Visualizations/InstrumentScenes.swift), check the inside diameter, clearance, axis and order of travel. Show the spring expanding as the cap comes off. The compass scale and housing turn together. The needle and the external north mark stay fixed.
 
 ## Shared controls and states
 

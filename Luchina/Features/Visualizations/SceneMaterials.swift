@@ -1,0 +1,132 @@
+import RealityKit
+import UIKit
+
+/// Small, deterministic maps. Use the same resources for every pose and camera direction.
+@MainActor private enum SurfaceMaps {
+    static let weave = texture { x, y in
+        let warp = (x / 4 + y / 4).isMultiple(of: 2)
+        let thread = (warp ? x : y) % 4
+        return [0.78, 0.93, 1, 0.94][thread]
+    }
+
+    static let grain = texture { x, y in
+        let angle = Float(x) * .pi / 64
+        let bend = 1.6 * sin(angle) + 0.6 * sin(angle * 3)
+        let rings = sin(Float(y) * .pi / 4 + bend)
+        return 0.93 + 0.045 * rings + 0.024 * sin(3 * rings + angle)
+    }
+
+    static let brushed = texture { x, y in
+        let stripe = Float((y * 71 + y * y * 13 + x / 32) % 29)
+        return 0.91 + 0.09 * stripe / 28
+    }
+
+    static let penumbra = texture(scalar: true) { x, y in
+        let dx = (Float(x) - 63.5) / 63.5
+        let dy = (Float(y) - 63.5) / 63.5
+        let radiusSquared = dx * dx + dy * dy
+        let f = max(0, 1 - radiusSquared)
+        return f * f * (1 + 2 * radiusSquared)
+    }
+
+    private static func texture(scalar: Bool = false, sample: (Int, Int) -> Float) -> TextureResource? {
+        var bytes: [UInt8] = []
+        bytes.reserveCapacity(128 * 128 * 4)
+        for y in 0 ..< 128 {
+            for x in 0 ..< 128 {
+                let value = UInt8(clamping: Int((255 * sample(x, y)).rounded()))
+                bytes.append(contentsOf: [value, value, value, 255])
+            }
+        }
+        guard let provider = CGDataProvider(data: Data(bytes) as CFData),
+              let image = CGImage(width: 128, height: 128, bitsPerComponent: 8, bitsPerPixel: 32,
+                                  bytesPerRow: 512, space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+                                  provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        else { return nil }
+        return try? TextureResource(image: image, options: .init(semantic: scalar ? .scalar : .color))
+    }
+}
+
+extension SceneTint {
+    private func rgb(dark: Bool) -> Int {
+        switch self {
+        case .porcelain: dark ? 0xDBE4EF : 0xE5EBF2
+        case .silver: 0xC6D4E4
+        case .graphite: dark ? 0x495D76 : 0x34455B
+        case .ink: dark ? 0x304158 : 0x1C2737
+        case .slate: dark ? 0x6D87A6 : 0x4E6887
+        case .blue: 0x257BC5
+        case .sky: 0x8FC8EF
+        case .water: 0x63C1CE
+        case .teal: 0x258887
+        case .amber: 0xFC8122
+        case .gold: 0xFFC453
+        case .sand: 0xE1C7A6
+        case .clay: 0xC87855
+        case .sage: 0x73AE92
+        case .wood: 0xC68B58
+        case .skin: 0xD99F7B
+        case .bone: 0xF5E6CE
+        case .fabric: 0x37658C
+        case .rubber: dark ? 0x333F51 : 0x202C38
+        case .brass: 0xF5B868
+        case .aluminum: 0xABBDCF
+        case .leather: 0x965535
+        case .glass: 0xA5E6F7
+        }
+    }
+
+    @MainActor func material(dark: Bool) -> PhysicallyBasedMaterial {
+        let rgb = rgb(dark: dark)
+        let tint = UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
+                           blue: CGFloat(rgb & 255) / 255, alpha: 1)
+        var surface = PhysicallyBasedMaterial()
+        surface.roughness = 0.53
+        var texture: TextureResource?
+        switch self {
+        case .silver, .brass, .aluminum:
+            surface.metallic = self == .brass ? 0.82 : 0.72
+            surface.roughness = self == .silver ? 0.24 : 0.38
+            if self == .aluminum { texture = SurfaceMaps.brushed }
+        case .fabric, .leather:
+            texture = SurfaceMaps.weave
+            surface.roughness = self == .fabric ? 0.91 : 0.65
+        case .wood:
+            texture = SurfaceMaps.grain
+            surface.roughness = 0.64
+        case .rubber, .sand, .clay, .sage:
+            surface.roughness = 0.85
+        case .glass:
+            surface.roughness = 0.11
+            surface.clearcoat = 0.9
+            surface.blending = .transparent(opacity: 0.42)
+        case .water:
+            surface.roughness = 0.22
+            surface.clearcoat = 0.7
+        case .porcelain, .amber, .gold:
+            surface.clearcoat = 0.27
+            surface.clearcoatRoughness = 0.34
+        case .graphite, .ink, .slate:
+            surface.metallic = 0.23
+            surface.roughness = 0.46
+        case .bone, .skin:
+            surface.roughness = 0.72
+            surface.specular = 0.24
+        case .sky, .blue, .teal:
+            surface.roughness = 0.61
+        }
+        surface.baseColor = .init(tint: tint, texture: texture.map { .init($0) })
+        return surface
+    }
+}
+
+extension SceneDrawing.Contact {
+    @MainActor static func material() -> UnlitMaterial? {
+        guard let falloff = SurfaceMaps.penumbra else { return nil }
+        var material = UnlitMaterial(color: .black)
+        material.blending = .transparent(opacity: .init(texture: .init(falloff)))
+        material.writesDepth = false
+        return material
+    }
+}

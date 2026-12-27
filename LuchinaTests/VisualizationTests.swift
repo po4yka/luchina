@@ -73,7 +73,7 @@ import Testing
     @Test func theLensAndCellLeaveOppositeEndsOfTheFlashlight() throws {
         let start = VisualScene.flashlight.drawing(at: 0).parts
         let end = VisualScene.flashlight.drawing(at: 1).parts
-        let lens = try #require(start.firstIndex { $0.tint == .water })
+        let lens = try #require(start.firstIndex { $0.tint == .glass })
         let cell = try #require(start.firstIndex { $0.tint == .blue })
         try #require(start.count == end.count)
         #expect(end[lens].center.x < start[lens].center.x - 0.8)
@@ -144,48 +144,108 @@ import Testing
         #expect(zip(middle, end).allSatisfy { $0.0 > $0.1 })
     }
 
-    @Test func theFingersCurlWithoutChangingBoneLengths() {
+    @Test func theFingersCurlWithoutChangingBoneLengths() throws {
         func bones(_ t: Float) -> [Part] {
-            VisualScene.hand.drawing(at: t).parts.filter { $0.shape == .cylinder && $0.tint == .porcelain }
-        }
-        let extended = bones(0)
-        #expect(extended.count == 15)
-        for t: Float in [0.25, 0.5, 0.75, 1] {
-            let pose = bones(t)
-            #expect(pose.count == extended.count)
-            for (before, after) in zip(extended, pose) {
-                #expect(abs(before.size.y - after.size.y) < tolerance)
-                if t == 1 { #expect(simd_distance(before.center, after.center) > 0.05) }
+            VisualScene.hand.drawing(at: t).parts.filter { part in
+                guard case .turned = part.shape else { return false }
+                return part.tint == .skin && part.size.x < 0.31
             }
         }
+        let extended = bones(0)
+        try #require(extended.count == 15)
+        for t: Float in [0.25, 0.5, 0.75, 1] {
+            let pose = bones(t)
+            try #require(pose.count == extended.count)
+            for (i, bone) in pose.enumerated() {
+                #expect(abs(extended[i].size.y - bone.size.y) < tolerance)
+                if t == 1 { #expect(simd_distance(extended[i].center, bone.center) > 0.05) }
+                if i % 3 != 0 {
+                    let parent = pose[i - 1]
+                    let tip = parent.center + parent.rotation.act([0, parent.size.y / 2, 0])
+                    let base = bone.center - bone.rotation.act([0, bone.size.y / 2, 0])
+                    #expect(simd_distance(base, tip) < tolerance)
+                }
+            }
+        }
+        let moving = bones(0.15)
+        try #require(moving.count == extended.count)
+        #expect(moving[0].center == extended[0].center)
+        #expect(moving[9].center != extended[9].center)
     }
 
     @Test func theFeetStayOnThePlatformAsTheBodyLowers() throws {
         let start = VisualScene.body.drawing(at: 0).parts
-        let foot = start.filter { $0.tint == .ink && $0.center.y < 0.2 }
-        let head = try #require(start.firstIndex { $0.center.y > 2.2 && $0.tint == .porcelain })
-        #expect(foot.count == 2)
+        let soles = start.filter { $0.tint == .rubber && $0.center.y < 0.2 }
+        let head = try #require(start.firstIndex { $0.center.y > 2.2 && $0.tint == .skin && $0.size.y > 0.33 })
+        let hands = start.filter { $0.tint == .skin && $0.size.x == 0.133 }
+        #expect(soles.count == 2)
+        #expect(hands.count == 2)
         for t: Float in [0.5, 1] {
             let pose = VisualScene.body.drawing(at: t).parts
             try #require(pose.indices.contains(head))
-            #expect(samePose(foot, pose.filter { $0.tint == .ink && $0.center.y < 0.2 }))
+            #expect(samePose(soles, pose.filter { $0.tint == .rubber && $0.center.y < 0.2 }))
             #expect(pose[head].center.y < start[head].center.y - 0.05)
+            let raised = pose.filter { $0.tint == .skin && $0.size.x == 0.133 }
+            #expect(raised.count == hands.count)
+            #expect(zip(hands, raised).allSatisfy { $0.1.center.z > $0.0.center.z + 0.25 })
+        }
+    }
+
+    @Test func openThumbsExtendAlongTheFingersAsTheArmsRise() throws {
+        for frame in 0 ... 24 {
+            let parts = VisualScene.body.drawing(at: Float(frame) / 24).parts
+            let palms = parts.filter { $0.tint == .skin && $0.size.x == 0.133 }
+            let thumbs = parts.filter { $0.tint == .skin && $0.size.x == 0.039 }
+            try #require(palms.count == 2 && thumbs.count == 2)
+            for (palm, thumb) in zip(palms, thumbs) {
+                let along = palm.rotation.act([0, 1, 0])
+                let axis = thumb.rotation.act([0, 1, 0])
+                #expect(simd_dot(along, axis) > 0.7)
+            }
+        }
+    }
+
+    @Test func theElbowsBendWithoutStretchingTheArms() throws {
+        func armLengths(_ t: Float) -> [Float] {
+            VisualScene.pair.drawing(at: t).parts.filter {
+                ($0.tint == .skin && $0.size.x == 0.145)
+                    || (($0.tint == .teal || $0.tint == .blue) && $0.size.x == 0.202)
+            }.map(\.size.y)
+        }
+        let lengths = armLengths(0)
+        try #require(lengths.count == 8)
+        for frame in 1 ... 40 {
+            let pose = armLengths(Float(frame) / 40)
+            #expect(pose.count == lengths.count)
+            #expect(zip(lengths, pose).allSatisfy { abs($0.0 - $0.1) < tolerance })
         }
     }
 
     @Test func eachSideSupportsTheCaseUntilTheOtherPersonHasIt() throws {
-        for t: Float in [0, 0.25, 0.5, 0.75, 1] {
+        for frame in 0 ... 24 {
+            let t = Float(frame) / 24
             let parts = VisualScene.pair.drawing(at: t).parts
             let cargo = try #require(parts.first { $0.tint == .amber && $0.size.z > 0.6 })
-            let palms = parts.filter { $0.size == [0.137, 0.212, 0.137] }
-            #expect(palms.count == 4)
-            for side: Float in [-1, 1] {
-                let rail = cargo.center + V3(side * 0.34, 0, 0)
-                let holding = (t - 0.5) * side >= 0
-                for z: Float in [-0.293, 0.293] {
-                    let grip = rail + V3(0, 0, z)
-                    let touching = palms.contains { simd_distance($0.center, grip) < tolerance }
-                    #expect(touching == holding)
+            let rails = parts.filter { $0.shape == .cylinder && $0.tint == .rubber && $0.size.y > 0.7 }
+            let fingers = parts.filter { $0.tint == .skin && $0.size.x == 0.03 }
+            #expect(rails.count == 2 && fingers.count == 48)
+            for rail in rails {
+                let offset = rail.center.x - cargo.center.x
+                #expect(abs(abs(offset) - 0.34) < tolerance)
+                #expect(abs(rail.center.y - cargo.center.y) < tolerance)
+                let holding = (t - 0.5) * offset >= 0
+                for side: Float in [-1, 1] {
+                    let touching = fingers.filter { bone in
+                        let d = bone.center - rail.center
+                        guard d.z * side > 0, abs(d.z) < rail.size.y / 2 else { return false }
+                        let radial = V3(d.x, d.y, 0)
+                        let radius = (rail.size.x + bone.size.x) / 2
+                        let tangent = simd_dot(radial, bone.rotation.act([0, 1, 0]))
+                        return abs(simd_length(radial) - radius) < tolerance && abs(tangent) < tolerance
+                    }
+                    // Four fingers with three contact surfaces per hand. Both people hold at halfway.
+                    if holding { #expect(touching.count == 12) }
+                    if !holding && (frame % 6 == 0) { #expect(touching.isEmpty) }
                 }
             }
         }

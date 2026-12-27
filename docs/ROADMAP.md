@@ -275,7 +275,15 @@ The baseline on 27 December 2026 is 80 [bundled guides](../Luchina/Resources/Gui
 | LUC-085 | 5. Other tips | List tips in Now, preparation, tools, supplies, communication and energy. Reuse scenes for the same actions. Check each link and compare calculated examples with the Rust core. Keep rehearsal separate from actual status, messages and saved data. |
 | LUC-086 | 6. Verification and performance | Check the [language and region combinations](LOCALIZATION.md), both appearances, large text, VoiceOver and low power mode. On a physical iPhone, measure load time, frame rate, peak memory, heat, energy use and installed size. Compare total storage with the [Essential budget](SPECIFICATION.md#content-and-storage-targets). |
 
-Status on 27 December 2026: LUC-081 and LUC-082 are in progress. The [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten procedural models run in the iPhone 17e simulator. They use no external assets. The gallery has three tool examples and a fourth example for the bundled meeting guide. Six more examples are available in Debug only. The [geometry tests](../LuchinaTests/VisualizationTests.swift) check the movement and the [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end. Checks of all viewpoints, distribution builds and performance on an iPhone remain open.
+### Progress on 27 December 2026
+
+The [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models run in the iPhone 17e simulator. The gallery has three tool examples and a fourth example for the bundled meeting guide. Six more examples are available in Debug only.
+
+LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
+
+We exported the flashlight rim from Blender 5.3 as a static USDZ file with 256 vertices and 256 faces. The 8,652-byte file passed `usdchecker --arkit`. The app builds this rim and the other parts in Swift so that the tests and renderer use the same dimensions. The app includes no external model or texture files. Check the installed size and load time on an iPhone before adding authored models.
+
+We inspected all ten models in Debug on the iPhone 17e simulator with iOS 27.3. We checked the overview, front, side and top views at the start, middle and end. The last three views used Reduce Motion. Use the overview or top view to check both grips. In the side view, one person hides the other. Checks of distribution builds, VoiceOver and performance on a physical iPhone remain open.
 
 Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-gate) and the [medical content review](SPECIFICATION.md#medical-content-review) where applicable. Record a separate decision for the exact scene and guide content. A failed scene must leave approved text available. A withdrawn guide must also hide its scene.
 

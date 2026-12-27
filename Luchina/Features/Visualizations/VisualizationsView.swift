@@ -59,7 +59,7 @@ private struct VisualizationsView: View {
                     VStack(alignment: .leading, spacing: 16) {
                         if VisualScene.previews.contains(scene) { PreviewNotice() }
                         if scene.availableNow {
-                            VisualizationPlayer(scene: scene)
+                            VisualizationPlayer(scene: scene, gallery: true)
                         } else {
                             ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
                         }

@@ -1,25 +1,55 @@
 import Foundation
 import simd
 
+private extension SceneProfile {
+    static let packBase = SceneProfile([
+        [0, 0.85], [0.05, 0.92], [0.22, 0.99], [0.4, 1], [0.71, 0.99], [0.95, 0.95], [1, 0.87]
+    ])
+    static let elasticPocket = SceneProfile([
+        [0, 0.51], [0.05, 0.74], [0.16, 0.94], [0.4, 1], [0.72, 0.96], [0.87, 0.86],
+        [0.89, 0.93], [0.95, 0.95], [1, 0.87]
+    ])
+    static let canteen = SceneProfile([
+        [0, 0.91], [0.035, 1], [0.12, 1], [0.16, 0.94], [0.2, 1], [0.29, 1], [0.32, 0.96],
+        [0.59, 0.96], [0.63, 1], [0.71, 1], [0.75, 0.95], [0.79, 1], [0.84, 0.98],
+        [0.88, 0.9], [0.92, 0.72], [0.96, 0.49], [1, 0.46]
+    ])
+    static let torchGrip = SceneProfile([
+        [0, 0.76], [0.02, 0.96], [0.11, 0.96], [0.13, 0.84], [0.18, 0.98],
+        [0.26, 0.98], [0.28, 0.85], [0.31, 0.98], [0.39, 0.98], [0.41, 0.85],
+        [0.44, 0.98], [0.52, 0.98], [0.54, 0.85], [0.57, 0.98], [0.65, 0.98],
+        [0.69, 0.88], [0.95, 0.88], [1, 1]
+    ])
+    static let torchBezel = SceneProfile([
+        [0, 0.71], [0.11, 0.88], [0.39, 1], [0.5, 1], [0.55, 0.94], [0.62, 1],
+        [0.88, 1], [0.97, 0.97], [1, 0.9]
+    ])
+}
+
 extension SceneDrawing {
     /// Three examples from the bag guide. The cutaway leaves the tops of the items visible.
     mutating func backpack(_ t: Float) {
         // The front and back have different heights. The bag is open at the top.
-        box([0, 0.14, 0], [1.86, 0.26, 0.94], .graphite, radius: 0.1)
-        box([0, 0.8, -0.39], [1.84, 1.42, 0.18], .teal, radius: 0.08)
-        box([0, 0.67, 0.37], [1.84, 1.16, 0.2], .teal, radius: 0.09)
+        contact([0, 0, 0.035], width: 2.58, depth: 1.68)
+        turned([0, 0.189, 0], [2.08, 0.368, 1.24], .packBase, .leather)
+        box([0, 0.805, -0.39], [1.79, 1.37, 0.21], .teal, radius: 0.103)
+        box([0, 0.712, 0.37], [1.72, 1.051, 0.244], .teal, radius: 0.118)
         box([0, 0.4, 0], [1.62, 0.4, 0.58], .ink, radius: 0.06)
-        box([0, 1.24, 0.37], [1.8, 0.065, 0.16], .graphite, radius: 0.03)
-        box([0, 1.49, -0.39], [1.8, 0.07, 0.15], .graphite, radius: 0.03)
+        box([0, 1.207, 0.37], [1.79, 0.077, 0.175], .rubber, radius: 0.037)
+        box([0, 1.464, -0.39], [1.79, 0.08, 0.18], .rubber, radius: 0.037)
         for side: Float in [-1, 1] {
-            box([0.87 * side, 0.77, 0], [0.16, 1.27, 0.77], .teal, radius: 0.075)
-            box([0.95 * side, 0.46, 0], [0.24, 0.64, 0.65], .slate, radius: 0.11)
-            box([0.97 * side, 0.72, 0], [0.22, 0.08, 0.64], .graphite, radius: 0.035)
+            let x = 0.877 * side
+            box([x, 0.745, 0], [0.175, 1.2, 0.765], .teal, radius: 0.086)
+            rod([x, 1.207, 0.37], [x, 1.464, -0.39], radius: 0.051, .rubber)
+            turned([side * 0.996, 0.548, 0], [0.408, 0.82, 0.86], .elasticPocket, .fabric)
+            turned([side * 0.996, 0.921, 0], [0.401, 0.089, 0.869], .packBase, .rubber)
+            turned([side * 0.996, 0.593, 0], [0.427, 0.123, 0.874], .packBase, .teal)
+            box([side * 1.195, 0.592, 0], [0.052, 0.144, 0.17], .leather, radius: 0.025)
             box([0.338 * side, 0.87, 0], [0.024, 0.54, 0.56], .slate, radius: 0.01)
             rod([0.2 * side, 1.48, -0.4], [0.17 * side, 1.67, -0.4], radius: 0.045, .ink)
             shoulderStrap(side: side)
         }
-        rod([-0.17, 1.67, -0.4], [0.17, 1.67, -0.4], radius: 0.06, .graphite)
+        rod([-0.18, 1.67, -0.4], [0.18, 1.67, -0.4], radius: 0.063, .leather)
         frontPocket()
 
         // First move each item above its compartment. Only then lower it through the opening.
@@ -39,7 +69,7 @@ extension SceneDrawing {
         let height: Float = side == 0 ? 1.81 : 1.55
         let lift: Float = side == 0 ? 0 : 0.09 * sin(.pi * slide)
         let y = height + (0.6 - height) * drop * drop * (3 - 2 * drop)
-        return [side * (1.43 - 0.87 * slide), y + lift, 0]
+        return [side * (1.43 - 0.87 * slide), y + lift, 0.16 * (1 - slide)]
     }
 
     private mutating func shoulderStrap(side: Float) {
@@ -47,61 +77,68 @@ extension SceneDrawing {
         let joints: [V3] = [[x, 1.4, -0.45], [x, 1.29, -0.72], [x, 0.82, -0.85],
                             [x, 0.36, -0.73], [side * 0.69, 0.25, -0.44]]
         for (a, b) in zip(joints, joints.dropFirst()) {
-            rod(a, b, radius: 0.072, .graphite)
-            ball(b, [0.146, 0.146, 0.146], .graphite)
+            let pivot = simd_quatf(from: [0, 1, 0], to: simd_normalize(a - b))
+            box((a + b) / 2, [0.214, simd_distance(a, b) + 0.064, 0.106], .fabric,
+                radius: 0.05, rotation: pivot)
         }
-        box([x, 0.51, -0.77], [0.19, 0.12, 0.18], .silver, radius: 0.026)
+        box([x, 0.51, -0.77], [0.25, 0.123, 0.15], .aluminum, radius: 0.025)
+        box([x, 0.51, -0.849], [0.144, 0.054, 0.032], .rubber, radius: 0.014)
     }
 
     private mutating func frontPocket() {
-        box([0, 0.57, 0.5], [1.38, 0.79, 0.33], .blue, radius: 0.15)
-        box([0, 0.8, 0.659], [1.16, 0.033, 0.026], .ink, radius: 0.01)
-        box([0.28, 0.76, 0.686], [0.049, 0.11, 0.029], .gold, radius: 0.014)
+        box([0, 0.582, 0.531], [1.56, 0.85, 0.374], .blue, radius: 0.183)
+        box([0, 0.849, 0.64], [1.442, 0.262, 0.196], .teal, radius: 0.094)
+        box([0, 0.769, 0.732], [1.254, 0.041, 0.035], .ink, radius: 0.016)
+        box([0.245, 0.719, 0.768], [0.061, 0.148, 0.043], .brass, radius: 0.02,
+            rotation: simd_quatf(angle: 0.32, axis: [0, 0, 1]))
         for x: Float in [-0.45, 0.45] {
-            box([x, 0.52, 0.669], [0.098, 0.5, 0.024], .graphite, radius: 0.01)
-            box([x, 0.57, 0.7], [0.165, 0.14, 0.058], .ink, radius: 0.018)
-            box([x, 0.57, 0.732], [0.093, 0.035, 0.01], .silver)
+            box([x, 0.581, 0.733], [0.119, 0.578, 0.038], .leather, radius: 0.017)
+            box([x, 0.568, 0.764], [0.19, 0.168, 0.069], .brass, radius: 0.026)
+            box([x, 0.568, 0.798], [0.117, 0.073, 0.017], .ink)
+            box([x, 0.586, 0.808], [0.025, 0.1, 0.016], .brass)
         }
-        box([0, 0.55, 0.671], [0.24, 0.24, 0.036], .sand, radius: 0.017,
+        box([0, 0.516, 0.726], [0.258, 0.258, 0.04], .sand, radius: 0.019,
             rotation: simd_quatf(angle: .pi / 4, axis: [0, 0, 1]))
         for x: Float in [-0.036, 0.036] {
-            box([x, 0.55, 0.691], [0.018, 0.105, 0.01], .wood)
+            box([x, 0.516, 0.746], [0.026, 0.114, 0.015], .leather)
         }
     }
 
     private mutating func waterBottle(_ p: V3) {
-        cylinder(p + [0, 0.37, 0], radius: 0.197, height: 0.74, .water)
-        ball(p + [0, 0.735, 0], [0.395, 0.25, 0.395], .water)
-        cylinder(p + [0, 0.38, 0], radius: 0.202, height: 0.23, .porcelain)
-        for y: Float in [0.08, 0.16, 0.58, 0.66] {
-            cylinder(p + [0, y, 0], radius: 0.203, height: 0.022, .sky)
-        }
-        cylinder(p + [0, 0.862, 0], radius: 0.094, height: 0.12, .sky)
-        cylinder(p + [0, 0.95, 0], radius: 0.12, height: 0.1, .amber)
+        cylinder(p + [0, 0.017, 0], radius: 0.183, height: 0.034, .water)
+        turned(p + [0, 0.446, 0], [0.41, 0.85, 0.41], .canteen, .water)
+        cylinder(p + [0, 0.406, 0], radius: 0.202, height: 0.245, .porcelain)
+        ball(p + [0, 0.404, 0.196], [0.129, 0.129, 0.036], .blue)
+        cylinder(p + [0, 0.88, 0], radius: 0.099, height: 0.113, .sky)
+        cylinder(p + [0, 0.899, 0], radius: 0.128, height: 0.027, .porcelain)
+        turned(p + [0, 0.966, 0], [0.25, 0.096, 0.25], .packBase, .amber)
     }
 
     private mutating func portableRadio(_ p: V3) {
-        box(p + [0, 0.39, 0], [0.59, 0.78, 0.295], .clay, radius: 0.065)
+        box(p + [0, 0.39, 0], [0.59, 0.78, 0.295], .leather, radius: 0.065)
+        box(p + [0, 0.391, 0.122], [0.547, 0.73, 0.066], .clay, radius: 0.032)
         box(p + [0, 0.603, 0.148], [0.48, 0.162, 0.024], .ink, radius: 0.011)
         box(p + [0, 0.608, 0.164], [0.42, 0.019, 0.012], .silver)
         box(p + [0.061, 0.602, 0.174], [0.022, 0.126, 0.011], .gold)
-        for i in 0 ..< 7 {
-            let y = 0.104 + Float(i) * 0.053
-            box(p + [0, y, 0.15], [0.427, 0.022, 0.024], .graphite, radius: 0.01)
+        rod(p + [0, 0.281, 0.15], p + [0, 0.281, 0.172], radius: 0.206, .ink)
+        for i in -3 ... 3 {
+            let y = Float(i) * 0.054
+            let chord = 2 * sqrt(0.039 - y * y)
+            box(p + [0, 0.281 + y, 0.18], [chord, 0.022, 0.021], .silver, radius: 0.01)
         }
-        cylinder(p + [-0.18, 0.816, 0], radius: 0.068, height: 0.08, .graphite)
-        cylinder(p + [0.19, 0.836, 0], radius: 0.031, height: 0.12, .silver)
+        cylinder(p + [-0.18, 0.816, 0], radius: 0.068, height: 0.08, .rubber)
+        cylinder(p + [0.19, 0.811, 0], radius: 0.048, height: 0.075, .graphite)
+        let extensionLength = 0.048 + max(0, p.y - 0.6) * 0.058
+        cylinder(p + [0.19, 0.845 + extensionLength / 2, 0], radius: 0.021, height: extensionLength, .aluminum)
+        ball(p + [0.19, 0.845 + extensionLength, 0], [0.049, 0.049, 0.049], .graphite)
     }
 
     private mutating func flashlight(_ p: V3) {
-        cylinder(p + [0, 0.38, 0], radius: 0.128, height: 0.76, .graphite)
-        for i in 0 ..< 5 {
-            cylinder(p + [0, 0.1 + Float(i) * 0.086, 0], radius: 0.138, height: 0.033, .slate)
-        }
-        ball(p + [0, 0.604, 0.123], [0.12, 0.12, 0.045], .amber)
-        cylinder(p + [0, 0.772, 0], radius: 0.165, height: 0.09, .silver)
-        cylinder(p + [0, 0.896, 0], radius: 0.191, height: 0.164, .graphite)
-        cylinder(p + [0, 0.974, 0], radius: 0.163, height: 0.02, .porcelain)
-        cylinder(p + [0, 0.986, 0], radius: 0.052, height: 0.012, .gold)
+        turned(p + [0, 0.373, 0], [0.293, 0.746, 0.293], .torchGrip, .rubber)
+        ball(p + [0, 0.603, 0.129], [0.134, 0.134, 0.052], .amber)
+        cylinder(p + [0, 0.734, 0], radius: 0.149, height: 0.053, .brass)
+        turned(p + [0, 0.865, 0], [0.401, 0.232, 0.401], .torchBezel, .graphite)
+        cylinder(p + [0, 0.98, 0], radius: 0.16, height: 0.024, .aluminum)
+        cylinder(p + [0, 0.994, 0], radius: 0.077, height: 0.021, .gold)
     }
 }

@@ -15,9 +15,10 @@ struct SceneViewpoint: Equatable {
         case .flashlight: (-0.58, 0.37)
         case .apartment, .meeting: (0.47, 0.68)
         case .backpack: (0.41, 0.36)
-        case .hand: (0.39, 0.23)
-        case .body: (0.74, 0.17)
-        case .pair, .filter: (0.24, 0.19)
+        case .hand: (-0.43, 0.21)
+        case .body: (0.44, 0.16)
+        case .pair: (0.31, 0.28)
+        case .filter: (0.24, 0.19)
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }
@@ -30,32 +31,6 @@ struct SceneViewpoint: Equatable {
         var copy = self
         copy.zoom = min(3, max(0.75, zoom * factor))
         return copy
-    }
-}
-
-private extension SceneTint {
-    @MainActor func material(dark: Bool) -> SimpleMaterial {
-        // Keep a colored edge on pale objects and lift the dark finishes in low light.
-        let rgb: Int = switch self {
-        case .porcelain: dark ? 0xD6DFEA : 0xE6EBEF
-        case .silver: 0xADBDCF
-        case .graphite: dark ? 0x51627A : 0x39475C
-        case .ink: dark ? 0x38485F : 0x1E2836
-        case .slate: dark ? 0x738BA4 : 0x506984
-        case .blue: 0x397EBB
-        case .sky: 0x8EC4ED
-        case .water: 0x83C5CC
-        case .teal: 0x318989
-        case .amber: 0xF38721
-        case .gold: 0xFFBE48
-        case .sand: 0xDECDB1
-        case .clay: 0xC77C62
-        case .sage: 0x81AC98
-        case .wood: 0xA57550
-        }
-        let color = UIColor(red: CGFloat(rgb >> 16) / 255, green: CGFloat(rgb >> 8 & 255) / 255,
-                            blue: CGFloat(rgb & 255) / 255, alpha: 1)
-        return SimpleMaterial(color: color, roughness: 0.68, isMetallic: self == .silver)
     }
 }
 
@@ -82,50 +57,99 @@ struct SceneLayout {
     }
 }
 
-/// One instance per visible example. Update transforms in place. Never start an AR session.
+/// One renderer per visible example. The mesh library is needed only during construction.
 @MainActor final class SceneRenderer {
     private let camera = Entity()
     private let model = Entity()
+    private let scene: VisualScene
+    private let layout: SceneLayout
     private var nodes: [ModelEntity] = []
     private var baseSizes: [V3] = []
-    private var materials: [SceneTint: SimpleMaterial] = [:]
-    private var colors: [SceneTint] = []
+    private var shadows: [ModelEntity] = []
+    private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
+    private var colors: [SceneTint?] = []
     private var darkMode: Bool?
     private var view: SceneViewpoint?
     private var ratio: Float = 0
-    private let layout: SceneLayout
+    private var pose: SceneDrawing
+    private var progress: Float?
+    private var highlight: Bool?
 
-    init(_ scene: VisualScene) {
+    init(_ scene: VisualScene) throws {
+        self.scene = scene
         layout = SceneLayout(scene)
+        pose = scene.drawing(at: 0)
+        var meshes = SceneMeshes()
+        for part in pose.parts {
+            let resource = try meshes.mesh(for: part)
+            let node = ModelEntity(mesh: resource.mesh, materials: [])
+            if part.tint == .glass { node.components.set(DynamicLightShadowComponent(castsShadow: false)) }
+            model.addChild(node)
+            nodes.append(node)
+            baseSizes.append(resource.size)
+            colors.append(nil)
+        }
+        if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
+            let plane = MeshResource.generatePlane(width: 1, depth: 1)
+            for _ in pose.contacts {
+                let node = ModelEntity(mesh: plane, materials: [material])
+                node.components.set(DynamicLightShadowComponent(castsShadow: false))
+                model.addChild(node)
+                shadows.append(node)
+            }
+        }
     }
 
     func install(in content: inout RealityViewCameraContent) {
         content.camera = .virtual
+        let target = layout.bounds.center
         let key = DirectionalLight()
-        key.light.intensity = 1450
-        key.look(at: .zero, from: [-3, 6, 4], relativeTo: nil)
+        key.light.intensity = 2050
+        key.light.color = UIColor(red: 1, green: 0.96, blue: 0.91, alpha: 1)
+        key.look(at: target, from: target + [-3.4, 6.2, 3.2], relativeTo: nil)
+        // One shadow map covers the whole motion, even when the camera moves.
+        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: simd_length(layout.bounds.extents)),
+                           depthBias: 1.5)
         content.add(key)
+        let rim = PointLight()
+        rim.position = target + [2.4, 2.1, -2.7]
+        rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
+        rim.light.intensity = 1500
+        rim.light.attenuationRadius = 9
+        content.add(rim)
         content.add(camera)
         content.add(model)
     }
 
-    func render(_ scene: VisualScene, at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool) {
-        let drawing = scene.drawing(at: time)
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool) {
         let changed = darkMode != dark
+        let moved = progress != time
+        let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
-            materials = Dictionary(uniqueKeysWithValues: SceneTint.allCases.map { ($0, $0.material(dark: dark)) })
+            materials.removeAll(keepingCapacity: true)
         }
-        if nodes.isEmpty { build(drawing) }
-        for (index, part) in drawing.parts.enumerated() {
-            let node = nodes[index]
-            let transform = Transform(scale: part.size / baseSizes[index], rotation: part.rotation, translation: part.center)
-            if node.transform != transform { node.transform = transform }
-            let tint: SceneTint = highlight ? (layout.moving.contains(index) ? .amber : dark ? .ink : .silver) : part.tint
-            if changed || colors[index] != tint, let material = materials[tint] {
-                node.model?.materials = [material]
-                colors[index] = tint
+        if moved || repaint {
+            if moved {
+                if progress != nil || time != 0 { pose = scene.drawing(at: time) }
+                updateContacts()
             }
+            for (index, part) in pose.parts.enumerated() {
+                let node = nodes[index]
+                let moving = layout.moving.contains(index)
+                if progress == nil || (moved && moving) {
+                    node.transform = Transform(scale: part.size / baseSizes[index], rotation: part.rotation, translation: part.center)
+                }
+                let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
+                if changed || colors[index] != tint {
+                    let surface = materials[tint] ?? tint.material(dark: dark)
+                    materials[tint] = surface
+                    node.model?.materials = [surface]
+                    colors[index] = tint
+                }
+            }
+            self.highlight = highlight
+            progress = time
         }
         if self.view != view || ratio != aspect {
             self.view = view
@@ -134,26 +158,15 @@ struct SceneLayout {
         }
     }
 
-    private func build(_ drawing: SceneDrawing) {
-        let sphere = MeshResource.generateSphere(radius: 0.5)
-        let tube = MeshResource.generateCylinder(height: 1, radius: 0.5)
-        let cube = MeshResource.generateBox(size: 1)
-        for part in drawing.parts {
-            let mesh: MeshResource
-            var original = V3(repeating: 1)
-            switch part.shape {
-            case .ball: mesh = sphere
-            case .cylinder: mesh = tube
-            case .box(let radius) where radius > 0:
-                original = part.size
-                mesh = .generateBox(size: original, cornerRadius: radius)
-            case .box: mesh = cube
+    private func updateContacts() {
+        for (node, contact) in zip(shadows, pose.contacts) {
+            let transform = Transform(scale: [contact.width, 1, contact.depth],
+                                      rotation: simd_quatf(angle: contact.yaw, axis: [0, 1, 0]),
+                                      translation: contact.center + [0, 0.0015, 0])
+            if node.transform != transform { node.transform = transform }
+            if node.components[OpacityComponent.self]?.opacity != contact.strength {
+                node.components.set(OpacityComponent(opacity: contact.strength))
             }
-            let node = ModelEntity(mesh: mesh, materials: [])
-            model.addChild(node)
-            nodes.append(node)
-            baseSizes.append(original)
-            colors.append(part.tint)
         }
     }
 

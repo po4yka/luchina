@@ -4,13 +4,26 @@ typealias V3 = SIMD3<Float>
 
 enum SceneTint: CaseIterable {
     case porcelain, silver, graphite, ink, slate, blue, sky, water, teal, amber, gold, sand, clay, sage, wood
+    case skin, bone, fabric, rubber, brass, aluminum, leather, glass
+}
+
+/// Each point is [height from the bottom, fraction of the outer radius].
+/// Trace the outside from bottom to top. A hollow profile returns along its inside.
+struct SceneProfile: Hashable {
+    let points: [SIMD2<Float>]
+    let hollow: Bool
+
+    init(_ points: [SIMD2<Float>], hollow: Bool = false) {
+        self.points = points
+        self.hollow = hollow
+    }
 }
 
 /// A complete pose in model space. Y points up. The front of the model faces positive Z.
 /// Keep each part in the same slot throughout a motion. The renderer reuses its mesh.
 struct SceneDrawing {
-    enum Shape: Equatable {
-        case box(radius: Float), ball, cylinder
+    enum Shape: Hashable {
+        case box(radius: Float), ball, cylinder, turned(SceneProfile)
     }
 
     struct Part {
@@ -22,6 +35,25 @@ struct SceneDrawing {
     }
 
     private(set) var parts: [Part] = []
+    private(set) var contacts: [Contact] = []
+
+    struct Contact: Equatable {
+        let center: V3
+        let width: Float
+        let depth: Float
+        let strength: Float
+        let yaw: Float
+    }
+
+    /// Place a soft footprint on a support surface. It must not affect framing or selection.
+    mutating func contact(_ center: V3, width: Float, depth: Float, strength: Float = 0.35, yaw: Float = 0) {
+        contacts.append(Contact(center: center, width: width, depth: depth, strength: strength, yaw: yaw))
+    }
+
+    mutating func turned(_ center: V3, _ size: V3, _ profile: SceneProfile, _ tint: SceneTint,
+                         rotation: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
+        parts.append(Part(shape: .turned(profile), center: center, size: size, rotation: rotation, tint: tint))
+    }
 
     mutating func box(_ center: V3, _ size: V3, _ tint: SceneTint, radius: Float = 0,
                       rotation: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
