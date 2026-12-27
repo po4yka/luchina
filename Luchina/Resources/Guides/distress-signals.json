@@ -1,0 +1,178 @@
+{
+  "format": 1,
+  "id": "distress-signals",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "flashlight.on.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "mrew": {
+      "title": "Safety",
+      "publisher": "Mountain Rescue England and Wales",
+      "url": "https://www.mountain.rescue.org.uk/safety/",
+      "region": "GB",
+      "published": "2026-05-02",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "scothelp": {
+      "title": "Calling for help",
+      "publisher": "Mountaineering Scotland",
+      "url": "https://www.mountaineering.scot/safety-and-skills/essential-skills/mountain-rescue/calling-for-help",
+      "region": "GB",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "threets": {
+      "title": "The Three Ts",
+      "publisher": "AdventureSmart, Canada",
+      "url": "https://www.adventuresmart.ca/the-three-ts/",
+      "region": "CA",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "olym": {
+      "title": "Wilderness Safety",
+      "publisher": "US National Park Service, Olympic",
+      "url": "https://www.nps.gov/olym/planyourvisit/wilderness-safety.htm",
+      "region": "US",
+      "published": "2025-03-19",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "signals": {
+      "amount": 6,
+      "unit": "count",
+      "source": "mrew",
+      "quote": "Six good long blasts in a minute."
+    },
+    "minute": {
+      "amount": 1,
+      "unit": "minute",
+      "source": "mrew",
+      "quote": "Stop for one minute."
+    },
+    "letters": {
+      "amount": 3,
+      "unit": "metre",
+      "source": "threets",
+      "quote": "“SOS”, at least 3 meters in length"
+    }
+  },
+  "title": {
+    "en": "Signal for help",
+    "ru": "Как подать сигнал бедствия"
+  },
+  "scope": {
+    "en": "For danger outdoors when nobody can hear you or the phone has no signal. Do not use distress signals if you do not need rescue.",
+    "ru": "Для опасности на природе, когда вас не слышат или нет связи. Не подавайте сигнал бедствия, если помощь спасателей не нужна."
+  },
+  "terms": {
+    "en": "SOS signal whistle torch flashlight mirror rescue beacon helicopter no signal",
+    "ru": "сигнал SOS СОС свисток фонарик зеркало спасатели вертолёт вертолет маяк нет связи позвать на помощь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the phone has a signal, first prepare the details, to save the battery: where you are, what happened, who is hurt and how, how many people are with you, your phone number. Then call the emergency number.",
+        "ru": "Если есть связь, сначала подготовьте сведения, чтобы сберечь заряд: где вы, что случилось, кто и как пострадал, сколько вас, номер телефона. Затем звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "mrew",
+          "passage": "In case of emergency"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Try to conserve mobile battery life"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a call does not work, send a text message to the emergency number: what happened and where you are. There can still be enough signal for it. In some countries you must register for emergency text messages before you need them.",
+        "ru": "Если дозвониться не получается, отправьте СМС в экстренную службу: что случилось и где вы. На сообщение связи может хватить. В некоторых странах для СМС в экстренную службу нужно зарегистрироваться заранее."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "999 text service"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give a signal with a whistle or a torch: {signals} long blasts or flashes in a minute. Then stop for {minute} minute. Repeat.",
+        "ru": "Подавайте сигнал свистком или фонариком: {signals} длинных свистков или вспышек за одну минуту. Затем пауза {minute} минута. Повторяйте."
+      },
+      "support": [
+        {
+          "source": "mrew",
+          "passage": "Both torch and whistle can be used to signal for help:"
+        },
+        {
+          "source": "scothelp",
+          "passage": "internationally recognised emergency signals"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Continue until somebody gets to you. Do not stop when you hear a reply: your signals can show the direction.",
+        "ru": "Продолжайте, пока к вам не подойдут. Не прекращайте, когда услышите ответ: по вашим сигналам могут найти направление."
+      },
+      "support": [
+        {
+          "source": "mrew",
+          "passage": "Both torch and whistle can be used to signal for help:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "To be seen from the air, lay bright clothes in an open place. Use a signal mirror. In an open place, make the letters SOS or the letter V from stones or sticks, each at least {letters} metres long.",
+        "ru": "Чтобы вас заметили с воздуха, разложите яркую одежду на открытом месте. Пускайте блики сигнальным зеркалом. На открытом месте выложите из камней или веток буквы SOS или V, каждую длиной не меньше {letters} метров."
+      },
+      "support": [
+        {
+          "source": "olym",
+          "passage": "Create a signal visible from the air."
+        },
+        {
+          "source": "threets",
+          "passage": "Signal for Help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After you have told the rescuers where you are, do not change your position until they contact you.",
+        "ru": "Когда сообщите спасателям, где вы, не уходите с этого места, пока они с вами не свяжутся."
+      },
+      "support": [
+        {
+          "source": "mrew",
+          "passage": "Do NOT change your position until contacted by the rescue team."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Switch on an emergency beacon only when a life is in danger. Put it where it has a clear view of the sky. Then stay there and do not switch it off until the rescuers arrive.",
+        "ru": "Включайте аварийный радиомаяк, только если есть угроза жизни. Положите его так, чтобы над ним было открытое небо. После этого оставайтесь на месте и не выключайте маяк, пока не придут спасатели."
+      },
+      "support": [
+        {
+          "source": "scothelp",
+          "passage": "Top tips for all emergency beacons"
+        }
+      ]
+    }
+  ]
+}

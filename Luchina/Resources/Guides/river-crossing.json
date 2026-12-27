@@ -1,0 +1,168 @@
+{
+  "format": 1,
+  "id": "river-crossing",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.hiking",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "docriver": {
+      "title": "River crossing safety",
+      "publisher": "New Zealand Department of Conservation",
+      "url": "https://www.doc.govt.nz/parks-and-recreation/know-before-you-go/river-crossing-safety/",
+      "region": "NZ",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "mscriver": {
+      "title": "River Safety",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/river-safety",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "pole": {
+      "amount": 2,
+      "unit": "metre",
+      "source": "mscriver",
+      "quote": "a sturdy pole that’s about 2 metres long"
+    }
+  },
+  "title": {
+    "en": "Cross a river on foot",
+    "ru": "Как перейти реку вброд"
+  },
+  "scope": {
+    "en": "Only for a river that shows no sign of danger, and for people who have learned to cross. If you are not sure, do not cross.",
+    "ru": "Только для реки без признаков опасности и для тех, кто умеет переходить вброд. Если сомневаетесь, не переходите."
+  },
+  "terms": {
+    "en": "river stream ford cross wade hike trek current",
+    "ru": "река ручей брод перейти вброд переправа поход течение"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Do not cross if the water moves faster than walking pace, is cloudy or brown, carries branches or other objects, or roars, or if you hear rocks move. Do not cross a river in flood, or if there is no safe place to get in and out.",
+        "ru": "Не переходите реку, если вода течёт быстрее пешехода, мутная или бурая, несёт ветки или другие предметы, ревёт или слышно, как движутся камни. Не переходите в паводок и там, где нет безопасного места для входа и выхода."
+      },
+      "support": [
+        {
+          "source": "docriver",
+          "passage": "Know the signs of an unsafe river"
+        },
+        {
+          "source": "docriver",
+          "passage": "Do not cross if there is any doubt"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If it is not safe, wait until the water goes down, turn back or use another way. Tell your contact person that you will be late.",
+        "ru": "Если переходить опасно, ждите, пока вода спадёт, вернитесь или идите другим путём. Сообщите тому, кто знает ваш маршрут, что задержитесь."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "What To Do if the Stream or River is Unsafe"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look at the river from above. Choose an even bottom without rapids, trees, steep banks or places where channels meet. The water must not be higher than the thighs of the shortest person. Throw a stick into the fastest water and walk along the bank at the same speed: the river must not be faster than you. Check that you can get out easily on the other side.",
+        "ru": "Осмотрите реку сверху. Выберите ровное дно без порогов, деревьев, крутых берегов и мест, где сходятся протоки. Вода должна быть не выше бедра самого низкого человека в группе. Бросьте палку на быстрину и идите вровень с ней по берегу: река не должна обгонять вас. Убедитесь, что на другом берегу легко выйти."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "How to Choose a Safe Place to Cross"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep your shoes on. Take off loose clothing. Undo the chest strap of the backpack, but keep the waist belt closed. Fix your phone or beacon to your clothing.",
+        "ru": "Не снимайте обувь. Снимите мешковатую одежду. Нагрудный ремень рюкзака расстегните, а поясной оставьте застёгнутым. Телефон или маяк закрепите на одежде."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "Know the Techniques for a Safe River Crossing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "With other people, cross together. Stand side by side, close together, and hold the hip belt or the clothes of the person next to you. The strongest person stands at the upstream end of the line. Children go between adults. Practise on land first and agree on a signal to turn back.",
+        "ru": "Если вас несколько, переходите вместе. Встаньте плотно плечом к плечу и держитесь за поясной ремень рюкзака соседа или за его одежду. Самый сильный встаёт с края, который выше по течению. Дети идут между взрослыми. Сначала потренируйтесь на суше и договоритесь о сигнале к возвращению."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "The mutual support method"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Alone, use a strong pole about {pole} metres long. Hold it with both hands, put it into the bottom upstream, in front of you, and lean on it. Move the pole only when you stand firmly. If you have no pole or are not sure, wait for another person or find a different route.",
+        "ru": "В одиночку опирайтесь на крепкий шест длиной около {pole} метров. Держите его обеими руками и упирайте в дно перед собой, выше по течению. Переставляйте шест, только когда твёрдо стоите. Если шеста нет или вы не уверены, дождитесь другого человека или ищите другой путь."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "The safest way to cross a stream or river on your own"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stand sideways to the current with your feet wide apart. Take small steps and do not lift your feet much. Move diagonally downstream. If it becomes dangerous, go back.",
+        "ru": "Стойте боком к течению, ноги широко расставьте. Идите мелкими шагами, почти не отрывая ног от дна. Двигайтесь наискосок вниз по течению. Если становится опасно, возвращайтесь."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "Know the Techniques for a Safe River Crossing"
+        },
+        {
+          "source": "mscriver",
+          "passage": "How to retreat"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the river carries you away, lean back on your backpack with your feet downstream and in front of you. Use your arms and legs to move to the bank. If the backpack catches on something, open the waist belt, raise your arms and slip out of the straps.",
+        "ru": "Если вас понесло, откиньтесь на рюкзак, ноги держите впереди, вниз по течению. Гребите руками и ногами к берегу. Если рюкзак за что-то зацепился, расстегните поясной ремень, поднимите руки и выскользните из лямок."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "When crossing a stream or river there is always a possibility"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After you cross, get warm and dry as fast as you can.",
+        "ru": "После переправы как можно скорее согрейтесь и переоденьтесь в сухое."
+      },
+      "support": [
+        {
+          "source": "mscriver",
+          "passage": "Once you are safely on dry land"
+        }
+      ]
+    }
+  ]
+}

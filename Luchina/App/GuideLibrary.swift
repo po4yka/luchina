@@ -51,6 +51,8 @@ struct GuideDocument: Decodable {
     let version: Int
     let urgency: Urgency
     let medical: Bool
+    /// The reader can be in danger if another person sees this guide open.
+    let discreet: Bool?
     let symbol: String
     let license: String
     let updated: String
@@ -152,20 +154,25 @@ struct GuideReview: Decodable {
             && checks.flatMap(\.findings).allSatisfy { $0.resolution?.contains { !$0.isWhitespace } == true }
     }
 
-    /// Identifies the guide file and the interface text around the steps in all languages.
-    static func content(_ guide: Data, interface: Data = interface) -> String {
-        SHA256.hash(data: guide + interface).prefix(8).map { String(format: "%02x", $0) }.joined()
+    /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
+    static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
+        struct Mark: Decodable { let discreet: Bool? }
+        let isDiscreet = (try? JSONDecoder().decode(Mark.self, from: guide))?.discreet == true
+        return SHA256.hash(data: guide + interface + (isDiscreet ? discreet : Data())).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
-    static let interface: Data = {
+    static let interface = catalog("Guides")
+    static let discreetInterface = catalog("DiscreetGuides")
+
+    private static func catalog(_ table: String) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
-            let strings = Bundle.main.url(forResource: "Guides", withExtension: "strings", subdirectory: nil, localization: language)
+            let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
             return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
         }
         return Data(lines.joined(separator: "\n").utf8)
-    }()
+    }
 }
 
 /// Guides that the user can open. Lists, search and speech receive bundled guides only from here.
@@ -175,12 +182,13 @@ struct GuideLibrary {
 
     /// The order of the urgent guides: how fast the condition kills, then how much a helper can do before the ambulance arrives.
     static let urgentOrder = [
-        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding",
-        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood", "chemical-release",
-        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire",
+        "cpr-adult", "cpr-child", "choking", "choking-infant", "severe-bleeding", "person-in-water", "armed-attack",
+        "earthquake", "home-fire", "trapped-by-fire", "clothes-on-fire", "car-in-flood", "fell-through-ice", "cold-water", "rip-current",
+        "avalanche", "tsunami", "landslide", "lightning", "road-crash", "chemical-release", "radiation-emergency",
+        "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "wildfire-near-home", "unexploded-device",
         "recovery-position", "allergic-reaction", "power-line-down", "electric-shock", "asthma-attack", "heart-attack",
         "after-earthquake", "flood-at-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "heatstroke", "hypothermia", "stroke", "snake-bite", "seizure", "poisoning", "low-blood-sugar", "head-injury", "sudden-confusion",
     ]
 
     let guides: [GuideDocument]
@@ -197,7 +205,12 @@ struct GuideLibrary {
             #else
             let showHidden = false
             #endif
-            let loaded = GuideLibrary(files: bundledFiles, reviews: bundledReviews, withdrawals: bundledWithdrawals,
+            #if DEBUG && targetEnvironment(simulator)
+            let files = filesForTests
+            #else
+            let files = bundledFiles
+            #endif
+            let loaded = GuideLibrary(files: files, reviews: bundledReviews, withdrawals: bundledWithdrawals,
                                       packages: .main, showHidden: showHidden)
             library = loaded
             return loaded
@@ -208,6 +221,20 @@ struct GuideLibrary {
     static func reload() { current.withLock { $0 = nil } }
 
     static var bundledFiles: [String: Data] { read("Guides") }
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// The tests need a discreet guide that does not ship. `-discreetGuide burns` marks one bundled guide.
+    private static var filesForTests: [String: Data] {
+        var files = bundledFiles
+        if let id = UserDefaults.standard.string(forKey: "discreetGuide"), let data = files[id],
+           var guide = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            guide["discreet"] = true
+            files[id] = try? JSONSerialization.data(withJSONObject: guide)
+        }
+        return files
+    }
+    #endif
+
     static var bundledReviews: [String: Data] { read("Guides/Reviews") }
 
     private static func read(_ folder: String) -> [String: Data] {

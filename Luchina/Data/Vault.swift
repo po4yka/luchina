@@ -171,8 +171,8 @@ final class Session {
     private(set) var hidden = false
     /// The urgent guides are open. A lock can remove the screen below them and close them, so it waits.
     var urgent = false { didSet { leaveGuide() } }
-    /// The open public guide. It has no private data and stays after the lock.
-    var guide: OpenGuide?
+    /// The open public guide. It has no private data and stays after the lock. A discreet guide must not open again, so its place is not kept.
+    var guide: OpenGuide? { didSet { if guide?.guide.discreet == true { guide = nil } } }
     private var generation = 0
 
     func unlock(_ app: AppLocale, open: @MainActor (AppLocale) async throws -> Vault = Vault.open) async {

@@ -66,6 +66,20 @@ class GuideTests(unittest.TestCase):
         codes = {verifier["digest"](guide, text) for guide in (b"a", b"b") for text in (around, around + b"x")}
         self.assertEqual(len(codes), 4)
 
+    def test_only_a_discreet_guide_includes_the_discreet_text_in_its_code(self):
+        around, discreet = verifier["interface"](), verifier["interface"](table="DiscreetGuides")
+        self.assertIn("Не проверено специалистом по помощи пострадавшим от насилия.".encode(), discreet)
+        for data in (b"{}", b'{"discreet": false}'):
+            self.assertEqual(verifier["content"](data), verifier["digest"](data, around))
+        data = b'{"discreet": true}'
+        self.assertEqual(verifier["content"](data), verifier["digest"](data, around + discreet))
+
+    def test_discreet_is_an_optional_boolean(self):
+        for value in (True, False):
+            verifier["check_guide"](self.guide | {"discreet": value}, "burns")
+        for value in ("true", 1, None):
+            self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
+
     def test_a_card_can_only_name_a_visible_card(self):
         guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child")}
         verifier["check_references"](guides, set(guides))
@@ -85,6 +99,7 @@ class GuideTests(unittest.TestCase):
         verifier["check_value"](guide, "salt", salt)
         with self.assertRaisesRegex(ValueError, "not in the quote"):
             verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
+        verifier["check_value"](guide, "signals", {"amount": 6, "unit": "count", "source": "who", "quote": "six blasts in a minute"})
 
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))

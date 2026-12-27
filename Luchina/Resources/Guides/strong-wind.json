@@ -1,0 +1,158 @@
+{
+  "format": 1,
+  "id": "strong-wind",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "wind.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nwswindduring": {
+      "title": "During a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-during",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "readywind": {
+      "title": "Hurricanes",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/hurricanes",
+      "region": "US",
+      "published": "2026-10-16",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "nwswindafter": {
+      "title": "After a High Wind Event",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/wind-after",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Severe storm",
+    "ru": "Ураганный ветер"
+  },
+  "scope": {
+    "en": "For a storm, a hurricane or very strong gusts. If officials tell you to leave, leave at once.",
+    "ru": "Для шторма, урагана и очень сильных порывов ветра. Если власти велят уходить, уходите сразу."
+  },
+  "terms": {
+    "en": "storm windstorm gale hurricane gust tree fell typhoon squall roof",
+    "ru": "ветер ураган шторм буря шквал порывы смерч упало дерево тайфун сорвало крышу"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Go into a strong building at once. Go to an inner room or a basement, away from windows. If the building can flood, do not stay in the basement.",
+        "ru": "Сразу зайдите в прочное здание. Уйдите во внутреннюю комнату или подвал, подальше от окон. Если здание может затопить, не оставайтесь в подвале."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "Take Shelter"
+        },
+        {
+          "source": "readywind",
+          "passage": "Dealing with the Weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you are in a mobile home, go to a strong building before the wind gets strong.",
+        "ru": "Если вы в передвижном доме, перейдите в прочное здание до того, как ветер усилится."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "Take Shelter"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Outdoors without a strong building near you, get into a car. If there is no car, stay away from trees, power lines and the side of the road. Find a place that protects you from flying and falling objects.",
+        "ru": "Если на улице рядом нет прочного здания, сядьте в машину. Если машины нет, держитесь подальше от деревьев, линий электропередачи и обочины. Найдите место, которое защитит от летящих и падающих предметов."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "If Caught Outside or Driving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a car, hold the wheel with both hands and slow down. Keep away from trucks, buses and trailers: the wind can turn them over. If there is a strong building nearby, drive to it. If not, stop where trees and power lines are less likely to fall on you.",
+        "ru": "В машине держите руль обеими руками и сбавьте скорость. Держитесь подальше от грузовиков, автобусов и прицепов: ветер может их опрокинуть. Если рядом есть прочное здание, доезжайте до него. Если нет, встаньте там, где меньше риск, что на вас упадут деревья или провода."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "If Caught Outside or Driving"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never go near a power line on the ground: it can be live. Report it to the police or the emergency number. Use the card “Fallen power line”.",
+        "ru": "Никогда не подходите к проводам на земле: они могут быть под напряжением. Сообщите о них в полицию или экстренную службу. Действуйте по карточке «Упала линия электропередачи»."
+      },
+      "support": [
+        {
+          "source": "nwswindduring",
+          "passage": "If Caught Outside or Driving"
+        },
+        {
+          "source": "nwswindafter",
+          "passage": "After a High Wind Event"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If water rises in the building, go to the highest floor, but not into a closed attic: the water can trap you there. Do not walk or drive through flood water: it can carry you away or be live.",
+        "ru": "Если здание затапливает, поднимитесь на самый верхний этаж, но не на закрытый чердак: вода может запереть вас там. Не ходите и не ездите по залитым местам: вода может унести вас или быть под напряжением."
+      },
+      "support": [
+        {
+          "source": "readywind",
+          "passage": "Dealing with the Weather"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before the storm, follow the official warnings. Bring in furniture and other things from outside, charge your phone and prepare supplies and medicines.",
+        "ru": "До урагана следите за официальными предупреждениями. Уберите в дом мебель и другие вещи с улицы, зарядите телефон, подготовьте запасы и лекарства."
+      },
+      "support": [
+        {
+          "source": "readywind",
+          "passage": "Before a Hurricane/Typhoon"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Afterwards, be careful with rubbish and broken things that the wind brought. Do not touch electrical equipment that is wet, or when you stand in water. Before you use a generator, read the card “Use a generator safely”.",
+        "ru": "После урагана будьте осторожны с мусором и обломками, которые принёс ветер. Не трогайте мокрые электроприборы и не прикасайтесь к электрике, стоя в воде. Прежде чем включать генератор, откройте карточку «Как безопасно пользоваться генератором»."
+      },
+      "support": [
+        {
+          "source": "nwswindafter",
+          "passage": "After a High Wind Event"
+        }
+      ]
+    }
+  ]
+}

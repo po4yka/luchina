@@ -1,0 +1,174 @@
+{
+  "format": 1,
+  "id": "camp-site",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "tent.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "npscamp": {
+      "title": "Finding and Setting Up a Campsite",
+      "publisher": "US National Park Service",
+      "url": "https://www.nps.gov/subjects/camping/finding-and-setting-up-a-campsite.htm",
+      "region": "US",
+      "published": "2020-12-02",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "msccamp": {
+      "title": "Camping",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/camping",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {
+    "bears": {
+      "amount": 200,
+      "unit": "foot",
+      "source": "npscamp",
+      "quote": "Keep 200 feet between a cooking space and sleeping space."
+    },
+    "food": {
+      "amount": 200,
+      "unit": "foot",
+      "source": "npscamp",
+      "quote": "Always store food at least 200 feet from your sleeping space."
+    }
+  },
+  "title": {
+    "en": "Choose a place for a tent",
+    "ru": "Где поставить палатку"
+  },
+  "scope": {
+    "en": "For a camp outdoors. First find out if you may camp there.",
+    "ru": "Для лагеря на природе. Сначала узнайте, можно ли там останавливаться."
+  },
+  "terms": {
+    "en": "campsite tent camp pitch where to sleep flood river tree rockfall",
+    "ru": "лагерь стоянка палатка поставить место ночлег поход река паводок дерево камнепад"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Look for a place and make camp before it gets dark. Examine the ground in daylight.",
+        "ru": "Ищите место и ставьте лагерь до темноты. Осмотрите местность при дневном свете."
+      },
+      "support": [
+        {
+          "source": "npscamp",
+          "passage": "Make camp before dark."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not camp in a riverbed, on an island in a river, in a gorge or ravine, or in a low place. Water can rise and flood the camp. Branches and rubbish that the water left can show how high it comes. If you must camp in a gorge, plan ways to get out.",
+        "ru": "Не ставьте палатку в русле реки, на речном острове, в ущелье, овраге или низине. Вода может подняться и затопить лагерь. Ветки и мусор, которые принесла вода, могут подсказать, докуда она доходит. Если другого места, кроме ущелья, нет, продумайте пути выхода."
+      },
+      "support": [
+        {
+          "source": "msccamp",
+          "passage": "Avoid campsites that are:"
+        },
+        {
+          "source": "npscamp",
+          "passage": "How to Lay Out a Campsite"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look up. Do not camp under dead trees or dead branches: they can fall.",
+        "ru": "Посмотрите вверх. Не ставьте палатку под сухими деревьями и ветками: они могут упасть."
+      },
+      "support": [
+        {
+          "source": "npscamp",
+          "passage": "Which Campsite is the Best?"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Avoid campsites that are:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not camp under cliffs where rocks can fall, in the path of avalanches, or below slopes with a lot of snow.",
+        "ru": "Не ставьте палатку под скалами, откуда могут падать камни, на пути лавин и под заснеженными склонами."
+      },
+      "support": [
+        {
+          "source": "msccamp",
+          "passage": "Avoid campsites that are:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay away from high peaks, ledges and cliff edges because of wind and lightning. In a thunderstorm, do not camp in the middle of a field.",
+        "ru": "Не останавливайтесь на вершинах, уступах и у края обрыва: там опасны ветер и молния. В грозу не ставьте палатку посреди поля."
+      },
+      "support": [
+        {
+          "source": "npscamp",
+          "passage": "Which Campsite is the Best?"
+        },
+        {
+          "source": "npscamp",
+          "passage": "How to Lay Out a Campsite"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Choose level ground where water does not collect, above the flood level and sheltered from the wind. Remove stones and sticks. Point the door away from the wind. On a slope, sleep with your head uphill.",
+        "ru": "Выберите ровное, защищённое от ветра место выше уровня паводка, где не скапливается вода. Уберите камни и палки. Поставьте палатку входом от ветра. На склоне ложитесь головой вверх по склону."
+      },
+      "support": [
+        {
+          "source": "msccamp",
+          "passage": "Good features"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Pitching Your Tent"
+        },
+        {
+          "source": "npscamp",
+          "passage": "Set Up A Tent"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put the tent a safe distance from the fire and the cooking place. Sparks can set it on fire. Keep food where animals cannot get it.",
+        "ru": "Ставьте палатку на безопасном расстоянии от костра и места готовки. От искр она может загореться. Храните еду так, чтобы до неё не добрались животные."
+      },
+      "support": [
+        {
+          "source": "npscamp",
+          "passage": "How to Lay Out a Campsite"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Where bears live, cook at least {bears} feet from the place where you sleep. Store food at least {food} feet from it. Do not sleep in the clothes in which you cooked.",
+        "ru": "Там, где водятся медведи, готовьте не ближе {bears} футов от места, где спите. Еду храните не ближе {food} футов от него. Не спите в одежде, в которой готовили."
+      },
+      "support": [
+        {
+          "source": "npscamp",
+          "passage": "When camping in bear country:"
+        }
+      ]
+    }
+  ]
+}
