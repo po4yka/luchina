@@ -39,6 +39,11 @@ class RegionalDataTests(unittest.TestCase):
         self.catalog["profiles"]["GE"]["helplines"][0]["number"] = "116 007"
         self.reject("helpline that needs review")
 
+    def test_helpline_of_another_country(self):
+        spain = next(line for line in self.catalog["profiles"]["eu"]["helplines"] if line["number"] == "016")
+        spain["countries"] = ["PL"]
+        self.reject("helpline that needs review")
+
     def test_helpline_guides_are_known(self):
         self.catalog["profiles"]["GE"]["helplines"][0]["guides"] = ["danger-at-hom"]
         self.reject("unknown guide")

@@ -21,6 +21,7 @@ struct RegionalCatalog: Decodable {
               Set(catalog.countries.values) == Set(catalog.profiles.keys),
               catalog.profiles.allSatisfy({ key, profile in
                   profile.valid && (key == "world" || !profile.contacts.isEmpty)
+                      && (profile.helplines ?? []).allSatisfy { $0.countries?.allSatisfy { catalog.countries[$0] == key } ?? true }
               })
         else { throw CocoaError(.fileReadCorruptFile) }
         return catalog
@@ -32,7 +33,10 @@ struct RegionalCatalog: Decodable {
     }
 
     func resources(for code: String) -> RegionalResources {
-        profiles[countries[code] ?? "world"] ?? .general
+        var profile = profiles[countries[code] ?? "world"] ?? .general
+        // Countries can share a profile. A country must not show the number of another country.
+        profile.helplines?.removeAll { $0.countries?.contains(code) == false }
+        return profile
     }
 }
 
@@ -59,13 +63,15 @@ struct EmergencyContact: Decodable, Identifiable {
 /// A support line for the listed guides. It is never an emergency contact.
 struct Helpline: Decodable, Identifiable {
     enum Audience: String, Decodable {
-        case missingChild, domesticViolence, women, trafficking, family, children
+        case missingChild, domesticViolence, shelter, women, violence, trafficking, family, children
 
         func title(_ app: AppLocale) -> String {
             switch self {
             case .missingChild: app.text("Missing children and their families", table: "Helplines")
             case .domesticViolence: app.text("People who face domestic violence", table: "Helplines")
+            case .shelter: app.text("People who face domestic violence and need shelter", table: "Helplines")
             case .women: app.text("Women and girls who face violence", table: "Helplines")
+            case .violence: app.text("People who face violence", table: "Helplines")
             case .trafficking: app.text("People affected by human trafficking", table: "Helplines")
             case .family: app.text("Family matters, and the rights of women and children", table: "Helplines")
             case .children: app.text("Children and parents who need support", table: "Helplines")
@@ -75,12 +81,16 @@ struct Helpline: Decodable, Identifiable {
 
     /// The number as the source prints it, with spaces.
     let number: String
+    /// The countries of a shared profile that have this line. Nil means all of them.
+    let countries: [String]?
     let audience: [Audience]
+    /// The name of the operator, if the screen must say that it is not a state service.
+    let association: String?
     /// A guide that is not installed has no effect.
     let guides: [String]
     let source: URL
     let checked: String
-    /// "24", "regional" or local hours for each day such as "08:00–20:00". Nil if the source gives no hours.
+    /// "24", "regional" or local hours such as "08:00–20:00" or "weekdays 09:00–18:00". Nil if the source gives no hours.
     let hours: String?
     /// Language codes. Nil if the source gives no languages.
     let languages: [String]?
@@ -93,20 +103,23 @@ struct Helpline: Decodable, Identifiable {
 
     var valid: Bool {
         number.wholeMatch(of: /[0-9]+( [0-9]+)*/) != nil && (3 ... 12).contains(digits.count)
-            && !audience.isEmpty && !guides.isEmpty && guides.allSatisfy { !$0.isEmpty }
+            && countries?.isEmpty != true && association?.isEmpty != true && !audience.isEmpty && !guides.isEmpty && guides.allSatisfy { !$0.isEmpty }
             && source.scheme == "https" && !host.isEmpty
             && (try? Date(checked, strategy: .iso8601.year().month().day())) != nil
-            && hours.map { $0.wholeMatch(of: /24|regional|[0-2][0-9]:[0-5][0-9]–[0-2][0-9]:[0-5][0-9]/) != nil } ?? true
+            && hours.map { $0.wholeMatch(of: /24|regional|(weekdays )?[0-2][0-9]:[0-5][0-9]–[0-2][0-9]:[0-5][0-9]/) != nil } ?? true
             && languages.map { !$0.isEmpty && $0.allSatisfy { $0.wholeMatch(of: /[a-z]{2}/) != nil } } ?? true
     }
 
     /// Who the line helps, its hours and its languages.
     func details(_ app: AppLocale) -> String {
         var lines = audience.map { $0.title(app) }
+        if let association { lines.append(app.text("Non-governmental organization, not a state service: \(association)", table: "Helplines")) }
         switch hours {
         case nil: break
         case "24": lines.append(app.text("Open 24 hours a day", table: "Helplines"))
         case "regional": lines.append(app.text("The hours depend on the part of the country", table: "Helplines"))
+        case let hours? where hours.hasPrefix("weekdays "):
+            lines.append(app.text("Open Monday to Friday, \(String(hours.dropFirst(9)))", table: "Helplines"))
         case let hours?: lines.append(app.text("Open every day, \(hours)", table: "Helplines"))
         }
         if let languages {
@@ -123,7 +136,7 @@ struct RegionalResources: Decodable {
     let instructions: [String: [String]]?
     /// Sites in the country for the manual network check.
     let probes: [String]?
-    let helplines: [Helpline]?
+    var helplines: [Helpline]?
 
     static let general = Self(contacts: [], emergencySource: nil, instructions: nil, probes: nil, helplines: nil)
 
@@ -139,8 +152,11 @@ struct RegionalResources: Decodable {
         guard Set(hosts).count == hosts.count, hosts.count <= 4,
               hosts.allSatisfy({ $0.wholeMatch(of: /[a-z0-9-]+(\.[a-z0-9-]+)+/) != nil }) else { return false }
         if contacts.isEmpty { return emergencySource == nil && instructions == nil && helplines == nil }
-        let lines = helplines ?? [], targets = contacts.map(\.number) + lines.map(\.digits)
-        guard lines.allSatisfy(\.valid), Set(targets).count == targets.count else { return false }
+        let lines = helplines ?? []
+        // A number can occur again in another country, but not twice in one country.
+        let targets = lines.flatMap { line in (line.countries ?? [""]).map { line.digits + $0 } }
+        guard lines.allSatisfy(\.valid), Set(targets).count == targets.count,
+              Set(lines.map(\.digits)).isDisjoint(with: contacts.map(\.number)) else { return false }
         guard emergencySource?.scheme == "https", emergencySource?.host != nil,
               Set(contacts.map(\.number)).count == contacts.count,
               contacts.allSatisfy({ $0.number.wholeMatch(of: /[0-9]{2,6}/) != nil })

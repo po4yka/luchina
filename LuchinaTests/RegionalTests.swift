@@ -106,6 +106,27 @@ private let line = #"{"number": "116 000", "audience": ["missingChild"], "guides
     #expect(without.resources(for: "001").helplines(for: "synthetic").isEmpty)
 }
 
+@Test func `a country of a shared profile never shows the number of another country`() throws {
+    let bundled = try #require(RegionalCatalog.bundled)
+    func numbers(_ country: String) -> [String] { bundled.resources(for: country).helplines(for: "danger-at-home").map(\.number) }
+    #expect(numbers("ES") == ["016"])
+    #expect(numbers("PL") == ["800 120 002"])
+    #expect(numbers("BE") == ["0800 30 030", "1712"])
+    #expect(numbers("BG") == ["0800 18 676"])
+    #expect(numbers("BY").isEmpty)
+    for country in eu {
+        let resources = bundled.resources(for: country)
+        #expect(resources.helplines(for: "missing-child").map(\.digits) == ["116000"])
+        #expect(resources.helplines?.allSatisfy { $0.countries?.contains(country) ?? true } == true)
+    }
+    let weekdays = try #require(bundled.resources(for: "BE").helplines?.first { $0.number == "1712" })
+    #expect(weekdays.details(AppLocale(language: .english, region: "BE")) == "People who face violence\nOpen Monday to Friday, 09:00–18:00\nLanguages: Dutch")
+    let armenia = try #require(bundled.resources(for: "AM").helplines(for: "danger-at-home").first)
+    #expect(armenia.details(AppLocale(language: .english, region: "AM")) == "People who face domestic violence and need shelter\nNon-governmental organization, not a state service: Women’s Support Center\nOpen 24 hours a day")
+    let other = line.replacingOccurrences(of: #""audience""#, with: #""countries": ["XB"], "audience""#)
+    #expect(throws: (any Error).self) { try catalog(helplines: "[\(other)]") }
+}
+
 @Test(arguments: [
     ("116 000", "112"), ("116 000", "116#000"), ("116 000", "+116 000"), ("116 000", "11"), ("missingChild", "unknown"),
     (#"["missingChild"]"#, "[]"), (#"["synthetic"]"#, "[]"), ("https:", "http:"), ("2026-12-27", "soon"),
@@ -118,7 +139,7 @@ func `invalid helplines reject the catalog`(old: String, new: String) {
 
 @Test func `bundled helplines never become emergency contacts`() throws {
     let bundled = try #require(RegionalCatalog.bundled)
-    #expect(Set(bundled.profiles.filter { $0.value.helplines != nil }.keys) == ["eu", "GE", "RU", "AZ", "KZ", "KG", "UZ", "UA", "MD"])
+    #expect(Set(bundled.profiles.filter { $0.value.helplines != nil }.keys) == ["eu", "GE", "RU", "AM", "AZ", "KZ", "KG", "UZ", "UA", "MD"])
     for (code, profile) in bundled.profiles {
         let app = AppLocale(language: .english, region: code == "eu" ? "DE" : code == "world" ? "001" : code)
         for line in profile.helplines ?? [] {

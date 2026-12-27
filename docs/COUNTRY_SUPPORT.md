@@ -47,7 +47,9 @@ A guide shows the helplines of the selected region that name this guide. The lin
 | Code | Number | Who it helps | Source and limits |
 | --- | --- | --- | --- |
 | eu | 116 000 | Missing children and their families | [European Commission](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/rights-child/combating-violence-against-children-and-ensuring-child-protection_en): operational in all 27 EU countries. The page gives no hours. [Missing Children Europe](https://missingchildreneurope.eu/hotline-116-000/) lists an operator in each of them. |
+| AM | 099 887808 | People who face domestic violence and need shelter | [Women’s Support Center](https://womensupportcenter.com/contact-us/): 24 hours for shelter protection. A non-governmental organization with a mobile number. The screen says so. The [ministry](https://welfare.gov.am/en/support-center-services-for-survivors-of-domestic-and-family-violence-1) lists the same number for Yerevan and other numbers for the provinces. |
 | AZ | 152 | People affected by human trafficking | [Ministry of Internal Affairs](https://mia.gov.az/en/menu/153/). The page gives no hours. |
+| AZ | 116 111 | Women and girls who face violence | [State Committee for Family, Women and Children Affairs](https://www.family.gov.az/en/post/3126/24-saat-fealiyyet-gosterecek-qadin-destek-xetti-xidmeti-yaradilib): 24 hours, shared with the line for children. [Azercell](https://azercell.com/en/about-us/press-releases/news/qadin-destk-xettine-zenglerin-sayi-iki-defe-artib.html) confirms it in 2026. Calls are free only for its subscribers. |
 | GE | 116 006 | Violence against women and domestic violence | [112 Georgia](https://112.gov.ge/?page_id=7650&lang=en): 24 hours, free, anonymous. Georgian, English, Russian, Azerbaijani, Turkish, Armenian, Arabic and Persian. The page does not name human trafficking. [UK travel advice](https://www.gov.uk/guidance/information-for-uk-nationals-affected-by-domestic-abuse-in-georgia) also names sexual violence. |
 | KG | 5200 | Domestic violence | [Ministry of Labour, Social Security and Migration](https://mlsp.gov.kg/ru/2026/12/01/v-bishkeke-obsudili-rol-smi-v-protivodejstvii-gendernomu-nasiliyu/): free and confidential. The page gives no hours. The [half-year report](https://mlsp.gov.kg/ru/2026/07/27/bolee-34-tysyachi-obrashhenij-po-voprosam-nasiliya-postupilo-na-telefon-doveriya-5200-s-nachala-goda/) also counts calls about stalking. |
 | KZ | 111 | Family matters, and the rights of women and children | [Government portal](https://www.gov.kz/situations/677/1457?lang=ru): 24 hours, in Kazakh and Russian. |
@@ -58,7 +60,42 @@ A guide shows the helplines of the selected region that name this guide. The lin
 | UA | 1547 | Domestic violence and human trafficking | [Government contact center](https://1547.ukc.gov.ua). The page gives no hours. A [ministry text from 2023](https://www.kmu.gov.ua/news/yakshcho-vy-postrazhdaly-vid-domashnoho-nasylstva-abo-staly-ioho-svidkom-telefonuite-na-hariachu-liniiu-15-47) gives 24 hours, but it is too old to show. |
 | UZ | 1146 | Domestic violence and human trafficking | [National Agency for Social Protection](https://ihma.uz/en/contact/boglanish). [Decree UP-146](https://lex.uz/en/docs/8371302) adds human trafficking from 2026-09-01. A [note to the law](https://lex.uz/acts/4494712) gives 24 hours. |
 
-Armenia, Belarus, Tajikistan and Turkmenistan have no line. Armenia publishes a different number for each regional center. The Belarus sources have no date and name no responsible national authority. Reports about 1313 in Tajikistan disagree. No number of an authority was found for Turkmenistan. The number 860 in Azerbaijan needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022. Do not add these numbers without a current source.
+The countries of the common EU profile have their own lines for violence. The field `countries` limits a line to its country. Many operators are associations with public funding, so the source is the page of the operator or of the authority.
+
+| Code | Number | Who it helps | Hours | Languages | Source |
+| --- | --- | --- | --- | --- | --- |
+| AT | 0800 222 555 | Women and girls who face violence | 24 hours | Not shown | [oesterreich.gv.at](https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/hilfe-bei-gewalt/2/Seite.290501/frauenhelpline) |
+| BE | 0800 30 030 | Domestic violence | 08:00–20:00 | fr | [ecouteviolencesconjugales.be](https://www.ecouteviolencesconjugales.be/qui-sommes-nous/presentation/) |
+| BE | 1712 | People who face violence | weekdays 09:00–18:00 | nl | [1712.be](https://www.1712.be/nl) |
+| BG | 0800 18 676 | People who face violence | 24 hours | Not shown | [gov.bg](https://www.gov.bg/special/bg/prestsentar/novini/podnoven-e-dogovorat-za-telefonnata-liniya-za-domashno-nasilie) |
+| HR | 0800 655 222 | Women and girls who face violence | 24 hours | Not shown | [zenskapomocsada.hr](https://zenskapomocsada.hr/) |
+| CY | 1440 | Domestic violence | 24 hours | Not shown | [domviolence.org.cy](https://domviolence.org.cy/en/1440-2/) |
+| CZ | 116 016 | Women and girls who face violence | 24 hours | Not shown | [rosacentrum.cz](https://www.rosacentrum.cz/hledam-pomoc/telefonicka-krizova-pomoc/) |
+| DK | 1888 | Domestic violence | 24 hours | Not shown | [levudenvold.dk](https://levudenvold.dk/) |
+| EE | 116 006 | People who face violence | 24 hours | et, ru, en | [sotsiaalkindlustusamet.ee](https://sotsiaalkindlustusamet.ee/abivajav-laps-ja-taiskasvanu/abi-vagivalla-ohvrile/ohvriabi-kriisitelefon-116006) |
+| FI | 116 016 | Domestic violence, Women and girls who face violence | 24 hours | fi, sv, en | [nollalinja.fi](https://nollalinja.fi/en/about-nollalinja/) |
+| FR | 3919 | Women and girls who face violence | 24 hours | Not shown | [service-public.gouv.fr](https://www.service-public.gouv.fr/particuliers/actualites/A16929?lang=en) |
+| DE | 116 016 | Women and girls who face violence | 24 hours | Not shown | [hilfetelefon.de](https://www.hilfetelefon.de/das-hilfetelefon/beratung/telefon-beratung/) |
+| GR | 15900 | Women and girls who face violence | 24 hours | Not shown | [isotita.gr](https://isotita.gr/thlefoniki-grammi-sos/) |
+| HU | 06 80 20 55 20 | Domestic violence | 24 hours | Not shown | [police.hu](https://www.police.hu/hu/ugyintezes/mit-tegyek) |
+| IE | 1800 341 900 | Domestic violence | 24 hours | Not shown | [womensaid.ie](https://www.womensaid.ie/get-help/talk-to-us/) |
+| IT | 1522 | Women and girls who face violence | 24 hours | it, en, fr, es, ar, de | [pariopportunita.gov.it](https://www.pariopportunita.gov.it/it/numeri-utili/1522-numero-antiviolenza-e-antistalking/) |
+| LV | 116 006 | People who face violence | 12:00–22:00 | Not shown | [lm.gov.lv](https://www.lm.gov.lv/lv/vardarbibai-patik-klusums-nekluse) |
+| LT | 0 800 66366 | Women and girls who face violence | 24 hours | Not shown | [pagalbosmoterimslinija.lt](https://pagalbosmoterimslinija.lt/psichologine-pagalba-telefonu/) |
+| LU | 2060 1060 | People who face violence | 24 hours | Not shown | [violence.lu](https://violence.lu/en/i-am-a-victim) |
+| MT | 179 | Domestic violence | 24 hours | Not shown | [fsws.gov.mt](https://fsws.gov.mt/appogg/support-line/) |
+| NL | 0800 2000 | Domestic violence | 24 hours | Not shown | [veiligthuis.nl](https://www.veiligthuis.nl/nl) |
+| PL | 800 120 002 | Domestic violence | 24 hours | Not shown | [niebieskalinia.info](https://niebieskalinia.info/) |
+| PT | 800 202 148 | Domestic violence | 24 hours | Not shown | [cig.gov.pt](https://www.cig.gov.pt/area-portal-da-violencia/portal-violencia-domestica/servico-de-informacao-as-vitimas-de-violencia-domestica/) |
+| RO | 0800 500 333 | Domestic violence, human trafficking | 24 hours | Not shown | [anes.gov.ro](https://anes.gov.ro/) |
+| SK | 0800 212 212 | Women and girls who face violence | 24 hours | Not shown | [employment.gov.sk](https://www.employment.gov.sk/sk/linka/) |
+| SI | 080 11 55 | Women and girls who face violence | 24 hours | Not shown | [drustvo-sos.si](https://drustvo-sos.si/) |
+| ES | 016 | Women and girls who face violence | 24 hours | es, ca, eu, gl, en, fr, de, pt, zh, ru, ar, ro, bg and 40 more | [violenciagenero.igualdad.gob.es](https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/) |
+| SE | 116 016 | Women and girls who face violence | 24 hours | Not shown | [kvinnofridslinjen.se](https://kvinnofridslinjen.se/en/) |
+
+The Bulgarian sources disagree. The Council of Ministers announced a contract for one year on 2024-06-18, and the [prosecutor’s office](https://prb.bg/sgp/bg/8415) lists the number as open 24 hours. The hotline page of the operator shows only 02 981 76 86. Check this line again before each release. The number 116 016 is not common to the EU: it is confirmed only in Czechia, Germany, Finland and Sweden.
+
+Belarus, Tajikistan and Turkmenistan have no line, and Russia has no line for violence. The Belarus sources have no date and name no responsible national authority. Reports about 1313 in Tajikistan disagree. No number of an authority was found for Turkmenistan. The number 860 in Azerbaijan needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022. Do not add these numbers without a current source.
 
 A line names a guide only if a source confirms help in that case. Guides about kidnapping for ransom, a street attack, strangulation, a spiked drink or a safer meeting have no line.
 
