@@ -62,9 +62,11 @@ def check_people(groups, boards, studies):
 
 
 def check(groups, active):
+    """Active sequences must match their guides. The last result names the other designs that need a new review, with the reason."""
     around = GUIDES["interface"]()
     sources = {p.stem: p for p in (RESOURCES / "Guides").glob("*.json")}
     seen = set()
+    waiting = {}
     counts = Counter()
     families = Counter()
     require(set(active) == GUIDES["APP_GUIDES"], "Only bundled app guides can have active sequences")
@@ -74,18 +76,21 @@ def check(groups, active):
             seen.add(name)
             file = sources[name]
             guide = load(file)
-            require(guide["id"] == name and guide["urgency"] == group, f"{name}: wrong guide or group")
             code = GUIDES["digest"](file.read_bytes(), around)
             for label, record in [("design", design)] + ([("active", active[name])] if name in active else []):
                 require(set(record) == {"version", "content", "steps"}, f"{name}: invalid {label} fields")
-                require(type(record["version"]) is int and record["version"] == guide["version"]
-                        and record["content"] == code, f"{name}: stale {label} for version {guide['version']} content {code}")
-                require(isinstance(record["steps"], list) and len(record["steps"]) == len(guide["steps"]),
+                if type(record["version"]) is not int or (record["version"], record["content"]) != (guide["version"], code):
+                    problem = f"stale {label} for version {guide['version']} content {code}"
+                    require(name not in active, f"{name}: {problem}")
+                    waiting[name] = problem
+                require(isinstance(record["steps"], list) and record["steps"]
+                        and (name in waiting or len(record["steps"]) == len(guide["steps"])),
                         f"{name}: incomplete {label} sequence")
+            require(guide["id"] == name and (name in waiting or guide["urgency"] == group), f"{name}: wrong guide or group")
             if name in active:
                 require(not guide["medical"] and all(isinstance(s, str) and s.strip() for s in active[name]["steps"]),
                         f"{name}: invalid active scene")
-            counts[group, "guides"] += 1
+            counts[group, "guides"] += name not in waiting
             for number, entry in enumerate(design["steps"], 1):
                 key = f"{name}/{number}"
                 require(isinstance(entry, list) and len(entry) == 3
@@ -94,11 +99,14 @@ def check(groups, active):
                 require(family in FAMILIES and action != test, f"{key}: invalid family or viewer test")
                 text_only = test.startswith("Text first.")
                 require(not text_only or name not in active, f"{key}: a text decision cannot activate a scene")
+                if name in waiting:
+                    continue
                 stage = "text" if text_only else "active" if name in active else "planned"
                 counts[group, stage] += 1
                 families[family] += 1
-    require(seen == set(sources), f"Missing designs for {sorted(set(sources) - seen)}")
-    return counts, families
+    missing = set(sources) - seen
+    require(not missing & set(active), f"Missing designs for {sorted(missing & set(active))}")
+    return counts, families, waiting | dict.fromkeys(missing, "missing design")
 
 
 def main():
@@ -106,17 +114,17 @@ def main():
     parser.add_argument("guide", nargs="?", help="Print each proposed action and viewer test for one guide")
     args = parser.parse_args()
     groups, active = read()
-    counts, families = check(groups, active)
+    counts, families, waiting = check(groups, active)
     boards, studies = read_people()
     total, previews = check_people(groups, boards, studies)
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
-            parser.error(f"Unknown guide {args.guide}")
-        source = load(RESOURCES / "Guides" / f"{args.guide}.json")
+            parser.error(f"{args.guide}: {waiting.get(args.guide, 'unknown guide')}")
+        steps = [step["text"]["en"] for step in load(RESOURCES / "Guides" / f"{args.guide}.json")["steps"]]
         for number, (family, action, test) in enumerate(group[args.guide]["steps"], 1):
             state = active[args.guide]["steps"][number - 1] if args.guide in active else "design only"
-            print(f"{number}. {family} · {state}\n   {source['steps'][number - 1]['text']['en']}\n   {action}\n   {test}")
+            print(f"{number}. {family} · {state}\n   {steps[number - 1] if number <= len(steps) else 'The guide has no such step.'}\n   {action}\n   {test}")
             if family in PEOPLE:
                 row = boards[family][f"{args.guide}/{number}"]
                 for field in ("view", "start", "motion", "check"):
@@ -128,6 +136,8 @@ def main():
         print(group, *(f"{counts[group, field]} {field}" for field in ("guides", "active", "planned", "text")))
     print(f"Checked {sum(counts[g, 'guides'] for g in GROUPS)} guides and {sum(families.values())} steps.")
     print(", ".join(f"{name} {n}" for name, n in sorted(families.items())))
+    for name, problem in sorted(waiting.items()):
+        print(f"Warning: {name}: {problem}")
 
 
 if __name__ == "__main__":

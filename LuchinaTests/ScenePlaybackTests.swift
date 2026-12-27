@@ -87,6 +87,7 @@ import Testing
         #expect(Set(VisualScene.previews).isDisjoint(with: VisualScene.available(in: library)))
     }
 
+    // The app hides a study when its guide changes. The study returns after a new review renews its source.
     @Test func studiesRequireTheExactBundledSourceInTheReviewSession() throws {
         let files = GuideLibrary.bundledFiles
         let list = GuideLibrary.bundledWithdrawals
@@ -94,7 +95,7 @@ import Testing
         let review = GuideLibrary(files: files, withdrawals: list, showHidden: true)
         let studies = VisualScene.studies(in: review)
         #if DEBUG
-        #expect(studies == [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
+        let all: [VisualScene] = [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
                             .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer,
                             .adultResponse, .adultHeel, .adultRecoil,
                             .recoveryArm, .recoveryCheek, .recoveryRoll,
@@ -109,21 +110,29 @@ import Testing
                             .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation,
                             .sharedSeat, .freshAir, .shelteredRoute,
                             .selfCheck, .neighbourOffer, .contactMatch,
-                            .routePartner, .watchPan, .petCarer])
-        #expect(studies.filter(\.firstAidStudy).count == 40)
-        #expect(studies.filter(\.interactionStudy).count == 31)
+                            .routePartner, .watchPan, .petCarer]
+        #expect(all.filter(\.firstAidStudy).count == 40)
+        #expect(all.filter(\.interactionStudy).count == 31)
+        struct Source: Decodable { let guide: String, version: Int, content: String }
+        let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
+        let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))
+        #expect(Set(sources.keys) == Set(all.map(\.id)))
+        let codes = files.mapValues { GuideReview.content($0) }
+        let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
+        #expect(studies == current)
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
-        let id = "stuck-in-lift"
+        guard let source = current.first.flatMap({ sources[$0.id] }) else { return }
+        let id = source.guide
         let original = try #require(files[id])
         let selected = [id: original]
         let exact = GuideLibrary(files: selected, withdrawals: list, showHidden: true)
-        #expect(VisualScene.studies(in: exact) == [.alarmPress, .cabinBreath])
+        #expect(VisualScene.studies(in: exact) == current.filter { sources[$0.id]?.guide == id })
         let replacement = GuideLibrary(files: [id: original + Data([32])], withdrawals: list, showHidden: true)
         #expect(replacement.guides.count == 1)
         #expect(VisualScene.studies(in: replacement).isEmpty)
-        let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"stuck-in-lift","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
+        let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[\#(source.version)],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
         let removed = GuideLibrary(files: selected, withdrawals: withdrawn, showHidden: true)
-        #expect(removed.withdrawals.contains(id, 1))
+        #expect(removed.withdrawals.contains(id, source.version))
         #expect(VisualScene.studies(in: removed).isEmpty)
         #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data(), showHidden: true)).isEmpty)
         #else

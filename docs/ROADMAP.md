@@ -313,7 +313,7 @@ The seven entries marked **Text first** need information that a model cannot est
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
-Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, stale content codes and activation of a hidden guide. They cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
+Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, activation of a hidden guide and an old or missing design of an active guide. For other guides, a stale content code or a missing design gives a warning. A Debug study of a changed guide stays hidden until a new review renews its content code. The tests cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
 
 ## Language rollout
 

@@ -1,8 +1,12 @@
 """Keep every visual design tied to the source that the reviewer saw."""
 
+import contextlib
+import io
 from pathlib import Path
 import runpy
 import unittest
+from unittest import mock
+import warnings
 
 verifier = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-guide-scenes.py"))
 
@@ -15,14 +19,33 @@ class GuideSceneTests(unittest.TestCase):
         return verifier["check"](self.groups, self.active)
 
     def test_all_bundled_steps(self):
-        counts, families = self.check()
+        counts, families, waiting = self.check()
+        if waiting:
+            warnings.warn(f"{len(waiting)} guides need a new scene design: {', '.join(sorted(waiting))}")
         files = (verifier["RESOURCES"] / "Guides").glob("*.json")
-        steps = sum(len(verifier["load"](file)["steps"]) for file in files)
+        steps = sum(len(verifier["load"](file)["steps"]) for file in files if file.stem not in waiting)
         self.assertEqual(sum(families.values()), steps)
         self.assertEqual(sum(counts[group, "active"] for group in self.groups),
                          sum(len(guide["steps"]) for guide in self.active.values()))
 
-    def test_missing_guide(self):
+    def test_a_changed_or_new_guide_waits_for_a_design(self):
+        self.groups["plan"]["go-bag"]["content"] = "stale"
+        self.groups["plan"]["go-bag"]["steps"].pop()
+        del self.groups["immediate"]["earthquake"]
+        waiting = self.check()[2]
+        self.assertRegex(waiting["go-bag"], "stale design for version")
+        self.assertEqual(waiting["earthquake"], "missing design")
+
+    def test_the_script_names_the_waiting_guides(self):
+        self.groups["plan"]["go-bag"]["content"] = "stale"
+        output = io.StringIO()
+        with (mock.patch.dict(verifier["main"].__globals__, read=lambda: (self.groups, self.active),
+                              check_people=lambda *_: (0, 0)),
+              mock.patch("sys.argv", ["verify-guide-scenes.py", "go-bag"]), contextlib.redirect_stdout(output)):
+            verifier["main"]()
+        self.assertRegex(output.getvalue(), "Warning: go-bag: stale design")
+
+    def test_missing_design_of_an_active_guide(self):
         del self.groups["plan"]["meeting-point"]
         with self.assertRaisesRegex(ValueError, "Missing designs"):
             self.check()

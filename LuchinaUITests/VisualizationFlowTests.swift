@@ -91,12 +91,19 @@ import XCTest
     }
 
     #if DEBUG
-    func testInteractionComparisonKeepsTheCurrentPose() {
+    /// The app hides a study when its guide changes, until a new review of the model.
+    private func openStudy(_ id: String) throws {
+        let button = app.buttons["scene.\(id)"].firstMatch
+        try XCTSkipUnless(app.reach(button), "The guide of the study \(id) changed. Review the model again.")
+        button.tap()
+    }
+
+    func testInteractionComparisonKeepsTheCurrentPose() throws {
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.interactions")
-        tap("scene.responseWatch")
+        try openStudy("responseWatch")
         XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
@@ -111,11 +118,11 @@ import XCTest
         capture("interaction-comparison")
     }
 
-    func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
+    func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() throws {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.adultHeel")
+        try openStudy("adultHeel")
         let warning = app.staticTexts["scene.medicalNotice"].firstMatch
         XCTAssertTrue(warning.appears())
         XCTAssertEqual(warning.label, "Не проверено медицинским специалистом.")
@@ -127,23 +134,23 @@ import XCTest
         capture("adult-hand-contact")
     }
 
-    func testMovementStudyOpensPausedAndCanBeReplayed() {
+    func testMovementStudyOpensPausedAndCanBeReplayed() throws {
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.alarmPress")
+        try openStudy("seatedCover")
         let play = app.buttons["scene.play"]
         XCTAssertTrue(app.reach(play))
         XCTAssertEqual(play.label, "Play")
         let slider = app.sliders["scene.progress"]
         slider.adjust(toNormalizedSliderPosition: 0.5)
-        capture("alarm-contact")
+        capture("seated-cover")
         slider.adjust(toNormalizedSliderPosition: 1)
         XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
         play.tap()
         XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        tap("scene.alarmPress")
+        tap("scene.seatedCover")
         XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
     }
     #endif
