@@ -6,7 +6,16 @@ Use synthetic data, a dedicated simulator and temporary test keys. Do not place 
 
 Follow [Build on a Mac](../README.md) for the toolchain and first build. Run commands from the repository root. If `build-gate` is installed, prefix each top-level heavy run with `build-gate --` once. Run one heavy job at a time.
 
-Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs all app tests. Three jobs run the tests at the same time: `TEST_PART=access` runs `AccessTests`, `MapFlowTests` and `ConnectivityFlowTests`, `TEST_PART=plan` runs the interface tests of supplies, family, exchange and recovery, and `TEST_PART=flows` runs all other tests. Without `TEST_PART` the script runs everything.
+Run `python3 scripts/verify-regions.py` for regional resources, translations, call targets and regional instructions. Run `python3 scripts/verify-guides.py` for guide files and review records. The [CI workflow](../.github/workflows/check.yml) runs static checks and Rust tests on Linux. On an Xcode 27 runner it runs [scripts/check-app.sh](../scripts/check-app.sh), which builds the core and runs the app tests. `TEST_PART` selects them:
+
+| Part | Tests | When CI runs it |
+| --- | --- | --- |
+| `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each pull request that is not a draft |
+| `access` | `AccessTests`, `MapFlowTests` and `ConnectivityFlowTests` | A push to `main`, or a pull request with the label `full-ui` |
+| `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `flows` | All other tests | The same |
+
+Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
 
 [Recovery, documents and the medical card](RECOVERY.md#open-checks) lists the checks that need physical iPhones.
 
