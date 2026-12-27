@@ -34,7 +34,9 @@ final class PrivacyFlowTests: XCTestCase {
             launch()
             open()
             XCTAssertTrue(try visibleText().contains(secret), "The text must be visible before the check", file: file, line: line)
-            system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.999))
+            // The app also gets this touch. The system takes it back at once only if it starts in the last row of pixels.
+            // Otherwise iOS sees a touch outside the question and closes the question.
+            system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 1))
                 .press(forDuration: 0.05, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)), withVelocity: .slow, thenHoldForDuration: 1)
             for _ in 0 ..< 5 {
                 text = try visibleText()
@@ -50,7 +52,6 @@ final class PrivacyFlowTests: XCTestCase {
         add(shot)
         XCTAssertTrue(text.contains("Luchina"), "The app switcher is not open: \(text)", file: file, line: line)
         XCTAssertFalse(text.contains(secret), text, file: file, line: line)
-        // On the CI runner the question was closed after the return. This check shows if the gesture closes it.
         if let question { XCTAssertTrue(question.exists, "The question closed before the return", file: file, line: line) }
         // A tap on the picture of the app could reach the app and close its dialog.
         app.activate()
