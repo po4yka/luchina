@@ -905,6 +905,13 @@ extension XCUIApplication {
         return false
     }
 
+    /// The tabs are in the bar, so `reach` reports them as covered.
+    func openTab(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
+        let tab = tabBars.buttons.element(boundBy: index)
+        XCTAssertTrue(tab.appears() && tab.becomesHittable(timeout: 4), "\(tab)", file: file, line: line)
+        tab.tap()
+    }
+
     /// On a small iPhone, a swipe starts on the keyboard and the list does not move. Then drag above the keyboard.
     private func scrollDown() {
         let keyboard = keyboards.firstMatch

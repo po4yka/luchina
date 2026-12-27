@@ -15,11 +15,8 @@ final class PhrasebookFlowTests: XCTestCase {
 
     private func text(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
-    private func tap(_ element: XCUIElement) {
-        if !(element.waitForExistence(timeout: 4) && element.isHittable) {
-            for _ in 0 ..< 14 where !(element.exists && element.isHittable) { app.swipeUp() }
-        }
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)")
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 

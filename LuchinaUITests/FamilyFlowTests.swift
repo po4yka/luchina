@@ -9,22 +9,13 @@ final class FamilyFlowTests: XCTestCase {
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
-        tap(app.tabBars.buttons.element(boundBy: 1))
+        app.openTab(1)
         XCTAssertFalse(app.buttons["family.members"].exists)
         tap(app.buttons["private.unlock"])
     }
 
-    private func find(_ element: XCUIElement) {
-        if element.appears(timeout: 4), element.isHittable { return }
-        for _ in 0 ..< 12 {
-            app.swipeUp()
-            if element.exists, element.isHittable { return }
-        }
-    }
-
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        find(element)
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 
@@ -115,7 +106,7 @@ final class FamilyFlowTests: XCTestCase {
         back()
         back()
         tap(app.buttons["Lock"].firstMatch)
-        tap(app.tabBars.buttons["Family"])
+        app.openTab(1)
         XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         XCTAssertFalse(app.buttons["family.paper"].exists)
     }
@@ -142,7 +133,7 @@ final class FamilyFlowTests: XCTestCase {
             capture("rhythm-over-\(start)")
             app.navigationBars.buttons.firstMatch.tap()
             XCTAssertTrue(screen.disappears(timeout: 8))
-            tap(app.tabBars.buttons["Family"])
+            app.openTab(1)
             XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
             capture("after-rhythm-\(start)")
         }
@@ -171,7 +162,7 @@ final class FamilyFlowTests: XCTestCase {
             XCTAssertTrue(app.tabBars.buttons["Family"].appears(timeout: 8))
             capture("after-lock-\(id)-\(action ?? "alone")")
             XCTAssertFalse(panel.exists || share.exists)
-            tap(app.tabBars.buttons["Family"])
+            app.openTab(1)
             XCTAssertTrue(app.buttons["private.unlock"].appears(timeout: 8))
         }
     }

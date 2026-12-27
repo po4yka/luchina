@@ -25,11 +25,7 @@ final class BookFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        // A list creates a row only when it is near the screen. Scroll soon.
-        if !element.waitForExistence(timeout: 2) || !element.isHittable {
-            for _ in 0 ..< 14 where !(element.exists && element.isHittable) { app.swipeUp() }
-        }
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 
@@ -103,7 +99,8 @@ final class BookFlowTests: XCTestCase {
         XCTAssertFalse(manual.exists)
         let travel = app.switches["offer.book.wikivoyage.en"]
         tap(travel.switches.firstMatch)
-        XCTAssertEqual(travel.value as? String, "0")
+        // The new value can come after the tap.
+        XCTAssertTrue(app.switches.matching(NSPredicate(format: "identifier == 'offer.book.wikivoyage.en' AND value == '0'")).firstMatch.appears())
         if !app.switches["books.manuals"].isHittable { app.swipeDown() }
         // A tap in the middle of a row does not change its switch.
         tap(app.switches["books.manuals"].switches.firstMatch)

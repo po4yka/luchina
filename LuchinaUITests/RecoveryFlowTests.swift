@@ -13,18 +13,12 @@ final class RecoveryFlowTests: XCTestCase {
     }
 
     private func openFamily() {
-        openTab(1)
+        app.openTab(1)
         XCTAssertFalse(any("family.documents").exists || any("family.recovery").exists)
         tap(app.buttons["private.unlock"])
     }
 
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
-
-    private func openTab(_ index: Int) {
-        let tab = app.tabBars.buttons.element(boundBy: index)
-        XCTAssertTrue(tab.appears())
-        tab.tap()
-    }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
@@ -211,7 +205,7 @@ final class RecoveryFlowTests: XCTestCase {
         addDocument("Synthetic")
         capture("documents-\(locale)")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        openTab(0)
+        app.openTab(0)
         openCardEditor()
         capture("card-\(locale)")
     }
