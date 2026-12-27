@@ -1,5 +1,5 @@
 {
-  "content": "69a50a438dd25ba1",
+  "content": "f589afcf16c4c7b7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -127,7 +127,7 @@
         },
         {
           "text": "Step 4, both, medium: search words and saved passwords can stay behind.",
-          "resolution": null
+          "resolution": "Added to the text from the cited passage at the request of the owner."
         },
         {
           "text": "Omission, both, medium: protection by a court.",
@@ -135,7 +135,7 @@
         },
         {
           "text": "Omission, both, medium: a person at risk is not warned against family mediation.",
-          "resolution": null
+          "resolution": "Added to the text from the cited passage at the request of the owner."
         },
         {
           "text": "Step 12, both, medium: the reader can think that only the police of the other country can help.",
@@ -148,6 +148,56 @@
         {
           "text": "Steps 2, 5, 6, 7, 10 and 11, both, low: other details of the sources are missing.",
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "bcf55402b512802a",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: mediation is not named, and the danger is weaker than in the source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, medium: the warning about a monitoring program comes too late.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 0, 3, 8, 11, 12 and 13, both, medium: protection by a court, refuge at home, contact details, limits of the embassy, visa sponsorship and a call by the helper before departure are missing.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing or the wording can be better.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f589afcf16c4c7b7",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: protection by a court is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 13, both, medium: the helper is not told to call the police or a helpline before the person is abroad.",
+          "resolution": null
+        },
+        {
+          "text": "Step 12, both, medium: sponsorship of a visa is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 2 to 5, 7 to 9, 11 and 12, one or both languages, low: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
         }
       ]
     }

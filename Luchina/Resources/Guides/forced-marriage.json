@@ -35,21 +35,21 @@
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
-    "nihistory": {
-      "title": "How to hide your online history",
-      "publisher": "nidirect, Northern Ireland government",
-      "url": "https://www.nidirect.gov.uk/articles/how-hide-your-online-history",
-      "region": "GB",
-      "published": "2021-07-02",
-      "checked": "2026-12-27",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
     "ukmultiagency": {
       "title": "Multi-agency statutory guidance for dealing with forced marriage",
       "publisher": "UK Home Office and Foreign, Commonwealth and Development Office",
       "url": "https://www.gov.uk/government/publications/the-right-to-choose-government-guidance-on-forced-marriage/multi-agency-statutory-guidance-for-dealing-with-forced-marriage-and-multi-agency-practice-guidelines-handling-cases-of-forced-marriage-accessible",
       "region": "GB",
       "published": "2023-04-13",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "nihistory": {
+      "title": "How to hide your online history",
+      "publisher": "nidirect, Northern Ireland government",
+      "url": "https://www.nidirect.gov.uk/articles/how-hide-your-online-history",
+      "region": "GB",
+      "published": "2021-07-02",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
@@ -126,8 +126,20 @@
     },
     {
       "text": {
-        "en": "Use a phone or computer that your family cannot check. If you have only a device that they can check, open pages about help only in a private browsing window and close it afterwards. If such pages are already in the browsing history, delete only them: if the whole history is gone, your family can notice it and become suspicious. If there may be a monitoring program on the device, private browsing does not hide you: find another, safe device. For contact with a person you trust, agree on a code word or use a separate email or social media account with a password that your family cannot guess.",
-        "ru": "Пользуйтесь телефоном или компьютером, который семья не может проверить. Если есть только устройство, которое семья может проверить, открывайте страницы о помощи только в приватном режиме браузера и потом закрывайте окно. Если такие страницы уже есть в истории браузера, удалите только их: если исчезнет вся история, семья может заметить это и что-то заподозрить. Если на устройстве может быть программа слежки, приватный режим не поможет: найдите другое, безопасное устройство. Для связи с тем, кому доверяете, договоритесь о кодовом слове или заведите отдельную почту или аккаунт в соцсети с паролем, который семья не угадает."
+        "en": "Mediation with the family, an attempt to reconcile you or family counselling can be dangerous: people have been killed by their families during mediation. If you can, do not agree to it, even if relatives, community leaders or a public service offer it. If it is dangerous to refuse, first ask a helpline or the police for advice.",
+        "ru": "Переговоры с семьёй через посредника, попытка вас помирить или семейная консультация могут быть опасны: бывало, что во время таких переговоров людей убивали их семьи. Если можете, не соглашайтесь на это, даже если это предлагают родственники, уважаемые в общине люди или государственная служба. Если отказаться опасно, сначала посоветуйтесь с линией помощи или полицией."
+      },
+      "support": [
+        {
+          "source": "ukmultiagency",
+          "passage": "The danger of family counselling, mediation, arbitration and reconciliation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a phone or computer that your family cannot check. If there may be a monitoring program on the device, private browsing and deletion do not hide you: find another, safe device. If there is no such program but the family can check your only device, open pages about help only in a private browsing window and close it afterwards. If such pages are already in the browsing history, delete only them: if the whole history is gone, your family can notice it and become suspicious. Search words can be stored separately: delete those about help too.",
+        "ru": "Пользуйтесь телефоном или компьютером, который семья не может проверить. Если на устройстве может быть программа слежки, приватный режим и удаление не помогут: найдите другое, безопасное устройство. Если такой программы нет, но единственное ваше устройство семья может проверить, открывайте страницы о помощи только в приватном режиме браузера и потом закрывайте окно. Если такие страницы уже есть в истории браузера, удалите только их: если исчезнет вся история, семья может заметить это и что-то заподозрить. Поисковые запросы могут храниться отдельно: удалите и те, что связаны с помощью."
       },
       "support": [
         {
@@ -143,12 +155,28 @@
           "passage": "How an abuser can check your online history"
         },
         {
-          "source": "canmarriage",
-          "passage": "Exit this page quickly"
+          "source": "nihistory",
+          "passage": "Online search history"
         },
         {
           "source": "canmarriage",
+          "passage": "Exit this page quickly"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For contact with a person you trust, agree on a code word or use a separate email or social media account with a password that your family cannot guess. Do not let the browser save this password. If it is already saved, delete only it.",
+        "ru": "Для связи с тем, кому доверяете, договоритесь о кодовом слове или заведите отдельную почту или аккаунт в соцсети с паролем, который семья не угадает. Не разрешайте браузеру сохранять этот пароль. Если он уже сохранён, удалите только его."
+      },
+      "support": [
+        {
+          "source": "canmarriage",
           "passage": "Steps to take if you are unable to avoid travel"
+        },
+        {
+          "source": "nihistory",
+          "passage": "Saved passwords"
         }
       ]
     },

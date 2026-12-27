@@ -1,5 +1,5 @@
 {
-  "content": "3a1a42dedc5ee017",
+  "content": "691ddc87a006af98",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -163,7 +163,7 @@
         },
         {
           "text": "Step 14, both, medium: the person can notice that the spyware stopped, and the old phone can stay in use.",
-          "resolution": null
+          "resolution": "Added to the text from the cited passage at the request of the owner."
         },
         {
           "text": "Steps 3, 10 and 12, one or both languages, low: the wording is not clear.",
@@ -172,6 +172,93 @@
         {
           "text": "Steps 5, 6, 7, 8, 9, 10 and 12, both, low: other details of the sources are missing.",
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "da963fb2c6386f76",
+      "findings": [
+        {
+          "text": "Step 9, both, medium: the condition about a monitored phone comes too late.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 12 and 13, both, medium: the password of the Apple Account from a safe device is not clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 16, both, medium: no action for the visible location of the old phone, and one Russian pronoun is not clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, medium: the owner still sees the location.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 16, both, low: the choice to keep the old phone comes after the erase.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing or the wording can be better.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "89a415689789df74",
+      "findings": [
+        {
+          "text": "Step 9, both, medium: the first photo comes before the condition about a monitored phone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 15, both, medium: the new account comes after the change of the phone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 16, ru, medium: the spyware is not named.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 7, 8 and 12, both, medium: the changed identifier, precise search, visible changes of settings and the passcode of a monitored phone.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing or the wording can be better.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "691ddc87a006af98",
+      "findings": [
+        {
+          "text": "Step 8, both, medium: the setting Significant Locations is missing.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 11 and 12, both, medium: they do not repeat that the person can see the use of Safety Check on a monitored phone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, ru, medium: it can be clearer that only the monitored phone must stay away from the tracker.",
+          "resolution": null
+        },
+        {
+          "text": "Steps 3 to 9, 11, 13 and 14, one or both languages, low: details are missing or the wording can be better.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
         }
       ]
     }
