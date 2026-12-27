@@ -1,5 +1,5 @@
 {
-  "content": "dddf83de7842dfa5",
+  "content": "b2eecd52be0c2883",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -192,6 +192,111 @@
         {
           "text": "Step 8, both, low: “Many days” omits the FDA's full onset range of 20 minutes to six weeks and the usual onset of one to three days. Readers may overlook illness that starts very quickly or several weeks after eating.",
           "resolution": "Corrected. Step 7 says days or even weeks. Source: FDA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dddf83de7842dfa5",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The warning about bulging or damaged containers omits bottles. A reader could keep food from a damaged bottle.",
+          "resolution": "No change, left out on purpose. A damaged bottle is a rare case and step 1 rejects doubtful food."
+        },
+        {
+          "text": "Step 1, ru, low: «С вышедшим сроком „употребить до“» is unnatural and makes the date check harder to understand. «Если дата „употребить до“ уже прошла» is clearer.",
+          "resolution": "No change, left out on purpose. The Russian date wording is understandable."
+        },
+        {
+          "text": "Step 2, both, medium: The four-hour refrigeration estimate assumes the door stayed closed. Readers who opened the fridge repeatedly could assume food was safe for four hours regardless of its temperature.",
+          "resolution": "No change, left out on purpose. The temperature check in step 3 covers an opened fridge."
+        },
+        {
+          "text": "Step 2, both, high: The presence of gel packs appears to exempt food from the four-hour rule even if the packs were never frozen or did not keep the food cold. The sources specify frozen packs or another effective cold source.",
+          "resolution": "Corrected. Any gel pack seems to stop the time rule, even a thawed one; an earlier note says this was fixed, but it was not."
+        },
+        {
+          "text": "Step 2, both, medium: The list reads as exhaustive and does not clearly cover all refrigerated perishables, including buttermilk, eggnog, custards, puddings, cheesecake and pastries or pies with egg or milk fillings. The sources give a general discard rule for refrigerated perishables.",
+          "resolution": "No change, left out on purpose. The list cannot name every food and step 1 rejects doubtful food."
+        },
+        {
+          "text": "Step 2, en, low: Sour cream is explicitly included in Russian but is not clearly covered by the English word 'cream'. The chart lists the two separately.",
+          "resolution": "Corrected. Russian names sour cream and English does not."
+        },
+        {
+          "text": "Step 2, ru, medium: «Готовую и нарезанную еду» replaces the explicit references to cooked food, leftovers and cut fruit and vegetables. It can mean food that is both prepared and sliced, leaving readers unsure about unsliced leftovers or cut raw produce.",
+          "resolution": "Corrected. Russian drops leftovers and merges cooked with cut food."
+        },
+        {
+          "text": "Step 2, both, 6 low: The list of step 2 is stricter than the chart for some foods.",
+          "resolution": "No change, left out on purpose. Each error is on the safe side."
+        },
+        {
+          "text": "Step 3, both, 2 high: CDC and the FoodSafety.gov charts differ for cooled and thawed food. Same decision as before; open owner point.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, medium: The discard threshold includes exactly 4 °C (40 °F), while step 4 permits refreezing at that temperature. Ready.gov supports the inclusive discard threshold, but CDC and FDA describe 40 °F or below as safe for refreezing, leaving conflicting instructions for food held at the boundary.",
+          "resolution": "No change, the card already covers this. Step 4 gives way to the discard rules above."
+        },
+        {
+          "text": "Step 3, 4, both, 1 medium, 1 low: The 2 hour rule of step 3 clashes with the 6 hour rule and the fruit permission of step 4.",
+          "resolution": "Corrected. A reader cannot tell which limit applies to frozen fruit and vegetables."
+        },
+        {
+          "text": "Step 3, both, low: The sources disagree on the exact two-hour boundary. The card follows Ready.gov's 'two hours or more', while both FoodSafety.gov charts specify 'more than 2 hours'. Ready.gov and FoodSafety.gov differ at the exact boundary; the stricter one is kept.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, low: The one-hour rule does not explicitly identify 32 °C (90 °F) as the surrounding or outdoor temperature. Because the preceding instruction concerns food temperatures, a reader could apply the higher threshold to the food itself.",
+          "resolution": "No change, left out on purpose. The words about great heat mean the air around."
+        },
+        {
+          "text": "Step 3, ru, medium: «Варка не спасёт» warns only about boiling. The English warning and FDA passage cover thorough cooking by any method, so a reader might think frying or baking can make unsafe food safe.",
+          "resolution": "Corrected. The Russian word means only boiling and English says cooking; an earlier note says this was fixed, but it was not."
+        },
+        {
+          "text": "Step 3, both, medium: The thermometer instruction does not say to check each freezer package individually if there was no thermometer in the freezer during the outage. A reader might rely on a single reading for food in different packages.",
+          "resolution": "No change, left out on purpose. A check of each package is left out for length, as before."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to cook and consume retained refrigerated perishables as soon as possible when their measured temperature is at or below 45 °F. A reader could return warmed food that passed the card's time limits to ordinary storage.",
+          "resolution": "No change, left out on purpose. The card is already stricter for warmed food."
+        },
+        {
+          "text": "Step 4, both, medium: The six-hour discard rule omits frozen vegetable juice. The chart applies the same limit to vegetable juice and frozen vegetables.",
+          "resolution": "No change, left out on purpose. Frozen juice is a rare case."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to cook retained meat, poultry, fish and eggs completely omits the requirement to reach a safe minimum internal temperature. 'Completely' gives an untrained reader no measurable cooking endpoint.",
+          "resolution": "No change, left out on purpose. The passages that the card uses give no number here."
+        },
+        {
+          "text": "Step 5, both, medium: Normal appearance and smell are presented as sufficient grounds to keep these foods. The step does not preserve the earlier exclusions for unusual texture, damaged containers, expired use-by dates or uncertainty, and can be read as overriding them.",
+          "resolution": "No change, the card already covers this. The discard rules of steps 1 and 3 come before the keep list."
+        },
+        {
+          "text": "Step 5, both, low: The chart explicitly permits keeping jelly but does not explicitly mention jam. The permission to keep jam is an extrapolation from the supplied passages.",
+          "resolution": "No change, the source does not support this. Jam and jelly are one product group for the reader."
+        },
+        {
+          "text": "Step 6, both, medium: The child warning omits a cry that sounds different from normal but is not weak, and reduced activity without unusual quietness or sleepiness. NHS lists both as possible signs of botulism requiring immediate action when suspected.",
+          "resolution": "No change, left out on purpose. The signs match the botulism card that step 6 names."
+        },
+        {
+          "text": "Step 6, both, medium: The general description of a floppy child may miss a child with only a limp head, neck, arms or legs. NHS explicitly names these partial signs.",
+          "resolution": "No change, the card already covers this. Step 6 names a floppy child."
+        },
+        {
+          "text": "Step 6, both, 2 low: The emergency triggers are broader than NHS.",
+          "resolution": "No change, the source does not support this. A broader call is the safe side and matches the botulism card."
+        },
+        {
+          "text": "Step 6, both, low: Constipation and dry mouth are omitted from the possible signs of botulism. A reader unfamiliar with botulism may not recognise these symptoms as relevant to the instruction to call if botulism is suspected.",
+          "resolution": "No change, left out on purpose. The botulism card holds the further signs."
         }
       ]
     }

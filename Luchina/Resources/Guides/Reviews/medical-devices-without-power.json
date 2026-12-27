@@ -1,5 +1,5 @@
 {
-  "content": "f101a46f8c050863",
+  "content": "02d067fbc4d1db99",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -172,6 +172,83 @@
         {
           "text": "Step 11, both, high: The card mentions possible damage to glucose meters and strips but omits that readings may be inaccurate and that users should perform quality-control checks. This matters because step 9 relies on close blood sugar monitoring.",
           "resolution": "Corrected. Step 11 now says that readings can be wrong. Source: FDA devices, Dealing with Heat and Humidity."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f101a46f8c050863",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Backup device and apparent damage.",
+          "resolution": "No change, left out on purpose. Step 3 sends to the supplier; a spare is preparation."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Wet generator and closing windows.",
+          "resolution": "No change, the card already covers this. Step 4 names the generator card."
+        },
+        {
+          "text": "Step 4, ru, low: «Выхлопом от окон и дверей» is an awkward and potentially unclear way to specify the exhaust direction. The source explicitly says to direct the exhaust away from windows and doors.",
+          "resolution": "Corrected. The Russian exhaust direction lacks a word and can be misread."
+        },
+        {
+          "text": "Step 5, ru, medium: «Мокрое не включайте» can mean do not switch wet equipment on. The English text and the source specifically prohibit plugging it into a power outlet, even before switching it on.",
+          "resolution": "Corrected. Russian says do not switch on and English says do not plug in."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Water damage after drying and the breaker condition.",
+          "resolution": "No change, left out on purpose. The wording is on the safe side."
+        },
+        {
+          "text": "Step 5, both, low: The instruction not to step into water is not stated in the supplied passages. They warn about wet electrical equipment and electric shock but do not give this specific instruction.",
+          "resolution": "No change, the source does not support this. The CDC electrical page of the generator card says it, though this card does not cite that page."
+        },
+        {
+          "text": "Step 5, 6, both, 3 medium: Sterile packs, safe water and light.",
+          "resolution": "No change, left out on purpose. Rare cases or care of the device."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Ice for every cold medicine and unsafe ice.",
+          "resolution": "No change, left out on purpose. The owner note already records that the sources speak of insulin only."
+        },
+        {
+          "text": "Step 7, ru, low: «Сумке со льдом» can mean an ordinary bag containing ice. The English word “cooler” specifies an insulated container.",
+          "resolution": "Corrected. The Russian words mean an ordinary bag with ice and not a cool box."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Step 8 does not say whom to ask and how soon, and Russian shifts the day limit.",
+          "resolution": "Corrected. Ready.gov asks to contact a doctor or pharmacist at once."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to call the emergency number before discarding a life-critical medicine or missing a dose is not explicitly supported by the passages. They advise obtaining specific medical guidance for critical medicines and reserve the explicit immediate emergency-services instruction for dependence on a life-sustaining device.",
+          "resolution": "No change, the source does not support this. Calling first is the safe side."
+        },
+        {
+          "text": "Step 9, both, high: “Got hot” and «нагрелся» replace the precise pump-insulin disposal threshold of above 98.6°F (37°C). A reader could discard usable insulin after slight warming or keep insulin exposed to temperatures above the stated limit.",
+          "resolution": "No change, left out on purpose. The source gives Fahrenheit only; open owner point."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Product sheet, a pump that works badly and frequency of checks.",
+          "resolution": "No change, left out on purpose. Step 9 names the instructions and a doctor."
+        },
+        {
+          "text": "Step 10, 11, both, 3 medium, 1 low: Unopened insulin, the weekly pen, extreme cold and the meaning of heated.",
+          "resolution": "No change, left out on purpose. The limits of the card are on the safe side."
+        },
+        {
+          "text": "Step 10, en, high: “Never use frozen insulin” can be read as applying only while the insulin is frozen. The source and Russian version prohibit using insulin that has ever been frozen, including after it thaws.",
+          "resolution": "Corrected. English can be read as only while frozen, and Russian says ever frozen."
+        },
+        {
+          "text": "Step 10, 11, both, 1 medium, 1 low: Direct heat and meter control checks.",
+          "resolution": "No change, left out on purpose. Left out for length."
+        },
+        {
+          "text": "Step 11, both, 1 high, 1 low: Step 11 lets heated insulin be used although step 9 discards heated pump insulin, and Russian is weaker.",
+          "resolution": "Corrected. The two steps clash and English and Russian differ."
         }
       ]
     }

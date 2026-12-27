@@ -1,5 +1,5 @@
 {
-  "content": "03248fa69c2d288e",
+  "content": "b54d2eefe393943a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -444,6 +444,107 @@
         {
           "text": "Step card, 1, 2, 3, 5, 6, 7, 8, 9, both, 7 medium, 10 low: Scene safety, age of one year, extra question, response check, step number, angle of lean, fist landmark, arms under arms, reason for rib warning, lying position, short thrusts, nipple line, second call for help, not leaving, firm surface, strong wording of examination, interface text.",
           "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "03248fa69c2d288e",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope excludes children exactly 1 year old without saying which card applies to them. The passages also use inconsistent age boundaries, so this remains unresolved.",
+          "resolution": "No change, left out on purpose. Age exactly 1 year is a source boundary; a child over 1 is the usual reading."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the instruction to check that the scene is safe for the rescuer and the person.",
+          "resolution": "No change, left out on purpose. A scene check does not change the action."
+        },
+        {
+          "text": "Step 1, both, medium: The card says to let the person cough but does not tell the rescuer to encourage continued coughing. The passages explicitly recommend encouragement for adults and older children.",
+          "resolution": "No change, the card already covers this. Step 1 says to let the person cough, stay and watch."
+        },
+        {
+          "text": "Step 1, both, high: A strong cough alone triggers the instruction to withhold blows, even if the person cannot speak or has difficulty breathing. MedlinePlus requires both forceful coughing and the ability to speak before withholding first aid, and step 2 gives conflicting instructions for these cases.",
+          "resolution": "No change, the card already covers this. Step 2 sends a person who cannot speak to help at once."
+        },
+        {
+          "text": "Step 1, ru, medium: The Russian text omits the explicit instruction to stay with the person. Monitoring the cough implies continued observation, but the NHS specifically says not to leave a choking child.",
+          "resolution": "No change, the card already covers this. Russian step 1 says to watch whether the cough gets weaker."
+        },
+        {
+          "text": "Step 1, 2, both, 2 medium, 1 low: Order of the child call, breathing wording and the adult call time.",
+          "resolution": "No change, left out on purpose. Step 1 and step 2 call early; the call time was decided for the owner."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explain how to distinguish unresponsiveness from an inability to answer because of choking. A rescuer could start CPR on a conscious person who cannot speak.",
+          "resolution": "No change, left out on purpose. Step 3 and step 4 require a conscious person."
+        },
+        {
+          "text": "Step 2, ru, high: The English text directs the reader to the appropriate CPR step on this card. The Russian text says to proceed to resuscitation without specifying the step, so a reader could bypass the choking-specific instructions in step 8.",
+          "resolution": "Corrected. Russian step 2 says go to resuscitation and English says go to the CPR step, so the child breaths step can be skipped."
+        },
+        {
+          "text": "Step 3, ru, medium: «Не может откашляться» can mean that the person has not yet coughed the object out, even when the cough is effective. The criterion is an absent or ineffective cough.",
+          "resolution": "Corrected. Russian step 3 gives blows to a person who has not coughed the object out, unlike step 1 and English."
+        },
+        {
+          "text": "Step 3, ru, medium: The Russian instruction omits the requirement to strike firmly. «Сильно» describes how far to lean the person forward, not the force of the blow.",
+          "resolution": "Corrected. Russian step 3 lacks firmly, which English and MedlinePlus have."
+        },
+        {
+          "text": "Step 4, ru, 3 low: Russian step 4 drops kneeling behind a child and the object of lean, with a hard exception phrase.",
+          "resolution": "Corrected. English has both and the Russian must match."
+        },
+        {
+          "text": "Step 4, both, high: The stopping rule differs from steps 3, 5 and 6. Breathing again could mean ineffective breathing, while coughing or crying that indicates relief is not explicitly included here.",
+          "resolution": "Corrected. Step 4 stops only when the person breathes again, unlike steps 3, 5, 6 and the RCUK signs of relief."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium, 3 low: Position and hand details of blows and thrusts.",
+          "resolution": "No change, left out on purpose. Length; the action stays right."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Cough well and loud breathing as stop signs.",
+          "resolution": "No change, the source does not support this. RCUK paediatric names loud breathing and a weak cough is no relief, as before."
+        },
+        {
+          "text": "Step 4, both, medium: The warning concerns where to place the fist, but the NHS also warns against applying pressure to the lower ribcage during the thrust. A correctly placed fist alone does not communicate that precaution.",
+          "resolution": "No change, the card already covers this. Step 4 says not on the ribs."
+        },
+        {
+          "text": "Step 4, ru, medium: «Толкайте в живот» can suggest pushing directly against the abdomen from the front. The later instruction describes pulling inward and upward from behind.",
+          "resolution": "No change, left out on purpose. Russian verb is followed by the inward and upward pull."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Check after thrusts and stop when unresponsive.",
+          "resolution": "No change, the card already covers this. Steps 6, 7 and 8 give these."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Chest thrust hold and force wording.",
+          "resolution": "No change, left out on purpose. Length; the landmark and direction are given."
+        },
+        {
+          "text": "Step 6, both, 3 medium: Lap position timing, neck support and lone rescuer.",
+          "resolution": "No change, left out on purpose. Length, as before."
+        },
+        {
+          "text": "Step 8, ru, medium: The Russian version requires a firm surface but omits the requirement that it also be flat.",
+          "resolution": "Corrected. Russian step 8 lacks flat, which English has."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Mouth removal and finger sweep rules.",
+          "resolution": "No change, the card already covers this. Step 8 allows only a clearly seen object and step 9 bans blind sweeps."
+        },
+        {
+          "text": "Step 8, both, 4 high, 1 medium: Breath technique, failed breath, compressions only, card change and breathing after relief.",
+          "resolution": "Corrected. The CPR card for a child, named in step 8, holds these as recorded before; I did not reread it."
+        },
+        {
+          "text": "Step 10, both, 2 low: Examination is wider and stronger than the adult source.",
+          "resolution": "No change, the source does not support this. A stricter examination rule causes no harm."
         }
       ]
     }

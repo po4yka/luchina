@@ -1,5 +1,5 @@
 {
-  "content": "d274e034e007d4cb",
+  "content": "08be1ab007449534",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -136,6 +136,79 @@
         {
           "text": "Step 6, 7, both, 3 low: Russian cooking word and the unclean wording.",
           "resolution": "No change, left out on purpose. Left out for length: the cooking advice and the reason about snow are not on the card now."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "d274e034e007d4cb",
+      "findings": [
+        {
+          "text": "Card, ru, low: The Russian title omits the freezer. A reader looking for advice about a freezer may overlook this card.",
+          "resolution": "No change, left out on purpose. Renaming needs a change in another card too; open owner point."
+        },
+        {
+          "text": "Step 1, ru, low: «Открывайте реже» means to open the doors less often. It is weaker than the English instruction to open them as little as possible.",
+          "resolution": "Corrected. Russian says less often and English says as little as possible."
+        },
+        {
+          "text": "Step 1, both, low: The passages give time limits but do not explicitly instruct readers to write down when the power went off. This is a practical addition.",
+          "resolution": "No change, the source does not support this. Writing the time helps to apply the time limit and does no harm."
+        },
+        {
+          "text": "Step 3, both, low: The card instructs readers to transfer food before four hours have passed if a longer outage is possible. CDC specifies transfer at four hours, and USDA describes transfer if the outage lasts longer.",
+          "resolution": "No change, the source does not support this. An earlier transfer is the safe side."
+        },
+        {
+          "text": "Step 3, both, medium: The transfer instruction does not specify refrigerated food. Readers could unnecessarily open the freezer and move frozen food to a cooler after only four hours.",
+          "resolution": "Corrected. Step 3 does not say fridge food, so the freezer can be opened and emptied."
+        },
+        {
+          "text": "Step 3, ru, 1 high, 1 medium, 2 low: The Russian step 3 drops frozen packs, leftovers, cut produce and ice melting, and widens dairy.",
+          "resolution": "Corrected. English and Russian differ and unfrozen packs do not cool."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction gives one temperature target for all food without distinguishing the freezer from the refrigerator or cooler. Readers could mistake 4 °C for the recommended freezer temperature, which the sources give as 0 °F or below.",
+          "resolution": "No change, the source does not support this. One limit during the cut is correct for the fridge and the cool box."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not clearly say to monitor the temperature throughout the outage. A reader could interpret the instruction as a single check, particularly after moving food to a cooler.",
+          "resolution": "No change, left out on purpose. The check is left without a frequency for length, as before."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: The exact temperature and time limits differ between sources. Same decision as before; open owner point.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The one-hour rule does not clearly distinguish the surrounding temperature from the food temperature. FDA specifies outdoor temperatures above 90 °F for the shortened limit on food held at room temperature, whereas the card can be read as applying it to food kept at 4 °C in a cooler during hot weather.",
+          "resolution": "No change, left out on purpose. The words about great heat mean the air around."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: The no cooling sentence of step 5 is unclear in both languages and Russian has a wrong pronoun.",
+          "resolution": "Corrected. The pronoun can mean only food that already passed the warm limit."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction to cook meat, poultry, fish and eggs thoroughly to a safe internal temperature if they are still cold enough to eat during the outage. The warning about cooking unsafe food does not cover this separate precaution.",
+          "resolution": "No change, left out on purpose. Full cooking is in the power cut food card."
+        },
+        {
+          "text": "Step 6, both, medium: The card requires disposal when raw juices have actually dripped onto food. USDA also requires disposal when contamination from dripping juices is possible, even if the reader did not see it happen.",
+          "resolution": "No change, the card already covers this. Step 6 discards food that the person is not sure about."
+        },
+        {
+          "text": "Step 6, ru, medium: «Еду с каплями сока» can imply that visible droplets must still be present. The English instruction also covers food onto which juices previously dripped.",
+          "resolution": "No change, left out on purpose. The Russian wording is understood as food that juice reached."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits unusual texture as a reason to discard food. A change in texture may not be apparent from appearance or smell.",
+          "resolution": "No change, left out on purpose. Texture is in the card that the scope names."
+        },
+        {
+          "text": "Step 7, both, low: The prohibition on putting food in the snow extends to all food. USDA specifically refers to perishable food during a snowstorm.",
+          "resolution": "No change, the source does not support this. Keeping all food out of the snow is the safe side."
         }
       ]
     }

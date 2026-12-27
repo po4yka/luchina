@@ -346,6 +346,107 @@
           "resolution": "No change, left out on purpose. Interface text, not part of the card."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dea0d6b0d60e7ab1",
+      "findings": [
+        {
+          "text": "Step card, 6, both, 1 medium, 1 low: The condition \"trained\" does not say trained in rescue breaths.",
+          "resolution": "No change, the card already covers this. Scope and step 6 place the condition next to the breaths, so it reads as training for breaths."
+        },
+        {
+          "text": "Step 2, en, low: The card puts calling before activating the speaker. The source puts activating the speaker first.",
+          "resolution": "No change, the card already covers this. Step 2 asks for the call at once and the speaker in one action."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to leave and call if nobody will come is not explicitly limited to the situation where the rescuer cannot call from the scene. A reader could leave the person even after successfully calling.",
+          "resolution": "No change, the card already covers this. The sentence follows the condition of no phone or signal in step 2."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly tell rescuers to reassess responsiveness and breathing when they return from calling for help. Step 3 gives the general CPR condition, but readers could rely on their earlier assessment.",
+          "resolution": "No change, the card already covers this. Step 3 gives the condition that applies on return."
+        },
+        {
+          "text": "Step 2, ru, low: In «сходите вызвать её», the pronoun «её» has an unclear antecedent because both «помощь» and «экстренная служба» precede it. The English instruction explicitly says to make a call.",
+          "resolution": "No change, the card already covers this. Either antecedent in step 2 leads to the same action, which is to go and call."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: The words for abnormal breathing are said to be broader or less clear.",
+          "resolution": "No change, the source does not support this. Step 3 names each pattern of the source as not normal for a person who does not respond."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to put the person on their back is not explicitly stated in the supplied passages.",
+          "resolution": "No change, the source does not support this. The hand position of the source on the breastbone needs the person on the back."
+        },
+        {
+          "text": "Step 4, en, 2 low: English style of step 4 is said to be less clear.",
+          "resolution": "No change, the source does not support this. The meaning of back and shoulders above the chest is clear."
+        },
+        {
+          "text": "Step 4, both, medium: The prohibition on moving the person to the floor is limited to beds. The source applies it to any soft surface and gives a bed as an example.",
+          "resolution": "No change, the card already covers this. Step 4 also names a soft surface in general."
+        },
+        {
+          "text": "Step 4, both, high: The card instructs rescuers to press deeper on a soft surface without the source's condition «if needed». Readers could increase compression depth even when the chest already moves the required distance or interpret this as an exception to the 6 cm maximum.",
+          "resolution": "No change, the card already covers this. Step 4 gives the aim that the chest goes down far enough, which is the condition, and step 5 keeps the 6 cm limit."
+        },
+        {
+          "text": "Step 4, ru, medium: «Чтобы опускалась сама грудь» omits the English qualification «far enough». It does not make clear that the chest itself must move the required distance despite movement of the soft surface.",
+          "resolution": "No change, the card already covers this. Step 4 says that the chest itself must go down and step 5 gives the distance."
+        },
+        {
+          "text": "Step 4, ru, low: «Если одежда мешает» does not specify that clothing must interfere with identifying the compression site. «Откройте середину груди» may suggest that exposing bare skin is necessary for compressions.",
+          "resolution": "No change, the card already covers this. Step 4 moves clothing only when it is in the way."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Second hand and interlocked fingers.",
+          "resolution": "No change, the card already covers this. Step 4 puts the other hand on top and interlocks the fingers, which is the source method against rib pressure."
+        },
+        {
+          "text": "Step 5, both, 2 low: Screen rhythm of 110.",
+          "resolution": "No change, the card already covers this. The value is inside the range of step 5 and the screen has its own start button."
+        },
+        {
+          "text": "Step 6, ru, low: «Вдувайте столько воздуха, чтобы грудь начала подниматься» conveys the target but gives less emphasis to the upper limit than «just enough». The source explicitly warns against excessive ventilation.",
+          "resolution": "No change, the card already covers this. Step 6 sets the limit with just enough air."
+        },
+        {
+          "text": "Step 7, ru, low: «После 2 попыток вдоха» could refer to the person's own attempts to inhale. The source means two unsuccessful attempts by the rescuer to deliver rescue breaths.",
+          "resolution": "No change, the card already covers this. Step 7 follows the rescue breaths of step 6."
+        },
+        {
+          "text": "Step 7, both, medium: The prohibition describes blindly searching the mouth with a finger. The source also prohibits blind sweeping attempts to remove an object from the airway, which a reader might distinguish from searching the mouth.",
+          "resolution": "No change, the card already covers this. Step 7 forbids a blind search with a finger and says to continue CPR."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: AED already present and the meaning of AED.",
+          "resolution": "No change, the card already covers this. Step 8 names the defibrillator and says to use it as soon as it is there."
+        },
+        {
+          "text": "Step 8, both, low: The card omits opening the AED case and the fact that some devices turn on automatically when opened. A reader may waste time looking for a power button on a device that is already on.",
+          "resolution": "No change, left out on purpose. Step 8 says to turn it on and follow it, and the case detail is left out."
+        },
+        {
+          "text": "Step 8, both, low: «Do what it says» and «делайте то, что он говорит» may suggest spoken instructions only. The source explicitly includes visual prompts.",
+          "resolution": "No change, the card already covers this. Step 8 says to do what the device says and step 12 to follow it."
+        },
+        {
+          "text": "Step 9, both, low: The card does not specify that the placement pictures are on the AED or its pads. Readers may look for an illustration in the emergency app instead.",
+          "resolution": "No change, the card already covers this. The pads that carry the pictures are in the hand at step 9."
+        },
+        {
+          "text": "Step 9, 10, both, 1 medium, 1 low: Bra rule and shock button.",
+          "resolution": "No change, the card already covers this. Step 9 moves the bra only if it is in the way and step 10 lets the device name the button."
+        },
+        {
+          "text": "Step 12, both, low: The unconditional wording «Do not stop CPR until» may appear to conflict with the AED's instructions to pause CPR for repeated rhythm analysis. Step 10 covers the no-touch rule, but the source also explicitly describes these recurring pauses.",
+          "resolution": "No change, the card already covers this. Step 10 gives the pauses and step 12 says to follow the AED."
+        }
+      ]
     }
   ],
   "decision": null

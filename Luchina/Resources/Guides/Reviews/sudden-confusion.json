@@ -1,5 +1,5 @@
 {
-  "content": "4e24620ff1eb0166",
+  "content": "b1737a52e979f979",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -108,6 +108,79 @@
         {
           "text": "Step 3, both, 2 low: Unclear stroke sign wording.",
           "resolution": "Corrected. Step 4 is rewritten."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4e24620ff1eb0166",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: Slow thought, difficulty and the Russian verb for memory in the scope.",
+          "resolution": "No change, left out on purpose. Step 3 calls for any sudden confusion."
+        },
+        {
+          "text": "Step 1, both, medium: The only explicit clue for carbon monoxide poisoning is that others are also unwell. The source says this makes poisoning especially likely, but symptoms that worsen indoors and improve outside can also indicate exposure when only one person is ill.",
+          "resolution": "No change, left out on purpose. Others unwell is the main clue; the carbon monoxide card has more."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: The appliance and evacuation sentences of step 1 have no condition.",
+          "resolution": "Corrected. They can read as actions for every sudden confusion."
+        },
+        {
+          "text": "Step 2, both, high: Neither branch explicitly covers a person who does not respond at all but breathes normally. A reader may interpret 'respond poorly' or «реагирует плохо» as requiring some response and miss the unconscious-person instructions, including the warning against food and drink.",
+          "resolution": "Corrected. A person who does not respond at all but breathes normally has no branch in step 2."
+        },
+        {
+          "text": "Step 2, both, medium: A person who still responds poorly and breathes abnormally also falls outside both branches. The card leaves the reader without an explicit instruction to call immediately for this combination of warning signs.",
+          "resolution": "No change, the card already covers this. Step 3 calls for any sudden confusion."
+        },
+        {
+          "text": "Step 2, both, low: Both branches say only 'call' or «звоните». A reader who skipped the carbon monoxide instructions has not yet been explicitly told which number to call in these circumstances.",
+          "resolution": "No change, the card already covers this. Steps 1 and 3 name the emergency number."
+        },
+        {
+          "text": "Step 2, both, low: The blanket instruction to withhold food and drink from anyone who responds poorly is broader than the supplied low blood sugar guidance. That guidance permits oral glucose when the person is awake and able to swallow.",
+          "resolution": "Corrected. The food ban for poor response blocks sugar for a person who can swallow (RCUK, Hypoglycaemia)."
+        },
+        {
+          "text": "Step 3, both, high: The option to arrange transport to the emergency department appears before the instruction to call an ambulance for stroke signs. Someone may start driving a person with a suspected stroke before reading step 4.",
+          "resolution": "Corrected. Step 3 lets the helper drive a person with stroke signs before step 4 says to call (CDC)."
+        },
+        {
+          "text": "Step 3, both, high: The card gives no exception for suspected heat stroke when confusion occurs in hot conditions or during strenuous exercise. Immediate transport without first removing the person from the heat and starting cooling reverses the source's explicit order of care.",
+          "resolution": "No change, left out on purpose. Heat stroke has its own care, and the operator of the call directs cooling."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to take the person's medicines could prompt someone to return to a building with suspected carbon monoxide exposure, despite step 1. The source prohibits re-entry until medical advice has been obtained.",
+          "resolution": "No change, the card already covers this. Step 1 forbids going back in."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: Other stroke signs and word finding.",
+          "resolution": "No change, the card already covers this. Step 3 calls for any sudden confusion and step 4 names the card Stroke."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Severe undernourishment replaces long-term malnutrition.",
+          "resolution": "Corrected. The source says chronic, and the sugar card says long-term."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Title of the sugar card and the swallowing condition.",
+          "resolution": "No change, the card already covers this. Step 5 names the card, whose scope and first step give both."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to use simple words is missing. Short sentences can still contain words that a confused person cannot understand.",
+          "resolution": "No change, left out on purpose. Short sentences are given."
+        },
+        {
+          "text": "Step 6, ru, 2 low: Russian step 6 changes short sentences and few questions.",
+          "resolution": "Corrected. It differs from English and the source."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to allow movement gives no specific warning about confusion after a head injury or an accident involving possible neck injury. A helper may see no immediate danger and allow continued physical activity or unnecessary neck movement.",
+          "resolution": "No change, left out on purpose. A head injury has its own card."
         }
       ]
     }

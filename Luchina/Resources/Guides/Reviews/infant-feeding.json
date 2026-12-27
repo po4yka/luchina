@@ -1,5 +1,5 @@
 {
-  "content": "e776d10d1c0381aa",
+  "content": "68c039b5ff5bc3ab",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -233,6 +233,135 @@
         {
           "text": "Step 11, both, 3 low: Freezer packing, evacuation cooler, tasting.",
           "resolution": "No change, left out on purpose. Preparation or transport; the card discards by rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e776d10d1c0381aa",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The instruction to express milk during a power cut sounds mandatory even when direct breastfeeding can continue. The source offers hand expression or a manual pump for those who need to express milk.",
+          "resolution": "Corrected. Without power the step seems to order expressing even when the child can feed at the breast."
+        },
+        {
+          "text": "Step 1, both, medium: The instructions to breastfeed and express milk precede the handwashing instruction in step 3. A reader who stops after step 1 may miss the instruction to wash hands before breastfeeding.",
+          "resolution": "No change, the card already covers this. Step 3 asks for clean hands before feeding."
+        },
+        {
+          "text": "Step 2, ru, low: «Есть мусор» means there is rubbish in the water. It does not clearly cover all floating material, as the English version and the source do.",
+          "resolution": "No change, left out on purpose. The Russian word for debris is understandable."
+        },
+        {
+          "text": "Step 2, ru, low: «Не уберут химикаты» makes an absolute claim that these methods will not remove chemicals. The source says they cannot make chemically contaminated water safe, and the EPA refers to most chemicals.",
+          "resolution": "No change, the source does not support this. The absolute warning is the safe side."
+        },
+        {
+          "text": "Step 2, ru, low: «Вода из бутылки», also used in step 8, can mean any water poured from a bottle, including unsafe tap water put there by the caregiver. «Бутилированная вода» would convey the intended meaning more clearly.",
+          "resolution": "Corrected. The Russian words for water from a bottle can mean any water poured into one."
+        },
+        {
+          "text": "Step 3, both, medium: The card presents hand sanitizer as an unrestricted alternative to washing. The source recommends it when soap and safe water are unavailable.",
+          "resolution": "No change, left out on purpose. The alcohol sanitizer is allowed by the step as before."
+        },
+        {
+          "text": "Step 3, en, medium: «Before preparing or feeding» can suggest that washing before either activity is sufficient. The source explicitly requires washing before preparation and before feeding, as the Russian version does.",
+          "resolution": "No change, the source does not support this. Before preparing or feeding covers both."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium: The work surface and cleaning before each use.",
+          "resolution": "No change, left out on purpose. Left out for length, as before."
+        },
+        {
+          "text": "Step 4, both, low: The card extends the requirement to sanitize bottles to pump parts. The supplied passages specify cleaning pump parts with soap and clean water between uses but do not require a separate sanitizing step for them.",
+          "resolution": "No change, the source does not support this. Sanitizing pump parts is the safe side."
+        },
+        {
+          "text": "Step 4, both, 2 medium: The pump and single use of the cup.",
+          "resolution": "No change, left out on purpose. The card already says disposable cup and washes pump parts."
+        },
+        {
+          "text": "Step 4, both, low: The card extends the disposal rule for teats, dummies and other hard-to-clean items to possible contact with storm water. The source specifies actual floodwater contact for these items and possible floodwater or storm-water contact for food.",
+          "resolution": "No change, the source does not support this. Discarding after storm water is the safe side."
+        },
+        {
+          "text": "Step 5, both, medium: Calling ready-to-feed formula the safest without limiting the comparison to formula-fed infants conflicts with step 1. The source identifies it as the safest formula option for formula-fed babies.",
+          "resolution": "Corrected. Step 5 calls formula the safest and step 1 says this of breastfeeding."
+        },
+        {
+          "text": "Step 5, both, 3 medium: Concentrate and storage of opened containers.",
+          "resolution": "No change, left out on purpose. Left out for length, as before."
+        },
+        {
+          "text": "Step 6, both, low: The transition from ready-to-feed formula to instructions for adding water is not explicitly marked as applying to powdered formula. A reader following the numbered steps consecutively could misunderstand which product to prepare.",
+          "resolution": "No change, the card already covers this. Step 6 speaks of powder."
+        },
+        {
+          "text": "Step 7, both, high: «Boil unsafe water» is an unrestricted instruction that can appear to override step 2. It should exclude water rejected for chemical contamination or the other warning signs in step 2.",
+          "resolution": "No change, the card already covers this. Step 2 says that boiling does not make chemicals safe."
+        },
+        {
+          "text": "Step 7, both, low: The source says to wait about five minutes. The card gives an exact five-minute instruction with a timer, which may encourage treating elapsed time as sufficient even if the water is no longer around 70 °C.",
+          "resolution": "No change, the source does not support this. The card gives the time and the temperature together."
+        },
+        {
+          "text": "Step 7, ru, medium: «Как в следующем шаге» refers generally to the next step, whereas English refers specifically to its boiling duration. The Russian wording could lead a caregiver to follow the disinfection or room-temperature cooling instructions intended for other infants.",
+          "resolution": "Corrected. The Russian words can mean the whole method of the next step, not the boiling time."
+        },
+        {
+          "text": "Step 7, ru, low: «Пока вода около 70 °C» is awkward and omits the word for temperature. «Пока температура воды около 70 °C» would make the condition clearer.",
+          "resolution": "No change, the source does not support this. The Russian is clear."
+        },
+        {
+          "text": "Step 8, both, 4 medium: Filtering, rolling boil, local advice and storage of water.",
+          "resolution": "No change, left out on purpose. The water card and steps 7 and 8 cover the main action."
+        },
+        {
+          "text": "Step 8, both, low: The altitude threshold of 1,000 metres follows the EPA's metric figure, but the same EPA sentence gives 5,000 feet, and the infant-specific CDC passage gives 6,500 feet. The sources disagree on when three minutes of boiling are required. EPA and CDC give different altitudes; open owner point.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, ru, low: «Остудите до комнатной температуры» omits the English instruction to cool the water before mixing. This makes the order less explicit, particularly after the opposite mixing and cooling sequence in step 7.",
+          "resolution": "Corrected. Russian drops that cooling comes before mixing."
+        },
+        {
+          "text": "Step 9, both, 2 low: Step 9 says the formula must be warm and the Russian test names no formula.",
+          "resolution": "Corrected. CDC says warming is not needed."
+        },
+        {
+          "text": "Step 10, both, medium: The two-hour limit does not explicitly start at preparation. A reader could start counting after cooling or when the bottle is first offered.",
+          "resolution": "No change, the card already covers this. Step 10 counts from prepared formula."
+        },
+        {
+          "text": "Step 10, ru, medium: «А начатую — в течение 1 часа» does not identify the start of feeding as the start of the one-hour limit. «Начатую» could also refer to an opened product or a bottle already being prepared.",
+          "resolution": "Corrected. The Russian word for started does not say that feeding started."
+        },
+        {
+          "text": "Step 10, both, medium: The 24-hour refrigerator exception does not explicitly require that feeding has not started. A reader could apply it to a bottle refrigerated immediately after the infant has drunk from it, despite the preceding instruction to discard leftovers.",
+          "resolution": "Corrected. A used bottle can be refrigerated under the present words."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 1 low: The freezer door and the strict ban to open.",
+          "resolution": "No change, left out on purpose. No unsafe action follows."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 2 low: The discard rule of step 11 is not limited to fridge formula and the Russian pronoun is unclear.",
+          "resolution": "Corrected. CDC limits it to formula that was in the fridge, so usable formula can be lost."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not instruct readers to check the refrigerator temperature when power returns. After a shorter outage, they could keep formula without checking whether the temperature exceeded the limit.",
+          "resolution": "No change, left out on purpose. The time rule is given and a temperature check is detail."
+        },
+        {
+          "text": "Step 11, both, low: The card follows the CDC rule to discard formula above 40 °F, but the supplied FoodSafety.gov chart also directs disposal of opened formula exposed to 40 °F (4 °C) or above for more than two hours. The card does not cover that chart's exact-threshold case during an outage shorter than four hours.",
+          "resolution": "No change, the card already covers this. Step 11 discards above the limit at once."
+        },
+        {
+          "text": "Step 11, both, medium: The 24-hour limit for thawed breast milk does not explicitly start when thawing is complete. A caregiver could start counting when the milk is checked or when power returns, extending storage beyond the source limit.",
+          "resolution": "No change, left out on purpose. The start of the thawed milk time is a detail, as before."
         }
       ]
     }

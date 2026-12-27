@@ -1,5 +1,5 @@
 {
-  "content": "4833f436b4b9c29e",
+  "content": "d85b88e6def7143f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -216,6 +216,115 @@
         {
           "text": "Card, both, high: Despite discussing gas heaters, cylinders and lamps, the card gives no instructions for a suspected gas leak. The Scottish passage says to turn off appliances and the main cylinder valve, open doors and windows, avoid smoking and report the leak.",
           "resolution": "Corrected. Step 7 now refers to the card \"Smell of gas\". Source: Scottish Fire and Rescue Service, During a power cut."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4833f436b4b9c29e",
+      "findings": [
+        {
+          "text": "Step 1, ru, low: The Russian restriction applies wherever medical oxygen is present. The English text and FDA passage apply it when oxygen is in use.",
+          "resolution": "No change, left out on purpose. The Russian reading is on the safe side."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the minimum candle clearance of 12 inches from anything that can burn. The word 'away' leaves readers to estimate a safe distance.",
+          "resolution": "No change, left out on purpose. The app has no inch unit; open owner point."
+        },
+        {
+          "text": "Step 2, ru, 2 low: Russian verbs about lighting and carrying candles.",
+          "resolution": "No change, left out on purpose. No unsafe reading."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to extinguish candles when leaving does not specify leaving the room. Readers could understand it as leaving the home, although the source requires extinguishing candles whenever they leave a room.",
+          "resolution": "No change, the card already covers this. Step 3 forbids a candle without an adult."
+        },
+        {
+          "text": "Step 3, both, 2 low: Timing of putting out candles and storing matches.",
+          "resolution": "No change, left out on purpose. The action is clear."
+        },
+        {
+          "text": "Step 4, ru, low: «Укройтесь» leaves the covering unspecified and can also mean to take shelter. The English text and source explicitly recommend blankets.",
+          "resolution": "Corrected. The Russian verb can mean take shelter and drops blankets and clothes."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Alarm places and battery backup.",
+          "resolution": "No change, left out on purpose. The step asks for working alarms where fuel burns and near sleepers."
+        },
+        {
+          "text": "Step 5, both, low: 'Those rooms' and «в этих комнатах» have no explicit antecedent identifying rooms with fuel-burning appliances. The preceding step mentions unused rooms, which makes the reference particularly unclear.",
+          "resolution": "Corrected. The words for those rooms follow a step about closed unused rooms."
+        },
+        {
+          "text": "Step 5, both, medium: The card explains that smoke alarms cannot detect carbon monoxide but omits the need for working smoke alarms as well. Readers using combustion appliances could rely on carbon monoxide alarms alone for protection from both hazards.",
+          "resolution": "No change, left out on purpose. Smoke alarms are in another card, as before."
+        },
+        {
+          "text": "Step 6, both, medium: The one-metre clearance is supported for heaters. The passages require lamps to be away from curtains and fabrics but give no numerical clearance for lamps.",
+          "resolution": "No change, the source does not support this. One distance for lamps is the safe side."
+        },
+        {
+          "text": "Step 6, both, 3 medium: Leaving the room, tip switch and kerosene grade.",
+          "resolution": "No change, left out on purpose. Left out for length, as before."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not tell readers to switch off electric heaters and other potentially hazardous electrical appliances during the outage. The passages specifically include electric fires, which could remain switched on when power returns.",
+          "resolution": "No change, left out on purpose. Switching off appliances is in the power cut card."
+        },
+        {
+          "text": "Step 6, 7, ru, 3 low: Russian wording about heaters.",
+          "resolution": "No change, left out on purpose. No unsafe action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to change cylinders outdoors omits the warning never to change camping-stove gas cartridges near ignition sources. The card also does not make clear that the outdoor rule applies to these cartridges.",
+          "resolution": "No change, the card already covers this. Cartridges are in the cooking card."
+        },
+        {
+          "text": "Step 7, both, medium: The referral to the gas emergency cards is triggered only by smelling gas. The source also gives emergency precautions whenever a gas leak is suspected, without requiring a smell.",
+          "resolution": "No change, left out on purpose. A suspected leak without smell is a rare case."
+        },
+        {
+          "text": "Step 8, ru, medium: «Мангал» is narrower than the English 'grill', while «горелку» does not clearly identify a camping stove. Readers may fail to recognize other barbecue equipment or a portable camping cooker as covered by the prohibition.",
+          "resolution": "Corrected. The Russian burner word can mean a kitchen hob."
+        },
+        {
+          "text": "Step 8, both, low: The passages specify 20 feet from windows for generators, camping stoves and charcoal grills. They do not establish the same numerical minimum from doors for camping stoves and grills or from vents for generators.",
+          "resolution": "No change, the source does not support this. The same distance for doors and vents is the safe side."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Grill clearances and generator exhaust.",
+          "resolution": "No change, left out on purpose. The generator card holds the exhaust rules."
+        },
+        {
+          "text": "Step 8, ru, high: «Заправляйте остывшим» is grammatically ambiguous and can suggest using cooled fuel. It does not clearly say that the generator itself must cool before refuelling.",
+          "resolution": "Corrected. The Russian refuel sentence has no object and can mean cooled fuel."
+        },
+        {
+          "text": "Step 8, both, medium: The refuelling instruction specifies cooling but does not explicitly require refuelling outdoors in a well-ventilated area. Readers could move a cooled generator indoors to refuel it.",
+          "resolution": "No change, the card already covers this. Step 8 sends to the generator card."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the prohibition on running vehicles or other engines in enclosed spaces, including a garage with its door open. The listed prohibition covers generators but does not cover a vehicle used as a heat source.",
+          "resolution": "No change, left out on purpose. A running engine as a heat source is a rare case here; the step names vehicles only as places."
+        },
+        {
+          "text": "Step 9, both, 1 high, 2 medium: Rare or milder wording of poisoning signs.",
+          "resolution": "No change, left out on purpose. The carbon monoxide card has the fuller list."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 low: Suspected poisoning without signs and the long list.",
+          "resolution": "No change, left out on purpose. No unsafe action follows."
+        },
+        {
+          "text": "Step 9, 10, both, 1 medium, 1 low: Calling and going to a warm place sooner than the source asks.",
+          "resolution": "No change, the source does not support this. Both are the safe side."
+        },
+        {
+          "text": "Step 9, en, low: 'Has headache' is missing the article 'a'. The long symptom list also makes it harder to find the urgent evacuation instruction at the end of the sentence.",
+          "resolution": "No change, left out on purpose. A missing article changes no meaning."
         }
       ]
     }

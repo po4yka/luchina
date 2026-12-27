@@ -1,5 +1,5 @@
 {
-  "content": "53083cd7a5c06a8c",
+  "content": "1b737b2b13e22242",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -228,6 +228,75 @@
         {
           "text": "Step 1, 2, 4, 5, both, 1 medium, 6 low: Unsupervised play, wording of crying, urgency of the shout, response check, step number, head low for thrusts, second call for help.",
           "resolution": "No change, left out on purpose. A weak cry is also a sign of an obstruction, so the Russian text errs on the safe side; the others are as in the first check."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "53083cd7a5c06a8c",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The card says choking is especially likely during play without retaining the source's qualification that the play is unsupervised.",
+          "resolution": "No change, left out on purpose. Wider wording is safer, as before."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to never leave the infant gives no alternative for a lone rescuer without a phone. If CPR is needed, the source says to perform CPR for 1 minute before leaving to seek help.",
+          "resolution": "No change, the card already covers this. The CPR card named in step 6 covers a helper without a phone, as recorded before."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain how to check consciousness. The source calls for verbal and tactile stimulation and warns against painful stimuli.",
+          "resolution": "No change, left out on purpose. Response check detail, as before."
+        },
+        {
+          "text": "Step 2, both, low: The card does not identify loud coughing as a sign that coughing is effective. A reader might interpret a cough that has not yet expelled the object as one that 'does not help' and start back blows too early.",
+          "resolution": "No change, the card already covers this. Step 2 separates an effective cough from a silent or unhelpful one."
+        },
+        {
+          "text": "Step 3, ru, medium: “Не откашливается” can mean that the infant has not coughed up the object, even if the cough is effective. The English condition is inability to cough effectively.",
+          "resolution": "Corrected. Russian step 3 says has not coughed it out, English says cannot cough well."
+        },
+        {
+          "text": "Step 3, both, low: The card does not specify that the rescuer must support the infant's head and neck with a hand. A reader might assume that resting the infant on the forearm provides sufficient support.",
+          "resolution": "No change, the card already covers this. Step 3 says to support head and neck."
+        },
+        {
+          "text": "Step 3, both, 2 low: Head low is absolute and the Russian sentence is broken.",
+          "resolution": "Corrected. RCUK says to try to achieve this position."
+        },
+        {
+          "text": "Step 3, both, medium: Steps 3 and 4 require the infant to cough well before stopping. RCUK says to stop immediately when coughing indicates relief and does not specify that the cough must already be effective.",
+          "resolution": "No change, the source does not support this. A weak cough is not a sign of relief, as before (NHS, Tips)."
+        },
+        {
+          "text": "Step 4, both, low: The card follows RCUK's two-thumb technique and positioning on the knees. NHS gives a different technique using two fingers and specifies that the infant lies along the thighs with the head farther away and lower than the feet. Two thumbs (RCUK) against two fingers (NHS); owner note keeps RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The first instruction to remove a visible, easily grasped object comes after the instructions for repeated blows and thrusts. A reader following the steps in order could delay removing an object that is already accessible.",
+          "resolution": "No change, the card already covers this. Step 5 and step 6 give the removal of a visible object."
+        },
+        {
+          "text": "Step 6, both, low: If nobody has called yet, the card puts the call before placing the infant on a firm surface. NHS puts positioning and shouting for help before the call, although RCUK also advises calling as soon as possible.",
+          "resolution": "No change, left out on purpose. Call early is allowed by RCUK and costs no time on speaker."
+        },
+        {
+          "text": "Step 6, ru, 1 high, 1 medium, 1 low: Russian step 6 lacks flat, clearly and rescue breaths for the infant.",
+          "resolution": "Corrected. English has all three; 5 breaths can read as breaths of the helper."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly tell the rescuer to open the infant's mouth and look for an obstruction. A reader who jumps directly to this step may miss an accessible object.",
+          "resolution": "No change, left out on purpose. The removal condition implies a look into the mouth."
+        },
+        {
+          "text": "Step 6, both, medium: “Keep the head level” and “Держите голову ровно” do not clearly describe the neutral infant head position. The source specifies a slight head tilt and lifting the chin with two fingers on the bone without pressing on soft tissue.",
+          "resolution": "No change, left out on purpose. Neutral head is what level head with chin lift means; the CPR card has the detail."
+        },
+        {
+          "text": "Step 6, both, 3 high, 1 medium: Breath technique, chest that does not rise, compressions only and card change.",
+          "resolution": "Corrected. The CPR card named in step 6 holds these as recorded before; I did not reread it."
         }
       ]
     }

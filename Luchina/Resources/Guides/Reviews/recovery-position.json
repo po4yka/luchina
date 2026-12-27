@@ -1,5 +1,5 @@
 {
-  "content": "48d2247a3673e5a9",
+  "content": "101afcf0362886aa",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -169,6 +169,115 @@
         {
           "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 9 medium, 14 low: Title, infant who responds poorly, airway and bleeding order, bleeding detail, checks, gasping, abbreviation, call order, speakerphone, wider spine rule, crush wording, log roll, infant alignment, cradle wording, monitoring word, age limit, bulky wording, cheek, top leg.",
           "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does; the card stays short."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "48d2247a3673e5a9",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Title and the scope for infants who respond poorly.",
+          "resolution": "No change, left out on purpose. As in the earlier checks: the reader does the same."
+        },
+        {
+          "text": "Step 1, both, high: The initial assessment checks responsiveness and breathing without explicitly checking whether the airway is open. The source puts airway assessment before breathing, and several later decisions on the card depend on knowing whether the airway is open.",
+          "resolution": "No change, left out on purpose. As in the earlier check: step 1 checks response and breathing and later steps handle the airway."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to use the bleeding card and then return can be read as postponing the emergency call until bleeding treatment is complete. The bleeding passage calls for emergency help first, and the contents of the linked card are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The card Severe bleeding calls in its first step."
+        },
+        {
+          "text": "Step 1, ru, low: «Опасное кровотечение» means dangerous bleeding, whereas the English instruction and the Russian card name specify severe bleeding. The inconsistent terms may leave readers unsure when to switch cards.",
+          "resolution": "Corrected. Russian step 1 says dangerous bleeding, English and the card title say severe."
+        },
+        {
+          "text": "Step 2, both, 2 low: Call order and speakerphone.",
+          "resolution": "No change, left out on purpose. RCUK says call early and use a speaker if possible."
+        },
+        {
+          "text": "Step 2, ru, medium: «Не кладите его на бок» prohibits only side positioning when breathing is abnormal. The English warning covers the recovery position generally, including the different position described for infants.",
+          "resolution": "Corrected. Russian step 2 forbids only the side position, English forbids the position, which includes the infant hold."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to go to the last three steps is a separate, unconditional sentence. A reader treating an uninjured person could follow it and skip the entire recovery-position procedure.",
+          "resolution": "Corrected. The jump to the last three steps reads as unconditional, above all in Russian where another sentence stands before it."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Spine rule for any injury and the crush example.",
+          "resolution": "No change, left out on purpose. The wider rule was kept on purpose."
+        },
+        {
+          "text": "Step 3, ru, low: «Ныряния» loses the qualification that the dive was from a height. «На спорте» is nonstandard in this sentence and does not specify a sporting accident, unlike the English version and the source.",
+          "resolution": "Corrected. Russian step 3 has a wrong phrase for sport and loses the height of the dive."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to ask the person not to move their neck omits the condition that they are awake and alert and the advice to let them maintain a comfortable, stable position. The warning against forcing someone is also unclear about the source's prohibition on forcing an uncooperative person into any position.",
+          "resolution": "No change, left out on purpose. The scope is a person who responds poorly or not at all, and the step forbids force."
+        },
+        {
+          "text": "Step 4, both, low: The infant passage says to cradle the baby with the head tilted downwards. The card specifies a slightly lower head position relative to the body and separate head support, details the passage does not explicitly give.",
+          "resolution": "No change, the source does not support this. Head lower and supported agrees with the St John baby page."
+        },
+        {
+          "text": "Step 4, en, medium: “Keep checking” can suggest intermittent checks. The infant passage expressly requires continuous monitoring of breathing and consciousness until help arrives.",
+          "resolution": "No change, left out on purpose. Step 4 says to check until help arrives."
+        },
+        {
+          "text": "Step 4, both, medium: The age restriction on the side-turning steps appears after step 3 has already directed readers treating possible injuries to skip this step. A reader helping an injured infant could therefore miss the restriction and apply the adult turning instructions in step 9.",
+          "resolution": "No change, left out on purpose. As in the earlier check: no source gives a method for an injured infant."
+        },
+        {
+          "text": "Step 5, both, 2 low: Pocket search and the Russian word for bulky things.",
+          "resolution": "No change, left out on purpose. A rare detail; the meaning is clear."
+        },
+        {
+          "text": "Step 6, ru, low: «Другую руку … прижмите тыльной стороной» does not explicitly identify the back of the hand, and «чтобы стопа стояла на полу» does not clearly require the whole foot to lie flat. Both positioning details are explicit in English.",
+          "resolution": "No change, left out on purpose. The hand and foot positions are understandable in Russian."
+        },
+        {
+          "text": "Step 7, en, medium: The instruction says to roll the person towards the rescuer but does not explicitly say to finish on their side. The Russian version and the source specify the final position.",
+          "resolution": "Corrected. English step 7 does not say onto the side and Russian does."
+        },
+        {
+          "text": "Step 8, both, 3 high: Neutral line, jaw thrust and face-down precautions.",
+          "resolution": "No change, left out on purpose. As in the earlier checks: these need training that the sources do not explain."
+        },
+        {
+          "text": "Step 8, both, high: The face-down instruction drops the condition that the person is unresponsive. It could lead a rescuer to roll a responsive injured person onto their back, although the source gives this procedure specifically for an unresponsive person.",
+          "resolution": "No change, the card already covers this. Step 8 applies only if you must open the airway."
+        },
+        {
+          "text": "Step 8, ru, low: «Освободить дыхание» is an unclear expression for opening the airway. The card elsewhere uses the more precise term «дыхательные пути».",
+          "resolution": "No change, left out on purpose. The Russian words are understandable."
+        },
+        {
+          "text": "Step 9, both, high: The instruction to turn an injured person onto their side when the airway will not stay open follows St John's spinal recovery procedure but conflicts with the RCUK recovery-position guideline, which expressly prohibits recovery positioning in trauma. The card extends the St John exception from suspected spinal injury to any injury. RCUK excludes trauma, St John permits the position when the airway does not stay open.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, high: The card does not explicitly require the rescuer working alone or the helper to keep the head aligned with the spine as far as possible while maintaining the airway. The helper's role is mentioned only after the instruction to turn, so readers may start the turn before the head and neck are supported.",
+          "resolution": "No change, the card already covers this. Step 9 names the helper at the head and the open airway first."
+        },
+        {
+          "text": "Step 9, both, medium: “In one piece” and «всего целиком» could be understood as requiring a log roll, particularly with several helpers. The source reserves that technique for four or more people with someone trained in it and otherwise describes the normal recovery-position technique.",
+          "resolution": "No change, the source does not support this. Step 9 tells a lone helper to turn the person, so no log roll is required."
+        },
+        {
+          "text": "Step 10, both, medium: The exception allowing the rescuer to leave when there is no other way to get help is not stated in the supplied passages. They call for monitoring while waiting for help, with continuous monitoring specified for infants.",
+          "resolution": "No change, the source does not support this. The exception adds no treatment and lets a lone helper with no other means get help."
+        },
+        {
+          "text": "Step 10, en, low: “After 30 minutes” does not explicitly say that the person must have remained in the recovery position for that long. The Russian version and the source make the starting point and condition clearer.",
+          "resolution": "No change, the card already covers this. Step 10 gives the time and the same position on the other side."
+        },
+        {
+          "text": "Step 10, both, medium: The card limits the 30-minute change of sides to uninjured people. The St John instruction gives no explicit injury exception, although its separate spinal procedure and the RCUK trauma restriction leave its application to injured people uncertain.",
+          "resolution": "No change, the source does not support this. RCUK trauma rule supports turning only an uninjured person."
         }
       ]
     }

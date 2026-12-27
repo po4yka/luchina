@@ -1,5 +1,5 @@
 {
-  "content": "6f94286eff93215a",
+  "content": "e023fc893720a106",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -241,6 +241,83 @@
         {
           "text": "Step 11, both, 2 medium: Contact with others was missing and Russian said too weak.",
           "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "6f94286eff93215a",
+      "findings": [
+        {
+          "text": "Step card, 1, both, 1 medium, 2 low: Wording of dries out, hard to wake and shallow breathing",
+          "resolution": "No change, the source does not support this. NHS Diarrhoea and vomiting supports each sign and the words are clear."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Palms and soles and the fuller breathing wording",
+          "resolution": "No change, left out on purpose. Left out for length; step 1 names the colour and breathing signs."
+        },
+        {
+          "text": "Step 2, both, medium: The card makes a stiff neck and pain from light separate emergency triggers. The source requires both symptoms together. NHS asks for stiff neck with pain from light together; the owner already chose the stricter rule.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 3 low: Russian step 2 ties pain to poisoning and omits bright light, and English can read as any belly pain",
+          "resolution": "Corrected. Each sign on the NHS list is independent and the headache and belly pain are sudden and severe."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Fuller description of cholera signs",
+          "resolution": "No change, left out on purpose. Step 3 also applies wherever there is cholera and names weakness too great to sit."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 3 low: The cholera step reads as a general call list and its Russian differs from English on amount, drinking and muscle cramps",
+          "resolution": "Corrected. WHO gives the list for cholera and step 4 treats drowsiness as urgent only."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Further dehydration signs",
+          "resolution": "No change, left out on purpose. Step 4 says any sign and gives examples."
+        },
+        {
+          "text": "Step 4, both, medium: The distinction between drowsiness here and unusual sleepiness in step 1 is unclear. A caregiver may choose urgent medical advice when a dehydrated child who is sleepier than usual needs emergency care.",
+          "resolution": "No change, left out on purpose. The two levels follow NHS and the owner kept the drowsiness wording."
+        },
+        {
+          "text": "Step 4, both, 4 low: Step 4 lost the conditions of tears, soft spot, amount of urine and unusual tiredness",
+          "resolution": "Corrected. NHS gives each sign as a change from normal; Russian differs from English."
+        },
+        {
+          "text": "Step 5, both, medium: “Stops feeding” and especially “перестал есть” can be understood as refusing solid food. The source specifically identifies stopping breast or bottle feeding, which a caregiver may overlook if the child still eats some solids.",
+          "resolution": "Corrected. NHS names stopping breast or bottle feeding; the Russian word can mean solid food."
+        },
+        {
+          "text": "Step 5, 6, 7, 8, both, 1 medium, 3 low: Details of vomiting, sips, water for feeds and pharmacist",
+          "resolution": "No change, left out on purpose. No change of an urgent action."
+        },
+        {
+          "text": "Step 6, 8, both, 2 low: Russian drops usual from food and small from sips",
+          "resolution": "Corrected. The English card and NHS have both words."
+        },
+        {
+          "text": "Step 7, 10, both, 4 medium, 1 low: Boiling time and fuller hygiene",
+          "resolution": "No change, left out on purpose. Left out for length (earlier decision)."
+        },
+        {
+          "text": "Step 8, both, high: For suspected cholera, the card goes directly from having no powder to feeds and water. It omits WHO's available alternative of mixing 6 teaspoons of sugar and half a teaspoon of salt in 1 litre of safe drinking water, which can provide oral rehydration when sachets are unavailable. WHO gives a home recipe for cholera; the owner decides for a child under 5.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Fallback without powder",
+          "resolution": "No change, left out on purpose. Getting help fast is the safe side and feeds continue."
+        },
+        {
+          "text": "Step 9, both, low: The blanket ban on juice and fizzy drinks follows the NHS advice for young children, but WHO lists juice and soda among alternative fluids for suspected cholera. The card does not distinguish the emergency situation in which no preferred fluids are available. NHS says no juice or fizzy drinks and WHO cholera lists them; the card keeps NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10, ru, 1 medium, 2 low: Russian step 10 says with cholera, limits safe water to handwashing and does not name bedding",
+          "resolution": "Corrected. English says possible cholera, use safe water, and clothes and bedding."
         }
       ]
     }

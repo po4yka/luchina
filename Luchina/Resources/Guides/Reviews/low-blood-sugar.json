@@ -1,5 +1,5 @@
 {
-  "content": "0646407b5ece064e",
+  "content": "703c1af7db8f565c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -249,6 +249,107 @@
         {
           "text": "Step 9, both, medium: The follow-up advice omits the NHS recommendation that people without diabetes who develop symptoms of low blood sugar see a doctor. This is relevant to the malnourished people included in the card's scope, even after a non-severe episode.",
           "resolution": "Corrected. Step 8 sends a person without diabetes to a doctor (NHS, See a GP if)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0646407b5ece064e",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to use the unconscious-person card if breathing is normal does not explicitly require reduced responsiveness. A reader could follow it for an alert person who cannot swallow safely, or even for any alert person breathing normally.",
+          "resolution": "Corrected. Step 1 now names the card only for a person who does not respond but breathes normally (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe for the rescuer and the person.",
+          "resolution": "No change, left out on purpose. A scene check is left out as in the earlier check: this is a medical state."
+        },
+        {
+          "text": "Step 2, en, medium: “You can use their glucagon injection” could mean that the injection is accessible. The NHS requires that the rescuer know how to use it, which the Russian version states more clearly.",
+          "resolution": "No change, the card already covers this. Step 2 says that you can use their glucagon injection, which includes knowing how."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to give sugar after glucagon omits the condition that recovery starts within 10 minutes. It also leaves unclear whether to proceed to steps 3 and 4 and potentially give a second dose immediately.",
+          "resolution": "No change, the card already covers this. Step 2 gives sugar only when the person is awake and can swallow; steps 4 and 6 give the repeat."
+        },
+        {
+          "text": "Step 2, ru, medium: «Не пришёл в себя» can mean that the person has not regained consciousness. The English version and the NHS use the broader condition of failure to recover within 10 minutes, which can include someone who is conscious but still responding abnormally.",
+          "resolution": "No change, the card already covers this. Step 2: the Russian phrase also means that the person is not back to normal, and the operator is already on the line."
+        },
+        {
+          "text": "Step 2, both, high: The card does not tell the rescuer to stay with the person until full recovery. Someone who starts to recover after glucagon could be left alone while still impaired.",
+          "resolution": "No change, left out on purpose. Steps 6 and 7 keep the helper with the person through the rechecks."
+        },
+        {
+          "text": "Step 3, both, low: The symptom list presents seizures alongside ordinary symptoms without identifying them as a sign of severe low blood sugar. This can obscure the seriousness of the situation.",
+          "resolution": "No change, left out on purpose. Step 1 handles the severe signs by response and swallowing."
+        },
+        {
+          "text": "Step 3, both, medium: The categorical instruction to give no sugar when the reading is not low is stronger than the passages support. The NHS self-treatment section also allows treatment on the basis of symptoms in someone with diabetes, although its checking section and the RCUK guidance use the measured threshold.",
+          "resolution": "No change, the source does not support this. RCUK says to treat if the value is low, and step 3 says to call if still unwell."
+        },
+        {
+          "text": "Step 3, both, high: “Do not delay the sugar” is an independent instruction without an immediate reminder that the person must be awake and able to swallow safely. A reader following the steps after an unsuccessful glucagon injection could act on it before reaching step 4.",
+          "resolution": "Corrected. Read in order, step 3 tells the helper not to delay sugar right after step 1 forbids it for an unresponsive person."
+        },
+        {
+          "text": "Step 3, 6, ru, 2 low: The Russian words for no means to measure in steps 3 and 6.",
+          "resolution": "No change, the card already covers this. Steps 3 and 6 keep the meaning; the step 3 replacement for remark 9 also widens the Russian words."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the RCUK tablet dose of 15–20 g. The NHS supports five tablets for people with diabetes, but the card gives no tablet dose at all for people with chronic malnutrition without diabetes.",
+          "resolution": "No change, left out on purpose. The owner accepted 5 tablets for diabetes; no other amount is added."
+        },
+        {
+          "text": "Step 4, both, medium: A handful of sweets is offered without specifying that the sweets must contain sugar. The warning about sugar-free products appears to apply only to the drink.",
+          "resolution": "Corrected. The source says sugary sweets, and sugar-free sweets would not treat the low value."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Amounts of drink and gel, and how to swallow the gel.",
+          "resolution": "No change, left out on purpose. The amounts stay out; step 4 says to hold part of the gel in the cheek."
+        },
+        {
+          "text": "Step 4, ru, low: «Сока» does not specify fruit juice, unlike the English version and both passages.",
+          "resolution": "Corrected. Russian step 4 says juice and English says fruit juice."
+        },
+        {
+          "text": "Step 4, both, low: The card presents all sugar sources as equivalent first choices for everyone in scope. RCUK gives tablets first, other dietary sugars if tablets are unavailable, and gel if oral glucose is unavailable. The NHS lists alternatives without that order for diabetic self-treatment.",
+          "resolution": "No change, left out on purpose. The order of the sugar sources does not stop the treatment."
+        },
+        {
+          "text": "Step 5, both, high: The immediate call instruction for someone responding abnormally who has been drinking alcohol or cannot receive glucagon comes after measurement and oral treatment. Someone still responsive enough to swallow could have emergency help delayed while the rescuer completes those steps.",
+          "resolution": "No change, left out on purpose. Step 1 calls at once if the person cannot swallow or does not respond; the short check in steps 3 and 4 is deliberate."
+        },
+        {
+          "text": "Step 5, both, medium: “Cannot give glucagon” does not explicitly include having an injection available but lacking the knowledge to use it. An untrained rescuer may miss this reason to call immediately.",
+          "resolution": "No change, the card already covers this. Step 5 says that you cannot give glucagon, which includes not knowing how."
+        },
+        {
+          "text": "Step 6, both, high: The sequence can lead a rescuer to wait another 10 minutes after the initial 15 minutes before calling despite no improvement. RCUK instructs the rescuer to call if the condition does not improve and does not require waiting for a second treatment to fail.",
+          "resolution": "No change, the source does not support this. The source sets no time for the call, and step 6 follows its repeat first."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: The repeat sugar and the return to step 1 in step 6 drop the word safely.",
+          "resolution": "Corrected. Step 1 and the source require safe swallowing."
+        },
+        {
+          "text": "Step 6, both, medium: A person whose sugar remains below 4 mmol/L after the second check but whose symptoms are improving has no clear next action. The card says to call only if there is no improvement, and step 7 requires a reading above 4 mmol/L.",
+          "resolution": "No change, left out on purpose. A rare in-between state; the NHS page is silent on it too."
+        },
+        {
+          "text": "Step 6, both, low: The repeat-treatment threshold is given only in mmol/L, although step 3 also addresses readers whose meters use mg/dL. They must look back to identify the corresponding threshold.",
+          "resolution": "No change, the card already covers this. Step 3 gives the mg/dL value."
+        },
+        {
+          "text": "Step 7, both, 2 low: The boundary value and the second unit in step 7.",
+          "resolution": "No change, left out on purpose. The card follows the NHS wording and step 3 gives both units."
+        },
+        {
+          "text": "Step 7, both, low: When measurement is impossible, the card permits food as soon as the person is better. RCUK specifies recovery from symptoms before the snack, while the NHS permits improvement together with a confirmed reading above 4 mmol/L.",
+          "resolution": "No change, the source does not support this. Step 7 asks for improvement and a reading if one is possible, which fits both sources."
         }
       ]
     }

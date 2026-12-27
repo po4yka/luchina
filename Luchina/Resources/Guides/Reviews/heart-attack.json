@@ -1,5 +1,5 @@
 {
-  "content": "34f6e68683fa45c2",
+  "content": "219cbe26e1ddb47f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -188,6 +188,87 @@
         {
           "text": "Step card, 1, 2, 3, 4, 5, 6, 8, both, 1 high, 3 medium, 11 low: Scene safety, Russian speech wording, adults, abbreviation, order of comfort, chair, dose, training limit, adults and aspirin, unknown allergy, \"as prescribed\", English wording, explanations, interface text.",
           "resolution": "No change, left out on purpose. Same as the first check; the dose follows the project rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "34f6e68683fa45c2",
+      "findings": [
+        {
+          "text": "Step 7, both, 2 high: NHS sends chest pain with nausea or a changed heartbeat to urgent advice. RCUK says to call for chest pain that sounds cardiac and NHS names a lower level for these cases.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, high: The requirement that there be no chest pain excludes sudden worsening of breathlessness accompanied by chest pain that does not meet the emergency criteria. The NHS gives no such exclusion.",
+          "resolution": "No change, the card already covers this. Chest pain is handled by step 1, so step 7 is only for breathing without it."
+        },
+        {
+          "text": "Step 4, both, high: Both sources specify 300 mg of aspirin. The card replaces this dose with an instruction to ask the operator, leaving readers without the dose if they cannot obtain an answer and potentially delaying treatment.",
+          "resolution": "No change, left out on purpose. By owner decision the card gives no aspirin amount and step 4 sends the reader to the operator."
+        },
+        {
+          "text": "Step 1, both, high: Step 1 limits the call to pain that squeezes, presses or spreads.",
+          "resolution": "Corrected. RCUK says to call for chest pain that sounds cardiac, and the owner notes say the card does so."
+        },
+        {
+          "text": "Step 1, both, 3 medium: Action without strong pain, pain in other places and vomiting.",
+          "resolution": "No change, left out on purpose. Step 1 gives the main signs and says an attack can happen without strong pain."
+        },
+        {
+          "text": "Step 3, 5, both, 2 medium: Order of rest, aspirin and staying with the person.",
+          "resolution": "No change, the card already covers this. Steps 3, 4 and 5 are all done while waiting."
+        },
+        {
+          "text": "Step 3, both, medium: The card directs readers to adult CPR without limiting the card's scope or that instruction to adults. The supplied heart attack passages do not establish that adult CPR instructions apply to every person covered by this card.",
+          "resolution": "No change, the card already covers this. The card CPR for an adult that step 3 names sends a child to the child card in its scope."
+        },
+        {
+          "text": "Step 4, both, medium: The phrase “this pain” is ambiguous. It could restrict aspirin to the particular pain patterns in step 1 or be understood as any chest pain, whereas the Resuscitation Council UK specifies chest pain that sounds cardiac.",
+          "resolution": "No change, the card already covers this. This pain in step 4 refers to the pain of step 1."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Step 4 tells to chew or dissolve in Russian and says dissolved in English.",
+          "resolution": "Corrected. RCUK asks for a chewable or dissolvable form of the medicine."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe. An untrained helper could approach someone in an unsafe location without first checking for danger.",
+          "resolution": "No change, left out on purpose. The scene check is left out of a card for chest pain."
+        },
+        {
+          "text": "Step 1, both, 2 low: Slow heartbeat and place of the burning.",
+          "resolution": "No change, the source does not support this. Step 1 lists these under signs of a heart attack and NHS names both."
+        },
+        {
+          "text": "Step 1, ru, 2 low: Russian words for fullness and sweating.",
+          "resolution": "No change, the source does not support this. The words name signs that the NHS passage gives."
+        },
+        {
+          "text": "Step 1, both, low: Turning on the speaker is presented as a mandatory step. The Resuscitation Council UK describes speakerphone use as preferable, especially when alone.",
+          "resolution": "No change, the source does not support this. Turning on the speaker is safe advice for the helper."
+        },
+        {
+          "text": "Step 2, ru, 1 medium, 1 low: Russian step 2 can tie skin colour to having passed out.",
+          "resolution": "Corrected. The English and NHS give lip and skin colour as a separate reason to call."
+        },
+        {
+          "text": "Step 3, both, low: The card uses absence of normal breathing as the CPR threshold, whereas the NHS heart attack passage says the person stops breathing. The broader wording appears elsewhere in the supplied guidelines for opioid poisoning, but the supplied cardiac arrest section does not explicitly define this threshold.",
+          "resolution": "No change, the card already covers this. Step 3 uses the CPR threshold of the CPR cards."
+        },
+        {
+          "text": "Step 3, ru, low: “Слушайте оператора” means to listen to the operator and is less explicit than the English instruction to follow the operator's directions.",
+          "resolution": "No change, the card already covers this. In step 3 the Russian words to listen to the operator carry the sense of following."
+        },
+        {
+          "text": "Step 5, both, 2 low: Reassurance and the chair.",
+          "resolution": "No change, the source does not support this. Step 5 asks for calm and allows a chair or lying down."
+        },
+        {
+          "text": "Step 7, ru, 2 low: Russian wording of step 7.",
+          "resolution": "No change, the source does not support this. It matches the English exclusions of severe difficulty and other emergency signs."
         }
       ]
     }

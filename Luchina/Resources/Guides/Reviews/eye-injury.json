@@ -1,5 +1,5 @@
 {
-  "content": "f38bf733273995ee",
+  "content": "2c9df984dc972140",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -177,6 +177,79 @@
         {
           "text": "Card, both, low: The interface says the material has not been reviewed by a medical professional but also displays «Checked on» or «Проверено» without identifying what was checked. Readers could mistake the date for a medical review of the card.",
           "resolution": "No change, left out on purpose. Interface text, not this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f38bf733273995ee",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The chemical burn passage specifies rinsing for about 1 hour. The card gives a minimum of 20 minutes and a different stopping condition, so rinsing could end substantially earlier than the burn guidance specifies. NHS eye injuries gives 20 minutes, NHS chemical burns about 1 hour; open owner point.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, medium: The card directs readers to call the emergency number for every chemical except shampoo. The eye injury passage specifies strong chemicals for emergency care, while the burn passage uses broader wording in the context of harmful chemicals. The card does not resolve this distinction for other mild products.",
+          "resolution": "No change, the source does not support this. The chemical burns page asks for an emergency call for any acid or chemical in the eyes."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to start rinsing precedes the instruction to put on gloves. A helper could already have contacted the chemical before reading the protection warning. The burn passage puts the call and gloves before handling the contamination.",
+          "resolution": "No change, the card already covers this. Step 1 names gloves right after the start of rinsing."
+        },
+        {
+          "text": "Step 1, ru, low: The comma before «и продолжайте» is unnecessary. The two coordinated imperatives share the same subject.",
+          "resolution": "No change, the source does not support this. The comma marks an added condition and changes no meaning."
+        },
+        {
+          "text": "Step 2, both, medium: The card directs readers to remove contaminated clothing while rinsing and omits both «carefully» and «if possible». The source puts careful removal before rinsing and allows for situations where removal is not possible.",
+          "resolution": "No change, left out on purpose. Qualifiers of clothing removal change no action."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to carefully brush dry chemicals off the skin. This matters if the chemical is also on the skin when the reader starts rinsing the eye or removing clothing.",
+          "resolution": "No change, left out on purpose. Dry chemical on the skin is in the burns card."
+        },
+        {
+          "text": "Step 2, ru, medium: «Возьмите средство с собой» tells the reader to take the substance or product. The English card and source specifically say to take the container, whose information may help with treatment.",
+          "resolution": "Corrected. The Russian word can mean a remedy and differs from the English container; step 2."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to follow packaging advice is confined to the chemical branch, which explicitly excludes shampoo. Readers following step 5 for shampoo or other minor cosmetic exposures may miss the source's instruction to follow the packaging advice.",
+          "resolution": "No change, left out on purpose. Packaging advice for shampoo is a rare case, left out as before."
+        },
+        {
+          "text": "Step 3, both, medium: The source prohibits even trying to remove an object that has pierced the eye. «Do not remove it» and «не вынимайте это» are less explicit about attempted removal.",
+          "resolution": "No change, left out on purpose. Not removing the object already forbids the attempt; an earlier note says the words were changed, but the card does not show it."
+        },
+        {
+          "text": "Step 4, both, high: The prohibition on driving appears only in the chemical and pierced-eye branches. Readers with other emergency signs, including changed vision, may think they can drive themselves to the emergency department. The source prohibits driving for all these emergencies.",
+          "resolution": "Corrected. Step 4 has no driving ban, and the source gives it for all emergency signs."
+        },
+        {
+          "text": "Step 4, both, medium: The card says only «call» or «звоните» without repeating the emergency number. A reader who goes directly to this step may be unsure whom to call.",
+          "resolution": "No change, the card already covers this. Step 3 names the emergency number and step 4 continues with Also."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the location of the severe pain. The source specifies severe pain in the eye, while the card could be read as referring to severe pain anywhere.",
+          "resolution": "No change, left out on purpose. A wider reading of severe pain is on the safe side."
+        },
+        {
+          "text": "Step 5, both, high: The broad condition «something that has not pierced the eye» overlaps with the emergency conditions in steps 1 and 4. A reader could choose the ordinary rinsing instructions for a high-speed impact or chemical exposure and delay emergency care.",
+          "resolution": "No change, the card already covers this. Steps 1, 3 and 4 come before the dust step and send these cases to emergency care."
+        },
+        {
+          "text": "Step 5, ru, medium: The Russian instruction omits the requirement to use plenty of water. Both the English card and the source specify a large quantity.",
+          "resolution": "Corrected. The Russian step 5 lacks the large amount of water that English has."
+        },
+        {
+          "text": "Step 6, both, medium: The source lists a very painful injury as an independent reason to seek urgent advice. The card covers severe pain as an emergency in step 4 but gives no urgent advice for readers who regard their pain as very painful yet below that emergency threshold.",
+          "resolution": "No change, the card already covers this. Steps 4 and 6 send severe pain and a worrying injury to care."
+        },
+        {
+          "text": "Step 6, en, low: «Not better after 24 hours» can mean that the eye has not fully recovered. The source says «not getting better», which refers to lack of improvement. The Russian wording more closely reflects the latter.",
+          "resolution": "No change, the source does not support this. The card wording asks for advice sooner, which is the safe side."
         }
       ]
     }

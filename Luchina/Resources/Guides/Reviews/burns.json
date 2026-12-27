@@ -1,5 +1,5 @@
 {
-  "content": "bda82f0b8b0a9a87",
+  "content": "c974ae432e60f562",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -522,6 +522,91 @@
         {
           "text": "Step 7, both, medium: The card replaces the specific threshold of a wound that has not healed after two weeks with the indefinite condition that it does not heal. Readers may delay seeking advice because they do not know when to act.",
           "resolution": "No change, left out on purpose. The format has no unit for weeks, as before; step 7 says to get advice if the wound does not heal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "bda82f0b8b0a9a87",
+      "findings": [
+        {
+          "text": "Card, both, 2 high: Voltage threshold and other low-voltage sources",
+          "resolution": "No change, left out on purpose. A helper cannot measure voltage; other sources are rare in a card about burns (earlier decision)."
+        },
+        {
+          "text": "Card, both, high: For household electricity, the card puts calling before switching off the power. The passage says to switch off the supply safely first.",
+          "resolution": "Corrected. nidirect says to switch off a household supply safely first; step text puts the call first, which reverses the earlier decision r1 9."
+        },
+        {
+          "text": "Card, both, 1 medium, 1 low: Last resort separation and the wider ban around high voltage",
+          "resolution": "No change, left out on purpose. Both keep the helper on the safe side (earlier decision)."
+        },
+        {
+          "text": "Card, both, 2 medium: Scope asks for a call where sources allow other ways",
+          "resolution": "No change, the card already covers this. Step 4 gives the hospital option and the scope keeps the faster way."
+        },
+        {
+          "text": "Card, both, low: The scope directs readers to a step named “Chemical burn”, but the displayed steps have no such heading. Giving the step number would make it easier to find quickly.",
+          "resolution": "No change, left out on purpose. Step 3 begins with the words for a chemical burn, so it is found without a heading."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Cooling time and substitutes for running water",
+          "resolution": "No change, the card already covers this. Step 1 says at least the set time and names bottled water first."
+        },
+        {
+          "text": "Step 1, ru, 2 low: Russian step 1 does not say that the object is hot or that the canned drink is cold",
+          "resolution": "Corrected. English says a cold canned drink and the scope says a hot object."
+        },
+        {
+          "text": "Step 2, ru, low: “Снимите рядом с ним одежду” can mean to take clothing off beside the burn. The intended instruction is to remove clothing and other items that are near the burn.",
+          "resolution": "Corrected. The Russian phrase can be read as undressing next to the burn or person."
+        },
+        {
+          "text": "Step 3, 6, both, 2 medium, 1 low: Protective clothing, clothing that cannot be removed, direction of film",
+          "resolution": "No change, left out on purpose. Rare case or detail; step 2 says not to move stuck things."
+        },
+        {
+          "text": "Step 3, 8, en, 2 low: English wording about running water and watching the person",
+          "resolution": "No change, the source does not support this. Both sentences are clear."
+        },
+        {
+          "text": "Step 4, both, medium: The card offers an emergency call as an alternative to going to an emergency department for limb blisters. The passage specifically directs people with these burns to an emergency department.",
+          "resolution": "No change, left out on purpose. A call instead of the trip is the safer side."
+        },
+        {
+          "text": "Step 4, both, low: The card omits facial burns from the list of possible delayed symptoms after smoke or fume inhalation. Readers may miss this sign, although the card already directs them to seek help after inhalation.",
+          "resolution": "No change, the card already covers this. Step 4 names a burn of the face."
+        },
+        {
+          "text": "Step 5, both, medium: The card requires a call for chemical and electrical burns but does not explicitly say that all such burns need hospital assessment. A reader could understand the call alone to be sufficient.",
+          "resolution": "No change, the card already covers this. Step 5 asks for a call for every such burn and the operator decides on hospital."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Sitting up comes late and is worded softly",
+          "resolution": "No change, left out on purpose. The position does not replace any urgent action."
+        },
+        {
+          "text": "Step 6, both, medium: The card places covering the cooled burn after instructions to go to hospital. Readers may leave before covering the burn, whereas the passages put covering immediately after cooling and removing nearby items.",
+          "resolution": "No change, left out on purpose. Cooling lasts long and the cover follows it; the trip to hospital does not depend on the film."
+        },
+        {
+          "text": "Step 7, both, low: “After cooling” appears to limit the prohibition on plasters and sticky dressings to that period. NHS gives the prohibition without this time condition.",
+          "resolution": "No change, left out on purpose. Before the end of cooling a reader has no reason to use a plaster."
+        },
+        {
+          "text": "Step 7, ru, low: “Растительное, сливочное или любое другое масло и жир” is an unclear coordination of alternatives and a final conjunction. It can obscure that each oil or fat is prohibited individually.",
+          "resolution": "No change, the source does not support this. The Russian ban covers every oil and fat."
+        },
+        {
+          "text": "Step 8, both, low: St John Ambulance advises seeking medical advice after a burn without a condition. The card limits this advice to uncertainty and specified risks, consistent with other passages that allow home treatment for minor burns.",
+          "resolution": "No change, left out on purpose. General advice for each small burn is left out because NHS allows home care (earlier decision)."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the two-week limit for a wound that has not healed. “Does not heal” and “не заживает” give readers no clear point at which to seek further advice and could delay care.",
+          "resolution": "No change, left out on purpose. Step 9 says to get advice if the wound does not heal; the format has no unit for weeks (earlier decision)."
         }
       ]
     }

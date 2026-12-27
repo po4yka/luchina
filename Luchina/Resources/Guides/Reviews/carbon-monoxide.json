@@ -1,5 +1,5 @@
 {
-  "content": "2727e5ef4d7bd441",
+  "content": "303c97a1ba9f3c9a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -132,6 +132,67 @@
         {
           "text": "Step 7, ru, low: The card does not ask for medical advice before return.",
           "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "2727e5ef4d7bd441",
+      "findings": [
+        {
+          "text": "Card, both, high: The scope appears to require either an alarm or symptoms near a listed appliance or engine. The NHS describes symptoms anywhere in an affected room or building, so readers who cannot identify a nearby source may dismiss poisoning.",
+          "resolution": "No change, left out on purpose. Scope also names the alarm; a wider symptom scope adds no action."
+        },
+        {
+          "text": "Card, both, 2 medium: Vomiting, flushed face and worsening indoors.",
+          "resolution": "No change, left out on purpose. Length; nausea and the other signs decide the action."
+        },
+        {
+          "text": "Card, ru, low: «Признаки могут проходить и слабеть на воздухе» omits the English statement that symptoms can return. It describes improvement without conveying the intermittent pattern.",
+          "resolution": "Corrected. Russian scope drops that signs come back, so English and Russian differ."
+        },
+        {
+          "text": "Card, ru, low: «Спутанность» alone is less clear than «спутанность сознания», which the Russian card uses in step 2 for the same symptom.",
+          "resolution": "No change, left out on purpose. Confusion is understood and step 2 has the full words."
+        },
+        {
+          "text": "Step 1, 4, both, 2 medium: Appliance off before exit and urgency of the gas call. Same decision as before: leave at once first; step 4 holds the gas call.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, high: The unconditional instruction to take others along could lead a reader to delay evacuation or attempt an unsafe rescue before leaving. The warning against going back covers only someone who has already left.",
+          "resolution": "No change, left out on purpose. Step 1 forbids going back for a person, as before."
+        },
+        {
+          "text": "Step 2, both, medium: The card directs everyone to call the emergency number, including people with only mild suspected symptoms and no alarm. The NHS distinguishes urgent medical advice for suspected symptoms from an emergency call or emergency department visit for specified severe symptoms. Health Canada recommends an emergency call when an alarm sounds. Health Canada says to call, NHS grades by signs; decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, medium: “Only outside” imposes a location requirement that the first aid passage does not specify. It could delay CPR if the person is already in a safe indoor location away from the affected building.",
+          "resolution": "No change, left out on purpose. The building is affected, so outside is the safe place, as before."
+        },
+        {
+          "text": "Step 3, en, low: “Gasping is not breathing” is more absolute than the preceding criterion of not breathing normally. Saying that gasping is not normal breathing would make the intended distinction clearer.",
+          "resolution": "No change, the source does not support this. RCUK treats agonal breathing as not normal breathing."
+        },
+        {
+          "text": "Step 3, both, medium: The referral for a poorly responsive person breathing normally does not flag the exception for trauma. If the person was injured when they collapsed, the first aid guidelines explicitly prohibit placing them in the recovery position. The referenced card was not supplied, so its handling of this exception cannot be verified.",
+          "resolution": "No change, the card already covers this. The card Unconscious but breathing holds the limits, as recorded before; I did not reread it."
+        },
+        {
+          "text": "Step 5, both, medium: The card makes a hospital check mandatory for anyone who might be poisoned. The NHS requires a hospital check for people who have carbon monoxide poisoning and directs people with suspected symptoms to seek urgent medical advice, with a separate emergency threshold.",
+          "resolution": "No change, left out on purpose. Hospital check for any possible poisoning is the cautious rule kept before."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives professional repair as the sole condition for returning. The NHS also says that people who suspect poisoning must obtain medical advice before returning. Calling the emergency service does not necessarily mean that advice has been received.",
+          "resolution": "No change, left out on purpose. Medical advice before return is care after the event; step 5 sends to hospital."
+        },
+        {
+          "text": "Step 6, both, low: The prohibition covers all listed appliances and other fuel-burning appliances until the problem is fixed. The NHS limits its instruction to appliances suspected of producing carbon monoxide, and neither passage explicitly imposes this wider prohibition.",
+          "resolution": "No change, left out on purpose. Wider ban on fuel appliances is kept as before."
         }
       ]
     }

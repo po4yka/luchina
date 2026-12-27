@@ -1,5 +1,5 @@
 {
-  "content": "4cfdb9332059fafe",
+  "content": "8384504decedf365",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -79,6 +79,83 @@
         {
           "text": "Step 5, both, medium: The card does not say to cover the nose and mouth.",
           "resolution": "No change, left out on purpose. Left out for length: it is not needed to start crawling, and the card \"Fire at home\" has it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4cfdb9332059fafe",
+      "findings": [
+        {
+          "text": "Step card, 1, both, 2 medium, 1 low: Buildings, cloth over the face and closing doors behind.",
+          "resolution": "No change, left out on purpose. As in the earlier check, or not needed to reach the room."
+        },
+        {
+          "text": "Step 1, both, medium: The card tells readers to check the door with the back of the hand but does not explicitly tell them to feel the handle too. A reader could check only the door surface.",
+          "resolution": "No change, the card already covers this. Step 1 names the door and the handle."
+        },
+        {
+          "text": "Step 1, both, low: The card extends the prohibition on opening a warm door to a warm handle. Ready.gov specifies a hot handle, while the UK passages specify a warm door without mentioning the handle.",
+          "resolution": "No change, the source does not support this. A warm handle is a stricter and safe limit."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to be ready to shut the door quickly if there is fire or heavy smoke. It tells readers to shut it only after describing what they encounter.",
+          "resolution": "No change, the card already covers this. Step 1 says to shut the door."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to gather everyone has no qualification for someone who cannot be reached. A reader might delay taking shelter or calling for help while trying to reach that person.",
+          "resolution": "No change, left out on purpose. A rare case; step 3 reports a missing person."
+        },
+        {
+          "text": "Step 2, both, low: “Other cracks” and «Другие щели» could mean every crack in the room. The source specifies cracks around doors, so the broader instruction could delay the emergency call.",
+          "resolution": "No change, the source does not support this. After the door gap the words read as cracks at the door."
+        },
+        {
+          "text": "Step 2, ru, low: «Постелью» can mean the bed itself and is less precise than «постельными принадлежностями». Step 6 uses a different expression for the same material.",
+          "resolution": "Corrected. The Russian word in step 2 can mean the bed itself."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Unknown location and the Russian words for a missing person.",
+          "resolution": "No change, left out on purpose. The operator asks; no unsafe action."
+        },
+        {
+          "text": "Step 4, ru, low: «Машите из окна ... фонариком» tells readers to wave the flashlight and does not make clear that they should use its light to signal. The English text and source specify signalling with a flashlight.",
+          "resolution": "No change, the source does not support this. Waving a torch is a signal."
+        },
+        {
+          "text": "Step 5, 6, both, 1 medium, 1 low: Window escape from the first floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, en, low: “May you get out” expresses permission more strongly than the source’s “may be able to escape.” The Russian «иногда можно» preserves more of the uncertainty about whether escape is possible.",
+          "resolution": "No change, the source does not support this. The English condition is limited by Only and by the heights."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to throw bedding down without telling readers to put it where they will land. The source specifies using it to cushion the fall.",
+          "resolution": "No change, left out on purpose. Throwing down from the window puts the bedding below."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to leave the bedding at the door is a reasonable inference from its smoke-blocking purpose, but none of the passages explicitly gives this restriction.",
+          "resolution": "No change, the source does not support this. Keeping the door bedding follows from its purpose."
+        },
+        {
+          "text": "Step 6, en, low: The English instruction omits “carefully” when telling readers to lower themselves. The Russian text retains this qualification.",
+          "resolution": "Corrected. English step 6 lacks carefully and Russian has it."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Order within step 6 and the blanket.",
+          "resolution": "No change, left out on purpose. One step is read as a whole; a towel is enough."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not tell readers to account for everyone once outside. Without this check, they may fail to identify and report a missing person promptly.",
+          "resolution": "No change, the card already covers this. Step 7 says to report a missing person."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not tell readers to call the emergency number once outside if they could not call from the room. Step 1 allows for a room without a phone, so the fire could remain unreported.",
+          "resolution": "No change, left out on purpose. Step 3 gives the call; a rare case without a phone."
         }
       ]
     }

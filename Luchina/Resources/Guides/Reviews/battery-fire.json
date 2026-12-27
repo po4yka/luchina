@@ -1,5 +1,5 @@
 {
-  "content": "daa25777dc34dfce",
+  "content": "30140768b75c4da2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -148,6 +148,91 @@
         {
           "text": "Step 8, ru, medium: The card no longer says to unplug the charger.",
           "resolution": "No change, left out on purpose. Left out for length: preparation; the fire rules of step 8 stay."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "daa25777dc34dfce",
+      "findings": [
+        {
+          "text": "Card, both, low: The title refers to lithium batteries generally, while the scope and source concern lithium-ion batteries specifically. A reader who sees only the title could apply the card more widely.",
+          "resolution": "No change, left out on purpose. Title kept because other cards refer to it; scope says lithium-ion."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction not to stop to investigate the fire is missing. A reader could delay escape to check the device or find the source of the smoke.",
+          "resolution": "No change, the card already covers this. Step 1 says to get out at once and not to try to put it out or collect things."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to cover the nose and mouth with a cloth if possible while escaping through smoke.",
+          "resolution": "No change, left out on purpose. Length, as decided before."
+        },
+        {
+          "text": "Step 2, both, 2 low: Door handle touch and smoke around the door.",
+          "resolution": "No change, the source does not support this. Harmless caution; the owner note traces the door check to Ready.gov, which I did not check."
+        },
+        {
+          "text": "Step 2, 3, both, 1 medium, 3 low: Wording of door, crawl and after-exit sentences.",
+          "resolution": "No change, left out on purpose. Each is understood and the two languages agree in action."
+        },
+        {
+          "text": "Step 3, both, medium: The card says to report anyone missing but omits the instruction to account for everyone at the agreed meeting point. A missing person could go unnoticed.",
+          "resolution": "No change, left out on purpose. Meeting place left out for length, as before."
+        },
+        {
+          "text": "Step 4, ru, medium: The Russian text tells the reader to call for help through the window but omits the explicit instruction to open it.",
+          "resolution": "No change, the card already covers this. Russian step 4 says to call for help into the window."
+        },
+        {
+          "text": "Step 4, both, 2 low: What blocks the gap and the order of the call.",
+          "resolution": "No change, left out on purpose. Length; no change of action."
+        },
+        {
+          "text": "Step 4, both, medium: “Do not jump” applies without qualification. The source limits this warning to upper floors and explicitly says to wait for rescue.",
+          "resolution": "No change, the source does not support this. Step 4 is for a person who cannot get out, so a usable ground floor exit is not this case."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 1 low: Signs of the device, lumps, slow charging and suspected damage.",
+          "resolution": "No change, left out on purpose. Step 6 names swelling, heat, sounds, smell, charging faults, falls and crashes."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to stop using and unplug a hot, swollen, noisy or unusually smelling battery, but the explicit prohibition on using or charging a battery applies only to the second list of signs. A reader could resume charging after the first signs disappear.",
+          "resolution": "No change, the card already covers this. Step 6 says to stop using the battery and unplug it, and step 7 treats it as dangerous."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the conditional step of moving the device away from flammable materials before leaving, using tongs or gloves and only if safe. Leaving it next to flammable materials could expose the reader or others to a spreading fire.",
+          "resolution": "No change, left out on purpose. Moving a dangerous device is optional in the source; kept out as in the owner note."
+        },
+        {
+          "text": "Step 6, both, medium: “Go away from it” and “отойдите подальше” could mean moving a short distance while remaining in the same area. The source says to leave the area.",
+          "resolution": "No change, left out on purpose. Going away from it is enough for a device with no smoke or fire."
+        },
+        {
+          "text": "Step 6, both, low: The card says the battery can explode without warning. The Scottish passage explicitly applies “without warning” to overheating and catching fire, while discussing explosions separately.",
+          "resolution": "No change, left out on purpose. The source warns of fire and explosion; the joined sentence does no harm."
+        },
+        {
+          "text": "Step 7, both, medium: The prohibition on taking a battery with warning signs to a recycling centre before obtaining advice is stronger than the source. The source recommends checking local disposal guidance but does not impose this transport restriction or sequence.",
+          "resolution": "No change, the source does not support this. The owner note already declares this cautious rule as ours."
+        },
+        {
+          "text": "Step 7, ru, high: The added instruction “сдайте его в пункт приёма” tells readers to take any lithium-ion battery to a collection point, potentially overriding the preceding warning about damaged batteries. The English version contains no such unconditional instruction, and the source says only that most local centres accept these batteries.",
+          "resolution": "Corrected. Russian step 7 adds take it to a collection point, which English lacks and which contradicts its first sentence."
+        },
+        {
+          "text": "Step 8, both, 3 medium: Unplug after charge, sockets, leads and product-specific charger.",
+          "resolution": "No change, left out on purpose. Preparation detail, left out for length as before."
+        },
+        {
+          "text": "Step 8, both, 3 low: Away from home, way out and the Russian list.",
+          "resolution": "No change, left out on purpose. Each place or state is listed and a reader does not need both."
+        },
+        {
+          "text": "Step 8, both, low: “Anything that is charging” and “то, что заряжается” can be understood to mean only the battery or device receiving the charge. The source explicitly prohibits covering the charger as well.",
+          "resolution": "No change, left out on purpose. Do not cover anything that is charging takes in the charger."
         }
       ]
     }

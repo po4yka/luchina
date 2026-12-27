@@ -1,5 +1,5 @@
 {
-  "content": "bf54de2c6850a542",
+  "content": "a73950b631b135ac",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -99,6 +99,71 @@
         {
           "text": "Card, both, low: Interface labels could look like a medical review.",
           "resolution": "No change, left out on purpose. This is interface text, not part of the card file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "bf54de2c6850a542",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card does not explicitly say to call whenever a stroke is suspected, including a suspected past stroke. Readers may interpret the 24-hour condition as a cutoff for seeking emergency help after symptoms have stopped.",
+          "resolution": "No change, the card already covers this. Step 2 gives the 24 hour limit of the NHS."
+        },
+        {
+          "text": "Step 3, both, high: The card puts the face, arm and speech checks before assessment of responsiveness and breathing. This could delay CPR for someone who is already unresponsive and not breathing normally.",
+          "resolution": "No change, left out on purpose. Step 2 calls first and step 3 gives CPR; the order is deliberate (commit 7b9d7e5)."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe for the rescuer.",
+          "resolution": "No change, left out on purpose. As in the earlier check: a medical state."
+        },
+        {
+          "text": "Step 2, both, medium: The rule that one sudden sign is enough, combined with step 4, directs readers to call an ambulance even for isolated nausea, vomiting or a fall without any suspicion of stroke. The passages list these as possible symptoms but do not explicitly establish that broad calling rule.",
+          "resolution": "No change, the source does not support this. NHS lists these signs with a call."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not explain that agonal breathing must not lead to the recovery position. An untrained reader could mistake gasping for normal breathing and select the wrong card.",
+          "resolution": "No change, the card already covers this. The card Unconscious but breathing says that gasping is not normal breathing."
+        },
+        {
+          "text": "Step 4, both, 3 medium: Coordination, word finding and one eye.",
+          "resolution": "No change, left out on purpose. Step 4 and the scope cover balance, speech and sight."
+        },
+        {
+          "text": "Step 6, both, medium: The condition that an ambulance can come makes the prohibition on someone else driving the patient conditional. The CDC gives no such exception, and the passages do not establish an alternative transport rule when an ambulance is unavailable. NHS forbids only driving yourself, CDC also forbids being driven; the owner question is open.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, low: The arm question reverses the direction of the other checks. A yes answer generally indicates normal arm function but a possible stroke sign in the face and speech questions, which could confuse a hurried reader.",
+          "resolution": "Corrected. A yes to the arm question means normal, the opposite of the other two checks."
+        },
+        {
+          "text": "Step 2, 3, both, 2 low: Also for yourself and the second call.",
+          "resolution": "No change, the source does not support this. The meaning is clear in both languages."
+        },
+        {
+          "text": "Step 3, both, low: The claim that the linked unconsciousness card includes instructions for injuries cannot be verified from the supplied passages. This matters because the source specifically prohibits the recovery position in trauma.",
+          "resolution": "No change, the source does not support this. The card Unconscious but breathing has the injury step."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the CDC qualification that a severe headache has no known cause. The NHS lists a severe headache without that qualification, so the broader wording has support from one source.",
+          "resolution": "No change, left out on purpose. The NHS lists a severe headache without a limit."
+        },
+        {
+          "text": "Step 4, en, low: “Difficulty speaking or understanding” leaves the object of understanding unspecified. The Russian version and the CDC specifically refer to understanding speech.",
+          "resolution": "Corrected. English step 4 does not say understanding speech and Russian does."
+        },
+        {
+          "text": "Step 4, ru, low: “Спутанность или потеря памяти” can be read as two problems with memory, obscuring confusion as a separate symptom. “Спутанность сознания или потеря памяти” would make the distinction clear.",
+          "resolution": "No change, the source does not support this. The Russian words are read as two signs."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to note the onset time comes after the additional symptom list and the directions to other cards. A reader who switches cards may miss the time-recording instruction altogether.",
+          "resolution": "No change, left out on purpose. A helper who does CPR gets questions from the operator."
         }
       ]
     }

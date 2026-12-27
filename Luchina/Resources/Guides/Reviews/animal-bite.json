@@ -1,5 +1,5 @@
 {
-  "content": "dc3a31aaebbe0bda",
+  "content": "c60f3d02bc9c1d2b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -216,6 +216,91 @@
         {
           "text": "Step 10, both, low: The card presents the prevention instructions as universal, while the NHS passage frames them as advice for travel abroad. This changes the stated context of the recommendations.",
           "resolution": "No change, left out on purpose. The advice is safe at home too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dc3a31aaebbe0bda",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium: Scope leaves out human scratches and nibbles",
+          "resolution": "No change, left out on purpose. The wider scope only adds washing and care; steps 4 and 6 name nibbling (earlier decision)."
+        },
+        {
+          "text": "Card, both, medium: The scope and step 6 describe saliva exposure only through licking. They can exclude other direct contact of infected saliva with the eyes, mouth or broken skin.",
+          "resolution": "No change, left out on purpose. Saliva that reaches eyes or broken skin other than by a lick is a rare case."
+        },
+        {
+          "text": "Card, ru, low: «Вы коснулись летучей мыши» suggests that the person touched the bat. It may exclude contact initiated by the bat, which the English scope and the source include.",
+          "resolution": "Corrected. Russian scope says the person touched the bat; English scope and step 6 mean any direct contact."
+        },
+        {
+          "text": "Step 1, both, medium: The initial assessment omits checking whether the injured person responds and breathes normally. A helper could proceed with wound care despite a more immediate threat to life.",
+          "resolution": "No change, left out on purpose. A bite seldom changes breathing; the call and the card Severe bleeding cover a serious injury."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to press firmly with a cloth applies to every open chest wound and conflicts with the following instruction to leave it uncovered. The source permits direct pressure only when necessary to control localised bleeding and requires the opening to remain exposed.",
+          "resolution": "Corrected. Step 1 tells to press with a cloth on any open chest wound and then not to cover it; RCUK allows pressure only to control bleeding."
+        },
+        {
+          "text": "Step 1, both, medium: The wording can make finding a clean cloth seem necessary before applying pressure. The source calls for immediate direct manual pressure before applying a dressing.",
+          "resolution": "No change, left out on purpose. The card Severe bleeding, named in step 1, gives the pressure method."
+        },
+        {
+          "text": "Step 2, 3, both, 1 high, 1 medium, 1 low: Washing first can delay a torn-off part, and step 2 English wording about the driver is awkward",
+          "resolution": "Corrected. RCUK asks to retrieve the part and take it to hospital as quickly as possible; step 2 says to wash first."
+        },
+        {
+          "text": "Step 2, ru, low: «Пусть отвезёт другой человек или скорая» leaves the action of calling an ambulance implicit. The English version explicitly tells the reader to call one.",
+          "resolution": "No change, the source does not support this. The Russian sentence names the ambulance as the one that takes the person, which is clear."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Liquid for the cloth, no ice, label on the container",
+          "resolution": "No change, left out on purpose. Details of RCUK that hospital transport does not depend on."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Washing time for human bites and method for eyes or mouth",
+          "resolution": "No change, left out on purpose. The WHO time is safe for every bite; step 4 washes only wounds and skin."
+        },
+        {
+          "text": "Step 4, 5, both, 1 medium, 1 low: Endpoint of squeezing and gentle drying",
+          "resolution": "No change, left out on purpose. Small details of the NHS method."
+        },
+        {
+          "text": "Step 4, both, medium: The exclusion for heavy bleeding and open chest wounds grammatically applies only to the washing sentence. The separate squeezing instruction could be applied to an open chest bite or a wound whose bleeding has just been controlled.",
+          "resolution": "No change, left out on purpose. Squeezing a chest bite that does not bleed is a rare case; step 1 says not to cover it."
+        },
+        {
+          "text": "Step 4, ru, 2 low: Russian step 4 has an ambiguous double condition and an unclear word for nibbled skin",
+          "resolution": "Corrected. Step 2 and step 6 already use the clear forms."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Help after every exposure and purpose of the help",
+          "resolution": "No change, left out on purpose. Asking for help every time is the safe side; step 7 names rabies."
+        },
+        {
+          "text": "Step 6, both, 2 low: Vaccine sentence can be read as a new dose and the Russian lacks a comma",
+          "resolution": "Corrected. NHS means an earlier vaccination does not remove the need for care."
+        },
+        {
+          "text": "Step 8, both, 2 low: Step 8 gives a closed list and uses a word for animal hair only",
+          "resolution": "Corrected. NHS gives the objects as examples; the English says hair and covers human bites."
+        },
+        {
+          "text": "Step 9, both, 3 low: Details of the infection signs",
+          "resolution": "No change, left out on purpose. Broader triggers are safe; step 9 compares with the skin around in English and the Russian keeps the sense."
+        },
+        {
+          "text": "Step 9, ru, medium: «Жар или озноб» does not explicitly include feeling cold without shivering. The English version and the source list feeling cold as a separate reason to seek urgent help.",
+          "resolution": "No change, the source does not support this. The Russian word for shivering chills includes feeling cold."
+        },
+        {
+          "text": "Step 10, both, low: The warning prohibits touching wild or stray animals but omits the advice to avoid approaching them. A reader could still go near an apparently healthy animal and risk another exposure.",
+          "resolution": "No change, left out on purpose. Step 10 says not to touch such animals; not approaching is prevention."
         }
       ]
     }

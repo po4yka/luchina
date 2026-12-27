@@ -1,5 +1,5 @@
 {
-  "content": "3223729beef9aeca",
+  "content": "9eaea0dd046ca14f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -164,6 +164,91 @@
         {
           "text": "Step 10, en, low: Step 10 does not mention the operator.",
           "resolution": "No change, left out on purpose. Left out for length: the operator gives the instructions on the phone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3223729beef9aeca",
+      "findings": [
+        {
+          "text": "Card, en, high: English scope speaks only of fire not reaching the home.",
+          "resolution": "Corrected. The Russian scope names both fire and smoke."
+        },
+        {
+          "text": "Card, both, low: The passages recommend knowing the building’s fire plan but do not establish the precise boundary between following that plan and following the home evacuation instructions.",
+          "resolution": "No change, the source does not support this. The scope uses the building plan only as the sources do for a fire elsewhere."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: A burning pan and water on it.",
+          "resolution": "No change, the card already covers this. Step 2 sends a burning pan to the card Kitchen fire."
+        },
+        {
+          "text": "Step 2, both, medium: The exception permits fighting a small fire without mentioning the instruction to read the extinguisher instructions before use and avoid putting yourself in danger. This matters for untrained readers who decide to use an extinguisher.",
+          "resolution": "No change, left out on purpose. Extinguisher use is left out of step 2, which limits fighting to a very small fire."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Water on electrical equipment and any burning battery.",
+          "resolution": "No change, the source does not support this. Both wider rules in step 2 err to the safe side."
+        },
+        {
+          "text": "Step 2, ru, medium: Russian step 2 names only a frying pan.",
+          "resolution": "Corrected. The English says a burning pan."
+        },
+        {
+          "text": "Step 2, ru, low: «Аккумулятор» refers to a rechargeable battery, whereas the English instruction covers batteries generally. The two versions therefore direct different readers to the lithium battery card.",
+          "resolution": "No change, the source does not support this. The Russian word matches the title of the battery card."
+        },
+        {
+          "text": "Step 3, both, low: The card applies the warm threshold to the handle as well as the door. The UK passages specify a warm door, while the US passage specifies a hot doorknob or door.",
+          "resolution": "No change, the card already covers this. Step 3 checks the door and the handle for warmth."
+        },
+        {
+          "text": "Step 3, both, medium: After opening a door and finding heavy smoke or fire, the card says to shut it but does not explicitly direct the reader to another escape route. The earlier instruction to use another route is attached only to the checks before opening.",
+          "resolution": "No change, left out on purpose. Step 3 gives another way out for a warm door and step 5 the case of no way out."
+        },
+        {
+          "text": "Step 4, both, low: The absolute prohibition on lifts agrees with Fire Kills but omits the US Fire Administration exception when the fire department directs residents to use one. The sources differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, ru, 2 low: Russian wording of the lift and the fire alarm.",
+          "resolution": "No change, the source does not support this. The sentences of step 4 are understandable."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Vents and a room with a phone.",
+          "resolution": "No change, left out on purpose. Step 5 gives the main actions and names the card Trapped by a fire."
+        },
+        {
+          "text": "Step 5, both, medium: The card gives no immediate alternative for attracting attention if the trapped reader cannot make a call. The sources describe shouting or signalling at a window, which may be critical if the reader cannot summon help by phone.",
+          "resolution": "No change, the card already covers this. The card Trapped by a fire that step 5 names gives the signals."
+        },
+        {
+          "text": "Step 6, en, low: «Say where any person or animal is still inside» is difficult to parse and may suggest that a precise location is required before reporting someone trapped. The source calls for reporting trapped people and pets even without a stated location.",
+          "resolution": "No change, the source does not support this. Step 6 asks to report who is still inside and where."
+        },
+        {
+          "text": "Step 7, both, medium: The card tells readers to report missing people but omits gathering at the agreed outside meeting point and checking that everyone is accounted for. Without that check, a missing person may go unnoticed or be reported late.",
+          "resolution": "No change, left out on purpose. The meeting point is left out, and step 7 reports a missing person at once."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian version prohibits returning for people, animals or belongings but omits the separate unconditional instruction to stay out. The source prohibits going back inside for any reason.",
+          "resolution": "No change, the card already covers this. Step 7 in Russian forbids going back for people, animals and things."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: Rolling until out and smothering.",
+          "resolution": "No change, the card already covers this. The card Clothes on fire that step 8 names gives both."
+        },
+        {
+          "text": "Step 8, en, low: The English version says to cover the face without specifying the hands. The Russian version and Ready.gov explicitly say to use the hands.",
+          "resolution": "No change, the card already covers this. Covering the face in step 8 is done with the hands."
+        },
+        {
+          "text": "Step 9, both, medium: The first aid instructions do not explicitly require checking that the scene is safe before approaching the person or starting CPR. Although this step follows the evacuation instructions, a reader who goes directly to it could attempt treatment in danger.",
+          "resolution": "No change, the card already covers this. The earlier steps move the reader and the person out before step 9."
         }
       ]
     }

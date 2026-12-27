@@ -1,5 +1,5 @@
 {
-  "content": "3e05700075da9763",
+  "content": "e86e56df16acc57b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -577,6 +577,95 @@
         {
           "text": "Step 9, 10, both, 2 medium, 3 low: Extra filter, pH, advice and timing detail.",
           "resolution": "No change, left out on purpose. Filter order and filter ratings, pH, wider exposure wording and preparing early change no safety action on this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3e05700075da9763",
+      "findings": [
+        {
+          "text": "Card, both, medium: The claim that ordinary filters do not remove heavy metals, salts or most other chemicals is unsupported. The EPA makes this statement about boiling and disinfection, while the passages on filters discuss microorganisms and particles.",
+          "resolution": "No change, left out on purpose. The passages name boiling and disinfection only; adding ordinary filters errs on the side of caution."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to use bottled or stored water omits the requirement that bottled water be safe and stored water be properly prepared and stored. A reader could use a contaminated reserve without treating it.",
+          "resolution": "No change, left out on purpose. A bottled or stored reserve is by meaning prepared water (EPA)."
+        },
+        {
+          "text": "Step 1, ru, medium: The shared phrase «только с безопасной водой» does not fit all the verbs grammatically. In particular, «Пейте … только с безопасной водой» fails to say clearly that the water itself must be safe to drink.",
+          "resolution": "Corrected. The Russian of step 1 says to drink with safe water, which is broken grammar."
+        },
+        {
+          "text": "Step 1, 2, both, 1 medium, 4 low: Extra detail on drinks, water sources and collection",
+          "resolution": "No change, left out on purpose. The list of uses and the boil or disinfect step cover the risk."
+        },
+        {
+          "text": "Step 3, both, low: The card extends the specific instruction to contact the health department to suspected radioactive contamination. The CDC explicitly gives that instruction for fuel and toxic chemicals, although it also warns that radioactive contamination cannot be made safe by boiling or disinfection.",
+          "resolution": "No change, left out on purpose. Asking the health service about radioactive material is the safe side."
+        },
+        {
+          "text": "Step 3, ru, low: «Проверить воду» can suggest an informal inspection. The English card and the EPA call for testing the water after flooding.",
+          "resolution": "No change, left out on purpose. Checking the water of a flooded well is close enough in Russian."
+        },
+        {
+          "text": "Step 4, both, medium: The card tells readers to boil or disinfect before telling them to check whether the water is still cloudy and prefer boiling. Readers may already have chosen chemical treatment before reaching the warning about its reduced effectiveness.",
+          "resolution": "No change, the card already covers this. Step 4 says in its last sentence to boil cloudy water if possible."
+        },
+        {
+          "text": "Step 4, both, low: The card makes settling mandatory before filtering and permits decanting alone before chemical disinfection. The CDC allows filtering or settling and decanting under boiling, while the EPA directs readers to settle and filter cloudy water before using bleach.",
+          "resolution": "No change, left out on purpose. The card gives one safe order for cloudy water, and boiling or disinfection follows."
+        },
+        {
+          "text": "Step 5, both, low: The 1,000 m threshold matches the EPA's metric figure, but the EPA pairs it with 5,000 feet, while the CDC and NPS specify 6,500 feet. The card adopts the lowest stated threshold without resolving the discrepancy, so some readers will boil longer than the other passages require.",
+          "resolution": "No change, left out on purpose. The lowest threshold of EPA is the safe side."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian text omits “household” from the description of liquid chlorine bleach. «Жидкий хлорный отбеливатель» is broader than the product category specified in English and in the sources.",
+          "resolution": "No change, left out on purpose. The next Russian sentence limits the choice to a regular bleach for disinfection."
+        },
+        {
+          "text": "Step 6, both, medium: Telling readers to skip both following steps when the label has drinking-water instructions also removes the card's instructions to stir, wait at least 30 minutes and store the water safely. The CDC gives these instructions after its direction to follow the label, and a label may provide only a dose.",
+          "resolution": "No change, left out on purpose. Earlier decision: CDC puts the label first, and the steps that follow are for a label with no instructions."
+        },
+        {
+          "text": "Step 7, both, low: The card excludes all concentrations outside 5% to 9% when drinking-water instructions are absent. The CDC also provides a usable dose for 1% sodium hypochlorite, 10 drops per litre, which could matter when tablets are unavailable.",
+          "resolution": "No change, left out on purpose. For another strength step 7 sends the reader to tablets."
+        },
+        {
+          "text": "Step 7, both, low: “Double this quantity” and «вдвое больше» leave the reader to identify which quantity to double. The source explicitly doubles the bleach dose, which means 4 drops for the same litre of water.",
+          "resolution": "No change, the source does not support this. The quantity is the number of drops just named in the same sentence."
+        },
+        {
+          "text": "Step 8, en, medium: “If it does not” refers to smelling slightly of chlorine and could be read as including water with a strong chlorine smell. The Russian version more clearly restricts the repeat dose to water with no smell.",
+          "resolution": "Corrected. The English If it does not can include a strong smell, while the Russian says no smell."
+        },
+        {
+          "text": "Step 8, 9, both, 2 low: Which taste and which thyroid problem",
+          "resolution": "No change, left out on purpose. The meaning is clear enough."
+        },
+        {
+          "text": "Step 9, both, medium: The warning tells vulnerable readers not to use iodine, but does not explicitly tell them to avoid drinking water that someone else has disinfected with iodine. The CDC warning applies directly to drinking that water.",
+          "resolution": "No change, left out on purpose. Step 9 says who must not use iodine, which covers drinking such water."
+        },
+        {
+          "text": "Step 9, both, low: The reduced effectiveness against some parasites is stated only for tablets here. Readers using disinfectant drops could miss that the CDC applies this limitation to chemical disinfectants generally.",
+          "resolution": "No change, the card already covers this. Step 6 says that bleach works less well than boiling against some parasites."
+        },
+        {
+          "text": "Step 9, both, low: The storage instruction for water treated with tablets or drops requires a cover but omits the requirement that it fit tightly.",
+          "resolution": "No change, the card already covers this. Steps 5 and 8 ask for a tight cover."
+        },
+        {
+          "text": "Step 10, both, low: The card tells readers to maintain the filter according to the manufacturer's instructions but omits the instruction to follow those directions when operating it. Incorrect use could compromise filtration.",
+          "resolution": "No change, left out on purpose. Maintaining the filter as the maker says includes its use."
+        },
+        {
+          "text": "Step 11, both, medium: The card narrows the advice to seek medical help after possible exposure to contaminated water to people who drank it or think it made them ill. The NPS also advises consultation after potential exposure without specifying ingestion or requiring symptoms.",
+          "resolution": "No change, the card already covers this. Step 11 includes water that can be contaminated."
         }
       ]
     }

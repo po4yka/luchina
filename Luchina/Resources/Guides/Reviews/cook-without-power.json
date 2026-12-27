@@ -1,5 +1,5 @@
 {
-  "content": "c518279e62470c0b",
+  "content": "0ea39e9b32b305b7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -248,6 +248,83 @@
         {
           "text": "Step 10, both, 3 medium: Extra monoxide advice.",
           "resolution": "No change, the card already covers this. The card calls for more signs than the source requires, forbids return even when better, and sends to the monoxide card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c518279e62470c0b",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to eat canned food comes before the warnings about abnormal contents and possible flood-water exposure. A reader who stops after step 1 could eat unsafe food from an apparently intact can.",
+          "resolution": "No change, left out on purpose. The warnings are in the next step of the same card."
+        },
+        {
+          "text": "Step 1, 7, both, 2 medium: Food that needs water, thorough washing and clean utensils",
+          "resolution": "No change, left out on purpose. Small kitchen details; step 7 asks to wash the can with safe water."
+        },
+        {
+          "text": "Step 2, both, medium: The discard instruction omits unusual texture. Food can have an abnormal texture without an obvious change in appearance or smell.",
+          "resolution": "No change, left out on purpose. Unusual look and smell lead to discard; texture is a small addition."
+        },
+        {
+          "text": "Step 3, both, medium: The passages disagree about barbecue use during a power cut. Ready.gov permits outdoor use, but the Scottish Fire and Rescue Service says never to use outdoor cooking items such as barbecues, without stating an outdoor exception for barbecues. Scottish FRS against barbecues and Ready.gov allows them outdoors (earlier decision).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, ru, high: «Зажигайте только на улице» restricts where equipment is lit. It does not prohibit moving it indoors and operating it there after lighting, as the English version and the passages do.",
+          "resolution": "Corrected. Russian step 3 forbids only lighting the equipment indoors, English forbids use."
+        },
+        {
+          "text": "Step 3, 4, both, 1 medium, 2 low: Charcoal scope, feet without metres and suspicion of a gas leak",
+          "resolution": "No change, left out on purpose. The wider rule is safe and the source gives feet only."
+        },
+        {
+          "text": "Step 4, ru, medium: Step 3 names «гриль» and «мангал» separately, but step 4 gives the fire clearance only for «гриль». A reader using a мангал may think the clearance does not apply.",
+          "resolution": "Corrected. Russian step 4 names only one kind of grill after step 3 named two."
+        },
+        {
+          "text": "Step 5, 10, both, 3 medium: Watching the pan, children and the burner order",
+          "resolution": "No change, the card already covers this. Steps 5 and 10 say to turn off on leaving, keep children away and not to delay."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 3 low: Details of boiling grease, handles, pot size and sleeves",
+          "resolution": "No change, left out on purpose. No change of an urgent action."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: Pan fire rules and a blocked exit",
+          "resolution": "No change, the card already covers this. The card Kitchen fire, named in step 6, has each rule."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: Time at room temperature and closed doors",
+          "resolution": "No change, the card already covers this. The card Food after a power cut, named in step 8, gives the limits (earlier decision)."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 2 low: Ice, exact hour, stricter doubt rule and thermometer",
+          "resolution": "No change, left out on purpose. Each is the stricter side and the linked food card has the detail."
+        },
+        {
+          "text": "Step 8, both, medium: The sources disagree at exactly 40 °F (4 °C). The card accepts that temperature indefinitely, consistent with some FDA guidance, but Ready.gov and the FoodSafety.gov charts include that temperature in their time-based discard thresholds. Sources differ at exactly the limit temperature (earlier decision).",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 low: Doneness temperature and the word other",
+          "resolution": "No change, left out on purpose. The food card has more and the passages of step 9 ask to cook fully."
+        },
+        {
+          "text": "Step 10, both, 1 high, 1 medium, 1 low: Step 10 lacks vomiting, breathing trouble and chest pain, and the Russian confusion word is bare",
+          "resolution": "Corrected. NHS lists them; the reader reaches the card Carbon monoxide only after step 10 triggers."
+        },
+        {
+          "text": "Step 10, both, medium: The card directs an emergency call for any listed symptom without requiring suspected carbon monoxide exposure. The NHS distinguishes suspected mild symptoms requiring urgent medical advice from severe symptoms requiring an emergency call, while Health Canada recommends an emergency call when an alarm sounds.",
+          "resolution": "No change, left out on purpose. Calling for each listed sign after cooking is the safe side."
+        },
+        {
+          "text": "Card, both, medium: The card does not tell readers to switch off the electric cooker, oven or fryer that stopped working during the outage. The power-cut passages explicitly advise switching off these appliances during the outage.",
+          "resolution": "No change, left out on purpose. The card Power cut says to switch off cookers (earlier decision)."
         }
       ]
     }

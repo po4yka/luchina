@@ -1,5 +1,5 @@
 {
-  "content": "3c32b2e007f36c59",
+  "content": "1936a3bc9c767792",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -205,6 +205,119 @@
         {
           "text": "Step 3, both, medium: The instruction to keep other people back does not explicitly give them the same minimum distance. The source specifically tells bystanders to stay more than 8–10 metres away.",
           "resolution": "Corrected. Step 3 says to keep other people away; the card \"Fallen power line\" gives them the distance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3c32b2e007f36c59",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card presents switching off at the fuse box and unplugging as alternatives. Healthdirect instructs the rescuer to switch off the mains, remove fuses, turn off power points and unplug cords before approaching, so removing one plug may leave another source connected.",
+          "resolution": "No change, the card already covers this. Step 1 keeps the rule not to touch until the power is surely off."
+        },
+        {
+          "text": "Step 1, both, medium: The warning about water is narrower than the warning about wet environments, including bathrooms. A reader may overlook wet surroundings when there is no obvious body of water nearby.",
+          "resolution": "No change, the card already covers this. Step 1 warns about water."
+        },
+        {
+          "text": "Step 1, ru, low: «Ток ударит и вас» says the rescuer will receive a shock. The English card and Healthdirect describe a possibility.",
+          "resolution": "No change, the card already covers this. Step 1 in Russian gives the same warning and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the warning that live wires may require waiting for authorised electricity personnel to disconnect the supply. A reader could attempt separation in circumstances that require professional intervention.",
+          "resolution": "No change, left out on purpose. Step 2 sends the user to the emergency number when the power cannot be switched off."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: Broom handle, what to separate from, and the pronoun.",
+          "resolution": "No change, the card already covers this. Step 2 names a dry object that does not conduct and says not to touch the person."
+        },
+        {
+          "text": "Step 3, both, low: The card states that a fallen power line is always live. The source says it may still be live and must always be treated as live.",
+          "resolution": "No change, the source does not support this. The wording errs to the safe side and the source says to treat every fallen line as live."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Place of the line and objects near it.",
+          "resolution": "No change, the card already covers this. Step 3 covers the fallen line and everything that it touches."
+        },
+        {
+          "text": "Step 3, both, low: The card uses the conservative upper end of Better Health's 8–10 metre range, while Healthdirect specifies at least 6 metres. Neither passage explicitly sets a separate 10-metre exclusion distance around every object touching the line. Better Health and Healthdirect give different distances, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, high: Neither passage instructs someone already near a fallen line to shuffle away with tiny steps. The only specific escape movement described is jumping with feet close together when an immediate hazard forces someone to leave a vehicle.",
+          "resolution": "No change, the card already covers this. The card Fallen power line that step 3 names gives the same small steps."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to move away has no exception for someone inside a vehicle with a line over it. Such a reader could leave the vehicle before opening the linked card, although the source says to stay inside unless an immediate hazard makes that impossible.",
+          "resolution": "No change, left out on purpose. The car case is in the card Fallen power line that step 3 names."
+        },
+        {
+          "text": "Step 3, both, low: The card identifies the electricity company as the authority that must declare the area safe. The source refers more generally to the proper authorities.",
+          "resolution": "No change, the source does not support this. The electricity company is the authority for a live line."
+        },
+        {
+          "text": "Step 3, both, medium: Placing the emergency call after the instruction to keep others away until clearance could be read as requiring the rescuer to wait for clearance before calling. The guidelines emphasise calling for help early.",
+          "resolution": "No change, the card already covers this. The call in step 3 is its own instruction with no condition."
+        },
+        {
+          "text": "Step 4, both, high: The initial assessment omits checking the airway before checking breathing. Both the electric shock first-aid sequence and the ABCDE assessment include an airway check.",
+          "resolution": "No change, left out on purpose. The airway detail is in the CPR cards that step 4 names."
+        },
+        {
+          "text": "Step 4, both, medium: The card postpones the emergency call for an unresponsive person until the rescuer has assessed and classified their breathing. Healthdirect says to make sure an ambulance has been called as soon as the person fails to respond.",
+          "resolution": "No change, the card already covers this. Steps 4 and 5 give the call on both paths after a short check."
+        },
+        {
+          "text": "Step 4, both, high: The instruction about severe bleeding comes after the breathing assessment and the instruction to start CPR. The guidelines require immediate attention to life-threatening bleeding alongside safety and responsiveness, so a reader following the sequence could overlook it.",
+          "resolution": "No change, the card already covers this. Step 4 says to use the bleeding card at once."
+        },
+        {
+          "text": "Step 5, both, medium: The card only directs completely unresponsive people to the recovery-position guidance. The source also covers people with decreased responsiveness who do not meet the criteria for CPR.",
+          "resolution": "No change, left out on purpose. The case of lowered response is left out of step 5."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium, 1 low: Limits on turning an injured person.",
+          "resolution": "No change, the card already covers this. Steps 5 and 7 allow movement only for danger or the airway."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives a conditional list for calling an ambulance, consistent with Healthdirect's approach. Better Health gives an unqualified instruction to call an ambulance during electric shock first aid, so the passages differ on when a call is necessary. Better Health calls an ambulance for each shock and Healthdirect lists signs, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, 7, both, 3 low: Wider triggers for heartbeat, burn and fall.",
+          "resolution": "No change, the source does not support this. Each wider trigger in steps 6 and 7 errs to the safe side."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium: Comfortable neck position and rolling as a unit.",
+          "resolution": "No change, left out on purpose. Step 7 gives the main rule to keep the head and neck still."
+        },
+        {
+          "text": "Step 7, ru, medium: Russian step 7 speaks only of opening the airway.",
+          "resolution": "Corrected. The English says to keep it open."
+        },
+        {
+          "text": "Step 8, both, medium: The absolute requirement that the power be off could delay cooling after the person has been safely separated from a source that cannot be switched off. The passages permit separation in that situation and direct the rescuer to treat burns once it is safe and the person is responsive and breathing steadily.",
+          "resolution": "No change, the source does not support this. The power condition protects the rescuer and matches the rule of step 1."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Time limit and other ways to cool.",
+          "resolution": "No change, left out on purpose. Step 8 names the card Burns and scalds."
+        },
+        {
+          "text": "Step 8, ru, low: «Как можно скорее держите ожог» is awkward because «держите» describes a continuing action while «как можно скорее» concerns its start. «Как можно скорее начните охлаждать ожог» makes the urgency clearer.",
+          "resolution": "No change, the source does not support this. The Russian sentence of step 8 is clear."
+        },
+        {
+          "text": "Step 9, both, high: The unrestricted choice between seeing a doctor and going to an emergency department after any shock could be read as an alternative to the ambulance instructions in step 6. Healthdirect reserves the ordinary doctor option in its triage guidance for mild shocks without the listed emergency signs.",
+          "resolution": "No change, the card already covers this. Step 6 orders the ambulance for the warning signs before step 9."
+        },
+        {
+          "text": "Step 9, both, medium: The card advises going to an emergency department without warning people with electrical burns against driving themselves. The NHS explicitly instructs them to have someone else drive or call an ambulance.",
+          "resolution": "No change, left out on purpose. The advice not to drive is left out of step 9."
         }
       ]
     }

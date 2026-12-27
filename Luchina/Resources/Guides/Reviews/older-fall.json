@@ -1,5 +1,5 @@
 {
-  "content": "42ecc2200daca659",
+  "content": "404e08f10a593564",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -181,6 +181,83 @@
         {
           "text": "Step 11, ru, low: «Если беспокоят равновесие или ходьба» is awkward Russian and does not clearly express concern about problems with balance or mobility.",
           "resolution": "Corrected. Step 10 in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "42ecc2200daca659",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The CPR instruction does not explicitly require both unresponsiveness and abnormal breathing. A reader could start CPR on a responsive person who has difficulty breathing.",
+          "resolution": "No change, the card already covers this. CPR for an adult starts CPR only when there is no response and no normal breathing; step 1 names that card."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction against turning a normally breathing person applies to every fall. The source makes trauma an exception to the recovery position and otherwise recommends that position for people with decreased responsiveness who do not need CPR.",
+          "resolution": "No change, left out on purpose. A fall is a possible injury, so not turning a person who breathes normally is the safe side (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 2, both, high: The absolute prohibition on pressing on a bone is unsupported. A reader could withhold direct pressure from a severe bleeding wound over a bone, although the source calls for firm direct pressure at any bleeding injury site.",
+          "resolution": "Corrected. Step 2 says never on a bone, but the card Broken bone limits this to a visible bone or a break under the wound."
+        },
+        {
+          "text": "Step 2, both, medium: The general instruction to press firmly on the wound lacks an exception for an open chest wound. The source says to leave that wound exposed and use direct pressure only for localised bleeding if necessary.",
+          "resolution": "No change, the card already covers this. Step 2 names Severe bleeding, and its step 1 gives the open chest wound exception at once."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Wider or narrower limits of the reasons to call",
+          "resolution": "No change, left out on purpose. The other reasons and the operator cover them, and the call is the safe side."
+        },
+        {
+          "text": "Step 3, ru, low: «Серьёзная авария» can suggest a vehicle or machinery accident and may be understood more narrowly than the English «major accident».",
+          "resolution": "No change, left out on purpose. The Russian phrase is close enough, and a fall from a height and severe pain are listed beside it."
+        },
+        {
+          "text": "Step 4, both, high: The card does not say that a fall from a height itself warrants suspicion of a neck injury. A helper could call as instructed in step 3 but move the person because there is no obvious neck injury.",
+          "resolution": "No change, left out on purpose. Step 3 already calls for a fall from a height, so the operator gives the neck advice."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to keep the neck still omits the conditions that the person is awake and alert and should maintain a comfortable, stable position. A helper may encourage the person to hold an uncomfortable position.",
+          "resolution": "No change, left out on purpose. Step 4 says without force, which covers a comfortable position."
+        },
+        {
+          "text": "Step 4, both, high: The card gives airway opening priority but does not explain what to do if a person with a possible neck injury is unresponsive and face down with a blocked airway. The source says to get help to roll them onto their back as a unit while keeping the neck aligned and stable.",
+          "resolution": "No change, left out on purpose. A rare case; step 4 puts an open airway first and step 1 calls the service."
+        },
+        {
+          "text": "Step 5, 6, 7, 9, both, 5 low: Fine detail of getting up and of changing position",
+          "resolution": "No change, left out on purpose. Not needed to prevent harm in a short card."
+        },
+        {
+          "text": "Step 6, both, medium: The helper's instruction does not explicitly exclude a suspected fracture, although step 7 excludes it for the person getting up. The instruction to keep still for a possible fracture appears only later in step 9, so a helper could assist someone with a suspected fracture to stand.",
+          "resolution": "No change, the card already covers this. Step 6 excludes helping up when there is a reason to call or to keep still."
+        },
+        {
+          "text": "Step 6, ru, low: «Только если он может и нет причин звонить или не двигаться» leaves the action after «может» implicit and combines a negative condition with «или не двигаться». The conditions for helping someone stand are difficult to parse quickly.",
+          "resolution": "No change, left out on purpose. The Russian sentence gives the same conditions as the English one."
+        },
+        {
+          "text": "Step 8, both, medium: The source gives the instructions for getting help when the person does not feel able to get up. The card uses «cannot get up», which could suggest that the person must first try and fail to stand.",
+          "resolution": "No change, left out on purpose. Step 7 already sets feel able as the condition to get up."
+        },
+        {
+          "text": "Step 8, both, medium: Using a personal alarm is presented as an alternative to calling the emergency number when the person cannot get up. The source permits an alarm to get help but separately requires an emergency call in this situation, and an alarm alone may not ensure that call is made.",
+          "resolution": "No change, the source does not support this. NHS, If you do not feel able to get up, lets the reader use a phone or a personal alarm to get help."
+        },
+        {
+          "text": "Step 9, both, 1 medium, 1 low: Limits of the keep still rule",
+          "resolution": "No change, left out on purpose. Keeping still with a possible leg or hip injury is the safe side."
+        },
+        {
+          "text": "Step 10, both, medium: The source recommends urgent advice when the person may be unwell. Both versions require the person to feel unwell, which could exclude a helper's suspicion that the person is unwell when the person cannot confirm it.",
+          "resolution": "No change, left out on purpose. Step 10 also sends the person to a doctor after every fall."
+        },
+        {
+          "text": "Step 10, both, 2 high: Step 10 sends a possible break other than the hip to self transport, and the Russian says thigh where the card means the hip joint.",
+          "resolution": "Corrected. Steps 3 and 4 say to call and not to move for a neck or back injury."
         }
       ]
     }

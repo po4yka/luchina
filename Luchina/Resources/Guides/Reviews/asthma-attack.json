@@ -1,5 +1,5 @@
 {
-  "content": "fc3b4cdee73ec351",
+  "content": "e76c2349bacfd3f9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -145,6 +145,79 @@
         {
           "text": "Step card, 1, 2, 5, 7, 8, both, 4 medium, 5 low: Scope width, scene check, spacer, word for puff, reduced response, English wording, Russian word order, GP, interface text.",
           "resolution": "No change, left out on purpose. Same as the first check, or no change of what the helper does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "fc3b4cdee73ec351",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card starts with sitting the person upright without first checking scene safety and responsiveness. A reader could try to sit up an unresponsive person before reaching step 5.",
+          "resolution": "No change, left out on purpose. A scene check does not change the action, and step 5 covers an unresponsive person."
+        },
+        {
+          "text": "Step 2, both, 2 high: Puff schedules of the two inhaler types.",
+          "resolution": "No change, left out on purpose. Owner decided to name no puff numbers; step 4 sends to the plan or the call."
+        },
+        {
+          "text": "Step 2, both, medium: The card tells readers to help use the inhaler before explaining when to stop or follow the personal plan in step 4. Readers could give several puffs before seeing those limits.",
+          "resolution": "No change, the card already covers this. Step 4 gives the plan and the stop rule right after step 2."
+        },
+        {
+          "text": "Step 2, ru, low: The word «впрыски» suggests a spray and may confuse users of dry powder inhalers. The NHS distinguishes several inhaler types.",
+          "resolution": "No change, left out on purpose. Russian word for puff is understood."
+        },
+        {
+          "text": "Step 3, both, 2 high: Step 3 lacks severe breathing difficulty (gasping, choking) and grey or blue skin.",
+          "resolution": "Corrected. The NHS shortness of breath passage makes both immediate call signs."
+        },
+        {
+          "text": "Step 3, both, medium: The immediate emergency call criteria appear after the inhaler instructions. Readers may delay calling while they find or use an inhaler even when severe breathing difficulty or abnormal colour is already present.",
+          "resolution": "No change, the source does not support this. The NHS asthma page puts the inhaler instructions with the call signs, and step 3 says at once."
+        },
+        {
+          "text": "Step 3, both, low: The card changes the NHS call condition from having no asthma inhaler to having no reliever inhaler. This extends the explicit condition to someone who has only a preventer, although the NHS treatment instructions do specify a reliever.",
+          "resolution": "No change, the source does not support this. NHS asthma treatment names a reliever and a preventer does not help in an attack."
+        },
+        {
+          "text": "Step 3, ru, low: Russian step 3 is a hard to read chain of if and or.",
+          "resolution": "Corrected. The step 3 replacement splits the signs."
+        },
+        {
+          "text": "Step 4, both, high: The card substitutes an immediate emergency call for the NHS standard dosing instructions when the plan is absent or the maximum is unknown. The passages do not identify either circumstance as a separate call criterion, and the reader has no dosing guidance if the call cannot be completed.",
+          "resolution": "No change, left out on purpose. Owner decision on no puff numbers; the operator gives them."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to follow the asthma plan is unconditional. The NHS attack instructions specifically direct readers to follow the personal plan if it specifies a different maximum dose for an attack.",
+          "resolution": "No change, the card already covers this. Step 4 gives the call when there is no plan or maximum."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to call and ask does not say what to ask. A stressed reader may not understand that they need instructions on the number of puffs and the interval between them.",
+          "resolution": "No change, left out on purpose. Step 4 names the unknown maximum just before the word ask."
+        },
+        {
+          "text": "Step 5, both, medium: The referral to the unconscious-but-breathing card requires complete unresponsiveness. RCUK also recommends the recovery position for people with decreased responsiveness who do not meet the criteria for CPR, subject to its stated exceptions.",
+          "resolution": "No change, left out on purpose. Step 1 keeps a responding person upright, as before."
+        },
+        {
+          "text": "Step 6, both, low: The card explicitly starts the 10-minute interval after the call. The NHS passage places the instruction after the call criteria but does not explicitly specify when the interval starts.",
+          "resolution": "No change, left out on purpose. The NHS names no start of the 10 minutes; kept as in the owner note."
+        },
+        {
+          "text": "Step 6, both, medium: The card can direct readers to repeat the dose while the first course is still in progress if they called early. At the NHS maximum interval of 3 minutes, taking 6 AIR or MART puffs can take 15 minutes from the first puff.",
+          "resolution": "No change, the source does not support this. Step 6 repeats only when no better and keeps the same maximum."
+        },
+        {
+          "text": "Step 6, ru, low: The phrase «не больше той же наибольшей дозы» is cumbersome and makes the repeat limit difficult to understand quickly. «Не превышая ту же максимальную дозу» expresses the limit more clearly.",
+          "resolution": "No change, left out on purpose. Russian limit phrase is heavy but clear."
+        },
+        {
+          "text": "Step 7, both, low: The card says to see a doctor, while the NHS specifically calls for an urgent appointment with a GP. The two-day deadline is preserved.",
+          "resolution": "No change, left out on purpose. A doctor within 2 days covers the GP visit."
         }
       ]
     }

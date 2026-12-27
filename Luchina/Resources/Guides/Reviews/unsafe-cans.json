@@ -1,5 +1,5 @@
 {
-  "content": "2870360be6c2d140",
+  "content": "edb8327efe1a389f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -71,6 +71,103 @@
         {
           "text": "Card, both, 2 low: The scope did not say after eating.",
           "resolution": "Corrected. Scope is rewritten in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "2870360be6c2d140",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card requires inability to move the eyes. Difficulty moving them is already a recognised symptom, so readers may wait for complete loss of movement before calling.",
+          "resolution": "Corrected. CDC lists difficulty moving the eyes, while step 1 waits until the eyes cannot move."
+        },
+        {
+          "text": "Step 1, both, medium: Dry mouth and constipation are missing from the symptom lists. Readers with these symptoms after eating suspect food may fail to recognise possible botulism.",
+          "resolution": "No change, left out on purpose. Dry mouth and constipation are weak signs alone; step 1 calls for any suspicion of botulism."
+        },
+        {
+          "text": "Step 1, both, low: The card makes any breathing difficulty an independent reason to call the emergency number. The NHS specifies severe breathing difficulty as an independent trigger, although the CDC advises immediate medical care for difficulty breathing associated with botulism.",
+          "resolution": "No change, left out on purpose. Calling for any breathing difficulty is the safe side."
+        },
+        {
+          "text": "Step 1, ru, low: «Не садитесь за руль сами» can be read as an instruction to the person helping the patient. The English text and NHS warning specifically tell the patient not to drive themselves to hospital.",
+          "resolution": "No change, left out on purpose. The Russian warning not to drive is safe for both the patient and the helper."
+        },
+        {
+          "text": "Step 2, both, high: Constipation is missing from the infant warning signs. All three botulism sources identify it as a possible symptom, and the CDC warns that symptoms need not occur together.",
+          "resolution": "No change, left out on purpose. Earlier decision: constipation alone is left out, and NHS does not give it as a reason for an emergency call."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: List of infant signs shorter or wider than the source",
+          "resolution": "No change, left out on purpose. Floppy, quiet or sleepy and less facial expression cover the main signs."
+        },
+        {
+          "text": "Step 2, ru, low: «Младенец или ребёнок обмякший» is an awkward description of a warning sign. «Младенец или ребёнок обмяк» would express the change more clearly.",
+          "resolution": "No change, left out on purpose. The Russian is awkward but clear."
+        },
+        {
+          "text": "Step 3, en, medium: «Get medical advice at once» can be understood as obtaining general advice without arranging immediate medical assessment. The CDC directs people with symptoms to see a doctor or go to an emergency room immediately, and the Russian text explicitly directs them to a doctor.",
+          "resolution": "No change, left out on purpose. Medical advice at once is understood as seeing a doctor."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Swelling, vertigo and the word for tiredness",
+          "resolution": "No change, left out on purpose. The other signs and the clear meaning are enough."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: The time range of the signs",
+          "resolution": "No change, left out on purpose. The range is read with the suspect food named in the step."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to keep suspect food for testing conflicts with the unconditional disposal instructions in steps 6 and 7. A reader may discard the sample needed to identify the cause and prevent further cases.",
+          "resolution": "No change, the card already covers this. Step 4 comes before the disposal steps and says to keep the rest when someone is ill."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Details of keeping a food sample",
+          "resolution": "No change, left out on purpose. The sealing and marking are safe precautions."
+        },
+        {
+          "text": "Step 5, ru, low: «Этот яд не видно» is awkward in this negative impersonal construction. «Этого яда не видно» or «Этот яд нельзя увидеть» would read more naturally.",
+          "resolution": "No change, left out on purpose. The Russian sentence is colloquial but correct."
+        },
+        {
+          "text": "Step 6, 7, 8, both, 1 high, 4 medium: Rarer containers, preserves and foods for boiling",
+          "resolution": "No change, left out on purpose. The general rules on doubt and suspect food cover them in a short card."
+        },
+        {
+          "text": "Step 6, 7, both, 2 low: Dents, rust and the canner rule stated without limits",
+          "resolution": "No change, left out on purpose. The wider rule is the safe side."
+        },
+        {
+          "text": "Step 6, ru, 2 low: The Russian words for expired and mouldy food can require both at once.",
+          "resolution": "Corrected. NHS treats each as a separate reason to throw food away."
+        },
+        {
+          "text": "Step 7, 9, ru, 1 medium, 2 low: Russian words for fermented food, canner and pickles",
+          "resolution": "No change, left out on purpose. They are the usual household words."
+        },
+        {
+          "text": "Step 8, both, 2 low: Altitude only in feet and no rounding rule",
+          "resolution": "No change, left out on purpose. Earlier decision: the source gives feet only and no conversion is made."
+        },
+        {
+          "text": "Step 8, both, low: The claim that the timer excludes the altitude adjustment cannot be verified from the supplied interface text or medical passages. The interface also says «Time is up» without reminding readers that extra boiling time may remain.",
+          "resolution": "No change, the source does not support this. The words about the timer describe the app and need no medical source."
+        },
+        {
+          "text": "Step 8, en, low: «Boil them» could be understood as boiling the containers rather than the food. The distinction matters because the supplied disaster guidance separately describes boiling unopened containers to sanitize their exteriors.",
+          "resolution": "No change, left out on purpose. Them points to the food named in the same sentence."
+        },
+        {
+          "text": "Step 9, both, low: The placement of «opened» and «открытые» can leave readers unsure whether the opening condition also applies to pickled food. The CDC explicitly applies it to both categories.",
+          "resolution": "No change, left out on purpose. Either reading keeps the food in the fridge."
+        },
+        {
+          "text": "Step 10, en, 2 low: English wording about honey and the dummy",
+          "resolution": "No change, left out on purpose. The meaning is clear and the honey ban holds."
         }
       ]
     }

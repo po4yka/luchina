@@ -1,5 +1,5 @@
 {
-  "content": "c7fa26375d5b27e0",
+  "content": "9e91ec2350c82636",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -237,6 +237,91 @@
         {
           "text": "Step 9, both, low: The prohibition on eating and drinking is extended to suspected hip fractures. The arm and leg passages support this precaution, but the supplied hip passage does not explicitly give it.",
           "resolution": "No change, the card already covers this. Not eating before possible surgery is safe for a hip too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c7fa26375d5b27e0",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Scope wording about a young child and difficulty moving",
+          "resolution": "No change, left out on purpose. The action does not change and the Russian is understandable."
+        },
+        {
+          "text": "Step 1, ru, 1 high, 1 medium: The Russian first step reads as a major accident plus a condition, and its word for accident suggests a vehicle",
+          "resolution": "Corrected. Healthdirect, opening warning: each reason is independent."
+        },
+        {
+          "text": "Step 1, both, medium: The restriction on moving the person is tied to the preceding accident or injury rather than explicitly to suspected spinal injury. This extends the restriction to some cases without suspected spinal injury and makes its application less clear when the accident history is unknown.",
+          "resolution": "No change, left out on purpose. The wider ban on moving is the safe side."
+        },
+        {
+          "text": "Step 1, both, high: None of the supplied passages gives the criteria for starting CPR or establishes how CPR takes priority over the preceding restriction on moving the person. The instruction cannot be verified from these passages.",
+          "resolution": "No change, left out on purpose. The CPR criterion belongs to the CPR card that step 1 names (earlier decision)."
+        },
+        {
+          "text": "Step 2, both, high: The option to go to hospital without calling an ambulance appears before the mandatory ambulance instructions for an exposed bone or suspected broken hip. A reader who acts on severe pain, deformity, numbness or bleeding at this step may miss those restrictions.",
+          "resolution": "Corrected. Step 2 offers the trip to hospital before steps 3 and 4 allow only an ambulance for an open break or hip."
+        },
+        {
+          "text": "Step 2, 3, 4, 5, both, 2 medium, 2 low: Numbness, skin signs, driving and food rules are wider than one NHS page",
+          "resolution": "No change, left out on purpose. Each is the stricter and safe side."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction for heavy bleeding refers to the wound step without giving its number. A reader must search past three more steps before finding the bleeding instructions in step 6.",
+          "resolution": "No change, left out on purpose. The step about the wound can be found without a number."
+        },
+        {
+          "text": "Step 3, both, high: The wording can make inability to walk or bear weight conditional on a fall or injury. The NHS lists inability to walk or put weight on the leg as an independent reason for immediate help.",
+          "resolution": "No change, left out on purpose. A fall or injury is the right condition in a card about a broken bone (earlier decision)."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Colour on palms and soles, and pain around the hip",
+          "resolution": "No change, left out on purpose. Step 3 names the colour signs and step 4 names groin and upper leg."
+        },
+        {
+          "text": "Step 4, both, medium: The card requires an ambulance for every suspected hip fracture. The NHS requires immediate hospital treatment for a broken hip and gives ambulance instructions with specific emergency signs, but does not expressly extend that transport rule to every suspicion without those signs.",
+          "resolution": "No change, the source does not support this. The NHS broken hip passage says not to drive and to call 999."
+        },
+        {
+          "text": "Step 6, both, 2 high: Step 6 says to press before it gives the exception and does not name the break site",
+          "resolution": "Corrected. St John, What to do: no pressure over the bone or the suspected break."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Sterile dressing and check for other breaks",
+          "resolution": "No change, left out on purpose. A clean cloth is allowed; the check is assessment (earlier decision)."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the ambulance-waiting instructions to apply a splint and secure it so the joints above and below the fracture cannot move. The later sling and leg padding have support in the NHS passages, but the card does not explain the immobilisation requirement given by Healthdirect. Healthdirect asks for a splint and NHS for padding and a sling; the card keeps NHS (earlier decision).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, low: The 15-minute check is attached to the wound bandage. Healthdirect gives this interval for bandages that secure a splint, and the supplied open-fracture passage gives no interval for a wound dressing.",
+          "resolution": "No change, left out on purpose. A check of any tight bandage every 15 minutes is safe."
+        },
+        {
+          "text": "Step 6, ru, medium: «Не должна холодеть и менять цвет» can suggest that both changes must occur together. The English card and source identify either coldness or discolouration as a warning sign.",
+          "resolution": "No change, the source does not support this. The Russian negation covers each of the two changes."
+        },
+        {
+          "text": "Step 7, 9, both, 2 medium, 1 low: Jewellery after swelling and wording that sounds like a confirmed break",
+          "resolution": "No change, left out on purpose. The scope says the card is for a possible break."
+        },
+        {
+          "text": "Step 7, ru, medium: «Не нагружайте руку» prohibits putting strain on the arm but can allow light use. The source says not to try to use the injured arm or wrist at all.",
+          "resolution": "Corrected. Russian says not to load the arm, English and NHS say not to use it."
+        },
+        {
+          "text": "Step 8, both, low: “Cold wrapped in a cloth” and «холод в ткани» do not identify what to apply. The source specifies an ice pack or a bag of frozen peas wrapped in a tea towel.",
+          "resolution": "Corrected. The Russian phrase for wrapped cold reads as cold in body tissues."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction prohibits standing on the injured leg but does not explicitly prohibit putting any weight on it. A reader could interpret partial weight-bearing as permitted.",
+          "resolution": "No change, left out on purpose. Not standing on the leg keeps the sense of no weight."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "d79be74b89530bedbe09ff57caa9220245a5d87178895d9934894a377579cf51",
+  "content": "574a590e431878cf7f4db4a28a0fd822cc443cb96ca5bbeb4d5a1b61631ee998",
   "checked": "2026-12-27",
   "reviews": [
     {
@@ -64,6 +64,13 @@
       "date": "2026-12-27",
       "findings": "66 remarks: 4 high, 33 medium and 29 low. From the sources, 59 were corrected, 2 were already covered, 2 were not used and 3 are about two differences between the sources for the owner. This changed the text.",
       "content": "eb32b6bb919ce48e10ac67185fe2f615e2631224df356744b5520db24911772d"
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-27",
+      "findings": "Check of the shortened text: 3 high, 23 medium and 19 low. Corrected: 7. Left out on purpose or already in the card: 35. Not supported by a source: 2. Open for the owner: 1. This changed the text.",
+      "content": "d79be74b89530bedbe09ff57caa9220245a5d87178895d9934894a377579cf51"
     }
   ],
   "open": "The text changed after the check by the second vendor. New checks of the current content by models from two vendors are necessary. The owner must also decide two differences between the sources: the injury that permits a person to leave shelter, and the time before fallout arrives.",

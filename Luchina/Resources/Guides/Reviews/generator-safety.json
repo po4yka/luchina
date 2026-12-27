@@ -1,5 +1,5 @@
 {
-  "content": "5a98718cb18618d8",
+  "content": "3046cb7288666d01",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -124,6 +124,95 @@
         {
           "text": "Step 9, both, 1 high, 2 medium, 1 low: Life-dependent devices: emergency call, telling the company, settings, maker.",
           "resolution": "Corrected. Step 6 sends the reader to the card on medical devices, which has these actions. Source: FDA devices."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5a98718cb18618d8",
+      "findings": [
+        {
+          "text": "Card, both, high: The scope directs readers to another card after leaving but does not tell them to call the emergency number immediately once outside. Looking up further instructions could delay emergency help.",
+          "resolution": "No change, the card already covers this. The scope sends to the carbon monoxide card, which starts with leaving and calling."
+        },
+        {
+          "text": "Card, both, low: The instruction to evacuate on suspicion of poisoning without an alarm is not explicitly supported by the supplied passages. The evacuation instructions specifically address an alarm sounding.",
+          "resolution": "No change, the source does not support this. Leaving on suspicion is the safe side."
+        },
+        {
+          "text": "Step 1, ru, medium: «Включайте» and «не включайте» refer to starting the generator. They do not clearly prohibit continuing to run it indoors, as the English version and sources do.",
+          "resolution": "Corrected. The Russian verb forbids only starting, not running."
+        },
+        {
+          "text": "Step 2, 5, both, 2 medium: The metric distance is slightly less than 20 feet.",
+          "resolution": "No change, left out on purpose. Health Canada gives 6 metres and the card says at least."
+        },
+        {
+          "text": "Step 2, ru, low: «Выхлопом от окон и дверей» is an elliptical and potentially unclear direction. The source explicitly tells the reader to direct the exhaust away from windows and doors.",
+          "resolution": "Corrected. The Russian exhaust direction lacks a word and can be misread."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to keep people and pets away omits the source's condition that the generator is running. The card extends the restriction to a generator that is off.",
+          "resolution": "No change, the source does not support this. Keeping people away at all times is the safe side."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to make sure the generator shuts off automatically when carbon monoxide levels are high. This removes a safety measure against poisoning during operation.",
+          "resolution": "No change, left out on purpose. Automatic shutoff is a matter of purchase."
+        },
+        {
+          "text": "Step 3, both, medium: None of the passages requires a carbon monoxide alarm in every room containing a fuel-burning appliance. The sources specify locations near sleeping areas and on every level of the home.",
+          "resolution": "No change, the source does not support this. The card cites an NHS page for this step; that passage was not sent to the model and I did not check it."
+        },
+        {
+          "text": "Step 3, both, 3 low: Hallway place, battery backup and test frequency.",
+          "resolution": "No change, left out on purpose. No action of the card changes."
+        },
+        {
+          "text": "Step 4, both, medium: The card mentions rain but omits explicit protection from flooding. Keeping the generator dry does not clearly tell readers to protect it from rising water.",
+          "resolution": "No change, left out on purpose. Keeping it dry covers rising water."
+        },
+        {
+          "text": "Step 4, en, high: “Do not touch it or its devices when wet” is ambiguous about what must be wet. A reader could think the restriction applies only when their hands or the connected devices are wet, although touching a device connected to a wet generator can cause a shock.",
+          "resolution": "Corrected. English does not say what is wet, while Russian and the source do."
+        },
+        {
+          "text": "Step 4, ru, high: «Не включайте мокрое» can mean not to switch on wet equipment. It does not clearly prohibit plugging in a wet cord or plugging in a device that is wet, even if the device is switched off.",
+          "resolution": "Corrected. Russian says do not switch on and English says do not plug in."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: Cord checks, main breaker and restoring power.",
+          "resolution": "No change, left out on purpose. This card is about the generator and step 4 forbids touching in water."
+        },
+        {
+          "text": "Step 5, both, low: The source specifies where fuel should be used. It does not explicitly prescribe outdoor fuel storage or the stated minimum distance for storage.",
+          "resolution": "No change, the source does not support this. Storing fuel outdoors at a distance is a cautious reading."
+        },
+        {
+          "text": "Step 5, ru, low: «Переливайте» means transferring or pouring fuel and is narrower than the English “handle.” Other ways of handling fuel are not clearly covered.",
+          "resolution": "No change, left out on purpose. The other ways of handling are covered by keeping fuel outdoors."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Wording about extension cords.",
+          "resolution": "No change, left out on purpose. The meaning is understandable."
+        },
+        {
+          "text": "Step 6, both, high: For someone who depends on a medical device to stay alive, the FDA says to seek emergency services immediately. The card puts the compatibility check first and gives only a cross-reference, which could delay emergency help.",
+          "resolution": "No change, the card already covers this. Step 6 sends to the medical devices card, which starts with the emergency call."
+        },
+        {
+          "text": "Step 6, ru, medium: «Есть карточка» merely says that another card exists. The English version directly instructs the reader to use it if a life depends on the device.",
+          "resolution": "Corrected. Russian only says that a card exists and English tells the reader to use it."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Asking the supplier and fire signs when power returns.",
+          "resolution": "No change, left out on purpose. Preparation or a different card."
+        },
+        {
+          "text": "Step 7, both, medium: The English “disconnects it” has an unclear referent, while Russian «отсоединяет её» specifically refers to the home wiring. The source requires approved automatic-interrupt devices but does not specify the exact disconnection arrangement described by either version.",
+          "resolution": "No change, left out on purpose. The automatic disconnection is understandable in both languages."
         }
       ]
     }

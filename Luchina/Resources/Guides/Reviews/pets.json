@@ -1,5 +1,5 @@
 {
-  "content": "33bf409e06490d89",
+  "content": "beb2fb3ef6fdbe95",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -132,6 +132,59 @@
         {
           "text": "Step 10, both, 2 high, 4 medium, 2 low: Large animals: three species looked exclusive, preparation, routes, vehicles, people, equipment, vet care, barn and release were inexact.",
           "resolution": "Corrected. Step 6. Source: Ready.gov pets, Tips for Large Animals."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "33bf409e06490d89",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card says to bring pets indoors at the first warning. The source also says to act at the first sign of danger, which may precede a warning.",
+          "resolution": "No change, left out on purpose. The first warning is the practical trigger; Ready.gov also names a first sign, a small difference."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to take pets whenever you leave home is broader than the source, which specifies evacuation.",
+          "resolution": "No change, left out on purpose. Taking pets whenever you leave is the safe side."
+        },
+        {
+          "text": "Step 1, 2, 5, 6, both, 6 low: Small points of wording or breadth",
+          "resolution": "No change, left out on purpose. Each sentence keeps the meaning of the Ready.gov passage."
+        },
+        {
+          "text": "Step 2, both, medium: The card requires a destination that accepts the pet but omits the requirement that it be safe. Acceptance alone does not establish safety during a disaster.",
+          "resolution": "No change, left out on purpose. The step is about finding in advance a place that accepts the animal; safety of the place is obvious."
+        },
+        {
+          "text": "Step 3, 4, 6, both, 3 medium, 4 low: Fine detail of the kit, the documents and large animal transport",
+          "resolution": "No change, left out on purpose. True, but not needed to prevent harm in a preparation card."
+        },
+        {
+          "text": "Step 3, both, medium: The source specifies an extra supply of regular medicine. The card could be read as requiring only the medicine currently in use, leaving the pet without enough during an evacuation or prolonged stay at home.",
+          "resolution": "No change, left out on purpose. Step 3 asks for a kit for several days with the regular medicines, which implies a spare supply."
+        },
+        {
+          "text": "Step 3, both, 2 low: How and how often to check freshness",
+          "resolution": "No change, left out on purpose. The meaning is clear enough in both languages."
+        },
+        {
+          "text": "Step 4, ru, low: «Обновляйте свой телефон» can mean updating the telephone itself. «Обновляйте свой номер телефона» makes the intended action clear.",
+          "resolution": "No change, the source does not support this. The words about the chip database show that the phone number is meant."
+        },
+        {
+          "text": "Step 6, both, medium: The source says to evacuate large animals early whenever possible and to consider a barn or outdoor release only if evacuation itself is impossible. Immediately following “Evacuate early” with “If you cannot” could lead readers to choose those alternatives when evacuation is still possible but early evacuation is not.",
+          "resolution": "Corrected. Ready.gov offers barn or release only if evacuation is not possible, but step 6 ties it to an early evacuation."
+        },
+        {
+          "text": "Step 6, en, medium: “Handlers” omits the source's requirement for experience. The Russian wording more clearly specifies people who know how to handle the animals.",
+          "resolution": "No change, left out on purpose. A handler is a person who can handle the animals, and the Russian says it in full."
+        },
+        {
+          "text": "Step 6, ru, low: «Подготовьте опознавательные знаки» can mean preparing identification markers without putting them on the animals. The source says to ensure that every animal has identification.",
+          "resolution": "No change, left out on purpose. Preparing identification for the animals is understood as putting it on them."
         }
       ]
     }

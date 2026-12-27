@@ -1,5 +1,5 @@
 {
-  "content": "abfe8b5e9668b488",
+  "content": "b371d07e3d500ff9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -140,6 +140,67 @@
         {
           "text": "Step 2, both, 1 high, 1 low: The door check is not on this card.",
           "resolution": "No change, left out on purpose. Left out for length: the card \"Fire at home\" has it, and this card names it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "abfe8b5e9668b488",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The two conditions for staying are not tied to the type of fire. A reader could stay for an electrical fire because a pan cover is available, or for a pan fire because they can cut the power but have no cover.",
+          "resolution": "No change, the card already covers this. Step 1 ties the cover to the pan and power to the appliance by their words."
+        },
+        {
+          "text": "Step 1, 6, 8, ru, 3 medium: Russian steps 1, 6 and 8 say lid where English says cover.",
+          "resolution": "Corrected. Step 6 also allows a fire blanket or baking sheet, so the versions differ."
+        },
+        {
+          "text": "Step 1, ru, medium: «Пусть звонят» is less explicit than the English instruction to tell the others to call. A reader could expect someone else to make the call without asking them.",
+          "resolution": "No change, left out on purpose. The Russian tells the others to call clearly enough."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to close doors does not specify closing them behind you as you escape. A reader could spend time closing other doors before leaving.",
+          "resolution": "No change, left out on purpose. Close the doors when you leave is the same act."
+        },
+        {
+          "text": "Step 2, both, high: The card directs readers to the home fire card only after telling them to leave and close doors. They may open a warm door or walk upright through smoke before reaching the escape instructions.",
+          "resolution": "No change, the card already covers this. Step 2 names the card Fire at home for doors and smoke."
+        },
+        {
+          "text": "Step 3, both, medium: The card says to report anyone missing but omits the instruction to check that everyone is accounted for. A missing person could go unnoticed.",
+          "resolution": "No change, left out on purpose. Meeting point left out for length, as before."
+        },
+        {
+          "text": "Step 4, en, low: “Burning oil makes a fireball” suggests that burning oil alone causes the fireball. The source identifies adding water as the cause.",
+          "resolution": "No change, left out on purpose. The step heading sentence is about water, so the fireball is read with it."
+        },
+        {
+          "text": "Step 5, ru, low: «Она очень горячая» states that the pan is very hot with certainty. The source says it is likely to be extremely hot, and the English card says it can be extremely hot.",
+          "resolution": "No change, left out on purpose. Saying the pan is very hot errs on the safe side."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to cover a burning pan conflicts with the Home Office instruction not to tackle a pan fire yourself. West Sussex and the US Fire Administration support covering the pan, and Fire Kills permits tackling a very small fire with a clear escape route. Home Office against West Sussex and USFA; owner choice keeps the narrow exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, low: The card introduces an immediate deadline for a covered pan fire to go out. The passages do not specify how quickly covering a pan must extinguish the fire.",
+          "resolution": "No change, the source does not support this. Leaving if it does not go out at once is stricter and safe."
+        },
+        {
+          "text": "Step 8, both, high: After a pan fire appears to be out, leaving and calling are conditional on uncertainty about someone else’s call. A reader who believes someone has called may stay inside, contrary to the instruction to get everyone out and call from outside.",
+          "resolution": "No change, the card already covers this. Step 1 already has the others call, and step 8 covers doubt."
+        },
+        {
+          "text": "Step 8, both, low: The passages say to let the pan cool completely but do not explicitly say to keep the cover on until it is completely cold.",
+          "resolution": "No change, the source does not support this. Keeping the cover on adds no danger, as before."
+        },
+        {
+          "text": "Step 10, both, medium: Covering the face before rolling is an additional action unsupported by the supplied passages. The Home Office instructs the person to lie down and roll.",
+          "resolution": "No change, the source does not support this. Earlier decision ties face cover to Ready.gov, which is not among the passages of this card; same wording as Clothes on fire."
         }
       ]
     }

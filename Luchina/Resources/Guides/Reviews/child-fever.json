@@ -1,5 +1,5 @@
 {
-  "content": "356ebe94fc286426",
+  "content": "b5081c5046ba0eb1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -153,6 +153,71 @@
         {
           "text": "Step 11, both, medium: «They do not prevent seizures» and «Они не предотвращают судороги» generalize the claim to all seizures. The source specifically says that paracetamol and ibuprofen do not prevent febrile seizures.",
           "resolution": "Corrected. Step 10 limits the claim to seizures caused by fever (NHS febrile seizures, Preventing)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "356ebe94fc286426",
+      "findings": [
+        {
+          "text": "Step 1, 3, both, 1 medium, 1 low: Criteria that are wider than the source",
+          "resolution": "No change, left out on purpose. Hard to wake alone and any one-sided seizure cannot delay a call."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency criterion of no interest in food overlaps with the urgent advice for a child who will not eat in step 6. The source uses the broader term 'feeding' in the emergency criterion, and the card makes it particularly difficult to distinguish the two levels of urgency.",
+          "resolution": "Corrected. Step 1 lists no interest in food as an emergency while step 6 makes refusal to eat urgent only; NHS says feeding."
+        },
+        {
+          "text": "Step 2, both, medium: Breathlessness is missing as a separate emergency sign. A reader may not recognise it as difficulty breathing if the child does not grunt, show retractions or breathe very fast.",
+          "resolution": "No change, the card already covers this. Step 2 names difficulty breathing."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 2 low: Skin colour details",
+          "resolution": "No change, left out on purpose. The colours of the source are named (earlier decision)."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Fuller seizure description",
+          "resolution": "No change, left out on purpose. No response and the card Seizure cover an unsure reader."
+        },
+        {
+          "text": "Step 3, en, low: 'Affects one side' does not explicitly say 'only one side', as the Russian version and the source do.",
+          "resolution": "No change, the source does not support this. The English phrase affects one side means one side."
+        },
+        {
+          "text": "Step 3, both, high: 'Otherwise get medical advice' could lead a caregiver to disregard emergency signs in steps 1 and 2 during or after a recurrent seizure. In particular, the one-hour sleepiness threshold could be mistaken for permission to wait when the child is hard to wake or unresponsive.",
+          "resolution": "No change, the card already covers this. Steps 1 and 2 give the emergency signs for any time, before step 3."
+        },
+        {
+          "text": "Step 3, 4, both, 2 high, 2 medium: Timing, not moving, dangerous things and breathing after a seizure",
+          "resolution": "No change, the card already covers this. The card Seizure, named in step 3, has each of these actions."
+        },
+        {
+          "text": "Step 4, en, medium: 'Do not hold the child' can be understood to prohibit supporting the child's head with the hands. The source prohibits holding the child in place and explicitly permits using the hands to protect the head. The Russian wording more clearly refers to restraint.",
+          "resolution": "Corrected. English step 4 says not to hold the child, which can stop support of the head; Russian says not to restrain."
+        },
+        {
+          "text": "Step 5, ru, low: «От 3 до 6 месяцев» can be understood to exclude children who have reached 6 months. The source's '3 to 6 months old' includes that age.",
+          "resolution": "Corrected. The Russian age range can be read as excluding 6 months, as the same word means under in step 5 before it."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 3 low: Step 6 joins separate reasons and words the dehydration signs wrongly",
+          "resolution": "Corrected. NHS lists them apart, speaks of nappies that are not very wet and of no tears when crying."
+        },
+        {
+          "text": "Step 8, 9, both, 2 low: Wording on covering and weight",
+          "resolution": "No change, the source does not support this. Both sentences give the source rule."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: Step 10 drops discomfort and the Russian says only that the child feels bad",
+          "resolution": "Corrected. NHS gives distressed or uncomfortable as the reason for medicine."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: Pharmacist advice and other health professionals",
+          "resolution": "No change, left out on purpose. The leaflet and the age rule are in step 10."
         }
       ]
     }

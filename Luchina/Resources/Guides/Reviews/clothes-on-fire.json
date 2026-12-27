@@ -82,6 +82,51 @@
           "resolution": "No change, left out on purpose. Left out for length: the card \"Burns and scalds\" has them, and this card names it."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "05df06769c203c96",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: After telling a bystander what to shout, the card gives the instruction to drop and roll without specifying that it applies to the person whose clothes are burning. A stressed bystander could mistake it for an instruction to themselves.",
+          "resolution": "No change, left out on purpose. Step 2 follows the shout and reads for the burning person."
+        },
+        {
+          "text": "Step 1, ru, low: «Катайся по земле» is less precise than «перекатывайся по земле» and uses a different verb from step 2. The latter more clearly describes repeatedly turning the body over.",
+          "resolution": "No change, left out on purpose. The shouted phrase is a familiar form."
+        },
+        {
+          "text": "Step 3, both, low: The card adds ineffective rolling as an explicit condition for switching to smothering. Ready.gov specifies inability to stop, drop and roll, while the Home Office recommends smothering without specifying this condition.",
+          "resolution": "No change, left out on purpose. Smothering when rolling fails is a safe addition, as before."
+        },
+        {
+          "text": "Step 3, en, medium: “Cover the flames” does not clearly convey the need to smother them. The Russian wording «плотно накройте» more clearly communicates that the covering must fit closely.",
+          "resolution": "No change, left out on purpose. Cover the flames at once is understood."
+        },
+        {
+          "text": "Step 4, both, 2 high: Person out of reach, smoke and hot doors.",
+          "resolution": "No change, the card already covers this. Step 4 names the card Fire at home, recorded before as holding these; I did not reread it."
+        },
+        {
+          "text": "Step 4, both, medium: “With everyone near you” and «вместе с теми, кто рядом» narrow the Home Office instruction to get everyone out as soon as possible. People elsewhere in the building could be overlooked.",
+          "resolution": "No change, left out on purpose. Those near you are the ones a person can reach."
+        },
+        {
+          "text": "Step 5, both, high: The card gives no cooling duration and directs readers to the burns card only after cooling and calling. A reader could stop cooling too soon, and the supplied sources disagree on duration, with Ready.gov specifying 3–5 minutes and the NHS specifying 20 minutes. NHS 20 minutes against Ready.gov 3 to 5; the burns card holds 20, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: Running water and stuck clothing.",
+          "resolution": "No change, the card already covers this. Step 5 names the card Burns and scalds, which holds these as recorded before."
+        },
+        {
+          "text": "Step 5, both, low: The card places the medical call alongside cooling and before any instruction to cover the burn. Ready.gov lists cooling, covering with a clean, dry cloth and then obtaining medical help immediately, while the NHS recommends laying cling film over the cooled burn if available.",
+          "resolution": "No change, left out on purpose. An early medical call does not harm."
+        }
+      ]
     }
   ],
   "decision": null

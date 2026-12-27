@@ -45,6 +45,51 @@
           "resolution": "No change, left out on purpose. \"A few minutes\" could make the reader delay the call and does not change an action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "11bb2686ea7d67c5",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to wait for an answer comes before the instruction to call the emergency number immediately in a fire. A reader who already knows there is a fire may delay the emergency call.",
+          "resolution": "No change, left out on purpose. Step 2 follows at once and says to call at once when there is a fire."
+        },
+        {
+          "text": "Step 2, both, high: Neither passage establishes that staying inside a stalled lift is always safe during a building fire. The card gives this instruction without qualification, even if smoke enters the lift.",
+          "resolution": "No change, left out on purpose. A trapped person cannot leave safely; Technical Safety BC says not to try to escape, and step 2 sends an immediate call."
+        },
+        {
+          "text": "Step 6, both, high: The unconditional advice to breathe deeply also applies to the fire scenario in step 2. A reader may follow it in smoke, although the fire passage warns that smoke and toxic gases can overcome a person in minutes and advises seeking clearer air.",
+          "resolution": "No change, left out on purpose. The calming advice comes from Technical Safety BC for a stalled lift; smoke in the cabin is a rare case that the emergency call covers."
+        },
+        {
+          "text": "Step 1, both, medium: The card treats the alarm and call buttons as interchangeable and tells the reader to wait for an answer after pressing either. The source distinguishes the emergency phone from the bell and does not establish that the bell provides a way to receive an answer.",
+          "resolution": "No change, left out on purpose. Waiting after either button does no harm, and step 3 covers no answer."
+        },
+        {
+          "text": "Step 3, both, medium: After the emergency call in step 2, “If nobody answers” can refer to that call instead of the lift call. The source explicitly makes an unanswered lift call the trigger for calling the emergency number.",
+          "resolution": "No change, left out on purpose. The order of the steps makes clear that step 3 is about the lift call."
+        },
+        {
+          "text": "Step 4, both, low: The source suggests shouting when there is no mobile phone or service and nobody comes to help. The card drops the second condition and directs the reader to shout whenever they cannot call.",
+          "resolution": "No change, left out on purpose. Shouting whenever a call is not possible is harmless."
+        },
+        {
+          "text": "Step 4, ru, low: “Если позвонить нельзя” can mean that calling is prohibited. “Если не можете позвонить” would express inability to call more clearly and match the English version.",
+          "resolution": "No change, the source does not support this. In this sentence the Russian words mean that calling is not possible."
+        },
+        {
+          "text": "Step 4, ru, low: “Не бейте по дверям руками и ногами” limits the warning to hands and feet. The English card and the source also prohibit banging on the doors with an object.",
+          "resolution": "No change, left out on purpose. A ban on hands and feet covers the usual way of beating the doors."
+        },
+        {
+          "text": "Step 6, both, low: The source puts calming breaths before pressing the call button. The card moves them after the calls, shouting and escape warnings, delaying the source’s initial measure to prevent panic.",
+          "resolution": "No change, left out on purpose. The order of the calming advice does not change safety."
+        }
+      ]
     }
   ],
   "decision": null
