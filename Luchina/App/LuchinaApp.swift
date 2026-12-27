@@ -335,8 +335,11 @@ struct UnlockView: View {
             if session.opening {
                 ProgressView(app.text("Checking…"))
             } else {
-                Button(session.error == nil ? app.text("Unlock") : app.text("Try again")) {
+                Button {
                     Task { await session.unlock(app) }
+                } label: {
+                    // A long word becomes smaller at large text sizes. Without the limit, it breaks before its last letters.
+                    Text(session.error == nil ? app.text("Unlock") : app.text("Try again")).lineLimit(1).minimumScaleFactor(0.4)
                 }.buttonStyle(.borderedProminent).controlSize(.large).accessibilityIdentifier("private.unlock")
             }
         }
