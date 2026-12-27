@@ -142,11 +142,8 @@ final class AccessTests: XCTestCase {
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
     private func open(_ button: XCUIElement, in app: XCUIApplication) {
         _ = button.appears(timeout: 4)
-        // A full swipe can move the first card above the screen. A short drag cannot.
-        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-        for _ in 0 ..< 20 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
-            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+        for _ in 0 ..< 60 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
+            app.dragUp()
         }
         button.tap()
     }
@@ -316,9 +313,9 @@ final class AccessTests: XCTestCase {
 
     @discardableResult
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
-        for _ in 0 ..< 8 {
+        for _ in 0 ..< 24 {
             if element.exists || element.appears(timeout: 1), element.isHittable { break }
-            app.swipeUp(velocity: .slow)
+            app.dragUp()
         }
         XCTAssertTrue(element.exists, element.description)
         return element
@@ -923,6 +920,14 @@ extension XCUIApplication {
         let tab = tabBars.buttons.element(boundBy: index)
         XCTAssertTrue(tab.appears() && tab.becomesHittable(timeout: 4), "\(tab)", file: file, line: line)
         tab.tap()
+    }
+
+    /// Moves a list by less than a third of the screen. A slow computer can take a full swipe as a tap on a row,
+    /// and a full swipe can move the first card above the screen.
+    func dragUp() {
+        coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).press(
+            forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
+            withVelocity: .slow, thenHoldForDuration: 0.1)
     }
 
     /// On a small iPhone, a swipe starts on the keyboard and the list does not move. Then drag above the keyboard.
