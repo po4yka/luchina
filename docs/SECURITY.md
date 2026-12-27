@@ -70,6 +70,20 @@ The [map](MAPS.md) reads the location once after a tap and keeps it in memory. T
 
 The app does not use the microphone and does not request access to it. The whistle and Morse code use an audio category that can only play sound.
 
+## Another person picks up the phone
+
+An aggressor can take the phone while the reader has a guide about violence open, or soon after. The author of such a guide marks it as [discreet](GUIDES.md#discreet-guides).
+
+| Threat | Protection | What remains |
+| --- | --- | --- |
+| The person opens the app after the reader left it | The app closes a discreet guide in the background and does not keep its place. It shows the start screen. The app switcher shows the privacy cover. | The app itself, its name and the list of guides stay visible. The person can find the same guide in the list. |
+| The person comes near while the guide is open | Quick close needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
+| People nearby hear the guide | The app asks before it reads a step aloud. Quick close stops speech. | VoiceOver reads the screen without this question. |
+| The person looks for calls | Each step tells that a call stays in the call history. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks at the browser | None. A source link opens only after a tap. | The browser can keep the page in its history. |
+
+This mode does not hide the app and does not remove all traces. It gives no protection against a person who watches the phone with other software or who can unlock it and read other apps.
+
 ## User-controlled backups and reminders
 
 Only the unlocked private plan can create or restore a file. The file includes personal history, contact details, coordinates, inventory, purchases, cabinet records and saved label photos. A new random key protects each export. Record the key separately before saving the file. A clipboard, a screenshot or a shared password manager can expose it. Anyone who obtains the file and key can read that snapshot. Losing the key prevents recovery. File providers may sync the encrypted file outside this phone. Use local storage for an offline exercise.
@@ -88,6 +102,6 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).
 - The system message composer receives a plain text status, an optional place, optional coordinates and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
 - The user can print or share a PDF of the family plan. The user selects the contacts, points, times and numbers and sees the final document first. The file and the paper are not encrypted. Anyone who gets them can read them. The share sheet writes a copy to the temporary folder of the app. The app deletes the files in this folder when the plan locks and when the app starts. A printer, a print service or the target app can keep a copy. The PDF contains no supplies, medicines, reports or city.
-- Reading a guide aloud can reveal it to people nearby. The app does not read the private plan through this action.
+- Reading a guide aloud can reveal it to people nearby. The app asks first if the guide is discreet. The app does not read the private plan through this action.
 
 The design assumes an uncompromised operating system. It cannot protect a plan from someone who can authenticate as the device owner. The prototype has no independent security audit. Check Keychain behavior and lifecycle transitions on a physical device before release. Follow [Verification](TESTING.md) and use only synthetic records.

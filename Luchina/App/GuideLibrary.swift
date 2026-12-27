@@ -151,20 +151,25 @@ struct GuideReview: Decodable {
             && checks.flatMap(\.findings).allSatisfy { $0.resolution?.contains { !$0.isWhitespace } == true }
     }
 
-    /// Identifies the guide file and the interface text around the steps in all languages.
-    static func content(_ guide: Data, interface: Data = interface) -> String {
-        SHA256.hash(data: guide + interface).prefix(8).map { String(format: "%02x", $0) }.joined()
+    /// Identifies the guide file and the interface text around the steps in all languages. Only a discreet guide shows the text of the second catalog.
+    static func content(_ guide: Data, interface: Data = interface, discreet: Data = discreetInterface) -> String {
+        struct Mark: Decodable { let discreet: Bool? }
+        let isDiscreet = (try? JSONDecoder().decode(Mark.self, from: guide))?.discreet == true
+        return SHA256.hash(data: guide + interface + (isDiscreet ? discreet : Data())).prefix(8).map { String(format: "%02x", $0) }.joined()
     }
 
     /// Reads the compiled catalog, so a changed warning or button also needs a new review.
-    static let interface: Data = {
+    static let interface = text("Guides")
+    static let discreetInterface = text("DiscreetGuides")
+
+    private static func text(_ table: String) -> Data {
         let lines = AppLanguage.allCases.map(\.rawValue).sorted().flatMap { language in
-            let strings = Bundle.main.url(forResource: "Guides", withExtension: "strings", subdirectory: nil, localization: language)
+            let strings = Bundle.main.url(forResource: table, withExtension: "strings", subdirectory: nil, localization: language)
                 .flatMap { try? NSDictionary(contentsOf: $0, error: ()) as? [String: String] } ?? [:]
             return [language] + strings.sorted { $0.key < $1.key }.flatMap { [$0.key, $0.value] }
         }
         return Data(lines.joined(separator: "\n").utf8)
-    }()
+    }
 }
 
 /// Guides that the user can open. Lists, search and speech receive bundled guides only from here.
@@ -198,7 +203,12 @@ struct GuideLibrary {
             #else
             let showHidden = false
             #endif
-            let loaded = GuideLibrary(files: bundledFiles, reviews: bundledReviews, withdrawals: bundledWithdrawals,
+            #if DEBUG && targetEnvironment(simulator)
+            let files = filesForTests
+            #else
+            let files = bundledFiles
+            #endif
+            let loaded = GuideLibrary(files: files, reviews: bundledReviews, withdrawals: bundledWithdrawals,
                                       packages: .main, showHidden: showHidden)
             library = loaded
             return loaded
@@ -209,6 +219,20 @@ struct GuideLibrary {
     static func reload() { current.withLock { $0 = nil } }
 
     static var bundledFiles: [String: Data] { read("Guides") }
+
+    #if DEBUG && targetEnvironment(simulator)
+    /// The tests need a discreet guide that does not ship. `-discreetGuide burns` marks one bundled guide.
+    private static var filesForTests: [String: Data] {
+        var files = bundledFiles
+        if let id = UserDefaults.standard.string(forKey: "discreetGuide"), let data = files[id],
+           var guide = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
+            guide["discreet"] = true
+            files[id] = try? JSONSerialization.data(withJSONObject: guide)
+        }
+        return files
+    }
+    #endif
+
     static var bundledReviews: [String: Data] { read("Guides/Reviews") }
 
     private static func read(_ folder: String) -> [String: Data] {

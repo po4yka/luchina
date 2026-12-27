@@ -37,9 +37,9 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
 
 
-def interface(resources=RESOURCES):
+def interface(resources=RESOURCES, table="Guides"):
     """Return the text around the steps in the same order as GuideReview.interface in the app."""
-    strings = load(resources / "Guides.xcstrings")["strings"]
+    strings = load(resources / f"{table}.xcstrings")["strings"]
     lines = []
     for language in INTERFACE_LANGUAGES:
         lines.append(language)
@@ -51,6 +51,12 @@ def interface(resources=RESOURCES):
 def digest(data, around):
     """Identify the guide file and the interface text around it."""
     return hashlib.sha256(data + around).hexdigest()[:16]
+
+
+def content(data, resources=RESOURCES):
+    """Only a discreet guide shows the text of the second catalog, so a change there does not affect the other guides."""
+    discreet = interface(resources, "DiscreetGuides") if json.loads(data).get("discreet") else b""
+    return digest(data, interface(resources) + discreet)
 
 
 def check_text(guide, text, used):
@@ -182,7 +188,7 @@ def check_withdrawals(data):
 def main():
     withdrawals = load(RESOURCES / "GuideWithdrawals.json")
     check_withdrawals(withdrawals)
-    folder, around = RESOURCES / "Guides", interface()
+    folder = RESOURCES / "Guides"
     guides, approved = {}, set()
     require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
     for path in sorted(folder.glob("*.json")):
@@ -194,7 +200,7 @@ def main():
     require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
     for name, guide in guides.items():
         state = "about the app"
-        code = digest((folder / f"{name}.json").read_bytes(), around)
+        code = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
             if check_review(load(folder / "Reviews" / f"{name}.json"), guide, code):
                 approved.add(name)

@@ -17,13 +17,8 @@ final class SkyFlowTests: XCTestCase {
         tool.tap()
     }
 
-    private func find(_ element: XCUIElement) {
-        if element.waitForExistence(timeout: 4), element.isHittable { return }
-        for _ in 0 ..< 14 {
-            app.swipeUp()
-            if element.exists, element.isHittable { return }
-        }
-        XCTFail("\(element)")
+    private func find(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
     }
 
     private func capture(_ name: String) {
