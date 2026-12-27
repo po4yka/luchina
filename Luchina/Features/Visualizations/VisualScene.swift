@@ -38,6 +38,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case coolPatch, looseCuff, heatSkin, coolCloth
     case evacuationWear, winterLayers, coldDoorway, seatedShiver
     case underArms, dressedHand, feetAtRest
+    case keyPass, doorBackCheck, linerChange, floodTin
+    case tinBeforeHeat, storedWater, wristDrops
+    case stingClear, bitePressure, biteWash, biteDressing
+    case filmEdges, waterproofPatch, powderAway, chemicalCall
+    case visibleAtLip, protectEye, freeFinger, waterCheck
+    case careWash, soapBetweenFingers, gelCoverage, soapInstead
+    case tapDecision, wipeAndGel
+    case floodSkin, cleanupHands, separateBedding, workClothes
     #endif
 
     var id: String { rawValue }
@@ -134,6 +142,37 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         #endif
     }
 
+    #if DEBUG
+    static let handGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("Grips and objects", [
+            .keyPass, .doorBackCheck, .linerChange, .floodTin,
+            .tinBeforeHeat, .storedWater, .wristDrops,
+        ]),
+        ("Skin and dressings", [
+            .stingClear, .bitePressure, .biteWash, .biteDressing,
+            .filmEdges, .waterproofPatch, .powderAway, .chemicalCall,
+        ]),
+        ("Contact and clearance", [
+            .visibleAtLip, .protectEye, .freeFinger, .waterCheck,
+        ]),
+        ("Washing and drying", [
+            .careWash, .soapBetweenFingers, .gelCoverage, .soapInstead,
+            .tapDecision, .wipeAndGel,
+        ]),
+        ("Cleaning and laundry", [
+            .floodSkin, .cleanupHands, .separateBedding, .workClothes,
+        ]),
+    ]
+    #endif
+
+    var handStudy: Bool {
+        #if DEBUG
+        Self.handGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
+
     var interactionStudy: Bool {
         #if DEBUG
         switch self {
@@ -167,6 +206,22 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .petCarer: "Leave with the dog"
         case .supportedRest: "Rest on a chair"
         case .mealAtRest: "Not ready to eat"
+        case .doorBackCheck: "No heat or smoke"
+        case .linerChange: "Partly full at day’s end"
+        case .storedWater: "Clean ladle if needed"
+        case .wristDrops: "Reported too hot"
+        case .stingClear: "Cause out of reach"
+        case .biteWash: "Small scratch"
+        case .filmEdges: "No film available"
+        case .chemicalCall: "Eye exposure"
+        case .visibleAtLip: "No object in reach"
+        case .freeFinger: "Remove a mitten"
+        case .waterCheck: "Water too hot"
+        case .careWash: "Before a meal"
+        case .soapInstead: "Chemical contact"
+        case .tapDecision: "All use prohibited"
+        case .wipeAndGel: "Without water"
+        case .cleanupHands: "Swelling near a wound"
         #endif
         default: nil
         }
@@ -196,6 +251,12 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .openEye, .dustRinse, .coolPatch, .looseCuff,
              .heatSkin, .seatedShiver, .underArms, .dressedHand,
              .feetAtRest: true
+        case .wristDrops, .stingClear, .bitePressure, .biteWash,
+             .biteDressing, .filmEdges, .waterproofPatch, .powderAway,
+             .chemicalCall, .visibleAtLip, .protectEye, .freeFinger,
+             .waterCheck, .careWash, .soapBetweenFingers, .gelCoverage,
+             .soapInstead, .tapDecision, .wipeAndGel, .floodSkin,
+             .cleanupHands, .separateBedding, .workClothes: true
         default: false
         }
         #else
@@ -335,6 +396,35 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .underArms: "figure.arms.open"
         case .dressedHand: "bandage"
         case .feetAtRest: "shoeprints.fill"
+        case .keyPass: "key"
+        case .doorBackCheck: "door.left.hand.closed"
+        case .linerChange: "trash"
+        case .floodTin: "list.clipboard"
+        case .tinBeforeHeat: "flame"
+        case .storedWater: "waterbottle"
+        case .wristDrops: "drop"
+        case .stingClear: "hand.point.up"
+        case .bitePressure: "hand.raised"
+        case .biteWash: "drop"
+        case .biteDressing: "bandage"
+        case .filmEdges: "rectangle"
+        case .waterproofPatch: "bandage"
+        case .powderAway: "hand.raised"
+        case .chemicalCall: "phone"
+        case .visibleAtLip: "person.crop.circle"
+        case .protectEye: "eye"
+        case .freeFinger: "hand.raised"
+        case .waterCheck: "drop"
+        case .careWash: "waterbottle"
+        case .soapBetweenFingers: "hands.and.sparkles"
+        case .gelCoverage: "drop.fill"
+        case .soapInstead: "bubbles.and.sparkles"
+        case .tapDecision: "spigot"
+        case .wipeAndGel: "hands.and.sparkles"
+        case .floodSkin: "drop"
+        case .cleanupHands: "hammer"
+        case .separateBedding: "tshirt"
+        case .workClothes: "washer"
         #endif
         }
     }
@@ -473,6 +563,35 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .underArms: app.text("Hands under the arms", table: "Visualizations")
         case .dressedHand: app.text("The raised hand", table: "Visualizations")
         case .feetAtRest: app.text("Both feet at rest", table: "Visualizations")
+        case .keyPass: app.text("A key in the palm", table: "Visualizations")
+        case .doorBackCheck: app.text("Back of the hand", table: "Visualizations")
+        case .linerChange: app.text("Changing the liner", table: "Visualizations")
+        case .floodTin: app.text("Record before peeling", table: "Visualizations")
+        case .tinBeforeHeat: app.text("Before heating", table: "Visualizations")
+        case .storedWater: app.text("Taking water", table: "Visualizations")
+        case .wristDrops: app.text("Drops on the wrist", table: "Visualizations")
+        case .stingClear: app.text("Sting at the surface", table: "Visualizations")
+        case .bitePressure: app.text("Cloth under the palm", table: "Visualizations")
+        case .biteWash: app.text("Bite or scratch", table: "Visualizations")
+        case .biteDressing: app.text("Two separate pads", table: "Visualizations")
+        case .filmEdges: app.text("Free edges of the film", table: "Visualizations")
+        case .waterproofPatch: app.text("Wash and cover", table: "Visualizations")
+        case .powderAway: app.text("Dry particles", table: "Visualizations")
+        case .chemicalCall: app.text("Chemical burn", table: "Visualizations")
+        case .visibleAtLip: app.text("Visible at the lip", table: "Visualizations")
+        case .protectEye: app.text("Clear of the eye", table: "Visualizations")
+        case .freeFinger: app.text("A loose ring", table: "Visualizations")
+        case .waterCheck: app.text("Two hands in turn", table: "Visualizations")
+        case .careWash: app.text("Before and after care", table: "Visualizations")
+        case .soapBetweenFingers: app.text("Between the fingers", table: "Visualizations")
+        case .gelCoverage: app.text("Gel on both hands", table: "Visualizations")
+        case .soapInstead: app.text("Past the dispenser", table: "Visualizations")
+        case .tapDecision: app.text("Permission to use the tap", table: "Visualizations")
+        case .wipeAndGel: app.text("After using the toilet", table: "Visualizations")
+        case .floodSkin: app.text("After contact with floodwater", table: "Visualizations")
+        case .cleanupHands: app.text("After cleanup", table: "Visualizations")
+        case .separateBedding: app.text("Clothes and bedding", table: "Visualizations")
+        case .workClothes: app.text("Work clothes", table: "Visualizations")
         #endif
         }
     }
@@ -629,6 +748,35 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .underArms: app.text("Both forearms cross. The hands settle under the opposite arms inside the wrap.", table: "Visualizations")
         case .dressedHand: app.text("The towel lifts away. A light dressing stays on the hand as the forearm rises.", table: "Visualizations")
         case .feetAtRest: app.text("The seat supports the body. Neither foot starts a step.", table: "Visualizations")
+        case .keyPass: app.text("The trusted person takes the key. The owner points to the supplies and the device.", table: "Visualizations")
+        case .doorBackCheck: app.text("The back of the hand touches the door. Heat or smoke keeps it closed.", table: "Visualizations")
+        case .linerChange: app.text("The inner bag is tied before it is lifted. A new one goes in its place.", table: "Visualizations")
+        case .floodTin: app.text("For an intact all-metal factory can, the record comes first. Two more steps follow cleaning.", table: "Visualizations")
+        case .tinBeforeHeat: app.text("The label comes off. Washing and disinfection precede opening. The heat stays off.", table: "Visualizations")
+        case .storedWater: app.text("The container tips to pour. In both examples the fingers stay above the water.", table: "Visualizations")
+        case .wristDrops: app.text("The bottle tilts above the wrist. The drops do not show the temperature.", table: "Visualizations")
+        case .stingClear: app.text("The finger moves sideways if the sting is accessible. The skin stays still.", table: "Visualizations")
+        case .bitePressure: app.text("Heavy bleeding. The palm presses a clean cloth against the marked bite.", table: "Visualizations")
+        case .biteWash: app.text("No heavy bleeding. Water and soap pass over the mark as the forearm turns.", table: "Visualizations")
+        case .biteDressing: app.text("After washing, the drying pad lifts away. A clean dressing covers the same spot.", table: "Visualizations")
+        case .filmEdges: app.text("The thermal burn has cooled. If film is available, it lies loosely on top.", table: "Visualizations")
+        case .waterproofPatch: app.text("The waterproof plaster follows the wash with soap and clean water.", table: "Visualizations")
+        case .powderAway: app.text("The glove moves the fabric and dry particles away before the rinse.", table: "Visualizations")
+        case .chemicalCall: app.text("The emergency call symbol appears first. The skin and eye examples are separate.", table: "Visualizations")
+        case .visibleAtLip: app.text("No chest rise in a child. Only a visible, easily reached object moves out. No blind search.", table: "Visualizations")
+        case .protectEye: app.text("The object stays in place. The hand withdraws without touching the eye. The phone represents urgent help.", table: "Visualizations")
+        case .freeFinger: app.text("Indoors in warmth, the hand rests on a support. A loose ring or mitten slides off without pulling the arm.", table: "Visualizations")
+        case .waterCheck: app.text("Help is distant and refreezing is unlikely. The unaffected hand checks first. The other stays clear of hot water.", table: "Visualizations")
+        case .careWash: app.text("The hands return to the basin after care. The drinking water stays separate.", table: "Visualizations")
+        case .soapBetweenFingers: app.text("The hands rub the backs, finger gaps and nail edges before rinsing. Playback does not measure the wash time.", table: "Visualizations")
+        case .gelCoverage: app.text("Without water, hand sanitizer spreads from the palm to the fingers. The wet sheen fades as the hands rub.", table: "Visualizations")
+        case .soapInstead: app.text("The hands move to soap and water. The sanitizer dispenser stays still.", table: "Visualizations")
+        case .tapDecision: app.text("The tap opens only after local officials allow handwashing. With a ban on all use it stays closed.", table: "Visualizations")
+        case .wipeAndGel: app.text("Water rinses off the soap. Without water, the hands use a wet wipe and then sanitizer.", table: "Visualizations")
+        case .floodSkin: app.text("Soap covers the wrist and both hands. Clean water flows from a separate tap.", table: "Visualizations")
+        case .cleanupHands: app.text("The hands turn in the lather. The used tools stay on a separate tray.", table: "Visualizations")
+        case .separateBedding: app.text("After the hands turn in the lather, the soiled clothes and bedding go into a separate wash.", table: "Visualizations")
+        case .workClothes: app.text("The hands turn in the lather. Work clothes go into a separate hot wash.", table: "Visualizations")
         #endif
         }
     }
@@ -636,8 +784,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     func drawing(at progress: Float, alternate: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
-        // Body and interaction studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy ? p : p * p * (3 - 2 * p)
+        // These studies ease each reach, hold and release on its own interval.
+        let t = interactionStudy || bodyStudy || handStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -771,6 +919,35 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .underArms: drawing.underArms(t)
         case .dressedHand: drawing.dressedHand(t)
         case .feetAtRest: drawing.feetAtRest(t)
+        case .keyPass: drawing.keyPass(t)
+        case .doorBackCheck: drawing.doorBackCheck(t, alternate: alternate)
+        case .linerChange: drawing.linerChange(t, alternate: alternate)
+        case .floodTin: drawing.floodTin(t)
+        case .tinBeforeHeat: drawing.tinBeforeHeat(t)
+        case .storedWater: drawing.storedWater(t, alternate: alternate)
+        case .wristDrops: drawing.wristDrops(t, alternate: alternate)
+        case .stingClear: drawing.stingClear(t, alternate: alternate)
+        case .bitePressure: drawing.bitePressure(t)
+        case .biteWash: drawing.biteWash(t, alternate: alternate)
+        case .biteDressing: drawing.biteDressing(t)
+        case .filmEdges: drawing.filmEdges(t, alternate: alternate)
+        case .waterproofPatch: drawing.waterproofPatch(t)
+        case .powderAway: drawing.powderAway(t)
+        case .chemicalCall: drawing.chemicalCall(t, alternate: alternate)
+        case .visibleAtLip: drawing.visibleAtLip(t, alternate: alternate)
+        case .protectEye: drawing.protectEye(t)
+        case .freeFinger: drawing.freeFinger(t, alternate: alternate)
+        case .waterCheck: drawing.waterCheck(t, alternate: alternate)
+        case .careWash: drawing.careWash(t, alternate: alternate)
+        case .soapBetweenFingers: drawing.soapBetweenFingers(t)
+        case .gelCoverage: drawing.gelCoverage(t)
+        case .soapInstead: drawing.soapInstead(t, alternate: alternate)
+        case .tapDecision: drawing.tapDecision(t, alternate: alternate)
+        case .wipeAndGel: drawing.wipeAndGel(t, alternate: alternate)
+        case .floodSkin: drawing.floodSkin(t)
+        case .cleanupHands: drawing.cleanupHands(t, alternate: alternate)
+        case .separateBedding: drawing.separateBedding(t)
+        case .workClothes: drawing.workClothes(t)
         #endif
         }
         return drawing

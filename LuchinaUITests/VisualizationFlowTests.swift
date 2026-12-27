@@ -98,6 +98,25 @@ import XCTest
         button.tap()
     }
 
+    func testHandGripKeepsTheSelectedPose() {
+        launch("en-001", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.handStudies")
+        tap("scene.doorBackCheck")
+        let slider = app.sliders["scene.progress"]
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 0.51)
+        let position = slider.value as? String
+        let option = app.switches["scene.alternate"].firstMatch
+        XCTAssertTrue(app.reach(option))
+        option.tap()
+        XCTAssertEqual(option.value as? String, "1")
+        XCTAssertNotNil(position)
+        XCTAssertEqual(slider.value as? String, position)
+        capture("hand-contact-comparison")
+    }
+
     func testBodyGalleryLetsTheViewerSeekAndChangeTheView() {
         launch("ru-GE", review: true)
         tap("now.tools")

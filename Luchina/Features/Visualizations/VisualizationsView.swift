@@ -33,37 +33,14 @@ private struct VisualizationsView: View {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
             let interactions = studies.filter(\.interactionStudy)
-            let other = studies.filter { !$0.bodyStudy && !$0.interactionStudy }
+            let other = studies.filter { !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy }
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
             #if DEBUG
-            if studies.contains(where: \.bodyStudy) {
-                Section {
-                    NavigationLink {
-                        List {
-                            ForEach(VisualScene.bodyGroups.indices, id: \.self) { index in
-                                let group = VisualScene.bodyGroups[index]
-                                let scenes = group.scenes.filter(studies.contains)
-                                if !scenes.isEmpty {
-                                    Section {
-                                        links(scenes, preview: true)
-                                    } header: {
-                                        Text(app.text(group.title, table: "Visualizations"))
-                                    }
-                                }
-                            }
-                        }
-                        .navigationTitle(app.text("Body movements", table: "Visualizations"))
-                        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
-                    } label: {
-                        Label(app.text("Body movements", table: "Visualizations"), systemImage: "figure.stand")
-                            .frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("scene.bodyStudies")
-                } footer: {
-                    PreviewNotice()
-                }
-            }
+            studyGroups(VisualScene.handGroups, in: studies, title: "Hands and objects",
+                        symbol: "hand.point.up.left", id: "scene.handStudies")
+            studyGroups(VisualScene.bodyGroups, in: studies, title: "Body movements",
+                        symbol: "figure.stand", id: "scene.bodyStudies")
             #endif
             if !interactions.isEmpty {
                 Section {
@@ -112,6 +89,39 @@ private struct VisualizationsView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
+
+    #if DEBUG
+    @ViewBuilder private func studyGroups(
+        _ groups: [(title: String.LocalizationValue, scenes: [VisualScene])],
+        in studies: [VisualScene], title: String.LocalizationValue, symbol: String, id: String
+    ) -> some View {
+        let available = groups.map { ($0.title, $0.scenes.filter(studies.contains)) }.filter { !$0.1.isEmpty }
+        if !available.isEmpty {
+            Section {
+                NavigationLink {
+                    List {
+                        ForEach(available.indices, id: \.self) { index in
+                            let group = available[index]
+                            Section {
+                                links(group.1, preview: true)
+                            } header: {
+                                Text(app.text(group.0, table: "Visualizations"))
+                            }
+                        }
+                    }
+                    .navigationTitle(app.text(title, table: "Visualizations"))
+                    .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                } label: {
+                    Label(app.text(title, table: "Visualizations"), systemImage: symbol)
+                        .frame(minHeight: 44)
+                }
+                .accessibilityIdentifier(id)
+            } footer: {
+                PreviewNotice()
+            }
+        }
+    }
+    #endif
 
     private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in

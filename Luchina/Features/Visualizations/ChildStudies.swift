@@ -258,7 +258,9 @@ private extension SceneDrawing {
         rod(elbow - along * 0.188, elbow - along * 0.151, radius: 0.089, .amber)
         rod(elbow - along * 0.2, elbow - along * 0.186, radius: 0.09, .fabric)
     }
+}
 
+extension SceneDrawing {
     mutating func chinSupport(_ pose: ChildPose, gap: Float) {
         // The pads meet the bony tip on either side of its midline, clear of the throat.
         let frame = pose.rotation

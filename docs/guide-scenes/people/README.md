@@ -1,13 +1,13 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) assigns 145 steps in 58 guides to these groups. Each step has a storyboard. Debug has 116 interactive studies. All 62 body steps and all 46 steps with other people have models. Of the 37 hand steps, 8 have models and 29 have only storyboards. No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) assigns 145 steps in 58 guides to these groups. Each step has a storyboard and a Debug model. The columns show the five sections of the review gallery. No study has approval for use in a guide.
 
-| Storyboards | Steps | Movement studies | First aid studies | Working together | Body movements |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Hands and objects](hand.json) | 37 | [4](../../../Luchina/Features/Visualizations/HandStudies.swift) | 4 | 0 | 0 |
-| [Body position and movement](body.json) | 62 | [4](../../../Luchina/Features/Visualizations/BodyStudies.swift) | 3 | 0 | [55](#body-movements) |
-| [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 |
-| Total | 145 | 12 | 18 | 31 | 55 |
+| Storyboards | Steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Hands and objects](hand.json) | 37 | [4](../../../Luchina/Features/Visualizations/HandStudies.swift) | 4 | 0 | 0 | [29](#hands-and-objects) |
+| [Body position and movement](body.json) | 62 | [4](../../../Luchina/Features/Visualizations/BodyStudies.swift) | 3 | 0 | [55](#body-movements) | 0 |
+| [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 | 0 |
+| Total | 145 | 12 | 18 | 31 | 55 | 29 |
 
 ## Read a storyboard
 
@@ -18,7 +18,7 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 - **motion** gives the sequence of changes. Separate alternatives must stay separate.
 - **check** says what to inspect and which result the model must leave open.
 - **content** identifies the source. Review the whole sequence when it changes.
-- **scene** identifies the Debug model or is `null` if only the storyboard exists.
+- **scene** identifies the Debug model for that step.
 
 ## Inspect a model
 
@@ -218,6 +218,75 @@ Checks on 27 December 2026 apply to the regions below. They do not give medical 
 - **UK.** Compare the conditions for getting up with [NHS guidance on falls](https://www.nhs.uk/conditions/falls/). Check the stationary neck against [RCUK first aid guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). Compare visible changes with NHS examples for [head injury](https://www.nhs.uk/conditions/head-injury-and-concussion/), [stroke](https://www.nhs.uk/conditions/stroke/symptoms/), [dehydration](https://www.nhs.uk/conditions/dehydration/) and [fever in children](https://www.nhs.uk/symptoms/fever-in-children/). Check the water contact and the fixed fabric against NHS guidance on [eye injuries](https://www.nhs.uk/conditions/eye-injuries/) and [burns](https://www.nhs.uk/conditions/burns-and-scalds/).
 - **US.** The [National Weather Service](https://www.weather.gov/safety/heat-illness) includes both dry and damp skin. The [UK NHS example](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/) describes hot skin without sweating. The model cannot establish the presence or absence of heatstroke. For `chemical-release/12`, the [bundled Ready.gov reference](https://www.ready.gov/chemical) was unavailable during this check. [CDC guidance for chlorine](https://wwwn.cdc.gov/TSp/MMG/MMGDetails.aspx?mmgid=198&toxid=36) supports the three locations for that example only. Check the original reference before release.
 
+### Hands and objects
+
+Select **Hands and objects** for these 29 studies. The other eight [hand steps](hand.json) are in **Movement studies** and **First aid studies**. Pause before contact and move the timeline past the first change in the object. Use the side view to check a gap and the top view to check the two sides of a grip. For the 16 rows with a switch, change the condition at the same position. With Reduce Motion, use the three still positions.
+
+The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) uses three segments for each finger. The thumb has a metacarpal and two phalanges. Each nail follows its last segment. A pinch uses two opposite surfaces. A handle sets the radius around which the fingers close. A change in the thickness of the cloth, the position of a cover or the angle of a handle shows how the load moves. The examples use fixed dimensions and prescribed motion. They do not calculate force, injury, temperature or time.
+
+#### Grips and objects
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
+| home-fire/3 | Back of the hand | No heat or smoke | Check the back of the hand at contact. The latch remains fixed in the warning example. |
+| toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
+| food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
+| cook-without-power/5 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
+| infant-feeding/6 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
+
+#### Skin and dressings
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| allergic-reaction/5 | Sting at the surface | Cause out of reach | Compare the tip and the skin as the finger moves sideways. The other case has no removal path. No change in the reaction is shown. |
+| animal-bite/1 | Cloth under the palm | — | Heavy bleeding only. Check the layer of clean cloth between the palm and the bite. The model does not show the bleeding stop. |
+| animal-bite/2 | Bite or scratch | Small scratch | Without heavy bleeding, compare water and soap over the bite and a small scratch. The guide sets the wash time. |
+| animal-bite/5 | Two separate pads | — | After washing, watch the drying pad lift before a separate clean dressing settles. No rubbing or final assessment is shown. |
+| burns/4 | Free edges of the film | No film available | After a thermal burn has cooled, follow both free edges of the loose film. No loop forms below the arm. The other example has no film. |
+| hygiene-without-water/10 | Wash and cover | — | Check that the wash with soap and clean water precedes the waterproof plaster. There is no exposure test or claim of healing. |
+| poisoning/6 | Dry particles | — | The gloved hand clears the loose garment and the dry particles before the stream starts. Only the skin is shown. |
+| burns/2 | Chemical burn | Eye exposure | The call symbol appears first. Only the skin example shows dry particles. In the eye example water reaches the open eye directly. |
+
+#### Contact and clearance
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| cpr-child/6 | Visible at the lip | No object in reach | School-age child only. When the chest does not rise, compare the outward pinch with no search. Check the later chin support. |
+| eye-injury/3 | Clear of the eye | — | Check the gap to the eye and the fixed object at the closest position. The phone is a symbol only. |
+| frostbite/5 | A loose ring | Remove a mitten | In a warm setting compare a loose ring with a mitten. Check that the supported hand stays still as each item clears the fingertips. |
+| frostbite/7 | Two hands in turn | Water too hot | Check the first contact with the water. The hand with the amber cuff waits and stays out on the hot branch. Distant help and no risk of refreezing. |
+
+#### Washing and drying
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| hygiene-without-water/1 | Before and after care | Before a meal | Scrub before and after care. In the food example the hands wash before the meal. The drinking supply stays sealed. |
+| hygiene-without-water/2 | Between the fingers | — | Watch the back of each hand, finger gaps and nail edges before water runs. The guide timer is independent. |
+| hygiene-without-water/4 | Gel on both hands | — | With no water, track the gel from one palm to the backs and tips. Watch the wet highlights fade on both hands. |
+| hygiene-without-water/5 | Past the dispenser | Chemical contact | The hands pass the unused dispenser. Visible dirt and reported chemical contact both lead to soap and water. |
+| tap-water-notice/8 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
+| toilet-without-water/8 | After using the toilet | Without water | Compare the soap rinse with the waterless sequence. The wipe moves away before gel reaches the palm. |
+
+#### Cleaning and laundry
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| flood-at-home/9 | After contact with floodwater | — | Follow the soap from the exposed wrist to both hands. The floodwater stays behind a partition. |
+| after-flood/12 | After cleanup | Swelling near a wound | Check the gap between the used tools and the wash. The separate skin example stays marked. |
+| child-dehydration/8 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
+| sewage-spill/10 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
+
+#### Source checks for the hand studies
+
+Check the complete step, its sources and the applicable region before approval. The models show parts of actions. The video has a common playback time for comparison.
+
+- **Objects.** Check the door contact against [Fire Kills](https://firekills.campaign.gov.uk/escape/). Check the closed can and the label against [FDA guidance for floods](https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods). Compare the drops with the [CDC example for infant formula](https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html). The model cannot tell if a bottle is safe.
+- **Skin and dressings.** Compare the examples with NHS guidance on [stings](https://www.nhs.uk/conditions/insect-bites-and-stings/), [bites](https://www.nhs.uk/conditions/animal-and-human-bites/), [burns](https://www.nhs.uk/conditions/burns-and-scalds/) and [chemical exposure](https://www.nhs.uk/conditions/acid-and-chemical-burns/). Review the complete response to a bite against [WHO guidance on rabies](https://www.who.int/news-room/fact-sheets/detail/rabies).
+- **Clearance.** Compare the exposed object and the absence of a search with the [NHS child example](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/). Check the fixed object against [NHS eye injury guidance](https://www.nhs.uk/conditions/eye-injuries/). Review the loose ring and the water check with the [NHS](https://www.nhs.uk/conditions/frostbite/) and [CDC](https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html) guidance on frostbite.
+- **Washing.** Check the surfaces against CDC guidance on [soap](https://www.cdc.gov/clean-hands/about/index.html) and [gel](https://www.cdc.gov/clean-hands/about/hand-sanitizer.html). Check [water restrictions](https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html), [floodwater](https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html) and [toilet use without water](https://doh.wa.gov/community-and-environment/wastewater-management/toilet-use-during-emergencies) separately.
+
 ### Verification
 
 [StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The public gallery and the guide player use a separate list of active examples.
@@ -234,5 +303,14 @@ For the 55 body studies, use these checks with the corresponding models.
 | [Rest, chest sections and limited space](../../../Luchina/Features/Visualizations/RestBodyStudies.swift) | [Position of the pelvis, supports, rails and tray](../../../LuchinaTests/RestBodyStudyTests.swift) |
 | [Observation](../../../Luchina/Features/Visualizations/ObservationBodyStudies.swift), [child](../../../Luchina/Features/Visualizations/ChildStudies.swift) and [infant](../../../Luchina/Features/Visualizations/InfantStudies.swift) | [Fixed head, arm heights and contact with the mat](../../../LuchinaTests/ObservationBodyStudyTests.swift) |
 | [Clothing and care](../../../Luchina/Features/Visualizations/CareBodyStudies.swift) and [water contact](../../../Luchina/Features/Visualizations/RinseBodyStudies.swift) | [Feet, wrists, clothing and flow](../../../LuchinaTests/CareBodyStudyTests.swift) |
+
+For the 29 hand studies, start with the [bone lengths, nail orientation, pinch gap and handle radius](../../../LuchinaTests/WorkingHandTests.swift). Then check each group.
+
+| Models | Geometry tests |
+| --- | --- |
+| [Grips and objects](../../../Luchina/Features/Visualizations/ObjectHandStudies.swift) | [Transfer, release, rotation and liquid clearance](../../../LuchinaTests/ObjectHandStudyTests.swift) |
+| [Skin and dressings](../../../Luchina/Features/Visualizations/WoundHandStudies.swift) | [Pressure, water contact, film and dressing edges](../../../LuchinaTests/WoundHandStudyTests.swift) |
+| [Contact and clearance](../../../Luchina/Features/Visualizations/ProtectionHandStudies.swift) | [Lip, eye, ring and the second hand](../../../LuchinaTests/WorkingHandTests.swift) |
+| [Washing, drying and laundry](../../../Luchina/Features/Visualizations/WashHandStudies.swift) | [Opposite palms, wrist, water, gel and separate loads](../../../LuchinaTests/WashHandStudyTests.swift) |
 
 Run `python3 scripts/verify-guide-scenes.py` to check coverage and source links. [StudyTests](../../../LuchinaTests/StudyTests.swift) checks geometry at contact and between poses. Inspect each contact from two angles, including still positions with Reduce Motion. Check the age group, support, direction, timing and alternatives against the source. Record the [guide decision](../../GUIDES.md#approval-gate) and a separate decision for the model. Apply the [medical review](../../SPECIFICATION.md#medical-content-review) where required.

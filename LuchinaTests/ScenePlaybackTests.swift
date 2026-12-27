@@ -124,13 +124,25 @@ import Testing
                             .eyewearAside, .eyeFlow, .openEye, .dustRinse,
                             .coolPatch, .looseCuff, .heatSkin, .coolCloth,
                             .evacuationWear, .winterLayers, .coldDoorway, .seatedShiver,
-                            .underArms, .dressedHand, .feetAtRest]
-        #expect(all.filter(\.firstAidStudy).count == 77)
+                            .underArms, .dressedHand, .feetAtRest,
+                            .keyPass, .doorBackCheck, .linerChange, .floodTin,
+                            .tinBeforeHeat, .storedWater, .wristDrops, .stingClear,
+                            .bitePressure, .biteWash, .biteDressing, .filmEdges,
+                            .waterproofPatch, .powderAway, .chemicalCall, .visibleAtLip,
+                            .protectEye, .freeFinger, .waterCheck, .careWash,
+                            .soapBetweenFingers, .gelCoverage, .soapInstead, .tapDecision,
+                            .wipeAndGel, .floodSkin, .cleanupHands, .separateBedding,
+                            .workClothes]
+        #expect(all.filter(\.firstAidStudy).count == 100)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
         #expect(body == VisualScene.bodyGroups.flatMap(\.scenes))
         #expect(body.filter { $0.comparison != nil } == [.supportedRest, .mealAtRest])
+        let hands = all.filter(\.handStudy)
+        #expect(hands.count == 29)
+        #expect(hands == VisualScene.handGroups.flatMap(\.scenes))
+        #expect(hands.filter { $0.comparison != nil }.count == 16)
         struct Source: Decodable { let guide: String, version: Int, content: String }
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
         let sources = try JSONDecoder().decode([String: Source].self, from: Data(contentsOf: url))

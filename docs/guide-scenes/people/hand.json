@@ -5,7 +5,7 @@
     "start": "Keep the skin patch still. Distinguish a retained sting from a cause that the person cannot remove.",
     "motion": "On the removable branch, track the clear gap that opens between the sting and the skin as the hand moves away.",
     "check": "Hide the removal path for an inaccessible cause. Do not suggest a tool or show the reaction ending.",
-    "scene": null
+    "scene": "stingClear"
   },
   "choking-infant/3": {
     "content": "49ef1cfca62402af",
@@ -21,7 +21,7 @@
     "start": "Start on the branch with no chest rise. Keep the object visible and accessible, hidden or out of reach.",
     "motion": "Show extraction only if the object is visible and easy to remove. Then follow the change of head or chin position.",
     "check": "Hide the object and repeat with it out of reach. The fingers must not search inside the mouth in either case.",
-    "scene": null
+    "scene": "visibleAtLip"
   },
   "flood-at-home/9": {
     "content": "edf76575fafb1818",
@@ -29,7 +29,7 @@
     "start": "Keep children and pets on the dry side. Mark a separate source of clean water.",
     "motion": "Only after reported contact, follow the exposed area and both hands to the clean wash point. Show soap and the turn of each hand.",
     "check": "Trace the rinse back to the clean source. Neither the hands nor the other figures enter the floodwater.",
-    "scene": null
+    "scene": "floodSkin"
   },
   "home-fire/3": {
     "content": "9e275051f5f5c4dd",
@@ -37,7 +37,7 @@
     "start": "Keep the latch still. Show the back of the approaching hand and the nails in profile.",
     "motion": "Turn the forearm to place the back of the hand against the door. Compare a warm surface, smoke at the edges and neither condition.",
     "check": "Warmth or smoke leaves the latch fixed and exposes the alternate path. Only the other example shows slow, reversible door travel.",
-    "scene": null
+    "scene": "doorBackCheck"
   },
   "poisoning/6": {
     "content": "70f5105d6fc17f73",
@@ -45,7 +45,7 @@
     "start": "Mark the affected skin and the hand that removes the clothing. Show the glove option if available.",
     "motion": "Track clothing away from the skin, then the dry material off the surface. Follow the flow of cool or lukewarm water over the exposed area.",
     "check": "Seek back from the rinse to check the dry stage. Keep the guide interval independent of playback and show no cream.",
-    "scene": null
+    "scene": "powderAway"
   },
   "severe-bleeding/1": {
     "content": "30de055e5d298bcb",
@@ -69,7 +69,7 @@
     "start": "Separate the used tools from the soap and hands. Keep the wound inset closed during cleanup.",
     "motion": "After work, turn both hands through the soap wash. Open a separate comparison for redness, swelling or fluid at the wound.",
     "check": "Each reported sign reveals the urgent help path. The wash must not make a warning disappear.",
-    "scene": null
+    "scene": "cleanupHands"
   },
   "animal-bite/1": {
     "content": "03e5ce6b1296a73c",
@@ -77,7 +77,7 @@
     "start": "Open only the heavy bleeding branch. Keep the skin in place and show the cloth between the hand and the marker.",
     "motion": "Lower the palm onto the cloth. Follow its contact with the marked site while the hand holds steady.",
     "check": "The cloth remains under the hand. Keep the severe bleeding guide available. Do not show a confirmed outcome.",
-    "scene": null
+    "scene": "bitePressure"
   },
   "animal-bite/2": {
     "content": "03e5ce6b1296a73c",
@@ -85,7 +85,7 @@
     "start": "Select the branch without heavy bleeding. Keep the affected area in view under the outlet.",
     "motion": "Track soap and running water across the selected mark. Rotate the limb to keep the wash visible at the edge.",
     "check": "Change the bite to a small scratch. The guide minimum stays the same and the animation does not start the timer.",
-    "scene": null
+    "scene": "biteWash"
   },
   "animal-bite/5": {
     "content": "03e5ce6b1296a73c",
@@ -93,7 +93,7 @@
     "start": "Begin after washing. Place the two materials apart so their order is clear.",
     "motion": "Show gentle contact and lift the drying material clear. Lower the clean dressing over the same site without dragging it.",
     "check": "Pause between contacts. A large or deep wound or persistent bleeding still reveals the hospital path after coverage.",
-    "scene": null
+    "scene": "biteDressing"
   },
   "broken-bone/3": {
     "content": "94c85126b35a4c51",
@@ -117,7 +117,7 @@
     "start": "Start with the emergency call. Mark available gloves, removable clothing and dry residue as separate conditions.",
     "motion": "Show the applicable protection and removal stages before rinsing. Follow cool or lukewarm water to the selected site. Keep brushing away from the eye.",
     "check": "Trace the order back to the call. Preserve the guide interval. No cream or second chemical enters the scene.",
-    "scene": null
+    "scene": "chemicalCall"
   },
   "burns/4": {
     "content": "3b12ff2a3d5f7287",
@@ -125,7 +125,7 @@
     "start": "Keep the thermal burn marker still. Select the cooled state and the available film option.",
     "motion": "The hands lower the sheet from above. It rests loosely on the marked area while both free edges remain visible.",
     "check": "Look underneath. The sheet must not form a loop. Remove the film option and verify that no wrap appears.",
-    "scene": null
+    "scene": "filmEdges"
   },
   "child-dehydration/8": {
     "content": "d103f71734b7e151",
@@ -133,7 +133,7 @@
     "start": "Keep soap within reach. Separate soiled clothing and bedding from the other laundry.",
     "motion": "Follow the caregiver’s wrists as the hands turn during washing. Route the soiled textiles to their own wash.",
     "check": "Find the bedding and clothing in the separate wash. Avoid a count or interval for handwashing.",
-    "scene": null
+    "scene": "separateBedding"
   },
   "eye-injury/3": {
     "content": "12bf6036b40d2a2b",
@@ -141,7 +141,7 @@
     "start": "Fix the object relative to the eye. Keep the hand outside the face outline.",
     "motion": "Stop the hand before contact and withdraw it. Bring the emergency call and hospital options into view immediately.",
     "check": "Rotate around the eye. A gap remains at all times and the object never moves. Show no attempt to grasp or rub.",
-    "scene": null
+    "scene": "protectEye"
   },
   "food-after-flood/4": {
     "content": "561bcb3c16753c70",
@@ -149,7 +149,7 @@
     "start": "Use an undamaged factory can made entirely of metal. Show two corresponding fields on the label and the record.",
     "motion": "Write the contents and expiry date before a finger lifts the label edge. Follow the brush, soap wash and rinse with safe water.",
     "check": "Pause before peeling. Both details are on the record. Storage remains unavailable until the next two steps are complete.",
-    "scene": null
+    "scene": "floodTin"
   },
   "frostbite/5": {
     "content": "b0eaa7e0c9d67ffb",
@@ -157,7 +157,7 @@
     "start": "Start in the warm place. Keep the affected part supported. Show each tight item on the relevant limb.",
     "motion": "Open the garment or boot and track it clear of the limb. Follow the ring past the fingertip. Keep the skin in view between items.",
     "check": "Inspect the underside of the hand and the ankle. Check for a remaining tight item without depicting forceful removal.",
-    "scene": null
+    "scene": "freeFinger"
   },
   "frostbite/7": {
     "content": "b0eaa7e0c9d67ffb",
@@ -165,7 +165,7 @@
     "start": "Retain the guide conditions for distance to care and risk of refreezing. Keep the affected area out of the water initially.",
     "motion": "The unaffected hand checks the water first. Show the warm water branch separately from a warm wet cloth at the nose or ears and the body heat alternative.",
     "check": "Test the hot and unavailable water branches. Neither shows immersion. The numb hand never tests the water.",
-    "scene": null
+    "scene": "waterCheck"
   },
   "hygiene-without-water/1": {
     "content": "77e61e2d443eb4ed",
@@ -173,7 +173,7 @@
     "start": "Set aside drinking water. Choose preparation of food, eating, the toilet, a nappy change, wound care or care of a sick person.",
     "motion": "Follow the hands to the wash point before food tasks, after the toilet or nappy change, and on both sides of each care task.",
     "check": "Replay a care task backward. Both wash points are present and the drinking supply stays separate.",
-    "scene": null
+    "scene": "careWash"
   },
   "hygiene-without-water/2": {
     "content": "77e61e2d443eb4ed",
@@ -181,7 +181,7 @@
     "start": "Start with soap on the hands. Keep the rinse outlet visible but separate from the rubbing motion.",
     "motion": "Turn each wrist to expose the back of the hand. Spread and interlace the fingers, then show contact under the nail edges before rinsing.",
     "check": "Pause to identify the backs, finger gaps and nail edges on both hands. Retain the minimum time from the guide independently of playback.",
-    "scene": null
+    "scene": "soapBetweenFingers"
   },
   "hygiene-without-water/4": {
     "content": "77e61e2d443eb4ed",
@@ -189,7 +189,7 @@
     "start": "Select the branch without water. Compare the label with the alcohol minimum from the guide.",
     "motion": "Track the product from the palms to the backs, fingers and tips as the hands rub. Reduce the visible wet sheen toward the dry endpoint.",
     "check": "Inspect both hands before the dry state. A partial coating or animation duration must not stand for complete use.",
-    "scene": null
+    "scene": "gelCoverage"
   },
   "hygiene-without-water/5": {
     "content": "77e61e2d443eb4ed",
@@ -197,7 +197,7 @@
     "start": "Select dirt, grease or reported chemical exposure independently. Do not rely on visible residue to identify a chemical.",
     "motion": "Move the hands from the bottle toward soap and water. Keep the selected exposure visible while the wrist turns for washing.",
     "check": "All three branches reach the wash point. Do not animate chemicals disappearing on contact with sanitizer.",
-    "scene": null
+    "scene": "soapInstead"
   },
   "hygiene-without-water/10": {
     "content": "77e61e2d443eb4ed",
@@ -205,7 +205,7 @@
     "start": "Mark the wound, soap and clean water. Keep floodwater and sea water outside the wash area.",
     "motion": "Track washing before the fingers lower a waterproof plaster over the wound. Turn the view along its edges.",
     "check": "Select redness, swelling or fluid. Each opens the urgent care path even with the plaster in place. Show no water exposure test.",
-    "scene": null
+    "scene": "waterproofPatch"
   },
   "infant-feeding/6": {
     "content": "c93ce44ee5f1e5d0",
@@ -213,7 +213,7 @@
     "start": "Keep the bottle above the wrist and away from the infant. Leave the temperature result unknown.",
     "motion": "Tilt the bottle until drops touch the wrist. Return it upright and compare the reported warm and hot results.",
     "check": "The hot branch blocks feeding. No colour, drop count or animation speed determines the temperature.",
-    "scene": null
+    "scene": "wristDrops"
   },
   "sewage-spill/10": {
     "content": "c2cac1d10bad2afd",
@@ -221,7 +221,7 @@
     "start": "Mark the clothes worn during cleanup and keep the other laundry in a separate area.",
     "motion": "Show the hands turning with soap. Follow the work clothes into their own hot wash while the other clothes remain in place.",
     "check": "Trace the work clothes to the hot wash. Keep the water condition for clothing separate from the handwashing view.",
-    "scene": null
+    "scene": "workClothes"
   },
   "stuck-in-lift/1": {
     "content": "e03bab799cb4328f",
@@ -237,7 +237,7 @@
     "start": "Keep the valve closed while the notice type is unknown. Separate the boil, drinking restriction and all-use restriction branches.",
     "motion": "For the first two branches, show the request for official guidance before any handwashing. Keep the hands clear of the tap on the all-use branch.",
     "check": "Compare all three notices. No water flows without permission. The all-use restriction never permits this wash.",
-    "scene": null
+    "scene": "tapDecision"
   },
   "toilet-without-water/7": {
     "content": "aa2f4057ea12063a",
@@ -245,7 +245,7 @@
     "start": "Show the inner bag separately from its support. Compare a full bag with a partly filled bag at the end of the day.",
     "motion": "The fingers gather and tie the inner bag, lift it clear and seat a new liner inside. Move the tied bag to the separate storage area.",
     "check": "Both triggers result in a secured bag and a replacement liner. Check that children and animals cannot reach the stored bags.",
-    "scene": null
+    "scene": "linerChange"
   },
   "toilet-without-water/8": {
     "content": "aa2f4057ea12063a",
@@ -253,7 +253,7 @@
     "start": "Begin after each use. Separate the normal handwashing area from the two alternative items.",
     "motion": "With water, show soap and the rinse. Without water, follow contact with a wet wipe and the separate application of sanitizer.",
     "check": "Remove the water source. Both alternative items must be identifiable in use. Do not imply that the wipe alone completes the step.",
-    "scene": null
+    "scene": "wipeAndGel"
   },
   "assisted-evacuation/2": {
     "content": "c3afdbe2b5f61277",
@@ -261,7 +261,7 @@
     "start": "Distinguish the owner’s hand from the helper’s open hand. Keep the supply location and device visible.",
     "motion": "Transfer the key only between the two hands. Follow the owner’s pointing hand to the supplies and then to the device controls.",
     "check": "Check who holds the key and who demonstrates the controls. Do not simulate operation of an unspecified medical device.",
-    "scene": null
+    "scene": "keyPass"
   },
   "cook-without-power/5": {
     "content": "0e6f6e213291ce2c",
@@ -269,7 +269,7 @@
     "start": "Keep the can upright, the lid attached and the heat control inactive.",
     "motion": "The fingers lift the label clear. Show washing and disinfection as separate stages. Reveal the opened lid before the heating stage.",
     "check": "Seek back from the heat control. The lid must already be open and both cleaning stages must precede opening. Show no chemical recipe.",
-    "scene": null
+    "scene": "tinBeforeHeat"
   },
   "food-supply/3": {
     "content": "de77abf620d16367",
@@ -293,6 +293,6 @@
     "start": "Show the preferred pouring branch first. Keep a separate clean ladle or cup available for the alternative.",
     "motion": "Tilt the container and follow the stream from the rim. In the scoop branch, lower only the clean vessel into the water and lift it out again.",
     "check": "At the lowest point, check the gap between the fingers and water. Repeat with a clean vessel each time.",
-    "scene": null
+    "scene": "storedWater"
   }
 }

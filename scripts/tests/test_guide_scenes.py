@@ -52,8 +52,8 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (145, 116))
-        for group in ("pair", "body"):
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (145, 145))
+        for group in ("pair", "body", "hand"):
             self.assertTrue(all(row["scene"] for row in boards[group].values()))
 
     def test_each_movement_stays_with_its_source(self):
