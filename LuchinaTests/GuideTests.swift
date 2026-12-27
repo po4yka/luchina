@@ -51,13 +51,15 @@ private func approved(_ id: String) throws -> Bool {
 func `a guide without the decision of the owner stays hidden`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
+    // One index for all texts. A new index for each text took more than two minutes.
+    let search = GuideSearch(app)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
         #expect(try shown.contains(id) == approved(id), "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(try Guide.matching(text, in: app).contains { $0.id == id } == approved(id), "\(id)")
+            #expect(try search.find(text).contains { $0.id == id } == approved(id), "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
