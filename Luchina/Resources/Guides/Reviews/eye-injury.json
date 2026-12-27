@@ -1,5 +1,5 @@
 {
-  "content": "990daa1a1b696165",
+  "content": "578e6f3e4224e967",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -39,7 +39,7 @@
         },
         {
           "text": "Step 2, both, 2 high, 1 low: Calling was late and depended on judging the chemical",
-          "resolution": "Corrected. Step 1: rinse and call at once for any chemical, alone with the speaker (acid, Call 999; eye, Introduction)."
+          "resolution": "Corrected. Step 1: rinse and call at once for a chemical; the speakerphone is left out for length (acid, Call 999; eye, Introduction)."
         },
         {
           "text": "Step 1, both, high: The 20-minute minimum matches the general eye-washing passage, but the chemical burns passage specifies about one hour of rinsing for an affected area. The card does not explain this difference, and the timer may suggest that 20 minutes is sufficient for a chemical burn. NHS eye injuries: rinse at least 20 minutes. NHS acid burns: about 1 hour for the affected area (not eye-specific). Kept the eye rule with \"at least\" and \"continue until medical help takes over\".",
@@ -59,7 +59,7 @@
         },
         {
           "text": "Step 4, both, 2 high, 3 medium, 2 low: Emergency signs",
-          "resolution": "Corrected. Step 5 states the action and lists high-speed impact with examples, light sensitivity, vomiting, cannot keep open, pain in the eye."
+          "resolution": "Corrected. Step 4 lists the emergency signs; the examples of high speed are left out for length."
         },
         {
           "text": "Step 5, both, 3 medium: Washing for dust or shampoo",
@@ -86,8 +86,12 @@
           "resolution": "Corrected. Last step: no touching, no lenses, no make-up (eye, Don't)."
         },
         {
-          "text": "Step 6, both, 1 medium, 1 low: Driving warning was late; medicines",
-          "resolution": "Corrected. New step before the other emergency signs (eye, Information)."
+          "text": "Step 6, both, medium: The prohibition on driving appears after the instructions to go to hospital, so a reader may leave before seeing it. The source places it directly after the emergency criteria and also tells the reader to ask someone else to drive or call for an ambulance.",
+          "resolution": "Corrected. Steps 2 and 3 say that the person must not drive (eye, Information)."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to bring any medicines the injured person takes is missing.",
+          "resolution": "No change, left out on purpose. Left out for length: medicines to take along are preparation."
         }
       ]
     },
@@ -104,15 +108,15 @@
         },
         {
           "text": "Step 1, both, medium: The card starts rinsing before or during the emergency call and puts gloves and contaminated clothing removal in step 2, after the full rinsing instructions. The chemical-burn passage puts the call, gloves and clothing removal before rinsing, so readers could delay protective measures for at least 20 minutes.",
-          "resolution": "Corrected. Gloves and not getting the chemical on yourself moved to step 1 (NHS acid burns, First aid)."
+          "resolution": "Corrected. Step 1 names gloves (NHS acid burns, First aid)."
         },
         {
           "text": "Step 1, both, low: The instruction to use the speakerphone when alone is practical advice that neither passage provides.",
-          "resolution": "No change, left out on purpose. Speakerphone is a practical way to call while rinsing, not a medical claim; kept as before."
+          "resolution": "No change, left out on purpose. The speakerphone is left out for length: advice that the operator gives."
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: Any chemical against shampoo, and any substance in Russian",
-          "resolution": "Corrected. Step 1 excludes shampoo by a reference to step 6 and says chemical."
+          "resolution": "Corrected. Step 1 excludes shampoo by a reference to the dust step."
         },
         {
           "text": "Step 2, both, medium: The prohibition covers creams and other chemicals only. The source says not to put anything on the burn and gives creams and chemicals as examples, so the card leaves other substances unaddressed.",
@@ -140,11 +144,11 @@
         },
         {
           "text": "Step 5, both, 1 medium, 2 low: Any one sign, change in vision, cannot move the eye",
-          "resolution": "Corrected. Step 5."
+          "resolution": "Corrected. Step 4."
         },
         {
           "text": "Step 6, both, 1 medium, 1 low: Washing was only for small things",
-          "resolution": "Corrected. Step 6 names anything that has not pierced the eye."
+          "resolution": "Corrected. Step 5 names anything that has not pierced the eye."
         },
         {
           "text": "Step 6, 7, both, 3 low: Kinds of products, pain medicine and places for advice",
@@ -152,7 +156,7 @@
         },
         {
           "text": "Step 7, both, high: Step 5 directs readers with severe eye pain to emergency care immediately, while step 7 gives urgent medical advice for a very painful injury. The source also uses these overlapping descriptions, but the card does not clarify which route takes priority when both apply.",
-          "resolution": "Corrected. Step 7 no longer says very painful; severe pain is an emergency in step 5."
+          "resolution": "Corrected. Step 6 no longer says very painful; severe pain is an emergency in step 4."
         },
         {
           "text": "Step 7, both, medium: The card omits the specific instruction to obtain help by telephone for a child under 5. Although the NHS number is country-specific, the age threshold and requirement to call are absent.",
@@ -160,11 +164,11 @@
         },
         {
           "text": "Step 7, ru, low: «Вас это беспокоит, особенно у ребёнка» has an unclear grammatical attachment. The source specifically emphasizes concern when the injured person is a child.",
-          "resolution": "Corrected. Step 7 in Russian."
+          "resolution": "Corrected. Step 6 in Russian."
         },
         {
           "text": "Step 8, both, low: The general prohibition on touching the eye appears only after the washing and urgent-advice instructions, except in the penetrating-injury branch. Readers following only step 6 encounter the warning against rubbing but may miss the separate warning against touching.",
-          "resolution": "No change, the card already covers this. Steps 4, 6 and 8 forbid touching or rubbing."
+          "resolution": "No change, the card already covers this. Steps 3, 5 and 7 forbid touching or rubbing."
         },
         {
           "text": "Card, ru, low: The title uses the colloquial «химия» instead of the more precise «химическое вещество» used in the scope and step 1. This makes the title less explicit about what has entered the eye.",

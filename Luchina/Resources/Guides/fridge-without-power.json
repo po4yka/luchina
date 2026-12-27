@@ -134,8 +134,8 @@
   "steps": [
     {
       "text": {
-        "en": "Keep the doors of the fridge and the freezer closed: open them as little as possible. Write down when the power went off.",
-        "ru": "Не открывайте холодильник и морозильник без необходимости. Запишите, когда отключили электричество."
+        "en": "Open the fridge and freezer as little as possible. Write down when the power went off.",
+        "ru": "Холодильник и морозильник открывайте реже. Запишите время отключения."
       },
       "support": [
         {
@@ -146,8 +146,8 @@
     },
     {
       "text": {
-        "en": "A closed fridge keeps food cold for up to {fridge} hours. A closed freezer keeps it cold for about {full} hours if it is full, and for about {half} hours if it is half full. In the freezer, food in the door, at the front or in small thin packs thaws faster.",
-        "ru": "Закрытый холодильник держит холод не больше {fridge} часов. Закрытый морозильник — около {full} часов, если он полон, и около {half} часов, если заполнен наполовину. В морозильнике быстрее размораживается то, что лежит в дверце, спереди или в маленьких тонких упаковках."
+        "en": "A closed fridge keeps food cold for up to {fridge} hours. A closed freezer keeps it cold for about {full} hours if full and {half} hours if half full.",
+        "ru": "Закрытый холодильник держит холод не больше {fridge} часов. Закрытый морозильник — около {full} часов, если он полон, и {half} часов, если заполнен наполовину."
       },
       "support": [
         {
@@ -166,8 +166,8 @@
     },
     {
       "text": {
-        "en": "If the power can stay off for more than {fridge} hours, move perishable food from the fridge to a cool box with ice or frozen gel packs, no later than {fridge} hours after the power went off. This includes meat, poultry, fish, milk, eggs, leftovers, cut fruit and vegetables, soft cheese, yoghurt and opened infant formula. When the ice starts to melt, add more.",
-        "ru": "Если света может не быть дольше {fridge} часов, переложите скоропортящиеся продукты из холодильника в сумку-холодильник со льдом или замороженными гелевыми пакетами не позже чем через {fridge} часа после отключения. Это, например, мясо, птица, рыба, молоко, яйца, остатки блюд, нарезанные фрукты и овощи, мягкий сыр, йогурт и открытая детская смесь. Когда лёд начинает таять, добавляйте новый."
+        "en": "If the power can stay off for more than {fridge} hours, move perishable food (such as meat, fish, milk, eggs, leftovers, cut fruit and vegetables, soft cheese, yoghurt, opened infant formula) to a cool box with ice or frozen gel packs before that time ends. Add ice as it melts. Dry ice also helps, but do not touch it with bare hands or let it touch food.",
+        "ru": "Если света может не быть дольше {fridge} часов, до конца этого срока переложите скоропортящееся (например, мясо, рыбу, молочное, яйца, готовую и нарезанную еду, открытую детскую смесь) в сумку-холодильник со льдом или гелевыми пакетами. Добавляйте лёд. Сухой лёд не трогайте голыми руками и не кладите на еду."
       },
       "support": [
         {
@@ -185,18 +185,6 @@
         {
           "source": "foodchart",
           "passage": "Refrigerated Food and Power Outages"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "For a long power cut, block ice or dry ice helps. Do not touch dry ice with bare hands, and do not let it touch food.",
-        "ru": "Если света не будет долго, помогут блоки обычного или сухого льда. Не касайтесь сухого льда голыми руками и не допускайте, чтобы он касался еды."
-      },
-      "support": [
-        {
-          "source": "foodfsis",
-          "passage": "During a Power Outage"
         },
         {
           "source": "foodpower",
@@ -206,8 +194,8 @@
     },
     {
       "text": {
-        "en": "Check the temperature in the fridge and the cool box with a thermometer, but open them as little as possible. Keep food there at {cold} °C ({cold-f} °F) or below.",
-        "ru": "Проверяйте термометром температуру в холодильнике и в сумке-холодильнике, но открывайте их как можно реже. Еда там должна оставаться не теплее {cold} °C ({cold-f} °F)."
+        "en": "Check the temperature with a thermometer. Keep food at {cold} °C ({cold-f} °F) or below.",
+        "ru": "Держите еду не теплее {cold} °C ({cold-f} °F), проверяйте термометром."
       },
       "support": [
         {
@@ -222,8 +210,8 @@
     },
     {
       "text": {
-        "en": "Throw away meat, poultry, fish, eggs, leftovers and other food that spoils quickly if it was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more. At room temperature the limit is also {warm} hours, and {heat} hour in great heat, above {hot} °C ({hot-f} °F) outdoors. If no ice or gel packs keep the food cold, throw away this food from the fridge after {fridge} hours without power. Cooking does not make such food safe.",
-        "ru": "Мясо, птицу, рыбу, яйца, остатки блюд и другие скоропортящиеся продукты выбросьте, если они {warm} часа или дольше были при {cold} °C ({cold-f} °F) или теплее. При комнатной температуре срок тоже {warm} часа, а в сильную жару, когда на улице выше {hot} °C ({hot-f} °F), — {heat} час. Если холод нечем поддерживать (нет льда или гелевых пакетов), выбросьте такие продукты из холодильника после {fridge} часов без электричества. Тепловая обработка не сделает такую еду безопасной."
+        "en": "Throw away perishable food that was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more, or for {heat} hour in heat above {hot} °C ({hot-f} °F). Without ice or gel packs, throw it away from the fridge after {fridge} hours without power. Cooking does not make it safe.",
+        "ru": "Выбросьте скоропортящееся, если оно {warm} часа или дольше было при {cold} °C ({cold-f} °F) или теплее; в жару выше {hot} °C ({hot-f} °F) — {heat} час. Без льда и гелевых пакетов выбросьте такое из холодильника после {fridge} часов без света. Тепловая обработка её не спасёт."
       },
       "support": [
         {
@@ -254,8 +242,8 @@
     },
     {
       "text": {
-        "en": "Also throw away food with an unusual smell, colour or texture, food that juice from raw meat, poultry or fish dripped onto, and food that you are not sure about. Never taste food to check it: it can look normal and still make you ill. If you eat meat, poultry, fish or eggs that are still safe, cook them completely.",
-        "ru": "Выбросьте и еду с необычным запахом, цветом или консистенцией, еду, на которую капал сок сырого мяса, птицы или рыбы, и ту, в которой не уверены. Не пробуйте еду, чтобы проверить её: она может выглядеть нормально и всё равно вызвать отравление. Мясо, птицу, рыбу и яйца, которые ещё безопасны, перед едой доводите до полной готовности."
+        "en": "Also throw away food that juice of raw meat, poultry or fish dripped onto, food with an unusual look or smell, and food that you are not sure about. Never taste it to check.",
+        "ru": "Выбросьте еду с каплями сока сырого мяса, птицы или рыбы, еду с необычным видом или запахом и сомнительную. Не пробуйте её."
       },
       "support": [
         {
@@ -274,8 +262,8 @@
     },
     {
       "text": {
-        "en": "Do not put perishable food outside in the snow: the temperature changes, it can be unclean and animals can reach it. In freezing weather, make ice outside in containers and put the ice in the fridge, the freezer or the cool box.",
-        "ru": "Не кладите скоропортящиеся продукты на улицу в снег: температура там меняется, там может быть нечисто и до еды могут добраться животные. Если на улице мороз, заморозьте там воду в ёмкостях и положите этот лёд в холодильник, морозильник или сумку-холодильник."
+        "en": "Do not put food out in the snow. In frost, freeze water outside in containers and use this ice.",
+        "ru": "Не кладите еду в снег. В мороз замораживайте на улице воду в ёмкостях и используйте этот лёд."
       },
       "support": [
         {
@@ -287,7 +275,7 @@
     {
       "text": {
         "en": "For medicines from the fridge, use the card “Medical devices and medicines without power”.",
-        "ru": "О лекарствах из холодильника читайте в карточке «Медицинские приборы и лекарства без электричества»."
+        "ru": "О лекарствах из холодильника — карточка «Медицинские приборы и лекарства без электричества»."
       },
       "support": [
         {

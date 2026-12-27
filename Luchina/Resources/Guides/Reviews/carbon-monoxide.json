@@ -1,5 +1,5 @@
 {
-  "content": "a1847ce616f7a14e",
+  "content": "f6b5540e380bb817",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -9,7 +9,7 @@
       "content": "810539d96cd5b17c",
       "findings": [
         {
-          "text": "Card, both, 1 high, 2 medium, 2 low: The scope missed urgent and common signs, other sources of the gas, that signs come and go, and the Russian word for stove was narrow.",
+          "text": "Card, both, 1 high, 1 medium, 2 low: The scope missed urgent and common signs, other sources of the gas, that signs come and go, and the Russian word for stove was narrow.",
           "resolution": "Corrected. The scope lists the NHS signs, fires, heaters and engines, and says that signs can come and go; Russian has stove and cooker. Source: NHS, Symptoms and Causes."
         },
         {
@@ -29,28 +29,24 @@
           "resolution": null
         },
         {
-          "text": "Step 2, both, low: The card omits the recommendation to use a speakerphone if possible, especially when the first aider is alone.",
-          "resolution": "Corrected. Step 2 says to turn on the speaker. Source: Resuscitation Council UK, Expectations of a first aid provider."
-        },
-        {
           "text": "Step 2, both, low: The card omits the NHS instruction to contact the gas emergency service immediately if a gas appliance is suspected of leaking carbon monoxide. The supplied service and number are UK-specific.",
-          "resolution": "Corrected. Step 2 says to call the gas emergency service if a gas appliance can be the cause, without the UK number. Source: NHS, How to prevent."
+          "resolution": "Corrected. Step 4 says to call the gas emergency service if a gas appliance can be the cause, without the UK number. Source: NHS, How to prevent."
         },
         {
           "text": "Step 3, ru, 1 medium, 2 low: The Russian list of signs was ambiguous and two verbs were vague.",
-          "resolution": "Corrected. Step 3 says that one sign is enough and uses the full wording for confusion and weakness. Source: NHS, Immediate action required."
+          "resolution": "Corrected. Step 2 asks to report any of the signs and uses the full wording for confusion and weakness. Source: NHS, Immediate action required."
         },
         {
-          "text": "Step 4, both, 2 high: The CPR condition lacked unresponsiveness and the text did not say to follow the operator.",
-          "resolution": "Corrected. Step 4 says: no response and no normal breathing, then CPR and the operator's instructions. Source: Resuscitation Council UK, Cardiac arrest."
+          "text": "Step 4, both, high: The CPR condition lacked unresponsiveness.",
+          "resolution": "Corrected. Step 3 says: no response and no normal breathing, then CPR. Source: Resuscitation Council UK, Cardiac arrest."
         },
         {
           "text": "Step 4, both, medium: The card gives no direct instruction to place a person with reduced responsiveness who does not need CPR on their side. Its referral to another card covers only people who do not respond at all, and the linked card’s contents are unavailable for review.",
-          "resolution": "Corrected. Step 4 sends a person who responds poorly and breathes normally to the card \"Unconscious but breathing\". Source: Resuscitation Council UK, Recovery position."
+          "resolution": "Corrected. Step 3 sends a person who responds poorly and breathes normally to the card \"Unconscious but breathing\". Source: Resuscitation Council UK, Recovery position."
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: Exceptions of the recovery position and the end of CPR are not in this card.",
-          "resolution": "No change, the card already covers this. Step 4 now names gasping. The linked cards, read in this session, give the injury and gasping limits and when to stop CPR."
+          "resolution": "No change, the card already covers this. Step 3 names gasping. The linked cards, read in this session, give the injury and gasping limits and when to stop CPR."
         },
         {
           "text": "Step 4, both, low: The absolute restriction on giving first aid anywhere except outdoors is broader than the supplied guidance. The passages require evacuation from the affected building and attention to scene safety, but do not rule out first aid in another safe indoor location.",
@@ -58,19 +54,31 @@
         },
         {
           "text": "Step 4, both, low: CPR and «СЛР» are used without explanation. An untrained reader may not recognise the abbreviations, which also appear in the linked card titles.",
-          "resolution": "Corrected. Step 4 explains CPR as chest compressions; the linked cards give the full term."
+          "resolution": "Corrected. Step 3 names the CPR cards, which give the full term."
         },
         {
           "text": "Step 6, both, 1 medium, 2 low: Step 6 missed the hospital check and the other ways to travel, and the Russian text named only a doctor.",
-          "resolution": "Corrected. Step 6 says that poisoning needs a hospital check, offers a driver or an ambulance, and uses \"medical advice\" in Russian. Source: NHS, Treatments and Immediate action required."
-        },
-        {
-          "text": "Step 7, both, medium: The return instruction makes professional repair the only explicit condition for re-entry. For suspected poisoning, the NHS also says to obtain medical advice before returning, and step 6 does not make that a condition of re-entry.",
-          "resolution": "Corrected. Step 7 requires medical advice before return for a person who could have been poisoned. Source: NHS, What to do."
+          "resolution": "Corrected. Step 5 asks for a hospital check and offers a driver or an ambulance. Source: NHS, Treatments and Immediate action required."
         },
         {
           "text": "Step 7, both, low: The prohibition covers all fuel-burning appliances until the problem is fixed, without limiting it to suspected appliances or the affected location. The NHS instruction concerns appliances suspected of producing carbon monoxide.",
           "resolution": "No change, left out on purpose. The reader cannot know which appliance made the gas, so the ban on all fuel appliances stays until the cause is corrected."
+        },
+        {
+          "text": "Card, both, medium: The scope does not list vomiting and a hot red face.",
+          "resolution": "No change, left out on purpose. Left out for length: nausea and the other signs decide the action."
+        },
+        {
+          "text": "Step 2, both, low: The speaker of the phone is not mentioned.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives such advice on the phone."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not ask for medical advice before return.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event; step 5 sends each person who may be poisoned to hospital."
+        },
+        {
+          "text": "Step 4, both, high: The card does not say to follow the emergency operator.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives instructions on the phone."
         }
       ]
     },
@@ -87,23 +95,19 @@
         },
         {
           "text": "Step 2, 3, both, 1 high, 1 medium: The call to the gas service stood before first aid and made \"tell them\" unclear.",
-          "resolution": "Corrected. The gas service sentence moved from step 2 to step 5. Sources: NHS, How to prevent; Health Canada."
+          "resolution": "Corrected. The gas service sentence moved from step 2 to step 4. Sources: NHS, How to prevent; Health Canada."
         },
         {
           "text": "Step 3, both, 2 low: Two phrases of the list of signs had grammar faults.",
-          "resolution": "Corrected. Step 3 is corrected. Source: NHS, Immediate action required."
+          "resolution": "Corrected. Step 2 is corrected. Source: NHS, Immediate action required."
         },
         {
-          "text": "Step 4, both, 1 high, 1 medium: CPR looked like compressions only and the Russian added \"rare\".",
-          "resolution": "Corrected. Step 4 uses the full term and the words of the card \"Unconscious but breathing\"."
+          "text": "Step 4, both, high: The Russian added \"rare\".",
+          "resolution": "Corrected. Step 3 uses the words of the card \"Unconscious but breathing\"."
         },
         {
           "text": "Step 6, both, medium: The instruction to obtain medical advice as soon as possible is limited to people who feel or felt ill. The NHS applies it to anyone who thinks they might have carbon monoxide poisoning. Step 7 mentions possible poisoning but gives only a deadline before returning.",
-          "resolution": "Corrected. Step 6 covers each person who may have been poisoned. Source: NHS, What to do."
-        },
-        {
-          "text": "Step 7, ru, low: The phrase 'перед возвращением ещё и получите медицинскую консультацию' is awkward and can make medical advice sound like an afterthought. The source makes obtaining advice a condition of returning when poisoning is suspected.",
-          "resolution": "Corrected. The Russian step 7 says to get medical advice before return. Source: NHS."
+          "resolution": "Corrected. Step 5 covers each person who may have been poisoned. Source: NHS, What to do."
         },
         {
           "text": "Step 1, 2, both, 2 medium: The order of appliances and the exit, and the call for signs without an alarm. Same decision as before: Health Canada (leave at once, call the emergency number) is kept, NHS differs.",
@@ -120,6 +124,14 @@
         {
           "text": "Step 1, both, high: The unconditional instruction to take others along could lead someone to delay their own escape or attempt an unsafe rescue before leaving. The passages require immediate evacuation and a check of scene safety but do not direct an untrained person to retrieve everyone.",
           "resolution": "No change, left out on purpose. \"Get out at once\" is the first action and the card says not to search for the source and not to go back in. \"Take the others with you\" is for people on the way out."
+        },
+        {
+          "text": "Step 4, ru, medium: CPR is not spelled out.",
+          "resolution": "No change, left out on purpose. Left out for length: the CPR cards, which this card names, explain it."
+        },
+        {
+          "text": "Step 7, ru, low: The card does not ask for medical advice before return.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
         }
       ]
     }

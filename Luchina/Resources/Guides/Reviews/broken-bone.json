@@ -1,5 +1,5 @@
 {
-  "content": "c40d4cfcbca29cfc",
+  "content": "7553d01dd3680976",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -31,7 +31,7 @@
       "findings": [
         {
           "text": "Step 1, both, 1 high, 3 medium, 2 low: Major accident, unconsciousness, spine and movement",
-          "resolution": "Corrected. New first step: ambulance, no moving unless in danger, CPR cards (Healthdirect, warning and When to call)."
+          "resolution": "Corrected. New first step: ambulance, no moving unless in danger, CPR card named (Healthdirect, warning and When to call)."
         },
         {
           "text": "Step 1, both, high: Severe pain alone is missing as a reason to seek emergency care immediately. Step 2 covers only severe hip or groin pain after a fall. Healthdirect: severe pain means emergency department or ambulance at once. NHS arm and leg: very painful is urgent advice (111). Kept Healthdirect, the stricter rule.",
@@ -39,11 +39,11 @@
         },
         {
           "text": "Step 1, both, 2 high, 2 medium: Emergency signs in the limb",
-          "resolution": "Corrected. Step 2: leg wound or bad cut, twisted or odd shape, numbness in the injured part, emergency department (NHS arm, leg)."
+          "resolution": "Corrected. Steps 2 and 3: leg wound or bad cut, twisted or odd shape, numbness in the injured part, emergency department (NHS arm, leg)."
         },
         {
           "text": "Step 2, both, 4 high, 3 medium, 2 low: Hip and general emergency signs",
-          "resolution": "Corrected. Step 3: hip pain after fall or injury, either inability, pulse, blotchy skin, lips and tongue, palms and soles, breathing; groin removed as separate trigger (NHS hip, leg)."
+          "resolution": "Corrected. Step 3: hip pain after fall or injury, either inability, pulse, blotchy skin, lips and tongue, breathing; groin removed as separate trigger (NHS hip, leg)."
         },
         {
           "text": "Step card, 7, both, 1 high, 2 medium, 3 low: Signs, scope wording, children and urgency of assessment",
@@ -51,19 +51,27 @@
         },
         {
           "text": "Step 7, both, 1 high, 1 medium, 1 low: Hip urgency, driving and medicines came late",
-          "resolution": "Corrected. New step 4 (NHS hip and arm, Information)."
+          "resolution": "Corrected. Step 4 (NHS hip, Information); medicines left out for length."
         },
         {
           "text": "Card, ru, medium: «Шейки бедра» narrows the scope to the femoral neck. The English card and NHS passage cover hip fractures generally.",
           "resolution": "Corrected. Russian no longer says femoral neck."
         },
         {
-          "text": "Step 3, both, 3 medium, 1 low: Keep still, cover wounds, check other fractures, wording",
+          "text": "Step 3, both, 1 medium, 1 low: Keep still and wording",
           "resolution": "Corrected. Step 5 (Healthdirect, While waiting)."
         },
         {
+          "text": "Step 3, both, medium: The card omits covering wounds and checking for other fractures after controlling bleeding.",
+          "resolution": "No change, left out on purpose. Left out for length: covering a wound stays in step 6; other details were dropped."
+        },
+        {
+          "text": "Step 3, ru, medium: In «остановите кровь: прижмите её», «её» can grammatically refer to either «кровь» or «рана». Naming the wound directly would make the pressure instruction clearer.",
+          "resolution": "No change, left out on purpose. Left out for length: checking for other fractures is assessment, not first aid that prevents harm."
+        },
+        {
           "text": "Step 3, both, medium: The pressure instruction applies to every wound, including a wound with protruding bone, without distinguishing where to press in that situation. The supplied passages also leave this specific situation unresolved, so an untrained reader may be uncertain how to combine the two instructions.",
-          "resolution": "Corrected. Step 5 now says to press around the wound and never on the bone. Source: St John Ambulance, Broken bones and fractures, What to do (new source)."
+          "resolution": "Corrected. Step 6 now says to press around the wound and never on the bone. Source: St John Ambulance, Broken bones and fractures, What to do (new source)."
         },
         {
           "text": "Step 4, both, medium: The card omits Healthdirect's ambulance-waiting instructions to splint the fractured limb and secure it with a bandage so the joints above and below the fracture cannot move. The sling and leg padding are supported by the NHS passages but do not convey that full procedure. Healthdirect: splint and bandage joints above and below. NHS leg and arm: padding around the leg, sling for the arm, no splint. Kept NHS.",
@@ -75,11 +83,11 @@
         },
         {
           "text": "Step 5, both, 1 medium, 1 low: Cold interval and wording",
-          "resolution": "Corrected. Step 7: up to 20 minutes every 2 to 3 hours, cold pack or peas (NHS arm)."
+          "resolution": "Corrected. Step 8: up to 20 minutes every 2 to 3 hours, cold in a cloth (NHS arm)."
         },
         {
           "text": "Step 6, both, 1 medium, 1 low: Leg restrictions",
-          "resolution": "Corrected. Separate sentences, no weight (NHS leg)."
+          "resolution": "Corrected. Step 9 (NHS leg)."
         },
         {
           "text": "Step 7, both, 2 medium: Urgent advice criteria",
@@ -91,7 +99,7 @@
         },
         {
           "text": "Step 4, both, 5 low: Jewellery and arm use",
-          "resolution": "Corrected. Step 6 (NHS arm)."
+          "resolution": "Corrected. Step 7 (NHS arm)."
         },
         {
           "text": "Step 5, both, low: Cold application is limited to arm and wrist injuries. Healthdirect recommends ice on the injured area generally, although the NHS broken-leg waiting instructions do not include it.",
@@ -111,7 +119,7 @@
         },
         {
           "text": "Step 7, both, low: The instructions switch between addressing a helper and addressing the injured person without identifying who must refrain from eating or drinking. The explicit identification of the injured person in the following driving instruction makes this inconsistency more noticeable.",
-          "resolution": "Corrected. Last step names the injured person."
+          "resolution": "Corrected. Step 5 names the injured person."
         }
       ]
     },
@@ -151,7 +159,7 @@
           "resolution": "Corrected. English now expands CPR as cardiopulmonary resuscitation."
         },
         {
-          "text": "Step 2, both, high: For a bone protruding through the skin, the card permits going to the emergency department without calling an ambulance. St John specifically requires immediate transfer by calling emergency services, although the other passages offer either route. St John: open fracture needs transfer by calling 999. NHS arm and leg: go to A&E or call 999. Kept St John (stricter) in step 2.",
+          "text": "Step 2, both, high: For a bone protruding through the skin, the card permits going to the emergency department without calling an ambulance. St John specifically requires immediate transfer by calling emergency services, although the other passages offer either route. St John: open fracture needs transfer by calling 999. NHS arm and leg: go to A&E or call 999. Kept St John (stricter) in step 3.",
           "resolution": null
         },
         {
@@ -187,8 +195,12 @@
           "resolution": "No change, left out on purpose. Hip problems without an injury are outside this card."
         },
         {
-          "text": "Step 4, en, 1 high, 1 low: Medicines sentence and awkward wording",
-          "resolution": "Corrected. Bring the medicines; sentences rewritten."
+          "text": "Step 4, en, high: “Take the medicines that the person takes” can be read as an instruction to administer or swallow the medicines. The source and Russian version say to bring them along.",
+          "resolution": "No change, left out on purpose. Left out for length: medicines to bring are preparation."
+        },
+        {
+          "text": "Step 4, en, low: “Needs hospital at once” and “somebody else drives” are awkward and leave the transport instruction less direct than the source's wording.",
+          "resolution": "Corrected. Sentences rewritten."
         },
         {
           "text": "Step 5, both, 2 high, 1 medium, 1 low: Order of open fracture first aid, pressure over a break, other wounds, unclear pronoun",
@@ -208,7 +220,7 @@
         },
         {
           "text": "Step 6, 7, 9, both, 3 low: Russian wording of jewellery, sling and waiting; cold pack against ice pack",
-          "resolution": "Corrected. Steps 7, 8 and 10."
+          "resolution": "Corrected. Steps 5, 7 and 8."
         },
         {
           "text": "Step 7, 8, both, 3 low: Cold and elevation advice Healthdirect: ice and elevation in general; NHS leg: avoid raising. Kept NHS, as before.",

@@ -1,5 +1,5 @@
 {
-  "content": "5d7e4840be49f121",
+  "content": "a47a45ce90f50bbc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -43,7 +43,7 @@
         },
         {
           "text": "Card, both, high: The scope makes breathing difficulty or faintness sound necessary for anaphylaxis. The passages identify other warning signs that can warrant immediate action without either symptom.",
-          "resolution": "Corrected. Scope no longer makes breathing difficulty or faintness necessary; steps 1-2 list the signs (NHS, Symptoms)."
+          "resolution": "Corrected. Scope no longer makes breathing difficulty or faintness necessary; steps 1 and 2-2 list the signs (NHS, Symptoms)."
         },
         {
           "text": "Card, both, medium: The scope presents food, medicine and stings as an exhaustive list of causes. The NHS also lists latex and anaesthetics and says the cause can be unknown.",
@@ -62,8 +62,16 @@
           "resolution": "No change, left out on purpose. Short urgent card; a scene hazard is not specific to anaphylaxis and the check would not change the injection (RCUK, Expectations)."
         },
         {
-          "text": "Step 1, both, 1 high, 3 medium, 4 low: Warning signs that were missing or vague",
-          "resolution": "Corrected. Steps 1 and 2 now list mouth swelling, tight throat, hoarse voice, very fast breathing, wheeze, cough, choking, gasping, dizziness, fainting, drowsiness, tiredness, lips and tongue colour, palms and soles, clammy skin, flushing, swollen or itchy rash (NHS, Symptoms and Call 999; RCUK, Anaphylaxis)."
+          "text": "Step 1, both, 1 high, 3 medium: Warning signs that were missing or vague",
+          "resolution": "Corrected. Steps 1 and 2 list swelling of the mouth and throat, tight throat, choking feeling, hoarse voice, wheeze, cough, dizziness, fainting, drowsiness and palms on dark skin (NHS, Symptoms and Call 999; RCUK, Anaphylaxis). Gasping, lip and tongue colour, soles and clammy skin are left out for length."
+        },
+        {
+          "text": "Step 1, both, low: Flushing and clammy skin are missing. Cold skin is included, but the card does not specify that it feels cold to the touch.",
+          "resolution": "No change, left out on purpose. Left out for length: flushing does not change the action."
+        },
+        {
+          "text": "Step 1, both, 3 low: Very fast breathing, tiredness and the kinds of rash",
+          "resolution": "No change, left out on purpose. Left out for length: the step says fast breathing and a rash; \"very\", tiredness and the kinds of rash do not change the action."
         },
         {
           "text": "Step 1, ru, 2 low: Russian wording of the sign list",
@@ -79,19 +87,19 @@
         },
         {
           "text": "Step 1, both, medium: The instruction to proceed if anaphylaxis is suspected does not explicitly say to use the person's own injector even when symptoms are mild. The severe title and narrow scope could make readers wait for deterioration.",
-          "resolution": "Corrected. Step 2 says to go on even if the reaction is mild (NHS, prevention, Do)."
+          "resolution": "Corrected. Step 3 says to go on even if the reaction is mild (NHS, prevention, Do)."
         },
         {
           "text": "Step 2, both, high: The instruction directs an untrained reader to administer adrenaline without distinguishing self-administration, administration by a trained person and use under emergency-service direction. The RCUK guidance makes these distinctions.",
-          "resolution": "Corrected. Step 3: the person or a helper injects; who does not know how calls first and follows the call handler (RCUK, Expectations: only use what you are trained to use, emergency service may direct)."
+          "resolution": "Corrected. Step 4: the person or a helper injects; who does not know how calls first and follows the call handler (RCUK, Expectations: only use what you are trained to use, emergency service may direct)."
         },
         {
-          "text": "Step 2, both, high: The card puts injection before the emergency call, positioning and trigger removal. This follows the NHS sequence, but RCUK lists the call, positioning and trigger removal before injection, which matters particularly for an untrained helper who may need instructions. NHS \"What to do\": injector first, then 999, then lie down. RCUK \"Anaphylaxis\": lists call 999, lying down, trigger removal, then adrenaline as soon as possible. Kept the NHS order (inject first); the no-stand warning moved to step 2.",
+          "text": "Step 2, both, high: The card puts injection before the emergency call, positioning and trigger removal. This follows the NHS sequence, but RCUK lists the call, positioning and trigger removal before injection, which matters particularly for an untrained helper who may need instructions. NHS \"What to do\": injector first, then 999, then lie down. RCUK \"Anaphylaxis\": lists call 999, lying down, trigger removal, then adrenaline as soon as possible. Kept the NHS order (inject first); the no-stand warning moved to step 3.",
           "resolution": null
         },
         {
           "text": "Step 2, both, low: The card omits the explicit intramuscular route and the warning that different injector types are used differently. It does retain the outer thigh and the instruction to follow the device instructions.",
-          "resolution": "Corrected. Step 3 says injector types differ; intramuscular route omitted as professional wording (NHS, How to use; RCUK)."
+          "resolution": "No change, left out on purpose. Left out for length: the step says to follow the instructions on the injector."
         },
         {
           "text": "Step 2, 6, ru, 1 medium, 1 low: Russian wording of the injection steps",
@@ -99,11 +107,11 @@
         },
         {
           "text": "Step 3, both, medium: The card says to call the emergency number and report suspected anaphylaxis but omits the explicit request for an ambulance.",
-          "resolution": "Corrected. Step 4 asks for an ambulance (NHS, What to do)."
+          "resolution": "Corrected. Step 5 asks for an ambulance (NHS, What to do)."
         },
         {
           "text": "Step 3, both, low: The card omits the recommendation to use a speakerphone if possible, especially when alone.",
-          "resolution": "Corrected. Step 4: speaker if possible (RCUK, Key points)."
+          "resolution": "Corrected. Step 5: speaker if possible (RCUK, Key points)."
         },
         {
           "text": "Step 3, en, low: «Also if you have no injector» is awkward and less clear than the Russian «даже если автоинъектора нет». «Even if there is no injector» would make the unconditional call clearer.",
@@ -111,11 +119,11 @@
         },
         {
           "text": "Step 4, both, low: The card omits raising the shoulders as an alternative to sitting up slowly when breathing is difficult.",
-          "resolution": "Corrected. Step 5 adds raising the shoulders (NHS, What to do)."
+          "resolution": "Corrected. Step 6 adds raising the shoulders (NHS, What to do)."
         },
         {
           "text": "Step 4, both, 2 low: Stand or walk warning was late and vague in Russian",
-          "resolution": "Corrected. Step 2 already forbids it; step 5 says at any time, \"вставать или ходить\" (NHS, What to do)."
+          "resolution": "Corrected. Step 3 already forbids it; step 6 says at any time, \"вставать или ходить\" (NHS, What to do)."
         },
         {
           "text": "Step 5, both, 1 medium, 1 low: Cause removal condition and wording",
@@ -127,7 +135,7 @@
         },
         {
           "text": "Step 6, both, medium: The timer appears several steps after the first injection. Starting a full five-minute timer at this point could delay the second dose because the interval runs from the first injection.",
-          "resolution": "Corrected. Step 3 says note the time; second dose is counted from the first injection. The app timer still starts when pressed (RCUK, Anaphylaxis)."
+          "resolution": "Corrected. Step 4 says note the time; second dose is counted from the first injection. The app timer still starts when pressed (RCUK, Anaphylaxis)."
         },
         {
           "text": "Step 7, both, high: The card places assessment of responsiveness and breathing after the five-minute second-dose step. A reader may wait for the timer before acting on loss of responsiveness or abnormal breathing, although RCUK calls for immediate assessment.",
@@ -176,11 +184,11 @@
         },
         {
           "text": "Step 2, both, high: The card combines general symptoms and emergency warning signs without identifying which individual signs require an immediate emergency call. A reader may wait for more signs or for greater certainty that the reaction is anaphylaxis.",
-          "resolution": "Corrected. Step 2 says that one serious sign is enough (NHS, Call 999)."
+          "resolution": "Corrected. Step 3 says that one serious sign is enough (NHS, Call 999)."
         },
         {
           "text": "Step 2, both, 1 medium, 1 low: Fainting and strong confusion",
-          "resolution": "No change, the card already covers this. Step 2 names them as enough on their own."
+          "resolution": "No change, the card already covers this. Step 3 names them as enough on their own."
         },
         {
           "text": "Step 2, both, 3 low: Child examples, recent exposure and a Russian term",
@@ -212,11 +220,11 @@
         },
         {
           "text": "Step 3, both, 1 medium, 4 low: Wording of the injection step",
-          "resolution": "Corrected. Step 3: use the injector, instructions on this device, note the time, follow the instructions of the service (RCUK, Expectations)."
+          "resolution": "Corrected. Step 4: use the injector, instructions on this device, note the time, follow the instructions of the service (RCUK, Expectations)."
         },
         {
           "text": "Step 4, both, low: A reader who has already called because they do not know how to use the injector may understand this step as requiring a second call. The card does not say to request the ambulance and report suspected anaphylaxis during the existing call.",
-          "resolution": "Corrected. Step 4: if you have not called yet."
+          "resolution": "Corrected. Step 5: if you have not called yet."
         },
         {
           "text": "Step 4, 5, both, 2 low: Speaker and the prohibition to stand",
@@ -224,15 +232,15 @@
         },
         {
           "text": "Step 7, both, high: The first explicit instruction to assess responsiveness and normal breathing appears after injection, calling, positioning and trigger removal. Although the step says it applies at any time, a reader working sequentially may miss the need for immediate assessment and CPR.",
-          "resolution": "Corrected. Step 1 sends an unresponsive person who does not breathe normally to step 7."
+          "resolution": "Corrected. Step 1 and 2 sends an unresponsive person who does not breathe normally to the CPR step."
         },
         {
           "text": "Step 7, both, 1 high, 2 medium: Call and operator for CPR, abbreviation, gasping",
-          "resolution": "Corrected. Step 7 (RCUK, Cardiac arrest)."
+          "resolution": "Corrected. Step 8 and 9 (RCUK, Cardiac arrest)."
         },
         {
           "text": "Step 7, both, 3 medium: CPR end and recovery position details",
-          "resolution": "No change, the card already covers this. The linked CPR cards and Unconscious but breathing hold them; step 5 lays the person down."
+          "resolution": "No change, the card already covers this. The linked CPR cards and Unconscious but breathing hold them; step 6 lays the person down."
         },
         {
           "text": "Step 8, both, medium: The second-dose condition follows RCUK's persistent-symptoms wording but differs from the NHS condition that symptoms have not improved. A person whose symptoms have improved but have not disappeared would meet the card's condition and might not meet the NHS condition. NHS: second injector if not improved. RCUK: if signs persist. Kept RCUK, as before.",

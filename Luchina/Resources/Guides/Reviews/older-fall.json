@@ -1,5 +1,5 @@
 {
-  "content": "cb6ca27dbb13a6dc",
+  "content": "e3eeef670f691af9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -42,8 +42,8 @@
           "resolution": "Corrected. Step 2 gives heavy bleeding with the card Severe bleeding (RCUK)."
         },
         {
-          "text": "Step 1, both, 3 high, 1 low: Conditions of CPR, recovery position after a fall, operator and speaker.",
-          "resolution": "Corrected. Step 1 gives them (RCUK, Recovery position, Cardiac arrest, Key points)."
+          "text": "Step 1, both, 3 high, 1 low: Conditions of CPR, recovery position after a fall, card for CPR.",
+          "resolution": "Corrected. Step 1 gives them (RCUK, Recovery position, Cardiac arrest, Key points); operator and speaker left out for length."
         },
         {
           "text": "Step 1, both, medium: No endpoint of CPR.",
@@ -58,8 +58,8 @@
           "resolution": "Corrected. Step 3 is rewritten (NHS, Call 999 if)."
         },
         {
-          "text": "Step 2, both, 1 medium, 1 low: Deciding if able to get up and the two minutes.",
-          "resolution": "Corrected. Step 5 (NHS, What to do if you fall)."
+          "text": "Step 2, both, 1 medium, 1 low: Deciding if able to get up .",
+          "resolution": "Corrected. Steps 5 and 7 (NHS, What to do if you fall)."
         },
         {
           "text": "Step 3, 7, both, 3 high: The spinal warning came too late, without neck care, airway priority or danger exception.",
@@ -75,23 +75,23 @@
         },
         {
           "text": "Step 4, both, medium: The card makes crawling mandatory and restricts the support to heavy furniture. The source says to look for any stable support, including a bath or sink, and crawl only if it is out of reach.",
-          "resolution": "Corrected. Step 7 names bath or sink and crawling only if out of reach (NHS)."
+          "resolution": "Corrected. Step 7 names stable furniture and crawling to it (NHS)."
         },
         {
           "text": "Step 5, en, low: “Stand up slowly and hold the furniture” can be read as taking hold after standing. The source and Russian text explicitly require holding the support while standing up.",
-          "resolution": "Corrected. Step 8 says to hold on while rising (NHS)."
+          "resolution": "Corrected. Step 7 says to hold on while rising (NHS)."
         },
         {
           "text": "Step 6, both, 1 medium, 3 low: Call for help, no device, personal alarm and covering.",
-          "resolution": "Corrected. Step 9 (NHS, not able to get up)."
+          "resolution": "Corrected. Step 8 (NHS, not able to get up)."
         },
         {
-          "text": "Step 7, both, 2 high, 3 medium, 2 low: Keep-still condition order, fractures, rolling, position change and pressure sores.",
-          "resolution": "Corrected. Step 10 puts the condition first (NHS; Healthdirect)."
+          "text": "Step 7, both, 2 high, 3 medium, 2 low: Keep-still condition order, fractures, position change.",
+          "resolution": "Corrected. Step 9 puts the condition first (NHS; Healthdirect)."
         },
         {
-          "text": "Step 8, both, 2 high, 1 medium, 1 low: Urgent advice, fracture assessment, order and balance.",
-          "resolution": "Corrected. Step 11 puts urgent first (NHS; Healthdirect, Key facts)."
+          "text": "Step 8, both, 2 high, 1 medium, 1 low: Urgent advice, fracture assessment, and order.",
+          "resolution": "Corrected. Step 10 puts urgent first (NHS; Healthdirect, Key facts)."
         }
       ]
     },
@@ -156,15 +156,15 @@
         },
         {
           "text": "Step 9, both, 2 medium, 1 low: Who calls for help and how",
-          "resolution": "Corrected. Step 9 (NHS, If you do not feel able to get up)."
+          "resolution": "Corrected. Step 8 (NHS, If you do not feel able to get up)."
         },
         {
           "text": "Step 10, both, medium: The blanket instruction to keep still for any possible leg or hip injury extends the source's movement restrictions beyond suspected fracture or spinal injury. The NHS otherwise advises people unable to get up to keep moving while waiting.",
           "resolution": "No change, left out on purpose. Keeping still with a possible leg or hip injury is the safe side."
         },
         {
-          "text": "Step 10, both, 1 high, 1 low: Position change against keeping still, and pressure sores",
-          "resolution": "Corrected. Step 10: the change of position is inside the condition."
+          "text": "Step 10, both, 1 high, 1 low: Position change against keeping still,",
+          "resolution": "Corrected. Step 9: the change of position is inside the condition."
         },
         {
           "text": "Step 11, both, medium: Immediate medical attention for a possible fracture is first stated after the getting-up and waiting instructions. A reader with a suspected fracture could begin those actions before discovering the need for immediate assessment.",
@@ -180,7 +180,7 @@
         },
         {
           "text": "Step 11, ru, low: «Если беспокоят равновесие или ходьба» is awkward Russian and does not clearly express concern about problems with balance or mobility.",
-          "resolution": "Corrected. Step 11 in Russian."
+          "resolution": "Corrected. Step 10 in Russian."
         }
       ]
     }

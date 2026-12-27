@@ -92,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you. If there can be a harmful gas or fumes, everybody must go outside at once. If you smell gas, use the card “Smell of gas”. Carbon monoxide has no colour or smell: if you suspect it, go outside at once and use the card “Carbon monoxide”. Do not go back in until a doctor or the emergency service says that it is safe.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если в воздухе может быть опасный газ или испарения, всем нужно сразу выйти на улицу. Если пахнет газом, действуйте по карточке «Пахнет газом». Угарный газ не имеет цвета и запаха: если подозреваете его, сразу выходите на улицу и действуйте по карточке «Угарный газ». Не возвращайтесь, пока врач или экстренная служба не скажут, что это безопасно."
+        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out until told it is safe. If you smell gas, use the card “Smell of gas”. Carbon monoxide has no smell: if you suspect it, use the card “Carbon monoxide”.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все должны выйти на улицу и не возвращаться, пока не скажут, что безопасно. Если пахнет газом, действуйте по карточке «Пахнет газом». Угарный газ не пахнет: при подозрении действуйте по карточке «Угарный газ»."
       },
       "support": [
         {
@@ -108,24 +108,8 @@
     },
     {
       "text": {
-        "en": "If the person does not respond, does not breathe, cannot get words out, chokes or gasps, or has a seizure, call the emergency number at once. If a chemical is in the eye or on the skin, start to rinse it at once: see the eye and skin steps below.",
-        "ru": "Если человек не реагирует, не дышит, не может произнести ни слова, задыхается, хватает ртом воздух или у него судороги, сразу звоните в экстренную службу. Если химическое вещество попало в глаз или на кожу, сразу начинайте смывать его: смотрите шаги про глаза и кожу ниже."
-      },
-      "support": [
-        {
-          "source": "poison",
-          "passage": "Call 999 or go to A&E if"
-        },
-        {
-          "source": "acid",
-          "passage": "First aid for an acid or chemical burn"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Call the emergency number or go to a hospital emergency department at once, even if there are no signs. Signs can start a few hours or days later. Turn on the speaker. The person must not drive: somebody else drives, or call an ambulance. If you are not sure that the substance is harmful and there are no dangerous signs, get medical advice urgently.",
-        "ru": "Сразу звоните в экстренную службу или отправляйтесь в приёмное отделение больницы, даже если признаков нет. Они могут появиться через несколько часов или дней. Включите громкую связь. Пострадавшему нельзя садиться за руль: пусть отвезёт кто-то другой, или вызовите скорую. Если не уверены, что вещество опасно, и опасных признаков нет, срочно получите медицинскую консультацию."
+        "en": "If a chemical is in the eye or on the skin, start to rinse at once: see the steps below. If the person does not respond or breathe, chokes, gasps, cannot speak or has a seizure, call the emergency number.",
+        "ru": "Если вещество попало в глаз или на кожу, сразу начинайте промывать, как в шагах ниже. Если человек не реагирует, не дышит, задыхается, хватает ртом воздух, не может говорить или у него судороги, звоните в экстренную службу."
       },
       "support": [
         {
@@ -143,13 +127,45 @@
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep checking the breathing. If the person is awake, keep talking to them. If the person does not respond and does not breathe normally (gasping is not normal breathing), start CPR (cardiopulmonary resuscitation) and do what the emergency operator says. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. If the person does not respond or responds poorly but breathes normally, and you do not suspect an injury, turn them onto their side: use the card “Unconscious but breathing”.",
-        "ru": "Постоянно проверяйте дыхание. Если человек в сознании, разговаривайте с ним. Если он не реагирует и не дышит нормально (редкие судорожные вдохи — это не нормальное дыхание), начинайте сердечно-лёгочную реанимацию (СЛР): оператор экстренной службы подскажет как. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Если человек не реагирует или реагирует плохо, но дышит нормально и вы не подозреваете травму, поверните его на бок: действуйте по карточке «Без сознания, но дышит»."
+        "en": "Even without signs, call or take them to an emergency department at once. They must not drive. If you are not sure it is harmful and there are no dangerous signs, get medical advice urgently.",
+        "ru": "Даже без признаков сразу звоните или везите его в приёмное отделение. Самому за руль ему нельзя. Если не уверены, что это вредно, и опасных признаков нет, срочно получите медицинский совет."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Urgent advice: Call NHS 111 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch the breathing. If the person does not respond and does not breathe normally (gasping is not normal), start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they breathe normally but respond poorly or not at all, and you do not suspect an injury, use the card “Unconscious but breathing”.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально (судорожные вздохи не норма), начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он дышит нормально, но реагирует плохо или никак и травмы вы не подозреваете, действуйте по карточке «Без сознания, но дышит»."
       },
       "support": [
         {
@@ -164,8 +180,8 @@
     },
     {
       "text": {
-        "en": "Do not make the person vomit: they can choke and stop breathing. Do not give anything to eat or drink.",
-        "ru": "Не вызывайте рвоту: человек может подавиться и перестать дышать. Не давайте ему ни есть, ни пить."
+        "en": "Do not make the person vomit: they can choke. Give nothing to eat or drink.",
+        "ru": "Не вызывайте рвоту: человек может подавиться. Не давайте ни есть, ни пить."
       },
       "support": [
         {
@@ -176,8 +192,8 @@
     },
     {
       "text": {
-        "en": "Slow, irregular or absent breathing, great sleepiness or no response, or very small pupils can be signs of an opioid overdose. Call the emergency number. If you are trained to use naloxone and you have it, use it as its packaging says. The packaging also tells you when to give another dose. Stay with the person until help arrives.",
-        "ru": "Медленное, неровное или отсутствующее дыхание, сильная сонливость или отсутствие реакции, очень маленькие зрачки могут быть признаками передозировки опиоидов. Звоните в экстренную службу. Если вы умеете применять налоксон и он у вас есть, примените его, как сказано на упаковке. Там же сказано, когда дать следующую дозу. Оставайтесь с человеком, пока не приедет помощь."
+        "en": "No breathing, slow or irregular breathing, strong sleepiness, no response or very small pupils can mean an opioid overdose: call. If you have naloxone and are trained to use it, use it, and repeat as the packaging says.",
+        "ru": "Если человек не дышит, дышит медленно или неровно, очень сонный, не реагирует или у него очень маленькие зрачки, возможна передозировка опиоидов: звоните. Если у вас есть налоксон и вы умеете им пользоваться, применяйте его, в том числе повторно, как сказано на упаковке."
       },
       "support": [
         {
@@ -188,8 +204,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is in the eye, rinse at once with clean water that is not hot, for at least {eye} minutes, and call the emergency number. Continue to rinse while you wait for help. Hold the eye open. Do not use a strong flow. Do not touch or rub the eye. Follow the advice on the product packaging and take the container with you. Use the card “Eye injury or chemical in the eye”.",
-        "ru": "Если химическое вещество попало в глаз, сразу промывайте его чистой негорячей водой не меньше {eye} минут и звоните в экстренную службу. Продолжайте промывать, пока ждёте помощь. Держите глаз открытым. Не используйте сильную струю. Не трогайте и не трите глаз. Выполняйте указания на упаковке средства и возьмите ёмкость с собой. Действуйте по карточке «Травма глаза или химия в глазу»."
+        "en": "If a chemical is in the eye, rinse at once with clean water that is not hot for at least {eye} minutes and call the emergency number. Use the card “Eye injury or chemical in the eye”.",
+        "ru": "Если вещество попало в глаз, сразу промывайте его чистой негорячей водой не меньше {eye} минут и звоните в экстренную службу. Действуйте по карточке «Травма глаза или химия в глазу»."
       },
       "support": [
         {
@@ -208,8 +224,8 @@
     },
     {
       "text": {
-        "en": "If a chemical is on the skin, act at once and call the emergency number. Wear gloves if possible. If possible, carefully take off clothing with the chemical on it. Carefully brush dry chemicals off the skin. Then hold the skin under cool or lukewarm running water, or pour lots of water over it, for about {rinse} hour. Put nothing on the burn: no creams and no other chemicals.",
-        "ru": "Если химическое вещество попало на кожу, действуйте сразу и звоните в экстренную службу. По возможности наденьте перчатки. Если возможно, осторожно снимите одежду, на которую попало вещество. Сухое вещество осторожно смахните с кожи. Затем держите это место под прохладной или чуть тёплой проточной водой или обильно поливайте его около {rinse} часа. Не наносите на ожог ничего: ни кремов, ни других химических средств."
+        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it.",
+        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства."
       },
       "support": [
         {
@@ -228,8 +244,8 @@
     },
     {
       "text": {
-        "en": "If a child may have swallowed a button battery, take the child to the nearest hospital emergency department at once or call an ambulance, even without signs. The child can cough, gag, drool or point to the throat or belly. Even a used battery can burn a hole in the throat and cause internal bleeding or death. Take the packaging or the device if you can. Do not make the child vomit and give no food or drink.",
-        "ru": "Если ребёнок мог проглотить батарейку-таблетку, сразу везите его в ближайшее приёмное отделение больницы или вызовите скорую, даже если признаков нет. Ребёнок может кашлять, давиться, пускать слюни или показывать на горло или живот. Даже разряженная батарейка может прожечь горло насквозь и вызвать внутреннее кровотечение или смерть. Если можете, возьмите с собой упаковку или устройство. Не вызывайте у ребёнка рвоту и не давайте ни есть, ни пить."
+        "en": "If a child may have swallowed a button battery, even a used one, take them to an emergency department or call an ambulance at once, even without signs. The battery can burn through the throat. Do not make them vomit and give no food or drink.",
+        "ru": "Если ребёнок мог проглотить батарейку-таблетку, даже разряженную, сразу везите его в приёмное отделение или вызывайте скорую, даже без признаков. Батарейка может прожечь горло. Не вызывайте рвоту, не давайте ни есть, ни пить."
       },
       "support": [
         {
@@ -248,8 +264,8 @@
     },
     {
       "text": {
-        "en": "While you wait for help, look for what caused the poisoning. If possible, take some of the substance or its packaging to the hospital, and also the medicines that the person takes. If the person vomits, try to put some vomit in a container for the medical team. Do not touch chemicals or vomit with bare hands. Do not delay help for this and do not go back into a place with gas or fumes.",
-        "ru": "Пока ждёте помощь, поищите, что вызвало отравление. Если возможно, возьмите в больницу немного этого вещества или его упаковку, а также лекарства, которые человек принимает. Если человека вырвало, постарайтесь собрать немного рвоты в ёмкость для медиков. Не трогайте химические вещества и рвоту голыми руками. Не задерживайте из-за этого помощь и не возвращайтесь туда, где газ или испарения."
+        "en": "Take the substance or packaging and the person’s medicines with you if it is safe and causes no delay. Do not touch chemicals or vomit with bare hands.",
+        "ru": "Возьмите вещество или упаковку и лекарства человека, если это безопасно и не задерживает помощь. Не трогайте химию и рвоту голыми руками."
       },
       "support": [
         {

@@ -1,5 +1,5 @@
 {
-  "content": "dca78cfeaf92bc13",
+  "content": "2a26f94bf2ddddb2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -18,7 +18,7 @@
       "findings": [
         {
           "text": "Card, both, 1 medium, 1 low: Scope of exposures and animals",
-          "resolution": "Corrected. Licks on a wound, eyes, nose or mouth, direct bat contact and farm animals added (WHO, Exposure risk; NHS Rabies)."
+          "resolution": "Corrected. Licks on a wound, eyes, nose or mouth, direct bat contact added; the scope says animals (WHO, Exposure risk; NHS Rabies)."
         },
         {
           "text": "Card, both, low: The scope extends the instructions to human scratches, which the supplied passages do not specifically address. The NHS general bite guidance concerns bites that have broken the skin.",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 1, 7, both, 1 medium, 1 low: Safety from the animal",
-          "resolution": "Corrected. Step 1 starts with getting away; last step: do not touch, approach or feed (NHS Rabies, Don't)."
+          "resolution": "Corrected. Step 1 starts with getting away; last step: do not touch (NHS Rabies, Don't)."
         },
         {
           "text": "Step 1, both, 1 high, 1 low: Severe bleeding",
@@ -50,31 +50,43 @@
         },
         {
           "text": "Step 3, 5, both, 3 high, 1 low: Emergency criteria came late and without transport advice",
-          "resolution": "Corrected. New step 2: emergency department at once, no self-driving, medicines, wash first if bleeding allows (NHS bites; WHO)."
+          "resolution": "Corrected. New step 2: emergency department at once, no self-driving, wash first if bleeding allows (NHS bites; WHO)."
         },
         {
           "text": "Step 3, both, medium: The card requires immediate medical help for every bite or scratch regardless of the source or exposure circumstances. The passages distinguish suspected rabies exposure, travel-related exposure, and specific urgent or emergency bite criteria.",
           "resolution": "No change, left out on purpose. Asking for help after every animal bite is the safer rule; the card does not judge the animal's rabies risk."
         },
         {
-          "text": "Step 3, both, 1 high, 1 medium, 2 low: When to get medical help",
-          "resolution": "Corrected. Licks listed, direct bat contact, help abroad, parallel Russian list (NHS Rabies, Urgent advice)."
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: When to get medical help",
+          "resolution": "Corrected. Licks listed, direct bat contact, help abroad (NHS Rabies, Urgent advice)."
         },
         {
-          "text": "Step 3, 4, both, 2 medium, 2 low: Rabies explanation",
-          "resolution": "Corrected. Mammal saliva, washing is not enough, doses and antibodies, bats even in low-risk countries, doctor after treatment abroad (WHO; NHS Rabies)."
+          "text": "Step 3, ru, low: The construction 'через укус, царапину или если животное лизнуло' awkwardly coordinates nouns governed by a preposition with a conditional clause. Using parallel constructions would make the transmission routes clearer.",
+          "resolution": "No change, left out on purpose. Left out for length: the list of criteria is written as one sentence."
+        },
+        {
+          "text": "Step 4, both, low: The statement that risk is very low in some countries may encourage readers to discount an exposure without assessment. The NHS specifically notes that even in the UK, where rabies is very rare, some bats carry it.",
+          "resolution": "Corrected. Step 7: washing alone is not enough (WHO)."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium, 1 low: Rabies explanation",
+          "resolution": "No change, left out on purpose. Left out for length: reasons and care after the event."
         },
         {
           "text": "Step 5, both, 1 high, 3 low: Drying, covering and chest wounds",
-          "resolution": "Corrected. Cover step follows washing, \"gently\", \"досуха\", open chest wound stays open (NHS; RCUK)."
+          "resolution": "Corrected. Cover step follows washing, open chest wound stays open (NHS; RCUK)."
         },
         {
           "text": "Step 5, both, high: There are no instructions for a body part torn off by a bite. The passages advise controlling severe bleeding first, wrapping and sealing the part, keeping it cold without direct ice contact or freezing, and taking it to hospital with the injured person.",
           "resolution": "Corrected. New step for a torn-off part, method from RCUK; NHS says clean tissue, plastic bag, ice around."
         },
         {
-          "text": "Step 6, both, 1 medium, 1 low: Foreign object and Russian list",
-          "resolution": "Corrected. \"may be a tooth, hair or dirt\"; Russian list separated (NHS bites, Urgent advice)."
+          "text": "Step 6, both, medium: Foreign object",
+          "resolution": "Corrected. \"tooth, hair or dirt\" (NHS bites, Urgent advice)."
+        },
+        {
+          "text": "Step 6, ru, low: The sequence 'если в ране зуб или грязь или если' is difficult to parse because two adjacent uses of 'или' connect different levels of the list. The reader may miss the separate tetanus condition.",
+          "resolution": "No change, left out on purpose. Left out for length: the criteria are written as one sentence."
         },
         {
           "text": "Step 7, both, 3 medium, 1 low: Signs of infection",
@@ -119,7 +131,7 @@
         },
         {
           "text": "Step 2, both, medium: The card gives the instruction to leave for hospital before explaining how to preserve a torn-off body part. A reader following the steps in order could leave the part behind.",
-          "resolution": "Corrected. Step 2 says to take a torn-off part and refers to the torn-off part step (RCUK, Preservation)."
+          "resolution": "Corrected. Step 3 says to take a torn-off part to hospital (RCUK, Preservation)."
         },
         {
           "text": "Step 2, en, low: 'Somebody else drives' is a statement rather than a clear instruction to ask another person to drive. The Russian version gives a clearer direction.",
@@ -127,11 +139,11 @@
         },
         {
           "text": "Step 3, both, 2 medium, 1 low: Speed of transport of the part and Russian wording",
-          "resolution": "Corrected. Step 3 (RCUK, Preservation)."
+          "resolution": "Corrected. Step 3; the part goes with the person (RCUK, Preservation)."
         },
         {
           "text": "Step 3, both, medium: The card gives no alternative when ice is unavailable. RCUK permits ice water, a cooler or instant cold packs and explicitly requires continuous cooling.",
-          "resolution": "Corrected. Step 3: ice water or a cold pack when there is no ice (RCUK)."
+          "resolution": "Corrected. Step 3: ice water when there is no ice (RCUK)."
         },
         {
           "text": "Step 4, both, high: 'Licked place' includes the eyes, nose and mouth listed in the scope, so readers may interpret this as an instruction to wash those areas with soap for 15 minutes. The passages identify mucosal exposure as serious but specify soap and water for wound washing without giving these instructions for the eyes or other mucous membranes.",
@@ -179,7 +191,7 @@
         },
         {
           "text": "Step 7, both, 2 low: Doctor after treatment abroad",
-          "resolution": "Corrected. Step 7 in Russian; see a doctor is kept in English."
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
         },
         {
           "text": "Step 8, both, medium: The card lists teeth, hair and dirt without indicating that these are examples of foreign objects. The NHS advises urgent help for suspected objects in the wound more generally.",
@@ -195,11 +207,11 @@
         },
         {
           "text": "Step 9, ru, 2 low: Russian high temperature and feeling hot or cold",
-          "resolution": "Corrected. Step 9."
+          "resolution": "No change, left out on purpose. Left out for length: the temperature signs are merged into one short phrase that keeps each sign."
         },
         {
           "text": "Step 10, both, medium: The prohibition on feeding animals is narrowed to wild or stray animals and zoo animals. The NHS says not to feed any animals while travelling abroad and explicitly includes animal sanctuaries.",
-          "resolution": "Corrected. Step 10: no feeding of any animals abroad (NHS Rabies, Do not)."
+          "resolution": "No change, left out on purpose. Left out for length: prevention, not an action after a bite."
         },
         {
           "text": "Step 10, both, low: The card presents the prevention instructions as universal, while the NHS passage frames them as advice for travel abroad. This changes the stated context of the recommendations.",

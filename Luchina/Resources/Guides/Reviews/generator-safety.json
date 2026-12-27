@@ -1,5 +1,5 @@
 {
-  "content": "aeaaf23c65f62c2f",
+  "content": "bfc3e9a9a0887bcd",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,7 +14,7 @@
         },
         {
           "text": "Card, both, medium: The card never explicitly explains that generators produce carbon monoxide, an invisible, odorless gas that can kill without warning. Readers may assume they can detect dangerous exhaust themselves.",
-          "resolution": "Corrected. Step 1 says that the exhaust has an invisible gas without smell that can kill. Source: CDC, What it is; Ready.gov."
+          "resolution": "Corrected. Step 1 says that the exhaust has a gas without smell that can kill. Source: CDC, What it is; Ready.gov."
         },
         {
           "text": "Card, both, low: The card omits common signs of carbon monoxide poisoning, including headache, dizziness, weakness, vomiting and confusion. It also omits the warning that people who are asleep or under the influence of substances can die before experiencing symptoms.",
@@ -38,19 +38,19 @@
         },
         {
           "text": "Step 3, both, 1 high, 2 medium, 1 low: One alarm was not enough, testing was missing and the Russian text did not require installation.",
-          "resolution": "Corrected. Step 4: loud alarms with battery or backup, near sleeping places, on every level and in rooms with fuel appliances; test them. Same text as the prevention card. Source: CDC; Ready.gov; Health Canada."
+          "resolution": "Corrected. Step 3: alarms with battery or backup, near sleeping places, on every level and in rooms with fuel appliances; test them. Source: CDC; Ready.gov; Health Canada."
         },
         {
           "text": "Step 3, both, medium: The card omits the instruction to make sure the generator shuts off automatically when carbon monoxide levels are high. It also omits the warning that this feature does not permit indoor use or replace home carbon monoxide alarms.",
-          "resolution": "Corrected. New step 5: a generator with automatic shutoff if possible, still never indoors. Source: Health Canada, Generator safety."
+          "resolution": "No change, left out on purpose. Left out for length: a generator with automatic shutoff is a matter of purchase."
         },
         {
           "text": "Step 4, both, 1 high, 2 medium, 1 low: Rain, shock, standing water, wet cords and wet equipment were missing or unclear.",
-          "resolution": "Corrected. Steps 6 and 7. Source: Ready.gov; CDC Electrical Hazards; FDA, Power Outage."
+          "resolution": "Corrected. Step 4. Source: Ready.gov; CDC Electrical Hazards; FDA, Power Outage."
         },
         {
           "text": "Step 5, both, 1 medium, 1 low: Fuel distance and spilled fuel were missing.",
-          "resolution": "Corrected. Step 8. Source: Ready.gov, Generator Safety."
+          "resolution": "Corrected. Step 5. Source: Ready.gov, Generator Safety."
         },
         {
           "text": "Step 5, both, low: The card places refueling before connecting appliances, reversing the order of these two items in Ready.gov. The source presents them as safety tips and does not establish a mandatory sequence.",
@@ -58,15 +58,19 @@
         },
         {
           "text": "Step 6, both, medium: The general instruction to connect appliances does not mention checking whether a medical device can use generator power. The FDA directs users to check the device instructions or contact its distributor or manufacturer first.",
-          "resolution": "Corrected. Step 9 says to check that a medical device can use a generator. Source: FDA, Power Outage."
+          "resolution": "Corrected. Step 6 says to check that a medical device can use a generator. Source: FDA, Power Outage."
         },
         {
-          "text": "Step 7, both, 1 high, 3 medium, 1 low: The device did not have to disconnect automatically, the utility and the return of power were missing, and both texts had unclear references.",
-          "resolution": "Corrected. Step 10. Source: CDC Electrical Hazards."
+          "text": "Step 7, both, 1 high, 2 medium, 1 low: The device did not have to disconnect automatically, the utility and the return of power were missing, and both texts had unclear references.",
+          "resolution": "Corrected. Step 7. Source: CDC Electrical Hazards."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to consult the electricity provider about using a generator is missing.",
+          "resolution": "No change, left out on purpose. Left out for length: asking the electricity company is preparation."
         },
         {
           "text": "Step 8, both, 2 low: The rule for people and pets had no time condition and came late.",
-          "resolution": "Corrected. Step 3 says while it runs and comes before fuel and cords. Source: Health Canada."
+          "resolution": "Corrected. Step 2 keeps people and pets away. Source: Health Canada."
         }
       ]
     },
@@ -91,19 +95,19 @@
         },
         {
           "text": "Step 4, both, medium: The instruction to install a carbon monoxide alarm in every room containing a fuel-burning appliance is unsupported by the supplied passages.",
-          "resolution": "Corrected. The advice is in NHS, How to prevent carbon monoxide poisoning; the card now has this source for step 4."
+          "resolution": "Corrected. The advice is in NHS, How to prevent carbon monoxide poisoning; the card has this source for step 3."
         },
         {
           "text": "Step 4, both, 2 medium, 3 low: Hallway placement, loudness, batteries and expiry, maker instructions for alarms, smoke alarms.",
-          "resolution": "No change, left out on purpose. Step 4 has the places, the kind and regular tests; details are in the carbon monoxide cards."
+          "resolution": "No change, left out on purpose. Step 3 has the places, the kind and tests; details are in the carbon monoxide cards."
         },
         {
           "text": "Step 5, both, 2 high, 1 low: If possible makes shutoff optional; it does not replace alarms; wording of the level.",
-          "resolution": "No change, left out on purpose. A person in a power cut may have only one generator; step 4 asks for alarms in all cases."
+          "resolution": "No change, left out on purpose. Left out for length: the automatic shutoff is a matter of purchase."
         },
         {
           "text": "Step 7, both, 3 high, 3 medium: Main breaker, standing water, restoring power, electric tools, checks of cords and batteries, sparks.",
-          "resolution": "No change, left out on purpose. This card is for the generator; step 7 forbids switching power while in water and asks for an electrician."
+          "resolution": "No change, left out on purpose. This card is for the generator; step 4 forbids touching switches while standing in water and asks for an electrician."
         },
         {
           "text": "Step 7, 8, 10, ru, 1 medium, 3 low: Russian wording for switching power, wet wire, fuel handling and the question to the company.",
@@ -115,11 +119,11 @@
         },
         {
           "text": "Step 9, 10, both, 5 medium, 2 low: Order of cords and fuel, always, order of the medical warning and the consultation, the approved device, power surges.",
-          "resolution": "No change, left out on purpose. No action or limit changes; the medical warning starts with before."
+          "resolution": "No change, left out on purpose. No action or limit changes."
         },
         {
           "text": "Step 9, both, 1 high, 2 medium, 1 low: Life-dependent devices: emergency call, telling the company, settings, maker.",
-          "resolution": "Corrected. Step 9 now sends the reader to the card on medical devices, which has these actions. Source: FDA devices."
+          "resolution": "Corrected. Step 6 sends the reader to the card on medical devices, which has these actions. Source: FDA devices."
         }
       ]
     }

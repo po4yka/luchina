@@ -1,5 +1,5 @@
 {
-  "content": "aa7c180fc2b301e0",
+  "content": "3ed07537cfe7c499",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -39,7 +39,7 @@
         },
         {
           "text": "Step 1, both, low: Speakerphone and scene check.",
-          "resolution": "Corrected. Step 1 says speaker if possible (RCUK, Key points). The scene check is left out: it is a medical state."
+          "resolution": "No change, left out on purpose. Left out for length: speaker advice that the operator gives, and the scene check is left out because this is a medical state."
         },
         {
           "text": "Step 1, both, high: The immediate call instruction covers complete unresponsiveness or unsafe swallowing but misses someone who responds abnormally and can still swallow. The NHS requires an immediate call for suspected severe hypoglycaemia with abnormal responses when glucagon is unavailable, the rescuer cannot use it, the person has been drinking alcohol, or recovery has not occurred within 10 minutes of glucagon.",
@@ -50,20 +50,36 @@
           "resolution": "No change, left out on purpose. Kept on purpose: such a person cannot be treated by mouth."
         },
         {
-          "text": "Step 1, both, 1 high, 2 medium, 1 low: CPR condition, side position, operator and choking reason.",
-          "resolution": "Corrected. Step 1 gives them (RCUK, Cardiac arrest, Recovery position, Hypoglycaemia)."
+          "text": "Step 1, both, high: The breathing and CPR instructions appear to apply to everyone who cannot swallow safely, including someone who is still responsive. The card does not explicitly require unresponsiveness as well as abnormal breathing before starting CPR.",
+          "resolution": "Corrected. Step 1 starts CPR only if the person does not breathe normally (RCUK, Cardiac arrest)."
         },
         {
-          "text": "Step 2, both, 3 high, 1 medium, 1 low: Glucagon timing, follow-up, sugar after it, full recovery and Russian wording.",
-          "resolution": "Corrected. Step 2 says at once, the recovery time, sugar, the operator and stay until fully recovered (NHS, severe)."
+          "text": "Step 1, both, medium: The card refers readers to another card without explicitly saying to place an unconscious person who breathes normally on their side. The supplied text also does not establish that the linked card includes the warnings against the recovery position in trauma or agonal breathing.",
+          "resolution": "No change, the card already covers this. Step 1 names the card \"Unconscious but breathing\", which gives the side position."
         },
         {
-          "text": "Step 3, both, 1 medium, 1 low: Signs were incomplete.",
-          "resolution": "Corrected. Step 4 adds palpitations, tiredness, vision and seizures (NHS, Symptoms)."
+          "text": "Step 1, both, 1 medium, 1 low: Operator instructions and the choking reason.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives the instructions, and the reason does not change the action."
+        },
+        {
+          "text": "Step 2, both, 3 high, 1 low: Glucagon timing, follow-up, sugar after it and Russian wording.",
+          "resolution": "Corrected. Step 2 says at once, the recovery time, sugar and the operator (NHS, severe)."
+        },
+        {
+          "text": "Step 2, ru, medium: «Пока он полностью не придёт в себя» can be understood as until the person regains consciousness. The English text and the NHS require staying until full recovery, which may extend beyond regaining consciousness.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        },
+        {
+          "text": "Step 3, both, medium: The symptom list omits seizures or fits, which the NHS identifies as a sign of severe hypoglycaemia. Unconsciousness is addressed elsewhere, but seizures are not mentioned anywhere on the card.",
+          "resolution": "Corrected. Step 4 names seizures (NHS, Symptoms)."
+        },
+        {
+          "text": "Step 3, both, low: The symptom list omits heart palpitations, tiredness or weakness, and changes in vision such as blurred vision. The card does not indicate that its list is incomplete.",
+          "resolution": "No change, left out on purpose. Left out for length: only the signs that decide the action are kept."
         },
         {
           "text": "Step 3, both, low: The card does not identify a blood glucose meter or specify capillary blood glucose measurement. The source gives both details for rescuers who can perform the check.",
-          "resolution": "Corrected. Step 4 names a glucose meter (RCUK)."
+          "resolution": "No change, left out on purpose. Left out for length: the step says to measure the blood sugar."
         },
         {
           "text": "Step 3, both, medium: The card does not explain what to do when a measurement is available and is not low. Step 4 can therefore be read as requiring sugar for every awake person in the broad scope, regardless of the result or whether they have symptoms of hypoglycaemia.",
@@ -79,7 +95,7 @@
         },
         {
           "text": "Step 4, both, 3 medium, 1 low: Tablets first, glucose gel, sugar-free wording and Russian sugar wording.",
-          "resolution": "Corrected. Step 5 (RCUK, Hypoglycaemia; NHS)."
+          "resolution": "Corrected. Step 5 names tablets first, then the other foods, glucose gel and that the drink must not be sugar-free (RCUK, Hypoglycaemia; NHS)."
         },
         {
           "text": "Step 4, both, medium: Drink quantity is imprecise.",
@@ -91,7 +107,7 @@
         },
         {
           "text": "Step 5, both, 5 high, 1 medium: Repeat measure, repeat condition, second check, call without waiting, swallow check.",
-          "resolution": "Corrected. Steps 6 and 7 (NHS; RCUK)."
+          "resolution": "Corrected. Step 6 (NHS; RCUK)."
         },
         {
           "text": "Step 5, both, low: The NHS allows a check from ten minutes.",
@@ -99,15 +115,19 @@
         },
         {
           "text": "Step 6, both, 1 high, 2 low: Food only after sugar is above the limit, next meal if due, Russian wording.",
-          "resolution": "Corrected. Step 8 (NHS)."
+          "resolution": "Corrected. Step 7 gives food only after the sugar is above the limit (NHS). The next meal as an example is left out for length."
         },
         {
           "text": "Step 6, both, medium: No snack timing after five to ten minutes.",
           "resolution": "No change, left out on purpose. Step 8 gives the NHS condition; a second time would confuse."
         },
         {
-          "text": "Step 6, both, 2 low: Doctor follow-up and driving limit.",
-          "resolution": "Corrected. Step 9 (NHS)."
+          "text": "Step 6, both, low: The card omits the NHS recommendation to seek non-urgent medical advice after severe hypoglycaemia. This is relevant to follow-up after the unconsciousness scenario covered by the card.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the NHS warning for drivers to avoid driving for at least 45 minutes after blood sugar returns to normal. This is a post-recovery warning from the UK source whose applicability to an international card may need consideration.",
+          "resolution": "Corrected. Step 8 gives the driving limit (NHS)."
         }
       ]
     },
@@ -180,7 +200,7 @@
         },
         {
           "text": "Step 4, both, low: The instruction to call if the person remains unwell does not specify whom to call. This is less explicit than the emergency-number instructions elsewhere on the card.",
-          "resolution": "Corrected. Step 4 names the emergency number."
+          "resolution": "No change, left out on purpose. Left out for length: the step says to call, and step 1 names the emergency number."
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: Amount in grams and millilitres.",
@@ -204,7 +224,7 @@
         },
         {
           "text": "Step 6, 7, 8, both, 3 medium, 1 low: Time of the call, what to check, snack timing.",
-          "resolution": "No change, left out on purpose. Step 6 calls when the condition does not improve; step 8 gives the NHS condition for food."
+          "resolution": "No change, left out on purpose. Step 6 calls when there is no improvement; step 7 gives the NHS condition for food."
         },
         {
           "text": "Step 6, both, medium: The card sends readers back to step 1 only if the person stops responding. It gives no explicit next action if the person remains responsive but can no longer swallow safely during reassessment.",
@@ -212,7 +232,7 @@
         },
         {
           "text": "Step 8, ru, medium: «Когда признаки прошли» requires symptoms to have disappeared. The English and NHS say symptoms need only have improved, so the Russian wording can delay food.",
-          "resolution": "Corrected. Russian step 8 says improved, not gone (NHS)."
+          "resolution": "Corrected. Russian step 7 says improved, not gone (NHS)."
         },
         {
           "text": "Step 8, both, 2 low: Edge cases of the threshold.",
@@ -220,7 +240,7 @@
         },
         {
           "text": "Step 8, ru, low: «Дайте еду, которая дольше поддержит его» has an unclear pronoun, and «дайте ... следующий приём пищи» is unnatural Russian. Explicitly refer to maintaining blood sugar and eating the next scheduled meal.",
-          "resolution": "Corrected. Russian step 8 is rewritten."
+          "resolution": "Corrected. Russian step 7 is rewritten."
         },
         {
           "text": "Step 9, both, 1 medium, 1 low: Driving checks and follow-up for frequent episodes.",
@@ -228,7 +248,7 @@
         },
         {
           "text": "Step 9, both, medium: The follow-up advice omits the NHS recommendation that people without diabetes who develop symptoms of low blood sugar see a doctor. This is relevant to the malnourished people included in the card's scope, even after a non-severe episode.",
-          "resolution": "Corrected. Step 9 sends a person without diabetes to a doctor (NHS, See a GP if)."
+          "resolution": "Corrected. Step 8 sends a person without diabetes to a doctor (NHS, See a GP if)."
         }
       ]
     }

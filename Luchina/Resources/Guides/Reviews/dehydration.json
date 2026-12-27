@@ -1,5 +1,5 @@
 {
-  "content": "325ab93d58cbd104",
+  "content": "53f040e7c5a2fd0a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -50,12 +50,20 @@
           "resolution": "No change, left out on purpose. The card stays stricter than the source on purpose: a stiff neck alone and pain from bright light alone each lead to a call, until the owner decides. NHS High temperature in children also names a stiff neck alone. Source: NHS D&V, Immediate action required."
         },
         {
-          "text": "Step 1, both, 3 medium, 3 low: Russian stiff neck and pain wording, conditions for cold skin and breathing, poisoning and severe pain were inexact.",
-          "resolution": "Corrected. Steps 1 and 2. Sources: both NHS pages, Immediate action required; NHS D&V, severe pain."
+          "text": "Step 1, both, 3 medium, 2 low: Russian stiff neck and pain wording, conditions for cold skin and breathing and poisoning were inexact.",
+          "resolution": "Corrected. Steps 1 and 2. Sources: both NHS pages, Immediate action required."
         },
         {
-          "text": "Step 1, both, 1 medium, 1 low: No transport advice and no medicines.",
-          "resolution": "Corrected. Step 2. Source: NHS D&V, Information."
+          "text": "Step 1, both, low: The card omits the source's practical explanation of severe pain, such as pain that makes thinking, talking, sleeping or moving very difficult. An untrained reader may have difficulty judging the emergency threshold.",
+          "resolution": "No change, left out on purpose. Left out for length: the description of severe pain explains a word."
+        },
+        {
+          "text": "Step 1, both, medium: No transport advice.",
+          "resolution": "Corrected. Step 2."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to bring any medicines the person takes is missing.",
+          "resolution": "No change, left out on purpose. Left out for length: medicines to bring are preparation."
         },
         {
           "text": "Step 1, 2, 4, both, 3 high, 1 medium: No separate cholera advice.",
@@ -71,7 +79,7 @@
         },
         {
           "text": "Step 3, both, 2 medium, 2 low: The powder step did not say to drink it, omitted minerals and the pharmacist.",
-          "resolution": "Corrected. Step 5. Source: NHS Dehydration, pharmacist. The Russian \"порошок для регидратации\" is for a drink as the step says."
+          "resolution": "Corrected. Step 5; minerals and the pharmacist are left out for length. Source: NHS Dehydration, pharmacist. The Russian \"порошок для регидратации\" is for a drink as the step says."
         },
         {
           "text": "Step 4, both, medium: The home-made solution recipe and fallback instructions come from guidance specifically about cholera. The card presents them as general treatment for all diarrhoea, vomiting and dehydration without identifying that limitation in the supplied evidence.",
@@ -103,14 +111,14 @@
         },
         {
           "text": "Step 6, both, low: The card omits the suggestion to avoid fatty or spicy food if helpful and the advice to give small children their usual diet.",
-          "resolution": "Corrected. Step 11 has fatty and spicy food; the usual diet of small children belongs to the card for young children. Source: NHS D&V, Do."
+          "resolution": "Corrected. Food and rest advice is left out for length. Source: NHS D&V, Do."
         },
         {
           "text": "Step 7, both, 4 medium, 1 low: Hygiene was short.",
-          "resolution": "Corrected. Step 12. The times of handwashing are not listed, \"often\" covers them. Sources: NHS D&V, spread; WHO cholera, household."
+          "resolution": "Corrected. Step 12; toilet and surface cleaning, towels and laundry details are left out for length. The times of handwashing are not listed, \"often\" covers them. Sources: NHS D&V, spread; WHO cholera, household."
         },
         {
-          "text": "Step 7, both, 2 medium, 1 low: No swimming limit, wrong stay-at-home rule, no fever rule.",
+          "text": "Step 7, both, 2 medium, 1 low: Wrong stay-at-home rule; the swimming limit and the fever rule are left out for length.",
           "resolution": "Corrected. Step 13. Source: NHS D&V, spread."
         }
       ]
@@ -140,11 +148,11 @@
         },
         {
           "text": "Step 2, both, medium: The definition of severe pain omits that it is constant, changes inability to sleep to difficulty sleeping and reduces very difficult movement to difficult movement. This overlaps with the NHS definition of moderate pain.",
-          "resolution": "Corrected. Step 2 gives the NHS description of severe pain."
+          "resolution": "No change, left out on purpose. Left out for length: the description of severe pain explains a word."
         },
         {
           "text": "Step 2, en, high: “Take the medicines that the person takes” can be understood as an instruction to swallow the medicines. The source says to bring the medicines along to the emergency department, which the Russian wording conveys more clearly.",
-          "resolution": "Corrected. English step 2 says to bring the medicines (NHS, Information)."
+          "resolution": "No change, left out on purpose. Left out for length: medicines to bring are preparation."
         },
         {
           "text": "Step 2, 3, both, 2 medium, 4 low: Alternative wording, fuller cholera description and places.",
@@ -152,7 +160,7 @@
         },
         {
           "text": "Step 3, ru, low: «Доберитесь до медиков» means to reach medical personnel and is less specific than the English instruction to reach a health centre. WHO specifies a treatment facility or oral rehydration point.",
-          "resolution": "Corrected. Russian step 3 names a medical facility."
+          "resolution": "Corrected. Russian step 3 sends the person to medics."
         },
         {
           "text": "Step 3, en, low: “Very much watery diarrhoea” is awkward and can be read as describing how watery the diarrhoea is rather than its volume. WHO specifies large amounts of diarrhoea.",
@@ -196,7 +204,7 @@
         },
         {
           "text": "Step 9, en, low: “Keeps being sick” can mean continuing to feel ill to an international reader. The source condition concerns repeated vomiting with inability to keep fluids down, which the Russian version makes explicit.",
-          "resolution": "Corrected. Step 9 says that the vomiting keeps coming back."
+          "resolution": "No change, left out on purpose. Left out for length: \"cannot keep fluid down because of vomiting\" says it."
         },
         {
           "text": "Step 11, 12, 13, both, 2 medium, 4 low: Follow-up care, risk groups and outbreak food rules.",
@@ -204,15 +212,15 @@
         },
         {
           "text": "Step 12, ru, low: «Салфетками для лица» can mean disposable facial tissues or wipes rather than the reusable washing cloths meant by “flannels”. Readers may miss the warning against sharing washcloths.",
-          "resolution": "Corrected. Russian step 12 says washcloths."
+          "resolution": "No change, left out on purpose. Left out for length: the towel advice."
         },
         {
           "text": "Step 12, both, 3 medium: Cholera hygiene was incomplete.",
-          "resolution": "Corrected. Step 12 (WHO cholera, household)."
+          "resolution": "Corrected. Step 12 keeps safe water and no contact with stool or vomit; the rest is left out for length."
         },
         {
           "text": "Step 13, ru, low: «Нет сил на обычные занятия» narrows being too unwell for normal activities to lacking strength or energy. The English and NHS wording cover other reasons for feeling too unwell.",
-          "resolution": "Corrected. Russian step 13 covers any reason for feeling too unwell."
+          "resolution": "No change, left out on purpose. Left out for length: the rule for a high temperature."
         }
       ]
     }

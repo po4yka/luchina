@@ -1,5 +1,5 @@
 {
-  "content": "712c4af48b67e9cb",
+  "content": "9263f1cfad6fa218",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,8 +21,12 @@
           "resolution": "Corrected. Steps 2 and 3. Source: FDA devices, Power Outage."
         },
         {
-          "text": "Step 2, 3, both, 2 medium: No instruction to find a generator or to contact the supplier about a damaged or spare device.",
-          "resolution": "Corrected. Step 3. Source: FDA devices, General Safety and Power Outage."
+          "text": "Step 2, both, medium: The card tells readers to check whether a generator is compatible but omits the instruction to locate one if possible. It also gives no instruction to arrange an available alternative power source.",
+          "resolution": "No change, left out on purpose. Left out for length: finding a generator is preparation."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to contact the distributor or manufacturer if the device appears damaged or a backup device is needed.",
+          "resolution": "Corrected. Step 3 says to contact the supplier or maker about a damaged device; a spare is preparation. Source: FDA devices."
         },
         {
           "text": "Step 2, both, 1 high, 1 medium, 1 low: Generator distance, enclosed spaces, gas danger and Russian wording.",
@@ -37,12 +41,16 @@
           "resolution": "Corrected. Step 6 says where oxygen is in use, flashlights and lanterns; candles stay prohibited. Source: FDA devices, General Safety."
         },
         {
-          "text": "Step 5, both, 1 high, 2 medium: No water check, breaker, clean and dry, good light.",
+          "text": "Step 5, both, 1 high, 1 medium: No water check, breaker, clean and dry, good light.",
           "resolution": "Corrected. Step 5. Source: FDA devices, General Safety and Power Outage."
         },
         {
+          "text": "Step 5, both, medium: The card omits the warning to keep the device and supplies clean and dry and to work on the device only in a well-lit area. The FDA specifically includes refilling insulin pumps and checking glucose meters.",
+          "resolution": "No change, left out on purpose. Left out for length: keeping clean and dry and good light are care of the device."
+        },
+        {
           "text": "Step 6, both, 1 high, 1 medium, 1 low: No plan without a cold fridge, no guidance for critical medicines, vague \"warm\".",
-          "resolution": "Corrected. Step 7. Source: Ready.gov, Food Storage and Know Your Medical Needs."
+          "resolution": "Corrected. Step 7 has the cooler and the higher temperature; step 8 has the call for a life-critical medicine. Source: Ready.gov, Food Storage and Know Your Medical Needs."
         },
         {
           "text": "Step 7, both, 2 high, 1 medium, 2 low: Disposal was missing and the exception was wider than the source.",
@@ -58,7 +66,7 @@
         },
         {
           "text": "Step 8, both, 2 high, 3 medium: \"Warm\" was undefined, no direct heat, no end point, a doctor was required.",
-          "resolution": "Corrected. Steps 10 and 11. Source: FDA insulin, Extreme Temperatures."
+          "resolution": "Corrected. Steps 10 and 11 give room temperature, away from the sun, use of heated insulin and its end. Source: FDA insulin, Extreme Temperatures."
         },
         {
           "text": "Step 8, both, 4 high, 1 medium: Pump threshold, set change time, instructions, order and pump failure.",
@@ -111,7 +119,7 @@
         },
         {
           "text": "Step 5, both, 1 high, 1 medium: The Russian said before switching on; the device itself was not checked for water.",
-          "resolution": "Corrected. Step 5 now says before plugging in and names the device. Source: FDA devices, Power Outage."
+          "resolution": "Corrected. Step 5 says to check the device for water and not to plug in anything wet. Source: FDA devices, Power Outage."
         },
         {
           "text": "Step 5, both, medium: The card omits the warning against using wet disposable devices or products from wet or damaged sterile packaging. Keeping supplies dry does not explain what to do after they get wet.",
@@ -119,7 +127,7 @@
         },
         {
           "text": "Step 6, en, low: In some English-speaking countries, 'torch' means a battery flashlight. Readers could understand the prohibition as contradicting the preceding instruction.",
-          "resolution": "Corrected. Step 6 says flaming torches, so that it is not read as flashlights."
+          "resolution": "No change, left out on purpose. Left out for length: step 6 allows only battery lights, so torches need no name."
         },
         {
           "text": "Step 6, 7, both, 2 medium, 1 low: Candles and flames; a cooler for medicines; ice from unsafe water.",

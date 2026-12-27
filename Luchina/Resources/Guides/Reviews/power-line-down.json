@@ -1,5 +1,5 @@
 {
-  "content": "2058c81ff77952a1",
+  "content": "044bf7b61a373a1c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -18,7 +18,7 @@
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: The card did not say to always treat the line as live, and named noise in general.",
-          "resolution": "Corrected. Step 1 now says both, with smoke and buzzing. Source: BC Hydro, first section."
+          "resolution": "Corrected. Step 1 now says both, with sparks and buzzing. Source: BC Hydro, first section."
         },
         {
           "text": "Step 2, both, low: The card uses 10 metres for someone already near a fallen line on foot. Seattle City Light gives a minimum of 20 feet for this situation, while BC Hydro supports the more conservative 10-metre clearance. Seattle City Light says at least 20 feet away, BC Hydro says 10 metres. The card keeps the longer BC Hydro distance.",
@@ -41,8 +41,8 @@
           "resolution": "Corrected. Step 4 is rewritten. Source: BC Hydro, witness section."
         },
         {
-          "text": "Step 5, both, 2 medium: A suspected shock and the distance from the casualty were missing.",
-          "resolution": "Corrected. Step 5 now has both. Sources: BC Hydro, first section; CDC, First aid."
+          "text": "Step 5, both, medium: A suspected shock was missing.",
+          "resolution": "Corrected. Step 5 now has it. Sources: BC Hydro, first section; CDC, First aid."
         },
         {
           "text": "Step 6, both, medium: The numbered sequence tells everyone to call in step 4 before telling drivers to drive clear, stop and call in step 6. There is no clear indication that drivers should go directly to the vehicle instructions.",
@@ -54,15 +54,23 @@
         },
         {
           "text": "Step 6, 7, both, 1 high, 3 medium, 1 low: The car steps missed who to call, the stalled engine, the line and bystanders, and the reasons for not driving.",
-          "resolution": "Corrected. Steps 6 and 7 now have them, with the fire exception. Sources: BC Hydro, power pole; CDC, Outside the home."
+          "resolution": "Corrected. Steps 6 and 7 now have them, and step 8 has the fire exception. Sources: BC Hydro, power pole; CDC, Outside the home."
         },
         {
-          "text": "Step 8, both, 1 high, 3 medium, 1 low: The exit step missed body and clothing, examples, the door position and safe landing.",
+          "text": "Step 8, both, 1 high, 3 medium: The exit step missed body and clothing, examples, the door handle, the arm position and safe landing.",
           "resolution": "Corrected. Steps 8 and 9 now have them. Source: BC Hydro, power pole."
         },
         {
           "text": "Step 9, both, 2 high, 1 medium, 1 low: The final step missed the reference point of the distance, the technique and the call.",
           "resolution": "Corrected. Step 10 now has them. Source: BC Hydro, power pole."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly say to keep 10 metres away from the shocked person or accident area. Step 1 gives a distance from the line, which may be understood as the only clearance required.",
+          "resolution": "No change, the card already covers this. Step 1 gives the distance from the line, and step 5 says not to go near the person."
+        },
+        {
+          "text": "Step 8, both, low: Examples of loose clothes are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: step 8 says to take off loose clothes."
         }
       ]
     },

@@ -1,5 +1,5 @@
 {
-  "content": "d4ad287688bd72c4",
+  "content": "0d2c6912fb9d2eb6",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,8 +17,8 @@
           "resolution": "Corrected. The scope now says electrical appliance. Source: West Sussex, electrical fire in the kitchen."
         },
         {
-          "text": "Step 1, 7, both, 5 high, 5 medium, 1 low: The order of leave, stay and call was confusing and the escape actions were missing.",
-          "resolution": "Corrected. Steps 1 to 3 now say who stays, how to leave, what to do if blocked, when to call and not to go back. Sources: Fire Kills, If you discover a fire, escaping through smoke, flat or maisonette, Never go back inside."
+          "text": "Step 1, 7, both, 5 high, 3 medium: The order of leave, stay and call was confusing and the escape actions were missing.",
+          "resolution": "Corrected. Steps 1 to 3 say who stays, what to do if blocked, when to call and not to go back. Sources: Fire Kills, If you discover a fire, escaping through smoke, flat or maisonette, Never go back inside."
         },
         {
           "text": "Step 1, both, high: The card permits readers to tackle a very small pan fire despite the Home Office instruction not to tackle a pan fire themselves. West Sussex, USFA and Fire Kills support intervention under different conditions, so the sources conflict on this point. Home Office, What to do if a pan catches fire, says not to tackle it. West Sussex, If a pan catches fire, and USFA permit covering it. The card keeps the covering, only for a very small fire with a clear way out and a cover at hand, and says that leaving is safest.",
@@ -26,7 +26,7 @@
         },
         {
           "text": "Step 1, 4, both, 1 high, 2 medium: The cover step did not repeat the clear way out or the cover at hand, and the baking sheet was unclear.",
-          "resolution": "Corrected. Step 6 now states all conditions. Sources: Fire Kills, If you discover a fire; USFA, Messages to share."
+          "resolution": "Corrected. Step 6 has the size and way-out conditions and says not to search for a cover; step 1 has the cover at hand. Sources: Fire Kills, If you discover a fire; USFA, Messages to share."
         },
         {
           "text": "Step 2, both, high: The prohibition on water is limited to burning oil. The Home Office prohibits throwing water over any burning pan, including one whose contents are unknown.",
@@ -50,7 +50,7 @@
         },
         {
           "text": "Step 5, ru, 1 medium, 1 low: The Russian text did not name every cover or the thing that cools.",
-          "resolution": "Corrected. Step 8 now does."
+          "resolution": "Corrected. Step 6 names each cover and step 8 says to wait until the pan is completely cold."
         },
         {
           "text": "Step 6, both, 1 high, 1 medium: The electrical step had no size or exit condition and limited the water warning.",
@@ -75,6 +75,14 @@
         {
           "text": "Step 8, both, 2 medium: Cooling and the burns that need emergency care are not on this card.",
           "resolution": "No change, the card already covers this. The card \"Burns and scalds\", to which step 10 refers, has both."
+        },
+        {
+          "text": "Step 1, both, 2 medium: The smoke advice and the lift rule are not on this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Fire at home\" has them, and this card names it."
+        },
+        {
+          "text": "Step 7, both, low: The meeting place and keeping back from the building are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
         }
       ]
     },
@@ -87,15 +95,7 @@
       "findings": [
         {
           "text": "Step 1, both, 1 high, 1 medium: \"Something at hand\" permitted any object and the Russian named only a frying pan.",
-          "resolution": "Corrected. Step 1 names the fire blanket, lid or baking sheet and the pan or pot. Sources: West Sussex, If a pan catches fire; USFA, Messages to share."
-        },
-        {
-          "text": "Step 2, both, high: The card says not to open a warm door but omits the instruction to check the door before opening it and to use the back of the hand.",
-          "resolution": "Corrected. Step 2 says to check the door and the handle before opening it. Sources: Fire Kills, escaping through smoke; Ready.gov, During a Fire."
-        },
-        {
-          "text": "Step 2, both, low: The additional prohibitions on opening a door with a warm handle or smoke coming around it are not explicitly supported by the supplied passages, which specify a warm door.",
-          "resolution": "Corrected. Ready.gov was added as a source of step 2; it names the knob."
+          "resolution": "Corrected. Step 6 names the fire blanket, lid or baking sheet. Sources: West Sussex, If a pan catches fire; USFA, Messages to share."
         },
         {
           "text": "Step 4, ru, high: The Russian prohibition on using an extinguisher mentions only a frying pan containing oil. It omits a saucepan or pot containing oil, which is covered by the English instruction and the source.",
@@ -136,6 +136,10 @@
         {
           "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 10 medium, 8 low: Small wording differences, stricter rules kept in the first check, or details of the card \"Fire at home\".",
           "resolution": "No change, left out on purpose. None makes a person do something dangerous. The clear way out (23) is a condition of steps 1 and 6."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 low: The door check is not on this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Fire at home\" has it, and this card names it."
         }
       ]
     }

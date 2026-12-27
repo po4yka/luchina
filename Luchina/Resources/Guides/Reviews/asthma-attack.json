@@ -1,5 +1,5 @@
 {
-  "content": "b455c74274bbc328",
+  "content": "9d9afeca65469e21",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -35,7 +35,7 @@
       "findings": [
         {
           "text": "Step 2, both, 2 high: Puff schedules and maximums for blue and AIR or MART inhalers",
-          "resolution": "No change, left out on purpose. The app does not name medicine doses. The card says so, sends the reader to the asthma plan, and to call the emergency number if there is no plan or the maximum is unknown (NHS, How to treat)."
+          "resolution": "No change, left out on purpose. The app does not name medicine doses. The card sends the reader to the asthma plan, and to call the emergency number if there is no plan or the maximum is unknown (NHS, How to treat)."
         },
         {
           "text": "Step 2, both, high: The instruction to stop taking puffs when the person feels better is missing. Readers could interpret the maximum as the required dose.",
@@ -55,7 +55,7 @@
         },
         {
           "text": "Step 2, ru, medium: «Числа вдохов» means the number of breaths, whereas the English counts inhaler puffs. A reader could count breaths instead of doses released by the inhaler.",
-          "resolution": "Corrected. Russian no longer says \"числа вдохов\"; it says \"числа впрысков лекарства\"."
+          "resolution": "No change, left out on purpose. Left out for length: the sentence about the number of puffs is no longer in the card."
         },
         {
           "text": "Step 3, ru, low: «После наибольшего количества» leaves out what is being counted and whether the person has taken it. «После приёма максимальной дозы» would express the condition more clearly.",
@@ -83,11 +83,11 @@
         },
         {
           "text": "Step 5, ru, low: «Больному нельзя садиться за руль» prohibits driving without specifying the destination or duration. The English and NHS warning specifically concern driving oneself to hospital for emergency care.",
-          "resolution": "Corrected. \"Самому ехать в больницу за рулём человеку нельзя\" (NHS, Call 999 information)."
+          "resolution": "Corrected. Step 4 says that the person must not drive themselves to hospital (NHS, Call 999 information)."
         },
         {
           "text": "Step 6, both, 1 medium, 2 low: Follow-up visit",
-          "resolution": "Corrected. Last step: the person needs an urgent appointment within the value, to review treatment and prevent another attack (NHS, urgent GP appointment)."
+          "resolution": "Corrected. Last step: the person must see a doctor urgently within the value. The reason for the visit is left out for length (NHS, urgent GP appointment)."
         },
         {
           "text": "Card, both, medium: The card does not state that an asthma attack can be life-threatening or explain that the NHS describes an attack as severe symptoms with difficulty breathing. The broader scope matches the RCUK assistance guidance but does not distinguish an attack from milder symptoms.",
@@ -99,7 +99,7 @@
         },
         {
           "text": "Step 3, both, low: The card omits the general recommendation to use a speakerphone when calling for help, especially when alone.",
-          "resolution": "Corrected. Step 4: speaker if possible (RCUK, Key points)."
+          "resolution": "No change, left out on purpose. Left out for length: advice that the operator gives on the phone."
         }
       ]
     },

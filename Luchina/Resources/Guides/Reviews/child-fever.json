@@ -1,5 +1,5 @@
 {
-  "content": "eccf2dfe083f4000",
+  "content": "356ebe94fc286426",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -35,7 +35,7 @@
         },
         {
           "text": "Card, both, 2 medium, 1 low: No way to recognise or measure fever.",
-          "resolution": "Corrected. Step 7. Source: NHS fever, Checking a high temperature."
+          "resolution": "No change, left out on purpose. Left out for length: measuring is preparation; the scope and step 5 cover a temperature that the reader thinks is high."
         },
         {
           "text": "Step 1, both, 3 high, 1 medium: Light, stiff neck and feeding wording was stronger or wrong.",
@@ -54,8 +54,8 @@
           "resolution": "Corrected. Step 3. Source: NHS febrile seizures, Immediate action and What to do."
         },
         {
-          "text": "Step 3, both, 3 high, 1 medium, 1 low: Protection, things not to do, care after the seizure and hospital check were missing.",
-          "resolution": "Corrected. Step 4. Source: NHS febrile seizures, What to do and Treatment."
+          "text": "Step 3, both, 3 high, 1 medium, 1 low: Protection and things not to do were missing.",
+          "resolution": "Corrected. Step 4. Care after the seizure and the hospital check are left to the card \"Seizure\" and the call for length. Source: NHS febrile seizures, What to do and Treatment."
         },
         {
           "text": "Step 4, both, medium: The card limits action on suspected fever to situations without a thermometer. The source does not impose that restriction, so a caregiver who has a thermometer but doubts the reading may delay seeking help.",
@@ -66,20 +66,20 @@
           "resolution": "Corrected. Step 6. Source: NHS fever, Urgent advice."
         },
         {
-          "text": "Step 6, both, 3 low: Keep at home, watch dehydration, breastfeed as usual.",
-          "resolution": "Corrected. Step 8. Source: NHS fever, Do."
+          "text": "Step 6, both, 3 low: Fluids, breastfeeding and checks; keeping the child at home is left out for length.",
+          "resolution": "Corrected. Step 7. Source: NHS fever, Do."
         },
         {
           "text": "Step 7, ru, low: “Не укутывайте его слишком тепло” is less specific than the English instruction and may be understood as referring only to wrapping the child in blankets. The source explicitly covers both excessive clothing and bedclothes.",
-          "resolution": "Corrected. Step 9 names clothes and covers in Russian. Source: NHS fever, Don't."
+          "resolution": "Corrected. Step 8 names clothes and covers in Russian. Source: NHS fever, Don't."
         },
         {
           "text": "Step 8, both, 4 medium, 3 low: Medicine conditions were inexact.",
-          "resolution": "Corrected. Steps 8 and 11. Sources: NHS fever, Do and Don't; febrile seizures, Preventing."
+          "resolution": "Corrected. Steps 7 and 10. Sources: NHS fever, Do and Don't; febrile seizures, Preventing."
         },
         {
           "text": "Step 9, both, 3 high: Weight limit, either condition and asthma were weaker than the source.",
-          "resolution": "Corrected. Step 10, placed before the permission. Source: NHS fever, Don't."
+          "resolution": "Corrected. Step 9, placed before the permission. Source: NHS fever, Don't."
         }
       ]
     },
@@ -116,15 +116,15 @@
         },
         {
           "text": "Step 4, both, medium: «Do not hold» and «не удерживайте» can be understood as prohibiting all physical support, including the instructed protection of the head. The source specifically prohibits trying to hold the child in place.",
-          "resolution": "Corrected. Step 4 says not to hold the child in place, so head protection stays (NHS febrile seizures)."
+          "resolution": "Corrected. Step 4 says not to hold the child in place, and to protect the head (NHS febrile seizures)."
         },
         {
           "text": "Step 4, both, medium: The mouth and throat check is narrowed to things that block or interfere with breathing. The source also requires checking for anything that might affect breathing, even before an obstruction is apparent.",
-          "resolution": "Corrected. Step 4 says nothing that can hinder breathing."
+          "resolution": "No change, the card already covers this. The card \"Seizure\", which step 3 names, checks response and breathing after the seizure."
         },
         {
           "text": "Step 4, both, 2 low: Name of the recovery position and the linked card.",
-          "resolution": "No change, left out on purpose. Step 4 says to turn the child onto the side."
+          "resolution": "No change, the card already covers this. The card \"Seizure\" sends a person who responds poorly to the card \"Unconscious but breathing\"."
         },
         {
           "text": "Step 5, both, low: The suspected-fever condition is separated from both age groups and refers back to «such an infant» or «такого младенца». Readers may mistakenly apply it only to the second age group, whereas the source repeats it for each group.",
@@ -140,7 +140,7 @@
         },
         {
           "text": "Step 7, ru, 3 low: Russian placement, repeat measurement and grammar.",
-          "resolution": "Corrected. Step 7 (NHS fever, take the temperature)."
+          "resolution": "No change, left out on purpose. Left out for length: the measuring step was removed."
         },
         {
           "text": "Step 8, 9, 11, both, 7 low: Course of the fever and wording of warnings.",
@@ -148,11 +148,11 @@
         },
         {
           "text": "Step 11, ru, medium: «Принимайте, как сказано в инструкции» tells the person reading the card to take the medicine. The instruction should address giving it to the child, for example «Давайте ребёнку лекарство согласно инструкции».",
-          "resolution": "Corrected. Russian step 11 tells the reader to give the medicine."
+          "resolution": "Corrected. Russian step 10 tells the reader to give the medicine."
         },
         {
           "text": "Step 11, both, medium: «They do not prevent seizures» and «Они не предотвращают судороги» generalize the claim to all seizures. The source specifically says that paracetamol and ibuprofen do not prevent febrile seizures.",
-          "resolution": "Corrected. Step 11 limits the claim to seizures caused by fever (NHS febrile seizures, Preventing)."
+          "resolution": "Corrected. Step 10 limits the claim to seizures caused by fever (NHS febrile seizures, Preventing)."
         }
       ]
     }

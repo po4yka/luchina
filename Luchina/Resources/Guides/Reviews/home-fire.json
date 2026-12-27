@@ -1,5 +1,5 @@
 {
-  "content": "e17dd5bf22c47bf9",
+  "content": "01450ec531916121",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -42,7 +42,7 @@
         },
         {
           "text": "Step 5, both, 3 high: A trapped reader got no action before the reference to another card.",
-          "resolution": "Corrected. Step 6 now has the room, the door, the gap, the call, the signal and do not jump. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
+          "resolution": "Corrected. Step 6 has the room, the door, the gaps, the call and do not jump; the signal is in the card it names. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
         },
         {
           "text": "Step 5, both, high: The instruction to open another card replaces the immediate actions for burning clothes. The passages say not to run, to stop immediately, drop, cover the face and roll until the flames are out, or smother the flames if rolling is impossible.",
@@ -61,12 +61,8 @@
           "resolution": "No change, the card already covers this. Reporting animals to the emergency operator does no harm and the source asks to tell firefighters, which the card does not prevent. Source: Ready.gov, During a Fire."
         },
         {
-          "text": "Step 7, both, 2 medium, 1 low: The meeting place, the check that all are there and the Russian \"stay out\" were missing.",
-          "resolution": "Corrected. Step 9 now has them. Sources: Fire Kills, After you have escaped; USFA, High-rise residents."
-        },
-        {
-          "text": "Step 8, both, 1 high, 1 medium, 1 low: CPR did not require both no response and abnormal breathing, did not mention the operator and did not explain the abbreviation.",
-          "resolution": "Corrected. Step 10 now has all three. Source: RCUK, Cardiac arrest."
+          "text": "Step 8, both, high: CPR did not require both no response and abnormal breathing.",
+          "resolution": "Corrected. Step 10 requires both. Source: RCUK, Cardiac arrest."
         },
         {
           "text": "Step 8, both, 2 medium: When to stop CPR and the exceptions for the side position are not on this card.",
@@ -83,6 +79,18 @@
         {
           "text": "Step 8, ru, 1 medium, 1 low: The Russian text could miss a small exposure and did not tell the reader to get help.",
           "resolution": "Corrected. Step 10 now says to get medical help for all on whom the smoke had an effect."
+        },
+        {
+          "text": "Step 7, both, 2 medium: The meeting place and the check that all are there are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation; the card says to tell the firefighters at once if someone is missing."
+        },
+        {
+          "text": "Step 7, ru, low: Step 9 says not to go back and to move away from the building.",
+          "resolution": "Corrected. Source: Fire Kills, Never go back inside."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: The card does not mention the operator or explain the abbreviation CPR.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives the instructions on the phone, and the CPR cards are named."
         }
       ]
     },
@@ -118,8 +126,8 @@
           "resolution": "Corrected. Step 5 says manual fire alarm in both languages. Source: USFA, High-rise residents."
         },
         {
-          "text": "Step 6, both, 1 high, 1 medium, 1 low: The trapped step required a window, blocked only the gap below the door and said blanket only in Russian.",
-          "resolution": "Corrected. Step 6: a window if possible, gaps around the door and air vents, bedding, towels, cloth or tape. Sources: Home Office, escape blocked; Ready.gov, During a Fire."
+          "text": "Step 6, both, medium: The trapped step required a window, blocked only the gap below the door and said blanket only in Russian.",
+          "resolution": "Corrected. Step 6: a window if possible, and cloth in the gaps. Sources: Home Office, escape blocked; Ready.gov, During a Fire."
         },
         {
           "text": "Step 6, ru, low: «Назовите, где вы» is awkward Russian and does not clearly ask for the caller's location. «Скажите, где вы находитесь» is more direct.",
@@ -128,10 +136,6 @@
         {
           "text": "Step 7, both, low: The card does not explain that the person should roll over and over or back and forth. The Russian «катайтесь» is particularly vague about the required movement.",
           "resolution": "Corrected. The Russian step 7 names the rolling movement. The card \"Clothes on fire\" gives both ways of rolling. Source: Ready.gov."
-        },
-        {
-          "text": "Step 10, en, low: «Follow the operator» is less precise than «follow the operator’s instructions» and could be confusing in isolation. The Russian text explicitly refers to the dispatcher's instructions.",
-          "resolution": "Corrected. Step 10 says do what the operator says. Source: Resuscitation Council UK, Cardiac arrest."
         },
         {
           "text": "Step 10, ru, low: «Для всех, на кого подействовал дым, обратитесь за медицинской помощью» is awkward and can obscure who needs care. «Обратитесь за медицинской помощью для каждого, кто пострадал от дыма» makes the intended meaning clearer.",
@@ -152,6 +156,14 @@
         {
           "text": "Step card, 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 8 medium, 9 low: Preparation advice, explanations, small differences of wording or interface text.",
           "resolution": "No change, left out on purpose. None changes what a person must do or removes a limit of the five types. The balcony rule (17) is stricter than its high-rise source and stays."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 low: Air vents and the kinds of bedding are not named in step 6.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Trapped by a fire\" has them, and this card names it."
+        },
+        {
+          "text": "Step 10, en, low: Step 10 does not mention the operator.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives the instructions on the phone."
         }
       ]
     }

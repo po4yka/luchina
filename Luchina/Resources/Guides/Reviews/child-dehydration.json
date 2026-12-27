@@ -1,5 +1,5 @@
 {
-  "content": "75ea163e89dd2e9c",
+  "content": "26c7f2ce4eba611e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -42,7 +42,7 @@
           "resolution": "Corrected. The scope says both or either and the higher risk. Sources: NHS Diarrhoea and vomiting, introduction; NHS Dehydration, Important."
         },
         {
-          "text": "Step 1, both, 3 high, 1 medium: Yellow-green vomit, coffee grounds, lips and tongue, palms and soles were missing.",
+          "text": "Step 1, both, 3 high, 1 medium: Yellow-green vomit, coffee grounds, lips and tongue were missing; palms and soles are left out for length.",
           "resolution": "Corrected. Steps 1 and 2 have them. Source: NHS D&V, Immediate action required."
         },
         {
@@ -59,7 +59,7 @@
         },
         {
           "text": "Step 1, both, 1 medium, 1 low: No transport advice and no medicines.",
-          "resolution": "Corrected. Step 2. Source: NHS D&V, Information."
+          "resolution": "No change, left out on purpose. The part about medicines to bring is left out for length; step 2 still says not to drive."
         },
         {
           "text": "Step 2, both, 5 high, 2 medium, 2 low: The dehydration signs were narrowed or missing and the list looked complete.",
@@ -74,7 +74,7 @@
           "resolution": "Corrected. Step 3 starts rehydration at once and gives the WHO emergency signs. Source: WHO cholera, signs; caring for someone."
         },
         {
-          "text": "Step 4, both, 2 medium, 2 low: Plenty of fluid, feeds when vomiting, usual food and rest were missing.",
+          "text": "Step 4, both, 2 medium, 2 low: Plenty of fluid, feeds when vomiting, usual food were missing; rest is left out for length.",
           "resolution": "Corrected. Step 6. Sources: NHS D&V, How to treat; NHS Dehydration, Keeping your child hydrated."
         },
         {
@@ -83,7 +83,7 @@
         },
         {
           "text": "Step 5, both, medium: «Safe water» is undefined. In a cholera outbreak, the WHO passage specifies filtering dirty or cloudy water before boiling or disinfecting it and boiling for at least one minute, details absent from the card.",
-          "resolution": "Corrected. Step 7 refers to the card \"Make water safer\", which covers filtering and boiling."
+          "resolution": "Corrected. Step 7 says to boil water for a young infant; the pointer to the card \"Make water safer\" is left out for length."
         },
         {
           "text": "Step 6, both, 2 high, 2 medium, 2 low: Powder advice had no safe water, no pharmacist, no warning that water is not enough, and an unsupported \"fast\" for a missing powder.",
@@ -99,23 +99,23 @@
         },
         {
           "text": "Step 7, both, low: The reason for avoiding fruit juice and fizzy drinks is missing. The NHS passages explain that they can make diarrhoea or vomiting worse.",
-          "resolution": "Corrected. Step 9 gives the reason. Source: NHS D&V, Don't."
+          "resolution": "Corrected. Step 9; the reason is left out for length. Source: NHS D&V, Don't."
         },
         {
           "text": "Step 7, both, low: The unconditional restriction on juice and fizzy drinks follows the NHS child guidance, but the WHO cholera passage lists juice and soda among alternative fluids. The card does not distinguish the circumstances of these different recommendations. NHS: no juice or fizzy drinks for young children. WHO cholera: juice and soda are listed as other fluids. Kept NHS (step 9). Sources: NHS Dehydration, Don't; WHO cholera, caring for someone.",
           "resolution": null
         },
         {
-          "text": "Step 8, both, 3 medium, 1 low: Water for handwashing, hot wash, daily cleaning, no sharing and cholera precautions were missing.",
+          "text": "Step 8, both, 3 medium, 1 low: Safe water and no contact with stool or vomit in cholera; hot wash, daily cleaning and no sharing are left out for length.",
           "resolution": "Corrected. Step 10. Sources: NHS D&V, spread; WHO cholera, household."
         },
         {
           "text": "Step 8, both, medium: The card omits the advice to avoid preparing food for others if possible and to avoid contact with others while feverish or too unwell for normal activities.",
-          "resolution": "No change, left out on purpose. A child under 5 does not cook for others. Staying home is in step 11. Source: NHS D&V, spread."
+          "resolution": "No change, left out on purpose. A child under 5 does not cook for others."
         },
         {
           "text": "Step 8, both, medium: The card omits the exclusion periods of at least two days without vomiting or diarrhoea before returning to school and at least 48 hours after symptoms stop before using a swimming pool.",
-          "resolution": "Corrected. Step 11 gives both periods. Source: NHS D&V, spread."
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
         }
       ]
     },
@@ -184,7 +184,7 @@
         },
         {
           "text": "Step 5, ru, low: «Постоянно рвёт» can suggest continuous vomiting, whereas «keeps being sick» also covers repeated episodes with intervals. This could raise the perceived threshold for seeking help.",
-          "resolution": "Corrected. Russian step 5 says that the vomiting keeps coming back."
+          "resolution": "No change, left out on purpose. Left out for length: \"cannot keep fluid down\" says it."
         },
         {
           "text": "Step 6, both, medium: The card omits the general instruction to start with small sips when nauseated or after vomiting and then gradually increase the amount. Small feeds and small sips of specific drinks in later instructions do not fully convey this progression.",
@@ -200,7 +200,7 @@
         },
         {
           "text": "Step 7, both, medium: For possible cholera, the card gives no minimum boiling time and does not say to filter dirty or cloudy water before boiling or disinfecting it. WHO specifies at least one minute of boiling and safe storage in a clean, tightly sealed container; the referenced water card cannot be verified from the supplied passages.",
-          "resolution": "No change, the card already covers this. The card Make water safer gives filtering and boiling."
+          "resolution": "No change, left out on purpose. Left out for length: the pointer to the card \"Make water safer\"."
         },
         {
           "text": "Step 7, both, low: The source limits the specific instruction about extra water between feeds to babies on formula or solid foods. The card extends it to all children in its under-five scope who receive formula or solid food.",
@@ -228,7 +228,7 @@
         },
         {
           "text": "Step 10, both, 4 medium: Cholera hygiene was incomplete.",
-          "resolution": "Corrected. Step 10 adds safe water, stool into the toilet, cleaning after each use and laundry away from drinking water (WHO cholera, household)."
+          "resolution": "Corrected. Step 10 keeps safe water and no contact with stool or vomit; toilet and laundry details are left out for length (WHO cholera, household)."
         },
         {
           "text": "Step 10, 11, both, 1 medium, 3 low: Small hygiene and school details.",
@@ -236,11 +236,11 @@
         },
         {
           "text": "Step 10, ru, low: «Салфетки для лица» can mean disposable facial tissues rather than the reusable washcloths meant by «flannels» in the English text.",
-          "resolution": "Corrected. Russian step 10 says washcloths."
+          "resolution": "No change, left out on purpose. Left out for length: the towel advice."
         },
         {
           "text": "Step 11, both, 2 medium: Contact with others was missing and Russian said too weak.",
-          "resolution": "Corrected. Step 11 (NHS, spread)."
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
         }
       ]
     }

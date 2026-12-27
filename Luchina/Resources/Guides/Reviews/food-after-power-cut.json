@@ -1,5 +1,5 @@
 {
-  "content": "842f253b0d64861a",
+  "content": "2400bc4c043157d9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -22,7 +22,7 @@
         },
         {
           "text": "Step 2, both, 2 medium: Ice alone did not show that food stayed cold and gel packs were missing.",
-          "resolution": "Corrected. Step 3 says no ice or gel packs kept it cold; step 4 keeps the temperature limit for cool boxes. Source: CDC."
+          "resolution": "Corrected. Step 2 says no ice or gel packs kept it cold; step 2 keeps the temperature limit for cool boxes. Source: CDC."
         },
         {
           "text": "Step 2, both, low: The card includes exactly four hours in the discard rule. FDA says refrigerated food should be safe after an outage of no more than four hours if the doors stayed closed, while CDC and FoodSafety.gov advise discarding perishables after four hours. FDA: safe after no more than 4 hours with doors closed. CDC: throw out after 4 hours without power. The card keeps 4 hours or more, the stricter limit.",
@@ -30,15 +30,19 @@
         },
         {
           "text": "Step 2, both, 1 high, 1 medium, 2 low: The food list was incomplete, soft cheese unexplained, and cooked food too broad.",
-          "resolution": "Corrected. Step 3 is a full list of quickly spoiling food. Source: FoodSafety.gov, refrigerated chart."
+          "resolution": "Corrected. Step 2 is a full list of quickly spoiling food. Source: FoodSafety.gov, refrigerated chart."
         },
         {
-          "text": "Step 3, 5, both, 2 high: No instruction to check thermometers or each package.",
-          "resolution": "Corrected. New step 2. Source: CDC; FDA, Once Power is Restored."
+          "text": "Step 5, both, high: No instruction to check each package without a freezer thermometer.",
+          "resolution": "No change, left out on purpose. Left out for length: the thermometer and the rule for an unknown time decide."
+        },
+        {
+          "text": "Step 3, both, high: No instruction to check thermometers or each package.",
+          "resolution": "Corrected. Step 3 says to check temperatures with a thermometer. Source: CDC; FDA."
         },
         {
           "text": "Step 3, both, high: The card says warmer than 4 °C (40 °F), excluding the exact threshold. FoodSafety.gov and Ready.gov include exposure at 40 °F itself, although other passages permit food at that temperature.",
-          "resolution": "Corrected. Step 4 discards at 4 °C or warmer. Source: FoodSafety.gov; Ready.gov Power Outages."
+          "resolution": "Corrected. Step 2 discards at 4 °C or warmer. Source: FoodSafety.gov; Ready.gov Power Outages."
         },
         {
           "text": "Step 3, both, low: The card includes exactly two hours. Ready.gov supports this limit, but both FoodSafety.gov charts specify more than two hours. Ready.gov: two hours or more. FoodSafety.gov: more than 2 hours. The card keeps the stricter Ready.gov limit.",
@@ -50,15 +54,15 @@
         },
         {
           "text": "Step 3, both, high: For coolers and refrigerators with an added cold source, CDC directs readers to discard food that has thawed or is above 40 °F. The card instead permits a waiting period and omits thawing as a discard condition in this setting.",
-          "resolution": "Corrected. Step 4: thawed food without ice crystals in a cool box or iced fridge is thrown away. Source: CDC (crystals may be refrozen)."
+          "resolution": "Corrected. Step 2: thawed food without ice crystals in a cool box or iced fridge is thrown away. Source: CDC (crystals may be refrozen)."
         },
         {
           "text": "Step 3, both, 1 high, 1 medium: Great heat had no threshold and applied to all storage.",
-          "resolution": "Corrected. Step 4: room temperature, above 90 °F outdoors. Source: FDA, When the Power Goes Out. The source gives only Fahrenheit."
+          "resolution": "Corrected. Step 2: room temperature, above 90 °F outdoors. Source: FDA, When the Power Goes Out. The source gives only Fahrenheit."
         },
         {
           "text": "Step 3, both, 2 medium: The fridge rule was applied to all frozen food and some frozen foods had no rule.",
-          "resolution": "Corrected. Step 6 gives vegetables 6 hours and fruit its own rule; step 4 covers other perishables. Source: FoodSafety.gov, frozen chart."
+          "resolution": "Corrected. Step 5 gives vegetables 6 hours and fruit its own rule; step 2 covers other perishables. Source: FoodSafety.gov, frozen chart."
         },
         {
           "text": "Step 3, ru, low: «Варка и жарка» limits the warning to boiling and frying. The English text and FDA warning cover cooking in general, including thorough cooking by other methods.",
@@ -66,7 +70,7 @@
         },
         {
           "text": "Step 4, both, 1 high, 1 medium: The keep list included shredded or low-fat cheese and cooked vegetables.",
-          "resolution": "Corrected. Step 5 says block hard cheese and fresh whole produce; step 3 discards the others. Source: FoodSafety.gov."
+          "resolution": "Corrected. Step 3 says block hard cheese and fresh whole produce; step 2 discards the others. Source: FoodSafety.gov."
         },
         {
           "text": "Step 4, both, low: The chart explicitly lists jelly as safe to keep. It does not explicitly give the same instruction for jam or «варенье», although jams appear in the category heading.",
@@ -74,11 +78,11 @@
         },
         {
           "text": "Step 4, both, medium: The keep list does not say that the warning signs and uncertainty rule in step 1 still take priority. Its unconditional wording can also be read as overriding Ready.gov's broader discard instruction for food exposed to 40 degrees or higher for two hours or more.",
-          "resolution": "Corrected. Step 5 starts with the condition: look and smell normal."
+          "resolution": "Corrected. Step 3 starts with the condition: look and smell normal."
         },
         {
           "text": "Step 5, both, 1 high, 1 low: Cold food could override the discard rule and the verb was unclear.",
-          "resolution": "Corrected. Step 6: apart from food that the rules above discard; freeze again or cook. Source: FDA; FoodSafety.gov."
+          "resolution": "Corrected. Step 5: apart from food that the rules above discard; freeze again or cook. Source: FDA; FoodSafety.gov."
         },
         {
           "text": "Step 5, both, low: The frozen food chart describes food that contains ice crystals and feels as cold as refrigerated food. The card omits the additional coldness check, although the introductory guidance and FDA support ice crystals alone.",
@@ -86,7 +90,7 @@
         },
         {
           "text": "Step 5, both, medium: The card permits cooking food without mentioning that meat, poultry, fish and eggs must be thoroughly cooked to a safe minimum internal temperature.",
-          "resolution": "Corrected. Step 6 asks for a safe temperature inside. Source: FDA."
+          "resolution": "Corrected. Step 4 says to cook kept meat, poultry, fish and eggs completely. Source: FDA."
         },
         {
           "text": "Step 5, both, 2 low: Refreezing quality and freezer holding times were not added.",
@@ -94,11 +98,11 @@
         },
         {
           "text": "Step 6, both, 1 medium, 1 low: Infant formula was discarded without a condition and the Russian was inexact.",
-          "resolution": "Corrected. The separate step is merged into the lists of steps 3 and 4, with the same time limits as other perishables; Russian says открытая детская смесь. Source: FoodSafety.gov, Baby formula, opened."
+          "resolution": "Corrected. The separate step is merged into the lists of step 2, with the same time limits as other perishables; Russian says открытая детская смесь. Source: FoodSafety.gov, Baby formula, opened."
         },
         {
           "text": "Step 7, both, 2 high, 1 medium: The emergency warning came after the other card and medical advice was missing.",
-          "resolution": "Corrected. Step 7 is the emergency, step 8 is medical advice with more signs. Source: NHS; FDA, About Foodborne Illness and Take Action."
+          "resolution": "Corrected. Step 4 is the emergency, step 6 is medical advice with more signs. Source: NHS; FDA, About Foodborne Illness and Take Action."
         },
         {
           "text": "Step 7, both, medium: The wording may suggest that symptoms must occur soon after eating. FDA says illness usually begins within one to three days but can occur from 20 minutes to six weeks later.",
@@ -106,7 +110,7 @@
         },
         {
           "text": "Step 7, both, 4 high, 2 low: The botulism step was unclear and lacked signs in babies, the call on suspicion and the driving warning.",
-          "resolution": "Corrected. Step 7 is rewritten, consistent with card \"Unsafe canned food and botulism\". Source: NHS."
+          "resolution": "Corrected. Step 4 is rewritten, consistent with card \"Unsafe canned food and botulism\". Source: NHS."
         },
         {
           "text": "Step 7, both, medium: The card makes any difficulty breathing an independent emergency trigger. The NHS passage specifies severe difficulty breathing for this separate trigger, while also requiring an immediate call for suspected botulism.",
@@ -127,7 +131,7 @@
         },
         {
           "text": "Step 2, both, 2 medium, 1 low: No time for the temperature check and no check in a fridge with ice.",
-          "resolution": "Corrected. Step 2. Source: CDC, after a power outage; FDA, Once Power is Restored."
+          "resolution": "Corrected. Step 3 says to check temperatures with a thermometer when the power is back. Source: CDC; FDA."
         },
         {
           "text": "Step 2, 6, both, 1 medium, 4 low: Extra thermometer, refreezing and temperature detail.",
@@ -143,7 +147,7 @@
         },
         {
           "text": "Step 3, both, medium: The long list may appear exhaustive and omits several foods explicitly marked for disposal, including soy meat substitutes, soy milk, sour cream, fresh pasta, refrigerated dough, cheesecake, cream-filled pastries, opened creamy dressings, opened spaghetti sauce, opened vegetable juice, packaged pre-washed greens and commercial garlic in oil. An untrained reader may not recognize these as perishable.",
-          "resolution": "Corrected. New step 4 adds the missing foods from the chart. Source: FoodSafety.gov, refrigerated chart."
+          "resolution": "Corrected. New step 2 adds the missing foods from the chart. Source: FoodSafety.gov, refrigerated chart."
         },
         {
           "text": "Step 3, 5, 6, 7, 8, both, 4 medium, 5 low: Special limits for mayonnaise, cheese exceptions, jam word, juice rows and wording of the emergency and medical advice.",
@@ -151,7 +155,7 @@
         },
         {
           "text": "Step 3, 6, ru, 1 medium, 2 low: Russian words were narrower or wider than English.",
-          "resolution": "Corrected. Steps 3 and 7. Source: FoodSafety.gov charts."
+          "resolution": "Corrected. Steps 2 and 4. Source: FoodSafety.gov charts."
         },
         {
           "text": "Step 4, both, high: The two-hour allowance for food in a cool box or refrigerator with added ice conflicts with the CDC instruction to discard food in those locations if it is above 40 °F. The CDC gives no two-hour allowance for that check. CDC: discard cooled food above 40 °F. FoodSafety.gov and Ready.gov: 2 hours. The card keeps 2 hours and now says to discard food when the warm time is not known. Owner decides.",
@@ -167,11 +171,11 @@
         },
         {
           "text": "Step 4, 5, both, 3 medium: The fruit exception was circular and the keep list contradicted step 1 and the low-fat rule.",
-          "resolution": "Corrected. Steps 5 and 6."
+          "resolution": "Corrected. Steps 3 and 5."
         },
         {
           "text": "Step 6, both, 1 high, 2 medium: The six-hour condition seemed to cover ice cream, and the temperature was implicit.",
-          "resolution": "Corrected. Step 7 starts with ice cream and states the temperature and time. Source: FoodSafety.gov, frozen chart."
+          "resolution": "Corrected. Step 4 starts with ice cream and states the temperature and time. Source: FoodSafety.gov, frozen chart."
         },
         {
           "text": "Step 6, both, medium: The card gives no clear decision for fully thawed frozen vegetables above 4 °C for less than six hours. They do not meet the opening refreezing condition, and the later vegetable rule only says when to discard them.",
@@ -179,15 +183,15 @@
         },
         {
           "text": "Step 6, both, medium: The cooking instruction is placed under freezer food, although the FDA also applies it to refrigerated meat, poultry, fish and eggs that remain at safe temperatures. Readers dealing only with refrigerated food may miss it.",
-          "resolution": "Corrected. Step 7 says to cook food from the fridge too. Source: FDA, When the Power Goes Out."
+          "resolution": "Corrected. Step 4 says to cook food from the fridge too. Source: FDA, When the Power Goes Out."
         },
         {
           "text": "Step 7, both, 2 high: Baby signs were missing and Russian required both lethargy and floppiness.",
-          "resolution": "Corrected. New step 9, the same signs as card \"Unsafe canned food and botulism\". Source: NHS."
+          "resolution": "Corrected. New step 6, the same signs as card \"Unsafe canned food and botulism\". Source: NHS."
         },
         {
           "text": "Step 8, both, low: “Many days” omits the FDA's full onset range of 20 minutes to six weeks and the usual onset of one to three days. Readers may overlook illness that starts very quickly or several weeks after eating.",
-          "resolution": "Corrected. Step 10 says days or even weeks. Source: FDA."
+          "resolution": "Corrected. Step 7 says days or even weeks. Source: FDA."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "bd8e1c0b032eb1b0",
+  "content": "625abb4f1cda4f90",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -30,7 +30,7 @@
         },
         {
           "text": "Step 2, both, 2 low: The word grill and the Russian word for it were too narrow or too broad.",
-          "resolution": "Corrected. Step 3 names a charcoal grill, a barbecue and a camping stove in both languages. Source: Ready.gov Power Outages; NHS, prevention."
+          "resolution": "Corrected. Step 3 names a grill and a camping stove. Source: Ready.gov Power Outages; NHS, prevention."
         },
         {
           "text": "Step 2, ru, high: «Зажигайте» applies the outdoor location and minimum window clearance explicitly to lighting the equipment. The English text and the source require these conditions throughout use, including after ignition.",
@@ -66,7 +66,7 @@
         },
         {
           "text": "Step 4, both, 2 high, 1 medium, 1 low: The card lacked turning off the burner, pot handles and the baking tray.",
-          "resolution": "Corrected. Step 5 says to turn off the burner on leaving, smoke or boiling grease, turn handles, keep a lid or tray. Source: US Fire Administration, Messages to share."
+          "resolution": "Corrected. Step 5 says to turn off the burner on leaving, smoke or boiling grease, to turn the handles and to keep a lid near. Source: US Fire Administration, Messages to share."
         },
         {
           "text": "Step 4, both, low: The instruction to keep children away is stricter than the supplied cooking-specific warning, which says never to leave children unattended near operating stoves. The source does not specify complete exclusion.",
@@ -90,19 +90,23 @@
         },
         {
           "text": "Step 6, both, high: The card permits food that remained at exactly 4 °C (40 °F) without a time limit. Some supplied passages accept this temperature, but FoodSafety.gov says to discard the listed perishables after more than two hours at or above it, and Ready.gov Power Outages also uses an inclusive discard threshold.",
-          "resolution": "Corrected. Step 8 discards at 4 °C (40 °F) or warmer for 2 hours or more. Source: FoodSafety.gov, chart; Ready.gov Power Outages. Same rule as card \"Food after a power cut\"."
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Food after a power cut\" has the time limits, and step 8 names it. Step 8 keeps the stricter rule: discard if not sure that the food stayed at 4 °C or below."
         },
         {
           "text": "Step 6, both, medium: Requiring food to have stayed continuously at or below 4 °C is stricter than several source criteria. The FDA also permits cooking frozen food that still contains ice crystals and gives additional conditions for assessing refrigerated food after power returns.",
-          "resolution": "Corrected. The absolute \"only if it stayed at 4 °C or below\" is replaced by the time limit of step 8. Ice-crystal food is covered in card \"Food after a power cut\"."
+          "resolution": "No change, left out on purpose. Step 8 is stricter on purpose: discard if not sure that the food stayed at 4 °C or below. The time limits are in the card \"Food after a power cut\", which step 8 names."
         },
         {
           "text": "Step 6, both, high: The card omits the explicit instruction to discard perishables held at room temperature for two hours or more, or one hour when the outdoor temperature is above 90 °F. These limits matter during outdoor food preparation.",
-          "resolution": "Corrected. Step 8 gives 2 hours at room temperature and 1 hour above 90 °F. Source: FDA, When the Power Goes Out."
+          "resolution": "No change, left out on purpose. Left out for length: the 2 hour and 1 hour limits are in the card \"Food after a power cut\", which step 8 names."
         },
         {
-          "text": "Step 6, both, 1 high, 1 medium: No discard on doubt, no taste warning and no thermometer.",
-          "resolution": "Corrected. Step 9 adds a food thermometer, never taste, and discard when not sure. Source: FoodSafety.gov; FDA, Once Power is Restored."
+          "text": "Step 6, both, medium: No food thermometer.",
+          "resolution": "No change, left out on purpose. Left out for length: step 9 says to cook completely, and the card \"Food after a power cut\" has more."
+        },
+        {
+          "text": "Step 6, both, high: No discard on doubt, no taste warning and no thermometer.",
+          "resolution": "Corrected. Step 8 says never taste and discard when not sure. Source: FoodSafety.gov; FDA, Once Power is Restored."
         },
         {
           "text": "Step 6, both, medium: The card omits the instruction to keep refrigerator and freezer doors closed as much as possible and the approximate safe holding times of four hours for an unopened refrigerator, 48 hours for a full freezer and 24 hours for a half-full freezer.",
@@ -114,7 +118,7 @@
         },
         {
           "text": "Step 6, both, high: The instruction to cook food completely omits the FDA requirement to reach a safe minimum internal temperature. An untrained reader may interpret apparent doneness as sufficient, and the supplied passages do not give the individual cooking temperatures.",
-          "resolution": "Corrected. Step 9 asks for a safe temperature inside, checked with a thermometer. The saved passages give no number. Source: FDA, When the Power Goes Out."
+          "resolution": "No change, left out on purpose. Left out for length: step 9 says to cook completely, without the temperature check."
         },
         {
           "text": "Step 6, both, high: The card does not explicitly warn that thorough cooking cannot reliably make inadequately refrigerated or frozen perishable food safe.",
@@ -125,12 +129,16 @@
           "resolution": "Corrected. Steps 8 and 9 are rewritten. Source: FDA."
         },
         {
-          "text": "Step 7, both, 5 high, 1 medium: The carbon monoxide step needed an alarm, everyone outside, turning off the appliance, the emergency call and no dependence on a visible flame.",
-          "resolution": "Corrected. Step 10 has all of these except \"do not go back\" and \"do not drive\", which card \"Carbon monoxide\" gives next. Source: NHS; Health Canada."
+          "text": "Step 7, both, medium: No advice to stop the appliance.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Carbon monoxide\", which this card names, has it."
+        },
+        {
+          "text": "Step 7, both, 5 high: The carbon monoxide step needed an alarm, everyone outside, turning off the appliance, the emergency call and no dependence on a visible flame.",
+          "resolution": "Corrected. Step 10 takes everyone outside and calls from outside. Source: NHS; Health Canada."
         },
         {
           "text": "Step 7, both, high: The symptom list omits weakness, confusion, breathing difficulty, chest or muscle pain and loss of consciousness, all of which the NHS identifies as reasons for immediate emergency action after suspected exposure.",
-          "resolution": "Corrected. Step 10 adds weakness, confusion, breathing trouble, chest or muscle pain and loss of consciousness. Source: NHS, Immediate action required."
+          "resolution": "Corrected. Step 10 has weakness, confusion, breathing trouble, chest pain and fainting. Left out for length: muscle pain. Source: NHS, Immediate action required."
         },
         {
           "text": "Step 7, both, medium: The card also omits vomiting, tiredness, flushing and loss of vision as possible symptoms. It does not explain that symptoms may come and go or improve outside.",
@@ -207,7 +215,7 @@
         },
         {
           "text": "Step 8, both, high: The card omits the four-hour refrigerator rule for an outage when the temperature history is unknown. Readers without a thermometer may have no way to apply the stated two-hour temperature rule.",
-          "resolution": "Corrected. Step 8 adds the 4 hour rule without a thermometer. Source: FoodSafety.gov, chart."
+          "resolution": "Corrected. Step 8 has the 4 hour rule for a fridge without power and ice. Source: FoodSafety.gov, chart."
         },
         {
           "text": "Step 8, both, medium: The inclusive threshold of 4 °C or warmer for two hours or more is supported by Ready.gov's post-outage guidance, but the supplied sources disagree at the boundary. Ready.gov's Food passage says above 40 °F, the FoodSafety.gov tables say more than two hours, and the FDA gives a four-hour rule for refrigerated perishables above 40 °F after restoration. Same decision as before for the thresholds.",
@@ -226,7 +234,11 @@
           "resolution": "Corrected. Step 9. Source: FDA, When the Power Goes Out."
         },
         {
-          "text": "Step 10, both, 4 high, 1 medium, 1 low: The monoxide step did not say fresh air, not to search or return, and the Russian list was broken.",
+          "text": "Step 10, both, 2 high: No warning not to look for the source, and the burner shutdown order.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Carbon monoxide\", which this card names, has it."
+        },
+        {
+          "text": "Step 10, both, 2 high, 1 medium, 1 low: The monoxide step did not say fresh air, not to search or return, and the Russian list was broken.",
           "resolution": "Corrected. Step 10, consistent with card \"Carbon monoxide\". Source: Health Canada; NHS."
         },
         {

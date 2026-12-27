@@ -1,5 +1,5 @@
 {
-  "content": "6fc33cec8aa7608b",
+  "content": "9dd25e941cf5480d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -14,11 +14,11 @@
         },
         {
           "text": "Step 1, both, high: The unconditional instruction to put out flames comes before immediate evacuation. A reader facing a strong smell or an uncontrolled leak could delay leaving to extinguish a flame, whereas Queensland makes firefighting conditional on safety.",
-          "resolution": "Corrected. Step 1 says not to stay for the flames if the person must leave at once. Source: Connecticut PURA, leave immediately if the odor is strong."
+          "resolution": "Corrected. Step 2 says not to stay for the flames if the person must leave at once. Source: Connecticut PURA, leave immediately if the odor is strong."
         },
         {
           "text": "Step 1, 2, both, 2 high, 2 medium, 1 low: The electrical, phone and lift rules were incomplete, tied to one branch or unclear in Russian.",
-          "resolution": "Corrected. Step 2 applies to all cases: no switching on or off, no plugging, no thermostat, no phone near the smell or the hiss, no lift. Source: Connecticut PURA; Queensland."
+          "resolution": "Corrected. Step 3 applies to all cases: no switching on or off, no plugging, no phone near the smell or the hiss; step 1 has no lift. The thermostat is not named. Source: Connecticut PURA; Queensland."
         },
         {
           "text": "Step 2, both, medium: The card makes hissing alone an explicit trigger for immediate building evacuation. Connecticut instructs readers who hear escaping gas to call immediately from a neighbor's phone and stay out, but does not explicitly give this evacuation condition.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 5, both, high: The warning covers starting a car or machine but omits positioning or operating vehicles and powered equipment where gas may be present. A reader could continue using equipment that is already running or drive into the affected area.",
-          "resolution": "Corrected. Step 6 also forbids to drive or park a car and to use a machine. Source: Connecticut PURA."
+          "resolution": "Corrected. Step 6 also forbids to drive or to start a vehicle or a machine. Source: Connecticut PURA."
         },
         {
           "text": "Step 5, both, low: The prohibition on looking for a leak is extended to every situation. Connecticut explicitly gives this instruction for outdoor odors, while Queensland describes a separate leak-check procedure.",
@@ -62,11 +62,11 @@
         },
         {
           "text": "Step 6, both, 2 low: \"Feels sick\" was vague and the Russian grammar was wrong.",
-          "resolution": "Corrected. Step 7 says nausea, and the Russian sentence is corrected. Source: Queensland."
+          "resolution": "Corrected. The Russian sentence of step 7 is corrected. Source: Queensland."
         },
         {
-          "text": "Step 6, both, 2 high, 2 medium, 1 low: The CPR step lacked the call, unresponsiveness, the operator, the weak-response case and the explanation of CPR.",
-          "resolution": "Corrected. Step 8 is the same rule as in the card \"Carbon monoxide\". Source: Resuscitation Council UK, Cardiac arrest and Recovery position."
+          "text": "Step 6, both, 2 high, 1 medium: The CPR step lacked the call, unresponsiveness, the operator, the weak-response case and the explanation of CPR.",
+          "resolution": "Corrected. Step 8 has the call, both signs and the weak-response case; the operator and the full term are in the CPR cards. Source: Resuscitation Council UK, Cardiac arrest and Recovery position."
         },
         {
           "text": "Step 6, both, 2 medium: Recovery position exceptions and the end of CPR are not in this card.",
@@ -75,6 +75,10 @@
         {
           "text": "Step 8, both, 1 high, 2 medium, 1 low: Reuse did not require a fixed leak, a qualified person or leaving the appliance untouched, and the Russian specialist was narrow.",
           "resolution": "Corrected. Step 10: do not use or touch until a licensed or registered gas specialist checked it; no gas use until the leak is repaired. Source: HSE; Queensland."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: The operator and the full term for CPR are not in step 8.",
+          "resolution": "No change, left out on purpose. Left out for length: the operator gives instructions on the phone, and the CPR cards explain CPR."
         }
       ]
     },
@@ -87,7 +91,7 @@
       "findings": [
         {
           "text": "Step 3, 4, 5, both, 3 high: Fire and explosion did not lead to leaving, and the weak-smell steps could follow.",
-          "resolution": "Corrected. Step 3 lists fire and explosion as reasons to leave at once. Source: Queensland, If you have a fire."
+          "resolution": "Corrected. Step 1 lists fire and explosion as reasons to leave at once. Source: Queensland, If you have a fire."
         },
         {
           "text": "Step 4, both, high: The weak-smell procedure also appears to apply outdoors. Connecticut requires immediate reporting of outdoor odors and says not to locate the source, whereas the card could prompt readers to approach an appliance or meter or enter a building.",
@@ -106,10 +110,6 @@
           "resolution": "Corrected. Step 6 says vehicle. Source: Connecticut PURA."
         },
         {
-          "text": "Step 8, both, medium: The parenthetical definition of CPR as chest compressions can imply that compressions alone constitute the complete procedure for every age group. The supplied cardiac arrest guidance directs readers to follow the call handler's CPR instructions and does not establish this equivalence.",
-          "resolution": "Corrected. Step 8 explains CPR with the full term, as other cards do."
-        },
-        {
           "text": "Step 8, ru, medium: «Редкие судорожные вдохи» adds a frequency condition absent from the English «gasping». A reader might consider gasping normal if the breaths are not infrequent.",
           "resolution": "Corrected. The Russian step 8 uses the words of the card \"Unconscious but breathing\", without \"rare\"."
         },
@@ -123,7 +123,7 @@
         },
         {
           "text": "Step 1, 2, 5, 8, 10, both, 3 high, 4 medium, 2 low: Leaving first, gas controls, the phone rule, the calls and first aid details are on the card or in the linked cards.",
-          "resolution": "No change, the card already covers this. Steps 1, 2, 4, 5 and 10; cards \"Unconscious but breathing\" and the CPR cards."
+          "resolution": "No change, the card already covers this. Steps 1 to 5 and 10; cards \"Unconscious but breathing\" and the CPR cards."
         },
         {
           "text": "Step 2, 3, 4, 6, 7, 8, both, 9 medium, 6 low: Stricter rules kept in the first check, explanations and small wording differences.",
@@ -131,11 +131,15 @@
         },
         {
           "text": "Step 1, both, high: The card does not distinguish an open flame from a gas fire. Queensland puts the emergency call and evacuation first and limits firefighting to situations where it is safe, using a fire blanket or extinguisher.",
-          "resolution": "No change, left out on purpose. Step 1 is only about open flames before a leak burns. A fire or an explosion is in step 3 (leave) and step 5 (emergency number). The card does not ask an untrained person to fight a gas fire."
+          "resolution": "No change, left out on purpose. Step 2 is only about open flames before a leak burns. A fire or an explosion is in step 1 (leave) and step 5 (emergency number). The card does not ask an untrained person to fight a gas fire."
         },
         {
           "text": "Step 4, both, high: The card puts appliance shutoff, ventilation and meter shutoff before the call. HSE lists the emergency call first, and Connecticut calls for immediate reporting from a phone away from the odor.",
           "resolution": "No change, left out on purpose. For a weak smell the card has the order of Queensland (appliance, windows, supply, then the call). A strong smell, a hiss or doubt means leave first and call outside, and step 4 says not to stay if this cannot be done at once."
+        },
+        {
+          "text": "Step 8, both, medium: CPR is not spelled out.",
+          "resolution": "No change, left out on purpose. Left out for length: the CPR cards explain it."
         }
       ]
     }

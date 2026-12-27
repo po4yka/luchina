@@ -1,5 +1,5 @@
 {
-  "content": "9fc3de4a8503280e",
+  "content": "13fe8e90c0d79847",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -34,7 +34,7 @@
         },
         {
           "text": "Step 3, both, 1 medium, 1 low: Open containers and damaged containers other than cans were missing.",
-          "resolution": "Corrected. Step 3. Source: CDC, throw away these foods."
+          "resolution": "Corrected. Step 2. Source: CDC, throw away these foods."
         },
         {
           "text": "Step 3, both, low: The card uses the stricter rule for any rust or dent, which Ready.gov supports. FDA specifies extensive deep rust or damage severe enough to prevent normal stacking or opening, so the sources differ on this threshold. FDA: deep rust or a dent that stops stacking or opening. Ready.gov: do not eat from dented or corroded cans. The card keeps the stricter Ready.gov rule. The owner decides.",
@@ -42,11 +42,11 @@
         },
         {
           "text": "Step 4, both, 2 medium: Retort pouches and the commercial production condition were missing.",
-          "resolution": "Corrected. Steps 4 to 6. Source: FDA, How To Save Undamaged Food Packages."
+          "resolution": "Corrected. Steps 3, 4 and 5. Source: FDA, How To Save Undamaged Food Packages."
         },
         {
           "text": "Step 4, both, 1 medium, 2 low: Removable labels, washing with water and silt were not exact.",
-          "resolution": "Corrected. Step 4. Source: FDA and CDC, save commercial food."
+          "resolution": "Corrected. Step 3. Source: FDA and CDC, save commercial food."
         },
         {
           "text": "Step 4, ru, low: «Какой срок годности» can mean the length of the shelf life rather than the actual expiration date required by the English text and sources. The same ambiguity occurs in step 6.",
@@ -58,11 +58,11 @@
         },
         {
           "text": "Step 6, both, low: The card does not specify a permanent marker for relabelling. FDA requires a permanent marking pen when removable labels have been taken off.",
-          "resolution": "Corrected. Step 6 names a permanent marker. Source: FDA."
+          "resolution": "Corrected. Step 5 names a permanent marker. Source: FDA."
         },
         {
           "text": "Step 6, both, 2 high: No check when the can is opened.",
-          "resolution": "Corrected. New step 7: liquid or foam, discoloured, mouldy, smell, texture. Source: CDC; Ready.gov Food."
+          "resolution": "Corrected. New step 6: liquid or foam, discoloured, mouldy, smell, texture. Source: CDC; Ready.gov Food."
         },
         {
           "text": "Step 6, ru, low: «Убирать их» is less specific than the English «store them» and could refer to moving the cans aside. «Убирать их на хранение» would make the one-hour restriction clearer.",
@@ -70,15 +70,15 @@
         },
         {
           "text": "Step 7, both, low: The card omits the explanation that sanitizing cannot effectively remove floodwater contaminants from these items. This warning helps distinguish them from the items that can be cleaned in step 8.",
-          "resolution": "Corrected. Step 8 says that these items cannot be disinfected. Source: CDC."
+          "resolution": "No change, left out on purpose. Left out for length: the reason is not necessary, the card says to throw these items away."
         },
         {
           "text": "Step 8, both, medium: The card omits cleaning and sanitizing other flooded food-contact surfaces, including kitchen countertops and refrigerator drawers. It provides no procedure for surfaces that cannot be immersed.",
-          "resolution": "Corrected. Step 9 adds countertops and fridge drawers with a diluted bleach solution, without a concentration (no unit for gallon). The owner decides. Source: CDC; FDA."
+          "resolution": "Corrected. Step 8 adds countertops and fridge drawers with a diluted bleach solution, without a concentration (no unit for gallon). The owner decides. Source: CDC; FDA."
         },
         {
           "text": "Step 8, both, 3 medium, 1 low: Pans and utensils, soap and water, safe rinse water and drying were missing.",
-          "resolution": "Corrected. Step 9. Source: FDA, Keep Food Safe; CDC."
+          "resolution": "Corrected. Step 8. Source: FDA, Keep Food Safe; CDC."
         },
         {
           "text": "Step 8, both, low: The card gives no boiling duration for dishes, and readers may incorrectly transfer the two-minute can timer from step 5. FDA also gives no duration for boiling dishes, so the passages do not establish a specific time to add.",
@@ -89,20 +89,24 @@
           "resolution": "No change, left out on purpose. Boiling is enough; two different bleach procedures would add units that the app does not have."
         },
         {
-          "text": "Step 9, both, 3 medium: Washing food, bottled water, treatment and flooded wells were missing.",
-          "resolution": "Corrected. Step 10. Source: FDA, Keep Water Safe."
+          "text": "Step 9, both, medium: The flooded well was missing.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event, and the card \"Make water safer\" has it."
+        },
+        {
+          "text": "Step 9, both, 2 medium: Washing food, bottled water, treatment and flooded wells were missing.",
+          "resolution": "Corrected. Step 9. Source: FDA, Keep Water Safe."
         },
         {
           "text": "Step 9, both, medium: The infant-feeding cross-reference does not state the preference for ready-to-feed formula or the need for clean drinking water when diluting concentrated formula from salvaged cans. The referenced infant card is not supplied for verification.",
-          "resolution": "Corrected. Step 10 asks for ready formula that needs no water. Source: FDA, Baby Formula Tip."
+          "resolution": "Corrected. Step 9 asks for ready formula that needs no water. Source: FDA, Baby Formula Tip."
         },
         {
           "text": "Step 9, ru, 1 medium, 1 low: Two Russian sentences were hard to parse.",
-          "resolution": "Corrected. Step 10 is rewritten."
+          "resolution": "Corrected. Step 9 is rewritten."
         },
         {
           "text": "Card, both, medium: The card gives no action for a reader who suspects foodborne illness after eating contaminated food. FDA advises contacting a healthcare provider immediately.",
-          "resolution": "Corrected. New step 11: medical advice at once, and the cards for diarrhoea and botulism. Source: FDA, Take Action."
+          "resolution": "Corrected. New step 9: medical advice at once, and the cards for diarrhoea and botulism. Source: FDA, Take Action."
         }
       ]
     },
@@ -115,7 +119,7 @@
       "findings": [
         {
           "text": "Step card, 1, both, 1 high, 1 medium: Storm water was missing from the discard rule and the Russian word meant any rainwater.",
-          "resolution": "Corrected. Scope and steps 1, 9 and 4. Source: CDC, after a flood."
+          "resolution": "Corrected. Scope and steps 1, 3 and 8. Source: CDC, after a flood."
         },
         {
           "text": "Step 1, both, 3 medium, 1 low: The limits for food not kept cold were missing.",
@@ -139,7 +143,7 @@
         },
         {
           "text": "Step 4, 5, both, 2 high, 1 medium, 1 low: Pouches were not washed by name, retort pouch had no example, and immersion was not stated.",
-          "resolution": "Corrected. Steps 5 and 6. Source: FDA, How To Save Undamaged Food Packages; CDC."
+          "resolution": "Corrected. Steps 4 and 5. Source: FDA, How To Save Undamaged Food Packages; CDC."
         },
         {
           "text": "Step 5, 9, both, 2 low: The bleach soak for packages and dishes.",
@@ -147,11 +151,11 @@
         },
         {
           "text": "Step 6, 7, both, 1 medium, 3 low: Russian agreement and pronoun, and the smell and texture rule was narrow.",
-          "resolution": "Corrected. Steps 7 and 8. Source: CDC, after a flood."
+          "resolution": "Corrected. Steps 6 and 7. Source: CDC, after a flood."
         },
         {
           "text": "Step 9, both, 2 high, 3 medium: Food-contact surfaces had no rinse, no application and no drying, and only two were named.",
-          "resolution": "Corrected. New step 11. Source: CDC, four-step process; FDA, countertops."
+          "resolution": "Corrected. New step 9. Source: CDC, four-step process; FDA, countertops."
         },
         {
           "text": "Step 9, both, high: “Diluted solution of unscented bleach” gives no mixing ratio, water quantity, bleach type or concentration. CDC specifies 1 cup (240 mL) of unscented household chlorine bleach in 5 gallons of clean water, while FDA gives a different countertop recipe of 1 tablespoon of 5.25% unscented household bleach per gallon.",
@@ -163,27 +167,27 @@
         },
         {
           "text": "Step 10, both, 3 medium: Bottled water was not preferred, odour was missing and the Russian was ambiguous.",
-          "resolution": "Corrected. Step 4. Source: FDA, Keep Water Safe and Prepare."
+          "resolution": "Corrected. Step 3. Source: FDA, Keep Water Safe and Prepare."
         },
         {
           "text": "Step 10, both, 2 high, 1 medium, 1 low: Treatment of drinking water detail.",
-          "resolution": "No change, the card already covers this. Step 4 sends to card \"Make water safer\", which gives settling, filtering, boiling time, bleach limits and storage."
+          "resolution": "No change, the card already covers this. Step 3 sends to card \"Make water safer\", which gives settling, filtering, boiling time, bleach limits and storage."
         },
         {
           "text": "Step 10, both, 2 medium: The well step had no time and no advice for suspected pollution.",
-          "resolution": "Corrected. Step 12. Source: FDA, Keep Water Safe."
+          "resolution": "No change, left out on purpose. Left out for length: care after the event, and the card \"Make water safer\" has the flooded well."
         },
         {
           "text": "Step 10, both, high: The card gives no explicit fallback when ready-to-feed infant formula is unavailable. Ready.gov specifies bottled water or boiled water as a last resort for mixing formula, whereas the preceding general water instruction also allows disinfected water.",
-          "resolution": "No change, the card already covers this. Step 12 sends to the infant feeding card for the formula without ready formula."
+          "resolution": "No change, the card already covers this. Step 10 sends to the infant feeding card for the formula without ready formula."
         },
         {
           "text": "Step 10, both, low: The safe-water instruction appears after readers have already been told to wash and rinse packages and dishes. FDA presents water safety first, and readers following the card sequentially may not yet know what qualifies as safe water.",
-          "resolution": "Corrected. The safe water step is now step 4, before the first washing step. Source: FDA."
+          "resolution": "Corrected. The safe water step is now step 3, before the first washing step. Source: FDA."
         },
         {
           "text": "Step 11, both, medium: The card omits the possible delay between eating contaminated food and becoming ill. FDA says onset is usually within 1 to 3 days but can range from 20 minutes to 6 weeks, so readers may fail to associate delayed illness with the food.",
-          "resolution": "Corrected. Step 13 says that illness can start days or weeks later. Source: FDA, Know the Symptoms."
+          "resolution": "Corrected. Step 11 says that illness can start days or weeks later. Source: FDA, Know the Symptoms."
         },
         {
           "text": "Step 11, both, low: The specific association between illness after food from a damaged can and botulism is not established in the supplied passages. The passages warn against damaged cans but do not mention botulism or establish the criteria for using that separate card.",

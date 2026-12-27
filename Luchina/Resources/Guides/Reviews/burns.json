@@ -1,5 +1,5 @@
 {
-  "content": "b990e9f8c7f5df1e",
+  "content": "c6794c51860e2f1c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -336,7 +336,7 @@
         },
         {
           "text": "Card, both, medium: The scope requires an immediate emergency call for specified severe thermal burns, while step 3 permits going directly to an emergency department instead. The two instructions give readers different choices for the same injury.",
-          "resolution": "No change, the card already covers this. NHS permits both ways. The scope uses the faster one, and step 3 adds the hospital for a reader who can get there. Source: NHS, Immediate action required."
+          "resolution": "No change, the card already covers this. NHS permits both ways. The scope uses the faster one, and step 4 adds the hospital for a reader who can get there. Source: NHS, Immediate action required."
         },
         {
           "text": "Step card, 3, both, 1 high, 1 medium: The limit of the size and the smoke were only in step 3, after the long cooling.",
@@ -364,7 +364,7 @@
         },
         {
           "text": "Step 2, both, 2 medium: The step about a chemical did not warn about contact with your own skin and did not ask which chemical it was.",
-          "resolution": "Corrected. Step 2 now has both. Source: nidirect, Chemical burns."
+          "resolution": "Corrected. Step 3 now has both. Source: nidirect, Chemical burns."
         },
         {
           "text": "Step 2, both, low: The warning against neutralising chemicals omits the explanation that the reaction can generate additional heat and increase skin damage.",
@@ -372,11 +372,11 @@
         },
         {
           "text": "Step 2, both, low: The chemical rinse lasts about an hour, but only the thermal burn step has a timer. A reader could mistakenly reuse the 20-minute timer for the chemical rinse.",
-          "resolution": "No change, the card already covers this. Only step 1 shows the timer, and step 2 says about 1 hour. Source: NHS, First aid for an acid or chemical burn."
+          "resolution": "No change, the card already covers this. Only step 1 shows the timer, and step 3 says about 1 hour. Source: NHS, First aid for an acid or chemical burn."
         },
         {
           "text": "Step 3, both, 1 high, 2 medium: Step 3 permitted the way to hospital for an electrical burn, did not say that each chemical burn needs a hospital, and left the time of the rinse unclear.",
-          "resolution": "Corrected. Step 3 now says to call for each chemical or electrical burn and gives the reason. The time of the rinse is only in step 2. Sources: nidirect, Electrical burns; NHS, Treatment for acid and chemical burns."
+          "resolution": "Corrected. Step 5 now says to call for each chemical or electrical burn; the reason is left out for length. The time of the rinse is only in step 3. Sources: nidirect, Electrical burns; NHS, Treatment for acid and chemical burns."
         },
         {
           "text": "Step 3, both, medium: The card requires an emergency call or emergency department visit for any smoke or fume inhalation. The passage requires medical attention but does not specify that level of emergency response for every exposure.",
@@ -384,7 +384,7 @@
         },
         {
           "text": "Step 3, both, 1 high, 1 medium: The later signs after smoke were missing, and the Russian text could mean only a large quantity of smoke.",
-          "resolution": "Corrected. Step 3 now names the signs and says \"вдохнул\". Source: nidirect, When to get medical attention."
+          "resolution": "Corrected. Step 4 now names the signs and says \"вдохнул\". Source: nidirect, When to get medical attention."
         },
         {
           "text": "Step 3, ru, 1 medium, 2 low: Three Russian expressions in step 3 were less exact than English: the hands and feet, the upright position and the drive to hospital.",
@@ -404,7 +404,7 @@
         },
         {
           "text": "Step 5, both, 1 medium, 2 low: Wet dressings and other grease were missing, and the Russian text forbade only to pour ice water.",
-          "resolution": "Corrected. Step 5 now has these points. Source: nidirect, Treating burns and scalds."
+          "resolution": "Corrected. Step 7 now has these points. Source: nidirect, Treating burns and scalds."
         },
         {
           "text": "Step 5, both, low: The card omits the instruction to keep a minor burn clean.",
@@ -412,11 +412,11 @@
         },
         {
           "text": "Step 6, both, medium: The card omits the instruction to monitor the injured person. St John Ambulance also advises seeking medical advice generally, while the card limits that advice to specified circumstances and groups.",
-          "resolution": "Corrected. Step 6 now starts with it. General advice for each small burn is left out, because NHS says that a small burn can often be treated at home. Sources: St John Ambulance, What to do, step 4; NHS."
+          "resolution": "Corrected. Step 8 now starts with it. General advice for each small burn is left out, because NHS says that a small burn can often be treated at home. Sources: St John Ambulance, What to do, step 6; NHS."
         },
         {
           "text": "Step 6, both, 1 high, 2 medium, 2 low: The groups with a higher risk had no ages and used narrower words for an illness, and a second age for advice confused the rule.",
-          "resolution": "Corrected. Step 6 now uses the groups and ages of nidirect. The advice for a child under 5 is inside the wider rule for a child under 10. Source: nidirect, When to get medical attention."
+          "resolution": "Corrected. Step 8 now uses the groups and ages of nidirect. The advice for a child under 5 is inside the wider rule for a child under 10. Source: nidirect, When to get medical attention."
         },
         {
           "text": "Step 6, ru, low: «Если не знаете, что делать» suggests having no idea what to do. The English version and NHS also cover someone who has an idea but is uncertain.",
@@ -424,7 +424,7 @@
         },
         {
           "text": "Step 6, both, 3 medium: The later signs that need a doctor were missing.",
-          "resolution": "Corrected. New step 7 has them. It says \"does not heal\" without the two weeks, because the format has no unit for weeks. Source: nidirect, When to seek further medical advice."
+          "resolution": "Corrected. New step 9 has them. It says \"does not heal\" without the two weeks, because the format has no unit for weeks. Source: nidirect, When to seek further medical advice."
         },
         {
           "text": "Step 6, both, low: The card omits the option of using painkillers such as paracetamol or ibuprofen for pain relief.",
@@ -489,7 +489,7 @@
         },
         {
           "text": "Step 1, 3, 5, 6, ru, 5 low: Unclear or narrower Russian wording",
-          "resolution": "Corrected. Steps 1, 3, 5 and 6."
+          "resolution": "Corrected. Steps 1, 4, 7 and 8."
         },
         {
           "text": "Step 1, ru, low: The Russian instruction refers to any nearby nappy, whereas the English text and passage specifically refer to babies' nappies.",

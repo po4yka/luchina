@@ -1,5 +1,5 @@
 {
-  "content": "5b90c2e52ccdd5bb",
+  "content": "df8bd01f1069ecad",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,12 +17,16 @@
           "resolution": "No change, the card already covers this. The card \"Medical devices and medicines without power\", to which step 1 refers, has both."
         },
         {
-          "text": "Step 2, both, 1 medium, 1 low: \"Torch\" was ambiguous and the phone rule was absolute.",
-          "resolution": "Corrected. Step 5 now says battery or wind-up torch and try not to. Source: Be Ready, prepare section."
+          "text": "Step 2, en, medium: In an international card, “torch” can mean a burning torch. Specify a battery-powered or wind-up flashlight, especially because the FDA warns against flame-based lighting when oxygen is in use.",
+          "resolution": "No change, left out on purpose. Left out for length: wind-up torches are a matter of what a person has; the word torch has the context of light."
+        },
+        {
+          "text": "Step 2, both, low: The card turns advice to conserve the phone battery into an unconditional prohibition on using the phone light. The UK passage describes faster battery drain and expresses a preference.",
+          "resolution": "Corrected. Step 5 no longer has the absolute phone rule."
         },
         {
           "text": "Step 3, both, 1 high, 1 medium, 3 low: No warning about water, the list looked complete and the surge time was missing.",
-          "resolution": "Corrected. Step 6 now has these. Sources: CDC, Inside the home; Be Ready, during a power cut."
+          "resolution": "Corrected. Steps 6 and 7 have these. Sources: CDC, Inside the home; Be Ready, during a power cut."
         },
         {
           "text": "Step 4, both, 2 medium: Cold storage times and discard rules are not on this card.",
@@ -53,24 +57,40 @@
           "resolution": "No change, left out on purpose. Reporting does not remove a danger and comes after the steps that do."
         },
         {
-          "text": "Step 7, both, 3 low: The company, the telephone option and the wind-up radio were missing.",
-          "resolution": "Corrected. Step 8 now has them. Source: Be Ready, during a power cut."
+          "text": "Step 7, en, low: “Electricity company” is less specific than the UK source's local network operator and the Russian «электросетевую компанию». A reader may contact the supplier instead of the network operator.",
+          "resolution": "Corrected. Step 9 names the electricity network company. Source: Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 7, both, 2 low: The company, the telephone option and the wind-up radio were missing.",
+          "resolution": "No change, left out on purpose. Left out for length: the telephone option and radio modes change no action."
         },
         {
           "text": "Step 7, both, high: The card omits the advice to try calling the emergency number from a mobile in a life-threatening emergency when the landline lacks backup power. The UK passage explains that an emergency call may reach another available network.",
-          "resolution": "Corrected. New step 9. Source: Be Ready, during a power cut."
+          "resolution": "No change, left out on purpose. Left out for length: a person tries a mobile phone without this advice."
         },
         {
-          "text": "Step 8, both, 1 medium, 3 low: Closing doors and curtains, asking officials and a cold condition were missing and the Russian was awkward.",
-          "resolution": "Corrected. Step 11 is rewritten. Sources: Be Ready; Ready.gov, Power Outage Tips."
+          "text": "Step 8, both, 2 low: Closing doors and curtains, asking officials and a cold condition were missing and the Russian was awkward.",
+          "resolution": "Corrected. Step 11. Source: Be Ready; Ready.gov, Power Outage Tips."
         },
         {
-          "text": "Step 9, both, 1 medium, 2 low: The groups at risk from cold and sharing were not exact.",
-          "resolution": "Corrected. Step 12 now names them and keeps them first. Source: Be Ready, during a power cut."
+          "text": "Step 8, both, 1 medium, 1 low: Closing doors and curtains, asking officials and a cold condition were missing and the Russian was awkward.",
+          "resolution": "No change, left out on purpose. Left out for length: closing doors and asking officials are comfort; step 11 says to go to an open place."
         },
         {
-          "text": "Card, both, 2 medium: Water supply and infant formula were missing.",
-          "resolution": "Corrected. New step 10 refers to the water and infant cards. Sources: Be Ready, Power cuts; Ready.gov, Power Outages."
+          "text": "Step 9, both, 1 medium, 1 low: The groups at risk from cold and sharing were not exact.",
+          "resolution": "Corrected. Step 12 names the groups. Source: Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the suggestion to share blankets, clothing, food or other supplies if able and pass on important outage updates to neighbours.",
+          "resolution": "No change, left out on purpose. Left out for length: sharing supplies is not urgent."
+        },
+        {
+          "text": "Card, both, medium: The card gives no warning that the mains water supply may be disrupted or that an outage can cause water contamination. This matters during the first hours for drinking, food preparation and medical equipment that requires safe water.",
+          "resolution": "Corrected. Step 10 refers to the water cards. Sources: Be Ready, Power cuts; Ready.gov, Power Outages."
+        },
+        {
+          "text": "Card, both, medium: The card omits the immediate infant-feeding precaution that powdered formula is not sterile and requires freshly boiled water. The UK passage identifies ready-to-feed formula as the safest option when tap water is unavailable.",
+          "resolution": "No change, the card already covers this. The water cards, to which step 10 refers, send the reader to the infant feeding card."
         }
       ]
     },
@@ -147,11 +167,11 @@
         },
         {
           "text": "Step 10, both, 1 high, 2 medium: Safe water and formula.",
-          "resolution": "No change, the card already covers this. Step 11 refers to the water cards and the infant feeding card."
+          "resolution": "No change, the card already covers this. Step 10 refers to the water cards, which refer to the infant feeding card."
         },
         {
           "text": "Step 11, both, 1 medium, 1 low: The card sent people out before the check of open places, and the Russian said empty rooms.",
-          "resolution": "Corrected. Step 12 now checks first and says rooms that you do not use."
+          "resolution": "No change, left out on purpose. Left out for length: the check with local officials and the unused rooms are no longer in the card; step 11 says to go to an open public place."
         },
         {
           "text": "Step 12, both, 2 low: Clothes to share and the kind of news.",

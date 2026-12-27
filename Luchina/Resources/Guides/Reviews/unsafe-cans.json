@@ -1,5 +1,5 @@
 {
-  "content": "c8960613f1323c5c",
+  "content": "84fdc327749e967c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -26,15 +26,15 @@
         },
         {
           "text": "Step 2, both, 3 medium, 1 low: Infant and child signs were incomplete or changed.",
-          "resolution": "Corrected. Step 2: floppy parts, quieter, always sleepy, less facial expression, constipation; any child. Source: NHS; CDC. Slow pupils are left out because a parent cannot judge them reliably."
+          "resolution": "Corrected. Step 2 has floppy, unusually quiet or sleepy and less facial expression, for a baby or a child. Left out for length: constipation alone and the list of floppy body parts. Slow pupils are left out because a parent cannot judge them. Source: NHS; CDC."
         },
         {
           "text": "Step 3, both, low: The instruction prohibits tasting food that the reader already distrusts. The CDC gives the broader warning never to taste food to determine whether it is safe.",
-          "resolution": "Corrected. Step 4: never taste food to check it. Source: CDC, after a power outage."
+          "resolution": "Corrected. Step 5: never taste food to check it. Source: CDC, after a power outage."
         },
         {
           "text": "Step 4, both, 2 medium, 5 low: The discard step had unclear open containers and lacked use-by date, bottles, texture, damage examples and the container.",
-          "resolution": "Corrected. Step 5 is rewritten. Source: NHS, lower your risk; CDC; FDA."
+          "resolution": "Corrected. Step 6 is rewritten. Source: NHS, lower your risk; CDC; FDA."
         },
         {
           "text": "Step 4, both, low: The detailed list of open containers, spurting liquid or foam and mould comes from a passage about flooding. The card presents the entire list as general guidance without preserving that context, although other passages support rejecting contaminated food generally.",
@@ -42,7 +42,7 @@
         },
         {
           "text": "Step 4, both, medium: The card gives an unconditional disposal instruction even though its scope includes suspected illness. WHO says food samples associated with suspected cases must be obtained immediately, sealed and sent for testing, so immediate disposal could prevent investigation.",
-          "resolution": "Corrected. New step 6: keep the rest of the food sealed and marked when someone is ill. Source: WHO, foodborne botulism."
+          "resolution": "Corrected. New step 4: keep the rest of the food sealed and marked when someone is ill. Source: WHO, foodborne botulism."
         },
         {
           "text": "Step 5, both, 1 high, 2 medium, 2 low: The home-preserve step made an unsupported risk claim and lacked pressure canning, shop food and discard.",
@@ -50,7 +50,7 @@
         },
         {
           "text": "Step 6, both, 1 high, 1 medium: The boiling list was not the CDC list.",
-          "resolution": "Corrected. Step 8 names home-canned tomatoes, low-acid home-canned food and fermented Alaska Native food. Source: CDC."
+          "resolution": "Corrected. Step 8 names home-canned tomatoes and low-acid home-canned food. Left out for length: fermented Alaska Native food, a rare case. Source: CDC."
         },
         {
           "text": "Step 6, both, 1 high, 3 medium, 1 low: Boiling could seem to rescue suspect food, and the timer and altitude were unclear.",

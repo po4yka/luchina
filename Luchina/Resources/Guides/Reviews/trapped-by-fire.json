@@ -1,5 +1,5 @@
 {
-  "content": "2b1cb1264e9872dd",
+  "content": "933a6c5df3295fe3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,8 +21,8 @@
           "resolution": "Corrected. Step 5 now says to report where a missing person is. Source: Ready.gov, During a Fire."
         },
         {
-          "text": "Step 2, both, 3 low: Towels, the purpose of sealing and the Russian word for air vents were missing or vague.",
-          "resolution": "Corrected. Step 4 now has all three. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
+          "text": "Step 2, both, 2 low: Towels and the Russian word for air vents were missing or vague.",
+          "resolution": "Corrected. Step 4 has both. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
         },
         {
           "text": "Step 3, both, low: Explicitly telling the operator that you cannot get out is a reasonable addition, but the trapped-person passage explicitly instructs callers only to say where they are.",
@@ -41,20 +41,20 @@
           "resolution": "Corrected. Step 6 now says at the window and a battery torch. Source: Ready.gov, During a Fire."
         },
         {
-          "text": "Step 5, both, 1 high, 3 medium: The smoke advice came late, did not say to crawl, had no cover for nose and mouth and was limited to the room in Russian.",
+          "text": "Step 5, both, 1 high, 2 medium: The smoke advice came late, did not say to crawl, was limited to the room in Russian.",
           "resolution": "Corrected. It is now step 1 with these points. Sources: Fire Kills, If you are escaping through smoke; Ready.gov, During a Fire."
         },
         {
           "text": "Step 5, both, low: The passages describe teaching children beforehand never to hide. The card changes this into an immediate instruction for adults during a fire and places it late in the sequence, after everyone should already have gathered.",
-          "resolution": "Corrected. The advice about children is now in step 3 with the instruction to keep them with you. Source: Fire Kills, If you have young children."
+          "resolution": "Corrected. The advice about children is now in step 3: do not let children hide. Source: Fire Kills, If you have young children."
         },
         {
-          "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 to 9).",
+          "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 and 8).",
           "resolution": null
         },
         {
           "text": "Step 6, 7, ru, 2 high: The Russian floor numbers could be read one floor too high.",
-          "resolution": "Corrected. Steps 7 to 9 now count from the floor at ground level and add the Russian floor numbers. Source: Home Office, What to do if your escape is blocked (British ground or first floor)."
+          "resolution": "Corrected. Steps 7 and 8 count from the floor at ground level and give the Russian floor numbers. Source: Home Office, What to do if your escape is blocked (British ground or first floor)."
         },
         {
           "text": "Step 7, both, 2 medium, 1 low: The bedding at the door could be removed, \"постель\" was ambiguous and the lowering was vague.",
@@ -62,11 +62,23 @@
         },
         {
           "text": "Step 8, both, medium: The glass-breaking instruction relies on «this window» or «это окно» to carry forward the height restriction from step 7. A reader scanning directly to step 8 could miss that restriction and apply the instruction on a higher floor.",
-          "resolution": "Corrected. Step 9 now starts with the height limit."
+          "resolution": "Corrected. Step 8 starts with the height limit, and the broken window is part of that step."
         },
         {
-          "text": "Step 8, both, 2 medium, 1 low: The card ended without what to do after getting out.",
-          "resolution": "Corrected. New step 10 has stay out, keep away, meeting place, report the missing and medical help. Source: Fire Kills, Never go back inside and After you have escaped."
+          "text": "Step 8, both, 2 medium: The card ended without what to do after getting out.",
+          "resolution": "Corrected. Step 9 has do not go back, keep away from the building and medical help; step 5 has the report of a missing person. Source: Fire Kills, Never go back inside and After you have escaped."
+        },
+        {
+          "text": "Step 2, both, low: The card does not say why to seal the gaps.",
+          "resolution": "No change, left out on purpose. Left out for length: the reason does not change the action."
+        },
+        {
+          "text": "Step 8, both, low: The meeting point is not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation; the card says to keep back and to report a missing person."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not say to cover the nose and mouth.",
+          "resolution": "No change, left out on purpose. Left out for length: it is not needed to start crawling, and the card \"Fire at home\" has it."
         }
       ]
     }

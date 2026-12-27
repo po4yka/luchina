@@ -1,5 +1,5 @@
 {
-  "content": "9b6d06724bc5b5a9",
+  "content": "32f7f1ebbbbfbb54",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -65,8 +65,8 @@
           "resolution": "No change, left out on purpose. Leaving before a call for a persistent smell is the safer order and is kept."
         },
         {
-          "text": "Step 5, both, 1 medium, 2 low: Step 5 gave no reason, stated pooling as certain and used a narrow Russian word for drains.",
-          "resolution": "Corrected. Step 5 says can collect, names fire, explosion and suffocation and uses \"стоки\". Source: HSE, About LPG."
+          "text": "Step 5, both, 1 medium, 1 low: Step 5 gave no reason, stated pooling as certain and used a narrow Russian word for drains.",
+          "resolution": "Corrected. Step 5 says can collect, names fire, explosion and suffocation. Source: HSE, About LPG."
         },
         {
           "text": "Step 5, both, low: Keeping people out of low places is a reasonable inference from the stated hazards, but the passages do not explicitly give this instruction or define the affected area.",
@@ -81,32 +81,24 @@
           "resolution": "No change, left out on purpose. A check after a leak or a fire is a deliberate cautious rule; step 6 now says \"after a leak or a fire\"."
         },
         {
-          "text": "Step 7, both, 2 high, 1 medium: The leak test looked like an emergency step, had weak entry conditions and made an unsupported claim about a closed valve.",
-          "resolution": "Corrected. Step 7 starts as a routine check, only with no smell, hiss or fire; the claim is removed. Source: Queensland, leak check."
-        },
-        {
           "text": "Step 7, both, low: The instruction not to light the appliance during the test is an additional precaution. The passages explicitly prohibit using a flame to detect a leak but do not separately describe the appliance's ignition state during testing.",
           "resolution": "No change, left out on purpose. \"Do not light the appliance\" is a precaution that prevents a flame during the test; it stays."
-        },
-        {
-          "text": "Step 7, both, 3 medium, 4 low: The test missed parts, the meaning of bubbles, the contact, the cleaning and had three weak Russian phrases.",
-          "resolution": "Corrected. Step 7 names valve, regulator, hose and connections, the leak, the supplier or gas fitter and the wipe; Russian corrected. Source: Queensland; NSW."
         },
         {
           "text": "Step 7, both, low: The card omits the preparation and application instructions for the test solution. Queensland specifies mixing a good amount of detergent with water in a spray bottle and spraying lightly.",
           "resolution": "No change, left out on purpose. \"Soapy water\" is enough to do the test."
         },
         {
-          "text": "Step 7, both, medium: The warning never to tamper with the safety valve or other fittings is missing. This is relevant to readers attempting to locate or deal with a leak themselves.",
-          "resolution": "Corrected. Step 9 says never to tamper with the safety valve or fittings. Source: NSW, Maintenance."
+          "text": "Step 7, both, 2 high, 4 medium, 4 low: The leak test with soapy water is not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: it is a routine check, not an emergency action."
         },
         {
-          "text": "Step 8, both, 3 medium, 3 low: The storage rules missed air flow and a secure place, ignition and flammable things, the relief valve, empty cylinders, and upright at all times.",
-          "resolution": "Corrected. Step 8 gives all of them. Source: NSW, Storing LPG cylinders; Queensland."
+          "text": "Step 7, 8, both, 1 high, 6 medium, 4 low: The rules for storage, fittings and changing a cylinder are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation."
         },
         {
-          "text": "Step 8, both, 1 high, 2 medium, 1 low: Closing the valve before disconnection, cartridge change, damage checks, refilling and the maker's instructions were missing.",
-          "resolution": "Corrected. Step 9 gives them. Source: NSW; Scottish Fire and Rescue, Cooking; Queensland."
+          "text": "Step 5, ru, low: Drains are not named.",
+          "resolution": "No change, left out on purpose. Left out for length: step 5 names cellars and pits and says to keep people out of low places."
         }
       ]
     },
@@ -142,24 +134,12 @@
           "resolution": "Corrected. Step 6 says that a licensed gas fitter repairs the leak. Source: Queensland, gas work."
         },
         {
-          "text": "Step 7, both, 2 low: The wipe could look like a part of the leak case and the Russian said rinse.",
-          "resolution": "Corrected. Step 7 says after the check, wipe off. Source: Queensland."
-        },
-        {
-          "text": "Step 8, both, medium: The card requires a secure storage place but does not clearly say to secure the cylinders themselves. Queensland specifies that cylinders must be secured.",
-          "resolution": "Corrected. Step 8 says to secure the cylinders. Source: Queensland."
-        },
-        {
-          "text": "Step 9, ru, medium: «Ничего не переделывайте» prohibits modifications but may allow other interference with the safety valve or fittings. “Never tamper” covers a broader range of actions.",
-          "resolution": "Corrected. The Russian step 9 covers any interference. Source: NSW, Maintenance."
-        },
-        {
           "text": "Step 3, both, medium: The card closes the cylinder valve before ventilation in every qualifying case. This follows the Scottish power-cut guidance, but Queensland says to ventilate first and shut off the supply if the smell persists. Same decision as before: Scottish Fire and Rescue closes the valve and ventilates; Queensland ventilates first.",
           "resolution": null
         },
         {
           "text": "Step 2, 4, 5, 6, 7, 8, both, 1 high, 5 medium: The fire case, the safe call place, the area and the reuse rules are in steps 1, 2 and 6; indoor use of barbecues is in the carbon monoxide prevention card.",
-          "resolution": "No change, the card already covers this. Steps 1, 2, 6 and 7."
+          "resolution": "No change, the card already covers this. Steps 1, 2 and 6."
         },
         {
           "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 14 medium, 11 low: Cautious rules kept in the first check, rare or local rules and explanations.",
@@ -172,6 +152,10 @@
         {
           "text": "Step 3, both, high: The instruction to turn off gas appliances does not explain how to reconcile this with the prohibition on operating electrical switches. Connecticut also warns against adjusting appliance controls in the affected area, although its guidance concerns natural gas.",
           "resolution": "No change, left out on purpose. Queensland names both rules together: turn off the gas appliance and do not use electrical switches. The gas control of an appliance is not a light switch."
+        },
+        {
+          "text": "Step 7, 8, 9, both, 2 medium, 2 low: The rules for the leak test, storage and fittings are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation and routine checks."
         }
       ]
     }

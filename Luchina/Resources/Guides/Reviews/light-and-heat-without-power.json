@@ -1,5 +1,5 @@
 {
-  "content": "3d4efbdc61d5d4f1",
+  "content": "170644a020afa187",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -42,7 +42,7 @@
         },
         {
           "text": "Step 3, both, 2 low: The supervision rule did not say lit candle, adult, leaving home or sleeping.",
-          "resolution": "Corrected. Step 3 says all of them. Source: Scottish FRS; US Fire Administration."
+          "resolution": "Corrected. Step 3 has the adult, leaving and sleeping. Source: Scottish FRS; US Fire Administration."
         },
         {
           "text": "Step 3, both, 1 medium, 1 low: Children near operating heaters and matches were not covered.",
@@ -82,7 +82,7 @@
         },
         {
           "text": "Step 6, both, 2 low: The switch-off rule did not say when.",
-          "resolution": "Corrected. Step 6: leave the room, go out or go to bed. Source: Scottish FRS."
+          "resolution": "Corrected. Step 6: leave or sleep. Source: Scottish FRS."
         },
         {
           "text": "Step 6, both, medium: The card omits the power-cut instruction to switch off electrical heating and cooking equipment, including electric fires and ovens. The instruction to turn off a heater on leaving the room does not cover equipment left switched on when power fails.",
@@ -101,8 +101,12 @@
           "resolution": "No change, left out on purpose. The camping-stove cartridge rule is in card \"Cook without power\"; this card does not use a stove."
         },
         {
-          "text": "Step 8, both, 3 high, 4 medium: The alarm came late and lacked battery, placement, testing, the gas properties and a sound.",
-          "resolution": "Corrected. New step 5 comes before the heater steps. Placement follows NHS (each room with a fuel appliance); Ready.gov and Health Canada name other places. Source: NHS; Health Canada; Ready.gov."
+          "text": "Step 8, both, 3 high: The alarm came late and lacked battery, placement, testing, the gas properties and a sound.",
+          "resolution": "Corrected. Step 5 comes before the heater steps and has the battery and the places. Source: NHS; Health Canada; Ready.gov."
+        },
+        {
+          "text": "Step 8, both, 4 medium: The alarm came late and lacked battery, placement, testing, the gas properties and a sound.",
+          "resolution": "No change, left out on purpose. Left out for length: the properties of the gas, smoke alarms, testing and sound are in the card on carbon monoxide prevention; step 5 asks for working alarms."
         },
         {
           "text": "Step 8, both, 4 high: Danger signs, leaving at once, not looking for the source, the emergency call and not going back were missing.",
@@ -126,7 +130,7 @@
         },
         {
           "text": "Step 9, both, medium: The card changes the trigger for going to a community location from extreme cold to being unable to keep warm. It also omits checking with local officials which heating locations are open and have power.",
-          "resolution": "Corrected. Step 10 adds extreme cold and local officials. Source: Ready.gov Power Outages."
+          "resolution": "Corrected. Step 10 has extreme cold and open heated places. Source: Ready.gov Power Outages."
         },
         {
           "text": "Step 9, both, medium: The unconditional instruction to go to a heated public place omits the UK passage's caution that staying inside may be safer in severe weather.",
@@ -134,7 +138,7 @@
         },
         {
           "text": "Step 9, both, 1 medium, 1 low: The risk groups and the statement about cold were inexact.",
-          "resolution": "Corrected. Step 10 names long-term health problems and \"most likely to become ill\". Source: Be Ready, during a power cut."
+          "resolution": "Corrected. Step 10 names long-term illness and \"most likely to become ill\". Source: Be Ready, during a power cut."
         },
         {
           "text": "Step 9, both, low: The card omits the advice to check on neighbours and, if possible, share blankets and clothing during a power cut.",
@@ -167,7 +171,7 @@
         },
         {
           "text": "Step 5, both, 3 medium, 1 low: Scope of the alarm condition, loudness, regular tests, smoke alarms.",
-          "resolution": "No change, left out on purpose. The card for carbon monoxide prevention has these; step 5 asks for a working tested alarm."
+          "resolution": "No change, left out on purpose. The card for carbon monoxide prevention has these; step 5 asks for a working alarm."
         },
         {
           "text": "Step 5, 9, ru, 1 medium, 2 low: Russian grammar, and vomiting was not named.",
@@ -207,7 +211,7 @@
         },
         {
           "text": "Step 10, both, 1 medium, 1 low: The card sent people out before the check of open places, and the Russian said severe frost.",
-          "resolution": "Corrected. Step 10 now checks first and says very cold."
+          "resolution": "Corrected. Step 10 now says open heated places and very cold."
         },
         {
           "text": "Card, both, high: Despite discussing gas heaters, cylinders and lamps, the card gives no instructions for a suspected gas leak. The Scottish passage says to turn off appliances and the main cylinder valve, open doors and windows, avoid smoking and report the leak.",
