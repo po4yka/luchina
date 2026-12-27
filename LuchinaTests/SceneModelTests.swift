@@ -89,7 +89,7 @@ import Testing
         for frame in 0 ... 32 {
             let t = Float(frame) / 32
             let unknown = VisualScene.awaitReply.drawing(at: t).parts
-            let example = VisualScene.awaitReply.drawing(at: t, withReply: true).parts
+            let example = VisualScene.awaitReply.drawing(at: t, alternate: true).parts
             let outgoing = try #require(unknown.first { $0.tint == .blue && $0.size.x == 0.724 })
             #expect(outgoing.center.x <= 0)
             #expect(unknown.map(\.shape) == example.map(\.shape))
@@ -124,6 +124,7 @@ import Testing
                 let t = Float(i) / 32
                 var parts = scene.drawing(at: t).parts
                 if scene.hasJointView { parts += scene.drawing(at: t, showsJoints: true).parts }
+                if scene.comparison != nil { parts += scene.drawing(at: t, alternate: true).parts }
                 let fits = parts.filter(\.visible).allSatisfy { part in
                     func reach(_ axis: V3) -> Float {
                         let projected = abs(simd_dot(part.center - frame.center, axis))

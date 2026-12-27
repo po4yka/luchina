@@ -5,7 +5,7 @@ import simd
 private let upAxis = V3(0, 1, 0)
 
 /// Each foot has its own landing positions. The first and last steps bring the feet together.
-private struct FootTravel {
+struct FootTravel {
     let left, right: SIMD2<Float>
     let advance: Float
 
@@ -35,8 +35,8 @@ private struct FootTravel {
     }
 }
 
-private enum Carry {
-    case free, blanket, pets, offer(Float)
+enum Carry {
+    case free, blanket, pets, leash, cane, offer(Float)
 }
 
 extension SceneDrawing {
@@ -132,8 +132,8 @@ extension SceneDrawing {
     }
 }
 
-private extension SceneDrawing {
-    func facingRotation(_ sign: Float) -> simd_quatf {
+extension SceneDrawing {
+    private func facingRotation(_ sign: Float) -> simd_quatf {
         simd_quatf(angle: sign * .pi / 2, axis: upAxis)
     }
 
@@ -169,7 +169,7 @@ private extension SceneDrawing {
     /// from the two segment lengths. The swing of an arm opposes its leg.
     @discardableResult
     mutating func walker(at origin: V3, gait: FootTravel, shirt: SceneTint, facing: Float = 1,
-                         glance: Float = 0, pitch: Float = 0.085, carry: Carry = .free) -> V3 {
+                         glance: Float = 0, pitch: Float = 0.085, carry: Carry = .free, older: Bool = false) -> V3 {
         let forward = V3(facing, 0, 0)
         let right = V3(0, 0, -facing)
         let orientation = facingRotation(facing)
@@ -179,7 +179,7 @@ private extension SceneDrawing {
         let chest = pelvis + upAxis * 0.64 + forward * 0.032
         let head = chest + upAxis * 0.298 + forward * 0.026
         let gaze = simd_quatf(angle: glance, axis: upAxis) * orientation
-        face(at: head, look: gaze * simd_quatf(angle: pitch, axis: [1, 0, 0]), tiedHair: shirt == .teal)
+        face(at: head, look: gaze * simd_quatf(angle: pitch, axis: [1, 0, 0]), tiedHair: shirt == .teal, grayHair: older)
         rod(chest, head, radius: 0.09, .skin)
         ball(pelvis - upAxis * 0.025, [0.52, 0.265, 0.356], .graphite, rotation: orientation)
         let tilt = orientation * simd_quatf(angle: 0.05, axis: [1, 0, 0])
@@ -213,6 +213,13 @@ private extension SceneDrawing {
                 lower = side < 0 ? 0.122 : 0.866
                 // Move the carrying arm out until the inner wall clears the moving knee.
                 spread = side < 0 ? 0.902 : 0.242
+            case .leash, .cane:
+                if side > 0 {
+                    grip = true
+                    upper = 0.18
+                    lower = 0.92
+                    spread = 0.21
+                }
             case .offer(let fraction):
                 if side < 0 {
                     upper += 0.684 * fraction
@@ -239,7 +246,15 @@ private extension SceneDrawing {
             if grip {
                 let handle = wrist + hand * 0.119 + palm * 0.038
                 rod(handle - forward * 0.118, handle + forward * 0.118, radius: 0.023, .ink)
-                if side < 0 { carrier(handle) } else { lead = handle + forward * 0.118 }
+                if side < 0 {
+                    carrier(handle)
+                } else if case .cane = carry {
+                    let foot = V3(handle.x, 0.029, handle.z)
+                    rod(handle, foot, radius: 0.027, .brass)
+                    cylinder(foot, radius: 0.046, height: 0.058, .rubber)
+                } else {
+                    lead = handle + forward * 0.118
+                }
             }
         }
         if case .blanket = carry {
@@ -253,7 +268,7 @@ private extension SceneDrawing {
         return lead
     }
 
-    mutating func walkingLeg(hip: V3, ankle: V3, forward: V3, facing: simd_quatf) {
+    private mutating func walkingLeg(hip: V3, ankle: V3, forward: V3, facing: simd_quatf) {
         let length = simd_distance(hip, ankle)
         let axis = (ankle - hip) / length
         let distance = (0.57 * 0.57 - 0.553 * 0.553 + length * length) / (2 * length)
@@ -270,7 +285,7 @@ private extension SceneDrawing {
         ball(ankle + forward * 0.022, [0.218, 0.157, 0.165], .fabric)
     }
 
-    mutating func carrier(_ handle: V3) {
+    private mutating func carrier(_ handle: V3) {
         let center = handle - upAxis * 0.427
         for sign: Float in [-1, 1] {
             let post = handle + [sign * 0.105, 0, 0]
@@ -339,16 +354,16 @@ private extension SceneDrawing {
         return collar + [-0.121, 0.073, 0.089]
     }
 
-    mutating func droplet(at p: V3, tint: SceneTint) {
+    private mutating func droplet(at p: V3, tint: SceneTint) {
         turned(p, [0.166, 0.237, 0.044], .dropMark, tint)
     }
 
-    mutating func question(at p: V3) {
+    mutating func question(at p: V3, water: Bool = true) {
         box(p, [0.708, 0.42, 0.097], .porcelain, radius: 0.048)
         let angle = simd_quatf(angle: 0.73, axis: [0, 0, 1])
         box(p + [-0.238, -0.192, 0], [0.148, 0.152, 0.076], .porcelain, radius: 0.027, rotation: angle)
-        droplet(at: p + [-0.133, 0, 0.054], tint: .blue)
-        let arc = p + [0.112, 0.06, 0.064]
+        if water { droplet(at: p + [-0.133, 0, 0.054], tint: .blue) }
+        let arc = p + [water ? 0.112 : 0, 0.06, 0.064]
         var last = arc - [0.073, 0, 0]
         for i in 1 ... 12 {
             let a = Float(i) * .pi / 8

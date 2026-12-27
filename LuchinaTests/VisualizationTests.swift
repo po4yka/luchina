@@ -32,6 +32,12 @@ import Testing
             let parts = scene.drawing(at: t).parts
             #expect(parts.map(\.shape) == start.map(\.shape), "Frame \(i)")
             #expect(parts.allSatisfy(valid), "Frame \(i)")
+            if scene.comparison != nil {
+                let other = scene.drawing(at: t, alternate: true).parts
+                #expect(other.map(\.shape) == start.map(\.shape))
+                #expect(other.map(\.tint) == start.map(\.tint))
+                #expect(other.allSatisfy(valid))
+            }
         }
         #expect(samePose(start, scene.drawing(at: 0).parts))
         #expect(samePose(start, scene.drawing(at: -1).parts))

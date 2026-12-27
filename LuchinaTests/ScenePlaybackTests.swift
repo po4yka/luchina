@@ -100,8 +100,18 @@ import Testing
                             .recoveryArm, .recoveryCheek, .recoveryRoll,
                             .childResponse, .childAirway, .childPalm, .childPads,
                             .infantSupport, .infantBack, .infantTurn, .infantHold,
-                            .bleedContact, .clothContact, .clearWrist, .legSupport])
-        #expect(studies.filter(\.firstAidStudy).count == 18)
+                            .bleedContact, .clothContact, .clearWrist, .legSupport,
+                            .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+                            .breathingSeal, .alignedRoll, .clearHazards,
+                            .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
+                            .uprightSeat, .responseWatch, .conversationCheck, .introduction,
+                            .coolingWatch, .rinseAndCall, .handSupervision,
+                            .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation,
+                            .sharedSeat, .freshAir, .shelteredRoute,
+                            .selfCheck, .neighbourOffer, .contactMatch,
+                            .routePartner, .watchPan, .petCarer])
+        #expect(studies.filter(\.firstAidStudy).count == 40)
+        #expect(studies.filter(\.interactionStudy).count == 31)
         #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
         let id = "stuck-in-lift"
         let original = try #require(files[id])

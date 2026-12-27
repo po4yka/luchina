@@ -4,7 +4,7 @@ import simd
 
 // The infant has a short neck, a rounded skull, a long trunk and short flexed limbs.
 // Local X runs from the head to the feet. The face points along local -Y.
-private struct InfantPose {
+struct InfantPose {
     let origin: V3
     let frame: simd_quatf
 
@@ -84,7 +84,7 @@ extension SceneDrawing {
     }
 }
 
-private extension SceneDrawing {
+extension SceneDrawing {
     mutating func clothedInfant(_ baby: InfantPose, resting: Bool = false, breath: Float = 0) {
         let p = baby.point
         let look = baby.upright
@@ -141,7 +141,9 @@ private extension SceneDrawing {
             ball(p(0.586, -0.005, side * 0.16), [0.103, 0.079, 0.152], .porcelain, rotation: look)
         }
     }
+}
 
+private extension SceneDrawing {
     /// The lap has its own fixed frame. Both adult arms turn with the infant until the transfer.
     mutating func lapStudy(raised: Float, clearance: Float, cradle: Float = 0,
                            roll: Float = 0, transfer: Float = 0) {

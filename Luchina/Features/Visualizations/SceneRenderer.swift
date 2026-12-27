@@ -55,6 +55,37 @@ struct SceneViewpoint: Equatable {
         case .clothContact: (0.25, 0.51)
         case .clearWrist: (-0.27, 0.7)
         case .legSupport: (0.39, 0.78)
+        case .coughExchange: (0.12, 0.22)
+        case .backSupport: (2.17, 0.56)
+        case .abdominalGrip: (0.73, 0.25)
+        case .chestGrip: (0.78, 0.26)
+        case .breathingSeal: (0, 0.18)
+        case .alignedRoll: (-0.42, 0.72)
+        case .clearHazards: (-0.27, 1.07)
+        case .freeSpace: (-0.12, 1.09)
+        case .wakingCheck: (-0.38, 0.54)
+        case .coolPack: (-0.38, 0.68)
+        case .coverAtRest: (0.35, 0.65)
+        case .uprightSeat: (0.3, 0.19)
+        case .responseWatch: (0.06, 0.26)
+        case .conversationCheck: (-0.18, 0.22)
+        case .introduction: (0.16, 0.25)
+        case .coolingWatch: (0.16, 0.27)
+        case .rinseAndCall: (0.32, 0.39)
+        case .handSupervision: (0.15, 0.28)
+        case .infantWarmth: (-0.57, 0.27)
+        case .feedingPause: (-0.35, 0.3)
+        case .sharedWarmth: (-0.42, 0.69)
+        case .warmConversation: (-0.14, 0.17)
+        case .sharedSeat: (0.24, 0.29)
+        case .freshAir: (0.26, 0.58)
+        case .shelteredRoute: (0.38, 0.71)
+        case .selfCheck: (-0.07, 0.23)
+        case .neighbourOffer: (-0.19, 0.31)
+        case .contactMatch: (0.18, 0.98)
+        case .routePartner: (0.57, 0.91)
+        case .watchPan: (-0.27, 0.35)
+        case .petCarer: (0.21, 0.42)
         #endif
         }
         return Self(yaw: angles.0, elevation: angles.1)
@@ -88,17 +119,17 @@ struct SceneLayout {
     private mutating func include(_ scene: VisualScene, joints: Bool) {
         let start = scene.drawing(at: 0, showsJoints: joints).parts
         var boxes = Array(repeating: BoundingBox(), count: start.count)
-        // Both paths must use the same framing, including a reply that only moves in the second path.
-        for reply in scene == .awaitReply ? [false, true] : [false] {
+        // Both paths must use the same framing, including parts visible only in the second path.
+        for alternate in scene.comparison != nil ? [false, true] : [false] {
             for frame in 0 ... 16 {
-                let parts = frame == 0 && !reply ? start :
-                    scene.drawing(at: Float(frame) / 16, withReply: reply, showsJoints: joints).parts
+                let parts = frame == 0 && !alternate ? start :
+                    scene.drawing(at: Float(frame) / 16, alternate: alternate, showsJoints: joints).parts
                 for (index, part) in parts.enumerated() {
                     let initial = start[index]
                     if initial.center != part.center || initial.size != part.size ||
                         initial.rotation.vector != part.rotation.vector || initial.visible != part.visible {
                         if joints { movingJoints.insert(index) } else { moving.insert(index) }
-                    } else if frame != 0 || reply {
+                    } else if frame != 0 || alternate {
                         continue
                     }
                     guard part.visible else { continue }
@@ -168,7 +199,7 @@ struct SceneLayout {
     private var ratio: Float = 0
     private var pose: SceneDrawing
     private var progress: Float?
-    private var withReply = false
+    private var alternate = false
     private var highlight: Bool?
 
     init(_ scene: VisualScene) throws {
@@ -221,11 +252,11 @@ struct SceneLayout {
     }
 
     func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool,
-                withReply: Bool, showsJoints: Bool) {
+                alternate: Bool, showsJoints: Bool) {
         let diagram = showsJoints && joints != nil
         let switched = pose.showsJoints != diagram
         let changed = darkMode != dark
-        let moved = switched || progress != time || self.withReply != withReply
+        let moved = switched || progress != time || self.alternate != alternate
         let repaint = changed || self.highlight != highlight
         if changed {
             darkMode = dark
@@ -233,10 +264,10 @@ struct SceneLayout {
         }
         if moved || repaint {
             if moved {
-                if switched || progress != nil || time != 0 || withReply {
-                    pose = scene.drawing(at: time, withReply: withReply, showsJoints: diagram)
+                if switched || progress != nil || time != 0 || alternate {
+                    pose = scene.drawing(at: time, alternate: alternate, showsJoints: diagram)
                 }
-                self.withReply = withReply
+                self.alternate = alternate
                 updateContacts()
             }
             let layer = diagram ? (joints ?? surface) : surface

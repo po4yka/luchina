@@ -156,7 +156,7 @@ private extension SceneDrawing {
         if showLandmark {
             childSternum(at: pose.body([0, 0, 0]), frame: frame)
         }
-        childFace(pose)
+        schoolFace(at: pose.center, rotation: pose.rotation, closedEyes: true)
         for side: Float in [-1, 1] {
             let shoulder = pose.body([side * 0.262, 0.653, 0])
             let elbow = pose.body([side * 0.329, 0.292, -0.073])
@@ -203,26 +203,40 @@ private extension SceneDrawing {
         box(center, [0.034, 0.28, 0.022], .bone, radius: 0.011, rotation: frame)
         box(center + frame.act([0, 0.109, 0]), [0.061, 0.062, 0.019], .bone, radius: 0.009, rotation: frame)
     }
+}
 
-    mutating func childFace(_ pose: ChildPose) {
-        let frame = pose.rotation
-        turned(pose.center, [0.29, 0.406, 0.342], .schoolHead, .skin, rotation: frame)
-        ball(pose.head(ChildPose.hairCenter), ChildPose.occiput, .leather, rotation: frame)
-        ball(pose.head([0, 0.142, 0.017]), [0.268, 0.142, 0.264], .leather, rotation: frame)
-        ball(pose.head([0, -0.142, 0.104]), [0.128, 0.11, 0.123], .skin, rotation: frame)
-        for side: Float in [-1, 1] {
-            ball(pose.head([side * 0.139, -0.018, 0]), [0.042, 0.074, 0.048], .skin, rotation: frame)
-            ball(pose.head([side * 0.156, -0.019, 0.002]), [0.012, 0.045, 0.029], .clay, rotation: frame)
-            ball(pose.head([side * 0.123, 0.069, 0.018]), [0.052, 0.122, 0.116], .leather, rotation: frame)
-            let brow = frame * simd_quatf(angle: -0.145 * side, axis: [0, 0, 1])
-            ball(pose.head([side * 0.054, 0.025, 0.158]), [0.049, 0.012, 0.014], .leather, rotation: brow)
-            ball(pose.head([side * 0.054, -0.02, 0.156]), [0.045, 0.009, 0.012], .ink, rotation: frame)
-            ball(pose.head([side * 0.066, -0.06, 0.13]), [0.081, 0.074, 0.051], .skin, rotation: frame)
+extension SceneDrawing {
+    mutating func schoolFace(at center: V3, rotation frame: simd_quatf, closedEyes: Bool = false, scale: Float = 1) {
+        func point(_ offset: V3) -> V3 { center + frame.act(offset * scale) }
+        func feature(_ p: V3, _ size: V3, _ tint: SceneTint,
+                     rotation: simd_quatf = simd_quatf(real: 1, imag: .zero)) {
+            ball(p, size * scale, tint, rotation: rotation)
         }
-        ball(pose.head([0, -0.043, 0.167]), [0.044, 0.054, 0.048], .skin, rotation: frame)
-        ball(pose.head([0, -0.094, 0.151]), [0.058, 0.01, 0.014], .clay, rotation: frame)
+        turned(center, V3(0.29, 0.406, 0.342) * scale, .schoolHead, .skin, rotation: frame)
+        feature(point(ChildPose.hairCenter), ChildPose.occiput, .leather, rotation: frame)
+        feature(point([0, 0.142, 0.017]), [0.268, 0.142, 0.264], .leather, rotation: frame)
+        feature(point([0, -0.142, 0.104]), [0.128, 0.11, 0.123], .skin, rotation: frame)
+        for side: Float in [-1, 1] {
+            feature(point([side * 0.139, -0.018, 0]), [0.042, 0.074, 0.048], .skin, rotation: frame)
+            feature(point([side * 0.156, -0.019, 0.002]), [0.012, 0.045, 0.029], .clay, rotation: frame)
+            feature(point([side * 0.123, 0.069, 0.018]), [0.052, 0.122, 0.116], .leather, rotation: frame)
+            let brow = frame * simd_quatf(angle: -0.145 * side, axis: [0, 0, 1])
+            feature(point([side * 0.054, 0.025, 0.158]), [0.049, 0.012, 0.014], .leather, rotation: brow)
+            let eye = point([side * 0.054, -0.02, 0.156])
+            if closedEyes {
+                feature(eye, [0.045, 0.009, 0.012], .ink, rotation: frame)
+            } else {
+                feature(eye, [0.028, 0.032, 0.018], .ink, rotation: frame)
+                feature(eye + frame.act(V3(-0.004, 0.006, 0.008) * scale), V3(repeating: 0.009), .porcelain)
+            }
+            feature(point([side * 0.066, -0.06, 0.13]), [0.081, 0.074, 0.051], .skin, rotation: frame)
+        }
+        feature(point([0, -0.043, 0.167]), [0.044, 0.054, 0.048], .skin, rotation: frame)
+        feature(point([0, -0.094, 0.151]), [0.058, 0.01, 0.014], .clay, rotation: frame)
     }
+}
 
+private extension SceneDrawing {
     mutating func adultSleeve(wrist: V3, elbow: V3) {
         let along = simd_normalize(elbow - wrist)
         limb(elbow, wrist, width: 0.175, overlap: 0.056, profile: .forearm, tint: .skin)

@@ -32,8 +32,24 @@ private struct VisualizationsView: View {
         List {
             Section { links(VisualScene.available(in: .bundled)) }
             let studies = VisualScene.studies(in: .bundled)
-            let aid = studies.filter(\.firstAidStudy)
-            let movement = studies.filter { !$0.firstAidStudy }
+            let interactions = studies.filter(\.interactionStudy)
+            let aid = studies.filter { $0.firstAidStudy && !$0.interactionStudy }
+            let movement = studies.filter { !$0.firstAidStudy && !$0.interactionStudy }
+            if !interactions.isEmpty {
+                Section {
+                    NavigationLink {
+                        List { links(interactions, preview: true) }
+                            .navigationTitle(app.text("Working together", table: "Visualizations"))
+                            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                    } label: {
+                        Label(app.text("Working together", table: "Visualizations"), systemImage: "person.2")
+                            .frame(minHeight: 44)
+                    }
+                    .accessibilityIdentifier("scene.interactions")
+                } footer: {
+                    PreviewNotice()
+                }
+            }
             if !aid.isEmpty {
                 Section {
                     links(aid, preview: true)

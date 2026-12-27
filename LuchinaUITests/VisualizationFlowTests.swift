@@ -91,6 +91,26 @@ import XCTest
     }
 
     #if DEBUG
+    func testInteractionComparisonKeepsTheCurrentPose() {
+        launch("en-001", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.interactions")
+        tap("scene.responseWatch")
+        XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
+        let slider = app.sliders["scene.progress"]
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 0.51)
+        let position = slider.value as? String
+        let option = app.switches["scene.alternate"].firstMatch
+        XCTAssertTrue(app.reach(option))
+        option.tap()
+        XCTAssertEqual(option.value as? String, "1")
+        XCTAssertNotNil(position)
+        XCTAssertEqual(slider.value as? String, position)
+        capture("interaction-comparison")
+    }
+
     func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
         launch("ru-GE", review: true)
         tap("now.tools")

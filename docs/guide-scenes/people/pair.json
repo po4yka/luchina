@@ -5,7 +5,7 @@
     "start": "Start on the nearer person. Both feet stay planted and the other person remains in view.",
     "motion": "Follow the first person looking over their own body. Only the able branch turns the shoulders and reaches towards the neighbour.",
     "check": "Stop before the reach. Switch to a serious injury and find the call option without showing a lift.",
-    "scene": null
+    "scene": "selfCheck"
   },
   "asthma-attack/1": {
     "content": "4cbf40e385c72f44",
@@ -13,7 +13,7 @@
     "start": "The seated person has a fixed base of support. The helper faces them at the side.",
     "motion": "The trunk turns over the hips until the shoulders are above the seat. The helper stays close and uses a calm voice cue.",
     "check": "Compare the torso with the seat back. Keep both people visible and leave the breathing outcome open.",
-    "scene": null
+    "scene": "uprightSeat"
   },
   "choking/1": {
     "content": "f278f2ade1b0f2f5",
@@ -21,7 +21,7 @@
     "start": "Show the speaker opposite the helper. Use a separate child model for the play example.",
     "motion": "Interrupt the speech cue and turn the helper towards the speaker. Show the question, then compare a continuing cough with one that weakens.",
     "check": "The helper stays in both views. An effective cough keeps both hands clear and the cough check available.",
-    "scene": null
+    "scene": "coughExchange"
   },
   "choking/3": {
     "content": "f278f2ade1b0f2f5",
@@ -29,7 +29,7 @@
     "start": "Select absent or ineffective cough. Show the support arm at the chest before the forward lean. The child view allows the helper to kneel.",
     "motion": "Follow the heel of the free hand towards the space between the shoulder blades. Keep the support arm in place and take the limit from the guide.",
     "check": "Interrupt the movement for an effective cough, loud breathing or crying. Check that no further contact occurs.",
-    "scene": null
+    "scene": "backSupport"
   },
   "choking/4": {
     "content": "f278f2ade1b0f2f5",
@@ -37,7 +37,7 @@
     "start": "After unsuccessful back blows, show the helper behind the forward-leaning person. Exclude the pregnancy and obesity branches.",
     "motion": "Trace the arms around the upper abdomen and the second hand around the fist. Follow the inward and upward path between the landmarks, clear of the ribs.",
     "check": "Check the fist against both landmarks. Stop on clearance or the guide limit. The excluded branches bypass abdominal contact.",
-    "scene": null
+    "scene": "abdominalGrip"
   },
   "choking/5": {
     "content": "f278f2ade1b0f2f5",
@@ -45,7 +45,7 @@
     "start": "Show only the pregnancy or obesity branch after unsuccessful back blows. The helper stands behind the person.",
     "motion": "The arms encircle the chest. The second hand holds the fist as it moves backwards from the middle of the breastbone.",
     "check": "Trace the backward path without an upward abdominal movement. End on clearance or at the guide limit.",
-    "scene": null
+    "scene": "chestGrip"
   },
   "choking-infant/2": {
     "content": "49ef1cfca62402af",
@@ -93,7 +93,7 @@
     "start": "Use independent child and infant models in the airway positions from the breathing check.",
     "motion": "Compare the closed soft part of the child’s nose and mouth seal with the combined infant seal. Follow the chest up and back down between breaths.",
     "check": "Compare the seals at the same phase. Keep breath count and timing in the guide. Do not infer a successful breath from a timer.",
-    "scene": null
+    "scene": "breathingSeal"
   },
   "cpr-child/7": {
     "content": "2b6a4f2a856e30fd",
@@ -117,7 +117,7 @@
     "start": "Show the affected person and helper in relation to the indoor gas area. Keep the outside reference fixed.",
     "motion": "Trace both people to fresh air away from the gas. Show the report and the response and breathing checks outside.",
     "check": "Check that no aid begins inside. Outside, compare no response with normal breathing against abnormal breathing and the age-specific guide choices.",
-    "scene": null
+    "scene": "freshAir"
   },
   "head-injury/8": {
     "content": "1317c30fb3871414",
@@ -125,7 +125,7 @@
     "start": "On the minor injury branch, show the resting person and a nearby adult. Keep the watch interval in guide text.",
     "motion": "Follow the wrapped pack to the site and away again. The adult stays in view when the person rests or sleeps.",
     "check": "Check that the cloth separates pack and skin and contact is brief. Keep alcohol and driving unavailable until full recovery.",
-    "scene": null
+    "scene": "coolPack"
   },
   "heart-attack/5": {
     "content": "dc851777ccd633ce",
@@ -133,7 +133,7 @@
     "start": "Keep both people at the same location. Start with the current response and breathing states visible separately.",
     "motion": "The helper turns between face and chest as the two checks repeat. Change each observation independently.",
     "check": "For this step, verify that adult CPR appears for the combination of no response and abnormal breathing. The helper remains present.",
-    "scene": null
+    "scene": "responseWatch"
   },
   "heatstroke/8": {
     "content": "943da2c6167879c9",
@@ -141,7 +141,7 @@
     "start": "The person rests while cooling continues. The helper remains beside them.",
     "motion": "Move the observer’s attention to the person. Compare vomiting or deterioration during rest with persistent illness at the guide interval.",
     "check": "The first two changes reveal the call and heatstroke path immediately. The persistent illness branch uses the guide interval, not the animation clock.",
-    "scene": null
+    "scene": "coolingWatch"
   },
   "hypothermia/4": {
     "content": "d4b78cfeea710722",
@@ -149,7 +149,7 @@
     "start": "Keep the people adjacent. Identify the room and the direction of the wind before selecting the available destination.",
     "motion": "Trace a smooth joint path to the warm room. Only when no room is available does the path end on the sheltered side of the barrier.",
     "check": "Follow the person and helper to the same destination. Keep the route schematic and omit any unsupported carrying technique.",
-    "scene": null
+    "scene": "shelteredRoute"
   },
   "hypothermia/6": {
     "content": "d4b78cfeea710722",
@@ -157,7 +157,7 @@
     "start": "Select distant help. Show two supported silhouettes close together beneath dry blankets.",
     "motion": "Reveal the shared contact surface under the covers. Locate the chest, neck, head and groin on the separate schematic map.",
     "check": "Check that the cover remains over both figures. Do not add a heat source, warming rate or treatment outcome.",
-    "scene": null
+    "scene": "sharedWarmth"
   },
   "hypothermia/9": {
     "content": "d4b78cfeea710722",
@@ -165,7 +165,7 @@
     "start": "The helper faces the cold person at speaking distance. Both remain in place.",
     "motion": "Turn the helper’s gaze towards the person and show short speech cues with pauses between them.",
     "check": "During a pause the helper remains beside the person. No reply or recovery follows automatically.",
-    "scene": null
+    "scene": "warmConversation"
   },
   "poisoning/2": {
     "content": "70f5105d6fc17f73",
@@ -173,7 +173,7 @@
     "start": "Begin on the awake branch. Show the conversation and breathing observations as separate events.",
     "motion": "Alternate the helper’s attention between face and breathing. Interrupt the exchange to compare loss of response with normal breathing and abnormal breathing.",
     "check": "Locate the recovery guide for no response with normal breathing. Abnormal breathing leads to CPR without waiting for the next speech cue.",
-    "scene": null
+    "scene": "conversationCheck"
   },
   "recovery-position/3": {
     "content": "60af45462ff33e41",
@@ -181,7 +181,7 @@
     "start": "Keep the original posture after serious injury. With an open airway the model stays still.",
     "motion": "Only in the guide’s blocked-airway example, trace the head, neck and back as a unit during the side turn. Show additional support at head and neck if another helper is present.",
     "check": "Check alignment throughout. Keep the trauma exception separate from routine turning and withhold this motion pending review of the airway condition.",
-    "scene": null
+    "scene": "alignedRoll"
   },
   "recovery-position/4": {
     "content": "60af45462ff33e41",
@@ -221,7 +221,7 @@
     "start": "Place a removable hazard near the person. The helper stays within view and the original floor position is marked.",
     "motion": "Move the hazard away, place soft support under the head and loosen the collar. Compare a separate case with immediate danger.",
     "check": "The person stays at the original location when only the object needs to move. Do not show a transfer unless there is immediate danger.",
-    "scene": null
+    "scene": "clearHazards"
   },
   "seizure/3": {
     "content": "daa52b8e817f3aeb",
@@ -229,7 +229,7 @@
     "start": "Show the person with space around the limbs. Keep the helper beside the person.",
     "motion": "Show limited schematic limb motion. Trace the space between the helper’s hands, the moving limbs and the mouth.",
     "check": "Inspect the entire path. No restraint, object, finger or rescue breath reaches the person during the seizure.",
-    "scene": null
+    "scene": "freeSpace"
   },
   "seizure/6": {
     "content": "daa52b8e817f3aeb",
@@ -237,7 +237,7 @@
     "start": "Begin after the seizure with recovery of alertness still uncertain. The helper remains beside the person.",
     "motion": "Show calm speech. Compare partial waking, difficulty breathing and full alertness without having the helper move the food or drink.",
     "check": "Either incomplete waking or difficulty breathing reveals the call. Food and drink stay unavailable until full alertness.",
-    "scene": null
+    "scene": "wakingCheck"
   },
   "sudden-confusion/5": {
     "content": "b9a96b8ce4b92bd6",
@@ -245,7 +245,7 @@
     "start": "Keep the helper near the person with both faces visible. Use fictional identity and place cues.",
     "motion": "Show a short introduction and a location cue with pauses. If response stops, interrupt the conversation and select the breathing state.",
     "check": "The exchange contains no series of questions. Compare the recovery guide with the abnormal breathing path to CPR.",
-    "scene": null
+    "scene": "introduction"
   },
   "car-in-snow/8": {
     "content": "0521da6270a036db",
@@ -253,7 +253,7 @@
     "start": "Keep the vehicle and seats fixed. Place the occupants on the seat surface with available layers beside them.",
     "motion": "Add the warm layers and wraps over heads and bodies. Move the seated figures closer while keeping their hips supported.",
     "check": "Check the reduced gap from above and the two covered silhouettes from the side. Do not show a predicted rise in temperature.",
-    "scene": null
+    "scene": "sharedSeat"
   },
   "evacuation/6": {
     "content": "490c85024fd163e0",
@@ -261,7 +261,7 @@
     "start": "Enable the exchange only if time permits. Give older neighbours and neighbours with disabilities the first turn.",
     "motion": "Turn the departing person towards the neighbour. A question about help or a ride travels from that person towards the neighbour.",
     "check": "Reverse the view to identify the speaker. The offer does not imply acceptance and the no-time branch bypasses the exchange.",
-    "scene": null
+    "scene": "neighbourOffer"
   },
   "extreme-cold/4": {
     "content": "8ae6a6ef9a2a00ee",
@@ -269,7 +269,7 @@
     "start": "Use the emergency branch and a separate infant model. Start with the adult awake and the infant supported.",
     "motion": "Bring the supported infant close to the adult’s body. Mark the potential roll space on a separate schematic of a sleeping position.",
     "check": "The awake hold stays supported. Block the sleeping roll path before contact and never animate harm.",
-    "scene": null
+    "scene": "infantWarmth"
   },
   "eye-injury/2": {
     "content": "12bf6036b40d2a2b",
@@ -277,7 +277,7 @@
     "start": "Start with the rinse already running for a chemical that can burn. Keep the container visible.",
     "motion": "The helper raises the phone while the rinse continues. In the solo view keep the rinse visible when the call option appears.",
     "check": "Check that the stream lasts until the handover event. Neither the phone nor the container interrupts the rinse.",
-    "scene": null
+    "scene": "rinseAndCall"
   },
   "hygiene-without-water/6": {
     "content": "77e61e2d443eb4ed",
@@ -285,7 +285,7 @@
     "start": "Use a small-child model with the adult looking towards the hands. Keep the product in view.",
     "motion": "Follow the hands as the child uses the sanitizer. The adult’s gaze tracks the hands without breaking the sight line.",
     "check": "From the side, verify that the hands and bottle stay away from the mouth throughout.",
-    "scene": null
+    "scene": "handSupervision"
   },
   "infant-feeding/1": {
     "content": "c93ce44ee5f1e5d0",
@@ -293,7 +293,7 @@
     "start": "Select an existing breastfeeding routine. Keep the supported infant and caregiver together.",
     "motion": "Move between a feeding period and the time between feeds. The arms maintain support and the pair remain together.",
     "check": "No separation, new feeding schedule or invented feeding technique appears.",
-    "scene": null
+    "scene": "feedingPause"
   },
   "no-running-water/11": {
     "content": "988ded64c026a5f7",
@@ -309,7 +309,7 @@
     "start": "The helper kneels nearby with a cover. Keep the person on the original support.",
     "motion": "Follow the helper’s hands as the cover settles over the person. Select the ability to rise separately from placement of the cover.",
     "check": "The helper does not lift the person. The option to assist with rising appears only when the person can get up.",
-    "scene": null
+    "scene": "coverAtRest"
   },
   "assisted-evacuation/1": {
     "content": "c3afdbe2b5f61277",
@@ -333,7 +333,7 @@
     "start": "Keep the relative who lives alone, the relative with hearing loss and the relative without a smartphone distinct.",
     "motion": "Select a relative. Turn the agreed contact towards that person and trace the assignment between the two portraits.",
     "check": "Check all three assignments, including the one without a smartphone. Never mark a message as sent.",
-    "scene": null
+    "scene": "contactMatch"
   },
   "cook-without-power/4": {
     "content": "0e6f6e213291ce2c",
@@ -341,7 +341,7 @@
     "start": "The adult stands beside the flame. The lid is near the pan and the children are outside the cooking area.",
     "motion": "Keep the adult’s attention on the pan. Show a separate pan fire state and bring the kitchen fire guide into view.",
     "check": "Locate the lid and both age groups throughout. Do not move a child towards the flame or demonstrate an unreviewed fire response.",
-    "scene": null
+    "scene": "watchPan"
   },
   "evacuation-plan/8": {
     "content": "25d0592564d98309",
@@ -349,7 +349,7 @@
     "start": "Identify the children, older people and people who have difficulty walking. Show the available helpers separately.",
     "motion": "Select each person in turn. The assigned helper moves beside them and both face the same route.",
     "check": "Trace each assignment from both sides. No one who needs help is left without a companion. Omit transfers and lifting.",
-    "scene": null
+    "scene": "routePartner"
   },
   "pets/1": {
     "content": "765bdbb2350783db",
@@ -365,6 +365,6 @@
     "start": "Keep the pet in view. Select the neighbour, friend or relative who agreed to help.",
     "motion": "When the owner is unavailable, turn the selected person towards the pet. Compare care in place with departure together.",
     "check": "Trace the agreed role to the substitute in both branches. A request alone does not establish an agreement.",
-    "scene": null
+    "scene": "petCarer"
   }
 }

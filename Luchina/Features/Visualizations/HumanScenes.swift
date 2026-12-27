@@ -305,7 +305,7 @@ struct Mannequin {
 }
 
 extension SceneDrawing {
-    private mutating func person(_ actor: Mannequin, reach: Float, grip: V3? = nil, grasp: Float = 0) {
+    mutating func person(_ actor: Mannequin, reach: Float, grip: V3? = nil, grasp: Float = 0) {
         let up = actor.torso.act(vertical)
         let collar = actor.chest + up * 0.1
         let head = collar + up * 0.046 + vertical * 0.164
@@ -326,7 +326,7 @@ extension SceneDrawing {
     }
 
     // Follow the front of the jacket. The hem and the zip show the tilt of the trunk.
-    private mutating func jacket(_ actor: Mannequin) {
+    mutating func jacket(_ actor: Mannequin) {
         func point(_ y: Float, _ z: Float = 0) -> V3 {
             actor.hip + actor.torso.act([0, y, z])
         }
@@ -349,10 +349,11 @@ extension SceneDrawing {
         box(point(0.569, 0.217), [0.035, 0.074, 0.026], .brass, radius: 0.012, rotation: actor.torso)
     }
 
-    mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false) {
+    mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool, closedEyes: Bool = false,
+                       grayHair: Bool = false) {
         func point(_ offset: V3) -> V3 { head + look.act(offset) }
         turned(head, [0.289, 0.362, 0.345], .face, .skin, rotation: look)
-        let hair: SceneTint = tiedHair ? .leather : .ink
+        let hair: SceneTint = grayHair ? .grayHair : (tiedHair ? .leather : .ink)
         let tilt = look * simd_quatf(angle: -0.62, axis: [1, 0, 0])
         turned(point([0, 0.078, -0.04]), [0.307, 0.251, 0.363], .hair, hair, rotation: tilt)
         if tiedHair {
@@ -369,11 +370,13 @@ extension SceneDrawing {
             let brow = look * simd_quatf(angle: -side * 0.17, axis: [0, 0, 1])
             ball(point([side * 0.054, 0.042, 0.155]), [0.051, 0.013, 0.014], hair, rotation: brow)
             let eye = point([side * 0.055, 0.008, 0.158])
-            if closedEyes {
-                ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
-            } else {
-                ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
-                ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
+            // A comparison can change the expression without replacing the face mesh.
+            group(visible: closedEyes) { draw in
+                draw.ball(eye, [0.045, 0.009, 0.014], .leather, rotation: look)
+            }
+            group(visible: !closedEyes) { draw in
+                draw.ball(eye, [0.028, 0.031, 0.016], .ink, rotation: look)
+                draw.ball(eye + look.act([-0.004, 0.006, 0.007]), V3(repeating: 0.008), .porcelain)
             }
             ball(point([side * 0.067, -0.037, 0.127]), [0.097, 0.084, 0.066], .skin, rotation: look)
         }
@@ -384,7 +387,7 @@ extension SceneDrawing {
         ball(point([0, -0.123, 0.101]), [0.124, 0.08, 0.08], .skin, rotation: look)
     }
 
-    private mutating func leg(_ actor: Mannequin, side: Float) {
+    mutating func leg(_ actor: Mannequin, side: Float) {
         let outward = actor.right * side
         let hip = actor.hip + outward * 0.146
         let knee = actor.knee + outward * 0.19
@@ -424,7 +427,7 @@ extension SceneDrawing {
                rotation: simd_quatf(from: vertical, to: axis))
     }
 
-    private mutating func arm(_ actor: Mannequin, side: Float, reach: Float, grip: V3?, grasp: Float) {
+    mutating func arm(_ actor: Mannequin, side: Float, reach: Float, grip: V3?, grasp: Float) {
         let upper: Float = 0.415
         let lower: Float = 0.37
         let outward = actor.right * side

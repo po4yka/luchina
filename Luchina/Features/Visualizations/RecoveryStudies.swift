@@ -121,7 +121,9 @@ private extension SceneDrawing {
         recoveryHands(left, leftDirection, normal, -1)
         recoveryHands(right, rightDirection, -verticalAxis, 1)
     }
+}
 
+extension SceneDrawing {
     func recoverySegment(_ start: V3, _ length: Float, _ y: Float, _ z: Float) -> V3 {
         let dy = y - start.y, dz = z - start.z
         return [start.x + sqrt(max(0, length * length - dy * dy - dz * dz)), y, z]
@@ -152,15 +154,19 @@ private extension SceneDrawing {
         ball(wrist, V3(repeating: 0.085), .skin)
     }
 
-    mutating func recoveryTorso(_ hip: V3, _ frame: simd_quatf, _ tint: SceneTint) {
+    mutating func recoveryTorso(
+        _ hip: V3, _ frame: simd_quatf, _ tint: SceneTint, pelvis: simd_quatf? = nil, breath: Float = 0
+    ) {
         func point(_ y: Float, _ z: Float = 0) -> V3 { hip + frame.act([0, y, z]) }
-        ball(hip, [0.515, 0.302, 0.368], .graphite, rotation: frame)
+        ball(hip, [0.515, 0.302, 0.368], .graphite, rotation: pelvis ?? frame)
         turned(point(0.036), [0.517, 0.085, 0.366], .knuckle, .ink, rotation: frame)
-        turned(point(0.364), [0.631, 0.773, 0.419], .jacket, tint, rotation: frame)
+        // Keep the back against its support as the front of the jacket moves with the ribs.
+        let rise = 0.054 * breath
+        turned(point(0.364, rise / 2), [0.631, 0.773, 0.419 + rise], .jacket, tint, rotation: frame)
         turned(point(0.729), [0.274, 0.061, 0.261], .knuckle, .fabric, rotation: frame)
-        rod(point(0.04, 0.18), point(0.35, 0.174), radius: 0.01, .slate)
-        rod(point(0.35, 0.174), point(0.65, 0.209), radius: 0.01, .slate)
-        box(point(0.6, 0.205), [0.039, 0.073, 0.022], .brass, radius: 0.009, rotation: frame)
+        rod(point(0.04, 0.18 + 0.91 * rise), point(0.35, 0.174 + 0.92 * rise), radius: 0.01, .slate)
+        rod(point(0.35, 0.174 + 0.92 * rise), point(0.65, 0.209 + rise), radius: 0.01, .slate)
+        box(point(0.6, 0.205 + rise), [0.039, 0.073, 0.022], .brass, radius: 0.009, rotation: frame)
     }
 
     mutating func recoveryLeg(_ hip: V3, _ knee: V3, _ ankle: V3) {
@@ -179,7 +185,7 @@ private extension SceneDrawing {
         contact([sole.x, 0, sole.z], width: 0.443, depth: 0.395, strength: max(0.05, 0.5 - ankle.y))
     }
 
-    mutating func recoveryHelper(_ t: Float, _ left: V3, _ right: V3) {
+    private mutating func recoveryHelper(_ t: Float, _ left: V3, _ right: V3) {
         let shift = phase(t, 1.94, 2.54)
         let clearArm = phase(t, 0.13, 0.43) - phase(t, 0.57, 0.87)
         let reachOver = phase(t, 0.9, 1.055) - phase(t, 1.33, 1.57)

@@ -43,7 +43,7 @@ struct VisualizationPlayer: View {
     @State private var highlight = false
     @State private var visible = false
     @State private var unavailable = false
-    @State private var showReply = false
+    @State private var alternate = false
     @State private var showsJoints = false
     private var camera: SceneViewpoint { viewpoint ?? .overview(scene) }
     private var canvasHeight: CGFloat { gallery ? 334 : 268 }
@@ -57,7 +57,7 @@ struct VisualizationPlayer: View {
                     Text(scene.description(language, showsJoints: !showsJoints))
                         .hidden().accessibilityHidden(true)
                 }
-                Text(scene.description(language, withReply: showReply, showsJoints: showsJoints))
+                Text(scene.description(language, alternate: alternate, showsJoints: showsJoints))
                     .accessibilityIdentifier("scene.description")
             }
             .font(.body).fixedSize(horizontal: false, vertical: true)
@@ -65,7 +65,7 @@ struct VisualizationPlayer: View {
             if unavailable {
                 ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
             } else if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.progress, withReply: showReply, showsJoints: showsJoints,
+                SceneSurface(scene: scene, progress: playback.progress, alternate: alternate, showsJoints: showsJoints,
                              viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
                              unavailable: $unavailable)
                     .frame(height: canvasHeight)
@@ -84,10 +84,13 @@ struct VisualizationPlayer: View {
                         .onChange(of: showsJoints) { playback.stop() }
                         .accessibilityIdentifier("scene.joints")
                 }
-                if scene == .awaitReply {
-                    Toggle(app.text("Example with a reply", table: "Visualizations"), isOn: $showReply)
-                        .onChange(of: showReply) { playback.seek(1) }
-                        .accessibilityIdentifier("scene.reply")
+                if let comparison = scene.comparison {
+                    Toggle(app.text(comparison, table: "Visualizations"), isOn: $alternate)
+                        .onChange(of: alternate) {
+                            if scene == .awaitReply { playback.seek(1) }
+                            else { playback.stop() }
+                        }
+                        .accessibilityIdentifier(scene == .awaitReply ? "scene.reply" : "scene.alternate")
                 }
                 cameraButtons
                 Divider()
@@ -211,7 +214,7 @@ struct VisualizationPlayer: View {
 private struct SceneSurface: View {
     let scene: VisualScene
     let progress: Float
-    let withReply: Bool
+    let alternate: Bool
     let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
     @Binding var highlight: Bool
@@ -231,11 +234,11 @@ private struct SceneSurface: View {
                 }
                 session.install(in: &content)
                 session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 withReply: withReply, showsJoints: showsJoints)
+                                 alternate: alternate, showsJoints: showsJoints)
                 renderer = session
             } update: { _ in
                 renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
-                                 withReply: withReply, showsJoints: showsJoints)
+                                 alternate: alternate, showsJoints: showsJoints)
             } placeholder: {
                 ProgressView()
             }

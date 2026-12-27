@@ -14,6 +14,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case childResponse, childAirway, childPalm, childPads
     case infantSupport, infantBack, infantTurn, infantHold
     case bleedContact, clothContact, clearWrist, legSupport
+    case coughExchange, backSupport, abdominalGrip, chestGrip
+    case breathingSeal, alignedRoll, clearHazards
+    case freeSpace, wakingCheck, coolPack, coverAtRest
+    case uprightSeat, responseWatch, conversationCheck, introduction
+    case coolingWatch, rinseAndCall, handSupervision
+    case infantWarmth, feedingPause, sharedWarmth, warmConversation
+    case sharedSeat, freshAir, shelteredRoute
+    case selfCheck, neighbourOffer, contactMatch
+    case routePartner, watchPan, petCarer
     #endif
 
     var id: String { rawValue }
@@ -70,6 +79,42 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }()
     #endif
 
+    var interactionStudy: Bool {
+        #if DEBUG
+        switch self {
+        case .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+             .breathingSeal, .alignedRoll, .clearHazards,
+             .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
+             .uprightSeat, .responseWatch, .conversationCheck, .introduction,
+             .coolingWatch, .rinseAndCall, .handSupervision,
+             .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation,
+             .sharedSeat, .freshAir, .shelteredRoute,
+             .selfCheck, .neighbourOffer, .contactMatch,
+             .routePartner, .watchPan, .petCarer: true
+        default: false
+        }
+        #else
+        false
+        #endif
+    }
+
+    var comparison: String.LocalizationValue? {
+        switch self {
+        case .awaitReply: "Example with a reply"
+        #if DEBUG
+        case .responseWatch: "No response or chest movement"
+        case .conversationCheck: "No response, chest still moving"
+        case .rinseAndCall: "No helper present"
+        case .shelteredRoute: "Room unavailable"
+        case .selfCheck: "Unable to help"
+        case .neighbourOffer: "No time to stop"
+        case .watchPan: "Pan on fire"
+        case .petCarer: "Leave with the dog"
+        #endif
+        default: nil
+        }
+    }
+
     var firstAidStudy: Bool {
         #if DEBUG
         switch self {
@@ -77,7 +122,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .recoveryArm, .recoveryCheek, .recoveryRoll,
              .childResponse, .childAirway, .childPalm, .childPads,
              .infantSupport, .infantBack, .infantTurn, .infantHold,
-             .bleedContact, .clothContact, .clearWrist, .legSupport: true
+             .bleedContact, .clothContact, .clearWrist, .legSupport,
+             .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
+             .breathingSeal, .alignedRoll, .clearHazards,
+             .freeSpace, .wakingCheck, .coolPack, .coverAtRest,
+             .uprightSeat, .responseWatch, .conversationCheck, .introduction,
+             .coolingWatch, .rinseAndCall, .handSupervision,
+             .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation: true
         default: false
         }
         #else
@@ -153,6 +204,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: "bandage"
         case .clearWrist: "watch.analog"
         case .legSupport: "figure.stand"
+        case .coughExchange, .backSupport, .abdominalGrip, .chestGrip: "person.2"
+        case .breathingSeal, .alignedRoll, .clearHazards: "hands.sparkles"
+        case .freeSpace, .wakingCheck, .coolPack, .coverAtRest: "hand.raised"
+        case .uprightSeat, .responseWatch, .conversationCheck, .introduction: "bubble.left"
+        case .coolingWatch, .rinseAndCall, .handSupervision: "person.2"
+        case .infantWarmth, .feedingPause, .sharedWarmth, .warmConversation: "thermometer.snowflake"
+        case .sharedSeat, .freshAir, .shelteredRoute: "car"
+        case .selfCheck, .neighbourOffer, .contactMatch: "person.2"
+        case .routePartner, .watchPan, .petCarer: "figure.walk"
         #endif
         }
     }
@@ -205,13 +265,44 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: app.text("Dressing", table: "Visualizations")
         case .clearWrist: app.text("Watch and ring", table: "Visualizations")
         case .legSupport: app.text("Leg support", table: "Visualizations")
+        case .coughExchange: app.text("Interrupted speech", table: "Visualizations")
+        case .backSupport: app.text("Support during a lean", table: "Visualizations")
+        case .abdominalGrip: app.text("Abdominal hold", table: "Visualizations")
+        case .chestGrip: app.text("Chest hold", table: "Visualizations")
+        case .breathingSeal: app.text("Two contact areas", table: "Visualizations")
+        case .alignedRoll: app.text("Supported turn after injury", table: "Visualizations")
+        case .clearHazards: app.text("Space around the head", table: "Visualizations")
+        case .freeSpace: app.text("Freedom of movement", table: "Visualizations")
+        case .wakingCheck: app.text("After the seizure", table: "Visualizations")
+        case .coolPack: app.text("Wrapped pack", table: "Visualizations")
+        case .coverAtRest: app.text("Cover without lifting", table: "Visualizations")
+        case .uprightSeat: app.text("Upright on a chair", table: "Visualizations")
+        case .responseWatch: app.text("Face and chest", table: "Visualizations")
+        case .conversationCheck: app.text("Pauses in conversation", table: "Visualizations")
+        case .introduction: app.text("Person and place", table: "Visualizations")
+        case .coolingWatch: app.text("Cooling during rest", table: "Visualizations")
+        case .rinseAndCall: app.text("Rinse and call", table: "Visualizations")
+        case .handSupervision: app.text("Hands in view", table: "Visualizations")
+        case .infantWarmth: app.text("Warmth in the arms", table: "Visualizations")
+        case .feedingPause: app.text("Between feeds", table: "Visualizations")
+        case .sharedWarmth: app.text("Under one cover", table: "Visualizations")
+        case .warmConversation: app.text("Staying close", table: "Visualizations")
+        case .sharedSeat: app.text("Sharing a seat", table: "Visualizations")
+        case .freshAir: app.text("Outside together", table: "Visualizations")
+        case .shelteredRoute: app.text("Route to shelter", table: "Visualizations")
+        case .selfCheck: app.text("After the shaking", table: "Visualizations")
+        case .neighbourOffer: app.text("An offer at the door", table: "Visualizations")
+        case .contactMatch: app.text("Who will call", table: "Visualizations")
+        case .routePartner: app.text("Evacuation partners", table: "Visualizations")
+        case .watchPan: app.text("At the stove", table: "Visualizations")
+        case .petCarer: app.text("A carer for the dog", table: "Visualizations")
         #endif
         }
     }
 
     var hasJointView: Bool { self == .hand || self == .body || self == .pair }
 
-    func description(_ app: AppLocale, withReply: Bool = false, showsJoints: Bool = false) -> String {
+    func description(_ app: AppLocale, alternate: Bool = false, showsJoints: Bool = false) -> String {
         if showsJoints {
             switch self {
             case .hand: return app.text("The fingers curl towards the palm. The thumb moves across them.", table: "Visualizations")
@@ -230,7 +321,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .localStatus: app.text("Saving the status on this phone does not send a message.", table: "Visualizations")
         case .messageDraft: app.text("Check the text and recipient. The draft stays here until you confirm.", table: "Visualizations")
         case .awaitReply:
-            withReply ? app.text("A separate reply travels back to the sender.", table: "Visualizations")
+            alternate ? app.text("A separate reply travels back to the sender.", table: "Visualizations")
                 : app.text("Without a reply, the app cannot confirm delivery.", table: "Visualizations")
         case .backpack: app.text("A bottle, a radio and a flashlight go into the bag.", table: "Visualizations")
         case .apartment: app.text("The roof lifts and the front walls lower to show the rooms.", table: "Visualizations")
@@ -275,14 +366,46 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: app.text("The dressing lies between the hand and the forearm. The arm stays still.", table: "Visualizations")
         case .clearWrist: app.text("The strap opens and the ring slides clear. The wrist stays on the support.", table: "Visualizations")
         case .legSupport: app.text("Rolled blankets move in from both sides. The knee and ankle stay still.", table: "Visualizations")
+        case .coughExchange: app.text("The helper turns to the coughing adult and keeps both hands free.", table: "Visualizations")
+        case .backSupport: app.text("Ineffective cough. The chest is supported. One contact, no blow.", table: "Visualizations")
+        case .abdominalGrip: app.text("Back blows failed. Adult without pregnancy or obesity. The fist moves in and up.", table: "Visualizations")
+        case .chestGrip: app.text("Back blows failed. Pregnancy or obesity. The fist moves back at chest level.", table: "Visualizations")
+        case .breathingSeal: app.text("Compare the outline at the child’s mouth with the one around the infant’s nose and mouth.", table: "Visualizations")
+        case .alignedRoll: app.text("Serious injury. The model turns only if the airway cannot stay open. The head and back move together.", table: "Visualizations")
+        case .clearHazards: app.text("A hazard moves away. Soft support goes under the head. The collar opens.", table: "Visualizations")
+        case .freeSpace: app.text("The helper’s hands stay clear of the mouth and moving limbs.", table: "Visualizations")
+        case .wakingCheck: app.text("Full alertness is uncertain. Food and water stay aside.", table: "Visualizations")
+        case .coolPack: app.text("Minor injury. Fabric stays between the cold pack and the skin.", table: "Visualizations")
+        case .coverAtRest: app.text("The blanket comes down. The person stays on the floor.", table: "Visualizations")
+        case .uprightSeat: app.text("The shoulders rise over the hips. The seat and both feet stay in contact.", table: "Visualizations")
+        case .responseWatch: app.text("The helper looks at the face and chest in turn. The model gives no diagnosis.", table: "Visualizations")
+        case .conversationCheck: app.text("The helper pauses to watch the chest. Breathing and response are separate observations.", table: "Visualizations")
+        case .introduction: app.text("The speaker indicates their own chest, then the place. A pause separates the gestures.", table: "Visualizations")
+        case .coolingWatch: app.text("The helper moves the fan and watches the person. No recovery is assumed.", table: "Visualizations")
+        case .rinseAndCall: app.text("Chemical exposure. The water keeps flowing as the phone rises. The container stays in view.", table: "Visualizations")
+        case .handSupervision: app.text("The adult watches the child’s hands. The bottle stays away from the mouth.", table: "Visualizations")
+        case .infantWarmth: app.text("Last resort in severe cold. The adult stays awake and supports the infant.", table: "Visualizations")
+        case .feedingPause: app.text("The infant stays in the adult’s arms during the pause.", table: "Visualizations")
+        case .sharedWarmth: app.text("Help is delayed. The separate diagram shows the covered areas.", table: "Visualizations")
+        case .warmConversation: app.text("The helper stays close between short phrases. No reply is assumed.", table: "Visualizations")
+        case .sharedSeat: app.text("Both people move closer under the covers. The seat carries their weight.", table: "Visualizations")
+        case .freshAir: app.text("Both people cross the threshold before the call signal appears outside.", table: "Visualizations")
+        case .shelteredRoute: app.text("Compare the room with the sheltered side of a barrier when no room is available.", table: "Visualizations")
+        case .selfCheck: app.text("The helper checks for injuries before turning to the neighbour if able.", table: "Visualizations")
+        case .neighbourOffer: app.text("If time permits, the person leaving turns to ask the neighbour about help.", table: "Visualizations")
+        case .contactMatch: app.text("The line links a relative and the agreed contact. No message is sent.", table: "Visualizations")
+        case .routePartner: app.text("Each helper moves beside the assigned person and faces the same route.", table: "Visualizations")
+        case .watchPan: app.text("The adult watches the pan. The child stays away from the heat.", table: "Visualizations")
+        case .petCarer: app.text("The chosen helper stays with the dog or leaves with it.", table: "Visualizations")
         #endif
         }
     }
 
-    func drawing(at progress: Float, withReply: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
+    func drawing(at progress: Float, alternate: Bool = false, showsJoints: Bool = false) -> SceneDrawing {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
-        let t = p * p * (3 - 2 * p)
+        // The interaction studies ease each reach, hold and release on its own interval.
+        let t = interactionStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -292,7 +415,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .planCopies: drawing.planCopies(t)
         case .localStatus: drawing.localStatus(t)
         case .messageDraft: drawing.messageDraft(t)
-        case .awaitReply: drawing.awaitReply(t, withReply: withReply)
+        case .awaitReply: drawing.awaitReply(t, withReply: alternate)
         case .backpack: drawing.backpack(t)
         case .apartment: drawing.apartment(t)
         case .filter: drawing.filter(t)
@@ -330,6 +453,37 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .clothContact: drawing.clothContact(t)
         case .clearWrist: drawing.clearWrist(t)
         case .legSupport: drawing.legSupport(t)
+        case .coughExchange: drawing.coughExchange(t)
+        case .backSupport: drawing.backSupport(t)
+        case .abdominalGrip: drawing.abdominalGrip(t)
+        case .chestGrip: drawing.chestGrip(t)
+        case .breathingSeal: drawing.breathingSeal(t)
+        case .alignedRoll: drawing.alignedRoll(t)
+        case .clearHazards: drawing.clearHazards(t)
+        case .freeSpace: drawing.freeSpace(t)
+        case .wakingCheck: drawing.wakingCheck(t)
+        case .coolPack: drawing.coolPack(t)
+        case .coverAtRest: drawing.coverAtRest(t)
+        case .uprightSeat: drawing.uprightSeat(t)
+        case .responseWatch: drawing.responseWatch(t, alternate: alternate)
+        case .conversationCheck: drawing.conversationCheck(t, alternate: alternate)
+        case .introduction: drawing.introduction(t)
+        case .coolingWatch: drawing.coolingWatch(t)
+        case .rinseAndCall: drawing.rinseAndCall(t, alternate: alternate)
+        case .handSupervision: drawing.handSupervision(t)
+        case .infantWarmth: drawing.infantWarmth(t)
+        case .feedingPause: drawing.feedingPause(t)
+        case .sharedWarmth: drawing.sharedWarmth(t)
+        case .warmConversation: drawing.warmConversation(t)
+        case .sharedSeat: drawing.sharedSeat(t)
+        case .freshAir: drawing.freshAir(t)
+        case .shelteredRoute: drawing.shelteredRoute(t, alternate: alternate)
+        case .selfCheck: drawing.selfCheck(t, alternate: alternate)
+        case .neighbourOffer: drawing.neighbourOffer(t, alternate: alternate)
+        case .contactMatch: drawing.contactMatch(t)
+        case .routePartner: drawing.routePartner(t)
+        case .watchPan: drawing.watchPan(t, alternate: alternate)
+        case .petCarer: drawing.petCarer(t, alternate: alternate)
         #endif
         }
         return drawing
