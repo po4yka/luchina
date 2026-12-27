@@ -87,6 +87,35 @@ import Testing
         #expect(Set(VisualScene.previews).isDisjoint(with: VisualScene.available(in: library)))
     }
 
+    @Test func studiesRequireTheExactBundledSourceInTheReviewSession() throws {
+        let files = GuideLibrary.bundledFiles
+        let list = GuideLibrary.bundledWithdrawals
+        #expect(VisualScene.studies(in: GuideLibrary(files: files, withdrawals: list)).isEmpty)
+        let review = GuideLibrary(files: files, withdrawals: list, showHidden: true)
+        let studies = VisualScene.studies(in: review)
+        #if DEBUG
+        #expect(studies == [.alarmPress, .pipeTap, .canOpener, .sealPouch, .seatedCover, .pillowCover,
+                            .cabinBreath, .floorReach, .exitRehearsal, .quietCorner, .petExit, .waterOffer])
+        #expect(Set(studies).isDisjoint(with: VisualScene.available(in: review) + VisualScene.previews))
+        let id = "stuck-in-lift"
+        let original = try #require(files[id])
+        let selected = [id: original]
+        let exact = GuideLibrary(files: selected, withdrawals: list, showHidden: true)
+        #expect(VisualScene.studies(in: exact) == [.alarmPress, .cabinBreath])
+        let replacement = GuideLibrary(files: [id: original + Data([32])], withdrawals: list, showHidden: true)
+        #expect(replacement.guides.count == 1)
+        #expect(VisualScene.studies(in: replacement).isEmpty)
+        let withdrawn = Data(#"{"format":1,"withdrawn":[{"id":"stuck-in-lift","versions":[1],"date":"2026-12-27","reason":"Test"}]}"#.utf8)
+        let removed = GuideLibrary(files: selected, withdrawals: withdrawn, showHidden: true)
+        #expect(removed.withdrawals.contains(id, 1))
+        #expect(VisualScene.studies(in: removed).isEmpty)
+        #expect(VisualScene.studies(in: GuideLibrary(files: selected, withdrawals: Data(), showHidden: true)).isEmpty)
+        #else
+        #expect(studies.isEmpty)
+        #expect(VisualScene(rawValue: "alarmPress") == nil)
+        #endif
+    }
+
     @Test(arguments: VisualScene.allCases)
     func zoomAndLocalization(_ scene: VisualScene) {
         let start = SceneViewpoint.overview(scene)

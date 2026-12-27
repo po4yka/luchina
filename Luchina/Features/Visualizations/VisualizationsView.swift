@@ -21,6 +21,7 @@ extension VisualScene {
     @MainActor var availableNow: Bool {
         _ = PackageStore.shared.guideRevision
         return Self.previews.contains(self) || Self.available(in: .bundled).contains(self)
+            || Self.studies(in: .bundled).contains(self)
     }
 }
 
@@ -30,9 +31,19 @@ private struct VisualizationsView: View {
         let _ = PackageStore.shared.guideRevision
         List {
             Section { links(VisualScene.available(in: .bundled)) }
+            let studies = VisualScene.studies(in: .bundled)
+            if !studies.isEmpty {
+                Section {
+                    links(studies, preview: true)
+                } header: {
+                    Text(app.text("Movement studies", table: "Visualizations"))
+                } footer: {
+                    PreviewNotice()
+                }
+            }
             if !VisualScene.previews.isEmpty {
                 Section {
-                    links(VisualScene.previews)
+                    links(VisualScene.previews, preview: true)
                 } header: {
                     Text(app.text("Internal previews", table: "Visualizations"))
                 } footer: {
@@ -45,12 +56,12 @@ private struct VisualizationsView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    private func links(_ scenes: [VisualScene]) -> some View {
+    private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in
             NavigationLink {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
-                        if VisualScene.previews.contains(scene) { PreviewNotice() }
+                        if preview { PreviewNotice() }
                         if scene.availableNow {
                             VisualizationPlayer(scene: scene, gallery: true)
                         } else {

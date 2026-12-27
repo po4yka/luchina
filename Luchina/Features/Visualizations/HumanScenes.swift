@@ -2,7 +2,7 @@ import Foundation
 import simd
 
 // The profiles run from the first joint to the next. Dimensions belong to the pose.
-private extension SceneProfile {
+extension SceneProfile {
     static let palm = SceneProfile([
         [0, 0.58], [0.11, 0.65], [0.24, 0.75], [0.43, 0.91], [0.64, 0.99],
         [0.81, 1], [0.9, 0.97], [0.96, 0.77], [1, 0.24],
@@ -43,7 +43,8 @@ private extension SceneProfile {
     ])
 }
 
-private func phase(_ t: Float, _ start: Float, _ end: Float) -> Float {
+/// Ease a single movement within a pose sequence. Pause outside its interval.
+func phase(_ t: Float, _ start: Float, _ end: Float) -> Float {
     let x = max(0, min(1, (t - start) / (end - start)))
     return x * x * (3 - 2 * x)
 }
@@ -303,8 +304,8 @@ struct Mannequin {
     }
 }
 
-private extension SceneDrawing {
-    mutating func person(_ actor: Mannequin, reach: Float, grip: V3? = nil, grasp: Float = 0) {
+extension SceneDrawing {
+    private mutating func person(_ actor: Mannequin, reach: Float, grip: V3? = nil, grasp: Float = 0) {
         let up = actor.torso.act(vertical)
         let collar = actor.chest + up * 0.1
         let head = collar + up * 0.046 + vertical * 0.164
@@ -325,7 +326,7 @@ private extension SceneDrawing {
     }
 
     // Follow the front of the jacket. The hem and the zip show the tilt of the trunk.
-    mutating func jacket(_ actor: Mannequin) {
+    private mutating func jacket(_ actor: Mannequin) {
         func point(_ y: Float, _ z: Float = 0) -> V3 {
             actor.hip + actor.torso.act([0, y, z])
         }
@@ -379,7 +380,7 @@ private extension SceneDrawing {
         ball(point([0, -0.123, 0.101]), [0.124, 0.08, 0.08], .skin, rotation: look)
     }
 
-    mutating func leg(_ actor: Mannequin, side: Float) {
+    private mutating func leg(_ actor: Mannequin, side: Float) {
         let outward = actor.right * side
         let hip = actor.hip + outward * 0.146
         let knee = actor.knee + outward * 0.19
@@ -419,7 +420,7 @@ private extension SceneDrawing {
                rotation: simd_quatf(from: vertical, to: axis))
     }
 
-    mutating func arm(_ actor: Mannequin, side: Float, reach: Float, grip: V3?, grasp: Float) {
+    private mutating func arm(_ actor: Mannequin, side: Float, reach: Float, grip: V3?, grasp: Float) {
         let upper: Float = 0.415
         let lower: Float = 0.37
         let outward = actor.right * side

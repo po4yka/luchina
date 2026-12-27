@@ -24,6 +24,20 @@ struct SceneViewpoint: Equatable {
         case .body: (1.02, 0.16)
         case .pair: (0.31, 0.28)
         case .filter: (0.24, 0.19)
+        #if DEBUG
+        case .alarmPress: (0.76, 0.34)
+        case .pipeTap: (0.42, 0.36)
+        case .canOpener: (0.27, 0.96)
+        case .sealPouch: (0.36, 0.38)
+        case .seatedCover: (0.75, 0.29)
+        case .pillowCover: (0.16, 0.72)
+        case .cabinBreath: (0.47, 0.18)
+        case .floorReach: (-0.17, 0.95)
+        case .exitRehearsal: (0.48, 0.39)
+        case .quietCorner: (0.31, 0.42)
+        case .petExit: (0.41, 0.35)
+        case .waterOffer: (0.15, 0.27)
+        #endif
         }
         return Self(yaw: angles.0, elevation: angles.1)
     }

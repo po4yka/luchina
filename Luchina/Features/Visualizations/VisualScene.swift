@@ -5,6 +5,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case height, flashlight, compass
     case meeting, checkInTime, planCopies, localStatus, messageDraft, awaitReply
     case backpack, apartment, filter, hand, body, pair
+    #if DEBUG
+    case alarmPress, pipeTap, canOpener, sealPouch
+    case seatedCover, pillowCover, cabinBreath, floorReach
+    case exitRehearsal, quietCorner, petExit, waterOffer
+    #endif
 
     var id: String { rawValue }
 
@@ -39,6 +44,39 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         return examples + allCases.filter(active.contains)
     }
 
+    #if DEBUG
+    private struct StudySource: Decodable {
+        let guide: String
+        let step: Int
+        let version: Int
+        let content: String
+
+        func matches(_ document: GuideDocument) -> Bool {
+            document.medical && guide == document.id && version == document.version &&
+                content == document.bundledContent && step > 0 && step <= document.steps.count
+        }
+    }
+
+    private static let studySources: [String: StudySource] = {
+        guard let url = Bundle.main.url(forResource: "StudySources", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let sources = try? JSONDecoder().decode([String: StudySource].self, from: data) else { return [:] }
+        return sources
+    }()
+    #endif
+
+    // Kept separate from guideScene and available. A study can illustrate only part of a step.
+    static func studies(in library: GuideLibrary) -> [Self] {
+        #if DEBUG
+        allCases.filter { scene in
+            guard let source = studySources[scene.id] else { return false }
+            return library.guides.contains(where: source.matches)
+        }
+        #else
+        []
+        #endif
+    }
+
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
         guard let current = library.guides.first(where: { $0.id == guide.id }),
@@ -64,6 +102,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: "hand.raised"
         case .body: "figure.stand"
         case .pair: "person.2"
+        #if DEBUG
+        case .alarmPress: "hand.point.up.left.fill"
+        case .pipeTap: "waveform"
+        case .canOpener: "gearshape"
+        case .sealPouch: "doc.on.doc"
+        case .seatedCover: "chair"
+        case .pillowCover: "bed.double"
+        case .cabinBreath: "wind"
+        case .floorReach: "hand.tap"
+        case .exitRehearsal: "door.right.hand.open"
+        case .quietCorner: "person.2"
+        case .petExit: "pawprint"
+        case .waterOffer: "drop"
+        #endif
         }
     }
 
@@ -84,6 +136,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: app.text("Hand", table: "Visualizations")
         case .body: app.text("Body movement", table: "Visualizations")
         case .pair: app.text("Passing a case", table: "Visualizations")
+        #if DEBUG
+        case .alarmPress: app.text("Alarm button", table: "Visualizations")
+        case .pipeTap: app.text("Tap on a pipe", table: "Visualizations")
+        case .canOpener: app.text("Manual can opener", table: "Visualizations")
+        case .sealPouch: app.text("Waterproof pouch", table: "Visualizations")
+        case .seatedCover: app.text("On a chair", table: "Visualizations")
+        case .pillowCover: app.text("In bed", table: "Visualizations")
+        case .cabinBreath: app.text("Inside the lift", table: "Visualizations")
+        case .floorReach: app.text("Within reach", table: "Visualizations")
+        case .exitRehearsal: app.text("Exit rehearsal", table: "Visualizations")
+        case .quietCorner: app.text("Quiet corner", table: "Visualizations")
+        case .petExit: app.text("Leaving with pets", table: "Visualizations")
+        case .waterOffer: app.text("A neighbour’s offer", table: "Visualizations")
+        #endif
         }
     }
 
@@ -116,6 +182,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: app.text("The fingers curl and the thumb moves across them.", table: "Visualizations")
         case .body: app.text("The knees bend and the arms move forward.", table: "Visualizations")
         case .pair: app.text("Two people pass a case from one to the other.", table: "Visualizations")
+        #if DEBUG
+        case .alarmPress: app.text("A finger presses the button and lifts off. There is no reply yet.", table: "Visualizations")
+        case .pipeTap: app.text("The signal spreads from the point where the knuckles touch the pipe.", table: "Visualizations")
+        case .canOpener: app.text("The hand turns the crank. The opener then goes next to the cans.", table: "Visualizations")
+        case .sealPouch: app.text("The pouch closes after the copies and cash are inside.", table: "Visualizations")
+        case .seatedCover: app.text("The person stays seated and covers the head and neck with both arms.", table: "Visualizations")
+        case .pillowCover: app.text("The person turns face down. The pillow covers the head and neck.", table: "Visualizations")
+        case .cabinBreath: app.text("The chest moves as the person breathes. The vents remain open.", table: "Visualizations")
+        case .floorReach: app.text("The person reaches the alarm from the floor without standing up.", table: "Visualizations")
+        case .exitRehearsal: app.text("The group practises going through the same exit together.", table: "Visualizations")
+        case .quietCorner: app.text("The two people stay together with a familiar blanket, away from the exit.", table: "Visualizations")
+        case .petExit: app.text("The person and the pets cross the threshold together.", table: "Visualizations")
+        case .waterOffer: app.text("The neighbours talk before one of them offers to bring water.", table: "Visualizations")
+        #endif
         }
     }
 
@@ -139,6 +219,20 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: drawing.hand(t)
         case .body: drawing.body(t)
         case .pair: drawing.pair(t)
+        #if DEBUG
+        case .alarmPress: drawing.alarmPress(t)
+        case .pipeTap: drawing.pipeTap(t)
+        case .canOpener: drawing.canOpener(t)
+        case .sealPouch: drawing.sealPouch(t)
+        case .seatedCover: drawing.seatedCover(t)
+        case .pillowCover: drawing.pillowCover(t)
+        case .cabinBreath: drawing.cabinBreath(t)
+        case .floorReach: drawing.floorReach(t)
+        case .exitRehearsal: drawing.exitRehearsal(t)
+        case .quietCorner: drawing.quietCorner(t)
+        case .petExit: drawing.petExit(t)
+        case .waterOffer: drawing.waterOffer(t)
+        #endif
         }
         return drawing
     }

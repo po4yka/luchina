@@ -234,6 +234,10 @@ struct GuideLibrary {
         func visible(_ id: String, _ data: Data, _ review: Data?, bundled: Bool) -> GuideDocument? {
             guard var guide = try? GuideDocument.load(data, id: id), !list.contains(id, guide.version) else { return nil }
             if bundled && Self.appGuides.contains(id) { guide.bundledContent = GuideReview.content(data) }
+            #if DEBUG
+            // Only the hidden-guide review session can match a safety study to its bundled source.
+            if bundled && showHidden && guide.medical { guide.bundledContent = GuideReview.content(data) }
+            #endif
             let review = review.flatMap { try? JSONDecoder().decode(GuideReview.self, from: $0) }
             let approved = review?.approves(GuideReview.content(data)) == true
             // A package can change the text of an app guide, so it always needs a record.

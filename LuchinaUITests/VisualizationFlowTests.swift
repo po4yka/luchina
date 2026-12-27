@@ -3,10 +3,11 @@ import XCTest
 @MainActor final class VisualizationFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String, large: Bool = false) {
+    private func launch(_ locale: String, large: Bool = false, review: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", "on"]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
+        if review { app.launchArguments.append("-showHiddenGuides") }
         app.launch()
     }
 
@@ -88,6 +89,28 @@ import XCTest
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }
     }
+
+    #if DEBUG
+    func testMovementStudyOpensPausedAndCanBeReplayed() {
+        launch("en-001", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.alarmPress")
+        let play = app.buttons["scene.play"]
+        XCTAssertTrue(app.reach(play))
+        XCTAssertEqual(play.label, "Play")
+        let slider = app.sliders["scene.progress"]
+        slider.adjust(toNormalizedSliderPosition: 0.5)
+        capture("alarm-contact")
+        slider.adjust(toNormalizedSliderPosition: 1)
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
+        play.tap()
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap("scene.alarmPress")
+        XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
+    }
+    #endif
 
     func testMeetingExampleStaysOnTheCurrentStep() {
         launch("ru-GE", large: true)

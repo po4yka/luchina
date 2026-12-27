@@ -277,7 +277,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 27 December 2026
 
-In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Six more examples are available in Debug only.
+In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate review mode adds twelve movement studies.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
@@ -291,7 +291,7 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The register covers all **80 bundled cards and 655 steps**. Each step counts once, across both languages. Six steps have a working model in the app. The other entries are design proposals outside the app. They have no effect on the guide review or visibility.
+The register covers all **80 bundled cards and 655 steps**. Each step counts once, across both languages. Six steps have a model in a public guide. Debug studies count as proposals. They have no effect on guide approval or public access.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -309,11 +309,11 @@ The seven entries marked **Text first** need information that a model cannot est
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
 2. **Objects and places, 330 steps.** Reuse equipment (98), supplies (78), home (93) and terrain (61). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
 3. **Communication and decisions, 180 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
-4. **People, 145 steps.** Check the body (62), hand (37) and two-person (46) scenes at each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Keep unreleased safety work outside the public gallery.
+4. **People, 145 steps.** The [movement storyboards](guide-scenes/people/README.md) cover 58 guides. Each gives the view, initial support, motion and a check for the viewer. Four studies in each group run in Debug. The remaining 133 steps need models. Check the body (62), hand (37) and group (46) scenes at each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Keep unreleased safety work outside the public gallery.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.
 
-Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, stale content codes and activation of a hidden guide. They cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) ship with the app. A source change requires a new review of the full sequence before its content code can change.
+Run `python3 scripts/verify-guide-scenes.py` to count coverage or add a guide ID to inspect its steps. The [tests](../scripts/tests/test_guide_scenes.py) run in CI. They reject missing rows, stale content codes and activation of a hidden guide. They cannot verify the meaning of a picture. Only the [active sequences](../Luchina/Resources/GuideScenes.json) can appear in a guide. A source change requires a new review of the full sequence before its content code can change.
 
 ## Language rollout
 

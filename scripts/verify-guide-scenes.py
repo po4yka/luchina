@@ -13,10 +13,52 @@ RESOURCES = GUIDES["RESOURCES"]
 DESIGNS = RESOURCES.parents[1] / "docs" / "guide-scenes"
 FAMILIES = {"body", "hand", "pair", "equipment", "home", "terrain", "supplies", "communication", "decision"}
 GROUPS = ("immediate", "soon", "plan")
+PEOPLE = ("body", "hand", "pair")
 
 
 def read():
     return ({group: load(DESIGNS / f"{group}.json") for group in GROUPS}, load(RESOURCES / "GuideScenes.json"))
+
+
+def read_people():
+    return ({family: load(DESIGNS / "people" / f"{family}.json") for family in PEOPLE},
+            load(RESOURCES / "StudySources.json"))
+
+
+def check_people(groups, boards, studies):
+    """The first step is 1 in both the design register and the study file."""
+    expected = {f"{name}/{step}": (family, record, name, step)
+                for group in groups.values() for name, record in group.items()
+                for step, (family, _, _) in enumerate(record["steps"], 1) if family in PEOPLE}
+    used = set()
+    designs = {}
+    fields = ("view", "start", "motion", "check")
+    for family in PEOPLE:
+        board = boards[family]
+        keys = {key for key, (kind, *_) in expected.items() if kind == family}
+        require(set(board) == keys, f"{family}: check storyboards for {sorted(keys ^ set(board))}")
+        for key, row in board.items():
+            _, guide, name, step = expected[key]
+            require(isinstance(row, dict) and set(row) == set(fields) | {"scene", "content"},
+                    f"{key}: invalid storyboard fields")
+            require(row["content"] == guide["content"], f"{key}: stale storyboard")
+            require(all(isinstance(row[k], str) and row[k].strip() for k in fields)
+                    and len({row[k] for k in fields}) == len(fields), f"{key}: incomplete storyboard")
+            design = tuple(row[k].strip() for k in fields)
+            require(design not in designs, f"{key}: duplicate storyboard of {designs.get(design)}")
+            designs[design] = key
+            scene = row["scene"]
+            if scene is None:
+                continue
+            require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
+            source = studies[scene]
+            require(isinstance(source, dict) and type(source.get("step")) is int
+                    and type(source.get("version")) is int and source == {
+                        "guide": name, "step": step, "version": guide["version"], "content": guide["content"]
+                    }, f"{key}: stale study {scene}")
+            used.add(scene)
+    require(used == set(studies), f"Studies without a storyboard: {sorted(set(studies) - used)}")
+    return len(expected), len(used)
 
 
 def check(groups, active):
@@ -65,6 +107,8 @@ def main():
     args = parser.parse_args()
     groups, active = read()
     counts, families = check(groups, active)
+    boards, studies = read_people()
+    total, previews = check_people(groups, boards, studies)
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
         if group is None:
@@ -73,6 +117,13 @@ def main():
         for number, (family, action, test) in enumerate(group[args.guide]["steps"], 1):
             state = active[args.guide]["steps"][number - 1] if args.guide in active else "design only"
             print(f"{number}. {family} · {state}\n   {source['steps'][number - 1]['text']['en']}\n   {action}\n   {test}")
+            if family in PEOPLE:
+                row = boards[family][f"{args.guide}/{number}"]
+                for field in ("view", "start", "motion", "check"):
+                    print(f"   {field.title()}: {row[field]}")
+                if row["scene"]:
+                    print(f"   Debug study: {row['scene']}")
+    print(f"Checked {total} movement storyboards and {previews} Debug studies.")
     for group in GROUPS:
         print(group, *(f"{counts[group, field]} {field}" for field in ("guides", "active", "planned", "text")))
     print(f"Checked {sum(counts[g, 'guides'] for g in GROUPS)} guides and {sum(families.values())} steps.")

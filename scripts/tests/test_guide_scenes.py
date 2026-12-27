@@ -27,6 +27,26 @@ class GuideSceneTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Missing designs"):
             self.check()
 
+    def test_movement_storyboards(self):
+        boards, studies = verifier["read_people"]()
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (145, 12))
+
+    def test_each_movement_stays_with_its_source(self):
+        for change, error in [
+            (lambda b, s: b["body"].pop("earthquake/6"), "check storyboards"),
+            (lambda b, s: b["hand"]["go-bag/4"].update(view=" "), "incomplete storyboard"),
+            (lambda b, s: b["body"]["earthquake/6"].update(b["body"]["earthquake/4"]), "duplicate storyboard"),
+            (lambda b, s: b["pair"]["pets/1"].update(content="stale"), "stale storyboard"),
+            (lambda b, s: s["pillowCover"].update(step=6), "stale study"),
+            (lambda b, s: s["alarmPress"].update(step=True), "stale study"),
+            (lambda b, s: b["hand"]["go-bag/4"].update(scene=None), "without a storyboard"),
+        ]:
+            with self.subTest(error=error):
+                boards, studies = verifier["read_people"]()
+                change(boards, studies)
+                with self.assertRaisesRegex(ValueError, error):
+                    verifier["check_people"](self.groups, boards, studies)
+
     def test_extra_step(self):
         steps = self.groups["plan"]["share-status"]["steps"]
         steps.append(steps[-1])
