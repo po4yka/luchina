@@ -32,6 +32,8 @@ struct PackageManifest: Codable, Equatable, Sendable {
     let license: String
     let attribution: String
     let source: URL
+    /// The license permits a copy for another person. A missing value means no.
+    let redistribution: Bool?
     let size: Int64
     let files: [File]
 

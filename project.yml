@@ -61,11 +61,12 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: io.github.po4yka.luchina
         SWIFT_OBJC_BRIDGING_HEADER: Luchina/Data/Books/Books-Bridging.h
+        CODE_SIGN_ENTITLEMENTS: Luchina/Luchina.entitlements
         # The build adds the other keys. A list of Bonjour services has no build setting.
         INFOPLIST_FILE: Luchina/Info.plist
         INFOPLIST_KEY_CFBundleDisplayName: Luchina
         INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription: Exchange statuses, messages and the plan with trusted iPhones nearby.
-        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find trusted iPhones nearby to exchange statuses, messages and the plan without internet.
+        INFOPLIST_KEY_NSLocalNetworkUsageDescription: Find iPhones nearby to exchange statuses, messages, the plan, files and books without internet.
         INFOPLIST_KEY_NSCameraUsageDescription: Photograph a package to read its label, scan a document, or scan a code from the iPhone of a family member.
         INFOPLIST_KEY_NSFaceIDUsageDescription: Unlock your family plan, meeting points and supplies.
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: Show your position on the map, your coordinates, true north, the Sun and the stars, or add your location to a status when you ask for it.

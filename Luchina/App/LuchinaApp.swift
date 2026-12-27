@@ -218,6 +218,7 @@ private struct MainTabs: View {
         .overlay { if phase != .active { PrivacyCover() } }
         .modifier(SceneCover())
         .modifier(ShelterUpkeep())
+        .modifier(SharingNotice())
         .onChange(of: phase) { _, next in
             if next == .background {
                 // A guide can tell the user to call, so show the same step after the call.

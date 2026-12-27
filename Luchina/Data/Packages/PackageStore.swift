@@ -212,6 +212,49 @@ final class PackageStore {
         }
     }
 
+    /// Installs a package whose files come from an iPhone nearby or from a folder. The checks are the same as for a download.
+    /// `fetch` writes the complete file and can continue an incomplete one. A failure keeps the received files.
+    func add(_ package: SignedPackage, fetch: @escaping @Sendable (PackageManifest.File, URL) async throws -> Void) async throws {
+        let manifest = try package.open(keys: trust.keys, app: trust.app)
+        guard manifest.canBeShared else { throw ShareError.notPermitted }
+        let id = manifest.id
+        let (results, report) = AsyncStream.makeStream(of: Result<Void, any Error>.self)
+        enqueue(id) { store in
+            do {
+                try await store.receive(package, fetch)
+                report.yield(.success(()))
+            } catch { report.yield(.failure(error)) }
+            store.refresh()
+            report.finish()
+        }
+        for await result in results { return try result.get() }
+        throw CancellationError()
+    }
+
+    private func receive(_ package: SignedPackage, _ fetch: @Sendable (PackageManifest.File, URL) async throws -> Void) async throws {
+        let folder = folder
+        try folder.prepare()
+        let id = try package.open(keys: trust.keys, app: trust.app).id
+        guard transfers[id]?.state != .checking else { throw PackageError.storage }
+        await halt(id)
+        let manifest = try folder.stage(package, for: id)
+        // The user can continue with a download if there is a server.
+        folder.setStop(.init(error: nil, received: 0), id)
+        if transfers[id] != nil { transfers[id] = Transfer(manifest: manifest, state: .paused, received: [:]) }
+        let missing = folder.missing(manifest)
+        guard freeSpace >= missing.reduce(0, { $0 + $1.size }) + Self.reserve else { throw PackageError.noSpace }
+        for file in missing {
+            let partial = folder.partialFile(id, manifest.version, file.path)
+            try await fetch(file, partial)
+            try folder.receive(partial, id: id, version: manifest.version, path: file.path)
+        }
+        try await Task.detached(priority: .userInitiated) { try folder.install(id) }.value
+        transfers[id] = nil
+    }
+
+    /// The books that the user can give to another person.
+    var shareable: [InstalledPackage] { installed.values.filter(\.manifest.canBeShared) }
+
     /// Reads the installed packages again.
     func refresh() {
         let found = folder.installed()

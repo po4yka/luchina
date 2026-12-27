@@ -27,6 +27,10 @@ struct ExchangeView: View {
                     Text(app.text("Trusted iPhones exchange statuses, messages and the plan without internet. They cannot read your supplies, medicines, photos or documents.", table: "Exchange"))
                 }
                 if plan.exchange?.active.isEmpty == false { NearbySection() }
+                CarryingSection()
+                if plan.exchange != nil {
+                    Section { NavigationLink(app.text("Large files", table: "Sharing")) { FilesView() }.accessibilityIdentifier("exchange.files") }
+                }
                 Section {
                     if plan.me == nil {
                         OwnerPicker(plan: plan)
@@ -123,6 +127,7 @@ struct PeerView: View {
                         Text(app.text("Codes work without Bluetooth and Wi-Fi. They contain a receipt and everything that waits for this iPhone.", table: "Exchange"))
                     }
                     NearbySection()
+                    CarrierSection(id: id)
                 }
                 let waiting = exchange.pending(for: id).filter { $0.withdrawn != true }
                 if !waiting.isEmpty {
@@ -273,6 +278,7 @@ struct ThreadView: View {
                             : app.text("The message stays saved until the other iPhone is near and confirms it.", table: "Exchange"))
                     }
                     NearbySection()
+                    CarrierSection(id: id)
                 }
             }
             .scrollDismissesKeyboard(.interactively)

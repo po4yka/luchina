@@ -13,6 +13,15 @@ extension Session {
         return answer
     }
 
+    /// Saves the change before the answers go out.
+    func answerRelay(_ packet: Data, from peer: UUID) throws -> [RelayMessage] {
+        guard var plan = household else { throw ExchangeError.notSaved }
+        let old = plan
+        let answers = try plan.answerRelay(packet, from: peer)
+        guard plan == old || update(reserve: Self.reserve, { $0 = plan }) else { throw ExchangeError.notSaved }
+        return answers
+    }
+
     /// Runs a change that can fail for a reason that the user must see.
     func exchange<T>(incoming: Bool = false, _ edit: (inout Household) throws -> T) throws -> T {
         guard var plan = household else { throw ExchangeError.notSaved }
@@ -44,6 +53,7 @@ final class Nearby {
         didSet { KeepAwake.set(peers.values.contains { $0 != .notFound }, for: self) }
     }
     let copies: CopyExchange
+    let files: FileTransfer
     @ObservationIgnored private let session: Session
     @ObservationIgnored private let makeCarriers: () -> [any Carrier]
     @ObservationIgnored private let patience: Duration
@@ -63,6 +73,10 @@ final class Nearby {
         var written: Set<UUID> = []
         /// The recovery copies that this connection offered.
         var offered: Set<UUID> = []
+        /// The envelopes that this connection named, offered and delivered. Each delivery occurs once for each connection.
+        var live: [Data]?
+        var tagged: Set<Data> = []
+        var delivered: Set<Data> = []
         /// A copied first message proves nothing. Only a readable packet shows that the peer is there.
         var confirmed = false
 
@@ -76,6 +90,7 @@ final class Nearby {
     init(session: Session, patience: Duration = .seconds(45), carriers: @escaping () -> [any Carrier] = { [WiFiCarrier(), BluetoothCarrier()] }) {
         self.session = session
         copies = CopyExchange(session: session)
+        files = FileTransfer(session: session)
         self.patience = patience
         makeCarriers = carriers
     }
@@ -109,6 +124,7 @@ final class Nearby {
 
     func stop() {
         // A lock removes the copies from memory. The Stop button keeps the parts for the next connection.
+        if session.household == nil || session.hidden { files.stop() }
         if session.household == nil { copies.reset() } else { copies.pause() }
         guard running else { return }
         giveUp()
@@ -236,6 +252,8 @@ final class Nearby {
                 peers[connection.peer] = .connected
                 if CopyPacket.isCopy(packet) {
                     if let answer = try copies.answer(packet, from: connection.peer) { await transmit(answer, connection) }
+                } else if isRelay(packet: packet) {
+                    await answerRelay(packet, connection)
                 } else if try session.ingest(packet, from: connection.peer) || first && !caller { await sendReceipt(connection) }
             } catch ExchangeError.removedDevice, ExchangeError.unknownDevice, ExchangeError.notSaved {
                 break
@@ -262,6 +280,31 @@ final class Nearby {
         }
     }
 
+    /// A failure here concerns only the envelope. The direct exchange continues.
+    private func answerRelay(_ packet: Data, _ connection: Connection) async {
+        let old = session.household?.exchange?.relay
+        guard let answers = try? session.answerRelay(packet, from: connection.peer) else { return }
+        for answer in answers {
+            if case let .deliver(envelope) = answer, !connection.delivered.insert(envelope.id).inserted { continue }
+            if let packet = encodeRelay(message: answer) { await transmit(packet, connection) }
+        }
+        guard session.household?.exchange?.relay != old else { return }
+        // The envelope can be for an iPhone that is also connected now.
+        for other in connections where other !== connection { run { [weak self] in await self?.send(other) } }
+    }
+
+    private func sendEnvelopes(_ connection: Connection) async {
+        guard let exchange = session.household?.exchange, exchange.peer(connection.peer)?.removed == nil else { return }
+        let live = exchange.liveEnvelopes(at: connection.peer)
+        let tags = exchange.envelopeTags(for: connection.peer).filter { !connection.tagged.contains($0.id) }
+        let changed = connection.live != live
+        connection.live = live
+        connection.tagged.formUnion(tags.map(\.id))
+        // An empty list also counts: it tells the carrier to delete the earlier envelopes.
+        if changed, let packet = encodeRelay(message: .live(ids: live)) { await transmit(packet, connection) }
+        if !tags.isEmpty, let packet = encodeRelay(message: .offer(tags: tags)) { await transmit(packet, connection) }
+    }
+
     private func transmit(_ packet: Data, _ connection: Connection) async {
         guard let bytes = connection.secure.encrypt(message: packet), (try? await connection.link.send(bytes)) != nil else {
             return connection.link.close()
@@ -279,6 +322,7 @@ final class Nearby {
         if let offer = copies.offer(for: connection.peer), connection.offered.insert(offer.copy).inserted {
             await transmit(offer.packet, connection)
         }
+        await sendEnvelopes(connection)
         while let exchange = session.household?.exchange, exchange.peer(connection.peer)?.removed == nil,
               let item = exchange.pending(for: connection.peer).first(where: { !connection.written.contains($0.id) }), let packet = item.bytes {
             connection.written.insert(item.id)

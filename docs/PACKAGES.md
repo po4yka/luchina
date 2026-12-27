@@ -63,6 +63,7 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. |
 | `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. |
 | `license`, `attribution`, `source` | Required text and an HTTPS address. The app shows them before the download. |
+| `redistribution` | Optional. `true` only if the license permits a copy for another person. A missing value means no. Only then can the user [share](SHARING.md#share-nearby) a book. |
 | `size` | The sum of the file sizes in bytes. It is the size of the download and of the installed package. |
 | `files` | 1–1,000 files. Each file has 1 byte or more. The total is 1 TB or less. |
 

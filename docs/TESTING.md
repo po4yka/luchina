@@ -119,7 +119,7 @@ For the date regression, use 8 January as the printed date. Check the list befor
 
 ### Two simulators
 
-Two simulators on one Mac use the local network of the Mac. A simulator has no Bluetooth and no camera. The debug launch argument `-simulateCodes` replaces the camera with a file.
+[Relay, local sharing and large files](SHARING.md#tests) has its own tests. Two simulators on one Mac use the local network of the Mac. A simulator has no Bluetooth and no camera. The debug launch argument `-simulateCodes` replaces the camera with a file.
 
 1. Install a debug build on two simulators. Launch both with `-isolatedInventoryTests -simulateCodes /tmp/luchina-codes.txt`.
 2. On the first simulator, enter a name for yourself, add a second member and open Family → Trusted iPhones → Invite a member. On the second, tap Scan a code → Simulate the camera → Trust this iPhone. On the first, tap Scan the answer → Simulate the camera → Trust this iPhone.

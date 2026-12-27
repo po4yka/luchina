@@ -234,6 +234,11 @@ struct PackageFolder: Sendable {
         try? data.write(to: resumeFile(id, version, path), options: .atomic)
     }
 
+    /// The incomplete file from an iPhone nearby. It stays for the next connection.
+    func partialFile(_ id: String, _ version: Int, _ path: String) -> URL {
+        stagingRoot.appending(path: "\(id)/nearby-\(version)-" + path.replacing("/", with: ":"))
+    }
+
     /// The data works only once.
     func takeResume(id: String, version: Int, path: String) -> Data? {
         let url = resumeFile(id, version, path)

@@ -51,6 +51,12 @@ struct Vault {
             plan.members.append(member)
             plan.setOwner(plan.members[0].id)
             try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: member.name), member: member.id, knowsMeAs: plan.members[0].id)
+            if ProcessInfo.processInfo.arguments.contains("-secondPeer") {
+                var other = Member()
+                other.name = "Cid"
+                plan.members.append(other)
+                try plan.trust(DeviceCard(device: UUID(), keys: DeviceKeys().open, person: other.name), member: other.id, knowsMeAs: plan.members[0].id)
+            }
             try vault.write(plan)
         }
         return vault
