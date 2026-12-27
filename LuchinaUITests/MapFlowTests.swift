@@ -24,9 +24,14 @@ final class MapFlowTests: XCTestCase {
         app.launch()
         tap(app.tabBars.buttons.element(boundBy: 3))
         XCTAssertTrue(element("map.empty").waitForExistence(timeout: 8))
-        XCTAssertTrue(app.buttons["private.unlock"].exists)
         capture("empty-\(locale)")
-        tap(app.buttons["map.packages"])
+        // The list creates a row only near the visible part. With large text, the last row is below it.
+        XCTAssertTrue(app.reach(app.buttons["private.unlock"]))
+        let packages = app.buttons["map.packages"]
+        // XCTest reports a row behind the navigation bar as hittable, but the bar gets the tap.
+        let bar = app.navigationBars.firstMatch
+        for _ in 0 ..< 6 where !packages.exists || packages.frame.minY < bar.frame.maxY { app.swipeDown() }
+        tap(packages)
         tap(app.buttons["packages.check"])
         tap(app.buttons["package.map.andorra"])
         tap(app.buttons["package.download"])

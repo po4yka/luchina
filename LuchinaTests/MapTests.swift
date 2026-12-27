@@ -420,9 +420,11 @@ private func archive(_ root: Data = directory([(0, 1, 4, 0)]), metadata: Data = 
     #expect(next.area == nil)
     if case .failed = next.state {} else { Issue.record("The damaged map has no error") }
     // The last selection wins, also when an earlier one needs more time.
-    async let first: Void = next.open(packages, select: "map.a")
-    async let second: Void = next.open(packages, select: "map.b")
-    _ = await (first, second)
+    // An immediate task runs up to its first suspension, so the first request always starts before the second one.
+    let first = Task.immediate { await next.open(packages, select: "map.a") }
+    #expect(settings.string(forKey: "mapArea") == "map.a" && next.area == nil)
+    await next.open(packages, select: "map.b")
+    await first.value
     #expect(next.area?.manifest.id == "map.b" && settings.string(forKey: "mapArea") == "map.b")
     // Another map opens after the failure, and a removal closes the map.
     await next.open(packages, select: "map.a")
