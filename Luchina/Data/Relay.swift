@@ -259,8 +259,8 @@ extension Household {
             do { needsReceipt = try next.ingest(bytes, from: sender, at: date) || needsReceipt } catch { complete = false }
         }
         let isNew = next.exchange?.peer(sender)?.received != value.peer(sender)?.received
-        let onItsWay = value.relay?.given.contains { $0.carrier == peer && $0.recipient == sender && $0.events.isEmpty && $0.expires > date && ($0.envelope != nil || $0.accepted != nil) } == true
-        // A carrier that repeats an envelope cannot cause more work or a new receipt each time.
+        let onItsWay = value.relay?.given.contains { $0.carrier == peer && $0.recipient == sender && $0.events.isEmpty && ($0.envelope != nil || $0.accepted != nil) } == true
+        // `pruneRelay` removed an expired receipt. A carrier that repeats an envelope cannot cause more work or a new receipt each time.
         if needsReceipt, isNew || !onItsWay {
             // Only the receipt goes back the same way. The user decides which messages go to a carrier.
             try next.exchange?.seal(to: sender, through: peer, events: [], at: date)

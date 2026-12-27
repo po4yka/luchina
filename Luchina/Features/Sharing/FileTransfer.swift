@@ -138,6 +138,12 @@ final class FileTransfer {
     func receive(from id: UUID) {
         guard access(to: id) != nil else { return }
         begin(id)
+        #if DEBUG && targetEnvironment(simulator)
+        if UserDefaults.standard.bool(forKey: "simulateLostFile") {
+            state = .lost(FileOffer(name: "synthetic-map-of-the-country.pmtiles", size: 5_000_000_000, sha256: String(repeating: "0", count: 64)), 2_500_000_000)
+            return
+        }
+        #endif
         state = .searching
         search.start(routes) { [weak self] in self?.hosts = $0 } onProblem: { [weak self] in self?.networkProblem = $0 }
         work = Task {

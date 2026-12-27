@@ -276,6 +276,11 @@ final class PackageStore {
         installed = found.packages
         unreadable = found.unreadable.union(folder.unreadableStaging())
         unfinished = folder.unfinished().filter { receiving != $0.manifest.id && transfers[$0.manifest.id] == nil }.map { Unfinished(manifest: $0.manifest, received: $0.received) }
+        #if DEBUG && targetEnvironment(simulator)
+        if settings.bool(forKey: "simulateUnfinishedBook"), let manifest = try? PackageManifest.read(Data(#"{"format":1,"id":"book.synthetic","type":"book","version":1,"minimumApp":"0.1.0","name":{"en":"Synthetic book with a long title","ru":"Учебная книга с длинным названием"},"published":"2026-12-26","license":"CC0-1.0","attribution":"Synthetic data","source":"https://example.com/","size":5000000000,"files":[{"path":"book.zim","size":5000000000,"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}]}"#.utf8), app: trust.app) {
+            unfinished = [Unfinished(manifest: manifest, received: 2_500_000_000)]
+        }
+        #endif
         if !connected, !sessions.isEmpty { Task { await reconnect() } }
     }
 

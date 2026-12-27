@@ -306,6 +306,8 @@ private extension Household {
         try trio.ann.give(to: ben, through: cid, at: start)
         meet(&trio.ann, &trio.cid)
         meet(&trio.cid, &trio.ben)
+        // The receipt of Ben waits until he meets the carrier again.
+        meet(&trio.ben, &trio.cid)
         meet(&trio.cid, &trio.ann)
         #expect(trio.ann.texts.isEmpty && trio.ben.given.allSatisfy { $0.events.isEmpty })
         #expect(trio.ann.exchange?.outgoing.map(\.state) == [.received])
@@ -338,14 +340,15 @@ private extension Household {
         #expect(try trio.ben.answerRelay(packet, from: cid, receiptOnly: true, at: start).isEmpty && trio.ben.texts.isEmpty)
         // A gap that is too large refuses the event.
         var strict = trio.ben
-        strict.exchange?.peers[strict.exchange!.peers.firstIndex { $0.id == ann }!].order = 0
         let index = try #require(trio.ann.exchange?.peers.firstIndex { $0.id == ben })
         var far = trio.ann
         far.exchange?.peers[index].counter = 5000
         try far.sendMessage("Far", to: ben, at: start)
         try far.give(to: ben, through: cid, at: start)
-        let bad = try #require(encodeRelay(message: .deliver(envelope: #require(far.given.last?.envelope))))
-        #expect(try strict.answerRelay(bad, from: cid, at: start).isEmpty && strict.texts == ["Hello"])
+        let distant = try #require(far.given.last?.envelope)
+        let bad = try #require(encodeRelay(message: .deliver(envelope: distant)))
+        let answers = try strict.answerRelay(bad, from: cid, at: start)
+        #expect(answers.isEmpty && strict.texts == ["Hello"] && ann != ben)
 
         #expect(try trio.ben.answerRelay(packet, from: cid, at: start).count == 1)
         let first = try #require(trio.ben.given.first).id
@@ -357,6 +360,7 @@ private extension Household {
         // An unusable key of one iPhone does not hide the envelopes of another one.
         let zero = PublicKeys(signing: Data(count: 32), sealing: Data(count: 32), link: Data(count: 32))
         try trio.ann.trust(DeviceCard(device: UUID(), keys: zero, person: "Zoe"), member: UUID(), knowsMeAs: UUID(), at: later)
+        meet(&trio.ben, &trio.cid, at: later)
         meet(&trio.cid, &trio.ann, at: later)
         #expect(trio.ann.exchange?.outgoing.map(\.state) == [.received])
     }
@@ -474,6 +478,26 @@ private extension Household {
         let second = Session()
         await second.unlock(AppLocale(language: .english, region: "001")) { _ in vault }
         #expect(second.household == nil && second.error != nil && !second.update { $0.city = "New" } && bad.payload == kept)
+    }
+
+    @Test func `an almost full plan still reads the receipt in an envelope`() async throws {
+        var trio = try Trio()
+        let (ann, ben, cid) = (trio.ann.thisDevice, trio.ben.thisDevice, trio.cid.thisDevice)
+        try trio.ben.sendMessage("Question", to: ann)
+        _ = try trio.ann.ingest(#require(trio.ben.exchange?.pending(for: ann).first?.bytes))
+        try trio.ann.sendMessage("Answer", to: ben)
+        try trio.ann.give(to: ben, through: cid)
+        let envelope = try #require(trio.ann.given.first?.envelope)
+        let packet = try #require(encodeRelay(message: .deliver(envelope: envelope)))
+        // Only the last 2 MiB are free. They are for the user of this iPhone.
+        trio.ben.windowNote = String(repeating: "x", count: PlanBackup.limit - 2 * 1024 * 1024)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, cloudKitDatabase: .none)
+        let vault = try Vault(context: ModelContext(ModelContainer(for: EncryptedPlan.self, configurations: config)), key: SymmetricKey(size: .bits256))
+        try vault.write(trio.ben)
+        let session = Session()
+        await session.unlock(AppLocale(language: .english, region: "001")) { _ in vault }
+        #expect(try session.answerRelay(packet, from: cid).isEmpty)
+        #expect(session.household?.exchange?.outgoing.map(\.state) == [.received] && session.household?.texts.isEmpty == true)
     }
 
     @Test func `a backup has no envelopes`() throws {

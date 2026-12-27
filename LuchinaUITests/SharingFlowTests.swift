@@ -54,7 +54,7 @@ final class SharingFlowTests: XCTestCase {
 
     /// The new screens at the largest text size. Run it also on a small iPhone.
     func testNewScreensWithTheLargestText() {
-        launch(["-trustedPeer", "-secondPeer", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"], locale: "ru-GE")
+        launch(["-trustedPeer", "-secondPeer", "-simulateUnfinishedBook", "YES", "-simulateLostFile", "YES", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"], locale: "ru-GE")
         app.openTab(1)
         tap(app.buttons["private.unlock"])
         tap(any("family.exchange"))
@@ -62,12 +62,16 @@ final class SharingFlowTests: XCTestCase {
         capture("large-carrier")
         tap(any("exchange.files"))
         XCTAssertTrue(app.reach(app.buttons["files.send"]))
-        XCTAssertTrue(app.reach(app.buttons["files.receive"]))
         capture("large-files")
+        tap(app.buttons["files.receive"])
+        XCTAssertTrue(any("files.lost").appears())
+        XCTAssertTrue(app.reach(app.buttons["files.stop"]))
+        capture("large-lost")
         app.openTab(0)
         tap(any("now.tools"))
         tap(app.buttons["tool.sharing"])
         XCTAssertTrue(app.reach(any("sharing.empty")))
+        XCTAssertTrue(app.reach(app.buttons["sharing.unfinished.remove"]))
         capture("large-sharing")
         tap(app.buttons["sharing.files"])
         XCTAssertTrue(app.reach(app.buttons["drive.import"]))

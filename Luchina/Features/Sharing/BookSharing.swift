@@ -17,9 +17,13 @@ final class BookSharing {
         var connected: Bool
         var gateways: Set<String>
 
+        /// Many routers use the same link-local address, so it proves nothing if there is another one.
+        var routable: Set<String> { gateways.filter { !$0.lowercased().hasPrefix("fe80") } }
+
         /// A second address of the same router can appear later.
         func isSame(as other: Self) -> Bool {
-            connected == other.connected && (gateways.isEmpty || other.gateways.isEmpty || !gateways.isDisjoint(with: other.gateways))
+            let (mine, others) = routable.isEmpty || other.routable.isEmpty ? (gateways, other.gateways) : (routable, other.routable)
+            return connected == other.connected && (mine.isEmpty || others.isEmpty || !mine.isDisjoint(with: others))
         }
     }
 
@@ -73,6 +77,8 @@ final class BookSharing {
     private func handle(_ event: ShareServer.Event) {
         switch event {
         case .ready: state = .on
+        // The listener can report a lost network before the path does.
+        case .failed where state == .on: interrupt(.network)
         case let .failed(refused):
             stop()
             state = .failed(refused: refused)
@@ -96,7 +102,7 @@ final class BookSharing {
     func update(_ mark: NetworkMark) {
         guard isOn else { return }
         if let network, !network.isSame(as: mark) { return interrupt(.network) }
-        if network?.gateways.isEmpty != false { network = mark }
+        if network?.routable.isEmpty != false { network = mark }
     }
 
     /// Stops if an offered item changed or is gone. A new item does not change the offer.
@@ -138,7 +144,7 @@ final class BookReceiver {
         var id: String { manifest.id }
     }
 
-    enum Problem: Equatable { case refusedAccess, noNetwork, notReachable }
+    enum Problem: Equatable { case refusedAccess, noNetwork }
 
     private(set) var hosts: [ShareHost] = []
     private(set) var host: ShareHost?
@@ -148,6 +154,8 @@ final class BookReceiver {
     /// Entries without a correct signature, without the permission or for a later app.
     private(set) var refused = 0
     private(set) var problem: Problem?
+    /// The selected iPhone did not answer. Only another selection changes this.
+    private(set) var unreachable = false
     private(set) var searching = false
     @ObservationIgnored private let packages: PackageStore
     @ObservationIgnored private let news: BulletinStore
@@ -167,8 +175,7 @@ final class BookReceiver {
         searching = true
         problem = nil
         search.start([.books]) { [weak self] in self?.hosts = $0.filter { $0.name != BookSharing.shared.name || !BookSharing.shared.isOn } } onProblem: { [weak self] in
-            guard let self else { return }
-            if let refused = $0 { problem = refused ? .refusedAccess : .noNetwork } else if problem != .notReachable { problem = nil }
+            self?.problem = $0.map { $0 ? .refusedAccess : .noNetwork }
         }
     }
 
@@ -177,7 +184,7 @@ final class BookReceiver {
         work?.cancel()
         client?.close()
         (client, work, host, hosts, searching, loading) = (nil, nil, nil, [], false, false)
-        (offers, bulletins, refused) = ([], [], 0)
+        (offers, bulletins, refused, unreachable) = ([], [], 0, false)
         KeepAwake.set(false, for: self)
     }
 
@@ -186,9 +193,9 @@ final class BookReceiver {
         work?.cancel()
         client?.close()
         self.host = host
-        (offers, bulletins, refused, problem, loading) = ([], [], 0, nil, true)
+        (offers, bulletins, refused, unreachable, loading) = ([], [], 0, false, true)
         work = Task {
-            do { try await load(host) } catch { if !Task.isCancelled { problem = .notReachable } }
+            do { try await load(host) } catch { if !Task.isCancelled { unreachable = true } }
             if self.host == host { loading = false }
         }
     }
@@ -296,7 +303,7 @@ extension Error {
         case .notPermitted: return app.text("The signed description does not permit a copy.", table: "Sharing")
         case .storage: return app.text("The data was not saved. Check the free space.", table: "Sharing")
         case .noNetwork: return app.text("The local network is not available.", table: "Sharing")
-        case .unreadable: return app.text("The file is not readable. Connect the drive and select the file again.", table: "Sharing")
+        case .unreadable: return app.text("The file is empty or not readable. Check the drive and select the file again.", table: "Sharing")
         case .changed: return app.text("The other iPhone now offers another file. The received part stays.", table: "Sharing")
         case nil: break
         }

@@ -175,12 +175,9 @@ private struct ReceiveBooksView: View {
                 if receiver.hosts.isEmpty {
                     Label(app.text("Searching…", table: "Exchange"), systemImage: "magnifyingglass").foregroundStyle(.secondary)
                 }
-                if let problem = receiver.problem {
-                    switch problem {
-                    case .refusedAccess, .noNetwork: NetworkProblem(refused: problem == .refusedAccess)
-                    case .notReachable:
-                        Label(app.text("The iPhone did not answer. Select it again.", table: "Sharing"), systemImage: "exclamationmark.triangle").accessibilityIdentifier("receive.unreachable")
-                    }
+                if let problem = receiver.problem { NetworkProblem(refused: problem == .refusedAccess) }
+                if receiver.unreachable {
+                    Label(app.text("The iPhone did not answer. Select it again.", table: "Sharing"), systemImage: "exclamationmark.triangle").accessibilityIdentifier("receive.unreachable")
                 }
             } header: { Text(app.text("Offers on this network", table: "Sharing")) } footer: {
                 Text(app.text("Select the name that you see on the screen of the other iPhone. Both iPhones must be on the same Wi-Fi network. Luchina checks the signature of each item.", table: "Sharing"))
@@ -193,7 +190,7 @@ private struct ReceiveBooksView: View {
                         Button(app.text("Save bulletins — \(receiver.bulletins.count)", table: "Sharing"), systemImage: "square.and.arrow.down") { receiver.saveBulletins() }
                             .accessibilityIdentifier("receive.bulletins")
                     }
-                    if !receiver.loading, receiver.problem == nil, receiver.offers.isEmpty, receiver.bulletins.isEmpty {
+                    if !receiver.loading, !receiver.unreachable, receiver.offers.isEmpty, receiver.bulletins.isEmpty {
                         Text(app.text("There is nothing new for this iPhone.", table: "Sharing")).foregroundStyle(.secondary).accessibilityIdentifier("receive.none")
                     }
                 } footer: {

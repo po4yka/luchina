@@ -91,7 +91,7 @@ struct CarryingSection: View {
                     LabeledContent(app.text("Sealed messages on this iPhone", table: "Sharing"), value: waiting, format: .number.locale(app.locale)).accessibilityIdentifier("carrier.waiting")
                 }
             } footer: {
-                Text(app.text("You cannot read these messages. This iPhone gives them only to iPhones that you trust, and only while you use Connect nearby. It deletes them after 3 days, when you next open the plan, or when you turn this off.", table: "Sharing"))
+                Text(app.text("You cannot read these messages. This iPhone gives them only to iPhones that you trust, and only while you use Connect nearby. It deletes them when you open the plan after 3 days, or when you turn this off.", table: "Sharing"))
             }
         }
     }

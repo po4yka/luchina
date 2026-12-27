@@ -278,6 +278,9 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
             #expect(!sharing.isOn && sharing.interruption == .network)
         }
         #expect(home.isSame(as: .init(connected: true, gateways: ["192.168.1.1", "fe80::1"])))
+        // The link-local address of two routers is often the same.
+        let (first, second) = (BookSharing.NetworkMark(connected: true, gateways: ["192.168.1.1", "fe80::1"]), BookSharing.NetworkMark(connected: true, gateways: ["10.0.0.1", "fe80::1"]))
+        #expect(!first.isSame(as: second) && BookSharing.NetworkMark(connected: true, gateways: ["fe80::1"]).isSame(as: first))
         start()
         sharing.check(books: phone.store.shareable, bulletins: [])
         #expect(sharing.isOn)
