@@ -2,7 +2,7 @@
 
 Each guide is one file in [Luchina/Resources/Guides](../Luchina/Resources/Guides). The file name is the ID. Xcode copies the folder, so a new guide does not change the project file. [GuideLibrary](../Luchina/App/GuideLibrary.swift) reads the files at first use. It leaves out an invalid file and keeps the others. The [verifier](../scripts/verify-guides.py) applies stricter rules in the script tests, which CI runs.
 
-The regional emergency call guide stays in [Regions.json](../Luchina/Resources/Regions.json), because its text must agree with the numbers of the region.
+The regional emergency call guide stays in [Regions.json](../Luchina/Resources/Regions.json), because its text must agree with the numbers of the region. [Helplines](COUNTRY_SUPPORT.md#helplines) are in the same file. Each line names the IDs of its guides, so a guide file contains no helpline.
 
 ## Approval gate
 
