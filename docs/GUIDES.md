@@ -30,7 +30,7 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | --- | --- |
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
-| `discreet` | Optional. `true` for a guide that another person must not find on the phone, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
+| `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
@@ -42,10 +42,11 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 
 Use `discreet` if the reader can be in danger because another person sees the guide. The app then changes these things:
 
-- It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step.
-- Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor is lost.
+- It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step. An ordinary guide that waits below a discreet guide also closes.
+- Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
 - The app asks before it reads a step aloud.
 - Each step tells that a call stays in the call history. The call needs no additional tap.
+- A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
 - The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
 
 The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
