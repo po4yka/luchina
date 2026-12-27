@@ -276,6 +276,11 @@ fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
         return if is_start { FORM } else { 0. };
     }
     let common = query.iter().zip(word).take_while(|(a, b)| a == b).count();
+    let vowel = |word: &[char]| word.last().is_some_and(|c| "aeiou".contains(*c));
+    // A vowel for a consonant at the end makes another word, for example "météo" and "meter". A vowel for a vowel is a form, for example "банка" and "банку".
+    if !typos && common == 4 && query.len() == 5 && word.len() == 5 && vowel(query) != vowel(word) {
+        return 0.;
+    }
     // The endings of a longer word are longer.
     let ending = (longer / 3).max(3);
     if is_start && common > 2 || common > 3 && longer - common <= ending && common * 5 >= longer * 3
@@ -287,7 +292,6 @@ fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
         return FORM;
     }
     // A short word can have another vowel at its end, for example in "вода" and "воду".
-    let vowel = |word: &[char]| word.last().is_some_and(|c| "aeiou".contains(*c));
     if common == 3 && longer == 4 && shorter == 4 && vowel(query) && vowel(word) {
         return FORM;
     }
@@ -651,6 +655,18 @@ mod tests {
             keys("п’ять п'ять"),
             [key("piat", false), key("piat", false)]
         );
+    }
+
+    #[test]
+    fn a_vowel_for_a_consonant_makes_another_word_in_a_text() {
+        let mut card = entry("gas", "Запах газа", "газ утечка", true);
+        card.text = "Close the valve at the gas meter. Не открывайте банка.".into();
+        let index = SearchIndex::new(vec![card]);
+        assert!(index.search("météo").is_empty());
+        assert!(index.search("meteo ").is_empty());
+        assert_eq!(index.search("банку"), ["gas"]);
+        assert_eq!(index.search("meters"), ["gas"]);
+        assert_eq!(index.search("mete"), ["gas"]);
     }
 
     /// The recovery position is only for a person who breathes.
