@@ -101,8 +101,9 @@ struct Helpline: Decodable, Identifiable {
     var spoken: String { digits.map(String.init).joined(separator: " ") }
     var host: String { source.host ?? "" }
 
+    /// The number has the national form, or the international form with "+" and a country code.
     var valid: Bool {
-        number.wholeMatch(of: /[0-9]+( [0-9]+)*/) != nil && (3 ... 12).contains(digits.count)
+        number.wholeMatch(of: /[0-9]+( [0-9]+)*|\+[1-9][0-9]*( [0-9]+){2,}/) != nil && (3 ... 12).contains(digits.count)
             && countries?.isEmpty != true && association?.isEmpty != true && !audience.isEmpty && !guides.isEmpty && guides.allSatisfy { !$0.isEmpty }
             && source.scheme == "https" && !host.isEmpty
             && (try? Date(checked, strategy: .iso8601.year().month().day())) != nil

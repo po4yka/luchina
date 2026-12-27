@@ -67,6 +67,7 @@ The countries of the common EU profile have their own lines for violence. The fi
 | AT | 0800 222 555 | Women and girls who face violence | 24 hours | Not shown | [oesterreich.gv.at](https://www.oesterreich.gv.at/de/themen/notfaelle_unfaelle_und_kriminalitaet/hilfe-bei-gewalt/2/Seite.290501/frauenhelpline) |
 | BE | 0800 30 030 | Domestic violence | 08:00–20:00 | fr | [ecouteviolencesconjugales.be](https://www.ecouteviolencesconjugales.be/qui-sommes-nous/presentation/) |
 | BE | 1712 | People who face violence | weekdays 09:00–18:00 | nl | [1712.be](https://www.1712.be/nl) |
+| BG | +359 2 981 76 86 | People who face domestic or sexual violence, and people affected by human trafficking | 24 hours | Not shown | [animusassociation.org](https://animusassociation.org/programi-uslugi/goreshta-linia/) |
 | HR | 0800 655 222 | Women and girls who face violence | 24 hours | Not shown | [zenskapomocsada.hr](https://zenskapomocsada.hr/) |
 | CY | 1440 | Domestic violence | 24 hours | Not shown | [domviolence.org.cy](https://domviolence.org.cy/en/1440-2/) |
 | CZ | 116 016 | Women and girls who face violence | 24 hours | Not shown | [rosacentrum.cz](https://www.rosacentrum.cz/hledam-pomoc/telefonicka-krizova-pomoc/) |
@@ -92,7 +93,7 @@ The countries of the common EU profile have their own lines for violence. The fi
 | ES | 016 | Women and girls who face violence | 24 hours | es, ca, eu, gl, en, fr, de, pt, zh, ru, ar, ro, bg and 40 more | [violenciagenero.igualdad.gob.es](https://violenciagenero.igualdad.gob.es/informacion-3/recursos/telefono016/) |
 | SE | 116 016 | Women and girls who face violence | 24 hours | Not shown | [kvinnofridslinjen.se](https://kvinnofridslinjen.se/en/) |
 
-Bulgaria has no line for violence. The Council of Ministers announced a contract for 0800 18 676 on 2024-06-18. The contract was for one year, and no later official notice confirms the line. A [prosecutor’s office page](https://prb.bg/sgp/bg/8415) lists the number without a date, and the operator’s hotline page shows only 02 981 76 86. Add the line when a current page of an authority or of the line confirms it. The number 116 016 is not common to the EU: it is confirmed only in Czechia, Germany, Finland and Sweden.
+The Bulgarian line belongs to the association Animus. Its [contact page](https://animusassociation.org/kontakt/) gives the same number for urgent help, and its [notice of 2025-10-28](https://animusassociation.org/фондация-асоциация-анимус-набира-8/) names it again. It is a Sofia number, so the international form works from a Bulgarian mobile phone and from abroad. The sources do not say that this number is free. Do not use the free number 0800 18 676: the government announced its contract for one year on 2024-06-18, and no later official notice confirms it. The number 116 016 is not common to the EU: it is confirmed only in Czechia, Germany, Finland and Sweden.
 
 Belarus, Tajikistan and Turkmenistan have no line, and Russia has no line for violence. The Belarus sources have no date and name no responsible national authority. Reports about 1313 in Tajikistan disagree. No number of an authority was found for Turkmenistan. The number 860 in Azerbaijan needs the prefix 012 from a mobile phone, and its sources are from 2020 and 2022. Do not add these numbers without a current source.
 
