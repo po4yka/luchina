@@ -43,6 +43,24 @@
       "published": "2026-12-27",
       "checked": "2026-12-27",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cpsc": {
+      "title": "Drowning Prevention",
+      "publisher": "US Consumer Product Safety Commission",
+      "url": "https://www.cpsc.gov/safety-education/neighborhood-safety-network/toolkits/drowning-prevention",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhtsa": {
+      "title": "Child Safety",
+      "publisher": "US National Highway Traffic Safety Administration",
+      "url": "https://www.nhtsa.gov/road-safety/child-safety",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -61,10 +79,18 @@
   "steps": [
     {
       "text": {
-        "en": "Quickly look in the places nearby where the child can be, and call the child’s phone. In a shop, tell the manager or security and then call the police immediately.",
-        "ru": "Быстро проверьте места рядом, где может быть ребёнок, и позвоните ему на телефон. В магазине скажите администратору или охране и сразу звоните в полицию."
+        "en": "First, quickly check the water nearby, such as a pool, and the cars, including the trunk. Every second counts there. Then quickly look in other places nearby and call the child’s phone. In a shop, tell the manager or security and then call the police immediately.",
+        "ru": "Сначала быстро проверьте воду рядом, например бассейн, и машины, в том числе багажники. Там важна каждая секунда. Затем быстро осмотрите другие места рядом и позвоните ему на телефон. В магазине скажите администратору или охране и сразу звоните в полицию."
       },
       "support": [
+        {
+          "source": "cpsc",
+          "passage": "Look in the Pool First"
+        },
+        {
+          "source": "nhtsa",
+          "passage": "Trunk Entrapment"
+        },
         {
           "source": "ncmec",
           "passage": "What to do if your child is missing"
@@ -142,7 +168,7 @@
     {
       "text": {
         "en": "Until the police finish their search of your home, let as few people as possible into your home. Leave the child’s clothes, bed sheets, toothbrush and trash in place. Do not examine the child’s phone, computer or game console yourself. Keep them for the police.",
-        "ru": "Пока полиция не закончит осмотр, пускайте в дом как можно меньше людей. Не убирайте мусор, одежду, постельное бельё и зубную щётку ребёнка. Не изучайте сами телефон, компьютер или игровую приставку ребёнка. Сохраните их для полиции."
+        "ru": "Пока полиция не закончит осмотр дома, пускайте в него как можно меньше людей. Не убирайте мусор, одежду, постельное бельё и зубную щётку ребёнка. Не изучайте самостоятельно телефон, компьютер или игровую приставку ребёнка. Сохраните их для полиции."
       },
       "support": [
         {
@@ -174,7 +200,7 @@
     {
       "text": {
         "en": "Prepare for the police a photo that shows how the child looks now. Write a list of the child’s friends, the places that the child often visits and the things that the child has with them. If a vehicle is missing, write its make, color and license plate number.",
-        "ru": "Подготовьте для полиции фотографию, на которой ребёнок выглядит как сейчас. Составьте список его друзей, мест, где он часто бывает, и вещей, которые у него с собой. Если пропал автомобиль, запишите марку, цвет и номерной знак."
+        "ru": "Подготовьте для полиции фотографию, на которой ребёнок выглядит так же, как сейчас. Составьте список его друзей, мест, где он часто бывает, и вещей, которые у него с собой. Если пропал автомобиль, запишите марку, цвет и номерной знак."
       },
       "support": [
         {
@@ -190,7 +216,7 @@
     {
       "text": {
         "en": "Tell the police all that you know and what you did to find the child. Include arguments, violence and other problems at home, disputes about custody and earlier disappearances. Say if things, clothes, medicines or money are missing, or if nothing is missing.",
-        "ru": "Расскажите полиции всё, что знаете и что уже сделали для поиска. Не скрывайте ссоры, насилие и другие проблемы дома, споры об опеке и прошлые исчезновения. Скажите, пропали вещи, одежда, лекарства и деньги или всё на месте."
+        "ru": "Расскажите полиции всё, что знаете и что уже сделали для поиска. Не скрывайте ссоры, насилие и другие проблемы дома, споры об опеке и прошлые исчезновения. Скажите, пропали ли вещи, одежда, лекарства или деньги. Если ничего не пропало, тоже скажите об этом."
       },
       "support": [
         {

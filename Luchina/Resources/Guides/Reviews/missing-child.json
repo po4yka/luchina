@@ -1,5 +1,5 @@
 {
-  "content": "6b053b7283e59a41",
+  "content": "31547d15b9263523",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -85,6 +85,97 @@
         {
           "text": "Smaller details for the description are missing.",
           "resolution": "Left out on purpose, because the officers ask for them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "afcb7ef8020e9c43",
+      "findings": [
+        {
+          "text": "The quick look at water and cars comes before the call. NCMEC says to call immediately.",
+          "resolution": "CPSC says to look in the pool first and NHTSA to check the trunk right away. Step two forbids a delay for a long search."
+        },
+        {
+          "text": "The two UK sources put the contact with friends before the call to the police.",
+          "resolution": "The card follows NCMEC and OJJDP, which say to report immediately."
+        },
+        {
+          "text": "The Russian question about missing things was not correct.",
+          "resolution": "Corrected in step nine."
+        },
+        {
+          "text": "“Search” in Russian did not say of what, and the words for the trunk were not clear.",
+          "resolution": "Corrected in steps one and six."
+        },
+        {
+          "text": "Smaller details are missing.",
+          "resolution": "Left out on purpose, because the officers ask for them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "6894804de26f77a1",
+      "findings": [
+        {
+          "text": "The Russian text lost “if nothing is missing”.",
+          "resolution": "Corrected in step nine."
+        },
+        {
+          "text": "“Can die in minutes” was an inference.",
+          "resolution": "Replaced with the words of CPSC that every second counts."
+        },
+        {
+          "text": "The search of beds and laundry can disagree with the protection of evidence, and with the question about missing things.",
+          "resolution": "See the third round. The police can ask for the list of missing things after their search."
+        },
+        {
+          "text": "The hotline, passwords and smaller details are missing.",
+          "resolution": "The hotline depends on the region. The rest is left out on purpose."
+        },
+        {
+          "text": "The dates of four sources are the dates of the check.",
+          "resolution": "These pages print no date. The pull request says so."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "31547d15b9263523",
+      "findings": [
+        {
+          "text": "The quick look comes before the call to the police and has no time limit. NCMEC says to call immediately, but CPSC, NHTSA and Missing People put a first look before it.",
+          "resolution": null
+        },
+        {
+          "text": "In the Russian step one, the pronoun in “call the child’s phone” does not name the child.",
+          "resolution": null
+        },
+        {
+          "text": "CPSC names only a pool or spa and NHTSA only the trunk. “Water nearby” and “the cars” are wider.",
+          "resolution": null
+        },
+        {
+          "text": "The card limits the search in the child’s room in its own words, because NCMEC and OJJDP differ.",
+          "resolution": "See the third round."
+        },
+        {
+          "text": "The hotline, the police database and more facts for the police are missing.",
+          "resolution": "See the third round."
+        },
+        {
+          "text": "The UK sources put the contact with friends before the call, and smaller details and wording can be better.",
+          "resolution": "See the earlier rounds. The actions do not change."
         }
       ]
     }
