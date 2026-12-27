@@ -309,8 +309,6 @@ struct GuideView: View {
     private func closeQuickly() {
         speaker.stopSpeaking(at: .immediate)
         rhythm.stop()
-        // The keyboard of the search would stay on the start screen.
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
         // An animation would show the guide for a moment longer.
         var transaction = Transaction()
         transaction.disablesAnimations = true
