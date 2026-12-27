@@ -1,9 +1,9 @@
 {
-  "content": "df51eb76ce8cf2aa",
+  "content": "24565e5a29059579",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6",
-    "date": "2026-12-26",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "date": "2026-12-27",
     "findings": [
       {
         "phrase": "water",
@@ -19,6 +19,21 @@
         "phrase": "write",
         "text": "(low) no explicit object, a stranger may ask what to write; better: გთხოვთ, ეს დამიწეროთ.",
         "resolution": "Changed to: გთხოვთ, ეს დამიწეროთ."
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) 'მომყვება' can also mean that a person accompanies the speaker; better: ვიღაც ამედევნა.",
+        "resolution": "Not changed: 'უკან' shows that the person is behind. A reviewer must compare both texts."
+      },
+      {
+        "phrase": "stay-with-me",
+        "text": "(low) 'ჩემთან დარჩეთ' can mean to stay for the night; better: გთხოვთ, ჩემთან იყავით.",
+        "resolution": "Changed to: გთხოვთ, ჩემ გვერდით დარჩეთ."
+      },
+      {
+        "phrase": "stay-with-me",
+        "text": "(low) the new text can sound like emotional support, and 'ჩემს გვერდით' looks more careful; better: გთხოვთ, ჩემს გვერდით დარჩეთ.",
+        "resolution": "Not changed: the short form is standard and the text has no meaning of a night."
       }
     ]
   },

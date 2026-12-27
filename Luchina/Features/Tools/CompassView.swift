@@ -163,6 +163,7 @@ struct CompassView: View {
             } footer: {
                 Text(app.text("The app does not save or send the position. The position does not change your current country.", table: "Compass"))
             }
+            Section { VisualizationDisclosure(scene: .compass) }
         }
         .navigationTitle(app.text("Compass", table: "Compass"))
         .navigationBarTitleDisplayMode(.inline)

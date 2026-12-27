@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "snowflake",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "nhsfrost": {
       "title": "Frostbite",
@@ -25,6 +25,15 @@
       "published": "2026-08-25",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "nlmfrost": {
+      "title": "Frostbite",
+      "publisher": "MedlinePlus, US National Library of Medicine",
+      "url": "https://medlineplus.gov/ency/article/000057.htm",
+      "region": "US",
+      "published": "2025-10-14",
+      "checked": "2026-12-27",
+      "license": "Copyright A.D.A.M. Facts only, in our own words."
     }
   },
   "values": {},
@@ -71,6 +80,22 @@
     },
     {
       "text": {
+        "en": "If the frozen part can freeze again, do not warm it yet. If it thaws and freezes again, the damage is worse. First get to a warm place where you can stay.",
+        "ru": "Если обмороженное место может снова замёрзнуть, пока не отогревайте его. Повторное замерзание повреждает ткани сильнее. Сначала доберитесь до тёплого места, где можно остаться."
+      },
+      "support": [
+        {
+          "source": "nlmfrost",
+          "passage": "First Aid"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "DO NOT"
+        }
+      ]
+    },
+    {
+      "text": {
         "en": "Call the emergency number or go to a hospital if the skin is hard and frozen, if it is swollen and numb, or if it has blisters. Show any other frostbite to a doctor too.",
         "ru": "Звоните в экстренную службу или поезжайте в больницу, если кожа твёрдая и замёрзшая, если она опухла и онемела или если на ней пузыри. Любое другое обморожение тоже покажите врачу."
       },
@@ -83,8 +108,8 @@
     },
     {
       "text": {
-        "en": "Take gloves, boots, rings and other tight things off the frozen part.",
-        "ru": "Снимите с обмороженного места перчатки, обувь, кольца и всё тесное."
+        "en": "In a warm place, take gloves, boots, rings and other tight things off the frozen part.",
+        "ru": "В тёплом месте снимите с обмороженного места перчатки, обувь, кольца и всё тесное."
       },
       "support": [
         {
@@ -107,8 +132,8 @@
     },
     {
       "text": {
-        "en": "Put the frozen part into warm, not hot, water. The skin is numb and does not feel a burn, so check the water with a hand that is not frozen. If there is no warm water, warm the part with body heat, for example under an armpit.",
-        "ru": "Опустите обмороженное место в тёплую, но не горячую воду. Онемевшая кожа не чувствует ожога, поэтому проверяйте воду здоровой рукой. Если тёплой воды нет, согревайте теплом тела, например под мышкой."
+        "en": "If medical help is not near, put the frozen part into warm, not hot, water. The skin is numb and does not feel a burn, so check the water with a hand that is not frozen. On the nose and ears, put a cloth with warm water. If there is no warm water, warm the part with body heat, for example under an armpit.",
+        "ru": "Если медицинская помощь далеко, опустите обмороженное место в тёплую, но не горячую воду. Онемевшая кожа не чувствует ожога, поэтому проверяйте воду здоровой рукой. К носу и ушам прикладывайте ткань, смоченную тёплой водой. Если тёплой воды нет, согревайте теплом тела, например под мышкой."
       },
       "support": [
         {
@@ -118,6 +143,10 @@
         {
           "source": "cdcfrost",
           "passage": "Treat"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "First Aid"
         }
       ]
     },
@@ -135,8 +164,8 @@
     },
     {
       "text": {
-        "en": "Do not rub the skin, and never rub it with snow. Do not warm it at a fire, a stove, a radiator or a heater. Do not use a hot-water bottle or a heating pad.",
-        "ru": "Не растирайте кожу, тем более снегом. Не грейте её у огня, плиты, батареи или обогревателя. Не прикладывайте грелку или электрогрелку."
+        "en": "Do not rub the skin, and never rub it with snow. Do not break blisters. Do not warm it at a fire, a stove, a radiator or a heater. Do not use a hot-water bottle or a heating pad.",
+        "ru": "Не растирайте кожу, тем более снегом. Не прокалывайте пузыри. Не грейте её у огня, плиты, батареи или обогревателя. Не прикладывайте грелку или электрогрелку."
       },
       "support": [
         {
@@ -146,6 +175,10 @@
         {
           "source": "cdcfrost",
           "passage": "Treat"
+        },
+        {
+          "source": "nlmfrost",
+          "passage": "DO NOT"
         }
       ]
     },
