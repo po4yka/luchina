@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.slash.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "nwstsnow": {
       "title": "During a Tsunami",
@@ -61,9 +61,31 @@
       "published": "2025-07-17",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "outageko": {
+      "title": "정전 (Power Outages, Korean edition)",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/ko/power-outages",
+      "region": "US",
+      "published": "2025-10-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "cdceqafter",
+      "quote": "at least 20 feet from any window, door, or vent"
+    }
+  },
   "title": {
     "en": "After an earthquake",
     "ru": "После землетрясения"
@@ -79,8 +101,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you are on a low coast, go to high ground or as far from the water as possible as soon as you can move safely. Do not wait for a tsunami warning. If you can, walk quickly: a car can get stuck in traffic.",
-        "ru": "Если вы на низком берегу, уходите на возвышенность или как можно дальше от воды, как только сможете безопасно двигаться. Не ждите предупреждения о цунами. Если можете, идите быстрым шагом: машина может застрять в пробке."
+        "en": "If you are on a low coast or in a tsunami zone, go to high ground or as far from the water as possible as soon as you can move safely. Do not wait for a tsunami warning. If you can, walk quickly: a car can get stuck in traffic.",
+        "ru": "Если вы на низком морском берегу или в зоне цунами, уходите на возвышенность или как можно дальше от воды, как только сможете безопасно двигаться. Не ждите предупреждения о цунами. Если можете, идите быстрым шагом: машина может застрять в пробке."
       },
       "support": [
         {
@@ -103,8 +125,8 @@
     },
     {
       "text": {
-        "en": "Do not go back to the coast until officials say that it is safe. The first wave may not be the last or the largest, and the danger can last for days.",
-        "ru": "Не возвращайтесь к берегу, пока власти не скажут, что это безопасно. Первая волна может быть не последней и не самой большой, а опасность может сохраняться несколько дней."
+        "en": "Do not go back to the coast or the danger zone until officials say that it is safe. The first wave may not be the last or the largest, and the danger can last for days.",
+        "ru": "Не возвращайтесь к берегу и в опасную зону, пока власти не скажут, что это безопасно. Первая волна может быть не последней и не самой большой, а опасность может сохраняться несколько дней."
       },
       "support": [
         {
@@ -115,24 +137,8 @@
     },
     {
       "text": {
-        "en": "Check if you are hurt. Then help the people near you. If someone is badly hurt, call the emergency number.",
-        "ru": "Проверьте, не ранены ли вы. Потом помогите тем, кто рядом. Если кто-то тяжело ранен, звоните в экстренную службу."
-      },
-      "support": [
-        {
-          "source": "eqready",
-          "passage": "After an Earthquake"
-        },
-        {
-          "source": "cdceqafter",
-          "passage": "Immediately after an earthquake"
-        }
-      ]
-    },
-    {
-      "text": {
         "en": "If the building is damaged or makes unusual noises, go out and move away from it. Do not go back until officials allow it.",
-        "ru": "Если дом повреждён или слышен необычный шум, выйдите и отойдите подальше. Не возвращайтесь, пока власти не разрешат."
+        "ru": "Если здание повреждено или в нём слышен необычный шум, выйдите и отойдите подальше. Не возвращайтесь, пока власти не разрешат."
       },
       "support": [
         {
@@ -147,24 +153,8 @@
     },
     {
       "text": {
-        "en": "Do not light a flame and do not touch switches until you are sure that gas does not leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove indoors.",
-        "ru": "Не зажигайте огонь и не трогайте выключатели, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь в помещении генератором, мангалом или походной плиткой."
-      },
-      "support": [
-        {
-          "source": "cdceqafter",
-          "passage": "Inside the home"
-        },
-        {
-          "source": "cdceqafter",
-          "passage": "Prevent carbon monoxide poisoning."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Expect new shaking. Each time drop to your hands and knees, cover your head and neck and hold on.",
-        "ru": "Ждите повторных толчков. Каждый раз опускайтесь на четвереньки, закрывайте голову и шею и держитесь за опору."
+        "en": "Expect new shaking. Each time drop to your hands and knees, cover your head and neck and hold on until the shaking stops.",
+        "ru": "Будьте готовы к повторным толчкам. Каждый раз опускайтесь на четвереньки, закрывайте голову и шею руками и держитесь, пока толчки не закончатся."
       },
       "support": [
         {
@@ -174,6 +164,42 @@
         {
           "source": "eqready",
           "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Check if you are hurt. Then help the people near you if you can. If someone is badly hurt, call the emergency number.",
+        "ru": "Проверьте, не ранены ли вы. Потом, если можете, помогите тем, кто рядом. Если кто-то тяжело ранен, звоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Immediately after an earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not light a flame and do not touch switches or appliances until you are sure that there is no gas leak. If you smell gas, use the card “Smell of gas”. Never use a generator, a barbecue or a camp stove in the home, the basement or the garage. Use them only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and vents.",
+        "ru": "Не зажигайте огонь и не трогайте выключатели и приборы, пока не убедитесь, что нет утечки газа. Если пахнет газом, действуйте по карточке «Пахнет газом». Никогда не пользуйтесь генератором, мангалом или походной плиткой в доме, подвале или гараже. Ставьте их только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и вентиляционных отверстий."
+      },
+      "support": [
+        {
+          "source": "cdceqafter",
+          "passage": "Inside the home"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Prevent carbon monoxide poisoning."
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
         }
       ]
     },
@@ -195,8 +221,8 @@
     },
     {
       "text": {
-        "en": "If people are trapped under rubble, tell the rescuers where they are. Do not try to move heavy rubble: it can shift and hurt them and you.",
-        "ru": "Если люди под завалом, сообщите спасателям, где они. Не пытайтесь двигать тяжёлые обломки: они могут сместиться и ранить пострадавших и вас."
+        "en": "If people are trapped under rubble, call the emergency number and say where they are. Do not dig them out yourself: rubble can shift and hurt them and you. If you are trapped, use the card “Trapped under rubble”.",
+        "ru": "Если люди под завалом, звоните в экстренную службу и скажите, где они. Не разбирайте завал сами: обломки могут сместиться и ранить пострадавших и вас. Если под завалом вы сами, действуйте по карточке «Под завалом»."
       },
       "support": [
         {
@@ -212,7 +238,7 @@
     {
       "text": {
         "en": "Leave phone calls for emergencies. Send your family a text message.",
-        "ru": "Звоните только в экстренных случаях. Близким отправьте сообщение."
+        "ru": "Звоните только в экстренных случаях. Близким отправьте текстовое сообщение."
       },
       "support": [
         {
