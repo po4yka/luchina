@@ -1,5 +1,5 @@
 {
-  "content": "31547d15b9263523",
+  "content": "7a9ccc0bc166f9cd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -155,15 +155,15 @@
       "findings": [
         {
           "text": "The quick look comes before the call to the police and has no time limit. NCMEC says to call immediately, but CPSC, NHTSA and Missing People put a first look before it.",
-          "resolution": null
+          "resolution": "It stays open for the owner in the last round."
         },
         {
           "text": "In the Russian step one, the pronoun in “call the child’s phone” does not name the child.",
-          "resolution": null
+          "resolution": "Corrected in step one."
         },
         {
           "text": "CPSC names only a pool or spa and NHTSA only the trunk. “Water nearby” and “the cars” are wider.",
-          "resolution": null
+          "resolution": "The coordinator proposes to keep the words: they only lead to a check of more dangerous places. NCMEC says to search all nearby water first, but on a page about children with autism. The owner decides at the approval."
         },
         {
           "text": "The card limits the search in the child’s room in its own words, because NCMEC and OJJDP differ.",
@@ -176,6 +176,43 @@
         {
           "text": "The UK sources put the contact with friends before the call, and smaller details and wording can be better.",
           "resolution": "See the earlier rounds. The actions do not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7a9ccc0bc166f9cd",
+      "findings": [
+        {
+          "text": "The sources differ about the order. NCMEC and OJJDP say to call the police immediately. CPSC and NHTSA say to check the pool first and the trunk right away, and the police of Washington, DC, and Missing People put a search before the call. The card starts with a quick look without a time limit.",
+          "resolution": null
+        },
+        {
+          "text": "Nothing says that one person can call while another person searches.",
+          "resolution": "No source that we found gives this advice, so the card does not contain it."
+        },
+        {
+          "text": "In step one, the cars can look like examples of water, because the list has only commas.",
+          "resolution": null
+        },
+        {
+          "text": "“Every second counts” and “search water first” come from pages about pools and about children with autism. The card uses them for more places and for all children.",
+          "resolution": "The coordinator proposes to keep the words, because they only lead to a check of more dangerous places. The owner decides at the approval."
+        },
+        {
+          "text": "The protection of the child’s room is weaker than in OJJDP, and the search of beds can disagree with step six.",
+          "resolution": "See the third round."
+        },
+        {
+          "text": "The hotline is missing, and three sources put the contact with friends before the call.",
+          "resolution": "See the earlier rounds."
+        },
+        {
+          "text": "Smaller details are missing, and some words are narrower or wider than in the sources.",
+          "resolution": "Left as is, because the officers ask for the details."
         }
       ]
     }
