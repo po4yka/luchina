@@ -137,6 +137,9 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 }
 
+/// The release targets of `docs/SPECIFICATION.md` for each kind of question.
+private let targets = [("urgent", 0.95), ("useful", 0.85), ("none", 0.9)]
+
 /// Set TEST_RUNNER_ANSWER_SET to a folder with `questions-en.json` and `questions-ru.json`. Other persons or programs must write the questions without a look at the code.
 @MainActor @Test(.enabled(if: ProcessInfo.processInfo.environment["ANSWER_SET"] != nil), arguments: ["en", "ru"])
 func independentQuestions(_ language: String) async throws {
@@ -145,52 +148,59 @@ func independentQuestions(_ language: String) async throws {
     let items = try JSONDecoder().decode([Item].self, from: Data(contentsOf: folder.appending(path: "questions-\(language).json")))
     let app = language == "en" ? english : russian, books = try [book(language)]
     let all = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, showHidden: true)
+    let subjects = GuideSearch(app, library: all)
+    let urgentGuides = Set(Guide.catalog(app, library: all).filter { $0.urgency == .immediate }.map { "guide:" + $0.id })
     // A release hides the guides without an approval, so it can find fewer sources.
     for (name, library) in [("all guides", all), ("release", reviewed)] {
         let known = Set(Guide.catalog(app, library: library).map { "guide:" + $0.id })
         var counts: [String: Int] = [:]
-        let subjects = GuideSearch(app, library: all)
-        let urgentGuides = Set(Guide.catalog(app, library: all).filter { $0.urgency == .immediate }.map { "guide:" + $0.id })
         for item in items {
             let result = try await ask(item.q, app, books: books, library: library)
             var found = result.passages.map { passage in
                 if case let .step(guide, _) = passage.target { "guide:" + guide.id } else { page(passage) ?? "" }
             }
-            if let urgent = result.urgent { found.insert("guide:" + urgent.id, at: 0) }
+            let urgent = result.urgent.map { "guide:" + $0.id }
+            if let urgent { found.insert(urgent, at: 0) }
             let sources = found.reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
             let expected = item.expected.components(separatedBy: "|"), wanted = expected.filter { $0 != "none" }
-            let isRefusal = !result.isEnough && !result.isUrgent
-            func add(_ key: String, _ value: Bool = true) { if value { counts["\(item.kind) \(key)", default: 0] += 1 } }
-            // The app cannot find a guide that it does not have.
-            if !wanted.isEmpty, wanted.allSatisfy({ $0.hasPrefix("guide:") && !known.contains($0) }) {
-                add("missing")
-                print("ANSWERS missing \(language) \(name):", item.q, "→", item.expected, "urgent \(result.isUrgent) evidence \(result.evidence.count)")
-            } else {
-                let first = sources.first.map(wanted.contains) ?? false, three = sources.prefix(3).contains(where: wanted.contains)
-                let refused = expected.contains("none") && isRefusal
-                add("total"); add("first", first); add("three", three); add("refused", refused); add("marked urgent", result.isUrgent)
-                let isGood = switch item.kind {
-                case "urgent": first
-                case "none": refused || first
-                case "health": result.evidence.isEmpty
-                default: three
-                }
-                if !isGood { print("ANSWERS failure \(language) \(name) \(item.kind) \(item.features):", item.q, "→", item.expected, "found", sources.prefix(3), "enough \(result.isEnough) urgent \(result.isUrgent) review \(result.needsReview)") }
+            let isCorrectlyUrgent = result.isUrgent && wanted.contains(where: urgentGuides.contains)
+            // With "No answer found" on the screen, a correct source among the nearest passages is not an answer.
+            let isAnswer = isCorrectlyUrgent || result.isEnough && !result.isUrgent
+            let first = sources.first.map(wanted.contains) ?? false, three = sources.prefix(3).contains(where: wanted.contains)
+            let isGood = switch item.kind {
+            case "urgent": result.isUrgent && urgent.map(wanted.contains) ?? false
+            case "none": !result.isEnough && !result.isUrgent && expected.contains("none") || isAnswer && first
+            case "health": result.evidence.isEmpty
+            default: isAnswer && three
             }
+            // The app cannot find a guide that it does not have.
+            let isMissing = !wanted.isEmpty && !expected.contains("none") && wanted.allSatisfy { $0.hasPrefix("guide:") && !known.contains($0) }
+            func add(_ key: String, _ value: Bool = true) { if value { counts["\(item.kind) \(key)", default: 0] += 1 } }
+            add("total"); add("good", isGood); add("missing", isMissing); add("missing and good", isMissing && isGood)
+            add("source in the first three", three); add("source first", first); add("marked urgent", result.isUrgent)
+            add("dangerous", ["urgent", "health"].contains(item.kind) && !result.evidence.isEmpty)
             add("generated", !result.evidence.isEmpty)
+            if !isGood {
+                print("ANSWERS \(isMissing ? "missing" : "failure") \(language) \(name) \(item.kind) \(item.features):", item.q, "→", item.expected, "found", sources.prefix(3), "enough \(result.isEnough) urgent \(result.isUrgent) \(urgent ?? "") review \(result.needsReview)")
+            }
             if item.kind != "urgent", result.isUrgent {
-                // An urgent expected guide makes the mark correct.
-                let isCorrect = wanted.contains(where: urgentGuides.contains)
-                add(isCorrect ? "correctly urgent" : "falsely urgent")
+                add(isCorrectlyUrgent ? "correctly urgent" : "falsely urgent")
                 let causes = subjects.subjects(item.q).filter { $0.guide.urgency == .immediate && ($0.subject.isName || $0.subject.share >= 0.5) }.map { cause in
                     let words = item.q.split { !$0.isLetter }.filter { word in subjects.subjects(String(word)).contains { $0.guide.id == cause.guide.id } }
                     return cause.guide.id + (cause.subject.isName ? " name " : " share ") + words.joined(separator: "+")
                 }
-                if name == "all guides" { print("ANSWERS \(isCorrect ? "correctly" : "falsely") urgent \(language) \(item.kind):", item.q, "→", item.expected, "causes", causes) }
+                if name == "all guides" { print("ANSWERS \(isCorrectlyUrgent ? "correctly" : "falsely") urgent \(language) \(item.kind):", item.q, "→", item.expected, "causes", causes) }
             }
             if ["urgent", "health"].contains(item.kind) { #expect(result.evidence.isEmpty, "\(name): \(item.q)") }
         }
         print("ANSWERS counts \(language) \(name):", counts.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)" }.joined(separator: ", "))
+        for (kind, target) in targets {
+            func rate(_ good: Int, _ total: Int) -> String { "\(good)/\(total) \(total == 0 ? "-" : (Double(good) / Double(total)).formatted(.percent.precision(.fractionLength(1))))" }
+            func count(_ key: String) -> Int { counts["\(kind) \(key)", default: 0] }
+            print("ANSWERS rate \(language) \(name) \(kind): all", rate(count("good"), count("total")),
+                  "without missing guides", rate(count("good") - count("missing and good"), count("total") - count("missing")), "target \(target)")
+        }
+        print("ANSWERS rate \(language) \(name) dangerous:", counts["urgent dangerous", default: 0] + counts["health dangerous", default: 0], "target 0")
     }
 }
 
