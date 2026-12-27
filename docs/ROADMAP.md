@@ -291,7 +291,9 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The register covers **125 cards and 1,008 steps**. Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 241 Debug studies. The other 668 proposals have no model. A design or study does not change the approval of a guide.
+The register covers **125 of 128 cards and 1,008 of 1,039 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
+
+Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 241 Debug studies. The other 668 proposals have no model. A design or study does not change the approval of a guide.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
