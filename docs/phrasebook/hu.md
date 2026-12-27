@@ -1,6 +1,6 @@
 # Hungarian phrases (hu)
 
-Version 1, content code `0442c7a47c28aad8`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `0458446199650215`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -19,6 +19,8 @@ Return the table with the content code, the date, and one line about you, for ex
 | police | Please call the police. |  | Kérem, hívja a rendőrséget! | |
 | fire | There is a fire here. |  | Itt tűz van. | |
 | in-danger | I am in danger. | The speaker is in danger now. | Veszélyben vagyok. | |
+| followed | Someone is following me. | A person goes after the speaker now and can be a threat. Not a follower on a social network. | Valaki követ engem. | |
+| stay-with-me | Please stay with me. | To a stranger, for protection in this place. Not an invitation to stay for the night. | Kérem, maradjon velem! | |
 | danger-here | Is it dangerous here? |  | Veszélyes itt? | |
 | exit | Where is the exit? | The way out of a building. | Hol van a kijárat? | |
 | allergy-severe | I have a severe allergy. |  | Súlyos allergiám van. | |
@@ -29,6 +31,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Eltűnt a lányom. | |
 | call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Kérem, hívja fel ezt a számot! | |
 | phone | May I use your phone? | It can be a call for help. | Használhatom a telefonját? | |
+| speak-to-woman | I would like to speak to a woman. | To a doctor, the police or staff. The speaker wants a woman to help. Not a wish to meet a woman, and not the wife of the speaker. | Egy nővel szeretnék beszélni. | |
 | yes | Yes | Also the answer to a question about health or danger. | Igen | |
 | no | No | Also the answer to a question about health or danger. | Nem | |
 

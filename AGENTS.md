@@ -52,6 +52,16 @@ in effect when an upstream example uses different settings.
 | Review urgent navigation and verify card content | `emergency-ux`, `safety-critical-content` |
 | Turn an architecture rule into a regression test | `fitness-functions` |
 
+### 3D scenes
+
+| Task | Skills |
+| --- | --- |
+| Build a scene and match the app's materials, light and camera | `luchina-scene-authoring`, `luchina-visual-style` |
+| Animate a hand, a person or contact between two people | `luchina-human-animation` |
+| Model equipment, moving parts, buildings or terrain | `luchina-mechanisms`, `luchina-environments` |
+| Control playback, seek or show a sequence with Reduce Motion | `luchina-motion` |
+| Review a scene against its instruction or measure its cost | `luchina-visual-review`, `luchina-asset-optimization` |
+
 ### Rust skills
 
 | Task | Skills |

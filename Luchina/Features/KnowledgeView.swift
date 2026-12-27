@@ -33,6 +33,7 @@ struct Guide: Identifiable {
     var license = "GPL-3.0-or-later"
     var updated: String?
     var version = 0
+    var bundledContent: String?
 
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
@@ -78,6 +79,7 @@ extension Guide {
         license = guide.license
         updated = guide.updated
         version = guide.version
+        bundledContent = guide.bundledContent
         sources = guide.sources.values.sorted { $0.title < $1.title }.map {
             Source(title: $0.title, publisher: $0.publisher, region: $0.region, checked: $0.checked, url: $0.url)
         }
@@ -359,6 +361,9 @@ struct GuideView: View {
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
                 }
+                if let scene = VisualScene.guideScene(id: guide.id, version: guide.version, content: guide.bundledContent, step: step) {
+                    VisualizationDisclosure(scene: scene, guideLanguage: true)
+                }
             } footer: {
                 VStack(alignment: .leading, spacing: 4) {
                     if guide.medical {
@@ -386,6 +391,7 @@ struct GuideView: View {
             // The note at the top has a size limit. This one has the full text size and covers each call below.
             if guide.discreet { callNote }
             EmergencyCall()
+            HelplineSection(guide: guide.id)
         }
     }
 

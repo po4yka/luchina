@@ -61,6 +61,7 @@ struct MeasureView: View {
             .pickerStyle(.segmented)
             .accessibilityIdentifier("measure.mode")
             if slope { slopeSection } else { heightSections }
+            if !slope { Section { VisualizationDisclosure(scene: .height) } }
         }
         .navigationTitle(app.text("Height and slope", table: "Measure"))
         .navigationBarTitleDisplayMode(.inline)
