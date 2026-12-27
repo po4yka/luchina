@@ -93,7 +93,7 @@ Language, format, home and current countries, travel favorites and home zone are
 
 **Keep a separate copy of your family plan.** The first successful save in this version writes snapshot format 6. Earlier versions of the app cannot open it. To save a copy, open Supplies → Backup and restore. Keep the recovery key separate from the exported file. The encrypted file contains the cabinet, the selected photos and the documents. The limits are 16 MiB for the plan and 100 MiB for the documents. Restore replaces the entire private plan after confirmation. A 0.3 backup has no cabinet. Earlier versions cannot open it. Review old expiration dates if you changed time zones since entry. The prototype cannot recover a lost key or a lost recovery code. If you remove the device passcode, you can lose access to your data. The storage tests use a temporary database to check encryption. Keychain access, locking, SMS, offline operation, and power consumption still require tests on a physical iPhone.
 
-The prototype does not yet support satellite images or AI models. Maps, routes, books and the download manager for signed packages work in the simulator with test packages, but no server and no production key exist. Thus no map and no book is available to users. Settings → Offline packages shows this state. Storage, recovery and data exchange have not undergone an external audit.
+The prototype does not yet support AI models. Maps, satellite images, routes, books and the download manager for signed packages work in the simulator with test packages, but no server and no production key exist. Thus no map and no book is available to users. Settings → Offline packages shows this state. Storage, recovery and data exchange have not undergone an external audit.
 
 ## License
 
