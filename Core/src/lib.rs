@@ -6,6 +6,7 @@ mod link;
 mod measure;
 mod morse;
 mod network;
+mod phrases;
 mod pressure;
 mod search;
 mod sky;

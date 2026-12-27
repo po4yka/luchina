@@ -7,9 +7,9 @@ A question gives the best passages of the visible guides and the installed books
 The screen "Ask a question" is in the tab Guides. It shows the parts in this order:
 
 1. If the text is urgent, the emergency call and the reviewed guide, if the app has one. In a region without a verified number, the app says so. This part appears before the search in the books starts. The app writes no text here.
-2. If the text is not urgent, the line "In danger now?" with up to two urgent guides of the normal search and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
+2. If the text is not urgent, the line "In danger now?" with up to two guides for danger and a button to all urgent guides. The app can miss an emergency, so each question shows this line. It also appears before the search in the books starts.
 3. If a passage has sufficient evidence, or the first passage is from a guide about the subject of the question, the best passages. A guide is before a book.
-4. If no passage has sufficient evidence, the text "No answer found", up to three guides of the normal search, and the nearest passages.
+4. If no passage has sufficient evidence, the text "No answer found", up to three links to near guides, and the nearest passages. The heading of the links says only that these guides may be near the question. A link is not an answer.
 
 A passage of a guide opens its step. A passage of a book opens its page, selects the text and scrolls to it. If the page does not have the text, the page stays at its start. A source with a date more than two years ago has a mark. A damaged book and a book that needs too much time have different messages, and the other books work.
 
@@ -37,6 +37,23 @@ The app searches while the plan is locked. It does not read the plan. It does no
 Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. For an urgent guide, one such word is not sufficient, and two words of the same line are not sufficient. Two kinds of things are sufficient, because "our car is in the water" is an emergency. For this reason, "How much water do I need at home?" also shows the emergency call. A missed emergency is worse than a false one, and the passages are below the urgent part.
 
 [urgent-sentences.json](../LuchinaTests/Fixtures/urgent-sentences.json) has 17 urgent and 14 ordinary sentences for each language. The author of the rule wrote them. The first version of the rule missed 7 of 90 urgent sentences and marked 35 of 90 ordinary ones. The corrected rule then had a second group of new sentences: it missed 3 of 36 and marked 5 of 36. After these errors were corrected, the test has no error, so its result is not a measurement for new sentences. A question such as "May I make a fire in the camp?" also shows the emergency call.
+
+## Example phrases
+
+[GuidePhrases.json](../Luchina/Resources/GuidePhrases.json) has phrases for each guide as people type them, in English and Russian. The other languages have none. The phrases are not a part of the content of a guide, and the user does not see them. Programs wrote and reviewed them, so no person has approved them.
+
+[phrases.rs](../Core/src/phrases.rs) compares groups of three, four and five letters of the question with each phrase. A rare group has a larger weight. The value of a guide is the similarity of its nearest phrase, from 0 to 1, and 0.1 divided by the place of the guide in the normal search. The normal search itself does not use the phrases.
+
+The app uses this order in these places:
+
+- The two guides for danger. A phrase with `"danger": true` describes danger to life, but its guide is not urgent. If it is the nearest phrase of a guide, this guide can also have a place there.
+- The urgent guide for a question with the urgent mark.
+- The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
+- The links below "No answer found". A guide needs a value of at least 0.3. The project's own small set gave this limit. A language without phrases has no links.
+
+If the best guide is an urgent guide that waits for a review, the emergency call takes its place. Without a number to call, the list is empty, because a similar guide can be wrong.
+
+The app has no guide for a tornado, and the guide for strong wind is wrong there. So the phrases do not name a tornado.
 
 ## Limits of the search
 

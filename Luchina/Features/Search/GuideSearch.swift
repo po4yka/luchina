@@ -21,16 +21,36 @@ struct SearchTerms {
     }
 }
 
+/// Example phrases for each guide, as people type them, in English and Russian. They are not a part of the content of a guide. `docs/ANSWERS.md` describes the file.
+struct GuidePhrases: Decodable {
+    let text: String
+    /// The phrase describes danger to life now, but its guide is not urgent.
+    let danger: Bool
+
+    static let bundled: [String: [String: [GuidePhrases]]] = Bundle.main.url(forResource: "GuidePhrases", withExtension: "json")
+        .flatMap { try? JSONDecoder().decode([String: [String: [GuidePhrases]]].self, from: Data(contentsOf: $0)) } ?? [:]
+
+    /// Also has the guides that wait for a review, so that a similar guide does not take their place.
+    fileprivate static let indexes: [String: PhraseIndex] = bundled.mapValues { guides in
+        PhraseIndex(phrases: guides.sorted { $0.key < $1.key }.flatMap { id, phrases in phrases.map { ExamplePhrase(id: id, text: $0.text, danger: $0.danger) } })
+    }
+}
+
 /// Searches the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index.
 struct GuideSearch: Sendable {
     private let guides: [String: Guide]
     private let index: SearchIndex
+    private let phrases: PhraseIndex?
+    /// The urgent guides that the user cannot open.
+    private let hidden: Set<String>
 
     init(_ app: AppLocale, library: GuideLibrary = .bundled) {
         let guides = Guide.catalog(app, library: library)
         // The words of the user can be in the language of the interface, in the language of the guides or in English.
         let languages = [app.language, app.guides.language, .english].reduce(into: [AppLanguage]()) { if !$0.contains($1) { $0.append($1) } }
         let shown = Set(guides.map(\.id))
+        phrases = GuidePhrases.indexes[app.language.rawValue]
+        hidden = Set(SearchTerms.urgent.map(\.id)).subtracting(shown)
         self.guides = Dictionary(guides.map { ($0.id, $0) }) { first, _ in first }
         func terms(_ guide: GuideDocument) -> String {
             (languages.compactMap { guide.terms[$0.rawValue] } + [SearchTerms.join(guide.id, languages, \.terms)]).joined(separator: " ")
@@ -55,6 +75,27 @@ struct GuideSearch: Sendable {
     /// The subjects of a complete text. The emergency call is not a subject.
     func subjects(_ text: String) -> [(guide: Guide, subject: TextSubject)] {
         index.subjects(text: text).compactMap { subject in guides[subject.id].map { ($0, subject) } }
+    }
+
+    /// A guide for a question. `isDanger` is true if the question can be about danger to life now.
+    struct Near {
+        let guide: Guide
+        let isDanger: Bool
+        let score: Float
+    }
+
+    /// The guides for a question, best first: the example phrases together with the ordinary search. Almost each text finds a guide, so this is not a sign of an answer.
+    func near(_ text: String) -> [Near] {
+        let ordinary = index.search(query: text)
+        let found = phrases?.find(text: text, ordinary: ordinary) ?? ordinary.enumerated().map { PhraseMatch(id: $1, score: 0.1 / Float($0 + 1), danger: false) }
+        // As in `find`: the call takes the place of a hidden urgent guide, and without a number a similar guide can be wrong.
+        func id(_ match: PhraseMatch) -> String { hidden.contains(match.id) ? SearchTerms.call : match.id }
+        if let first = found.first, id(first) == SearchTerms.call, guides[SearchTerms.call] == nil { return [] }
+        var known = Set<String>()
+        return found.compactMap { match in
+            guard known.insert(id(match)).inserted, let guide = guides[id(match)] else { return nil }
+            return Near(guide: guide, isDanger: guide.urgency == .immediate || match.danger, score: match.score)
+        }
     }
 
     func find(_ text: String) -> [Guide] {

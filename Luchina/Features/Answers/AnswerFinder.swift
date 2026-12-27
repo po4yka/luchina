@@ -39,16 +39,16 @@ final class AnswerFinder {
         var isUrgent = false
         var needsReview = false
         var passages: [AnswerPassage] = []
-        /// Guides that the normal search finds. They can help if no passage is an answer.
+        /// Guides that are near the question and not in `danger`. They are only links below "No answer found", not an answer.
         var guides: [Guide] = []
-        /// The best urgent guides of the normal search. The check of the words can miss an emergency, so each question shows them.
+        /// The best guides for danger to life. The check of the words can miss an emergency, so each question shows them.
         var danger: [Guide] = []
         /// Books that gave no answer.
         var damaged: [InstalledPackage] = []
         /// Books that needed more time than the limit.
         var slow: [InstalledPackage] = []
 
-        /// The first passage is a step of a guide about the subject of the question.
+        /// The first passage is a step of a guide about the subject of the question, with the example phrases as a second sign.
         var hasGuide = false
 
         var isEnough: Bool { hasGuide || passages.contains(where: \.isEnough) }
@@ -59,6 +59,10 @@ final class AnswerFinder {
     }
 
     nonisolated static let limit = 5
+    /// The similarity for a link to a guide below "No answer found". Most questions about other subjects stay below it. The value comes from the own test set.
+    private nonisolated static let nearGuide: Float = 0.3
+    /// The nearest phrase must be so similar that its guide can be an answer. Lower values gave more false answers in the test sets.
+    private nonisolated static let similar: Float = 0.45
     private nonisolated static let pageLimit = 6
     /// For one book. It limits the work for a hostile page, because nothing can stop the ranking.
     private nonisolated static let passageLimit = 2000
@@ -77,14 +81,15 @@ final class AnswerFinder {
         let number = number
         (result, isSearching) = (nil, !question.isEmpty)
         guard !question.isEmpty else { return }
-        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>) in
+        let found = await Task.detached(priority: .userInitiated) { () -> (Result, [AnswerPassage], Set<String>, String?) in
             let search = GuideSearch(app, library: library), subjects = SubjectCheck(app)
-            let guides = search.find(question), first = guides.first
-            // Without a number to call, the first guide of an urgent text can be missing.
+            let near = search.near(question), danger = near.filter(\.isDanger).prefix(2).map(\.guide)
             let isUrgent = subjects.isUrgent(question)
-            let result = Result(question: question, urgent: isUrgent && first?.urgency == .immediate ? first : nil, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
-                                guides: Array(guides.filter { $0.urgency != .immediate }.prefix(3)), danger: Array(guides.filter { $0.urgency == .immediate }.prefix(2)))
-            return (result, Self.steps(Guide.catalog(app, library: library), app), subjects.certain(question))
+            let result = Result(question: question, urgent: isUrgent ? near.first { $0.guide.urgency == .immediate }?.guide : nil, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
+                                guides: Array(near.filter { $0.score >= Self.nearGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
+            let certain = subjects.certain(question)
+            let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
+            return (result, Self.steps(Guide.catalog(app, library: library), app), certain, best)
         }.value
         guard number == self.number else { return }
         var next = found.0
@@ -108,6 +113,13 @@ final class AnswerFinder {
         next.passages = await Task.detached(priority: .userInitiated) { Self.rank(question, all) }.value
         guard number == self.number else { return }
         if case let .step(guide, _) = next.passages.first?.target { next.hasGuide = found.2.contains(guide.id) }
+        if !next.isEnough, let best = found.3 {
+            let steps = found.1.filter { if case let .step(guide, _) = $0.target { guide.id == best } else { false } }
+            if let step = Self.rank(question, steps).first ?? steps.first {
+                next.passages = Array(([step] + next.passages.filter { $0 != step }).prefix(Self.limit))
+                next.hasGuide = true
+            }
+        }
         (result, isSearching) = (next, false)
     }
 

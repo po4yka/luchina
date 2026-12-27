@@ -144,20 +144,24 @@ struct AnswersView: View {
     // MARK: Passages
 
     @ViewBuilder private func passages(_ result: AnswerFinder.Result) -> some View {
-        Section {
-            if !result.isEnough {
+        if !result.isEnough {
+            Section {
                 DetailLabel(title: app.text("No answer found", table: "Answers"),
                             detail: result.passages.isEmpty ? app.text("The app found no text about this. Try other words.", table: "Answers")
                                 : app.text("These passages are the nearest ones. They do not contain all parts of your question.", table: "Answers"),
                             symbol: "questionmark.circle", color: .secondary)
                     .accessibilityIdentifier("answers.none")
-                ForEach(result.guides, id: \.id) { guide in
-                    NavigationLink(value: SearchTarget.guide(guide)) {
-                        DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon)
+            }
+            if !result.guides.isEmpty {
+                Section(app.text("These guides may be near your question", table: "Answers")) {
+                    ForEach(result.guides, id: \.id) { guide in
+                        NavigationLink(value: SearchTarget.guide(guide)) { Label(guide.title, systemImage: guide.icon) }
+                            .accessibilityIdentifier("answers.guide")
                     }
-                    .accessibilityIdentifier("answers.guide")
                 }
             }
+        }
+        Section {
             if result.needsReview {
                 DetailLabel(title: model == nil ? app.text("Read the complete source", table: "Answers") : app.text("The app does not write its own text about this", table: "Answers"),
                             detail: app.text("The question can be about health or safety. Read the complete source. The app never calculates a dose.", table: "Answers"),
@@ -181,7 +185,7 @@ struct AnswersView: View {
                     .accessibilityIdentifier("answers.slow")
             }
         } header: {
-            Text(result.isEnough ? app.text("Best passages", table: "Answers") : app.text("Nearest passages", table: "Answers"))
+            if !result.passages.isEmpty { Text(result.isEnough ? app.text("Best passages", table: "Answers") : app.text("Nearest passages", table: "Answers")) }
         } footer: {
             if !packages.contains(where: { $0.manifest.type == .book }) {
                 Text(app.text("No book is installed, so the search has only the guides.", table: "Answers"))

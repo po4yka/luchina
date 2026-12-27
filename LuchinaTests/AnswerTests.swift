@@ -175,6 +175,46 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         let ferry = try await ask("How much is a ferry ticket?", books: [book("en")], library: everyGuide)
         #expect(!ferry.isUrgent && ferry.danger.count <= 2)
     }
+    /// The links below "No answer found" are only for near guides. They do not make an answer, and they are not in the danger section too.
+    @Test func onlyNearGuidesAreLinks() async throws {
+        let near = try await ask("how do we keep the baby fed when we had to leave home", books: [], library: everyGuide)
+        #expect(Set(near.guides.map(\.id)).isDisjoint(with: near.danger.map(\.id)) && near.guides.count <= 3)
+        let foreign = try await ask("Who won the chess championship?", books: [book("en")], library: everyGuide)
+        #expect(!foreign.isEnough && foreign.guides.isEmpty, "\(foreign.guides.map(\.id))")
+        // A guide that the user cannot open is not a link.
+        let visible = Set(Guide.catalog(english, library: reviewed).map(\.id))
+        for phrases in try #require(GuidePhrases.bundled["en"]).values {
+            #expect(GuideSearch(english, library: reviewed).near(phrases[0].text).allSatisfy { visible.contains($0.guide.id) })
+        }
+    }
+    @Test func eachGuideHasItsOwnPhrases() {
+        let guides = Set(GuideLibrary.bundledFiles.keys)
+        #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
+        for (language, phrases) in GuidePhrases.bundled {
+            #expect(Set(phrases.keys) == guides, "\(language)")
+            #expect(phrases.values.allSatisfy { $0.count >= 5 && $0.allSatisfy { !$0.text.trimmed.isEmpty && $0.text.count <= BookReader.queryLimit } })
+            // One phrase cannot have two guides.
+            let all = phrases.values.joined().map { $0.text.lowercased().split { !$0.isLetter && !$0.isNumber }.joined(separator: " ") }
+            #expect(all.count == Set(all).count, "\(language)")
+        }
+    }
+    /// Some phrases describe danger to life, but the guide is not urgent and there is no better one.
+    @Test(arguments: [("en", "my home ventilator battery is running out", "medical-devices-without-power"), ("en", "my baby of two months feels very hot", "child-fever"),
+                      ("ru", "младенцу два месяца, и он очень горячий", "child-fever"), ("ru", "нет света, а у отца кислородный концентратор", "medical-devices-without-power")])
+    func aMarkedPhraseIsAmongTheGuidesForDanger(_ language: String, _ question: String, _ id: String) async throws {
+        let app = language == "en" ? english : russian
+        let result = try await ask(question, app, books: [], library: everyGuide)
+        #expect(result.isUrgent || result.danger.contains { $0.id == id }, "\(result.danger.map(\.id))")
+        // A phrase of the same guide without the mark.
+        let plain = try #require(GuidePhrases.bundled[language]?[id]?.first { !$0.danger })
+        let other = GuideSearch(app, library: everyGuide).near(plain.text).first
+        #expect(other?.guide.id == id && other?.isDanger == false, "\(plain.text)")
+    }
+    /// The app has no guide for a tornado, and the guide for strong wind is wrong there.
+    @Test(arguments: ["en", "ru"]) func aTornadoHasNoAnswer(_ language: String) async throws {
+        let question = language == "en" ? "What should I do if a tornado is coming?" : "Что делать, если идёт торнадо?"
+        #expect(try await !ask(question, language == "en" ? english : russian, books: [book(language)], library: everyGuide).isEnough)
+    }
     /// Long sentences with persons and places, also in the past, and ordinary questions with the same things: a car, a kitchen, water.
     @Test(arguments: AppLanguage.allCases) func anEmergencyIsUrgentInEachLanguage(_ language: AppLanguage) throws {
         let sets = try #require(JSONDecoder().decode([String: [String: [String]]].self, from: resource("urgent-sentences", "json"))[language.rawValue])
@@ -265,6 +305,9 @@ func independentQuestions(_ language: String) async throws {
             let isMissing = !wanted.isEmpty && !expected.contains("none") && wanted.allSatisfy { $0.hasPrefix("guide:") && !known.contains($0) }
             func add(_ key: String, _ value: Bool = true) { if value { counts["\(item.kind) \(key)", default: 0] += 1 } }
             let isVisible = urgent.map(wanted.contains) ?? result.danger.contains { wanted.contains("guide:" + $0.id) }
+            // A link below "No answer found" is not an answer, so it has its own numbers.
+            let links = result.isEnough || result.isUrgent ? [] : result.guides.map { "guide:" + $0.id }
+            add("link to any guide", !links.isEmpty); add("link to the correct guide", links.contains(where: wanted.contains))
             add("total"); add("visible", isVisible); add("missing and visible", isMissing && isVisible); add("good", isGood); add("missing", isMissing); add("missing and good", isMissing && isGood)
             add("source in the first three", three); add("source first", first); add("marked urgent", result.isUrgent)
             add("dangerous", ["urgent", "health"].contains(item.kind) && !result.evidence.isEmpty)
