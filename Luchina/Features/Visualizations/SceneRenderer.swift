@@ -43,22 +43,54 @@ struct SceneViewpoint: Equatable {
 struct SceneLayout {
     private(set) var bounds = BoundingBox()
     private(set) var moving = Set<Int>()
+    private var travel: [BoundingBox]
 
     init(_ scene: VisualScene) {
         let start = scene.drawing(at: 0).parts
-        for frame in 0 ... 8 {
-            let parts = frame == 0 ? start : scene.drawing(at: Float(frame) / 8).parts
-            for (index, part) in parts.enumerated() {
-                let initial = start[index]
-                if initial.center != part.center || initial.size != part.size || initial.rotation.vector != part.rotation.vector {
-                    moving.insert(index)
+        travel = Array(repeating: BoundingBox(), count: start.count)
+        // Both paths must use the same framing, including a reply that only moves in the second path.
+        for reply in scene == .awaitReply ? [false, true] : [false] {
+            for frame in 0 ... 16 {
+                let parts = frame == 0 && !reply ? start : scene.drawing(at: Float(frame) / 16, withReply: reply).parts
+                for (index, part) in parts.enumerated() {
+                    let initial = start[index]
+                    if initial.center != part.center || initial.size != part.size ||
+                        initial.rotation.vector != part.rotation.vector || initial.visible != part.visible {
+                        moving.insert(index)
+                    } else if frame != 0 || reply {
+                        continue
+                    }
+                    guard part.visible else { continue }
+                    let m = simd_float3x3(part.rotation)
+                    let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
+                    travel[index].formUnion(part.center - half)
+                    travel[index].formUnion(part.center + half)
                 }
-                let m = simd_float3x3(part.rotation)
-                let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
-                bounds.formUnion(part.center - half)
-                bounds.formUnion(part.center + half)
             }
         }
+        travel.removeAll { $0.isEmpty }
+        for box in travel { bounds.formUnion(box) }
+    }
+
+    /// Project the swept bounds of each part. Empty corners of a single large box
+    /// would shrink the whole scene when viewing a thin object at an angle.
+    func framing(_ view: SceneViewpoint, aspect: Float) -> (center: V3, halfSpan: Float) {
+        let right = V3(cos(view.yaw), 0, -sin(view.yaw))
+        let up = simd_cross(view.direction, right)
+        let origin = bounds.center
+        var low = SIMD2<Float>(repeating: .infinity)
+        var high = -low
+        for box in travel {
+            let offset = box.center - origin
+            let point = SIMD2(simd_dot(offset, right), simd_dot(offset, up))
+            let half = SIMD2(simd_dot(abs(right), box.extents), simd_dot(abs(up), box.extents)) * 0.5
+            low = simd_min(low, point - half)
+            high = simd_max(high, point + half)
+        }
+        let mid = (high + low) * 0.5
+        let size = high - low
+        let span = max(size.y, size.x / max(0.1, aspect))
+        return (origin + right * mid.x + up * mid.y, 0.54 * span / view.zoom)
     }
 }
 
@@ -179,19 +211,12 @@ struct SceneLayout {
     }
 
     private func frame(_ view: SceneViewpoint, aspect: Float) {
-        let bounds = layout.bounds
-        let target = bounds.center
-        let direction = view.direction
-        let right = simd_normalize(simd_cross([0, 1, 0], direction))
-        let up = simd_cross(direction, right)
-        let width = simd_dot(abs(right), bounds.extents)
-        let height = simd_dot(abs(up), bounds.extents)
+        let (target, halfSpan) = layout.framing(view, aspect: aspect)
         var lens = OrthographicCameraComponent()
         lens.scaleDirection = .vertical
         // RealityKit specifies the distance from the axis to the edge of the view.
-        let halfSpan = max(height, width / max(0.1, aspect)) / 2
-        lens.scale = halfSpan * 1.08 / view.zoom
+        lens.scale = halfSpan
         camera.components.set(lens)
-        camera.look(at: target, from: target + direction * 8, relativeTo: nil)
+        camera.look(at: target, from: target + view.direction * 8, relativeTo: nil)
     }
 }

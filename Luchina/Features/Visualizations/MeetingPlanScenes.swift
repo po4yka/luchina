@@ -28,9 +28,14 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             cylinder([side * 0.422, 0.266, -0.925], radius: 0.033, height: 0.02, .brass)
         }
-        for slot: Float in [-1, 0, 1] {
-            box([slot * 1.095, 0.202, 0.671], [0.752, 0.009, 0.04], .slate, radius: 0.004)
-            box([slot * 1.095 - 0.12, 0.202, 0.782], [0.512, 0.009, 0.04], .silver, radius: 0.004)
+        // Write each field as the corresponding object settles onto the board.
+        for (index, start) in [Float(0.31), 0.67, 0.89].enumerated() {
+            let left = Float(index - 1) * 1.095 - 0.376
+            let ink = planProgress(t, from: start, to: start + 0.11)
+            box([left + 0.376, 0.202, 0.671], [0.752, 0.009, 0.045], .silver, radius: 0.004)
+            let width = 0.018 + 0.734 * ink
+            box([left + width / 2, 0.21, 0.671], [width, 0.011, 0.045], .ink, radius: 0.004)
+            box([left + 0.256, 0.202, 0.782], [0.512, 0.009, 0.04], .silver, radius: 0.004)
         }
 
         clockToken(planProgress(t, from: 0, to: 0.41))
@@ -52,9 +57,14 @@ extension SceneDrawing {
             box(position, [0.022, 0.015, i.isMultiple(of: 3) ? 0.092 : 0.046], .ink,
                 radius: 0.007, rotation: tilt * turn)
         }
-        rod(point([0, 0.089, 0]), point([-0.16, 0.089, -0.114]), radius: 0.025, .ink)
-        rod(point([0, 0.102, 0]), point([0.212, 0.102, -0.195]), radius: 0.019, .ink)
+        // The two hands share a gear ratio of 12 to 1. The example stops at the chosen time.
+        let minutes = -10 + 18 * p
+        let minute = minutes * .pi / 30
+        let hour = (10 + minutes / 60) * .pi / 6
+        rod(point([0, 0.089, 0]), point([0.2 * sin(hour), 0.089, -0.2 * cos(hour)]), radius: 0.025, .ink)
+        rod(point([0, 0.114, 0]), point([0.294 * sin(minute), 0.114, -0.294 * cos(minute)]), radius: 0.02, .blue)
         cylinder(point([0, 0.105, 0]), radius: 0.052, height: 0.08, .amber, rotation: tilt)
+        rod(point([0.477, 0, 0]), point([0.52, 0, 0]), radius: 0.045, .brass)
     }
 
     private mutating func zoneGlobe(_ p: Float) {
@@ -78,6 +88,10 @@ extension SceneDrawing {
             turned(center, size, .globeCircle, i == 0 ? .amber : .sky, rotation: turn)
         }
         ball(center + tilt.act([0, 0.415, 0]), V3(repeating: 0.081), .brass)
+        // The raised location on the selected meridian rotates with the globe.
+        let pin = (tilt * spin).act(V3(0, 0.158, 0.395))
+        rod(center + pin * 0.92, center + pin, radius: 0.07, .porcelain)
+        ball(center + pin, V3(repeating: 0.105), .amber)
     }
 
     private mutating func contactCard(_ p: Float) {
@@ -108,41 +122,51 @@ extension SceneDrawing {
             contact(seat, width: 1.025, depth: 0.974, strength: 0.52)
             cylinder(seat + [0, 0.043, 0], radius: 0.385, height: 0.086, .aluminum)
             cylinder(seat + [0, 0.093, 0], radius: 0.341, height: 0.041, .graphite)
+            box(seat + [0, 0.012, 0.411], [0.328, 0.024, 0.115], shirt, radius: 0.011)
             turned(seat + [0, 0.284, 0], [0.606, 0.344, 0.492], .shoulders, shirt)
             ball(seat + [0, 0.641, 0], V3(repeating: 0.442), shirt)
         }
-        planSheet([0, 0.237, 0.427])
+        planSheet([0, 0.237, 0.427], roll: 0)
         for side: Float in [-1, 1] {
-            let p = side < 0 ? planProgress(t, from: 0, to: 0.56) : planProgress(t, from: 0.44, to: 1)
+            // Raise each copy before moving it sideways. Lower it only after it clears the stack.
+            let time = side < 0 ? 2 * t : 2 * t - 1
+            let lift = planProgress(time, from: 0, to: 0.33)
+            let travel = planProgress(time, from: 0.16, to: 0.84)
+            let settle = planProgress(time, from: 0.67, to: 1)
             let stack: Float = side < 0 ? 0.262 : 0.131
-            let height = 0.237 + stack * (1 - p) + 1.492 * p * (1 - p)
-            planSheet([side * 1.237 * p, height, 0.427])
+            let height = 0.237 + stack * (1 - lift) + 0.533 * (lift - settle)
+            planSheet([side * 1.237 * travel, height, 0.427], roll: side * 0.24 * (lift - settle))
         }
     }
 
-    private mutating func planSheet(_ p: V3) {
+    private mutating func planSheet(_ p: V3, roll: Float) {
+        let tilt = simd_quatf(angle: roll, axis: [0, 0, 1])
+        func point(_ offset: V3) -> V3 { p + tilt.act(offset) }
         contact([p.x, 0.207, p.z], width: 1.315, depth: 1.84, strength: 0.097 / p.y)
-        box(p, [1.033, 0.062, 1.428], .porcelain, radius: 0.03)
-        box(p + [0, 0.047, -0.551], [0.823, 0.033, 0.112], .blue, radius: 0.016)
+        box(p, [1.033, 0.062, 1.428], .porcelain, radius: 0.03, rotation: tilt)
+        box(point([0, 0.047, -0.551]), [0.823, 0.033, 0.112], .blue, radius: 0.016, rotation: tilt)
         for z: Float in [-0.322, 0.105] {
-            box(p + [-0.234, 0.05, z], [0.333, 0.04, 0.061], .graphite, radius: 0.019)
+            box(point([-0.234, 0.05, z]), [0.333, 0.04, 0.061], .graphite, radius: 0.019, rotation: tilt)
         }
+        ball(point([-0.234, 0.048, 0.038]), [0.167, 0.043, 0.092], .gold, rotation: tilt)
+        rod(point([-0.234, 0.05, -0.114]), point([-0.234, 0.05, 0.024]), radius: 0.013, .gold)
         for side: Float in [-1, 1] {
             let edge = side * 0.128
             let neck = side * 0.025
-            let pivot = p + [-0.234, 0.051, -0.108]
-            rod(pivot + [edge, 0, -0.2], pivot + [neck, 0, 0], radius: 0.023, .amber)
-            rod(pivot + [neck, 0, 0], pivot + [edge, 0, 0.2], radius: 0.023, .amber)
-            let branch = p + [0.205, 0.054, -0.121]
-            let end = branch + [side * 0.153, 0, -0.179]
+            let pivot = V3(-0.234, 0.051, -0.108)
+            let waist = point(pivot + [neck, 0, 0])
+            rod(point(pivot + [edge, 0, -0.2]), waist, radius: 0.023, .amber)
+            rod(waist, point(pivot + [edge, 0, 0.2]), radius: 0.023, .amber)
+            let branch = point([0.205, 0.054, -0.121])
+            let end = point([0.205 + side * 0.153, 0.054, -0.3])
             rod(branch, end, radius: 0.025, .teal)
-            cylinder(end, radius: 0.058, height: 0.05, .teal)
+            cylinder(end, radius: 0.058, height: 0.05, .teal, rotation: tilt)
         }
-        box(p + [0.205, 0.053, -0.012], [0.054, 0.042, 0.241], .teal, radius: 0.019)
+        box(point([0.205, 0.053, -0.012]), [0.054, 0.042, 0.241], .teal, radius: 0.019, rotation: tilt)
         for i in 0 ..< 3 {
             let width: Float = i == 2 ? 0.546 : 0.809
-            box(p + [width / 2 - 0.405, 0.041, 0.276 + Float(i) * 0.131], [width, 0.021, 0.045],
-                .slate, radius: 0.01)
+            box(point([width / 2 - 0.405, 0.041, 0.276 + Float(i) * 0.131]), [width, 0.021, 0.045],
+                .slate, radius: 0.01, rotation: tilt)
         }
     }
 }

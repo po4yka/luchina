@@ -9,7 +9,7 @@ import Testing
     private func samePose(_ a: [Part], _ b: [Part]) -> Bool {
         a.elementsEqual(b) { lhs, rhs in
             lhs.center == rhs.center && lhs.size == rhs.size && lhs.rotation.vector == rhs.rotation.vector
-                && lhs.shape == rhs.shape && lhs.tint == rhs.tint
+                && lhs.shape == rhs.shape && lhs.tint == rhs.tint && lhs.visible == rhs.visible
         }
     }
 
@@ -63,6 +63,9 @@ import Testing
             let target = try #require(marks.first { $0.shape == .ball })
             let axis = edge.rotation.act([0, 1, 0])
             let toTarget = simd_normalize(target.center - edge.center)
+            let dial = try #require(marks.first { $0.size.x == 0.126 })
+            let index = dial.center - edge.center
+            #expect(simd_distance(SIMD2(index.x, index.y), 0.82 * SIMD2(axis.x, axis.y)) < tolerance)
             #expect(simd_distance(edge.center, [-1.39, 1.05, 0]) < tolerance)
             #expect(simd_distance(axis, toTarget) < tolerance)
             if t == 0 { #expect(abs(target.center.y - 0.15) < tolerance) }
@@ -78,6 +81,9 @@ import Testing
         try #require(start.count == end.count)
         #expect(end[lens].center.x < start[lens].center.x - 0.8)
         #expect(end[cell].center.x > start[cell].center.x + 0.9)
+        let gasket = try #require(end.first { $0.tint == .rubber && $0.size.x == 0.924 })
+        #expect(gasket.center.x > end[lens].center.x)
+        #expect(gasket.center.y == end[lens].center.y && gasket.center.z == end[lens].center.z)
         for i in [lens, cell] {
             let delta = end[i].center - start[i].center
             #expect(delta.y == 0 && delta.z == 0)
@@ -144,6 +150,47 @@ import Testing
         #expect(zip(middle, end).allSatisfy { $0.0 > $0.1 })
     }
 
+    @Test func waterRisesOnlyAfterTheFirstDropReachesTheBowl() throws {
+        var lastDepth: Float = 0
+        var lastCount = 5
+        var sawRipple = false
+        for frame in 0 ... 64 {
+            let parts = VisualScene.filter.drawing(at: Float(frame) / 64).parts.filter(\.visible)
+            let pool = try #require(parts.first { $0.shape == .cylinder && $0.tint == .blue })
+            let surface = pool.center.y + pool.size.y / 2
+            let drops = parts.filter { $0.tint == .blue && $0.shape == .ball }
+            #expect(drops.count <= lastCount && pool.size.y >= lastDepth)
+            #expect(drops.allSatisfy { $0.center.y - $0.size.y / 2 >= surface - tolerance })
+            if frame <= 32 { #expect(pool.size.y == 0.077 && drops.count == 5) }
+            for ring in parts where ring.tint == .sky && ring.center.y < 0 {
+                #expect(abs(ring.center.y - surface) < 0.005)
+                sawRipple = true
+            }
+            lastDepth = pool.size.y
+            lastCount = drops.count
+        }
+        #expect(sawRipple && lastCount == 0 && lastDepth > 0.11)
+    }
+
+    @Test func theBagFrontAndDoorStayOnTheirHinges() throws {
+        let doorPivot = V3(-0.342, 0.728, 0.18)
+        let seam = V3(0, 0.26, 0.478)
+        for frame in 0 ... 32 {
+            let t = Float(frame) / 32
+            let bag = VisualScene.backpack.drawing(at: t).parts
+            let front = try #require(bag.first { $0.tint == .teal && $0.size.x == 1.72 })
+            let expected = seam + front.rotation.act(V3(0, 0.712, 0.37) - seam)
+            #expect(simd_distance(front.center, expected) < tolerance)
+            if frame == 16 { #expect(front.rotation.angle > 0.78) }
+            if frame == 0 || frame == 32 { #expect(front.rotation.angle < tolerance) }
+            let room = VisualScene.apartment.drawing(at: t).parts
+            let door = try #require(room.first { $0.tint == .wood && $0.size.y == 1.018 })
+            #expect(simd_distance(door.center - door.rotation.act([0, 0, 0.28]), doorPivot) < tolerance)
+            if frame <= 16 { #expect(door.rotation.angle < tolerance) }
+            if frame == 32 { #expect(door.rotation.angle > 1.45) }
+        }
+    }
+
     @Test func theFingersCurlWithoutChangingBoneLengths() throws {
         func bones(_ t: Float) -> [Part] {
             VisualScene.hand.drawing(at: t).parts.filter { part in
@@ -171,6 +218,10 @@ import Testing
         try #require(moving.count == extended.count)
         #expect(moving[0].center == extended[0].center)
         #expect(moving[9].center != extended[9].center)
+        func base(_ bone: Part) -> V3 { bone.center - bone.rotation.act([0, bone.size.y / 2, 0]) }
+        let closed = bones(1)
+        #expect(simd_distance(base(closed[0]), base(extended[0])) < tolerance)
+        #expect(base(closed[9]).z > base(extended[9]).z + 0.06)
     }
 
     @Test func theFeetStayOnThePlatformAsTheBodyLowers() throws {
@@ -222,10 +273,13 @@ import Testing
     }
 
     @Test func eachSideSupportsTheCaseUntilTheOtherPersonHasIt() throws {
-        for frame in 0 ... 24 {
-            let t = Float(frame) / 24
+        var sharedHeights: [Float] = []
+        for frame in 0 ... 100 {
+            let t = Float(frame) / 100
             let parts = VisualScene.pair.drawing(at: t).parts
             let cargo = try #require(parts.first { $0.tint == .amber && $0.size.z > 0.6 })
+            let shared = (47 ... 53).contains(frame)
+            if shared { sharedHeights.append(cargo.center.y) }
             let rails = parts.filter { $0.shape == .cylinder && $0.tint == .rubber && $0.size.y > 0.7 }
             let fingers = parts.filter { $0.tint == .skin && $0.size.x == 0.03 }
             #expect(rails.count == 2 && fingers.count == 48)
@@ -243,11 +297,12 @@ import Testing
                         let tangent = simd_dot(radial, bone.rotation.act([0, 1, 0]))
                         return abs(simd_length(radial) - radius) < tolerance && abs(tangent) < tolerance
                     }
-                    // Four fingers with three contact surfaces per hand. Both people hold at halfway.
-                    if holding { #expect(touching.count == 12) }
-                    if !holding && (frame % 6 == 0) { #expect(touching.isEmpty) }
+                    // Four fingers with three contact surfaces per hand throughout the load transfer.
+                    if holding || shared { #expect(touching.count == 12) }
+                    if !holding && (frame % 25 == 0) { #expect(touching.isEmpty) }
                 }
             }
         }
+        #expect(zip(sharedHeights, sharedHeights.dropFirst()).allSatisfy { $0 > $1 })
     }
 }

@@ -19,6 +19,9 @@ private extension SceneProfile {
         [0, 0.88], [0.09, 0.94], [0.24, 0.94], [0.25, 0.87], [0.58, 0.9],
         [0.68, 0.98], [0.78, 1], [0.91, 1], [1, 0.97], [1, 0.88], [0.89, 0.85], [0.5, 0.79]
     ], hollow: true)
+    static let basinEdge = SceneProfile([
+        [0, 0.98], [0.35, 1], [0.8, 1], [1, 0.97], [1, 0.91], [0, 0.91]
+    ], hollow: true)
 }
 
 extension SceneDrawing {
@@ -35,6 +38,7 @@ extension SceneDrawing {
         box([0, 0.91, -1.15], [3.8, 1.46, 0.1], .porcelain)
         box([-0.37, 0.82, -0.48], [0.08, 1.27, 1.24], .porcelain)
         box([-0.37, 0.82, 0.94], [0.08, 1.27, 0.32], .porcelain)
+        interiorDoor(easedPhase(t, start: 0.57, end: 1))
         // A contrasting cap keeps the section planes distinct from door openings.
         let height = 1.42 - 1.31 * cut
         let edge: SceneTint = cut > 0 ? .amber : .slate
@@ -48,6 +52,29 @@ extension SceneDrawing {
         foldingRoof(fold)
         bedroom()
         livingRoom()
+    }
+
+    /// Wait until the roof clears the opening. Only the leaf swings into the living room.
+    private mutating func interiorDoor(_ opening: Float) {
+        let pivot = V3(-0.342, 0.728, 0.18)
+        let swing = simd_quatf(angle: 1.46 * opening, axis: [0, 1, 0])
+        func point(_ offset: V3) -> V3 { pivot + swing.act(offset) }
+        for z: Float in [0.145, 0.775] {
+            box([-0.37, 0.743, z], [0.112, 1.104, 0.046], .wood, radius: 0.008)
+        }
+        box([-0.37, 1.267, 0.46], [0.113, 0.056, 0.604], .wood, radius: 0.008)
+        box([-0.37, 0.201, 0.46], [0.106, 0.014, 0.59], .brass)
+        for y: Float in [-0.37, 0.37] {
+            cylinder(pivot + [0, y, 0], radius: 0.029, height: 0.127, .brass)
+        }
+        box(point([0, 0, 0.28]), [0.046, 1.018, 0.56], .wood, radius: 0.009, rotation: swing)
+        for side: Float in [-1, 1] {
+            box(point([side * 0.023, 0.228, 0.28]), [0.012, 0.402, 0.403], .sand,
+                radius: 0.005, rotation: swing)
+            let handle = point([side * 0.063, -0.071, 0.476])
+            rod(point([0, -0.071, 0.476]), handle, radius: 0.019, .brass)
+            rod(handle, point([side * 0.063, -0.071, 0.37]), radius: 0.019, .brass)
+        }
     }
 
     /// Cut the facade at the same height as its wall. Keep hidden details inside the wall.
@@ -178,8 +205,11 @@ extension SceneDrawing {
         for i in 0 ..< 5 {
             box([-0.24 + Float(i) * 0.12, 0.181, 0.411], [0.064, 0.006, 0.32], .porcelain)
         }
-        clockTower()
-        fountain()
+        // The raised pin and the edge of its own landmark share the same emphasis.
+        let primary = 1 - easedPhase(t, start: 0.54, end: 1)
+        let alternate = easedPhase(t, start: 0, end: 0.46)
+        clockTower(emphasis: primary)
+        fountain(emphasis: alternate)
         shop()
         streetTree([-1.702, 0.236, 0.786], height: 0.868)
         streetTree([-0.579, 0.236, -1.043], height: 1.017)
@@ -189,8 +219,8 @@ extension SceneDrawing {
             ball([x, 0.345, 1.09], [0.261, 0.24, 0.219], .sage)
         }
         // Let the reader see both points together in the middle position.
-        marker(at: [-0.537, 0.236, 0.426], alternate: false, lift: 1 - easedPhase(t, start: 0.5, end: 1))
-        marker(at: [1.732, 0.236, 0.731], alternate: true, lift: easedPhase(t, start: 0, end: 0.5))
+        marker(at: [-0.537, 0.236, 0.426], alternate: false, lift: primary)
+        marker(at: [1.732, 0.236, 0.731], alternate: true, lift: alternate)
     }
 
     private mutating func streetTree(_ p: V3, height: Float) {
@@ -202,13 +232,15 @@ extension SceneDrawing {
         turned(p + [-0.107, height * 0.565, 0.073], [0.282, height * 0.401, 0.306], .treeCrown, .teal)
     }
 
-    private mutating func clockTower() {
+    private mutating func clockTower(emphasis: Float) {
         let p: V3 = [-1.234, 0.236, -0.397]
         contact(p + [0, 0.002, 0], width: 1.57, depth: 1.59, strength: 0.42)
         box(p + [0, 0.062, 0], [1.025, 0.124, 1.04], .wood, radius: 0.033)
         box(p + [0, 0.932, 0], [0.854, 1.651, 0.835], .clay, radius: 0.036)
         box(p + [0, 0.062, 0.599], [0.586, 0.124, 0.223], .bone, radius: 0.026)
         box(p + [0, 0.031, 0.783], [0.705, 0.062, 0.199], .wood, radius: 0.017)
+        box(p + [0, 0.063, 0.83], [0.693, 0.016, 0.076], .brass, radius: 0.007)
+        box(p + [0, 0.074, 0.83], [0.024 + 0.669 * emphasis, 0.008, 0.076], .amber)
         for x: Float in [-0.391, 0.391] {
             for z: Float in [-0.384, 0.384] {
                 box(p + [x, 0.55, z], [0.111, 0.889, 0.111], .wood, radius: 0.016)
@@ -236,6 +268,9 @@ extension SceneDrawing {
             rod(face, face + side * 0.021, radius: 0.292, .brass)
             rod(face, face + side * 0.031, radius: 0.262, .bone)
             let center = face + side * 0.044
+            for axis in [horizontal, -horizontal, V3(0, 1, 0), V3(0, -1, 0)] {
+                rod(center + axis * 0.201, center + axis * 0.243, radius: 0.014, .graphite)
+            }
             rod(center, center - horizontal * 0.115 + [0, 0.078, 0], radius: 0.019, .ink)
             rod(center, center + horizontal * 0.147 + [0, 0.125, 0], radius: 0.015, .ink)
             ball(center, [0.057, 0.057, 0.057], .amber)
@@ -268,11 +303,13 @@ extension SceneDrawing {
         }
     }
 
-    private mutating func fountain() {
+    private mutating func fountain(emphasis: Float) {
         let p: V3 = [0.952, 0.236, 0.544]
         contact(p + [0, 0.002, 0], width: 1.55, depth: 1.55)
         cylinder(p + [0, 0.032, 0], radius: 0.508, height: 0.064, .slate)
         turned(p + [0, 0.099, 0], [1.086, 0.198, 1.086], .fountainBowl, .bone)
+        let rim = V3(1.093, 0.056, 1.093)
+        turned(p + [0, 0.138 + 0.042 * emphasis, 0], rim, .basinEdge, emphasis > 0.5 ? .amber : .brass)
         cylinder(p + [0, 0.115, 0], radius: 0.462, height: 0.116, .water)
         turned(p + [0, 0.305, 0], [0.434, 0.49, 0.434], .pedestal, .porcelain)
         turned(p + [0, 0.548, 0], [0.441, 0.112, 0.441], .fountainBowl, .slate)
@@ -293,11 +330,13 @@ extension SceneDrawing {
     private mutating func marker(at p: V3, alternate: Bool, lift: Float) {
         let color: SceneTint = lift > 0.5 ? .amber : .slate
         let top = p + [0, 0.5 + lift * 0.886, 0]
-        let tilt = simd_quatf(angle: -0.39, axis: [1, 0, 0])
+        let tilt = simd_quatf(angle: -0.73 + 0.34 * lift, axis: [1, 0, 0])
         contact(p + [0, 0.002, 0], width: 0.536, depth: 0.536)
         cylinder(p + [0, 0.022, 0], radius: 0.186, height: 0.044, .graphite)
         cylinder(p + [0, 0.055, 0], radius: 0.154, height: 0.033, color)
         rod(p, top, radius: 0.028, .graphite)
+        cylinder(p + [0, 0.136, 0], radius: 0.064, height: 0.13, .brass)
+        cylinder(p + [0, 0.212, 0], radius: 0.072, height: 0.029, .silver)
         let d = 0.326 + 0.158 * lift
         if alternate {
             box(top, [d, d, 0.196], color, radius: 0.072, rotation: tilt)

@@ -21,12 +21,25 @@ import UIKit
         return 0.91 + 0.09 * stripe / 28
     }
 
+    // Vary the width of the reflection as the viewer turns a machined surface.
+    static let machining = texture(scalar: true) { x, y in
+        let stroke = Float((y * 37 + y * y * 5 + x / 64) % 19)
+        return 0.66 + 0.34 * stroke / 18
+    }
+
+    static let hide = texture(scalar: true) { x, y in
+        let a = Float(x) * .pi / 64, b = Float(y) * .pi / 64
+        let fold = sin(17 * a + 4 * cos(7 * b)) * cos(19 * b + 3 * sin(8 * a))
+        return 0.86 + 0.14 * fold
+    }
+
     static let penumbra = texture(scalar: true) { x, y in
         let dx = (Float(x) - 63.5) / 63.5
         let dy = (Float(y) - 63.5) / 63.5
         let radiusSquared = dx * dx + dy * dy
         let f = max(0, 1 - radiusSquared)
-        return f * f * (1 + 2 * radiusSquared)
+        // A narrow core at the support and a broad, faint edge share one plane.
+        return f * f * (0.42 + 0.58 * f * f * f * f)
     }
 
     private static func texture(scalar: Bool = false, sample: (Int, Int) -> Float) -> TextureResource? {
@@ -87,11 +100,16 @@ extension SceneTint {
         switch self {
         case .silver, .brass, .aluminum:
             surface.metallic = self == .brass ? 0.82 : 0.72
-            surface.roughness = self == .silver ? 0.24 : 0.38
+            surface.roughness = .init(scale: self == .silver ? 0.29 : 0.45,
+                                      texture: SurfaceMaps.machining.map { .init($0) })
             if self == .aluminum { texture = SurfaceMaps.brushed }
-        case .fabric, .leather:
+        case .fabric:
             texture = SurfaceMaps.weave
-            surface.roughness = self == .fabric ? 0.91 : 0.65
+            surface.roughness = 0.91
+        case .leather:
+            surface.roughness = .init(scale: 0.78, texture: SurfaceMaps.hide.map { .init($0) })
+            surface.clearcoat = 0.12
+            surface.clearcoatRoughness = 0.53
         case .wood:
             texture = SurfaceMaps.grain
             surface.roughness = 0.64

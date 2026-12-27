@@ -67,11 +67,12 @@ extension SceneDrawing {
         box([0, 0.496, 0], [0.705, 0.14, 0.435], .slate, radius: 0.069)
         box([0, 0.512, 0.208], [0.228, 0.082, 0.042], .brass, radius: 0.02)
         let opposition = phase(t, 0.53, 1)
+        let cup = phase(t, 0, 0.54)
         let base = V3(-0.31, 0.67, 0.03)
         let mound = simd_quatf(angle: 0.38 - 0.24 * opposition, axis: [0, 0, 1])
         ball([-0.238, 0.89, 0.096 + 0.021 * opposition], [0.428, 0.719, 0.263], .skin, rotation: mound)
-        ball([0.272, 0.98, 0.065], [0.352, 0.756, 0.224], .skin,
-             rotation: simd_quatf(angle: -0.21, axis: [0, 0, 1]))
+        ball([0.272, 0.98, 0.065 + 0.037 * cup], [0.352, 0.756, 0.224], .skin,
+             rotation: simd_quatf(angle: -0.21 + 0.12 * cup, axis: [0, 0, 1]))
 
         // Each knuckle has a different height, spread and delay. The little finger moves first.
         let fingers: [(V3, V3, Float, Float)] = [
@@ -81,11 +82,20 @@ extension SceneDrawing {
             ([0.352, 1.38, 0.035], [0.35, 0.227, 0.176], 0.21, 0.092),
         ]
         for (i, finger) in fingers.enumerated() {
-            let (root, lengths, spread, radius) = finger
+            let (anchor, lengths, spread, radius) = finger
+            // The two outer knuckles roll towards the thumb. Keep the index side stable.
+            let roll = Float(max(0, i - 1)) * 0.5 * cup
+            let root = anchor + V3(-0.024, -0.011, 0.062) * roll
+            let ridge = V3(root.x * 0.51, 0.713, -0.119)
+            let joint = root - V3(0, 0.049, 0.112)
+            let tilt = simd_quatf(from: vertical, to: simd_normalize(joint - ridge))
+            ball((ridge + joint) / 2, [0.119, simd_distance(ridge, joint) + 0.092, 0.146],
+                 .skin, rotation: tilt)
+            ball(root + V3(0, -0.088, 0.075), [radius * 1.95, 0.232, 0.154], .skin)
             let time = t - 0.038 * Float(3 - i)
-            let baseAngle = 1.27 * phase(time, 0, 0.55)
-            let middle = baseAngle + 1.65 * phase(time, 0.035, 0.56)
-            let end = middle + 0.95 * phase(time, 0.09, 0.61)
+            let baseAngle = 1.35 * phase(time, 0, 0.55)
+            let middle = baseAngle + 1.71 * phase(time, 0.035, 0.56)
+            let end = middle + 1.03 * phase(time, 0.09, 0.61)
             let side = spread * (1 - 0.86 * phase(time, 0, 0.51))
             var start = root
             for (j, angle) in [baseAngle, middle, end].enumerated() {
@@ -99,17 +109,18 @@ extension SceneDrawing {
 
         // Move the thumb clear of the fingertips before adduction.
         let lift = phase(t, 0, 0.54)
-        let fold = phase(t, 0.58, 1)
+        let fold = phase(t, 0.58, 0.94)
+        let clearance = V3(0, 0, 0.11 * sin(.pi * fold))
         let thumb: [(V3, V3, V3)] = [
             ([-0.86, 0.47, 0.08], [-0.60, 0.48, 0.65], [-0.36, 0.50, 0.80]),
-            ([-0.5, 0.85, 0.14], [-0.22, 0.65, 0.74], [0.64, 0.34, 0.69]),
-            ([-0.22, 0.97, 0.1], [0.14, 0.72, 0.68], [0.97, 0.02, 0.2]),
+            ([-0.5, 0.85, 0.14], [-0.22, 0.65, 0.74], [0.64, 0.43, 0.69]),
+            ([-0.22, 0.97, 0.1], [0.14, 0.72, 0.68], [0.97, 0.15, 0.095]),
         ]
         var start = base
         let lengths: V3 = [0.47, 0.34, 0.26]
         for (i, pose) in thumb.enumerated() {
             let (open, raised, closed) = pose
-            let axis = simd_normalize(open + (raised - open) * lift + (closed - raised) * fold)
+            let axis = simd_normalize(open + (raised - open) * lift + (closed - raised) * fold + clearance)
             let next = start + axis * lengths[i]
             let dorsal = V3(-1 + fold, 0, 0.2 + fold)
             segment(start, next, 0.144 - Float(i) * 0.012, nail: i == 2 ? dorsal : nil)
@@ -123,8 +134,9 @@ extension SceneDrawing {
         let tilt = simd_quatf(from: vertical, to: axis)
         ball(base, V3(repeating: radius * 1.93), .skin)
         turned((base + end) / 2, [2 * radius, length, 2 * radius], .digit, .skin, rotation: tilt)
-        // A narrow amber band marks the joint. The fingertip and nail show the flexion direction.
-        cylinder(base + axis * (length * 0.16), radius: radius * 1.01, height: 0.018, .amber, rotation: tilt)
+        // Brass marks the last joint. The fingertip and nail show the flexion direction.
+        cylinder(base + axis * (length * 0.16), radius: radius * 1.01, height: 0.018,
+                 nail == nil ? .amber : .brass, rotation: tilt)
         if let nail {
             ball(end, V3(repeating: radius * 1.68), .skin)
             let x = simd_normalize(simd_cross(axis, nail))
@@ -132,6 +144,8 @@ extension SceneDrawing {
             let frame = simd_quatf(simd_float3x3(columns: (x, axis, z)))
             let position = end - axis * (length * 0.22) + z * (radius * 0.827)
             ball(position, [1.18 * radius, length * 0.68, radius * 0.23], .bone, rotation: frame)
+            ball(end - axis * (length * 0.18) - z * (radius * 0.59),
+                 [radius * 1.43, length * 0.81, radius * 0.72], .skin, rotation: frame)
         }
     }
 
@@ -139,10 +153,13 @@ extension SceneDrawing {
         contact([0, -0.004, 0], width: 2.4, depth: 2.4)
         cylinder([0, 0.035, 0], radius: 0.99, height: 0.07, .slate)
         cylinder([0, 0.08, 0], radius: 0.937, height: 0.02, .aluminum)
+        // The hips start back before the knees advance. The arms lead the final weight shift.
+        let sit = phase(t, 0, 0.94)
+        let extend = phase(t, 0.025, 0.78)
         let actor = Mannequin(x: 0, yaw: -0.67, shirt: .blue,
-                             shin: 0.04 + 0.5 * phase(t, 0.1, 1), thigh: 0.11 + 0.97 * phase(t, 0, 0.96),
-                             lean: 0.025 + 0.33 * phase(t, 0.03, 0.82), gaze: 0.08 + 0.08 * sin(.pi * t))
-        person(actor, reach: phase(t, 0.025, 0.82))
+                             shin: 0.04 + 0.5 * phase(t, 0.1, 0.96), thigh: 0.11 + 0.97 * sit,
+                             lean: 0.025 + 0.33 * extend, gaze: 0.08 + 0.125 * (extend - sit))
+        person(actor, reach: extend)
     }
 
     /// The receiver approaches from below, closes the fingers, then takes the weight.
@@ -152,7 +169,11 @@ extension SceneDrawing {
         box([0, 0.08, 0], [3.49, 0.02, 1.365], .aluminum, radius: 0.009)
         let offer = phase(t, 0.02, 0.35)
         let receive = phase(t, 0.65, 0.98)
-        let center = V3(0.29 * (offer + receive - 1), 1.47 + 0.105 * (offer - receive), 0)
+        // The case settles while both grips are closed. Carry both sets of wrists with it.
+        let share = phase(t, 0.45, 0.55)
+        let lift = 0.105 * (offer - receive) - 0.034 * share * (1 - receive)
+        let center = V3(0.29 * (offer + receive - 1), 1.47 + lift, 0)
+        contact([center.x, 0.091, 0], width: 1.04, depth: 1.15, strength: 0.18 - 0.55 * lift)
         carryCase(center)
         for side: Float in [-1, 1] {
             let local = side < 0 ? 1 - t : t
@@ -176,6 +197,13 @@ extension SceneDrawing {
         for side: Float in [-1, 1] {
             let rail = p + V3(side * 0.34, 0, 0)
             rod(rail - [0, 0, 0.386], rail + [0, 0, 0.386], radius: 0.023, .rubber)
+            for end: Float in [-1, 1] {
+                // Cap each handle beyond the four fingers. The exposed rail shows where to hold.
+                let a = rail + V3(0, 0, end * 0.37)
+                rod(a, a + V3(0, 0, end * 0.026), radius: 0.034, .brass)
+                let inset = p + V3(side * 0.17, -0.059, end * 0.337)
+                box(inset, [0.076, 0.178, 0.024], .graphite, radius: 0.011)
+            }
             for z: Float in [-0.16, 0.16] {
                 let post = rail + V3(0, 0, z)
                 rod(post, post - V3(side * 0.135, 0, 0), radius: 0.02, .aluminum)
@@ -221,15 +249,30 @@ private extension SceneDrawing {
         rod(collar - up * 0.04, head, radius: 0.085, .skin)
         face(at: head, look: actor.look, tiedHair: actor.shirt == .teal)
 
-        turned(actor.hip + up * 0.351, [0.631, 0.773, 0.419], .jacket, actor.shirt, rotation: actor.torso)
-        turned(collar - up * 0.016, [0.275, 0.072, 0.259], .knuckle, .graphite, rotation: actor.torso)
-        let tab = actor.chest + actor.torso.act([0, -0.077, 0.204])
-        box(tab, [0.036, 0.092, 0.026], .brass, radius: 0.012, rotation: actor.torso)
+        jacket(actor)
         ball(actor.hip - up * 0.025, [0.516, 0.296, 0.358], .graphite, rotation: actor.torso)
         for side: Float in [-1, 1] {
             leg(actor, side: side)
             arm(actor, side: side, reach: reach, grip: grip, grasp: grasp)
         }
+    }
+
+    // Follow the front of the jacket. The hem and the zip show the tilt of the trunk.
+    mutating func jacket(_ actor: Mannequin) {
+        func point(_ y: Float, _ z: Float = 0) -> V3 {
+            actor.hip + actor.torso.act([0, y, z])
+        }
+        turned(point(0.351), [0.631, 0.773, 0.419], .jacket, actor.shirt, rotation: actor.torso)
+        turned(point(0.724), [0.275, 0.072, 0.259], .knuckle, .graphite, rotation: actor.torso)
+        turned(point(0.053), [0.545, 0.069, 0.365], .knuckle, .fabric, rotation: actor.torso)
+        let waist = point(0.198, 0.165)
+        let ribs = point(0.305, 0.171)
+        let chest = point(0.492, 0.203)
+        rod(point(0.055, 0.18), waist, radius: 0.011, .graphite)
+        rod(waist, ribs, radius: 0.011, .graphite)
+        rod(ribs, chest, radius: 0.011, .graphite)
+        rod(chest, point(0.636, 0.21), radius: 0.011, .graphite)
+        box(point(0.569, 0.217), [0.035, 0.074, 0.026], .brass, radius: 0.012, rotation: actor.torso)
     }
 
     mutating func face(at head: V3, look: simd_quatf, tiedHair: Bool) {
@@ -240,13 +283,20 @@ private extension SceneDrawing {
         turned(point([0, 0.078, -0.04]), [0.307, 0.251, 0.363], .hair, hair, rotation: tilt)
         if tiedHair {
             ball(point([0, 0.108, -0.178]), [0.17, 0.162, 0.154], hair, rotation: look)
+            ball(point([0, 0.094, -0.142]), [0.179, 0.112, 0.115], .teal, rotation: look)
+        } else {
+            let part = look * simd_quatf(angle: 0.25, axis: [0, 0, 1])
+            ball(point([-0.027, 0.109, 0.098]), [0.224, 0.111, 0.115], hair, rotation: part)
         }
         for side: Float in [-1, 1] {
             ball(point([side * 0.141, -0.013, 0]), [0.05, 0.082, 0.052], .skin, rotation: look)
+            ball(point([side * 0.134, 0.045, 0.038]), [0.038, 0.108, 0.071], hair, rotation: tilt)
+            let brow = look * simd_quatf(angle: -side * 0.17, axis: [0, 0, 1])
+            ball(point([side * 0.054, 0.042, 0.155]), [0.051, 0.013, 0.014], hair, rotation: brow)
             ball(point([side * 0.055, 0.008, 0.158]), [0.019, 0.027, 0.012], .ink, rotation: look)
         }
         ball(point([0, -0.026, 0.165]), [0.047, 0.061, 0.048], .skin, rotation: look)
-        ball(point([0, -0.076, 0.155]), [0.065, 0.009, 0.01], .clay, rotation: look)
+        ball(point([0, -0.076, 0.154]), [0.065, 0.012, 0.016], .leather, rotation: look)
     }
 
     mutating func leg(_ actor: Mannequin, side: Float) {
@@ -257,6 +307,15 @@ private extension SceneDrawing {
         limb(hip, knee, width: 0.269, overlap: 0.151, profile: .trousers, tint: .graphite)
         limb(knee, ankle, width: 0.207, overlap: 0.081, profile: .shin, tint: .slate)
         ball(knee, V3(repeating: 0.197), .graphite)
+        // The knee panel follows the angle between the two rigid links.
+        let up = simd_normalize(actor.hip - actor.ankle)
+        let front = simd_cross(actor.right, up)
+        let panel = simd_quatf(simd_float3x3(columns: (actor.right, up, front)))
+        turned(knee + front * 0.055, [0.181, 0.199, 0.112], .knuckle, .fabric, rotation: panel)
+        let seam = knee + outward * 0.096
+        let pocket = hip + (knee - hip) * 0.35 + outward * 0.132
+        rod(pocket, seam, radius: 0.011, .slate)
+        rod(seam, ankle + outward * 0.074, radius: 0.011, .graphite)
 
         let sole = ankle + actor.forward * 0.089 - vertical * 0.08
         contact(sole - vertical * 0.028, width: 0.29, depth: 0.55, strength: 0.52, yaw: actor.yaw)
@@ -315,8 +374,9 @@ private extension SceneDrawing {
         ball(elbow, V3(repeating: 0.152), .skin)
         limb(elbow, wrist, width: 0.145, overlap: 0.041, profile: .forearm, tint: .skin)
         let axis = (elbow - shoulder) / upper
-        cylinder(elbow - axis * 0.042, radius: 0.082, height: 0.047, .graphite,
-                 rotation: simd_quatf(from: vertical, to: axis))
+        let sleeve = simd_quatf(from: vertical, to: axis)
+        cylinder(elbow - axis * 0.042, radius: 0.082, height: 0.047, .graphite, rotation: sleeve)
+        cylinder(elbow - axis * 0.075, radius: 0.083, height: 0.019, .sky, rotation: sleeve)
         ball(wrist, V3(repeating: 0.085), .skin)
         let flex = grip == nil ? 0.22 * (1 - reach) : grasp
         fingers(wrist: wrist, forward: direction, palm: normal, side: side, flex: flex)
@@ -330,8 +390,11 @@ private extension SceneDrawing {
         let halfLength: Float = 0.038 * tan(Float.pi / 6)
         for lane: Float in [-1.5, -0.5, 0.5, 1.5] {
             var joint = wrist + forward * (0.119 - halfLength) + across * (lane * 0.032)
-            for i in 0 ..< 3 {
-                let a = Float(i) * (Float.pi / 3) * flex
+            // Close from the little finger towards the index. The tip follows the middle joint.
+            let delay = 0.072 * (1.5 - side * lane)
+            let middle = Float.pi / 3 * phase(flex, delay, 0.74 + delay)
+            let tip = middle + Float.pi / 3 * phase(flex, delay + 0.12, 0.78 + delay)
+            for a in [0, middle, tip] {
                 let axis = forward * cos(a) + palm * sin(a)
                 let end = joint + axis * (2 * halfLength)
                 limb(joint, end, width: 0.03, overlap: 0.022, profile: .knuckle, tint: .skin)

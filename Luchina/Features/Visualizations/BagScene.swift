@@ -33,9 +33,7 @@ extension SceneDrawing {
         contact([0, 0, 0.035], width: 2.58, depth: 1.68)
         turned([0, 0.189, 0], [2.08, 0.368, 1.24], .packBase, .leather)
         box([0, 0.805, -0.39], [1.79, 1.37, 0.21], .teal, radius: 0.103)
-        box([0, 0.712, 0.37], [1.72, 1.051, 0.244], .teal, radius: 0.118)
         box([0, 0.4, 0], [1.62, 0.4, 0.58], .ink, radius: 0.06)
-        box([0, 1.207, 0.37], [1.79, 0.077, 0.175], .rubber, radius: 0.037)
         box([0, 1.464, -0.39], [1.79, 0.08, 0.18], .rubber, radius: 0.037)
         for side: Float in [-1, 1] {
             let x = 0.877 * side
@@ -46,19 +44,27 @@ extension SceneDrawing {
             turned([side * 0.996, 0.593, 0], [0.427, 0.123, 0.874], .packBase, .teal)
             box([side * 1.195, 0.592, 0], [0.052, 0.144, 0.17], .leather, radius: 0.025)
             box([0.338 * side, 0.87, 0], [0.024, 0.54, 0.56], .slate, radius: 0.01)
+            rod([0.338 * side, 1.14, -0.272], [0.338 * side, 1.14, 0.263], radius: 0.021, .sand)
             rod([0.2 * side, 1.48, -0.4], [0.17 * side, 1.67, -0.4], radius: 0.045, .ink)
             shoulderStrap(side: side)
         }
         rod([-0.18, 1.67, -0.4], [0.18, 1.67, -0.4], radius: 0.063, .leather)
-        frontPocket()
+        let opening = min(1, min(t / 0.16, (1 - t) / 0.16))
+        openFront(opening * opening * (3 - 2 * opening))
 
         // First move each item above its compartment. Only then lower it through the opening.
         let bottle = packingPosition(t, start: 0, side: -1)
         let radio = packingPosition(t, start: 0.3, side: 0)
         let torch = packingPosition(t, start: 0.6, side: 1)
         waterBottle(bottle)
-        portableRadio(radio)
+        let stow = min(1, max(0, (t - 0.17) / 0.13))
+        portableRadio(radio, stow: stow * stow * (3 - 2 * stow))
         flashlight(torch)
+        for item in [bottle, radio, torch] {
+            let seating = max(0, 1 - (item.y - 0.6) / 0.84)
+            contact([item.x, 0.601, item.z], width: item.x == 0 ? 0.68 : 0.47, depth: 0.485,
+                    strength: 0.45 * seating)
+        }
     }
 
     private func packingPosition(_ t: Float, start: Float, side: Float) -> V3 {
@@ -85,22 +91,29 @@ extension SceneDrawing {
         box([x, 0.51, -0.849], [0.144, 0.054, 0.032], .rubber, radius: 0.014)
     }
 
-    private mutating func frontPocket() {
-        box([0, 0.582, 0.531], [1.56, 0.85, 0.374], .blue, radius: 0.183)
-        box([0, 0.849, 0.64], [1.442, 0.262, 0.196], .teal, radius: 0.094)
-        box([0, 0.769, 0.732], [1.254, 0.041, 0.035], .ink, radius: 0.016)
-        box([0.245, 0.719, 0.768], [0.061, 0.148, 0.043], .brass, radius: 0.02,
-            rotation: simd_quatf(angle: 0.32, axis: [0, 0, 1]))
-        for x: Float in [-0.45, 0.45] {
-            box([x, 0.581, 0.733], [0.119, 0.578, 0.038], .leather, radius: 0.017)
-            box([x, 0.568, 0.764], [0.19, 0.168, 0.069], .brass, radius: 0.026)
-            box([x, 0.568, 0.798], [0.117, 0.073, 0.017], .ink)
-            box([x, 0.586, 0.808], [0.025, 0.1, 0.016], .brass)
+    /// Fold the front down along the bottom seam to expose the three compartments.
+    private mutating func openFront(_ opening: Float) {
+        let seam = V3(0, 0.26, 0.478)
+        let fold = simd_quatf(angle: 0.79 * opening, axis: [1, 0, 0])
+        func panel(_ p: V3, _ size: V3, _ tint: SceneTint, radius: Float, twist: Float = 0) {
+            let rotation = fold * simd_quatf(angle: twist, axis: [0, 0, 1])
+            box(seam + fold.act(p - seam), size, tint, radius: radius, rotation: rotation)
         }
-        box([0, 0.516, 0.726], [0.258, 0.258, 0.04], .sand, radius: 0.019,
-            rotation: simd_quatf(angle: .pi / 4, axis: [0, 0, 1]))
+        panel([0, 0.712, 0.37], [1.72, 1.051, 0.244], .teal, radius: 0.118)
+        panel([0, 1.207, 0.37], [1.79, 0.077, 0.175], .rubber, radius: 0.037)
+        panel([0, 0.582, 0.531], [1.56, 0.85, 0.374], .blue, radius: 0.183)
+        panel([0, 0.849, 0.64], [1.442, 0.262, 0.196], .teal, radius: 0.094)
+        panel([0, 0.769, 0.732], [1.254, 0.041, 0.035], .ink, radius: 0.016)
+        panel([0.245, 0.719, 0.768], [0.061, 0.148, 0.043], .brass, radius: 0.02, twist: 0.32)
+        for x: Float in [-0.45, 0.45] {
+            panel([x, 0.581, 0.733], [0.119, 0.578, 0.038], .leather, radius: 0.017)
+            panel([x, 0.568, 0.764], [0.19, 0.168, 0.069], .brass, radius: 0.026)
+            panel([x, 0.568, 0.798], [0.117, 0.073, 0.017], .ink, radius: 0.008)
+            panel([x, 0.586, 0.808], [0.025, 0.1, 0.016], .brass, radius: 0.007)
+        }
+        panel([0, 0.516, 0.726], [0.258, 0.258, 0.04], .sand, radius: 0.019, twist: .pi / 4)
         for x: Float in [-0.036, 0.036] {
-            box([x, 0.516, 0.746], [0.026, 0.114, 0.015], .leather)
+            panel([x, 0.516, 0.746], [0.026, 0.114, 0.015], .leather, radius: 0.006)
         }
     }
 
@@ -114,7 +127,7 @@ extension SceneDrawing {
         turned(p + [0, 0.966, 0], [0.25, 0.096, 0.25], .packBase, .amber)
     }
 
-    private mutating func portableRadio(_ p: V3) {
+    private mutating func portableRadio(_ p: V3, stow: Float) {
         box(p + [0, 0.39, 0], [0.59, 0.78, 0.295], .leather, radius: 0.065)
         box(p + [0, 0.391, 0.122], [0.547, 0.73, 0.066], .clay, radius: 0.032)
         box(p + [0, 0.603, 0.148], [0.48, 0.162, 0.024], .ink, radius: 0.011)
@@ -128,9 +141,14 @@ extension SceneDrawing {
         }
         cylinder(p + [-0.18, 0.816, 0], radius: 0.068, height: 0.08, .rubber)
         cylinder(p + [0.19, 0.811, 0], radius: 0.048, height: 0.075, .graphite)
-        let extensionLength = 0.048 + max(0, p.y - 0.6) * 0.058
-        cylinder(p + [0.19, 0.845 + extensionLength / 2, 0], radius: 0.021, height: extensionLength, .aluminum)
-        ball(p + [0.19, 0.845 + extensionLength, 0], [0.049, 0.049, 0.049], .graphite)
+        // The thin section retracts first. Both sections are down before the radio descends.
+        let outer = 0.035 + 0.126 * min(1, 2 * (1 - stow))
+        let inner = 0.024 + 0.124 * max(0, 1 - 2 * stow)
+        let shaft = p + [0.19, 0.845, 0]
+        cylinder(shaft + [0, outer / 2, 0], radius: 0.028, height: outer, .aluminum)
+        cylinder(shaft + [0, outer, 0], radius: 0.032, height: 0.024, .brass)
+        cylinder(shaft + [0, outer + inner / 2, 0], radius: 0.016, height: inner, .silver)
+        ball(shaft + [0, outer + inner, 0], [0.049, 0.049, 0.049], .graphite)
     }
 
     private mutating func flashlight(_ p: V3) {

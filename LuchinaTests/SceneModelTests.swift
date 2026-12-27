@@ -27,9 +27,32 @@ import Testing
         }
         let start = copies(0), end = copies(1)
         try #require(start.count == 3 && end.count == 3)
+        let middle = copies(0.5)
+        #expect(middle == [start[0], end[1], start[2]])
         #expect(start.allSatisfy { $0.x == 0 })
         #expect(end.map(\.x).sorted() == [-1.237, 0, 1.237])
         #expect(end.allSatisfy { $0.y == end[0].y && $0.z == end[0].z })
+    }
+
+    @Test func reviewPrecedesAddressingAndTheLatchWaitsForTheTile() throws {
+        func widths(_ t: Float) -> [Float] {
+            VisualScene.messageDraft.drawing(at: t).parts.filter { $0.tint == .gold }.map(\.size.x)
+        }
+        let lines = widths(0), reviewed = widths(0.5)
+        #expect(lines.count == 3 && reviewed == widths(1))
+        #expect(zip(lines, reviewed).allSatisfy { $0.0 < $0.1 })
+        func tag(_ t: Float) throws -> V3 {
+            try #require(VisualScene.messageDraft.drawing(at: t).parts.first { $0.tint == .amber }).center
+        }
+        let initial = try tag(0), ready = try tag(0.5), addressed = try tag(1)
+        #expect(initial == ready && addressed.x < ready.x && addressed.z < ready.z)
+        func shackle(_ t: Float) throws -> Float {
+            let parts = VisualScene.localStatus.drawing(at: t).parts
+            let stem = try #require(parts.first { $0.tint == .silver && abs($0.size.y - 0.168) < 0.0001 })
+            return stem.center.y - stem.size.y / 2
+        }
+        let open = try shackle(0), seated = try shackle(0.59), shut = try shackle(1)
+        #expect(open == seated && open > 1.025 && shut < 1.025)
     }
 
     @Test func theStatusSettlesBeforeTheLockClosesAndTheDraftNeverLeaves() throws {
@@ -50,6 +73,7 @@ import Testing
 
     @Test func onlyAnExplicitReplyReturnsToTheSender() throws {
         var previous: Float = 1.28
+        let layout = SceneLayout(.awaitReply)
         for frame in 0 ... 32 {
             let t = Float(frame) / 32
             let unknown = VisualScene.awaitReply.drawing(at: t).parts
@@ -57,14 +81,44 @@ import Testing
             let outgoing = try #require(unknown.first { $0.tint == .blue && $0.size.x == 0.724 })
             #expect(outgoing.center.x <= 0)
             #expect(unknown.map(\.shape) == example.map(\.shape))
+            #expect(example.indices.allSatisfy { index in
+                let a = unknown[index], b = example[index]
+                return layout.moving.contains(index) ||
+                    (a.center == b.center && a.size == b.size && a.visible == b.visible)
+            })
             #expect(unknown.contains { $0.visible && $0.tint == .amber })
             #expect(!example.contains { $0.visible && $0.tint == .amber })
             let reply = try #require(example.last { $0.tint == .teal && $0.size.x > $0.size.y })
             #expect(reply.visible == (t > 0.48))
             #expect(reply.center.x <= previous)
-            if frame <= 16 { #expect(reply.center.x == 1.28) }
+            if frame <= 19 { #expect(reply.center.x == 1.28) }
             if frame == 32 { #expect(reply.center.x == -1.28) }
             previous = reply.center.x
+        }
+    }
+
+    @Test(arguments: VisualScene.allCases)
+    func theWholeActionFitsInTheStillCamera(_ scene: VisualScene) {
+        let layout = SceneLayout(scene)
+        let views: [SceneViewpoint] = [.overview(scene), .init(yaw: 0, elevation: 0),
+                                       .init(yaw: .pi / 2, elevation: 0), .init(yaw: 0, elevation: .pi / 2 - 0.001)]
+        for view in views {
+            let aspect: Float = 358.0 / 334
+            let frame = layout.framing(view, aspect: aspect)
+            let right = simd_normalize(simd_cross([0, 1, 0], view.direction))
+            let up = simd_cross(view.direction, right)
+            #expect(frame.halfSpan > 0 && frame.halfSpan.isFinite)
+            for i in 0 ... 32 {
+                let parts = scene.drawing(at: Float(i) / 32).parts
+                let fits = parts.filter(\.visible).allSatisfy { part in
+                    func reach(_ axis: V3) -> Float {
+                        let projected = abs(simd_dot(part.center - frame.center, axis))
+                        return projected + simd_dot(abs(part.rotation.inverse.act(axis)), part.size) / 2
+                    }
+                    return reach(right) < frame.halfSpan * aspect && reach(up) < frame.halfSpan
+                }
+                #expect(fits, "Clipped at frame \(i) in \(view)")
+            }
         }
     }
 

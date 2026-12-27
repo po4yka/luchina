@@ -43,13 +43,32 @@ extension SceneDrawing {
                 ball(p, [0.025, 0.025, 0.025], .slate)
             }
         }
-        let destination = target(0.15 + 2.25 * t)
+        // Hold both readings. The dial and the dotted lines share the point on the long edge.
+        let sweep = min(1, max(0, (t - 0.055) / 0.89))
+        let destination = target(0.15 + 2.25 * sweep)
         let tilt = simd_quatf(from: [1, 0, 0], to: simd_normalize(destination - origin))
         phone(at: origin, tilt: tilt)
         let edge = tilt.act([0.51, 0, 0])
         rod(origin - edge, origin + edge, radius: 0.019, .amber)
         rod(origin + edge, destination, radius: 0.012, .amber)
         ball(destination, [0.124, 0.124, 0.124], .amber)
+        let base = target(0.15) - origin
+        let top = target(2.4) - origin
+        let lower = atan2(base.y, base.x)
+        let upper = atan2(top.y, top.x)
+        let current = atan2(edge.y, edge.x)
+        for i in 0 ... 12 {
+            let angle = lower + (upper - lower) * Float(i) / 12
+            let radial = V3(cos(angle), sin(angle), 0)
+            let major = i.isMultiple(of: 3)
+            let passed = angle <= current + 0.00001
+            rod(origin + radial * (major ? 0.754 : 0.793), origin + radial * 0.844,
+                radius: major ? 0.013 : 0.009, passed ? .gold : .slate)
+        }
+        let axis = simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
+        turned(origin + tilt.act([0.82, 0, 0]), [0.126, 0.043, 0.126], .wideRim, .amber, rotation: axis)
+        turned(origin, [0.106, 0.109, 0.106], .machinedDisc, .ink, rotation: axis)
+        turned(origin + [0, 0, 0.056], [0.064, 0.021, 0.064], .machinedDisc, .gold, rotation: axis)
     }
 
     private mutating func shore(tower: Float) {
@@ -183,17 +202,22 @@ extension SceneDrawing {
         }
         turned([-0.328, 1.691, 0], [0.231, 0.091, 0.231], .machinedDisc, .ink)
         turned([-0.328, 1.746, 0], [0.161, 0.043, 0.161], .machinedDisc, .amber)
-        lampOptics(lens: lens, reflector: reflector, axis: axis)
+        let seal = -1.045 - 0.76 * travel(0.1, 0.86)
+        lampOptics(lens: lens, seal: seal, reflector: reflector, axis: axis)
         torchBattery(cell: cell, cap: cap, twist: twist, axis: axis)
         contact([0, 0.806, 0], width: 1.49, depth: 0.83, strength: 0.23)
-        for x in [lens, reflector, cell, cap] {
+        for x in [lens, seal, reflector, cell, cap] {
             contact([x, 0.806, 0], width: 0.77, depth: 1, strength: 0.22)
         }
     }
 
-    private mutating func lampOptics(lens: Float, reflector: Float, axis: simd_quatf) {
+    private mutating func lampOptics(lens: Float, seal: Float, reflector: Float, axis: simd_quatf) {
         func head(_ offset: Float) -> V3 { [reflector + offset, 1.35, 0] }
         turned(head(0), [1.051, 0.506, 1.051], .lampHead, .graphite, rotation: axis)
+        for i in 0 ..< 3 {
+            let diameter = 0.976 - Float(i) * 0.072
+            turned(head(0.017 + 0.049 * Float(i)), [diameter, 0.027, diameter], .fineRim, .slate, rotation: axis)
+        }
         turned(head(-0.109), [0.951, 0.288, 0.951], .reflector, .aluminum, rotation: axis)
         turned(head(0.062), [0.46, 0.057, 0.46], .machinedDisc, .brass, rotation: axis)
         turned(head(0.019), [0.217, 0.063, 0.217], .machinedDisc, .gold, rotation: axis)
@@ -202,7 +226,7 @@ extension SceneDrawing {
         turned([lens, 1.35, 0], [1.064, 0.116, 1.064], .wideRim, .ink, rotation: axis)
         turned([lens - 0.044, 1.35, 0], [1.005, 0.042, 1.005], .fineRim, .aluminum, rotation: axis)
         turned([lens - 0.008, 1.35, 0], [0.889, 0.118, 0.889], .lens, .glass, rotation: axis)
-        turned([lens + 0.039, 1.35, 0], [0.924, 0.042, 0.924], .fineRim, .rubber, rotation: axis)
+        turned([seal, 1.35, 0], [0.924, 0.042, 0.924], .fineRim, .rubber, rotation: axis)
     }
 
     private mutating func torchBattery(cell: Float, cap: Float, twist: Float, axis: simd_quatf) {
@@ -210,6 +234,16 @@ extension SceneDrawing {
         // The cell has a radius of 0.21. The narrowest part of the sleeve has a radius of 0.238.
         cylinder(center(cell), radius: 0.21, height: 0.84, .blue, rotation: axis)
         cylinder(center(cell - 0.336), radius: 0.213, height: 0.156, .gold, rotation: axis)
+        // Put both polarity marks on the wrapper. They remain inside the sleeve during travel.
+        for side: Float in [-1, 1] {
+            let p = center(cell + side * 0.325) + [0, 0.042, 0.206]
+            let face = simd_quatf(angle: -0.2, axis: [1, 0, 0])
+            let tint: SceneTint = side < 0 ? .ink : .porcelain
+            box(p, [0.105, 0.025, 0.012], tint, rotation: face)
+            if side < 0 {
+                box(p + [0, 0, 0.002], [0.025, 0.105, 0.012], tint, rotation: face)
+            }
+        }
         for end: Float in [-0.419, 0.419] {
             turned(center(cell + end), [0.411, 0.025, 0.411], .machinedDisc, .aluminum, rotation: axis)
         }
@@ -223,19 +257,20 @@ extension SceneDrawing {
         for i in 0 ..< 12 {
             let a = Float(i) * .pi / 6 + twist * .pi
             let q = simd_quatf(angle: a, axis: [1, 0, 0])
-            box(center(cap) + q.act([0, 0.342, 0]), [0.122, 0.027, 0.044], .slate, radius: 0.012, rotation: q)
+            box(center(cap) + q.act([0, 0.342, 0]), [0.122, 0.027, 0.044],
+                i == 0 ? .gold : .slate, radius: 0.012, rotation: q)
         }
 
         // The spring expands against the negative terminal until it reaches its free length.
         let base = cap - 0.029
         let length = min(0.238, base - (cell + 0.438))
         func coil(_ i: Int) -> V3 {
-            let f = Float(i) / 24
+            let f = Float(i) / 36
             let a = (6 * f + twist) * .pi
             let r: Float = 0.115 - 0.032 * f
             return [base - length * f, 1.35 + r * cos(a), r * sin(a)]
         }
-        for i in 0 ..< 24 {
+        for i in 0 ..< 36 {
             rod(coil(i), coil(i + 1), radius: 0.012, .brass)
         }
     }
@@ -253,7 +288,11 @@ private extension SceneProfile {
 
 extension SceneDrawing {
     mutating func compass(_ t: Float) {
-        let turn = t * .pi * 0.75
+        // Pause with the case one quarter turn away from the stationary pointer.
+        let quarter = min(1, t / 0.48)
+        let remainder = min(1, max(0, (t - 0.61) / 0.39))
+        let turn: Float = .pi * (0.5 * quarter * quarter * (3 - 2 * quarter)
+                                 + 0.25 * remainder * remainder * (3 - 2 * remainder))
         let axis: V3 = [0, 1, 0]
         let rotation = simd_quatf(angle: turn, axis: axis)
         contact([0, 0.153, 0], width: 2.92, depth: 2.92, strength: 0.49)
@@ -284,6 +323,15 @@ extension SceneDrawing {
             turned(q.act([0, 0.545, -length / 2]), [0.115, length, 0.019], .needle, .silver, rotation: face)
         }
 
+        // The two rails mark the case reference. The needle starts between them.
+        for side: Float in [-1, 1] {
+            box(rotation.act([0.158 * side, 0.56, -0.488]), [0.037, 0.023, 0.536],
+                .teal, radius: 0.01, rotation: rotation)
+            let tip = rotation * simd_quatf(angle: side * 0.78, axis: axis)
+            box(rotation.act([0.085 * side, 0.56, -0.819]), [0.037, 0.023, 0.207],
+                .teal, radius: 0.01, rotation: tip)
+        }
+
         // Both halves of the needle, the axle and the north reference stay in world space.
         for side: Float in [-1, 1] {
             let q = simd_quatf(angle: side * .pi / 2, axis: [1, 0, 0])
@@ -312,12 +360,16 @@ private extension SceneProfile {
         [0.76, 0.92], [0.82, 1], [0.91, 1], [1, 0.94], [1, 0.78], [0, 0.78]
     ], hollow: true)
     static let dropTip = SceneProfile([[0, 1], [0.31, 0.81], [0.68, 0.44], [1, 0]])
+    static let catchBowl = SceneProfile([
+        [0, 0.66], [0.12, 0.78], [0.71, 0.96], [0.9, 1], [1, 0.98], [1, 0.91],
+        [0.72, 0.87], [0.18, 0.7], [0.18, 0]
+    ])
 }
 
 extension SceneDrawing {
     /// A section through the housing exposes the layers. No change in color indicates water quality.
     mutating func filter(_ t: Float) {
-        contact([0, 0.008, 0], width: 1.61, depth: 1.06, strength: 0.24)
+        contact([0, -0.19, 0], width: 1.26, depth: 1.08, strength: 0.42)
         for side: Float in [-1, 1] {
             let q = simd_quatf(angle: side > 0 ? 0 : .pi, axis: [1, 0, 0])
             turned([0, 1.4 + side * 0.767, 0], [1.56, 0.222, 1.56], .cartridgeEnd, .graphite, rotation: q)
@@ -335,16 +387,35 @@ extension SceneDrawing {
         }
         filterLayers()
 
+        // Keep the outlet clear. Each drop meets the same surface that carries its ripple.
+        turned([0, -0.085, 0], [0.97, 0.21, 0.97], .catchBowl, .aluminum)
+        let floor: Float = -0.15
+        let firstImpact: Float = 0.607
+        let interval: Float = 0.078
+        let depth = 0.077 + 0.039 * min(1, max(0, (t - firstImpact) / (4 * interval)))
+        let surface = floor + depth
+        cylinder([0, floor + depth / 2, 0], radius: 0.376, height: depth, .blue)
         for i in 0 ..< 5 {
-            let f = min(1, max(0, (t - Float(i) * 0.074) / 0.704))
-            let y: Float = 2.686 - 2.572 * f + (i.isMultiple(of: 2) ? -0.045 : 0.045)
+            let phase = (t - Float(i) * interval) / firstImpact
+            let f = min(1, max(0, phase))
+            let start: Float = i.isMultiple(of: 2) ? 2.641 : 2.731
+            let y = start + (surface + 0.057 - start) * f
             // Keep the drops in each open port. Spread them across the exposed face only inside the chamber.
             let u = min(1, max(0, (0.711 - abs(y - 1.4)) / 0.218))
             let spread = u * u * (3 - 2 * u)
             let x = (0.059 + 0.155 * spread) * Float(i - 2)
             let z: Float = (i.isMultiple(of: 2) ? 0.056 : -0.056) + 0.235 * spread
-            ball([x, y, z], [0.107, 0.114, 0.107], .blue)
-            turned([x, y + 0.059, z], [0.101, 0.083, 0.101], .dropTip, .blue)
+            let impact = min(1, max(0, (phase - 1) * 6))
+            let height = 1 - 0.98 * min(1, impact * 4)
+            group(visible: impact < 0.25) { drawing in
+                drawing.ball([x, y - 0.057 * (1 - height), z], [0.107, 0.114 * height, 0.107], .blue)
+                drawing.turned([x, y - 0.057 + 0.116 * height, z], [0.101, 0.083 * height, 0.101], .dropTip, .blue)
+            }
+            let diameter = 0.115 + impact * 0.369
+            group(visible: impact > 0 && impact < 1) { drawing in
+                drawing.turned([x, surface + 0.003, z], [diameter, 0.015 - 0.013 * impact, diameter],
+                               .fineRim, .sky)
+            }
         }
     }
 

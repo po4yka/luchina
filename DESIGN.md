@@ -46,21 +46,21 @@ Open Now → Tools → 3D examples to study an object offline. Use the same scen
 
 | Access | Example | What to show |
 | --- | --- | --- |
-| Tools | Object height | The long edge of a phone turns from the base of a tower to its top. The observation point stays fixed. |
-| Tools | Flashlight | Separate the lens, reflector, battery and cap along one axis. |
-| Tools | Compass | Turn the housing while the needle keeps its direction. |
-| Tools and guide | Meeting points | Raise the marker at the fountain as the marker at the clock tower lowers. Distinguish the two places by shape. |
-| Tools and guide | Check-in time | Bring the clock, time zone and contact onto the same plan in order. |
-| Tools and guide | Plan copies | Give each person a sheet with the same wait and decision symbols. |
-| Tools and guide | Local status | Seat the entry on one phone before the lock closes. Keep it on that phone. |
-| Tools and guide | SMS draft | Add the recipient to the written message. Keep the draft in its tray. |
-| Tools and guide | Waiting for a reply | Stop at a question mark when no reply is available. Let the reader select an example with a separate return message. |
-| Debug | Packing a backpack | Move a bottle, a radio and a flashlight into separate compartments. |
-| Debug | Apartment | Fold the roof back and lower the front walls to reveal the rooms. |
-| Debug | Water filter | Show drops in a cutaway. The model cannot establish water safety. |
-| Debug | Hand | Curl the fingers and move the thumb across them. |
-| Debug | Body movement | Bend the knees and move the arms forward. |
-| Debug | Passing a case | Show the contact between two pairs of hands and the case during the transfer. |
+| Tools | Object height | Hold the sight line at the base and top. Keep the ring on the extension of the long edge as the phone turns. |
+| Tools | Flashlight | Separate the lens, seal, reflector, cell and cap along one axis. Show the spring and both marks on the cell. |
+| Tools | Compass | Pause after a quarter turn. The marks on the case move with the scale. The needle still points north. |
+| Tools and guide | Meeting points | Match the round and square markers to the tower entrance and the fountain rim as the markers change height. |
+| Tools and guide | Check-in time | Set both clock hands together. Fill the time, time zone and contact fields as each object reaches the plan. |
+| Tools and guide | Plan copies | Leave one copy in place. Lift the other sheets in turn. Keep the wait and decision symbols on each sheet. |
+| Tools and guide | Local status | Align the entry with a slot on one phone. Seat it before the lock closes. Keep it on that phone. |
+| Tools and guide | SMS draft | Underline the text in sequence before attaching the recipient. The envelope stays in its tray. |
+| Tools and guide | Waiting for a reply | Keep the recipient's screen empty if delivery is unknown. In the second example, form the reply on that screen before it returns. |
+| Debug | Packing a backpack | Fold the front down to show the compartments. Retract the antenna before lowering the radio. Close the front after packing. |
+| Debug | Apartment | Fold the roof back and lower the front walls. Swing the door about its hinges to show the clearance. |
+| Debug | Water filter | Follow the drops through the cutaway to the bowl. A ripple starts at contact. The model cannot establish water safety. |
+| Debug | Hand | Cup the palm as the fingers curl. Move the thumb over the fingers. |
+| Debug | Body movement | Follow the knee panels and the jacket seam as the knees bend and the torso tilts. Keep the feet on the support. |
+| Debug | Passing a case | Both people hold the rails as the case settles. Release the first grip only after the second grip closes. |
 
 Show the [active sequences](Luchina/Resources/GuideScenes.json) only with the exact bundled guides. Check the version, content code and step count. When the reader changes steps, collapse the example and reset playback. Hide the old model when a guide changes or is withdrawn. Label the six Debug examples **Internal previews**. The human movements illustrate joint motion and contact. They give no medical instructions.
 
@@ -74,6 +74,7 @@ With Reduce Motion, offer three still positions at the start, middle and end. Ke
 
 ### Model library
 
+- For each part, include its full travel in the camera frame. Project these bounds into the selected view before playback. Use the same frame for both reply examples. Leave space for movement without changing the camera scale as the reader moves the slider.
 - Define the outline of a round part in [SceneDrawing.swift](Luchina/Features/Visualizations/SceneDrawing.swift). Trace height from bottom to top and measure radius as a fraction of the outer radius. Return along the inside of a hollow part. The [mesh builder](Luchina/Features/Visualizations/SceneMeshes.swift) keeps the bore open, splits sharp edges and shares the same geometry at different scales.
 - Use [surface finishes](Luchina/Features/Visualizations/SceneMaterials.swift) to distinguish metal, glass, rubber, fabric, wood and skin. Keep bright highlights small enough to see the shape through them. Keep the lens transparent so the reflector remains visible. Use a soft contact shadow at each support. Move it with the object and keep it on the receiving plane. The main light casts shadows onto other parts.
 - In the [human models](Luchina/Features/Visualizations/HumanScenes.swift), keep the soles on the platform and rotate each finger segment around the previous joint. When two people pass a case, keep the first grip closed until the second person grasps both rails. Check the hold from above. A side view can hide a gap between a palm and the handle.
