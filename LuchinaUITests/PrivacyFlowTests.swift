@@ -27,7 +27,7 @@ final class PrivacyFlowTests: XCTestCase {
     }
 
     /// Opens the app switcher over a private screen, looks for the private text and returns to the app.
-    private func checkSwitcher(hides secret: String, file: StaticString = #filePath, line: UInt = #line, over open: () -> Void) throws {
+    private func checkSwitcher(hides secret: String, keeps question: XCUIElement? = nil, file: StaticString = #filePath, line: UInt = #line, over open: () -> Void) throws {
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         var text = ""
         for _ in 0 ..< 2 {
@@ -50,13 +50,15 @@ final class PrivacyFlowTests: XCTestCase {
         add(shot)
         XCTAssertTrue(text.contains("Luchina"), "The app switcher is not open: \(text)", file: file, line: line)
         XCTAssertFalse(text.contains(secret), text, file: file, line: line)
+        // On the CI runner the question was closed after the return. This check shows if the gesture closes it.
+        if let question { XCTAssertTrue(question.exists, "The question closed before the return", file: file, line: line) }
         // A tap on the picture of the app could reach the app and close its dialog.
         app.activate()
         XCTAssertTrue(app.wait(for: .runningForeground, timeout: 10), file: file, line: line)
     }
 
     func testSwitcherHidesADialogAndKeepsIt() throws {
-        try checkSwitcher(hides: "Ben") {
+        try checkSwitcher(hides: "Ben", keeps: any("send.confirm")) {
             tap(any("now.safe"))
             tap(any("editor.save"))
             tap(any("send.peer"))
