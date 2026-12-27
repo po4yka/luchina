@@ -38,7 +38,7 @@ final class AccessTests: XCTestCase {
             let call = app.descendants(matching: .any)["guide.call"].firstMatch
             if locale != "setup" { XCTAssertTrue(call.isHittable && call.label.contains("112")) }
             attach(app, "CPR-\(locale)")
-            for _ in 0 ..< 7 { next.tap() }
+            for _ in 0 ..< 4 { next.tap() }
             let rhythm = app.buttons["guide.rhythm"]
             XCTAssertTrue(rhythm.appears(timeout: 4))
             // The button must be on the first screen, also with large text.
@@ -74,7 +74,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
             // The adult CPR steps have the rhythm control. `open` only scrolls down, so keep the order of the list.
-            for (guide, steps) in [("cpr-adult", 15), ("asthma-attack", 7)] {
+            for (guide, steps) in [("cpr-adult", 14), ("asthma-attack", 7)] {
                 let card = app.buttons["guide.\(guide)"]
                 open(card, in: app)
                 let next = app.buttons["guide.next"]
@@ -121,10 +121,10 @@ final class AccessTests: XCTestCase {
         app.buttons["guide.next"].tap()
         attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
-            XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears(timeout: 4))
+            XCTAssertTrue(app.secondStep.appears(timeout: 4))
             app.sendToBackground()
             app.activate()
-            XCTAssertTrue(app.navigationBars["Step 2 of 9"].appears(timeout: 8))
+            XCTAssertTrue(app.secondStep.appears(timeout: 8))
         }
         app.buttons["Previous step"].tap()
         // The text of the first step can fill the screen above the timer.
@@ -177,7 +177,7 @@ final class AccessTests: XCTestCase {
             }
             let card = app.buttons["guide.cpr-adult"].firstMatch
             open(card, in: app)
-            for _ in 0 ..< 7 { app.buttons["guide.next"].tap() }
+            for _ in 0 ..< 4 { app.buttons["guide.next"].tap() }
             let rhythm = app.buttons["guide.rhythm"]
             open(rhythm, in: app)
             // The card must stay open while the rhythm runs.
@@ -899,6 +899,11 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// The second step of a guide with any number of steps.
+    var secondStep: XCUIElement {
+        navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch
+    }
+
     /// Scrolls down until a tap can reach the element.
     func reach(_ element: XCUIElement) -> Bool {
         _ = element.appears(timeout: 4)

@@ -89,6 +89,23 @@
     },
     {
       "text": {
+        "en": "Note the start time. Call the emergency number if the seizure lasts more than {limit} minutes from its start, or longer than is usual for this person. If you are trained to use the care plan of this person, follow it.",
+        "ru": "Заметьте, когда начался приступ. Звоните, если он длится больше {limit} минут от начала или дольше обычного для этого человека. Если у человека есть план помощи и вас ему обучили, действуйте по нему."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "When to call an ambulance"
+        },
+        {
+          "source": "cdcseizure",
+          "passage": "How to keep someone safe during a seizure"
+        }
+      ],
+      "timer": "limit"
+    },
+    {
+      "text": {
         "en": "Do not hold the person down or stop their movements. Put nothing in the mouth. Do not give mouth-to-mouth breaths during the seizure.",
         "ru": "Не удерживайте человека и не останавливайте его движения. Ничего не кладите ему в рот. Во время приступа не делайте дыхание «рот в рот»."
       },
@@ -120,47 +137,6 @@
         {
           "source": "cdcseizure",
           "passage": "How to keep someone safe during a seizure"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Note the start time. Call the emergency number if the seizure lasts more than {limit} minutes from its start, or longer than is usual for this person. If you are trained to use the care plan of this person, follow it.",
-        "ru": "Заметьте, когда начался приступ. Звоните, если он длится больше {limit} минут от начала или дольше обычного для этого человека. Если у человека есть план помощи и вас ему обучили, действуйте по нему."
-      },
-      "support": [
-        {
-          "source": "seizure",
-          "passage": "When to call an ambulance"
-        },
-        {
-          "source": "cdcseizure",
-          "passage": "How to keep someone safe during a seizure"
-        }
-      ],
-      "timer": "limit"
-    },
-    {
-      "text": {
-        "en": "If the person is in a wheelchair, put the brakes on, leave the seatbelt or harness fastened, support the head and do not move them during the seizure.",
-        "ru": "Если человек в инвалидной коляске, поставьте её на тормоз, не расстёгивайте ремни, поддерживайте голову и не перемещайте его во время приступа."
-      },
-      "support": [
-        {
-          "source": "seizure",
-          "passage": "If you're with someone having a seizure"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "In water where you can drown, do not go in unless trained in water rescue: call for help and the emergency number; from land, give an awake person something that floats. If a rescued person does not respond and does not breathe normally, give {breaths} rescue breaths at once, then start CPR.",
-        "ru": "Не заходите в воду, где можно утонуть, если не обучены спасать: зовите на помощь, звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Если вытащенный не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР."
-      },
-      "support": [
-        {
-          "source": "rcuk",
-          "passage": "Drowning"
         }
       ]
     },
@@ -217,6 +193,30 @@
         {
           "source": "cdcseizure",
           "passage": "Extra steps for generalized seizures"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person is in a wheelchair, put the brakes on, leave the seatbelt or harness fastened, support the head and do not move them during the seizure.",
+        "ru": "Если человек в инвалидной коляске, поставьте её на тормоз, не расстёгивайте ремни, поддерживайте голову и не перемещайте его во время приступа."
+      },
+      "support": [
+        {
+          "source": "seizure",
+          "passage": "If you're with someone having a seizure"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In water where you can drown, do not go in unless trained in water rescue: call for help and the emergency number; from land, give an awake person something that floats. If a rescued person does not respond and does not breathe normally, give {breaths} rescue breaths at once, then start CPR.",
+        "ru": "Не заходите в воду, где можно утонуть, если не обучены спасать: зовите на помощь, звоните в экстренную службу; тому, кто в сознании, подайте с суши плавучий предмет. Если вытащенный не реагирует и не дышит нормально, сразу сделайте {breaths} искусственных вдохов, затем начинайте СЛР."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Drowning"
         }
       ]
     },

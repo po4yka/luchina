@@ -92,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out until told it is safe. If you smell gas, use the card “Smell of gas”. Carbon monoxide has no smell: if you suspect it, use the card “Carbon monoxide”.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все должны выйти на улицу и не возвращаться, пока не скажут, что безопасно. Если пахнет газом, действуйте по карточке «Пахнет газом». Угарный газ не пахнет: при подозрении действуйте по карточке «Угарный газ»."
+        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out: see the card “Smell of gas” or, for carbon monoxide, which has no smell, “Carbon monoxide”. Even without signs (they can start hours or days later), call or take them to an emergency department at once. They must not drive.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все должны выйти и не возвращаться: карточка «Пахнет газом» или, если газ без запаха, «Угарный газ». Даже без признаков (они могут появиться через часы или дни) сразу звоните или везите в приёмное отделение. Самому за руль ему нельзя."
       },
       "support": [
         {
@@ -103,15 +103,7 @@
         {
           "source": "co",
           "passage": "What to do if you think you have carbon monoxide poisoning"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a chemical is in the eye or on the skin, start to rinse at once: see the steps below. If the person does not respond or breathe, chokes, gasps, cannot speak or has a seizure, call the emergency number.",
-        "ru": "Если вещество попало в глаз или на кожу, сразу начинайте промывать, как в шагах ниже. Если человек не реагирует, не дышит, задыхается, хватает ртом воздух, не может говорить или у него судороги, звоните в экстренную службу."
-      },
-      "support": [
+        },
         {
           "source": "poison",
           "passage": "Call 999 or go to A&E if"
@@ -123,38 +115,6 @@
         {
           "source": "poison",
           "passage": "Urgent advice: Call NHS 111 if"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Expectations of a first aid provider"
-        },
-        {
-          "source": "acid",
-          "passage": "First aid for an acid or chemical burn"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Even without signs (they can start hours or days later), call or take them to an emergency department at once. They must not drive. If you are not sure it is harmful and there are no dangerous signs, get medical advice urgently.",
-        "ru": "Даже без признаков (они могут появиться через часы или дни) сразу звоните или везите его в приёмное отделение. Самому за руль ему нельзя. Если не уверены, что это вредно, и опасных признаков нет, срочно получите медицинский совет."
-      },
-      "support": [
-        {
-          "source": "poison",
-          "passage": "Call 999 or go to A&E if"
-        },
-        {
-          "source": "poison",
-          "passage": "Symptoms of poisoning"
-        },
-        {
-          "source": "poison",
-          "passage": "Urgent advice: Call NHS 111 if"
-        },
-        {
-          "source": "rcuk",
-          "passage": "Expectations of a first aid provider"
         },
         {
           "source": "acid",
@@ -175,6 +135,34 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a chemical is in the eye or on the skin, start to rinse at once: see the steps below. If the person chokes, gasps, cannot speak or has a seizure, call the emergency number. If you are not sure it is harmful and there are no dangerous signs, get medical advice urgently.",
+        "ru": "Если вещество попало в глаз или на кожу, сразу начинайте промывать, как в шагах ниже. Если человек задыхается, хватает ртом воздух, не может говорить или у него судороги, звоните в экстренную службу. Если не уверены, что это вредно, и опасных признаков нет, срочно получите медицинский совет."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Urgent advice: Call NHS 111 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
         }
       ]
     },

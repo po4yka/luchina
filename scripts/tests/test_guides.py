@@ -104,6 +104,26 @@ class GuideTests(unittest.TestCase):
                         if unit != "count":
                             self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{units[unit]})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
 
+    def test_a_russian_number_has_the_correct_form_of_its_word(self):
+        """The app replaces a value with the number only, so the text must have the form for this number."""
+        many = "секунд|минут|часов|дней|недель|месяцев|лет|метров|литров|капель|вдохов|ударов|толчков"
+        few = "секунды|минуты|часа|дня|недели|месяца|года|метра|литра|капли|вдоха|удара|толчка"
+        genitive = {"до", "от", "из", "с", "после", "около", "течение", "больше", "меньше", "более", "менее", "дольше", "старше", "младше",
+                    "ближе", "дальше", "дальше,", "и"}
+        for path in sorted(GUIDES.glob("*.json")):
+            guide = verifier["load"](path)
+            for step in guide["steps"]:
+                words = re.sub(r"\{([a-z0-9-]+)\}", lambda match: f"{guide['values'][match[1]]['amount']:g}", step["text"]["ru"])
+                for before, number, word in re.findall(rf"(\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
+                    number, before = int(number), before.lower().strip("(")
+                    one = number % 10 == 1 and number % 100 != 11
+                    some = number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14)
+                    place = f"{path.stem}: {before} {number} {word}"
+                    if word in few.split("|"):
+                        self.assertTrue(one or some, place)
+                    else:
+                        self.assertTrue(not one and (not some or before in genitive), place)
+
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))
         self.reject("HTTPS", lambda guide: guide["sources"]["nhs"].update(url="http://www.nhs.uk/"))
