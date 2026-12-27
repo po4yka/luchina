@@ -235,10 +235,10 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
 
     @Test func aNewerTextReplacesAnEarlierOne() async throws {
         let sources = SearchSources(), packages = [try package()]
-        async let first: Void = sources.search(.init(words: "meritxell", packages: packages, app: app(.english)))
-        await Task.yield()
+        // An immediate task runs up to its first suspension, so the first search always starts before the second one.
+        let first = Task.immediate { await sources.search(.init(words: "meritxell", packages: packages, app: app(.english))) }
         await sources.search(.init(words: "zzzzzz", packages: packages, app: app(.english)))
-        await first
+        await first.value
         #expect(sources.searched == "zzzzzz" && sources.places.allSatisfy(\.hits.isEmpty))
         await sources.search(.init(words: "", packages: packages, app: app(.english)))
         #expect(sources.places.isEmpty)

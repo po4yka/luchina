@@ -1,0 +1,124 @@
+# Preparedness experience
+
+This document describes the modes, the shortcuts, the tour, the optional setup, the readiness check and the simple view. The code is in `Luchina/Features/Experience/` and `Luchina/Features/NowView.swift`.
+
+## Modes
+
+The user selects one of five modes on Now. The app never changes the mode. The mode stays after a restart, because a reset would be a change that the user did not make. The [specification](SPECIFICATION.md#modes-and-interaction) has the table of the priorities, and `Mode.priorities` contains the same table.
+
+| Mode | Lines with a locked plan | Lines that need the plan |
+| --- | --- | --- |
+| Normal | Readiness check, package updates | Review of supplies, medicines and documents, plans to check |
+| Preparation | Battery, offline packages | Next contact time, cash, plan confirmation |
+| No internet | Communication | Trusted iPhones, family status, trusted contacts, meeting points |
+| Power outage | Battery, guides | Water, food, medicine storage |
+| Evacuation | Guides, when the library has a reviewed evacuation guide | Meeting point, expected people, route, documents, things to take |
+
+- With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.
+- The line for package updates shows only if the build can download packages.
+- The app shows a guide only if the guide library has it. A guide without a complete review stays hidden, so a mode can have no guide lines.
+- The route needs a meeting point with coordinates and a saved map. The line opens the route on the Map tab. If the map has no data for routes, the screen gives the reason.
+- The battery line is the [battery budget](CONNECTIVITY.md). It shows one time in each mode and works with a locked plan.
+
+## Suggestions
+
+- Each mode has one suggested action. "Not now" hides it until the user selects a mode again or starts the app again.
+- The app suggests "No internet" only if the user started a network check and iOS reported no usable connection, no site answered, or iOS found no address for the site names. An inconclusive check gives no suggestion. "Not now" hides the suggestion for this check. Power outage and Evacuation get no such suggestion.
+- "Not now" for "Get ready" hides the invitation on Now. The readiness check keeps the link.
+
+## Quick access
+
+Now has buttons for light, compass, water, hospital and phrases. Each button also works with a locked plan.
+
+| Button | Condition |
+| --- | --- |
+| Light | The iPhone has a flash |
+| Compass | The iPhone has a heading sensor |
+| Phrases | The phrasebook has an available language |
+| Water, Hospital | The map that opens has a list of places. If the map is open, its list must contain a place of this kind. Water that is not for drinking does not count. A map that did not open gives no buttons |
+
+A button for places opens the Map tab with the list, on the map that the user selected last. The list shows the distance from the center of the map, a selected point or a position that the user requested. The app does not start location services from Now.
+
+## Tour
+
+The tour starts after the first setup. Each step has Skip and Urgent. The last step has a button for the optional setup. The tour is also in Settings. An update of the app does not start the tour. The step for maps shows only if the build can download packages or a map is installed.
+
+## Optional setup
+
+"Get ready" has six steps in any order: household members, a contact in another region, the first meeting point, the package size, a second iPhone and an offline rehearsal. With a locked plan, the steps of the plan show "Locked" and not "Not done".
+
+The package size is a budget from the [storage targets](SPECIFICATION.md#content-and-storage-targets). It changes only the storage line of the readiness check. It downloads nothing.
+
+The rehearsal is a list of steps. The user can finish it only if all steps are marked and iOS reports no connection. The app cannot check that the user did a step. The rehearsal starts no network request.
+
+## Readiness check
+
+Each line shows its evidence or "Unknown". The check reads only the iPhone and does not prove that the household is ready.
+
+| Line | Evidence | Needs attention |
+| --- | --- | --- |
+| Supplies | Categories with an estimate, the date of the oldest entry and items for review | A missing category or an item for review |
+| Voice for guides | An installed voice for the guide language | No voice |
+| Voices for phrases | Languages with an installed voice | Never, because iOS has no voice for some languages |
+| Saved maps | Name and publication date | No map, if the build can download packages |
+| Free storage | The value from iOS | Less than the remaining budget and a reserve of 200 MB |
+| Backup | The time when this iPhone saved the last file | Older than the review interval, or the agreed plan changed later |
+| Exchange | The last contact with a trusted iPhone | A trusted iPhone without a contact, or a contact older than the review interval |
+| Offline rehearsal | The time of the last rehearsal | Older than the review interval. No rehearsal is only information |
+| Not available now | Tools, SMS, downloads and guides that are withdrawn or have no complete review | Never |
+
+The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
+
+With a locked plan the backup shows as unknown, because the app cannot compare the file with the plan. The app has no date for a change of the supplies, medicines or documents, so the line asks the user to save a new file after such a change.
+
+The app records the date of a backup when iOS confirms the export. It does not know if the file still exists. A backup from a version before 0.11 shows as unknown.
+
+## Simple view
+
+The simple view shows the mode, the two status buttons, a call to a trusted person, the meeting point and the urgent guides in large rows. The user turns it on and off on Now.
+
+A status is a local record. The user selects the recipient and confirms each message. A call uses a `tel:` link, and iOS asks before it starts the call. The app calls nobody without the user.
+
+A call link shows only if the phone number is clear. The app accepts a national or an international number, and an extension after it. Letters, two numbers, a network code or "(0)" in an international number give no link. The list then shows the text and tells the user to check it.
+
+## Urgent
+
+Each screen that opens from Now has Urgent. The rhythm for CPR hides the plan. The plan locks after Urgent closes, because a lock removes the private screen below Urgent. An unlock that ends while Urgent is open has no effect. The app also locks the plan when it goes to the background.
+
+## System functions
+
+One widget, one control and one action open six public functions: the urgent guides, the light, the compass, water, hospital and phrases. The user selects the function. The widget has a small size and two sizes for the lock screen. The control is available in Control Center, on the lock screen and for the Action button. Siri, Spotlight and the Shortcuts app show the action "Open a function".
+
+An action only opens a screen. It turns nothing on, saves nothing and sends nothing. It works with a locked plan and does not ask for the plan. It opens the app, so the user must first unlock the iPhone. The function replaces the open screens and locks the plan. If the plan, a guide or a sheet is open at that time, the app asks first, because unsaved text and a running rhythm would be lost. This occurs if the app stayed in the foreground, for example with Control Center. It can also occur after a return from the background, if Settings, the tour or a guide is open again. If the urgent guides are already open, a request for them changes nothing.
+
+A request for the urgent guides that starts the app or brings it back shows no question, because the background already closed the plan and stopped each rhythm. An unsaved choice in Settings is lost. If a guide returned after a call, the urgent guides replace it, and its step opens again when the user closes them. This rule applies until five seconds after the app becomes active, because the system can send the request before or after that moment.
+
+A request does not stay when the app goes to the background.
+
+The app registers no URL scheme, so only its own widgets can send a link. It accepts only the six exact links.
+
+Before the first setup, the urgent guides, the light, the compass and the phrases open above the setup. A request for water or a hospital then shows that there is no saved map.
+
+No widget, control, action or notification contains data of the plan. The extension has no app group and no access to the Keychain, so it cannot read the plan. The widget shows only the name and the symbol of the function that the user selected.
+
+The system uses the language of the iPhone for these names. The language that the user selected in the app applies only in the app.
+
+The values `urgent`, `light`, `compass`, `water`, `hospital` and `phrases`, the name `OpenFunctionIntent` and the kinds `function` and `function.control` are in the saved shortcuts and widgets of the user. Do not change them.
+
+### Timers, notifications and Live Activities
+
+The app keeps its two local notification groups: the supply review and the shelter timer. Their text contains no names and no quantities. No new notification is necessary for the functions of this version.
+
+There is no Live Activity. The only timer of the app that continues in the background is the shelter timer, and its shortest period is 24 hours. [iOS ends a Live Activity after a maximum of eight hours](https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities). A shelter countdown that disappears before the period ends can look like a permission to go outside.
+
+### Signing
+
+The extension has the bundle identifier of the app with the suffix `.widgets` in each build type: `io.github.po4yka.luchina.debug.widgets`, `io.github.po4yka.luchina.beta.widgets`, `io.github.po4yka.luchina.rc.widgets` and `io.github.po4yka.luchina.widgets`. A build for the simulator needs no signing. For a physical iPhone, each used build type needs an App ID and a provisioning profile for the extension from the same team as the app. Automatic signing in Xcode can create them. No capability is necessary.
+
+## Data
+
+The mode, the tour, the simple view, the package size, the rehearsal and the date of the last backup are in `UserDefaults`. They contain no part of the plan. The plan format has no change.
+
+## Open checks
+
+Check the battery states, the voices, the free storage, the light, the compass and the question before a call on a physical iPhone. The simulator does not have these functions or simulates them.

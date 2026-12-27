@@ -13,12 +13,6 @@ final class SearchFlowTests: XCTestCase {
 
     private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
 
-    private func openTab(_ index: Int) {
-        let tab = app.tabBars.buttons.element(boundBy: index)
-        XCTAssertTrue(tab.appears())
-        tab.tap()
-    }
-
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
@@ -53,7 +47,7 @@ final class SearchFlowTests: XCTestCase {
                                        changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
         try server.publish(TestPackage(id: "book.test", type: "book", files: ["book.zim": sample("book", "zim")], changes: ["languages": ["ru"]]))
         launch("ru-GE", ["-packageTest", "search-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])
-        openTab(3)
+        app.openTab(3)
         tap(any("map.packages"))
         tap(any("packages.check"))
         for id in ["map.andorra", "book.test"] {
@@ -62,7 +56,7 @@ final class SearchFlowTests: XCTestCase {
             XCTAssertTrue(any("package.download").disappears(timeout: 30))
             if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
         }
-        openTab(4)
+        app.openTab(4)
         // A spelling error. No specific guide has an approval, so the emergency call is first.
         search("пожрр")
         XCTAssertTrue(any("guide.emergency-call").appears())
@@ -88,10 +82,10 @@ final class SearchFlowTests: XCTestCase {
 
     func testARecordDisappearsAfterALock() {
         launch("en-001", ["-trustedPeer"])
-        openTab(1)
+        app.openTab(1)
         tap(app.buttons["private.unlock"])
         XCTAssertTrue(app.buttons["private.unlock"].disappears())
-        openTab(4)
+        app.openTab(4)
         search("ben")
         XCTAssertTrue(app.reach(any("search.plan")))
         capture("record")
@@ -104,7 +98,7 @@ final class SearchFlowTests: XCTestCase {
         app.sendToBackground()
         app.activate()
         // The lock closes the screen and removes the text.
-        openTab(4)
+        app.openTab(4)
         search("ben")
         XCTAssertTrue(app.reach(any("search.locked")))
         XCTAssertFalse(any("search.plan").exists)

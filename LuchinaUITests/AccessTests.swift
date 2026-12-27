@@ -184,6 +184,9 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
             if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
+                XCTAssertTrue(app.buttons["public.close"].appears(), start)
+                XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
+                app.buttons["public.close"].tap()
                 XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
             }
             supplies.tap()
@@ -290,10 +293,10 @@ final class AccessTests: XCTestCase {
             let sos = app.switches["light.sos"].firstMatch
             XCTAssertTrue(steady.appears(timeout: 8))
             flip(steady, in: app)
-            XCTAssertEqual(steady.value as? String, "1")
+            XCTAssertTrue(steady.shows("1"))
             attach(app, "Light-\(locale)")
             flip(sos, in: app)
-            XCTAssertEqual(sos.value as? String, "1")
+            XCTAssertTrue(sos.shows("1"))
             attach(app, "SOS-\(locale)")
             // The urgent sheet covers the tool and does not stop the signal.
             app.buttons["public.urgent"].firstMatch.tap()
@@ -302,7 +305,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(app.buttons["public.close"].disappears(timeout: 8))
             XCTAssertEqual(sos.value as? String, "1")
             flip(sos, in: app)
-            XCTAssertEqual(sos.value as? String, "0")
+            XCTAssertTrue(sos.shows("0"))
             app.swipeDown()
             XCTAssertEqual(steady.value as? String, "0")
             app.terminate()
@@ -671,7 +674,7 @@ final class InventoryFlowTests: XCTestCase {
         XCTAssertTrue(light.appears())
         light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
         XCTAssertTrue(light.becomesHittable(timeout: 4))
-        XCTAssertEqual(light.value as? String, "1")
+        XCTAssertTrue(light.shows("1"))
         tap(app.tabBars.buttons["Supplies"])
         XCTAssertTrue(app.buttons["private.unlock"].appears())
         XCTAssertFalse(app.buttons["cabinet.add"].exists)
@@ -888,6 +891,11 @@ extension XCUIElement {
     }
 
     func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
+    /// The new value can come after the tap.
+    func shows(_ value: String, timeout: TimeInterval = 8) -> Bool {
+        let change = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: self)
+        return XCTWaiter.wait(for: [change], timeout: timeout) == .completed
+    }
 }
 
 extension XCUIApplication {
@@ -903,6 +911,13 @@ extension XCUIApplication {
             if element.exists, element.isHittable, !isCovered(element) { return true }
         }
         return false
+    }
+
+    /// The tabs are in the bar, so `reach` reports them as covered.
+    func openTab(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
+        let tab = tabBars.buttons.element(boundBy: index)
+        XCTAssertTrue(tab.appears() && tab.becomesHittable(timeout: 4), "\(tab)", file: file, line: line)
+        tab.tap()
     }
 
     /// On a small iPhone, a swipe starts on the keyboard and the list does not move. Then drag above the keyboard.

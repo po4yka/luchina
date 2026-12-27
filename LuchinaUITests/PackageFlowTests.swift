@@ -24,11 +24,7 @@ final class PackageFlowTests: XCTestCase {
     }
 
     private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
-        // A list creates a row only when it is near the screen. Scroll soon.
-        if !element.waitForExistence(timeout: 2) || !element.isHittable {
-            for _ in 0 ..< 12 where !(element.exists && element.isHittable) { app.swipeUp() }
-        }
-        XCTAssertTrue(element.exists && element.isHittable, "\(element)", file: file, line: line)
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
         element.tap()
     }
 

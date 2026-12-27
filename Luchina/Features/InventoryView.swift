@@ -28,6 +28,7 @@ struct BatchList: View {
                 }
             }
             .navigationTitle(app.text("Items and history"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .searchable(text: $query, prompt: app.text("Item or storage place"))
             .sheet(isPresented: $adding) { ItemEditor() }
         }
@@ -90,6 +91,7 @@ struct BatchDetail: View {
             }
             .saveFailureAlert($failed)
             .navigationTitle(batch.item.title(app))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
             .sheet(isPresented: $adjusting) { WithdrawalEditor(batch: batch) }
             .sheet(isPresented: $editing) { ItemEditor(batch: batch) }
         }

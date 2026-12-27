@@ -88,18 +88,36 @@ struct UrgentButton: View {
             .accessibilityIdentifier("public.urgent")
             .tint(.red)
             .accessibilityHint(app.text("Opens the guides and available emergency contacts"))
-            .sheet(isPresented: $urgent) {
-                NavigationStack {
-                    KnowledgeView()
-                        .navigationTitle(app.text("Urgent"))
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(app.text("Close"), systemImage: "xmark") { urgent = false }.accessibilityIdentifier("public.close")
-                            }
-                        }
-                }
-            }
+            .urgentGuides(isPresented: $urgent)
     }
+}
+
+private struct UrgentGuides: ViewModifier {
+    @Environment(\.appLocale) private var app
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
+    @Binding var isPresented: Bool
+
+    func body(content: Content) -> some View {
+        content.sheet(isPresented: $isPresented) {
+            NavigationStack {
+                KnowledgeView()
+                    .navigationTitle(app.text("Urgent"))
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(app.text("Close"), systemImage: "xmark") { isPresented = false }.accessibilityIdentifier("public.close")
+                        }
+                    }
+            }
+            .onAppear { session?.urgent = true }
+            .onDisappear { session?.urgent = false }
+        }
+    }
+}
+
+extension View {
+    /// Shows the guides and the emergency numbers above all screens.
+    func urgentGuides(isPresented: Binding<Bool>) -> some View { modifier(UrgentGuides(isPresented: isPresented)) }
 }
 
 /// Asks before a removal, because the plan has no undo. The question has no names, because the privacy cover is below it.

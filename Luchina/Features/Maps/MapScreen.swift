@@ -3,10 +3,10 @@ import SwiftUI
 /// The map and the places are public data, so they work with a locked plan. Only the meeting points need an unlocked plan.
 struct MapScreen: View {
     private enum Panel: Identifiable {
-        case places, place(Place), route(Destination)
+        case places, kind(PlaceKind), place(Place), route(Destination)
         var id: String {
             switch self {
-            case .places: ""
+            case .places, .kind: ""
             case let .place(place): place.id
             case .route: "route"
             }
@@ -82,13 +82,31 @@ struct MapScreen: View {
             .onChange(of: isOpen, initial: true) {
                 if !isOpen { model.forgetPrivateRoute() }
             }
+            .onChange(of: model.opening, initial: true) { _, opening in
+                switch opening {
+                case nil: return
+                case let .places(kind): panel = .kind(kind)
+                case let .route(destination): if isOpen || !destination.isPrivate { panel = .route(destination) }
+                }
+                model.opening = nil
+            }
             .sheet(item: $panel) { item in
                 NavigationStack {
                     Group {
                         switch item {
                         case .places: PlacesView(model: model, area: area) { panel = nil }
+                        case let .kind(kind):
+                            // This screen tells that the list of places cannot be read.
+                            if area.placesFailed { PlacesView(model: model, area: area) { panel = nil } }
+                            else { PlaceList(model: model, area: area, kind: kind) { panel = nil } }
                         case let .place(place): PlaceView(model: model, area: area, place: place) { panel = nil }
-                        case let .route(destination): RouteView(model: model, area: area, destination: destination) { panel = nil }
+                        case let .route(destination):
+                            if area.routes != nil {
+                                RouteView(model: model, area: area, destination: destination) { panel = nil }
+                            } else {
+                                List { RouteLink(model: model, area: area, destination: destination, title: "") { panel = nil } }
+                                    .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+                            }
                         }
                     }
                     .toolbar {

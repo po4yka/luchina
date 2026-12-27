@@ -140,6 +140,7 @@ struct ReviewView: View {
                     }
                 }
             }.navigationTitle(app.text("Review and reminders"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 .onAppear { days = inventory.reviewDays }
                 .task {
                     if enabled {

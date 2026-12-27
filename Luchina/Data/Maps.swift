@@ -75,6 +75,8 @@ struct PlaceIndex: Sendable {
         let place: Place
         let meters: Double
         var id: String { place.id }
+        /// Water that is not for drinking comes only after all other places.
+        fileprivate var order: (Int, Double) { (place.notForDrinking == true ? 1 : 0, meters) }
     }
 
     static let sizeLimit = 64 << 20
@@ -123,15 +125,13 @@ struct PlaceIndex: Sendable {
                   (missing[place.kind] ?? words).allSatisfy({ has(texts[index], $0) }) else { return nil }
             return Hit(place: place, meters: origin.meters(to: place.coordinate))
         }
-        return Array(hits.sorted { $0.meters < $1.meters }.prefix(limit))
+        return Array(hits.sorted { $0.order < $1.order }.prefix(limit))
     }
 
     func nearest(from origin: CLLocationCoordinate2D) -> [PlaceKind: Hit] {
         places.reduce(into: [:]) { result, place in
             let hit = Hit(place: place, meters: origin.meters(to: place.coordinate))
-            // Water that is not for drinking comes only after all other water.
-            func order(_ hit: Hit) -> (Int, Double) { (hit.place.notForDrinking == true ? 1 : 0, hit.meters) }
-            if let other = result[place.kind], order(other) <= order(hit) { return }
+            if let other = result[place.kind], other.order <= hit.order { return }
             result[place.kind] = hit
         }
     }

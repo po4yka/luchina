@@ -58,7 +58,7 @@ struct PlacesView: View {
     }
 }
 
-private struct PlaceList: View {
+struct PlaceList: View {
     @Environment(\.appLocale) private var app
     let model: MapModel
     let area: SavedArea

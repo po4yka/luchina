@@ -59,6 +59,7 @@ struct ShoppingView: View {
                     }
                 }
             }.navigationTitle(app.text("Shopping list"))
+            .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 .sheet(isPresented: $adding) { ItemEditor(shopping: true) }
                 .sheet(item: $editing) { ItemEditor(purchase: $0, shopping: true) }
                 .sheet(item: $receiving) { ItemEditor(purchase: $0) }

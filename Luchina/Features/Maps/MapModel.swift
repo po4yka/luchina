@@ -39,7 +39,13 @@ final class MapModel {
         static func == (a: Self, b: Self) -> Bool { a.id == b.id }
     }
 
+    /// A screen that another tab asks the map to open.
+    enum Opening: Equatable { case places(PlaceKind), route(Destination) }
+
     private(set) var state = State.loading
+    var opening: Opening? { didSet { if opening != nil { openings += 1 } } }
+    /// A new value removes the screens above the map, because the map finds a route only while it is visible.
+    private(set) var openings = 0
     var origin = Origin.center { didSet { locationFailed = false } }
     var selected: Place?
     /// The middle of the visible map.
@@ -83,8 +89,7 @@ final class MapModel {
         request += 1
         let request = request
         if let id { settings.set(id, forKey: Self.areaKey) }
-        let saved = settings.string(forKey: Self.areaKey)
-        guard let package = packages.first(where: { $0.id == saved }) ?? packages.min(by: { $0.id < $1.id }) else { return reset(.loading) }
+        guard let package = selected(in: packages) else { return reset(.loading) }
         guard area?.manifest != package.manifest else { return }
         let result = await Task.detached(priority: .userInitiated) { () -> State in
             guard let area = try? SavedArea(package) else { return .failed }
@@ -99,8 +104,15 @@ final class MapModel {
         }
     }
 
+    /// The map that opens next.
+    func selected(in packages: [InstalledPackage]) -> InstalledPackage? {
+        let saved = settings.string(forKey: Self.areaKey)
+        return packages.first { $0.id == saved } ?? packages.min { $0.id < $1.id }
+    }
+
     private func reset(_ next: State) {
         state = next
+        if area == nil { opening = nil }
         removeRoute()
         // The engine keeps the file of the old map open.
         Task { await RouteEngine.shared.close() }
@@ -123,6 +135,7 @@ final class MapModel {
 
     /// A lock can occur while the map is not visible.
     func forgetPrivateRoute() {
+        if case let .route(destination) = opening, destination.isPrivate { opening = nil }
         if destination?.isPrivate == true { removeRoute() }
         guard isAtPrivateRoute else { return }
         isAtPrivateRoute = false
