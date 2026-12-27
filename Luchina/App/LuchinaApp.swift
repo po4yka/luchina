@@ -277,7 +277,7 @@ private struct MainTabs: View {
 }
 
 /// Dialogs, menus and system sheets are above each SwiftUI overlay. A separate window covers them and closes nothing, so typed text stays.
-private struct SceneCover: ViewModifier {
+struct SceneCover: ViewModifier {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
     @State private var window: UIWindow?
