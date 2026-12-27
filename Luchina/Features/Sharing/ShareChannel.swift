@@ -119,6 +119,7 @@ enum ShareRoute: Sendable, Hashable {
     case wifi(String)
     case aware
 
+    private static let domain = "local."
     static let books = Self.wifi("_luchina-share._tcp")
     static let files = Self.wifi("_luchina-file._tcp")
     static let awareService = "_luchina-file._tcp"
@@ -127,6 +128,9 @@ enum ShareRoute: Sendable, Hashable {
     static var supportsAware: Bool {
         WAPublishableService.allServices[awareService] != nil && WASubscribableService.allServices[awareService] != nil && WACapabilities.supportedFeatures.contains(.wifiAware)
     }
+
+    /// Books stay on the Wi-Fi network that the user joined. A private file can also use a direct connection, because it needs the correct key.
+    private var isDirect: Bool { self != .books }
 
     /// All ways for a private file on this iPhone.
     static var forFiles: [ShareRoute] { supportsAware ? [.files, .aware] : [.files] }
@@ -141,6 +145,8 @@ enum ShareRoute: Sendable, Hashable {
         tcp.connectionDropTime = 15
         let value = NWParameters(tls: nil, tcp: tcp)
         value.includePeerToPeer = peerToPeer
+        // Without this, a VPN or a public address of this iPhone can also reach the listener.
+        value.acceptLocalOnly = true
         value.prohibitedInterfaceTypes = [.cellular]
         return value
     }
@@ -149,8 +155,8 @@ enum ShareRoute: Sendable, Hashable {
     func listener(name: String) throws -> NWListener {
         switch self {
         case let .wifi(type):
-            let listener = try NWListener(using: Self.parameters(peerToPeer: true))
-            listener.service = NWListener.Service(name: name, type: type)
+            let listener = try NWListener(using: Self.parameters(peerToPeer: isDirect))
+            listener.service = NWListener.Service(name: name, type: type, domain: Self.domain)
             return listener
         case .aware:
             guard let service = WAPublishableService.allServices[Self.awareService] else { throw ShareError.noNetwork }
@@ -165,7 +171,7 @@ enum ShareRoute: Sendable, Hashable {
 
     func browser() throws -> NWBrowser {
         switch self {
-        case let .wifi(type): return NWBrowser(for: .bonjour(type: type, domain: nil), using: Self.parameters(peerToPeer: true))
+        case let .wifi(type): return NWBrowser(for: .bonjour(type: type, domain: Self.domain), using: Self.parameters(peerToPeer: isDirect))
         case .aware:
             guard let service = WASubscribableService.allServices[Self.awareService] else { throw ShareError.noNetwork }
             let provider: WASubscriberBrowser = .wifiAware(.connecting(to: .allPairedDevices, from: service))
@@ -175,7 +181,7 @@ enum ShareRoute: Sendable, Hashable {
 
     func connection(to endpoint: NWEndpoint) -> NWConnection {
         switch self {
-        case .wifi: return NWConnection(to: endpoint, using: Self.parameters(peerToPeer: true))
+        case .wifi: return NWConnection(to: endpoint, using: Self.parameters(peerToPeer: isDirect))
         case .aware:
             let parameters = Self.parameters(peerToPeer: false)
             parameters.wifiAware = .defaults
@@ -197,18 +203,24 @@ struct ShareHost: Identifiable, Hashable, Sendable {
 @MainActor final class ShareSearch {
     private var browsers: [NWBrowser] = []
     private var found: [ShareRoute: [ShareHost]] = [:]
+    /// Routes that do not work, and whether the user refused the access.
+    private var problems: [ShareRoute: Bool] = [:]
 
-    func start(_ routes: [ShareRoute], onChange: @escaping @MainActor ([ShareHost]) -> Void, onProblem: @escaping @MainActor (_ refused: Bool) -> Void) {
+    func start(_ routes: [ShareRoute], onChange: @escaping @MainActor ([ShareHost]) -> Void, onProblem: @escaping @MainActor (_ refused: Bool?) -> Void) {
         stop()
         for route in routes {
-            guard let browser = try? route.browser() else { continue }
-            browser.stateUpdateHandler = { state in
+            guard let browser = try? route.browser() else {
+                onProblem(problem(route, false, of: routes.count))
+                continue
+            }
+            browser.stateUpdateHandler = { [weak self] state in
                 MainActor.assumeIsolated {
-                    guard case let .waiting(error) = state else {
-                        if case .failed = state { onProblem(false) }
-                        return
+                    guard let self else { return }
+                    switch state {
+                    case .ready: onProblem(self.problem(route, nil, of: routes.count))
+                    case let .waiting(error), let .failed(error): onProblem(self.problem(route, error.isRefusal, of: routes.count))
+                    default: break
                     }
-                    onProblem(error.isRefusal)
                 }
             }
             browser.browseResultsChangedHandler = { [weak self] results, _ in
@@ -226,10 +238,17 @@ struct ShareHost: Identifiable, Hashable, Sendable {
         }
     }
 
+    /// One route can fail while another one works. No value if at least one works.
+    private func problem(_ route: ShareRoute, _ refused: Bool?, of count: Int) -> Bool? {
+        problems[route] = refused
+        return problems.count == count ? problems.values.contains(true) : nil
+    }
+
     func stop() {
         browsers.forEach { $0.cancel() }
         browsers = []
         found = [:]
+        problems = [:]
     }
 }
 

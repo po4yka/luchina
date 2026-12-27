@@ -1,3 +1,4 @@
+import Network
 import SwiftUI
 
 /// Offers the permitted books and the bulletins to all iPhones on the same network, from Start to Stop or to the background.
@@ -8,6 +9,20 @@ final class BookSharing {
         case failed(refused: Bool)
     }
 
+    /// Why the app stopped the sharing without the user.
+    enum Interruption: Equatable { case background, network, content }
+
+    /// What shows that this iPhone is still in the same network.
+    struct NetworkMark: Equatable, Sendable {
+        var connected: Bool
+        var gateways: Set<String>
+
+        /// A second address of the same router can appear later.
+        func isSame(as other: Self) -> Bool {
+            connected == other.connected && (gateways.isEmpty || other.gateways.isEmpty || !gateways.isDisjoint(with: other.gateways))
+        }
+    }
+
     static let shared = BookSharing()
 
     private(set) var state = State.off
@@ -15,24 +30,27 @@ final class BookSharing {
     private(set) var name = ""
     private(set) var list = PublicList(books: [], bulletins: [])
     private(set) var connections = 0
-    /// The app left the screen during the sharing. The user must see this.
-    var stoppedInBackground = false
+    /// The user must see that the sharing ended.
+    var interruption: Interruption?
     @ObservationIgnored private var server: ShareServer?
     @ObservationIgnored private var background: Task<Void, Never>?
+    @ObservationIgnored private var events: AsyncStream<ShareServer.Event>.Continuation?
+    @ObservationIgnored private var monitor: NWPathMonitor?
+    @ObservationIgnored private var network: NetworkMark?
 
     var isOn: Bool { state == .on || state == .starting }
 
     init() {
         background = Task { [weak self] in
             for await _ in NotificationCenter.default.notifications(named: UIApplication.didEnterBackgroundNotification).map({ _ in () }) {
-                self?.leave()
+                self?.interrupt(.background)
             }
         }
     }
 
     func start(books: [InstalledPackage] = PackageStore.shared.shareable, bulletins: [BulletinStore.Item] = BulletinStore.shared.items, routes: [ShareRoute] = [.books]) {
         guard !isOn, let (source, list) = try? ShareSource.open(books: books, bulletins: bulletins), !list.books.isEmpty || !list.bulletins.isEmpty else { return }
-        stoppedInBackground = false
+        interruption = nil
         self.list = list
         // No characters that look like others.
         name = String((0 ..< 5).map { _ in "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".randomElement() ?? "A" })
@@ -41,10 +59,12 @@ final class BookSharing {
         let (events, report) = AsyncStream.makeStream(of: ShareServer.Event.self)
         let server = ShareServer(source: source, access: .everyone) { report.yield($0) }
         self.server = server
+        self.events = report
+        watchNetwork()
         Task { [name] in await server.start(routes, name: name) }
-        Task { [weak self] in
+        Task { [weak self, weak server] in
             for await event in events {
-                guard let self, self.server === server else { return }
+                guard let self, let server, self.server === server else { return }
                 self.handle(event)
             }
         }
@@ -58,6 +78,32 @@ final class BookSharing {
             state = .failed(refused: refused)
         case let .connections(count): connections = count
         case .sent: break
+        case .unreadable: interrupt(.content)
+        }
+    }
+
+    /// The user chose the people of this network, not of the next one.
+    private func watchNetwork() {
+        let monitor = NWPathMonitor(requiredInterfaceType: .wifi)
+        monitor.pathUpdateHandler = { [weak self] path in
+            let mark = NetworkMark(connected: path.status == .satisfied, gateways: Set(path.gateways.map { "\($0)" }))
+            MainActor.assumeIsolated { self?.update(mark) }
+        }
+        monitor.start(queue: .main)
+        self.monitor = monitor
+    }
+
+    func update(_ mark: NetworkMark) {
+        guard isOn else { return }
+        if let network, !network.isSame(as: mark) { return interrupt(.network) }
+        if network?.gateways.isEmpty != false { network = mark }
+    }
+
+    /// Stops if an offered item changed or is gone. A new item does not change the offer.
+    func check(books: [InstalledPackage], bulletins: [BulletinStore.Item]) {
+        guard isOn, let now = try? ShareSource.open(books: books, bulletins: bulletins).list else { return }
+        if !list.books.allSatisfy(now.books.contains) || !list.bulletins.allSatisfy({ item in bulletins.contains { $0.id == item.id && $0.bulletin.version == item.version } }) {
+            interrupt(.content)
         }
     }
 
@@ -65,16 +111,19 @@ final class BookSharing {
         let server = server
         self.server = nil
         Task { await server?.stop() }
+        events?.finish()
+        monitor?.cancel()
+        (events, monitor, network) = (nil, nil, nil)
         state = .off
         connections = 0
         list = PublicList(books: [], bulletins: [])
         KeepAwake.set(false, for: self)
     }
 
-    func leave() {
+    func interrupt(_ reason: Interruption) {
         guard isOn else { return }
         stop()
-        stoppedInBackground = true
+        interruption = reason
     }
 }
 
@@ -118,7 +167,8 @@ final class BookReceiver {
         searching = true
         problem = nil
         search.start([.books]) { [weak self] in self?.hosts = $0.filter { $0.name != BookSharing.shared.name || !BookSharing.shared.isOn } } onProblem: { [weak self] in
-            self?.problem = $0 ? .refusedAccess : .noNetwork
+            guard let self else { return }
+            if let refused = $0 { problem = refused ? .refusedAccess : .noNetwork } else if problem != .notReachable { problem = nil }
         }
     }
 
@@ -246,6 +296,8 @@ extension Error {
         case .notPermitted: return app.text("The signed description does not permit a copy.", table: "Sharing")
         case .storage: return app.text("The data was not saved. Check the free space.", table: "Sharing")
         case .noNetwork: return app.text("The local network is not available.", table: "Sharing")
+        case .unreadable: return app.text("The file is not readable. Connect the drive and select the file again.", table: "Sharing")
+        case .changed: return app.text("The other iPhone now offers another file. The received part stays.", table: "Sharing")
         case nil: break
         }
         switch self as? PackageError {

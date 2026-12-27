@@ -5,7 +5,10 @@ import Network
 actor ShareServer {
     enum Event: Sendable {
         case ready
+        /// No route works.
         case failed(refused: Bool)
+        /// A file of this source is not readable now.
+        case unreadable
         case connections(Int)
         /// The bytes of one item that one connection received.
         case sent(item: String, upTo: Int64)
@@ -21,6 +24,7 @@ actor ShareServer {
     private var listeners: [NWListener] = []
     private var channels: [ObjectIdentifier: (channel: ShareChannel, task: Task<Void, Never>)] = [:]
     private var running = true
+    private var problems: [Bool] = []
 
     init(source: ShareSource, access: ShareAccess, idle: Duration = .seconds(60), report: @escaping @Sendable (Event) -> Void) {
         self.source = source
@@ -32,22 +36,29 @@ actor ShareServer {
     func start(_ routes: [ShareRoute], name: String) {
         guard running else { return }
         let opened = routes.compactMap { try? $0.listener(name: name) }
-        guard !opened.isEmpty else { return report(.failed(refused: false)) }
+        for _ in opened.count ..< routes.count { fail(false, of: routes.count) }
         for listener in opened {
             listener.newConnectionHandler = { [weak self] connection in
                 guard let self else { return connection.cancel() }
                 Task { await self.accept(connection) }
             }
             listener.serviceRegistrationUpdateHandler = { [report] change in if case .add = change { report(.ready) } }
-            listener.stateUpdateHandler = { [report] state in
+            listener.stateUpdateHandler = { [weak self] state in
                 switch state {
-                case let .waiting(error), let .failed(error): report(.failed(refused: error.isRefusal))
+                case let .waiting(error), let .failed(error): Task { await self?.fail(error.isRefusal, of: routes.count) }
                 default: break
                 }
             }
             listener.start(queue: DispatchQueue(label: "luchina.sharing.listener"))
         }
         listeners += opened
+    }
+
+    /// One route can fail while another one works.
+    private func fail(_ refused: Bool, of count: Int) {
+        guard running else { return }
+        problems.append(refused)
+        if problems.count >= count { report(.failed(refused: problems.contains(true))) }
     }
 
     /// The port for a test without a search.
@@ -99,16 +110,18 @@ actor ShareServer {
                 guard let file = source.file(item, path, from: from, count: count) else { return try await refuse(pipe) }
                 if open?.url != file.url {
                     try? open?.handle.close()
-                    open = try (file.url, FileHandle(forReadingFrom: file.url))
+                    open = (try? FileHandle(forReadingFrom: file.url)).map { (file.url, $0) }
                 }
-                guard let handle = open?.handle else { return }
-                try handle.seek(toOffset: UInt64(from))
-                var left = count
-                while left > 0 {
-                    // The file can be shorter now, for example after its removal.
-                    guard let part = try handle.read(upToCount: min(left, ShareReply.partSize)), !part.isEmpty else { return try await refuse(pipe) }
+                var sent = 0
+                while sent < count {
+                    // Without an answer, the other iPhone would connect again without end.
+                    guard let handle = open?.handle, let part = file.read(from: from + Int64(sent), count: min(count - sent, ShareReply.partSize), with: handle) else {
+                        // First the answer, because the sender then stops this server.
+                        try? await refuse(pipe)
+                        return report(.unreadable)
+                    }
                     try await channel.limited(idle) { try await pipe.send(Data([ShareReply.part]) + part) }
-                    left -= part.count
+                    sent += part.count
                 }
                 report(.sent(item: item, upTo: from + Int64(count)))
             }

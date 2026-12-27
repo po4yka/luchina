@@ -36,7 +36,7 @@ struct FilesView: View {
                                 .fileImporter(isPresented: $choosing, allowedContentTypes: [.data]) { if case let .success(url) = $0 { transfer.send(url, to: selected) } }
                             Button(app.text("Receive a file", table: "Sharing"), systemImage: "arrow.down.doc") { transfer.receive(from: selected) }.accessibilityIdentifier("files.receive")
                         }
-                        if transfer.refusedAccess { NetworkProblem(refused: true) }
+                        if let refused = transfer.networkProblem { NetworkProblem(refused: refused) }
                     } footer: {
                         Text(app.text("One person sends and the other one receives at the same time. Keep the app open on both iPhones. After an interruption, select the same file again. The transfer continues from the received part.", table: "Sharing"))
                     }
@@ -109,6 +109,9 @@ private struct FileState: View {
                 .accessibilityIdentifier("files.accept")
         case let .receiving(offer, bytes):
             DetailLabel(title: offer.name, detail: app.text("Receiving", table: "Sharing"), symbol: "arrow.down.doc").accessibilityIdentifier("files.receiving")
+            bar(bytes, offer.size)
+        case let .lost(offer, bytes):
+            DetailLabel(title: offer.name, detail: app.text("The connection ended. Searching for \(person)", table: "Sharing"), symbol: "wifi.exclamationmark", color: .orange).accessibilityIdentifier("files.lost")
             bar(bytes, offer.size)
         case let .checking(offer): ProgressView { Text(app.text("Checking \(offer.name)", table: "Sharing")) }
         case let .received(offer):

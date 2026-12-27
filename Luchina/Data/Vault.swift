@@ -191,8 +191,13 @@ final class Session {
             let store = try await open(app)
             // The change from the locked screen to the plan would close the urgent guides.
             guard request == generation, !urgent else { return }
-            household = try store.read()
+            let plan = try store.read()
+            household = plan
             vault = store
+            // Nothing runs while the plan is locked, so old envelopes go now. A plan without them stays as it is.
+            var current = plan.exchange
+            current?.pruneRelay(at: .now)
+            if current != plan.exchange { update { $0.exchange = current } }
         } catch let error as LAError where [.userCancel, .systemCancel, .appCancel].contains(error.code) {
             return
         } catch is CancellationError {

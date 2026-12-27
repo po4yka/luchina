@@ -18,8 +18,10 @@ extension Session {
         guard var plan = household else { throw ExchangeError.notSaved }
         let old = plan
         let answers = try plan.answerRelay(packet, from: peer)
-        guard plan == old || update(reserve: Self.reserve, { $0 = plan }) else { throw ExchangeError.notSaved }
-        return answers
+        if plan == old || update(reserve: Self.reserve, { $0 = plan }) { return answers }
+        // If the messages do not fit, the receipt still shows which of my messages arrived.
+        guard case .deliver = decodeRelay(bytes: packet) else { throw ExchangeError.notSaved }
+        return try exchange { try $0.answerRelay(packet, from: peer, receiptOnly: true) }
     }
 
     /// Runs a change that can fail for a reason that the user must see.
@@ -73,7 +75,7 @@ final class Nearby {
         var written: Set<UUID> = []
         /// The recovery copies that this connection offered.
         var offered: Set<UUID> = []
-        /// The envelopes that this connection named, offered and delivered. Each delivery occurs once for each connection.
+        /// The envelopes that this connection named, offered and sent.
         var live: [Data]?
         var tagged: Set<Data> = []
         var delivered: Set<Data> = []
@@ -285,7 +287,11 @@ final class Nearby {
         let old = session.household?.exchange?.relay
         guard let answers = try? session.answerRelay(packet, from: connection.peer) else { return }
         for answer in answers {
-            if case let .deliver(envelope) = answer, !connection.delivered.insert(envelope.id).inserted { continue }
+            switch answer {
+            // Each envelope goes once for each connection, also if the other iPhone asks again and again.
+            case let .deliver(envelope), let .give(envelope): if !connection.delivered.insert(envelope.id).inserted { continue }
+            default: break
+            }
             if let packet = encodeRelay(message: answer) { await transmit(packet, connection) }
         }
         guard session.household?.exchange?.relay != old else { return }

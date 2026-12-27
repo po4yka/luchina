@@ -20,10 +20,9 @@ struct SharingView: View {
 
     var body: some View {
         List {
-            if sharing.stoppedInBackground {
-                Section { SharingStopped() }
-            }
+            if let reason = sharing.interruption { Section { SharingStopped(reason: reason) } }
             if sharing.isOn { active } else { inactive }
+            UnfinishedBooks(store: packages)
             Section {
                 NavigationLink(app.text("Get from an iPhone nearby", table: "Sharing")) { ReceiveBooksView() }.accessibilityIdentifier("sharing.get")
                 NavigationLink(app.text("Files and drives", table: "Sharing")) { BookFilesView() }.accessibilityIdentifier("sharing.files")
@@ -39,7 +38,7 @@ struct SharingView: View {
     }
 
     private var rules: String {
-        app.text("Every iPhone with Luchina on the same Wi-Fi network can see this list and copy these items. It sees no name, no device name and nothing from your plan. Sharing stops when you leave the app.", table: "Sharing")
+        app.text("Every iPhone with Luchina on the same Wi-Fi network can see this list and copy these items. Luchina sends no name and nothing from your plan. The network can show the name of this iPhone. Sharing stops when you leave the app or change the network.", table: "Sharing")
     }
 
     @ViewBuilder private var active: some View {
@@ -87,29 +86,59 @@ private struct BookRow: View {
     }
 }
 
+extension BookSharing.Interruption {
+    func text(_ app: AppLocale) -> String {
+        switch self {
+        case .background: app.text("You left the app or the iPhone locked itself. Start sharing again if it is still necessary.", table: "Sharing")
+        case .network: app.text("The Wi-Fi network changed. Start sharing again only if you want to share in this network.", table: "Sharing")
+        case .content: app.text("An offered item changed or is not on this iPhone now. Check the list and start sharing again.", table: "Sharing")
+        }
+    }
+}
+
+/// An incomplete book uses space, so the user can remove it. Another start with the same iPhone continues it.
+private struct UnfinishedBooks: View {
+    @Environment(\.appLocale) private var app
+    let store: PackageStore
+
+    var body: some View {
+        if !store.unfinished.isEmpty {
+            Section(app.text("Incomplete books", table: "Sharing")) {
+                ForEach(store.unfinished) { item in
+                    DetailLabel(title: item.manifest.title(app), detail: app.bytes(item.received) + " / " + app.bytes(item.manifest.size), symbol: "book.closed")
+                        .swipeRemoval { store.cancel(item.id) }
+                    Button(app.text("Remove"), systemImage: "trash", role: .destructive) { store.cancel(item.id) }.accessibilityIdentifier("sharing.unfinished.remove")
+                }
+            }
+        }
+    }
+}
+
 struct SharingStopped: View {
     @Environment(\.appLocale) private var app
+    let reason: BookSharing.Interruption
 
     var body: some View {
         DetailLabel(title: app.text("Sharing stopped", table: "Sharing"),
-                    detail: app.text("You left the app or the iPhone locked itself. Start sharing again if it is still necessary.", table: "Sharing"),
+                    detail: reason.text(app),
                     symbol: "stop.circle", color: .orange).accessibilityIdentifier("sharing.stopped")
     }
 }
 
-/// After a return to the app, the first screen is Now. The user learns there that the sharing ended.
+/// The user can be on another screen when the sharing ends, and the first screen after a return is Now.
 struct SharingNotice: ViewModifier {
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
-    @State private var shown = false
+    private var sharing: BookSharing { .shared }
 
     func body(content: Content) -> some View {
         content
-            .onChange(of: phase) { _, next in if next == .active, BookSharing.shared.stoppedInBackground { shown = true } }
-            .alert(app.text("Sharing stopped", table: "Sharing"), isPresented: $shown) {
-                Button(app.text("OK")) { BookSharing.shared.stoppedInBackground = false }.accessibilityIdentifier("sharing.notice.ok")
+            .onChange(of: PackageStore.shared.installed) { _, new in sharing.check(books: Array(new.values), bulletins: BulletinStore.shared.items) }
+            .onChange(of: BulletinStore.shared.items) { _, new in sharing.check(books: PackageStore.shared.shareable, bulletins: new) }
+            .alert(app.text("Sharing stopped", table: "Sharing"), isPresented: Binding(get: { sharing.interruption != nil && phase == .active }, set: { _ in })) {
+                Button(app.text("OK")) { sharing.interruption = nil }.accessibilityIdentifier("sharing.notice.ok")
             } message: {
-                Text(app.text("You left the app or the iPhone locked itself. Start sharing again if it is still necessary.", table: "Sharing"))
+                Text(sharing.interruption?.text(app) ?? "")
             }
     }
 }
@@ -154,7 +183,7 @@ private struct ReceiveBooksView: View {
                     }
                 }
             } header: { Text(app.text("Offers on this network", table: "Sharing")) } footer: {
-                Text(app.text("Select the name that you see on the screen of the other iPhone. Both iPhones must be on the same Wi-Fi network or near each other. Luchina checks the signature of each item.", table: "Sharing"))
+                Text(app.text("Select the name that you see on the screen of the other iPhone. Both iPhones must be on the same Wi-Fi network. Luchina checks the signature of each item.", table: "Sharing"))
             }
             if receiver.host != nil {
                 Section {
@@ -164,7 +193,7 @@ private struct ReceiveBooksView: View {
                         Button(app.text("Save bulletins — \(receiver.bulletins.count)", table: "Sharing"), systemImage: "square.and.arrow.down") { receiver.saveBulletins() }
                             .accessibilityIdentifier("receive.bulletins")
                     }
-                    if !receiver.loading, receiver.offers.isEmpty, receiver.bulletins.isEmpty {
+                    if !receiver.loading, receiver.problem == nil, receiver.offers.isEmpty, receiver.bulletins.isEmpty {
                         Text(app.text("There is nothing new for this iPhone.", table: "Sharing")).foregroundStyle(.secondary).accessibilityIdentifier("receive.none")
                     }
                 } footer: {

@@ -11,6 +11,8 @@ final class FileTransfer {
         case searching
         case offered(FileOffer)
         case receiving(FileOffer, Int64)
+        /// The connection ended. The app searches for the other iPhone.
+        case lost(FileOffer, Int64)
         case checking(FileOffer)
         case received(FileOffer)
         case failed(ShareError)
@@ -19,7 +21,8 @@ final class FileTransfer {
     private(set) var state = State.off
     private(set) var peer: UUID?
     private(set) var items: [ReceivedFiles.Item] = []
-    private(set) var refusedAccess = false
+    /// No route works. True if the user refused the access.
+    private(set) var networkProblem: Bool?
     let files: ReceivedFiles
     @ObservationIgnored private weak var session: Session?
     @ObservationIgnored private let routes: [ShareRoute]
@@ -58,7 +61,7 @@ final class FileTransfer {
         (self.server, client, work, watch, opened, hosts, peer) = (nil, nil, nil, nil, nil, [], nil)
         state = .off
         items = []
-        refusedAccess = false
+        networkProblem = nil
         KeepAwake.set(false, for: self)
     }
 
@@ -103,7 +106,7 @@ final class FileTransfer {
                 let hash = try await Self.hash(url)
                 guard !Task.isCancelled else { return }
                 let offer = FileOffer(name: name, size: hash.size, sha256: hash.sha256)
-                guard offer.valid else { throw ShareError.storage }
+                guard offer.valid else { throw ShareError.unreadable }
                 let source = try ShareSource(list: [offer], files: [offer.id: ["file": .init(url: url, size: offer.size)]])
                 let (events, report) = AsyncStream.makeStream(of: ShareServer.Event.self)
                 let server = ShareServer(source: source, access: access) { report.yield($0) }
@@ -113,19 +116,19 @@ final class FileTransfer {
                 for await event in events {
                     guard !Task.isCancelled, case let .offering(_, sent, connected) = state else { return }
                     switch event {
-                    case .ready: break
-                    // One route can fail and the other one can work.
-                    case let .failed(refused): refusedAccess = refusedAccess || refused
+                    case .ready: networkProblem = nil
+                    case let .failed(refused): networkProblem = refused
+                    case .unreadable: throw ShareError.unreadable
                     case let .connections(count): state = .offering(offer, sent: sent, connected: count > 0)
                     case let .sent(_, upTo): state = .offering(offer, sent: upTo, connected: connected)
                     }
                 }
-            } catch { if !Task.isCancelled { fail(error) } }
+            } catch { if !Task.isCancelled { fail(error as? ShareError ?? .unreadable) } }
         }
     }
 
     @concurrent private static func hash(_ url: URL) async throws -> (size: Int64, sha256: String) {
-        guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { throw ShareError.storage }
+        guard try url.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else { throw ShareError.unreadable }
         return try packageHash(url)
     }
 
@@ -136,7 +139,7 @@ final class FileTransfer {
         guard access(to: id) != nil else { return }
         begin(id)
         state = .searching
-        search.start(routes) { [weak self] in self?.hosts = $0 } onProblem: { [weak self] in self?.refusedAccess = $0 }
+        search.start(routes) { [weak self] in self?.hosts = $0 } onProblem: { [weak self] in self?.networkProblem = $0 }
         work = Task {
             do {
                 let offer = try await find(id)
@@ -156,9 +159,14 @@ final class FileTransfer {
                     next.close()
                     throw CancellationError()
                 }
-                guard let offer = try? await next.list([FileOffer].self).first, offer.valid, wanted == nil || wanted == offer else {
+                guard let offer = try? await next.list([FileOffer].self).first, offer.valid else {
                     next.close()
                     continue
+                }
+                // Another name is not another file.
+                guard wanted == nil || wanted?.id == offer.id else {
+                    next.close()
+                    throw ShareError.changed
                 }
                 client?.close()
                 client = next
@@ -202,7 +210,11 @@ final class FileTransfer {
                 // The search still runs, so the transfer continues as soon as the other iPhone is back.
                 client?.close()
                 client = nil
+                state = .lost(offer, files.received(offer))
+                // The other iPhone can close each connection at once.
+                try await Task.sleep(for: .seconds(1))
                 _ = try await find(peer, offer)
+                state = .receiving(offer, files.received(offer))
             }
         }
         state = .checking(offer)

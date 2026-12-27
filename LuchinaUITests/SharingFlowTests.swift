@@ -52,6 +52,32 @@ final class SharingFlowTests: XCTestCase {
         server.stop()
     }
 
+    /// The new screens at the largest text size. Run it also on a small iPhone.
+    func testNewScreensWithTheLargestText() {
+        launch(["-trustedPeer", "-secondPeer", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"], locale: "ru-GE")
+        app.openTab(1)
+        tap(app.buttons["private.unlock"])
+        tap(any("family.exchange"))
+        XCTAssertTrue(app.reach(app.switches["carrier.permit"]))
+        capture("large-carrier")
+        tap(any("exchange.files"))
+        XCTAssertTrue(app.reach(app.buttons["files.send"]))
+        XCTAssertTrue(app.reach(app.buttons["files.receive"]))
+        capture("large-files")
+        app.openTab(0)
+        tap(any("now.tools"))
+        tap(app.buttons["tool.sharing"])
+        XCTAssertTrue(app.reach(any("sharing.empty")))
+        capture("large-sharing")
+        tap(app.buttons["sharing.files"])
+        XCTAssertTrue(app.reach(app.buttons["drive.import"]))
+        capture("large-drive")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        tap(app.buttons["sharing.bulletins"])
+        XCTAssertTrue(app.reach(app.buttons["bulletins.add"]))
+        capture("large-bulletins")
+    }
+
     /// The states of a message that waits for a carrier. No iPhone is near.
     func testMessageWaitsForACarrier() {
         launch(["-trustedPeer", "-secondPeer"])

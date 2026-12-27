@@ -239,6 +239,16 @@ struct PackageFolder: Sendable {
         stagingRoot.appending(path: "\(id)/nearby-\(version)-" + path.replacing("/", with: ":"))
     }
 
+    /// Incomplete packages from an iPhone nearby or a folder, with the bytes that are here.
+    func unfinished() -> [(manifest: PackageManifest, received: Int64)] {
+        stagedManifests().compactMap { manifest in
+            let partial = manifest.files.reduce(Int64(0)) { $0 + (size(partialFile(manifest.id, manifest.version, $1.path)) ?? 0) }
+            let missing = missing(manifest)
+            let received = manifest.size - missing.reduce(0) { $0 + $1.size } + partial
+            return received > 0 ? (manifest, received) : nil
+        }
+    }
+
     /// The data works only once.
     func takeResume(id: String, version: Int, path: String) -> Data? {
         let url = resumeFile(id, version, path)

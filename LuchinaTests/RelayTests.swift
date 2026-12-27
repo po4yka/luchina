@@ -96,6 +96,8 @@ private extension Household {
         meet(&trio.ben, &trio.cid, at: start.addingTimeInterval(2 * hour))
         meet(&trio.cid, &trio.ann, at: start.addingTimeInterval(3 * hour))
         #expect(trio.ann.exchange?.outgoing.allSatisfy { $0.state == .received } == true)
+        // The message is received, so no text about the carrier or its time stays.
+        #expect(trio.ann.given.isEmpty && trio.ann.exchange.flatMap { value in value.envelope(with: value.outgoing[0].id) } == nil)
         for plan in [trio.ann, trio.cid, trio.ben] {
             #expect(plan.valid)
             #expect(try JSONDecoder().decode(PlanSnapshot.self, from: JSONEncoder().encode(PlanSnapshot(plan: plan))).plan == plan)
@@ -241,6 +243,124 @@ private extension Household {
         #expect(trio.ann.given[0].problem == .dropped)
     }
 
+    @Test func `a trusted person cannot write a letter with the name of another person`() throws {
+        var trio = try Trio()
+        let (ann, ben, cid) = (trio.ann.thisDevice, trio.ben.thisDevice, trio.cid.thisDevice)
+        try trio.ann.sendMessage("Real", to: ben, at: start)
+        let event = try #require(trio.ann.exchange?.pending(for: ben).first?.bytes)
+        // Cid knows the public key of Ben and has a real event of Ann. The seal, the lock and the time are correct.
+        func forge(_ signer: Household) throws -> Data {
+            let (id, proof) = (UUID().data, Data(repeating: 7, count: 32))
+            let (tag, lock, expires) = (Data(count: 16), Data(SHA256.hash(data: proof)), envelopeExpiry(nowMs: start.milliseconds))
+            let header = try #require(envelopeHeader(id: id, tag: tag, lock: lock, expiresMs: expires))
+            let letter = try #require(encodeLetter(letter: Letter(id: id, sender: ann.data, recipient: ben.data, expiresMs: expires, proof: proof, packets: [event])))
+            let clear = try #require(try padLetter(content: signer.exchange!.keys.sign(letter)))
+            let key = try Curve25519.KeyAgreement.PublicKey(rawRepresentation: trio.ben.exchange!.keys.open.sealing)
+            var sender = try HPKE.Sender(recipientKey: key, ciphersuite: .Curve25519_SHA256_ChachaPoly, info: Data("Luchina.relay.1".utf8))
+            let sealed = try sender.seal(clear, authenticating: header)
+            return try #require(encodeRelay(message: .deliver(envelope: Envelope(id: id, tag: tag, lock: lock, expiresMs: expires, sealed: sender.encapsulatedKey + sealed))))
+        }
+        let saved = trio.ben
+        #expect(throws: ExchangeError.wrongSignature) { try trio.ben.answerRelay(forge(trio.cid), from: cid, at: start) }
+        #expect(trio.ben == saved)
+        // The same letter with the signature of Ann is accepted, so only the signature made the difference.
+        #expect(try trio.ben.answerRelay(forge(trio.ann), from: cid, at: start).count == 1 && trio.ben.texts == ["Real"])
+    }
+
+    @Test func `a break after any packet loses nothing and shows no false state`() throws {
+        for limit in 0 ..< 14 {
+            var trio = try Trio()
+            let (ben, cid) = (trio.ben.thisDevice, trio.cid.thisDevice)
+            try trio.ann.sendMessage("Hello", to: ben, at: start)
+            try trio.ann.give(to: ben, through: cid, at: start)
+            // First one packet is lost, then the connection ends after the same number of packets, as with a lock.
+            for ends in [false, true] {
+                for (first, second) in [(\Trio.ann, \Trio.cid), (\.cid, \.ben), (\.cid, \.ann)] as [(WritableKeyPath<Trio, Household>, WritableKeyPath<Trio, Household>)] {
+                    var count = 0
+                    var (one, two) = (trio[keyPath: first], trio[keyPath: second])
+                    meet(&one, &two) { message in
+                        count += 1
+                        return ends ? (count > limit ? nil : message) : (count == limit ? nil : message)
+                    }
+                    (trio[keyPath: first], trio[keyPath: second]) = (one, two)
+                    let received = trio.ann.exchange?.outgoing.map(\.state) == [.received]
+                    #expect(!received || trio.ben.texts == ["Hello"])
+                    #expect(trio.ben.texts.count <= 1 && trio.ann.valid && trio.cid.valid && trio.ben.valid)
+                }
+            }
+            for _ in 0 ..< 2 {
+                meet(&trio.ann, &trio.cid)
+                meet(&trio.cid, &trio.ben)
+                meet(&trio.cid, &trio.ann)
+            }
+            #expect(trio.ben.texts == ["Hello"] && trio.ann.exchange?.outgoing.map(\.state) == [.received], "\(limit)")
+        }
+    }
+
+    @Test func `an automatic receipt has only a receipt and a new envelope replaces the old one after its arrival`() throws {
+        var trio = try Trio()
+        let (ann, ben, cid) = (trio.ann.thisDevice, trio.ben.thisDevice, trio.cid.thisDevice)
+        // Ben has a message for Ann that he gave to nobody.
+        try trio.ben.sendMessage("Not for a carrier", to: ann, at: start)
+        try trio.ann.sendMessage("One", to: ben, at: start)
+        try trio.ann.give(to: ben, through: cid, at: start)
+        meet(&trio.ann, &trio.cid)
+        meet(&trio.cid, &trio.ben)
+        meet(&trio.cid, &trio.ann)
+        #expect(trio.ann.texts.isEmpty && trio.ben.given.allSatisfy { $0.events.isEmpty })
+        #expect(trio.ann.exchange?.outgoing.map(\.state) == [.received])
+
+        // A second envelope waits. The carrier keeps the first one until the second one is there.
+        try trio.ann.sendMessage("Two", to: ben, at: start)
+        try trio.ann.give(to: ben, through: cid, at: start)
+        meet(&trio.ann, &trio.cid)
+        let old = try #require(trio.ann.given.first { !$0.events.isEmpty }).id
+        try trio.ann.sendMessage("Three", to: ben, at: start)
+        try trio.ann.give(to: ben, through: cid, at: start)
+        meet(&trio.ann, &trio.cid) { if case .give = $0 { nil } else { $0 } }
+        #expect(trio.cid.carried.contains { $0.envelope.id == old.data } && trio.ann.given.contains { $0.id == old })
+        meet(&trio.ann, &trio.cid)
+        #expect(!trio.ann.given.contains { $0.id == old })
+        meet(&trio.ann, &trio.cid)
+        #expect(!trio.cid.carried.contains { $0.envelope.id == old.data })
+        meet(&trio.cid, &trio.ben)
+        #expect(trio.ben.texts == ["One", "Two", "Three"])
+    }
+
+    @Test func `a refused event keeps the envelope and an expired receipt does not stop a new one`() throws {
+        var trio = try Trio()
+        let (ann, ben, cid) = (trio.ann.thisDevice, trio.ben.thisDevice, trio.cid.thisDevice)
+        try trio.ann.sendMessage("Hello", to: ben, at: start)
+        try trio.ann.give(to: ben, through: cid, at: start)
+        meet(&trio.ann, &trio.cid)
+        let packet = try #require(encodeRelay(message: .deliver(envelope: trio.cid.carried[0].envelope)))
+        // The plan is full: only the receipt counts, and the carrier keeps the message.
+        #expect(try trio.ben.answerRelay(packet, from: cid, receiptOnly: true, at: start).isEmpty && trio.ben.texts.isEmpty)
+        // A gap that is too large refuses the event.
+        var strict = trio.ben
+        strict.exchange?.peers[strict.exchange!.peers.firstIndex { $0.id == ann }!].order = 0
+        let index = try #require(trio.ann.exchange?.peers.firstIndex { $0.id == ben })
+        var far = trio.ann
+        far.exchange?.peers[index].counter = 5000
+        try far.sendMessage("Far", to: ben, at: start)
+        try far.give(to: ben, through: cid, at: start)
+        let bad = try #require(encodeRelay(message: .deliver(envelope: #require(far.given.last?.envelope))))
+        #expect(try strict.answerRelay(bad, from: cid, at: start).isEmpty && strict.texts == ["Hello"])
+
+        #expect(try trio.ben.answerRelay(packet, from: cid, at: start).count == 1)
+        let first = try #require(trio.ben.given.first).id
+        let later = start.addingTimeInterval(80 * hour)
+        try trio.ann.give(to: ben, through: cid, at: later)
+        meet(&trio.ann, &trio.cid, at: later)
+        meet(&trio.cid, &trio.ben, at: later)
+        #expect(trio.ben.given.count == 1 && trio.ben.given[0].id != first)
+        // An unusable key of one iPhone does not hide the envelopes of another one.
+        let zero = PublicKeys(signing: Data(count: 32), sealing: Data(count: 32), link: Data(count: 32))
+        try trio.ann.trust(DeviceCard(device: UUID(), keys: zero, person: "Zoe"), member: UUID(), knowsMeAs: UUID(), at: later)
+        meet(&trio.cid, &trio.ann, at: later)
+        #expect(trio.ann.exchange?.outgoing.map(\.state) == [.received])
+    }
+
     @Test func `a removed iPhone ends its envelopes`() throws {
         var trio = try Trio()
         let (ann, ben, cid) = (trio.ann.thisDevice, trio.ben.thisDevice, trio.cid.thisDevice)
@@ -335,6 +455,15 @@ private extension Household {
         #expect(session.update { $0.setCarrying(true) })
         let saved = try AES.GCM.open(.init(combined: context.fetch(FetchDescriptor<EncryptedPlan>())[0].payload), using: vault.key)
         #expect(try JSONDecoder().decode(PlanSnapshot.self, from: saved).version == 7)
+        // The carrier did not connect for 4 days. The next unlock deletes the envelope.
+        var old = trio.cid
+        let gone = Date.now.addingTimeInterval(-96 * hour)
+        old.exchange?.relay?.carried = [CarriedEnvelope(origin: trio.ann.thisDevice, received: gone, envelope: Envelope(id: UUID().data, tag: Data(count: 16), lock: Data(count: 32), expiresMs: gone.milliseconds + 1000, sealed: Data([1])))]
+        _ = try put(snapshot(7, old))
+        let third = Session()
+        await third.unlock(AppLocale(language: .english, region: "001")) { _ in vault }
+        #expect(third.household?.carried.isEmpty == true)
+        #expect(try vault.read().carried.isEmpty)
         // Too many envelopes cannot come from this app.
         var damaged = trio.cid
         let envelope = Envelope(id: Data(count: 16), tag: Data(count: 16), lock: Data(count: 32), expiresMs: 0, sealed: Data([1]))
@@ -453,6 +582,7 @@ private extension Household {
         receiver.accept()
         try await wait { receiver.files.received(file) > Int64(size / 5) }
         sender.stop()
+        try await wait { if case .lost = receiver.state { true } else { false } }
         try await Task.sleep(for: .milliseconds(1500))
         let part = receiver.files.received(file)
         #expect(part > size / 5 && part < size && !receiver.files.isComplete(file))
@@ -468,6 +598,25 @@ private extension Household {
         receiver.accept()
         try await wait(120) { receiver.state == .received(file) }
         #expect(try packageHash(receiver.files.file(file)) == (file.size, file.sha256))
+        // The file changed at the sender. The receiver must say it and not wait without end.
+        let second = root.appending(path: "Dan", directoryHint: .isDirectory)
+        let other = FileTransfer(session: ben, files: ReceivedFiles(root: second), routes: [.files])
+        receiver.stop()
+        other.receive(from: trio.ann.thisDevice)
+        try await wait { other.state == .offered(file) }
+        other.accept()
+        try await wait { other.files.received(file) > Int64(size / 5) }
+        let changed = root.appending(path: "changed.bin")
+        try await Self.make(changed, size: 1000)
+        sender.send(changed, to: trio.ben.thisDevice)
+        try await wait { other.state == .failed(.changed) }
+        // The sender lost its file. The receiver gets an answer and does not connect again and again.
+        other.receive(from: trio.ann.thisDevice)
+        try await wait { if case .offered = other.state { true } else { false } }
+        try FileManager.default.removeItem(at: changed)
+        other.accept()
+        try await wait { other.state == .failed(.refused) && sender.state == .failed(.unreadable) }
+        other.stop()
         print("Transfer: \(size) bytes, interrupted at \(part)")
         sender.stop()
         receiver.stop()

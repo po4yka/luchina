@@ -33,11 +33,15 @@ final class BulletinStore {
         }.sorted { ($0.bulletin.published, $0.id) > ($1.bulletin.published, $1.id) }
     }
 
+    /// The highest version that was here, also after its removal. The signature stays with it, as for a package.
+    private func last(_ id: String) -> URL { root.appending(path: "Versions/" + id + ".json") }
+
     /// Checks a bulletin without saving it.
     func check(_ data: Data, at date: Date = .now) throws(PackageError) -> Bulletin {
         let bulletin = try SignedBulletin.read(data).open(keys: keys)
         guard !bulletin.isExpired(at: date) else { throw .invalid }
         if let known = items.first(where: { $0.id == bulletin.id }), known.bulletin.version >= bulletin.version { throw .notNewer }
+        if let old = try? SignedBulletin.read(Data(contentsOf: last(bulletin.id))).open(keys: keys), old.id == bulletin.id, old.version > bulletin.version { throw .notNewer }
         return bulletin
     }
 
@@ -49,11 +53,12 @@ final class BulletinStore {
             remove(old.id)
         }
         do {
-            try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            try FileManager.default.createDirectory(at: root.appending(path: "Versions"), withIntermediateDirectories: true, attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
             var place = root
             var flags = URLResourceValues()
             flags.isExcludedFromBackup = true
             try place.setResourceValues(flags)
+            try data.write(to: last(bulletin.id), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
             try data.write(to: root.appending(path: bulletin.id + ".json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         } catch { throw .storage }
         refresh()

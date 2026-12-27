@@ -346,6 +346,7 @@ extension Household {
             exchange.peers[index].lastContact = date
             let ids = exchange.outgoing.filter { $0.peer == peer.id && wasReceived(received: confirmed, counter: $0.counter) }.map(\.id)
             exchange.mark(Set(ids), .acknowledged, at: date)
+            exchange.pruneRelay(at: date)
             self.exchange = exchange
             return false
         }

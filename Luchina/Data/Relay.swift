@@ -76,14 +76,14 @@ extension Exchange {
     /// The events that a carrier can take. A plan is too large and needs a decision, so it goes directly.
     func relayable(to recipient: UUID) -> [Outgoing] { pending(for: recipient).filter { $0.kind != .plan } }
 
-    /// Makes one envelope with the receipt and the waiting events. It replaces the earlier one for the same way.
-    mutating func seal(to recipient: UUID, through carrier: UUID, events: Bool, at date: Date) throws {
+    /// Makes one envelope with the receipt and the selected events. A receipt alone has its own envelope, so it never changes what the user gave.
+    mutating func seal(to recipient: UUID, through carrier: UUID, events: [Outgoing], at date: Date) throws {
         let peer = try trusted(recipient)
         guard try trusted(carrier).id != recipient else { throw ExchangeError.damaged }
         var packets = [try receipt(for: recipient)]
         var size = packets[0].count + 4
         var inside: Set<UUID> = []
-        for item in events ? relayable(to: recipient) : [] {
+        for item in events {
             guard let bytes = item.bytes, size + bytes.count + 4 <= Self.letterLimit else { break }
             size += bytes.count + 4
             packets.append(bytes)
@@ -101,7 +101,8 @@ extension Exchange {
         let sealed = try sender.seal(clear, authenticating: header)
         let envelope = Envelope(id: id.data, tag: tag, lock: lock, expiresMs: expires, sealed: sender.encapsulatedKey + sealed)
         var relay = relay ?? Relay()
-        relay.given.removeAll { $0.carrier == carrier && $0.recipient == recipient }
+        // The carrier keeps an accepted envelope until it has this one.
+        relay.given.removeAll { $0.carrier == carrier && $0.recipient == recipient && $0.events.isEmpty == inside.isEmpty && $0.accepted == nil }
         relay.given.append(GivenEnvelope(id: id, carrier: carrier, recipient: recipient, events: inside, expires: Date(milliseconds: expires), envelope: envelope))
         self.relay = relay
     }
@@ -133,14 +134,19 @@ extension Exchange {
     }
 
     /// The last envelope with this event that the user gave to a carrier.
-    func envelope(with event: UUID) -> GivenEnvelope? { relay?.given.last { $0.events.contains(event) } }
+    func envelope(with event: UUID) -> GivenEnvelope? {
+        let all = relay?.given.filter { $0.events.contains(event) } ?? []
+        return all.last { $0.accepted != nil } ?? all.last
+    }
 
-    fileprivate mutating func pruneRelay(at date: Date) {
+    /// Runs after each receipt, before each packet of a carrier and when the plan opens.
+    mutating func pruneRelay(at date: Date) {
         guard var value = relay else { return }
         value.carried.removeAll { !envelopeIsCurrent(expiresMs: $0.envelope.expiresMs, nowMs: date.milliseconds) }
         let open = Set(outgoing.filter { $0.state != .received && $0.bytes != nil }.map(\.id))
         // An expired envelope with a message stays, so that the user sees that it was not delivered.
         value.given.removeAll { $0.events.isEmpty ? $0.expires <= date : $0.events.isDisjoint(with: open) }
+        for index in value.given.indices where value.given[index].expires <= date { value.given[index].envelope = nil }
         if value != relay { relay = value }
     }
 
@@ -167,6 +173,12 @@ extension Exchange {
                     missing.append(.give(envelope: envelope))
                 }
             }
+            // The new envelope arrived, so the earlier one for the same way is not necessary.
+            for item in relay.given where item.carrier == peer && ids.contains(item.id.data) {
+                guard let place = relay.given.firstIndex(where: { $0.id == item.id }) else { continue }
+                let earlier = Set(relay.given[..<place].filter { $0.carrier == peer && $0.recipient == item.recipient && $0.events.isEmpty == item.events.isEmpty }.map(\.id))
+                relay.given.removeAll { earlier.contains($0.id) }
+            }
             return missing
         case let .refused(id, reason):
             for index in relay.given.indices where relay.given[index].id.data == id && relay.given[index].carrier == peer && relay.given[index].accepted == nil {
@@ -187,7 +199,8 @@ extension Exchange {
             }
             return [held()]
         case let .offer(tags):
-            let keys = try active.filter { $0.id != peer }.map(tagKey)
+            // One unusable key must not hide the envelopes of the other iPhones.
+            let keys = active.filter { $0.id != peer }.compactMap { try? tagKey(with: $0) }
             let mine = tags.filter { item in keys.contains { Self.tag(item.id, to: device, $0) == item.tag } }
             return mine.isEmpty ? [] : [.fetch(ids: mine.map(\.id))]
         case let .fetch(ids):
@@ -210,7 +223,7 @@ extension Household {
     mutating func give(to recipient: UUID, through carrier: UUID, at date: Date = .now) throws {
         guard me != nil else { throw ExchangeError.ownerMissing }
         guard var value = exchange, value.device == thisDevice, !value.relayable(to: recipient).isEmpty else { throw ExchangeError.unknownDevice }
-        try value.seal(to: recipient, through: carrier, events: true, at: date)
+        try value.seal(to: recipient, through: carrier, events: value.relayable(to: recipient), at: date)
         exchange = value
     }
 
@@ -224,7 +237,8 @@ extension Household {
     }
 
     /// Handles one packet about envelopes from a connected trusted iPhone and returns the answers.
-    mutating func answerRelay(_ packet: Data, from peer: UUID, at date: Date = .now) throws -> [RelayMessage] {
+    /// With `receiptOnly`, a delivery stores no event and gets no answer, so the carrier keeps it.
+    mutating func answerRelay(_ packet: Data, from peer: UUID, receiptOnly: Bool = false, at date: Date = .now) throws -> [RelayMessage] {
         guard let message = decodeRelay(bytes: packet) else { throw ExchangeError.damaged }
         guard var value = exchange, value.device == thisDevice, let known = value.peer(peer) else { throw ExchangeError.unknownDevice }
         guard known.removed == nil else { throw ExchangeError.removedDevice }
@@ -239,19 +253,20 @@ extension Household {
         var next = self
         next.exchange = value
         var needsReceipt = false
-        for bytes in letter.packets {
+        var complete = !receiptOnly
+        for bytes in letter.packets where !receiptOnly || SignedData(bytes).flatMap({ decodeReceipt(bytes: $0.content) }) != nil {
             // An event from a later version of the app gets no receipt. The other events continue.
-            if let isEvent = try? next.ingest(bytes, from: sender, at: date) { needsReceipt = needsReceipt || isEvent }
+            do { needsReceipt = try next.ingest(bytes, from: sender, at: date) || needsReceipt } catch { complete = false }
         }
         let isNew = next.exchange?.peer(sender)?.received != value.peer(sender)?.received
-        let onItsWay = value.relay?.given.contains { $0.carrier == peer && $0.recipient == sender && ($0.envelope != nil || $0.accepted != nil) } == true
+        let onItsWay = value.relay?.given.contains { $0.carrier == peer && $0.recipient == sender && $0.events.isEmpty && $0.expires > date && ($0.envelope != nil || $0.accepted != nil) } == true
         // A carrier that repeats an envelope cannot cause more work or a new receipt each time.
         if needsReceipt, isNew || !onItsWay {
-            // The receipt goes back the same way. A waiting envelope for this way keeps its messages.
-            let waiting = next.exchange?.relay?.given.contains { $0.carrier == peer && $0.recipient == sender && !$0.events.isEmpty } == true
-            try next.exchange?.seal(to: sender, through: peer, events: waiting, at: date)
+            // Only the receipt goes back the same way. The user decides which messages go to a carrier.
+            try next.exchange?.seal(to: sender, through: peer, events: [], at: date)
         }
         self = next
-        return [.done(id: letter.id, proof: letter.proof)]
+        // The carrier keeps an envelope with a refused event. A later version of the app can read it before the end of its time.
+        return complete ? [.done(id: letter.id, proof: letter.proof)] : []
     }
 }

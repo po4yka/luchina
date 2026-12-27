@@ -16,6 +16,12 @@ final class PackageStore {
         var total: Int64 { received.values.reduce(0, +) }
     }
 
+    struct Unfinished: Identifiable, Equatable {
+        let manifest: PackageManifest
+        let received: Int64
+        var id: String { manifest.id }
+    }
+
     enum Check: Equatable {
         case none, running, done
         case failed(PackageError)
@@ -31,6 +37,8 @@ final class PackageStore {
     /// Packages on this iPhone that the app cannot use, for example after the removal of a key.
     private(set) var unreadable: Set<String> = []
     private(set) var transfers: [String: Transfer] = [:]
+    /// Books that an iPhone nearby did not send completely. They use space until the user continues or removes them.
+    private(set) var unfinished: [Unfinished] = []
     private(set) var offers: [String: PackageManifest] = [:]
     /// Entries of the last catalog that the app does not offer.
     private(set) var refused = 0
@@ -53,6 +61,7 @@ final class PackageStore {
     @ObservationIgnored private var resumed: Set<String> = []
     @ObservationIgnored private var delivered: Set<String> = []
     @ObservationIgnored private var connected = false
+    @ObservationIgnored private var receiving: String?
     @ObservationIgnored private var listener: Task<Void, Never>?
 
     init(folder: PackageFolder = .main, settings: UserDefaults = .standard, space: (@Sendable () -> Int64)? = nil,
@@ -221,9 +230,11 @@ final class PackageStore {
         let (results, report) = AsyncStream.makeStream(of: Result<Void, any Error>.self)
         enqueue(id) { store in
             do {
+                store.receiving = id
                 try await store.receive(package, fetch)
                 report.yield(.success(()))
             } catch { report.yield(.failure(error)) }
+            store.receiving = nil
             store.refresh()
             report.finish()
         }
@@ -236,6 +247,9 @@ final class PackageStore {
         try folder.prepare()
         let id = try package.open(keys: trust.keys, app: trust.app).id
         guard transfers[id]?.state != .checking else { throw PackageError.storage }
+        // An older offer must not delete the files of a newer version.
+        if let staged = try? folder.stagedPackage(id)?.open(keys: trust.keys, app: trust.app), let offered = try? package.open(keys: trust.keys, app: trust.app),
+           staged.version > offered.version { throw PackageError.notNewer }
         await halt(id)
         let manifest = try folder.stage(package, for: id)
         // The user can continue with a download if there is a server.
@@ -261,6 +275,7 @@ final class PackageStore {
         if installed.filter({ $0.value.manifest.type == .guides }) != found.packages.filter({ $0.value.manifest.type == .guides }) { reloadGuides() }
         installed = found.packages
         unreadable = found.unreadable.union(folder.unreadableStaging())
+        unfinished = folder.unfinished().filter { receiving != $0.manifest.id && transfers[$0.manifest.id] == nil }.map { Unfinished(manifest: $0.manifest, received: $0.received) }
         if !connected, !sessions.isEmpty { Task { await reconnect() } }
     }
 

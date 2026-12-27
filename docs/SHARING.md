@@ -43,13 +43,13 @@ Each message starts with `LUM1` and goes through the Noise connection.
 | Message | Direction | Effect |
 | --- | --- | --- |
 | Live | Origin to carrier | Names all envelopes that are still wanted. The carrier deletes the others of this origin. |
-| Held | Carrier to origin | Names the envelopes that the carrier has or delivered. The origin then sends the missing ones. |
+| Held | Carrier to origin | Names the envelopes that the carrier has or delivered. The origin then sends the missing ones, each one once for each connection. An accepted envelope stays at the carrier until the envelope that replaces it is in this list. |
 | Give, Refused | Origin to carrier, carrier to origin | The carrier stores the envelope or states the reason: not wanted, full or expired. |
 | Offer | Carrier to each trusted iPhone | IDs and tags of the envelopes from other origins |
 | Fetch, Deliver | Recipient to carrier, carrier to recipient | One delivery of an envelope for each connection |
-| Done | Recipient to carrier | The proof. The carrier deletes the sealed part and keeps the ID until the end time. |
+| Done | Recipient to carrier | The proof. The carrier deletes the sealed part and keeps the ID until the end time. The recipient does not send it if it refused an event or has no space, so the carrier can deliver the envelope again. |
 
-After the delivery, the recipient makes an envelope with its receipt for the same carrier. The sender gets the receipt when it meets the carrier again.
+After the delivery, the recipient makes an envelope for the same carrier. It contains only the receipt. Messages go to a carrier only after a choice of the user. The sender gets the receipt when it meets the carrier again. If the plan of the recipient is almost full, it reads only the receipt in an envelope.
 
 ### States
 
@@ -67,6 +67,7 @@ The app also shows a refusal, the end of the time, and an envelope that the carr
 | Value | Limit |
 | --- | --- |
 | Life of an envelope | 72 hours. The carrier and the recipient also refuse an end time more than 96 hours in the future. |
+| Deletion | At the end time while the exchange runs. A locked plan cannot change, so an old envelope goes at the next unlock. |
 | Steps | One carrier |
 | Clear content | 64 KiB. More messages need another envelope after the receipt. |
 | Envelopes from one iPhone | 16 envelopes and 256 KiB |
@@ -83,9 +84,10 @@ The app also shows a refusal, the end of the time, and an envelope that the carr
 | Person near the iPhones | Sees that some iPhone uses Luchina, the time and the amount of data. | Noise encrypts all messages. This risk also exists without the relay. |
 | Finder of a lost iPhone that carried | Has sealed bytes for other people. | They need the key of the recipient. Remove the iPhone, so that no iPhone connects to it. |
 | Finder of a lost recipient iPhone | Can read an envelope that a carrier delivers. | Remove the iPhone on the iPhone of the sender. The next meeting takes the envelope from the carrier. A carrier that did not remove the lost iPhone can deliver before that meeting, so each family member must remove it. |
+| Trusted person who writes a letter with another name | Can seal any bytes for the recipient. | The letter and each event need the signature of the named sender. |
 | Person who later gets the keys of the recipient | Can open recorded envelopes. | HPKE has no forward secrecy for the recipient. The live connection has the same limit for its first message. |
 
-The app did not get an independent review of this protocol.
+The X25519 sealing key of an iPhone has three uses: codes, envelopes and the tags. HPKE and HKDF get a different text for each use, so a value of one use is not valid for another one. A separate key needs a new invitation for each family iPhone. No cryptographer reviewed this protocol.
 
 ## Private plan version 7
 
@@ -95,13 +97,15 @@ A backup and a family copy do not contain the envelopes. They depend on the keys
 
 ## Share nearby
 
-The user starts and stops the sharing. The screen shows that it is on, a random name, the list, the number of connections, and that each iPhone on the network can use it. The sharing stops when the app goes to the background. The app then shows a message after the return. An open plan is not necessary and the lock of the plan does not stop the sharing, because the server has no access to the plan.
+The user starts and stops the sharing. The screen shows that it is on, a random name, the list, the number of connections, and that each iPhone on the network can use it. The sharing stops when the app goes to the background, when the Wi-Fi network changes, and when an offered book or bulletin changes or is removed. The app then shows the reason. An open plan is not necessary and the lock of the plan does not stop the sharing, because the server has no access to the plan.
 
 - The app offers an installed book only if the signed manifest has `"redistribution": true`. A missing value means no. The receiving iPhone checks the same field, the signature, each size and each hash, and installs the book as a [download](PACKAGES.md#checks-and-installation).
-- The Bonjour service is `_luchina-share._tcp`. Its name has five random characters and changes with each start. The list has only IDs, versions and sizes.
+- The Bonjour service is `_luchina-share._tcp` in the domain `local.`. Its name has five random characters and changes with each start. The list has only IDs, versions and sizes. Bonjour also publishes a host name. iOS makes it and it can contain the name of the iPhone, so the screen tells the user about it.
+- The listener accepts only connections from the local link. Thus a VPN or a public address cannot reach it. Books do not use a direct connection between two iPhones, because LUC-080 asks for local Wi-Fi and the user must be able to know who can see the offer: the people in the network that the user joined. Without a router, two people can use large files or a drive.
 - The connection has no encryption, because the data is public. A person on the network can see which books an iPhone copies. The signature protects the content.
 - A request is `list` or a range of one file. The server makes a table of the permitted files at the start and never makes a path from a request. A range must be completely in the file and have at most 4 MiB. Each other request gets one refusal and ends the connection.
-- The server accepts 4 connections at the same time. A silent connection ends after 60 seconds. A person on the same network can use all 4 places and thus stop the function for others.
+- The server accepts 4 connections at the same time. A silent connection ends after 60 seconds. A person on the same network can use all 4 places and thus stop the function for others. No data is at risk.
+- An incomplete book is in the list with its size and a Remove button. Another start with the same offer continues it. An older version does not replace a newer incomplete one.
 
 ## Large files
 
@@ -109,6 +113,7 @@ The sender selects a file with the system dialog, also on a USB-C drive, and one
 
 - The service is `_luchina-file._tcp` with a random name for each start. Noise `IK` with the keys of the [trust](ARCHITECTURE.md#trust) protects the connection. Another iPhone gets no answer.
 - The hash is the ID of the file. The received part stays after an interruption, the lock of the plan or a new start of the app. The sender selects the same file again, and the transfer continues after the last received byte. The app checks the complete hash at the end and deletes a file with an error.
+- After a broken connection, the receiver shows it and searches again after one second. A new name of the same file has no effect. If the sender offers another file, the transfer ends and the received part stays. If the sender cannot read its file, both screens say it.
 - The function works only with an open plan and in the foreground. The lock of the plan ends it.
 - Received files are in `Application Support/Received`, outside the encrypted plan, because the plan has a limit of 16 MiB. They have complete file protection and are not in a backup. The names and the sizes are visible only with an open plan. The user saves a copy with the system dialog and then removes the file.
 - The connection uses the local Wi-Fi network, or a direct Wi-Fi connection of iOS without a router. [Wi-Fi Aware](#wi-fi-aware) is off.
@@ -127,7 +132,7 @@ The [article from Apple](https://developer.apple.com/documentation/wifiaware/ado
 
 ## Files and drives
 
-The app has no driver. The system dialogs reach a USB-C drive that iOS can read. Save a copy writes a permitted book as a folder with `package.json` and `Files`. Add a book from a folder reads such a folder with all checks of a package and refuses links to other files.
+The app has no driver. The system dialogs reach a USB-C drive that iOS can read. Save a copy writes a permitted book as a folder with `package.json` and `Files`. Add a book from a folder reads such a folder with all checks of a package and refuses a link in the place of a file. It follows a link in the place of a folder inside `Files`, for example on a drive that another person prepared. The signature and the hash still decide, so the app installs only the signed content.
 
 ## Bulletins
 
@@ -147,7 +152,7 @@ A bulletin is reference text. The screens say that it is not an urgent guide. It
 }
 ```
 
-The signature is Ed25519 over `Luchina bulletin 1`, one line feed and the exact bytes. The keys are the keys of the [packages](PACKAGES.md#create-a-key-and-sign). The different first line prevents the use of one signature for the other type. A title has at most 120 characters, a text 2000 characters and the life 366 days. The bulletin is valid until the end of its last day in UTC. A higher version replaces a lower one. The app keeps 100 bulletins, shows an expired one with a warning and does not give it to other iPhones. The signature shows the publisher and not that the text is correct. This build has no production key, so it refuses each bulletin.
+The signature is Ed25519 over `Luchina bulletin 1`, one line feed and the exact bytes. The keys are the keys of the [packages](PACKAGES.md#create-a-key-and-sign). The different first line prevents the use of one signature for the other type. A title has at most 120 characters, a text 2000 characters and the life 366 days. The bulletin is valid until the end of its last day in UTC. A higher version replaces a lower one. The app keeps the highest signed version of each ID also after its removal, so an older text cannot come back. The app keeps 100 bulletins, shows an expired one with a warning and does not give it to other iPhones. The signature shows the publisher and not that the text is correct. The app accepts a future date of publication and shows it, because the clock of the iPhone can be wrong. This build has no production key, so it refuses each bulletin.
 
 ```sh
 ./scripts/package.sh sign-bulletin /Volumes/Keys/luchina-1.key bulletin.json signed.json

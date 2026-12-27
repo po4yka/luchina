@@ -236,6 +236,76 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         await #expect(throws: (any Error).self) { try await client(port).list([String].self) }
     }
 
+    @Test func `a fifth connection is refused and the others continue`() async throws {
+        let (server, port) = try await serve(try ShareSource(list: ["x"], files: [:]))
+        var readers: [ShareClient] = []
+        for _ in 0 ..< ShareServer.connectionLimit {
+            let reader = try await client(port)
+            #expect(try await reader.list([String].self) == ["x"])
+            readers.append(reader)
+        }
+        await #expect(throws: (any Error).self) { try await client(port).list([String].self) }
+        for reader in readers { #expect(try await reader.list([String].self) == ["x"]) }
+        readers[0].close()
+        // A free place works again.
+        let end = ContinuousClock.now + .seconds(10)
+        var list: [String]?
+        while list == nil, ContinuousClock.now < end {
+            list = try? await client(port).list([String].self)
+            if list == nil { try await Task.sleep(for: .milliseconds(100)) }
+        }
+        #expect(list == ["x"])
+        readers.forEach { $0.close() }
+        await server.stop()
+    }
+
+    @Test func `a change of the network or of a book stops the sharing`() async throws {
+        let phone = try Phone()
+        try await phone.install(book())
+        let sharing = BookSharing()
+        func start() {
+            sharing.start(books: phone.store.shareable, bulletins: [], routes: [.books])
+            #expect(sharing.isOn && sharing.interruption == nil)
+        }
+        let home = BookSharing.NetworkMark(connected: true, gateways: ["192.168.1.1"])
+        let away: [BookSharing.NetworkMark] = [.init(connected: false, gateways: []), .init(connected: true, gateways: ["10.0.0.1"])]
+        // The real path of this Mac must not decide the test.
+        for mark in away {
+            #expect(!home.isSame(as: mark))
+            start()
+            sharing.update(home)
+            if sharing.isOn { sharing.update(mark) }
+            #expect(!sharing.isOn && sharing.interruption == .network)
+        }
+        #expect(home.isSame(as: .init(connected: true, gateways: ["192.168.1.1", "fe80::1"])))
+        start()
+        sharing.check(books: phone.store.shareable, bulletins: [])
+        #expect(sharing.isOn)
+        try await phone.install(book(version: 2))
+        sharing.check(books: phone.store.shareable, bulletins: [])
+        #expect(!sharing.isOn && sharing.interruption == .content)
+        start()
+        sharing.check(books: [], bulletins: [])
+        #expect(sharing.interruption == .content)
+    }
+
+    @Test func `an incomplete book is visible, keeps a newer version and can be removed`() async throws {
+        let phone = try Phone()
+        let newer = try phone.signed(book(version: 3))
+        await #expect(throws: ShareError.interrupted) {
+            try await phone.store.add(newer) { _, target in
+                try bytes(1000).write(to: target)
+                throw ShareError.interrupted
+            }
+        }
+        #expect(phone.store.unfinished.map(\.manifest.version) == [3] && phone.store.unfinished[0].received == 1000)
+        let older = try phone.signed(book(version: 2))
+        await #expect(throws: PackageError.notNewer) { try await phone.store.add(older) { _, _ in } }
+        #expect(phone.store.unfinished.map(\.received) == [1000])
+        await phone.store.cancel("book.test").value
+        #expect(phone.store.unfinished.isEmpty && !phone.folder.hasStaging)
+    }
+
     @Test func `a private file needs the correct key`() async throws {
         let root = try temporary()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -292,10 +362,10 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         try await phone.install(book())
         sharing.start(books: phone.store.shareable, bulletins: [], routes: [.books])
         #expect(sharing.isOn && sharing.name.count == 5 && sharing.list.books.count == 1)
-        sharing.leave()
-        #expect(sharing.state == .off && sharing.stoppedInBackground && sharing.list.books.isEmpty)
-        sharing.leave()
-        #expect(sharing.stoppedInBackground)
+        sharing.interrupt(.background)
+        #expect(sharing.state == .off && sharing.interruption == .background && sharing.list.books.isEmpty)
+        sharing.interrupt(.network)
+        #expect(sharing.interruption == .background)
     }
 
     @Test func `a book folder from a drive is checked`() async throws {
@@ -353,6 +423,11 @@ private func client(_ port: NWEndpoint.Port, _ access: ShareAccess = .everyone) 
         #expect(throws: PackageError.notNewer) { try store.add(bulletin(), at: day) }
         store.remove("water.test")
         #expect(store.items.isEmpty)
+        // An older text does not come back, also after a new start. The same version can.
+        let again = BulletinStore(root: root.appending(path: "Bulletins"), keys: testKeys)
+        #expect(throws: PackageError.notNewer) { try again.add(bulletin(), at: day) }
+        try again.add(bulletin(["version": 2]), at: day)
+        #expect(again.items.count == 1)
     }
 
     @Test func `the last day is valid and the next one is not`() throws {

@@ -25,6 +25,10 @@ enum ShareError: String, Error, Codable {
     /// The other iPhone refused the request or sent an incorrect answer.
     case refused, damaged
     case noSpace, storage, notPermitted, noNetwork
+    /// The sender cannot read its file, for example after the removal of a drive.
+    case unreadable
+    /// The sender offers another file than before.
+    case changed
 }
 
 /// The complete set of files that a server can send. A request only selects from it and never makes a path.
@@ -32,6 +36,12 @@ struct ShareSource: Sendable {
     struct File: Sendable {
         let url: URL
         let size: Int64
+
+        /// No value if the file is gone, not readable or shorter than before.
+        func read(from: Int64, count: Int, with handle: FileHandle) -> Data? {
+            guard (try? handle.seek(toOffset: UInt64(from))) != nil, let data = try? handle.read(upToCount: count), data.count == count else { return nil }
+            return data
+        }
     }
 
     let list: Data
