@@ -4,7 +4,6 @@ import ImageIO
 @testable import Luchina
 import PDFKit
 import SwiftData
-import SwiftUI
 import Testing
 import UIKit
 
@@ -543,20 +542,6 @@ private func fails<T>(_ value: @autoclosure () throws -> T) -> Bool { (try? valu
         #expect(urls.allSatisfy { $0.deletingLastPathComponent().path() == folder.path() && PDFDocument(url: $0) != nil })
         removeSharedFiles(in: folder)
         #expect(try FileManager.default.contentsOfDirectory(atPath: folder.path()).isEmpty)
-    }
-
-    @Test func `a dialog with names closes while the app is not active and comes back`() {
-        var asks = true
-        let value = Binding(get: { asks }, set: { asks = $0 })
-        #expect(value.whileActive(.active).wrappedValue)
-        for phase in [ScenePhase.inactive, .background] {
-            #expect(!value.whileActive(phase).wrappedValue)
-            // The system closes the dialog. This is not an answer of the user.
-            value.whileActive(phase).wrappedValue = false
-            #expect(asks)
-        }
-        value.whileActive(.active).wrappedValue = false
-        #expect(!asks)
     }
 
     @Test func `a renewal date gives a reminder before and on the day`() throws {

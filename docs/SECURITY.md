@@ -20,7 +20,7 @@ The private plan can contain package photos, medicine names, schedules, a city, 
 
 - The app requests device owner authentication before it opens the store. It can create a key only if the store is empty and the item is absent.
 - An empty store produces a new plan. Multiple rows, a missing key for an existing row, an authentication failure, damaged ciphertext or an incompatible payload prevent access. Never replace unreadable data with an empty plan.
-- A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
+- A manual lock or background transition drops session references to the plan and key. The privacy cover limits exposure while inactive. It has its own window above dialogs, menus and system sheets, and it does not close them. These controls do not prevent screenshots of an unlocked screen or guarantee memory erasure.
 - **Keep a separate copy of the plan.** There is no recovery of the device key. An exported file and its separate key can restore a saved plan on a new installation. Removing the passcode or losing the phone can make the plan inaccessible.
 
 See [versioned local data](ARCHITECTURE.md#versioned-local-data) before upgrading or moving a plan. Reading a plan of an earlier version does not rewrite it. A successful save changes the format.

@@ -88,7 +88,7 @@ A document with a renewal date is in the review list from 60 days before this da
 ### Exposure
 
 - The private folder is outside device backups and has complete file protection. The app puts nothing into Spotlight, writes no log about a document and covers the screens in the app switcher.
-- Sharing from the list starts with an empty selection, and sharing from an open document starts with that document. The user selects the documents and confirms a list. The app then writes the selected PDF files to its temporary folder for the share sheet. The files there are not encrypted. The app deletes them after the share sheet closes, when the plan locks and when the app starts. The confirmation shows the names of the documents, so it closes while the app is not active. The recipient keeps a copy.
+- Sharing from the list starts with an empty selection, and sharing from an open document starts with that document. The user selects the documents and confirms a list. The app then writes the selected PDF files to its temporary folder for the share sheet. The files there are not encrypted. The app deletes them after the share sheet closes, when the plan locks and when the app starts. The recipient keeps a copy.
 - The family exchange never sends documents. A recovery copy contains them only if the user turns this on.
 
 ## Backup files
