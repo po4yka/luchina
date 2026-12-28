@@ -974,6 +974,255 @@
           "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The words are for the search in each language."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a7d6402127e8c5bf",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The card is marked as medical, although the passages give crime-response advice and contain no medical procedure. The medical-review warning could confuse readers about the type of guidance provided.",
+          "resolution": "No change. The field `medical` is always true in the format of the guides."
+        },
+        {
+          "text": "Step 0, both, low: The scope does not explicitly exclude a written demand delivered on paper. If readers understand 'message' to include a physical letter, the card omits the instructions to prevent further handling, preserve the envelope and document its arrival and handling.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The scope names a call or a message. The police give advice about a paper letter."
+        },
+        {
+          "text": "Step 0, ru, low: The Russian search terms omit the equivalent of 'proof of life'. A Russian reader searching for evidence that the person is alive may have more difficulty finding the card.",
+          "resolution": "No change. The reader finds the card with the words for ransom, kidnapping and scam. The expression proof of life is not usual in Russian."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the explicit priority of protecting the health and life of everyone involved. This priority matters when other instructions compete with immediate safety.",
+          "resolution": "No change. The first steps protect the person: no money and no promise before the check, and an immediate call to the police."
+        },
+        {
+          "text": "Step 1, both, high: The unconditional prohibition on sending money or gift cards and giving cash to anyone exceeds the sources. RCMP prohibits agreeing to deliver payment to a stranger, BKA limits its instruction to the initial stage, and IC3 requires an attempt to contact the loved one before considering payment.",
+          "resolution": "No change. The rule is for the first minutes. Step 9 says to agree on the next steps with the police, and they can decide on a payment."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to refuse agreement is qualified by 'for now', whereas RCMP says never to agree to deliver cash, gift cards or electronic transfers to a stranger. A reader could interpret the temporary limit as permitting such an agreement later.",
+          "resolution": "No change. BKA limits the rule to the first stage. A complete ban could prevent an action that the police advise in a real kidnapping."
+        },
+        {
+          "text": "Step 2, both, high: The card conceals conflicting instructions about remaining on the line. RCMP says to hang up immediately on a suspicious call and verify independently, while the FBI advises staying on the line during verification. The card creates a new rule that makes hanging up conditional on being unable to verify during the call.",
+          "resolution": "No change. The owner decided this. The sources disagree. The card joins them: check during the call if possible, and end the call if not."
+        },
+        {
+          "text": "Step 2, both, high: Verification and arrangements for another call appear before the instruction to contact police immediately. A reader following the numbered steps may delay reporting despite uncertainty about whether the kidnapping is real.",
+          "resolution": "No change. Step 3 says not to wait until the reader reaches the person. The check with a second phone takes seconds and often ends the scam."
+        },
+        {
+          "text": "Step 2, both, high: When verification during the call is impossible, the card says to end the call and check immediately. Step 3 also says to call police immediately after the conversation and not to wait for contact with the person. The card gives no clear priority between these actions.",
+          "resolution": "No change. Step 3 says not to wait until the reader reaches the person, so the call to the police comes first if one phone is available."
+        },
+        {
+          "text": "Step 2, both, medium: The card limits agreement on the next call time to cases where verification during the current call is impossible. BKA gives this instruction without that condition.",
+          "resolution": "No change. If the check succeeds during the call, the reader knows the result and needs no next call for the check."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to end the call after arranging another call is not stated by BKA or the FBI. RCMP recommends hanging up before independent verification without first negotiating another call.",
+          "resolution": "No change. The owner decided this. The time of the next call keeps contact with a real kidnapper, and the end of the call permits the independent check."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the FBI's option of trying to locate the person physically and its explicit suggestion to contact them through social media.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. A call, a message and people near the person are the quickest methods."
+        },
+        {
+          "text": "Step 2, both, medium: The card replaces independently calling another family member with asking people who may be with the person. This removes an explicit verification option and introduces a broader group of helpers that the passages do not identify.",
+          "resolution": "No change. People who may be with the person include family members."
+        },
+        {
+          "text": "Step 2, both, medium: The need for independent verification is less explicit than in the RCMP passage. The card does not clearly distinguish confirmation obtained independently from apparent confirmation supplied by the caller, who may use a recording or an impersonator.",
+          "resolution": "No change. The reader calls the person, writes to the person or asks other people. These checks do not depend on the caller."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to stop all contact once the person is safe extends beyond the passages. RCMP recommends hanging up on a suspicious call, while BKA advises coordinating subsequent actions with police.",
+          "resolution": "No change. After an independent check there is no hostage. Contact helps only the criminal, and the step says to report the scam to the police."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian wording 'договоритесь, когда вам перезвонят' specifies that the other party will call back. The English version and BKA only say to agree on the time of the next call.",
+          "resolution": "No change. The other person usually calls back, so both texts have the same practical meaning."
+        },
+        {
+          "text": "Step 3, both, high: The card presents the emergency number and ordinary police contact as interchangeable in all circumstances. RCMP specifically requires the emergency number for a crime in progress or immediate danger and distinguishes those cases from reporting fraud.",
+          "resolution": "No change. The step is for a possible kidnapping, which is an emergency. The words or the police cover countries without one emergency number."
+        },
+        {
+          "text": "Step 3, both, high: The requirement to use another phone for police contact, with permission to wait until the conversation ends if that is impossible, is unsupported. The FBI mentions another phone for contacting the alleged victim and separately calls for immediate police contact when there is doubt.",
+          "resolution": "No change. The other phone lets the reader keep the contact. The call to the police comes immediately after it if there is no other phone."
+        },
+        {
+          "text": "Step 3, both, medium: The instructions assume a live conversation even though the card also covers messages. A reader receiving repeated messages could interpret 'as soon as the conversation ends' as a reason to postpone contacting police.",
+          "resolution": "No change. The step says immediately. The end of the conversation is only for a reader who has one phone and is in a call."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not clearly distinguish the reporting route after independent confirmation of a scam. Step 2 says to report it to police, while step 3 can be read as requiring an immediate emergency call even after confirmation that the person is safe.",
+          "resolution": "No change. Step 2 gives the route after a successful check. Step 3 says to call if the reader is not sure."
+        },
+        {
+          "text": "Step 4, both, medium: Steps 4 and 5 give instructions for talking to the caller after step 2 may already have told the reader to end the call or stop all contact. Readers following the sequence can miss the opportunity to ask questions or think they must resume contact.",
+          "resolution": "No change. Step 4 starts with the words during a call or in messages, so it is for contact that continues."
+        },
+        {
+          "text": "Step 4, both, medium: The warning against sharing personal or family information comes after several instructions to communicate with the caller. The FBI gives this warning before requesting direct contact with the alleged victim.",
+          "resolution": "No change. The warning is in the same step as the first questions to the caller."
+        },
+        {
+          "text": "Step 4, both, medium: The card makes direct conversation and a callback from the person's own phone alternatives. The FBI recommends requesting both and also explicitly asking how the caller can establish that the person is safe.",
+          "resolution": "No change. Each of the two actions gives direct contact with the person. The caller can refuse one of them."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the explicit question about how to know the loved one is safe. A question that checks identity does not necessarily establish the person's current safety.",
+          "resolution": "No change. A question that only the person can answer is a stronger check than a general question about safety."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to ask for the family code word does not clearly say to ask the alleged victim directly. A stressed reader could ask the caller instead.",
+          "resolution": "No change. The sentence before this is about the voice and a question to this person. The step also says not to say the word aloud."
+        },
+        {
+          "text": "Step 4, both, low: The passages recommend a private code word but do not specify that it may be requested only during a call, that it replaces personal verification questions, or that the recipient must never say it first.",
+          "resolution": "No change. The limits prevent disclosure of the word in writing or to the caller. They agree with the purpose of a private word."
+        },
+        {
+          "text": "Step 4, both, low: The card extends the FBI's instructions for a ransom phone call to exchanges by message. IC3 describes message-based scams but does not give these instructions for communicating with the sender.",
+          "resolution": "No change. The questions check the identity also in messages. The step limits the code word to a call."
+        },
+        {
+          "text": "Step 4, ru, low: The phrase 'попросите, чтобы он перезвонил' assumes a previous call from the loved one. The English wording asks for a call from that person's own phone without necessarily implying previous contact.",
+          "resolution": "No change. The caller contacted the reader, so a call back from the other phone is the usual Russian expression."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to speak calmly omits the more specific advice to keep the voice low and steady.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. To speak calmly gives the same result."
+        },
+        {
+          "text": "Step 5, both, medium: The prohibition on arguing or accusing the caller of lying is narrower than the FBI's warning against directly challenging the caller. Other forms of direct confrontation remain unaddressed.",
+          "resolution": "No change. Not to argue and not to accuse covers a direct challenge in plain words."
+        },
+        {
+          "text": "Step 5, both, medium: The card limits questions to clarification. BKA also instructs the reader to try to obtain further information, even when the demand is clear.",
+          "resolution": "No change. Step 4 already gives questions to the caller, and step 6 lists the facts to write down."
+        },
+        {
+          "text": "Step 5, both, low: The FBI offers saying that more time is needed as an alternative way to slow the situation down. The card places this option in step 2 and ties it to inability to verify the person's safety during the call.",
+          "resolution": "No change. Step 2 gives this sentence when it is necessary. Step 5 gives the other method to get time."
+        },
+        {
+          "text": "Step 5, ru, low: The phrase 'скажите, что записываете его' can mean making an audio recording as well as writing down the demand. The English text and the FBI passage specifically mean writing it down.",
+          "resolution": "No change. After the words repeat the demand, the Russian verb means to write it down."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to capture disappearing photos appears late, after verification, police contact and several conversation steps. IC3 warns that timed photos can disappear before they can be examined.",
+          "resolution": "No change. The step says to take screenshots of photos immediately. The first steps protect the person and come before evidence."
+        },
+        {
+          "text": "Step 6, both, medium: The card instructs readers to save evidence but omits the explicit instruction to submit phone numbers, payment information, text and audio communications, and proof-of-life photos when reporting the incident.",
+          "resolution": "No change. The reader saves all of this for the police, and step 9 says to agree on the next steps with them."
+        },
+        {
+          "text": "Step 6, both, medium: Only screenshots are mentioned for proof-of-life photos. IC3 also permits recording them and qualifies the instruction with 'whenever possible'.",
+          "resolution": "No change. A screenshot is the quickest method. The word immediately covers the reason."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the explicit examples of accent and distinctive wording as observations to record. The general descriptions of the voice and conversation may not prompt readers to preserve these details.",
+          "resolution": "No change. How the voice sounds and what was said cover the accent and the special words."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to write down the caller's number omits BKA's condition that the number may be unavailable.",
+          "resolution": "No change. A reader who sees no number understands this without a condition."
+        },
+        {
+          "text": "Step 6, both, low: The email instructions omit the option of using a printout and the direction to use copies until assistance is available.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. A screenshot does not spread the malware and is sufficient for the police."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian instruction 'Запишите номер' does not explicitly identify the phone number, unlike the English text. A demand may contain several numbers, including payment details.",
+          "resolution": "No change. The sentence is about the number, the time and the length of the call, so the phone number is clear. Payment details are named separately."
+        },
+        {
+          "text": "Step 7, both, medium: BKA instructs readers to record all further calls. The card weakens this to recording subsequent calls if possible and does not explicitly say to record every one.",
+          "resolution": "No change. The laws about recording and the devices differ, so the step says if you can."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to use a second device introduces a requirement absent from BKA, which also lists an answering machine and a mobile phone. The following iPhone instructions make it unclear whether a second device is required.",
+          "resolution": "No change. A second device lets the reader record without the notice of the iPhone. The step names a voice recorder as an example."
+        },
+        {
+          "text": "Step 7, both, low: The card mentions only the caller hearing the recording announcement. Apple states that both participants hear it.",
+          "resolution": "No change. The step names the caller, because the notice can change the behaviour of the caller."
+        },
+        {
+          "text": "Step 7, both, low: The card omits Apple's instructions for starting a recording and locating the saved file in the Call Recordings folder in Notes. An offline reader may be unable to use or retrieve the recording.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The step recommends another device first."
+        },
+        {
+          "text": "Step 7, both, low: The availability warning omits the examples of the European Union, Russia and Turkey supplied by Apple. Readers in those locations may spend time looking for an unavailable function.",
+          "resolution": "No change. The list of countries can change. The step says that the function is not available in some countries."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the FBI's warning that a call coming from a number other than the alleged victim's phone is a possible scam indicator.",
+          "resolution": "No change. The step says that the phone number can be fake, so the number proves nothing in either direction."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the specific warning that scammers may threaten to harm the alleged victim if police are contacted. General references to threats and secrecy do not fully convey this tactic.",
+          "resolution": "No change. Step 3 says to call the police even if the caller forbids it."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning that criminals may exploit a person's genuine temporary unavailability. Readers who cannot reach the person may consequently give too much weight to that fact.",
+          "resolution": "No change. Step 3 says to call the police if the reader cannot reach the person, and step 8 leaves the decision to them."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explicitly explain that a second person may impersonate the distressed loved one. Its warnings about recordings and fake crying do not clearly cover a live impersonator.",
+          "resolution": "No change. Step 4 asks a question that only the person can answer. This also finds a person who imitates the voice."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the examples of scammers claiming that a loved one had an accident or witnessed a crime before being detained.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The step gives the general signs that apply to each story of the caller."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to examine identifying features and body proportions covers photos only. IC3 describes apparent proof-of-life photos and videos that can reveal inaccuracies on close inspection.",
+          "resolution": "No change. The step says that videos can also be fake. Photos are easier to examine."
+        },
+        {
+          "text": "Step 8, both, low: The statement that a phone number can be fake does not explain that caller ID can be manipulated to display a local or apparently legitimate number. Readers may still trust a familiar-looking display.",
+          "resolution": "No change. The step says directly that the number can be fake."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not fully expose the tension between RCMP's statement that real emergencies do not require secrecy or immediate cash and BKA's warning that actual offenders may forbid police contact. It addresses secrecy but leaves the significance of immediate cash demands unexplained.",
+          "resolution": "No change. Steps 1 and 8 name haste as a sign, and the police check if the kidnapping is real."
+        },
+        {
+          "text": "Step 9, both, medium: The card explicitly exempts people helping with verification from the instruction to minimize disclosure of the demand. BKA gives no such exemption, and checking someone's whereabouts does not necessarily require disclosing the extortion.",
+          "resolution": "No change. The reader must tell something to the people who help. The step limits this to them."
+        },
+        {
+          "text": "Step 9, both, high: The publicity warning omits the possibility that media attention can increase danger to the kidnapped person. It mentions only the difficulty of securing release and omits the risks of alerting kidnappers to the search and increasing the person's perceived value.",
+          "resolution": "No change. The advice is the same: ask the police first. The step gives one reason in calm words."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to consult police specifically before social media posts or interviews is an inference from general police coordination advice. The Canadian passage warns about publicity and does not establish police consultation as a condition that makes publicity safe.",
+          "resolution": "No change. It is a conclusion from BKA and the Canadian page, and the pull request that added the advice says so."
+        },
+        {
+          "text": "Step 9, both, low: The card generalizes the Canadian media guidance without indicating that the supplied passage concerns kidnappings outside Canada.",
+          "resolution": "No change. The effect of publicity does not depend on the country. The record names the limit of the source."
+        },
+        {
+          "text": "Step 10, both, low: IC3 recommends establishing a private code word but does not prescribe exchanging it aloud or prohibit writing it in the app or in messages. The card presents these additional precautions as instructions.",
+          "resolution": "No change. These precautions keep the word private, which is its purpose."
+        },
+        {
+          "text": "Step 10, both, low: The card restricts the code word to family members. IC3 refers more broadly to loved ones, which can include people outside the family covered by the card's scope.",
+          "resolution": "No change. The family is the clear main group for a stressed reader."
+        },
+        {
+          "text": "Step 10, ru, low: The Russian text prohibits sending the code word in messages, whereas the English text prohibits writing it in messages. The Russian wording leaves room for writing it in an unsent draft.",
+          "resolution": "No change. Both texts have the same result: the word must not be in the messages."
+        }
+      ]
     }
   ],
   "decision": null
