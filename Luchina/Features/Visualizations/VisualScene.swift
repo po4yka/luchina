@@ -95,6 +95,31 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case trailReply, trailReturn
     case signalReport, signalDraft, signalCadence, signalDirection, signalClearing
     case signalPosition, beaconSky
+    case noseTransport, noseContact, noseInterval, noseReview
+    case snakeDistance, snakeUrgency, snakeSupport, snakeClasp, snakeRecall
+    case tickAllergy, tickTips, tickClean, tickHistory, tickInspection
+    case tickCuff
+    case searchPriority, searchNoWait, searchTimes, searchAlert, searchThreshold
+    case searchCompanion, searchFolder
+    case refugeExit, refugeSight, refugeBarrier, refugeListen, refugeReport
+    case refugeVisitors, refugeHands, refugeAid
+    case refugeOutside, refugePassage, refugeWait, refugeLocation, refugeInspection
+    case refugeNoChase, refugeAfter, refugeInjury, refugeRecall, refugeIssuers
+    case refugeShop, refugeShout, refugeWitnesses, refugeFollowup
+    case quietRequest, dailyRhythm, privateRecall, visibleHands, publicDestination
+    case effectsCase
+    case secondLine, policeLine, callNotes, recordingNotice, limitedCircle
+    case litStore, streetVoice, onFootAlarm, securedCar
+    case sharedTraces, rememberedContacts, outsideKit
+    case privateDetails, publicSquare, twoMeetingTimes, ownReturn, pourInView
+    case unblockedExit
+    case leaveGlass, callBeside, escortedReturn, vesselCover
+    case leaveTogether, roomOpenings, childDestinations
+    case restrictedLink
+    case supportChoices
+    case lateSymptoms
+    case listeningPause, offerChoices, supportRemains
+    case imageFingerprint, otherDevice
     #endif
 
     var id: String { rawValue }
@@ -192,6 +217,71 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }
 
     #if DEBUG
+    static let protectionGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("Nosebleed", [
+            .noseTransport, .noseContact, .noseInterval, .noseReview,
+        ]),
+        ("Snake bite", [
+            .snakeDistance, .snakeUrgency, .snakeSupport, .snakeClasp, .snakeRecall,
+        ]),
+        ("Tick bite", [
+            .tickAllergy, .tickTips, .tickClean, .tickHistory, .tickInspection, .tickCuff,
+        ]),
+        ("Missing child", [
+            .searchPriority, .searchNoWait, .searchTimes, .searchAlert, .searchThreshold,
+            .searchCompanion, .searchFolder,
+        ]),
+        ("Armed attack", [
+            .refugeExit, .refugeSight, .refugeBarrier, .refugeListen, .refugeReport, .refugeVisitors,
+            .refugeHands, .refugeAid,
+        ]),
+        ("Intruder at home", [
+            .refugeOutside, .refugePassage, .refugeWait, .refugeLocation, .refugeInspection,
+        ]),
+        ("Robbery", [
+            .refugeNoChase, .refugeAfter, .refugeInjury, .refugeRecall, .refugeIssuers,
+        ]),
+        ("Seeking help outside", [
+            .refugeShop, .refugeShout, .refugeWitnesses, .refugeFollowup,
+        ]),
+        ("In captivity and after release", [
+            .quietRequest, .dailyRhythm, .privateRecall, .visibleHands, .publicDestination, .effectsCase,
+        ]),
+        ("Ransom demand", [
+            .secondLine, .policeLine, .callNotes, .recordingNotice, .limitedCircle,
+        ]),
+        ("Being followed", [
+            .litStore, .streetVoice, .onFootAlarm, .securedCar,
+        ]),
+        ("Safety planning", [
+            .sharedTraces, .rememberedContacts, .outsideKit,
+        ]),
+        ("Meeting in public", [
+            .privateDetails, .publicSquare, .twoMeetingTimes, .ownReturn, .pourInView, .unblockedExit,
+        ]),
+        ("Suspect drink", [
+            .leaveGlass, .callBeside, .escortedReturn, .vesselCover,
+        ]),
+        ("Immediate danger at home", [
+            .leaveTogether, .roomOpenings, .childDestinations,
+        ]),
+        ("Signs of isolation", [
+            .restrictedLink,
+        ]),
+        ("After an assault", [
+            .supportChoices,
+        ]),
+        ("After neck pressure", [
+            .lateSymptoms,
+        ]),
+        ("Helping someone", [
+            .listeningPause, .offerChoices, .supportRemains,
+        ]),
+        ("Image privacy", [
+            .imageFingerprint, .otherDevice,
+        ]),
+    ]
+
     static let outdoorGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("Shelter without a tent", [
             .shelterLayers, .shelterDoor, .shelterRock, .tarpRunoff, .snowTrench, .shelterMarker,
@@ -287,9 +377,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
     ]
 
+    func isDiscreetStudy(in library: GuideLibrary) -> Bool {
+        guard let source = Self.studySources[id] else { return false }
+        return library.guides.first(where: source.matches)?.discreet == true
+    }
+
     // A review model may isolate one condition. Keep the original scope and full step together.
     func reviewSource(in library: GuideLibrary, language: AppLanguage) -> String? {
-        guard homeStudy || outdoorStudy, let source = Self.studySources[id],
+        guard homeStudy || outdoorStudy || protectionStudy, let source = Self.studySources[id],
               let guide = library.guides.first(where: source.matches), let scope = guide.scope else { return nil }
         let step = guide.steps[source.step - 1]
         let heading = guide.render(guide.title, language) + " · \(source.step)/\(guide.steps.count)"
@@ -324,6 +419,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
     ]
     #endif
+
+    var protectionStudy: Bool {
+        #if DEBUG
+        Self.protectionGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
 
     var outdoorStudy: Bool {
         #if DEBUG
@@ -498,6 +601,58 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .signalClearing: "V in stones"
         case .signalPosition: "Rescuers make contact"
         case .beaconSky: "No danger to life"
+        case .noseTransport: "Ambulance"
+        case .noseInterval: "Later stop"
+        case .noseReview: "Anticoagulant use"
+        case .snakeSupport: "On the side if possible"
+        case .snakeRecall: "Safe distant view"
+        case .tickAllergy: "Limp child"
+        case .tickClean: "Soap and water"
+        case .tickHistory: "Bite unnoticed"
+        case .tickCuff: "Dark fabric"
+        case .searchPriority: "Inside a shop"
+        case .searchAlert: "Drawn to water"
+        case .searchCompanion: "Route notice"
+        case .searchFolder: "Vehicle also missing"
+        case .refugeExit: "Other person hesitates"
+        case .refugeSight: "Through glass"
+        case .refugeBarrier: "Hide the furniture"
+        case .refugeListen: "Listen only"
+        case .refugeVisitors: "Unsafe to warn"
+        case .refugeAid: "Danger remains"
+        case .refugePassage: "Exit blocked"
+        case .refugeLocation: "House on the right"
+        case .refugeAfter: "Person got away"
+        case .refugeInjury: "Other injury"
+        case .refugeIssuers: "Bank card only"
+        case .refugeShop: "Shop closed"
+        case .refugeWitnesses: "No witnesses"
+        case .quietRequest: "Request for care"
+        case .privateRecall: "Contact possible without risk"
+        case .publicDestination: "Large hotel"
+        case .secondLine: "After the call"
+        case .policeLine: "As soon as the call ends"
+        case .recordingNotice: "Phone feature unavailable"
+        case .litStore: "Via two crossings"
+        case .streetVoice: "Immediate danger, people nearby"
+        case .onFootAlarm: "With a personal alarm"
+        case .sharedTraces: "Trusted person’s phone"
+        case .rememberedContacts: "Second phone available"
+        case .outsideKit: "Spare car keys"
+        case .privateDetails: "Full trust"
+        case .pourInView: "Origin unknown"
+        case .unblockedExit: "Danger at the meeting"
+        case .leaveGlass: "To a trusted person"
+        case .escortedReturn: "Not well enough to travel"
+        case .vesselCover: "Original bottle"
+        case .roomOpenings: "Ground-floor window"
+        case .childDestinations: "Room with a lock"
+        case .restrictedLink: "Direct restriction"
+        case .supportChoices: "Professional support"
+        case .lateSymptoms: "Already examined"
+        case .listeningPause: "No reply"
+        case .offerChoices: "Offer company"
+        case .supportRemains: "Person returns"
         #endif
         default: nil
         }
@@ -539,6 +694,10 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .shelterWatch, .breathingAccess, .snowInsulation, .urgentDrop, .highArrival, .contourRest,
              .descentTiming, .overnightProfile, .coldGasp, .coldHuddle, .coldShelter, .iceCollar,
              .iceAftercare, .bankLayers: true
+        case .noseTransport, .noseContact, .noseInterval, .noseReview, .snakeDistance, .snakeUrgency,
+             .snakeSupport, .snakeClasp, .snakeRecall, .tickAllergy, .tickTips, .tickClean, .tickHistory,
+             .tickInspection, .tickCuff, .refugeAid, .refugeInjury, .refugeFollowup, .quietRequest,
+             .outsideKit, .leaveGlass, .callBeside, .escortedReturn, .vesselCover, .lateSymptoms: true
         default: false
         }
         #else
@@ -891,6 +1050,89 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .signalClearing: "eye"
         case .signalPosition: "mappin"
         case .beaconSky: "antenna.radiowaves.left.and.right"
+        case .noseTransport: "car"
+        case .noseContact: "hand.point.up"
+        case .noseInterval: "clock"
+        case .noseReview: "calendar"
+        case .snakeDistance: "figure.walk"
+        case .snakeUrgency: "phone"
+        case .snakeSupport: "bed.double"
+        case .snakeClasp: "lock.open"
+        case .snakeRecall: "camera"
+        case .tickAllergy: "cross.case"
+        case .tickTips: "magnifyingglass"
+        case .tickClean: "drop"
+        case .tickHistory: "calendar"
+        case .tickInspection: "figure.stand"
+        case .tickCuff: "tshirt"
+        case .searchPriority: "magnifyingglass"
+        case .searchNoWait: "phone"
+        case .searchTimes: "clock"
+        case .searchAlert: "exclamationmark.triangle"
+        case .searchThreshold: "door.left.hand.open"
+        case .searchCompanion: "person.2"
+        case .searchFolder: "folder"
+        case .refugeExit: "figure.run"
+        case .refugeSight: "eye.slash"
+        case .refugeBarrier: "lock.shield"
+        case .refugeListen: "ear"
+        case .refugeReport: "map"
+        case .refugeVisitors: "person.2"
+        case .refugeHands: "hand.raised"
+        case .refugeAid: "cross.case"
+        case .refugeOutside: "house"
+        case .refugePassage: "arrow.up.right"
+        case .refugeWait: "lock"
+        case .refugeLocation: "mappin.and.ellipse"
+        case .refugeInspection: "magnifyingglass"
+        case .refugeNoChase: "figure.stand"
+        case .refugeAfter: "phone"
+        case .refugeInjury: "cross.case"
+        case .refugeRecall: "note.text"
+        case .refugeIssuers: "creditcard"
+        case .refugeShop: "storefront"
+        case .refugeShout: "waveform"
+        case .refugeWitnesses: "person.2"
+        case .refugeFollowup: "rectangle.on.rectangle"
+        case .quietRequest: "bubble.left"
+        case .dailyRhythm: "clock"
+        case .privateRecall: "brain"
+        case .visibleHands: "hand.raised"
+        case .publicDestination: "building.2"
+        case .effectsCase: "suitcase"
+        case .secondLine: "phone"
+        case .policeLine: "shield"
+        case .callNotes: "doc.on.doc"
+        case .recordingNotice: "waveform"
+        case .limitedCircle: "person.2"
+        case .litStore: "storefront.fill"
+        case .streetVoice: "phone.fill"
+        case .onFootAlarm: "figure.walk"
+        case .securedCar: "car.fill"
+        case .sharedTraces: "desktopcomputer"
+        case .rememberedContacts: "phone.fill"
+        case .outsideKit: "doc.on.doc"
+        case .privateDetails: "lock.fill"
+        case .publicSquare: "person.3.fill"
+        case .twoMeetingTimes: "clock.fill"
+        case .ownReturn: "arrow.left.arrow.right"
+        case .pourInView: "cup.and.saucer.fill"
+        case .unblockedExit: "door.left.hand.open"
+        case .leaveGlass: "person.2.fill"
+        case .callBeside: "person.2"
+        case .escortedReturn: "person.2.fill"
+        case .vesselCover: "waterbottle.fill"
+        case .leaveTogether: "figure.2"
+        case .roomOpenings: "house.fill"
+        case .childDestinations: "house.fill"
+        case .restrictedLink: "person.3"
+        case .supportChoices: "person.2"
+        case .lateSymptoms: "calendar"
+        case .listeningPause: "person.2"
+        case .offerChoices: "person.2"
+        case .supportRemains: "person.2"
+        case .imageFingerprint: "doc.on.doc"
+        case .otherDevice: "iphone"
         #endif
         }
     }
@@ -1242,6 +1484,89 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .signalClearing: app.text("Seen from above", table: "Visualizations")
         case .signalPosition: app.text("Reported position", table: "Visualizations")
         case .beaconSky: app.text("Beacon under open sky", table: "Visualizations")
+        case .noseTransport: app.text("Passenger seat", table: "Visualizations")
+        case .noseContact: app.text("Above the nostrils", table: "Visualizations")
+        case .noseInterval: app.text("After bleeding stops", table: "Visualizations")
+        case .noseReview: app.text("Reasons for review", table: "Visualizations")
+        case .snakeDistance: app.text("Increasing distance", table: "Visualizations")
+        case .snakeUrgency: app.text("Suspected bite", table: "Visualizations")
+        case .snakeSupport: app.text("Still limb", table: "Visualizations")
+        case .snakeClasp: app.text("Loose clasp", table: "Visualizations")
+        case .snakeRecall: app.text("Distant view", table: "Visualizations")
+        case .tickAllergy: app.text("Allergy warning", table: "Visualizations")
+        case .tickTips: app.text("Grip near the skin", table: "Visualizations")
+        case .tickClean: app.text("Cleaning the site", table: "Visualizations")
+        case .tickHistory: app.text("After a walk", table: "Visualizations")
+        case .tickInspection: app.text("Clothes and skin", table: "Visualizations")
+        case .tickCuff: app.text("Hem inside the sock", table: "Visualizations")
+        case .searchPriority: app.text("First places to check", table: "Visualizations")
+        case .searchNoWait: app.text("No waiting period", table: "Visualizations")
+        case .searchTimes: app.text("Two separate times", table: "Visualizations")
+        case .searchAlert: app.text("Urgent details", table: "Visualizations")
+        case .searchThreshold: app.text("Room during a search", table: "Visualizations")
+        case .searchCompanion: app.text("Search after the call", table: "Visualizations")
+        case .searchFolder: app.text("Police folder", table: "Visualizations")
+        case .refugeExit: app.text("Clear way out", table: "Visualizations")
+        case .refugeSight: app.text("Line of sight", table: "Visualizations")
+        case .refugeBarrier: app.text("Behind the door", table: "Visualizations")
+        case .refugeListen: app.text("Listening on a call", table: "Visualizations")
+        case .refugeReport: app.text("Last direction", table: "Visualizations")
+        case .refugeVisitors: app.text("Before entry", table: "Visualizations")
+        case .refugeHands: app.text("Both hands visible", table: "Visualizations")
+        case .refugeAid: app.text("Before first aid", table: "Visualizations")
+        case .refugeOutside: app.text("Outside the house", table: "Visualizations")
+        case .refugePassage: app.text("Separate paths", table: "Visualizations")
+        case .refugeWait: app.text("Waiting inside", table: "Visualizations")
+        case .refugeLocation: app.text("Two locations", table: "Visualizations")
+        case .refugeInspection: app.text("After inspection", table: "Visualizations")
+        case .refugeNoChase: app.text("No pursuit", table: "Visualizations")
+        case .refugeAfter: app.text("After a robbery", table: "Visualizations")
+        case .refugeInjury: app.text("Help after injury", table: "Visualizations")
+        case .refugeRecall: app.text("Time and direction", table: "Visualizations")
+        case .refugeIssuers: app.text("Who to notify", table: "Visualizations")
+        case .refugeShop: app.text("An open shop", table: "Visualizations")
+        case .refugeShout: app.text("Repeated calls for help", table: "Visualizations")
+        case .refugeWitnesses: app.text("Witnesses nearby", table: "Visualizations")
+        case .refugeFollowup: app.text("Two care cards", table: "Visualizations")
+        case .quietRequest: app.text("Before moving", table: "Visualizations")
+        case .dailyRhythm: app.text("Daily routine", table: "Visualizations")
+        case .privateRecall: app.text("Details in memory", table: "Visualizations")
+        case .visibleHands: app.text("Hands on the floor", table: "Visualizations")
+        case .publicDestination: app.text("After release", table: "Visualizations")
+        case .effectsCase: app.text("Belongings", table: "Visualizations")
+        case .secondLine: app.text("Independent check", table: "Visualizations")
+        case .policeLine: app.text("Police contact", table: "Visualizations")
+        case .callNotes: app.text("Call notes", table: "Visualizations")
+        case .recordingNotice: app.text("Recording notice", table: "Visualizations")
+        case .limitedCircle: app.text("Limited circle", table: "Visualizations")
+        case .litStore: app.text("Lit shop", table: "Visualizations")
+        case .streetVoice: app.text("Call and voice", table: "Visualizations")
+        case .onFootAlarm: app.text("On foot", table: "Visualizations")
+        case .securedCar: app.text("Windows and locks", table: "Visualizations")
+        case .sharedTraces: app.text("Device traces", table: "Visualizations")
+        case .rememberedContacts: app.text("Numbers by heart", table: "Visualizations")
+        case .outsideKit: app.text("Outside the home", table: "Visualizations")
+        case .privateDetails: app.text("Private details", table: "Visualizations")
+        case .publicSquare: app.text("Public square", table: "Visualizations")
+        case .twoMeetingTimes: app.text("Two times", table: "Visualizations")
+        case .ownReturn: app.text("Both ways", table: "Visualizations")
+        case .pourInView: app.text("Drink in view", table: "Visualizations")
+        case .unblockedExit: app.text("Direct exit", table: "Visualizations")
+        case .leaveGlass: app.text("Glass left in place", table: "Visualizations")
+        case .callBeside: app.text("Call from beside", table: "Visualizations")
+        case .escortedReturn: app.text("Going together", table: "Visualizations")
+        case .vesselCover: app.text("Cover on the rim", table: "Visualizations")
+        case .leaveTogether: app.text("Leave together", table: "Visualizations")
+        case .roomOpenings: app.text("Ground floor", table: "Visualizations")
+        case .childDestinations: app.text("Children’s route", table: "Visualizations")
+        case .restrictedLink: app.text("Isolation", table: "Visualizations")
+        case .supportChoices: app.text("Sources of support", table: "Visualizations")
+        case .lateSymptoms: app.text("Delayed symptoms", table: "Visualizations")
+        case .listeningPause: app.text("Room to answer", table: "Visualizations")
+        case .offerChoices: app.text("Specific offers", table: "Visualizations")
+        case .supportRemains: app.text("Staying in touch", table: "Visualizations")
+        case .imageFingerprint: app.text("Digital fingerprint", table: "Visualizations")
+        case .otherDevice: app.text("Another phone", table: "Visualizations")
         #endif
         }
     }
@@ -1611,6 +1936,89 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .signalClearing: app.text("Bright cloth and a mirror sit beside the letters. The line spans one letter.", table: "Visualizations")
         case .signalPosition: app.text("The same pin appears on the ground and in the report. The person stays there.", table: "Visualizations")
         case .beaconSky: app.text("Only the example with danger to life shows an active beacon. The person stays beside it.", table: "Visualizations")
+        case .noseTransport: app.text("Another person drives. The passenger’s medicines travel with them.", table: "Visualizations")
+        case .noseContact: app.text("The pads stay below the bridge. The mouth stays open. See the step for the hold time.", table: "Visualizations")
+        case .noseInterval: app.text("The restriction starts when bleeding stops. The strip has no time scale.", table: "Visualizations")
+        case .noseReview: app.text("Repeated bleeding and medicines that prevent clots are separate reasons to see a doctor.", table: "Visualizations")
+        case .snakeDistance: app.text("The gap between the person and the snake grows with each step.", table: "Visualizations")
+        case .snakeUrgency: app.text("A suspected bite needs an emergency call or hospital emergency care at once, even without symptoms. The model makes no call.", table: "Visualizations")
+        case .snakeSupport: app.text("The leg rests on a support. The side position is a separate example if possible.", table: "Visualizations")
+        case .snakeClasp: app.text("The clasp opens freely. The cuff loosens while the arm stays on the pad.", table: "Visualizations")
+        case .snakeRecall: app.text("Colour and pattern can be recalled without a photo. A photo requires distance and safety.", table: "Visualizations")
+        case .tickAllergy: app.text("Difficulty breathing or a child going limp each require an emergency call. See the Severe allergic reaction card.", table: "Visualizations")
+        case .tickTips: app.text("The narrow tips close near the skin. They stay clear of the tick’s abdomen.", table: "Visualizations")
+        case .tickClean: app.text("Compare antiseptic with soap and water. The small mark shows the same spot in both views.", table: "Visualizations")
+        case .tickHistory: app.text("A rash may appear later. The signs in the step need urgent review even if no bite was seen.", table: "Visualizations")
+        case .tickInspection: app.text("The garment moves aside. The child and pet have separate inspection areas.", table: "Visualizations")
+        case .tickCuff: app.text("The trouser hem fits inside the sock. Compare the same dark speck on two fabrics.", table: "Visualizations")
+        case .searchPriority: app.text("Water, vehicles and appliances are shown first. In a shop the call follows the staff alert immediately.", table: "Visualizations")
+        case .searchNoWait: app.text("If the child is not found immediately, the call is available from the start. The model cannot dial.", table: "Visualizations")
+        case .searchTimes: app.text("The first pin marks the last sighting. The other marks when the absence was noticed.", table: "Visualizations")
+        case .searchAlert: app.text("The need for medicine and an attraction to water are separate details to report immediately.", table: "Visualizations")
+        case .searchThreshold: app.text("The visitor stops at the entrance. Belongings stay in place and device screens stay dark.", table: "Visualizations")
+        case .searchCompanion: app.text("In unfamiliar places, compare a companion with telling someone the route. The log shows places checked.", table: "Visualizations")
+        case .searchFolder: app.text("The photo slot stays empty. Vehicle details appear only if a vehicle is also missing.", table: "Visualizations")
+        case .refugeExit: app.text("With a safe exit, the first marker leaves without waiting. The bag stays behind.", table: "Visualizations")
+        case .refugeSight: app.text("The wall blocks the view. This does not prove that it stops bullets.", table: "Visualizations")
+        case .refugeBarrier: app.text("The bolt slides first. The person moves away and the phone falls silent.", table: "Visualizations")
+        case .refugeListen: app.text("Only when safe to call. The blue channel stays open even if the caller cannot speak.", table: "Visualizations")
+        case .refugeReport: app.text("The arrow shows the last direction seen. The round marker shows the caller.", table: "Visualizations")
+        case .refugeVisitors: app.text("The warning comes from outside, only if safe. Nobody goes back to the door.", table: "Visualizations")
+        case .refugeHands: app.text("The observer moves. Both hands stay visible and the feet stay in place.", table: "Visualizations")
+        case .refugeAid: app.text("For severe bleeding, the aid card appears only in the safe example.", table: "Visualizations")
+        case .refugeOutside: app.text("The path turns away from the door. The call symbol appears at a different place.", table: "Visualizations")
+        case .refugePassage: app.text("The resident leaves only through a clear exit. The two paths never cross.", table: "Visualizations")
+        case .refugeWait: app.text("If leaving is unsafe, the call is made from inside. The bolt stays closed while waiting.", table: "Visualizations")
+        case .refugeLocation: app.text("The caller and the house have separate markers in the police request.", table: "Visualizations")
+        case .refugeInspection: app.text("The police inspect first. Then outlines mark objects without moving them.", table: "Visualizations")
+        case .refugeNoChase: app.text("The round marker stops. The other one moves away alone.", table: "Visualizations")
+        case .refugeAfter: app.text("The call follows separation. The waiting place is away from the scene.", table: "Visualizations")
+        case .refugeInjury: app.text("Medical help stays in view. Severe bleeding adds a separate card.", table: "Visualizations")
+        case .refugeRecall: app.text("Once safe, separate time and direction from details of appearance. Unknown details stay blank.", table: "Visualizations")
+        case .refugeIssuers: app.text("The stolen card points to the bank and the stolen document to its issuer.", table: "Visualizations")
+        case .refugeShop: app.text("If escape is possible, compare a route to an open shop with a route to people.", table: "Visualizations")
+        case .refugeShout: app.text("The cries for help are directed at witnesses. The handset means a request to call police.", table: "Visualizations")
+        case .refugeWitnesses: app.text("The call from a safe place is separate from the request for witnesses to stay.", table: "Visualizations")
+        case .refugeFollowup: app.text("The neck card applies even without visible marks. The calendar marks care after sexual violence.", table: "Visualizations")
+        case .quietRequest: app.text("The child stays close. The request has no reply yet.", table: "Visualizations")
+        case .dailyRhythm: app.text("Meals, water and rest recur. The clock gives no schedule.", table: "Visualizations")
+        case .privateRecall: app.text("Sound, clothes, vehicle and place are memory cues. Nothing is recorded.", table: "Visualizations")
+        case .visibleHands: app.text("During release the figure lies face down and still. Both hands remain in view.", table: "Visualizations")
+        case .publicDestination: app.text("The route starts after release. The phone appears at the destination.", table: "Visualizations")
+        case .effectsCase: app.text("After release, clothing and a notebook go into a case for the police.", table: "Visualizations")
+        case .secondLine: app.text("The check uses a second phone or starts just after the call. No answer is assumed.", table: "Visualizations")
+        case .policeLine: app.text("Police contact does not depend on a reply from the missing person.", table: "Visualizations")
+        case .callNotes: app.text("An image can disappear. The example keeps the copy, messages and notes apart.", table: "Visualizations")
+        case .recordingNotice: app.text("Where available, iPhone call recording notifies both parties. The recorder is a separate device.", table: "Visualizations")
+        case .limitedCircle: app.text("Only the helper and police are connected. The wider contact list stays separate.", table: "Visualizations")
+        case .litStore: app.text("Both routes lead to people and light. Crossing the street is optional.", table: "Visualizations")
+        case .streetVoice: app.text("The call stays in view. A shout is added only in immediate danger with people nearby.", table: "Visualizations")
+        case .onFootAlarm: app.text("With or without an alarm, the person moves away from the car, calls and shouts.", table: "Visualizations")
+        case .securedCar: app.text("The windows rise as the car moves. Check the locks on all four doors and the boot.", table: "Visualizations")
+        case .sharedTraces: app.text("When the history disappears, messages can remain. Compare a separate device.", table: "Visualizations")
+        case .rememberedContacts: app.text("The first phone disappears. The people whose numbers you remember stay in view.", table: "Visualizations")
+        case .outsideKit: app.text("Papers, money, clothes and medicines go together. Spare keys are optional.", table: "Visualizations")
+        case .privateDetails: app.text("Compare the home and work tabs. The bank drawer stays locked even with full trust.", table: "Visualizations")
+        case .publicSquare: app.text("The first meeting stays among people, away from both homes.", table: "Visualizations")
+        case .twoMeetingTimes: app.text("The plan shows the place and the person. The call and the return have separate clocks.", table: "Visualizations")
+        case .ownReturn: app.text("The two routes are independent of the other person. The charged phone and fare stay visible.", table: "Visualizations")
+        case .pourInView: app.text("Compare a visible pour with a glass of unknown origin. Appearance cannot establish safety.", table: "Visualizations")
+        case .unblockedExit: app.text("The exit needs no stop at the counter. Danger adds the emergency call.", table: "Visualizations")
+        case .leaveGlass: app.text("The glass stays untouched while the person goes to staff or someone they trust.", table: "Visualizations")
+        case .callBeside: app.text("The helper calls for medical help while seated beside the person. No reply is shown.", table: "Visualizations")
+        case .escortedReturn: app.text("The pair leaves only if the person feels well enough and a trusted companion is there.", table: "Visualizations")
+        case .vesselCover: app.text("When possible, the cover rests on the original vessel. The liquid stays inside.", table: "Visualizations")
+        case .leaveTogether: app.text("If leaving is safe, the adult and children go together. Their bag stays behind.", table: "Visualizations")
+        case .roomOpenings: app.text("Compare a door and a ground-floor window. The phone stays with the person.", table: "Visualizations")
+        case .childDestinations: app.text("The children go to a neighbour or a room with a lock. They do not turn back to intervene.", table: "Visualizations")
+        case .restrictedLink: app.text("Pressure or a direct barrier cuts the link to friends. Other links can remain.", table: "Visualizations")
+        case .supportChoices: app.text("Friends, family and professional support are independent options.", table: "Visualizations")
+        case .lateSymptoms: app.text("New or worse symptoms need immediate care, even after a medical visit.", table: "Visualizations")
+        case .listeningPause: app.text("The listener nods once. Silence brings no new question or closer approach.", table: "Visualizations")
+        case .offerChoices: app.text("A question comes first. Childcare, a lift or company remain offers.", table: "Visualizations")
+        case .supportRemains: app.text("Support remains possible whether the person stays or returns.", table: "Visualizations")
+        case .imageFingerprint: app.text("For adults, StopNCII shares only a fingerprint with participating services. The image stays on the device.", table: "Visualizations")
+        case .otherDevice: app.text("If someone can check the first phone, the help prompt appears only on the other phone.", table: "Visualizations")
         #endif
         }
     }
@@ -1619,7 +2027,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
         // These studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy ? p : p * p * (3 - 2 * p)
+        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy || protectionStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -1966,6 +2374,89 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .signalClearing: drawing.signalClearing(t, alternate: alternate)
         case .signalPosition: drawing.signalPosition(t, alternate: alternate)
         case .beaconSky: drawing.beaconSky(t, alternate: alternate)
+        case .noseTransport: drawing.noseTransport(t, alternate: alternate)
+        case .noseContact: drawing.noseContact(t)
+        case .noseInterval: drawing.noseInterval(t, alternate: alternate)
+        case .noseReview: drawing.noseReview(t, alternate: alternate)
+        case .snakeDistance: drawing.snakeDistance(t)
+        case .snakeUrgency: drawing.snakeUrgency(t)
+        case .snakeSupport: drawing.snakeSupport(t, alternate: alternate)
+        case .snakeClasp: drawing.snakeClasp(t)
+        case .snakeRecall: drawing.snakeRecall(t, alternate: alternate)
+        case .tickAllergy: drawing.tickAllergy(t, alternate: alternate)
+        case .tickTips: drawing.tickTips(t)
+        case .tickClean: drawing.tickClean(t, alternate: alternate)
+        case .tickHistory: drawing.tickHistory(t, alternate: alternate)
+        case .tickInspection: drawing.tickInspection(t)
+        case .tickCuff: drawing.tickCuff(t, alternate: alternate)
+        case .searchPriority: drawing.searchPriority(t, alternate: alternate)
+        case .searchNoWait: drawing.searchNoWait(t)
+        case .searchTimes: drawing.searchTimes(t)
+        case .searchAlert: drawing.searchAlert(t, alternate: alternate)
+        case .searchThreshold: drawing.searchThreshold(t)
+        case .searchCompanion: drawing.searchCompanion(t, alternate: alternate)
+        case .searchFolder: drawing.searchFolder(t, alternate: alternate)
+        case .refugeExit: drawing.refugeExit(t, alternate: alternate)
+        case .refugeSight: drawing.refugeSight(t, alternate: alternate)
+        case .refugeBarrier: drawing.refugeBarrier(t, alternate: alternate)
+        case .refugeListen: drawing.refugeListen(t, alternate: alternate)
+        case .refugeReport: drawing.refugeReport(t)
+        case .refugeVisitors: drawing.refugeVisitors(t, alternate: alternate)
+        case .refugeHands: drawing.refugeHands(t)
+        case .refugeAid: drawing.refugeAid(t, alternate: alternate)
+        case .refugeOutside: drawing.refugeOutside(t)
+        case .refugePassage: drawing.refugePassage(t, alternate: alternate)
+        case .refugeWait: drawing.refugeWait(t)
+        case .refugeLocation: drawing.refugeLocation(t, alternate: alternate)
+        case .refugeInspection: drawing.refugeInspection(t)
+        case .refugeNoChase: drawing.refugeNoChase(t)
+        case .refugeAfter: drawing.refugeAfter(t, alternate: alternate)
+        case .refugeInjury: drawing.refugeInjury(t, alternate: alternate)
+        case .refugeRecall: drawing.refugeRecall(t)
+        case .refugeIssuers: drawing.refugeIssuers(t, alternate: alternate)
+        case .refugeShop: drawing.refugeShop(t, alternate: alternate)
+        case .refugeShout: drawing.refugeShout(t)
+        case .refugeWitnesses: drawing.refugeWitnesses(t, alternate: alternate)
+        case .refugeFollowup: drawing.refugeFollowup(t)
+        case .quietRequest: drawing.quietRequest(t, alternate: alternate)
+        case .dailyRhythm: drawing.dailyRhythm(t)
+        case .privateRecall: drawing.privateRecall(t, alternate: alternate)
+        case .visibleHands: drawing.visibleHands(t)
+        case .publicDestination: drawing.publicDestination(t, alternate: alternate)
+        case .effectsCase: drawing.effectsCase(t)
+        case .secondLine: drawing.secondLine(t, alternate: alternate)
+        case .policeLine: drawing.policeLine(t, alternate: alternate)
+        case .callNotes: drawing.callNotes(t)
+        case .recordingNotice: drawing.recordingNotice(t, alternate: alternate)
+        case .limitedCircle: drawing.limitedCircle(t)
+        case .litStore: drawing.litStore(t, alternate: alternate)
+        case .streetVoice: drawing.streetVoice(t, alternate: alternate)
+        case .onFootAlarm: drawing.onFootAlarm(t, alternate: alternate)
+        case .securedCar: drawing.securedCar(t)
+        case .sharedTraces: drawing.sharedTraces(t, alternate: alternate)
+        case .rememberedContacts: drawing.rememberedContacts(t, alternate: alternate)
+        case .outsideKit: drawing.outsideKit(t, alternate: alternate)
+        case .privateDetails: drawing.privateDetails(t, alternate: alternate)
+        case .publicSquare: drawing.publicSquare(t)
+        case .twoMeetingTimes: drawing.twoMeetingTimes(t)
+        case .ownReturn: drawing.ownReturn(t)
+        case .pourInView: drawing.pourInView(t, alternate: alternate)
+        case .unblockedExit: drawing.unblockedExit(t, alternate: alternate)
+        case .leaveGlass: drawing.leaveGlass(t, alternate: alternate)
+        case .callBeside: drawing.callBeside(t)
+        case .escortedReturn: drawing.escortedReturn(t, alternate: alternate)
+        case .vesselCover: drawing.vesselCover(t, alternate: alternate)
+        case .leaveTogether: drawing.leaveTogether(t)
+        case .roomOpenings: drawing.roomOpenings(t, alternate: alternate)
+        case .childDestinations: drawing.childDestinations(t, alternate: alternate)
+        case .restrictedLink: drawing.restrictedLink(t, alternate: alternate)
+        case .supportChoices: drawing.supportChoices(t, alternate: alternate)
+        case .lateSymptoms: drawing.lateSymptoms(t, alternate: alternate)
+        case .listeningPause: drawing.listeningPause(t, alternate: alternate)
+        case .offerChoices: drawing.offerChoices(t, alternate: alternate)
+        case .supportRemains: drawing.supportRemains(t, alternate: alternate)
+        case .imageFingerprint: drawing.imageFingerprint(t)
+        case .otherDevice: drawing.otherDevice(t)
         #endif
         }
         return drawing

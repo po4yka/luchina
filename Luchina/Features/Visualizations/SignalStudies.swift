@@ -6,10 +6,10 @@ private let up = V3(0, 1, 0)
 private let along = V3(1, 0, 0)
 private let across = V3(0, 0, 1)
 
-private extension SceneDrawing {
-    func cycle(_ t: Float) -> Float { t - floor(t) }
+extension SceneDrawing {
+    private func cycle(_ t: Float) -> Float { t - floor(t) }
 
-    mutating func trailPin(_ p: V3, _ tint: SceneTint) {
+    private mutating func trailPin(_ p: V3, _ tint: SceneTint) {
         cylinder(p + up * 0.044, radius: 0.147, height: 0.088, tint)
         cylinder(p + up * 0.093, radius: 0.061, height: 0.013, .porcelain)
         for s: Float in [-1, 1] { rod(p + [0.093 * s, 0.04, 0.083], p + [0, 0.041, 0.248], radius: 0.044, tint) }
@@ -62,7 +62,7 @@ private extension SceneDrawing {
         }
     }
 
-    mutating func reportSheet(_ items: [ReportItem], at p: V3, t: Float) {
+    private mutating func reportSheet(_ items: [ReportItem], at p: V3, t: Float) {
         box(p - up * 0.059, [1.83, 0.118, 2.47], .porcelain, radius: 0.05)
         box(p - across * 1.152, [0.854, 0.121, 0.186], .slate, radius: 0.046)
         for (i, item) in items.enumerated() {

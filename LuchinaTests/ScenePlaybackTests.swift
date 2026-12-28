@@ -181,8 +181,33 @@ import UIKit
                             .trailDistance, .trailContact, .trailBearing, .trailDrop, .trailWarmth,
                             .trailReply, .trailReturn,
                             .signalReport, .signalDraft, .signalCadence, .signalDirection,
-                            .signalClearing, .signalPosition, .beaconSky]
-        #expect(all.filter(\.firstAidStudy).count == 124)
+                            .signalClearing, .signalPosition, .beaconSky,
+                            .noseTransport, .noseContact, .noseInterval, .noseReview,
+                            .snakeDistance, .snakeUrgency, .snakeSupport, .snakeClasp, .snakeRecall,
+                            .tickAllergy, .tickTips, .tickClean, .tickHistory, .tickInspection, .tickCuff,
+                            .searchPriority, .searchNoWait, .searchTimes, .searchAlert, .searchThreshold,
+                            .searchCompanion, .searchFolder,
+                            .refugeExit, .refugeSight, .refugeBarrier, .refugeListen, .refugeReport,
+                            .refugeVisitors, .refugeHands, .refugeAid,
+                            .refugeOutside, .refugePassage, .refugeWait, .refugeLocation,
+                            .refugeInspection,
+                            .refugeNoChase, .refugeAfter, .refugeInjury, .refugeRecall, .refugeIssuers,
+                            .refugeShop, .refugeShout, .refugeWitnesses, .refugeFollowup,
+                            .quietRequest, .dailyRhythm, .privateRecall, .visibleHands,
+                            .publicDestination, .effectsCase,
+                            .secondLine, .policeLine, .callNotes, .recordingNotice, .limitedCircle,
+                            .litStore, .streetVoice, .onFootAlarm, .securedCar,
+                            .sharedTraces, .rememberedContacts, .outsideKit,
+                            .privateDetails, .publicSquare, .twoMeetingTimes, .ownReturn, .pourInView,
+                            .unblockedExit,
+                            .leaveGlass, .callBeside, .escortedReturn, .vesselCover,
+                            .leaveTogether, .roomOpenings, .childDestinations,
+                            .restrictedLink,
+                            .supportChoices,
+                            .lateSymptoms,
+                            .listeningPause, .offerChoices, .supportRemains,
+                            .imageFingerprint, .otherDevice]
+        #expect(all.filter(\.firstAidStudy).count == 149)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
@@ -204,8 +229,12 @@ import UIKit
         #expect(outdoor.count == 88)
         #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
         #expect(outdoor.filter { $0.comparison != nil }.count == 52)
+        let protection = all.filter(\.protectionStudy)
+        #expect(protection.count == 83)
+        #expect(protection == VisualScene.protectionGroups.flatMap(\.scenes))
+        #expect(protection.filter { $0.comparison != nil }.count == 52)
         let hidden = GuideLibrary(files: files, withdrawals: list)
-        for scene in home + outdoor {
+        for scene in home + outdoor + protection {
             #expect(scene.reviewSource(in: hidden, language: .english) == nil)
         }
         struct Source: Decodable { let guide: String, step: Int, version: Int, content: String }
@@ -215,9 +244,11 @@ import UIKit
         let codes = files.mapValues { GuideReview.content($0) }
         let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
         #expect(studies == current)
-        for scene in current.filter({ $0.homeStudy || $0.outdoorStudy }) {
+        for scene in current.filter({ $0.homeStudy || $0.outdoorStudy || $0.protectionStudy }) {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
+            #expect(scene.isDiscreetStudy(in: review) == (guide.discreet == true))
+            #expect(!scene.isDiscreetStudy(in: hidden))
             let step = try #require(sources[scene.id]?.step)
             let scope = try #require(guide.scope)
             for language in AppLanguage.guideLanguages {
@@ -249,8 +280,8 @@ import UIKit
     }
 
     #if DEBUG
-    @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups).flatMap(\.scenes))
-    func homeAndOutdoorModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
+    @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups + VisualScene.protectionGroups).flatMap(\.scenes))
+    func groupedModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
         #expect(UIImage(systemName: scene.symbol) != nil)
         guard scene.comparison != nil else { return }
         // The still positions must expose the comparison even with Reduce Motion.

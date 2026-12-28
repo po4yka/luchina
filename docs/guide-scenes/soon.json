@@ -608,13 +608,13 @@
   },
   "robbery": {
     "version": 1,
-    "content": "970dbab9b6b544eb",
+    "content": "1f766ede366815bd",
     "steps": [
       ["decision", "Place personal safety above the value of possessions. Keep the cautions about argument, resistance and weapons beside the instruction.", "Text first. Do not stage an encounter or imply that an exchange guarantees safety."],
       ["terrain", "Two abstract paths separate. The affected person’s path stops and never follows the departing marker.", "Scrub past departure. No pursuit line, tracking feature or instruction to intercept appears."],
       ["communication", "Either departure condition reveals emergency contact. A waiting point remains separate from the incident site.", "Compare who left first. The safe waiting place must not depend on a confirmed dispatch or an arrival time."],
-      ["decision", "An injury opens medical help. The heavy bleeding example links separately to the existing bleeding card.", "Change the bleeding condition. Medical help remains available for other injuries without starting a treatment animation."],
-      ["communication", "An empty recall sheet separates clothing, build, age, hair, distinguishing marks, weapons and transport from the time and direction of departure.", "Leave physical features blank. The direction field remains usable without creating a portrait or a suspect match."],
+      ["decision", "Keep care for injuries independent of the police. Show the severe bleeding card as an immediate branch.", "Remove the severe bleeding condition. The care option remains. Nothing waits for police or starts treatment."],
+      ["communication", "After safety, separate the event and missing property from recalled features, transport, time and direction.", "Leave personal details blank. No portrait, suspect match or actual entry is needed to show the direction field."],
       ["communication", "A card and an identity document point to a bank and an issuing authority respectively.", "Select one stolen item or both. No account data, request for credentials or confirmation of cancellation appears."]
     ]
   },

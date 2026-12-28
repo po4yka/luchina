@@ -66,11 +66,11 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 179))
-        for group, count in (("pair", 57), ("body", 81), ("hand", 41)):
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 187))
+        for group, count in (("pair", 59), ("body", 85), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 329)
-        self.assertEqual(len(boards["objects"]), 150)
+        self.assertEqual(len(studies), 412)
+        self.assertEqual(len(boards["objects"]), 225)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
@@ -83,6 +83,17 @@ class GuideSceneTests(unittest.TestCase):
                   "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
                   "tsunami", "lost-outdoors", "distress-signals"}
         self.assert_visual_coverage(guides, 92)
+
+    def test_care_and_search_studies_cover_each_visual_step_once(self):
+        guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",
+                  "ransom-demand", "robbery", "snake-bite", "tick-bite", "under-attack"}
+        self.assert_visual_coverage(guides, 59)
+
+    def test_personal_safety_studies_cover_each_visual_step_once(self):
+        guides = {"abuse-warning-signs", "after-assault", "after-sexual-assault", "after-strangulation",
+                  "being-followed", "danger-at-home", "help-someone-abused", "intimate-image-threats",
+                  "safer-meeting", "spiked-drink", "violence-at-home-now"}
+        self.assert_visual_coverage(guides, 31)
 
     def assert_visual_coverage(self, guides, count):
         _, studies = verifier["read_people"]()

@@ -34,11 +34,14 @@ private struct VisualizationsView: View {
             let studies = VisualScene.studies(in: .bundled)
             let interactions = studies.filter(\.interactionStudy)
             let other = studies.filter {
-                !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy && !$0.hazardStudy && !$0.homeStudy
+                !$0.bodyStudy && !$0.handStudy && !$0.interactionStudy && !$0.hazardStudy
+                    && !$0.homeStudy && !$0.outdoorStudy && !$0.protectionStudy
             }
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
             #if DEBUG
+            studyGroups(VisualScene.protectionGroups, in: studies, title: "Care, search and personal safety",
+                        symbol: "person.2", id: "scene.protectionStudies", shortTitle: "Care and safety")
             studyGroups(VisualScene.outdoorGroups, in: studies, title: "Snow, water and natural hazards",
                         symbol: "mountain.2", id: "scene.outdoorStudies", shortTitle: "Outdoor hazards")
             studyGroups(VisualScene.homeGroups, in: studies, title: "Home, camp and roadside",
@@ -118,6 +121,11 @@ private struct VisualizationsView: View {
                             }
                         }
                     }
+                    .safeAreaInset(edge: .bottom) {
+                        if available.contains(where: { $0.1.contains { $0.isDiscreetStudy(in: .bundled) } }) {
+                            ReviewQuickClose()
+                        }
+                    }
                     .navigationTitle(app.text(shortTitle ?? title, table: "Visualizations"))
                     .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 } label: {
@@ -138,6 +146,12 @@ private struct VisualizationsView: View {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
                         if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
+                        #if DEBUG
+                        if scene.isDiscreetStudy(in: .bundled) {
+                            Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
+                                .font(.subheadline.bold())
+                        }
+                        #endif
                         if scene.availableNow {
                             VisualizationPlayer(scene: scene, gallery: true)
                             #if DEBUG
@@ -156,6 +170,11 @@ private struct VisualizationsView: View {
                     .padding()
                 }
                 .background(Color(uiColor: .systemGroupedBackground))
+                #if DEBUG
+                .safeAreaInset(edge: .bottom) {
+                    if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
+                }
+                #endif
                 .navigationTitle(scene.title(app))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
@@ -166,6 +185,35 @@ private struct VisualizationsView: View {
         }
     }
 }
+
+#if DEBUG
+/// Use the same return to the locked start screen as the source guide.
+private struct ReviewQuickClose: View {
+    @Environment(\.appLocale) private var app
+
+    var body: some View {
+        Button(action: close) {
+            Label(app.text("Quick close", table: "DiscreetGuides"), systemImage: "xmark")
+                .frame(maxWidth: .infinity, minHeight: 32)
+        }
+        .buttonStyle(.borderedProminent)
+        .controlSize(.large)
+        .tint(.red)
+        .padding(.horizontal)
+        .padding(.vertical, 8)
+        .accessibilityIdentifier("scene.quickClose")
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+            close()
+        }
+    }
+
+    private func close() {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
+    }
+}
+#endif
 
 private struct PreviewNotice: View {
     @Environment(\.appLocale) private var app

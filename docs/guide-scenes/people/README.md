@@ -1,6 +1,6 @@
 # Human movement studies
 
-The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), eight models in [Home, camp and roadside](../README.md#home-camp-and-roadside), 25 models in [Snow, water and natural hazards](../README.md#snow-water-and-natural-hazards), eight other proposals for motion and one step that keeps the text first. No study has approval for use in a guide.
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), eight models in [Home, camp and roadside](../README.md#home-camp-and-roadside), 25 models in [Snow, water and natural hazards](../README.md#snow-water-and-natural-hazards), eight models in [Care, search and personal safety](../README.md#care-search-and-personal-safety) and one step that keeps the text first. No study has approval for use in a guide.
 
 | Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -13,14 +13,16 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 
 | Family | New steps | All steps | All Debug models |
 | --- | ---: | ---: | ---: |
-| Hands and objects | 6 | 43 | 41 |
-| Body position and movement | 23 | 85 | 81 |
-| People together | 14 | 60 | 57 |
-| Total | 43 | 188 | 179 |
+| Hands and objects | 6 | 43 | 43 |
+| Body position and movement | 23 | 85 | 85 |
+| People together | 14 | 60 | 59 |
+| Total | 43 | 188 | 187 |
 
 The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 
 The outdoor group adds one hand study, 15 body studies and nine interactions. Check the fingers on the floating log and both hands on the river pole. At the ice edge, look for support at the forearms before the trunk clears the water. In the shore view, check the helper’s feet against the raised bank as the other person moves. When a companion drops the cup, check the open hand and the landing beside the boot. Each example isolates part of the step. Read the full step below it.
+
+The last eight motion models include two hand actions, four body positions and two interactions. Stop at the soft part of the nose and at the open bracelet. Inspect the support under the limb and the position of the clothing at the ankle. Check which parts of the body stay still while the inspection marks move. In the conversation, check the chair spacing and the pause after the first nod. Switch to silence. Neither person moves closer.
 
 In `nosebleed/2`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
 
@@ -37,7 +39,7 @@ From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake
 
 ## Inspect a model
 
-Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
+Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Care, search and personal safety**, **Snow, water and natural hazards**, **Home, camp and roadside**, **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
 
 ### Movement studies
 
