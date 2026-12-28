@@ -1,5 +1,5 @@
 {
-  "content": "2edc2c3405f2aa46",
+  "content": "f64590a19041b06b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -38,7 +38,7 @@
         },
         {
           "text": "Step 1, both, medium: The caller is not told to mention suspected spiking when requesting an ambulance.",
-          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+          "resolution": "Corrected. Step 4 now says to tell the medical service that something may have been added to the drink."
         },
         {
           "text": "Step 2, both, high: The card does not tell readers to call the emergency number if they are in immediate danger. Its emergency instructions cover medical signs only.",
@@ -227,7 +227,7 @@
         },
         {
           "text": "Step 6, both, low: For drowsiness step 6 says to go to a hospital, but step 3 says to call the emergency number for a very sleepy person. A stressed reader can find the limit between the two unclear, and step 6 does not refer back to the emergency number.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "resolution": "Corrected. Step 6 now gives the emergency call for a person who is very sleepy, breathes slowly or irregularly, or cannot get to a hospital at once."
         },
         {
           "text": "Step 6, both, low: The self-care advice omits water and the avoidance of caffeine. The rule against drugs that a doctor did not prescribe can also seem to forbid paracetamol, which the same list permits for headache.",
@@ -259,6 +259,133 @@
         },
         {
           "text": "Step 5, ru, low: 'Ехать домой' means to travel by vehicle, while the English 'go home' covers every way of going home.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0ce3e35862fe980a",
+      "findings": [
+        {
+          "text": "Step 6, ru, medium: The Russian text forbids all medicines without a doctor's prescription (\"лекарства без назначения врача\"), while the English says \"drugs that a doctor did not prescribe\", which can be read as recreational drugs. The Russian reading conflicts with the same leaflet, which recommends paracetamol for headache.",
+          "resolution": "No change. The words follow the source: “Avoid drugs that are not prescribed by a doctor”."
+        },
+        {
+          "text": "Step 6, both, low: The self-care list omits drinking water and avoiding caffeinated drinks, which stand next to the alcohol advice in the source.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 1, both, low: The card does not say to tell the emergency service that a spiked drink is suspected, although the source asks for this in the call for an unconscious person.",
+          "resolution": "Corrected. Step 4 now says to tell the medical service that something may have been added to the drink."
+        },
+        {
+          "text": "Step 3, both, low: The call to the emergency number for a very sleepy person or slow breathing comes last, after the general advice and a long list of signs. A stressed reader can miss the most urgent part of the step.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The card tells the reader to ask the police or a doctor about a test, but does not say that hospitals do not routinely test and that treatment is based on symptoms. A reader can expect a confirmation that the emergency department usually cannot give.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The warning not to rely on self-testing kits is missing; the source says that they may be less effective and may weaken a case.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 0, both, low: The scope covers a drug given in another way, but no step addresses a suspected injection; the steps speak only about a drink and general symptoms.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, ru, low: \"Плохая координация или зрение\" is a clumsy pairing under one adjective of a different gender; \"плохая координация, ухудшение зрения\" is correct and clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "fc715efa5930a31d",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: The card never tells the reader to say to the emergency service or medical staff that a drink may have been spiked. Step 2 tells the reader to say this only to a trusted person or the staff, and a helper who calls for an unconscious or confused person can omit it.",
+          "resolution": "Corrected. Step 4 now says to tell the medical service that something may have been added to the drink."
+        },
+        {
+          "text": "Step 4, both, low: The helper is told to stay, but not to keep watching because the condition can become worse quickly. Step 3 mentions 'gets worse' only as a reason to call, so a helper can relax too early.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: In «плохая координация или зрение» the feminine adjective does not agree with the neuter noun «зрение», so the text can be read as if vision itself is a sign. «Плохая координация, ухудшение зрения» would be correct.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The English text says 'poor balance' and the Russian text says 'poor coordination'. Both signs are in the passages, but the two versions do not give the same sign.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, low: The ban on all medicines that a doctor did not prescribe is wider than the advice in the cited leaflet, which permits paracetamol for a headache in the same list. The Russian text names medicines («лекарства») explicitly, so it excludes paracetamol more clearly than the English 'drugs'.",
+          "resolution": "No change. The words follow the source: “Avoid drugs that are not prescribed by a doctor”."
+        },
+        {
+          "text": "Step 6, both, low: The self-care step omits the advice to drink water and to avoid drinks with caffeine, although it uses the other items of the same list.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: For a person who wants to report, the card presents the police and a doctor as equal sources of a test. The passages say that emergency departments do not test routinely, that their results may not be accepted as evidence and that the police test is the most effective, so a person can lose time with a doctor.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: 'So ask also later' («поэтому спросите и позже») is not clear: it can mean that the reader must ask a second time. The intended meaning is that it is still worth asking if the reader could not ask at once.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The card does not warn against reliance on self-test kits. A person can trust a negative result and not get help or an official test.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f64590a19041b06b",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: The emergency signs (very sleepy, slow or irregular breathing) are addressed only to the affected person, who may not notice them or be able to call. The step does not tell the adult who stays with the person to watch for these signs and to make the call.",
+          "resolution": "No change. Step 3 already gives this call for any person with these signs, also for the adult who stays."
+        },
+        {
+          "text": "Step 6, both, low: Step 3 says to call the emergency number if a person gets worse, but step 6 says to go to a hospital if you feel worse. A stressed reader can be unsure which action applies when the condition gets worse.",
+          "resolution": "No change. A hospital and the emergency service both give urgent help. Step 6 asks for a call if the person cannot get to a hospital at once."
+        },
+        {
+          "text": "Step 4, both, low: The step says to stay with the person, but it does not say that symptoms can get worse quickly or that the helper must continue to watch the person. The source gives this as the reason to monitor.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The words 'so ask also later' / 'поэтому спросите и позже' can be read as an instruction to ask a second time. The intended meaning is that it is still useful to ask and report if time has passed, and the card does not say clearly that a late report is still worth making.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The police and a doctor are given as equal options for a test. The sources say that the police test is the most effective, that emergency departments do not test routinely and that self-test kits are not reliable; the card gives none of these limits.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: The self-care list leaves out the advice to drink water and to avoid drinks with caffeine, although the same source list is used for the other instructions in this step.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, ru, low: Grammar error: in 'плохая координация или зрение' the feminine adjective 'плохая' does not agree with the neuter noun 'зрение'. Use, for example, 'нарушения координации или зрения'.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, ru, low: The English text says 'well enough to go home', but the Russian text says 'ехать домой' (to travel by vehicle). This is narrower and does not clearly include a person who walks home.",
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
