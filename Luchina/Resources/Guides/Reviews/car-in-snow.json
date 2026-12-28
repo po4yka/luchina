@@ -1,5 +1,51 @@
 {
-  "content": "0521da6270a036db",
-  "checks": [],
+  "content": "eebdc2f0c0242882",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0521da6270a036db",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The card says to clear the exhaust pipe only 'before you start the engine', without saying every time; falling or drifting snow can block it again between the hourly runs or while the engine runs.",
+          "resolution": "Corrected. Step 3 says to clear the pipe each time before the engine starts."
+        },
+        {
+          "text": "Step 4, both, low: There is no warning against using portable heaters, stoves or similar devices inside the car.",
+          "resolution": "No change. The guide gives the heater of the car as the only source of heat."
+        },
+        {
+          "text": "Step 5, both, medium: Carbon monoxide signs are cut to headache, dizziness and nausea; weakness, tiredness, confusion, chest pain and shortness of breath are missing, and confusion or sleepiness can be mistaken for cold.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The step does not say to call the emergency number or to get out into fresh air; it says only 'let in fresh air' and defers to another card, while step 1 says to stay in the car.",
+          "resolution": "No change. The step stops the source of the gas, lets in air and names the guide \"Carbon monoxide\", which has the next actions."
+        },
+        {
+          "text": "Step 8, both, low: The advice to move needed items from the boot into the passenger area is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: There is no warning not to drink alcohol (and to avoid caffeine) in the cold.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card gives no signs of hypothermia or frostbite and does not point to those cards.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: Melted snow for drinking is given without the advice to boil it for one minute.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The NWS condition 'if you are not in good health' is dropped, and 'do not dig heavy snow' is not set apart from clearing the exhaust pipe, so a reader may hesitate to clear it.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,5 @@
 {
-  "content": "f4d27edfc8a91334",
+  "content": "ae1bffc0095c7d14",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -75,6 +75,35 @@
         {
           "text": "Step 6, Russian, low: «Включите весь свет» is vague about which vehicle lights to switch on, and «Сигнальте» does not explicitly identify the horn. The English version and the source specify the horn.",
           "resolution": "Corrected. The Russian text names the headlights and the horn."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f4d27edfc8a91334",
+      "findings": [
+        {
+          "text": "Step 3, both, high: 'Never swim or walk through fast water' limits the prohibition to fast water, so a reader may think that swimming or wading through slow flood water is safe. The sources forbid walking or swimming through flood water in general.",
+          "resolution": "Corrected. Step 3 prohibits to swim in all cases. To walk out stays possible only if the water does not flow fast and the way to dry ground is safe, because the source tells people to leave the car."
+        },
+        {
+          "text": "Step 3, both, medium: The reader gets no way to judge 'does not flow fast': the sources say six inches of moving water can knock an adult over. A reader may underestimate a current and leave the car.",
+          "resolution": "No change. The condition also asks for a safe way to dry ground."
+        },
+        {
+          "text": "Step 3, both, medium: No warning about downed power lines or hidden hazards in the water before getting out and wading; floodwater can be electrically charged and can hide open manholes.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The emergency call is the last step, so a reader in a car that is filling with water may call late. The call from a trapped car could be stated in step 4 or 5.",
+          "resolution": "No change. To leave the car is more urgent than the call, and the step permits the call from the car."
+        },
+        {
+          "text": "Step 1, both, low: The card does not tell drivers to stay off bridges over fast-moving water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
     }

@@ -1,5 +1,43 @@
 {
   "content": "cd987d783f62d6c7",
-  "checks": [],
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cd987d783f62d6c7",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: 'If yours is different... use bottled water' does not say what to do with the container; a reader may think rinsing with bottled water sanitizes it, or not know that sealed bottled water should be stored instead.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The step omits replacing the stored water every six months.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: Storage conditions are missing: a cool place, away from direct sunlight and from toxic substances such as gasoline or pesticides.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: 'Fill it with clean water' does not say the water must be safe to drink (bottled, boiled or treated).",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The source ratio is 1 teaspoon per 1 quart (4 cups); the card uses 1 litre, which gives a slightly weaker solution (about 5%).",
+          "resolution": "No change. A quart and a litre differ by 5%, and a measuring spoon is not more exact than that."
+        },
+        {
+          "text": "Step 10, both, low: The source says not to touch the water or the inside of the container with hands; the card mentions only the water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The source asks for durable, unbreakable material; the card says only 'not glass'.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

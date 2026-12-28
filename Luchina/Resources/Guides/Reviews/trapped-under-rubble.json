@@ -1,5 +1,39 @@
 {
-  "content": "7949d66bc6b83795",
-  "checks": [],
+  "content": "eec0622a957988f3",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7949d66bc6b83795",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The card forbids only flames. The source also says not to use appliances or light switches until you are sure there is no gas leak, because a spark can ignite the gas.",
+          "resolution": "Corrected. Step 2 now also prohibits to touch switches and appliances."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not tell a trapped person to save the phone battery, for example by using text messages instead of repeated calls. A trapped person may drain the only link to rescuers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: 'Do not make sudden movements' comes last, after the reader has already been told to check for injuries, tap and signal. A warning about movement is useful near the start.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 3, both, low: Heavy bleeding is checked only after dust protection and the flame warning, and the card gives no other first aid for other injuries. A reader with severe bleeding may act late.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 4, ru, low: 'когда не дозвониться' is colloquial and hard to parse under stress; 'когда дозвониться не получается' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: 'только если других способов нет' does not say ways of doing what; the English says 'no other way to give a signal'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

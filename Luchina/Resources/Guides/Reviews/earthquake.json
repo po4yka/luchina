@@ -225,6 +225,51 @@
           "resolution": "Corrected. Step 10 says that everyone needs the next guide."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7fb6c7ab435773db",
+      "findings": [
+        {
+          "text": "Scope, both, medium: There is no instruction to turn off the stove at the first shaking if the person is cooking in the kitchen, so a fire risk is left out.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The tsunami step does not say to walk rather than drive.",
+          "resolution": "No change. The guide \"After an earthquake\", step 1, says to walk quickly and gives the reason."
+        },
+        {
+          "text": "Step 10, both, low: Other natural warnings (the sea draining or rising strangely, a loud roar) that require leaving even without a strong quake are not given, nor is staying away until officials say it is safe.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The pointer to 'After an earthquake' for everyone is inside the tsunami step, so a reader far from the sea can skip it.",
+          "resolution": "No change. The sentence says \"everyone\", and it is the last sentence of the guide."
+        },
+        {
+          "text": "Step 1, both, low: Step 1 orders everyone to drop to hands and knees before the exceptions for wheelchair users and people who cannot get down (steps 5 and 6); a stressed reader may act on the first order.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 4, both, low: The bed instruction comes after the table and floor steps, so a person in bed must read past them to find what to do.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 2, both, low: The card does not say to stay on the knees and bend over to protect vital organs, or to use low furniture that cannot fall when there is no table.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The step covers only a wheeled walker; the source speaks of walkers in general ('lock your wheels, if applicable'), and cane users are not told to keep the cane near.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: Glass, hanging objects and, in high-rise buildings, outside walls are not named as places to avoid.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

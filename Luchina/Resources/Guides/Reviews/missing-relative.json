@@ -1,5 +1,47 @@
 {
-  "content": "f8658241b94425bb",
-  "checks": [],
+  "content": "b58ede071aae81cd",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f8658241b94425bb",
+      "findings": [
+        {
+          "text": "Scope, both, medium: No step says to search the home and the place where the person was last seen, including small spaces where a child may hide or places where someone may have fallen and be injured. Both police and charity sources put this first.",
+          "resolution": "Corrected. Step 3 now says to look in the home and in the place where the person was last seen."
+        },
+        {
+          "text": "Step 4, ru, medium: RU says 'близкого человека в другом городе' (a person close to you) instead of the agreed contact person, and 'близкий человек' is also the term for the missing person in the title and scope, so a stressed reader can confuse the two.",
+          "resolution": "Corrected. The Russian text now says \"the person whom you chose as the contact\"."
+        },
+        {
+          "text": "Step 6, both, medium: The information to prepare omits medicines the person takes and whether they have them, when and where the person was last seen, what they wore, and their phone number. These help police judge the risk and search.",
+          "resolution": "Corrected in part. Step 6 now asks for the medicines. The police ask for the other details."
+        },
+        {
+          "text": "Step 5, both, medium: 'You do not have to wait 24 hours' rests only on British sources but is stated as a universal rule in an app used in many countries.",
+          "resolution": "No change. The sentence says that a wait is not necessary, and an early report to the police harms nobody in any country."
+        },
+        {
+          "text": "Step 4, both, low: The list of people to ask omits the person's place of work, which matters for a missing adult.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: No step says to look for notes, voicemails or online messages the person left, or to check their recent social media activity.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: Gathering details comes after contacting the police, but the sources gather them before reporting, and police may ask at the first contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: Step 1 does not clearly include an adult who cannot take care of themselves as an urgent case; a reader may not count that as being 'in danger'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

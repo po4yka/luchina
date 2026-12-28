@@ -1,5 +1,51 @@
 {
-  "content": "490c85024fd163e0",
-  "checks": [],
+  "content": "bf7d7992171e683e",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "490c85024fd163e0",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: 'If you see danger, leave at once' is unconditional, but for some dangers the sources say it can be safer to stay inside or move higher (chemical release, some floods). The card gives no exception.",
+          "resolution": "Corrected. Step 1 says to stay inside if officials tell the reader to do so."
+        },
+        {
+          "text": "Scope, both, medium: The card does not tell the reader to keep listening to radio or local alerts for evacuation instructions, shelters and routes, although step 8 depends on routes that officials name.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: Closing and locking windows and doors and writing a note have no 'if there is time' condition, unlike steps 3, 5 and 6. A reader in close danger may delay leaving.",
+          "resolution": "No change. Step 1 says not to collect things if the danger is close."
+        },
+        {
+          "text": "Step 9, ru, medium: The Russian says only 'Отправьте сообщение', while the English says 'Send a text message'. The reason to use text (it gets through on a busy network) is lost, and a reader may send a voice message.",
+          "resolution": "Corrected. The Russian text now says \"text message\"."
+        },
+        {
+          "text": "Step 8, both, low: Road hazards are limited to water and wires. The source also warns about washed-out roads and bridges and, for floods, about bridges over fast water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card gives no direction for dangers where the reader cannot wait for official routes: upwind from a chemical release, or high ground inland for a tsunami.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The fridge rule names only the fridge; the source also includes freezers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, ru, low: 'выньте приборы из розеток' is wrong usage (you pull out plugs, not appliances); use 'отключите приборы от розеток'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: 'близкому человеку' (someone close) differs slightly from the English 'a contact' (a chosen out-of-area contact).",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

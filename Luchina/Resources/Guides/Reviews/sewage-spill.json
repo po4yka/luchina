@@ -1,5 +1,71 @@
 {
-  "content": "c2cac1d10bad2afd",
-  "checks": [],
+  "content": "80cab1168fb1cc60",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c2cac1d10bad2afd",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The source says to turn off power if circuits or equipment have got wet or are in or near water; the card only says 'if water is near sockets or appliances', which drops the 'got wet' case.",
+          "resolution": "Corrected. Step 2 now also names wet sockets and appliances."
+        },
+        {
+          "text": "Step 2, both, medium: There is no warning to have an electrician check the electrical system before the power is turned on again, and to dry or check wet appliances before use.",
+          "resolution": "Corrected. Step 2 asks for a check by an electrician before the power comes back."
+        },
+        {
+          "text": "Step 2, both, low: The warning not to use electric tools or appliances while standing in water is missing; the card names only the fuse box and switches.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: EN says 'local health service', but RU names only the sanitary-epidemiological service, a country-specific body; the source allows the health department or a regulatory agency.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card does not say to call a plumber or septic service to stop the source of the backup or to repair the leak.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: No step says to remove the sewage and standing water itself; the card goes from protective clothing to discarding items and washing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: Face splash shields and an N95 mask (for mould) are not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The discard list leaves out upholstered furniture and drywall or insulation contaminated with sewage, which the source says to throw away; step 7 then says to wash 'furniture'.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: There is no warning that tap or well water may be unsafe and that local advice should be followed before using it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: Cleaning of countertops, appliances, plumbing fixtures, tools, equipment and toys is not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, low: RU says to treat 'всё' (everything) with disinfectant, while EN gives no object.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: Care of cuts and sores exposed to sewage is missing (wash with soap and water, apply antibiotic ointment).",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The laundry step leaves out detergent and says only 'work clothes'; the source says all clothes worn during cleanup, in hot water and detergent.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, ru, low: The RU title 'Канализация затопила дом' means a flooded house, while EN is 'Sewage in the home'; a reader with a small spill may think the card does not apply.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

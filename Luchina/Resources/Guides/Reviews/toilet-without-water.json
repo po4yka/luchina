@@ -1,5 +1,31 @@
 {
-  "content": "aa2f4057ea12063a",
-  "checks": [],
+  "content": "eb39c9e1a4828010",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "aa2f4057ea12063a",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The order is risky: the step says to flush before it says to take the tank water out first, so a reader acting sentence by sentence loses the water.",
+          "resolution": "Corrected. The step now says to take the water out of the tank before the last flush."
+        },
+        {
+          "text": "Step 3, both, medium: Drinking tank water is allowed if clear and without cleaner, with no condition that the tap supply was not contaminated or under a warning when the tank filled.",
+          "resolution": "Corrected. The step now needs a tap supply without a warning."
+        },
+        {
+          "text": "Step 7, both, low: After putting in a new bag the step does not say to add absorbent material again.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: 'Не оставляйте в нём маленьких детей одних' is unnatural for a bucket toilet; the English means stay with them while they use it.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
