@@ -644,7 +644,7 @@ private extension SceneDrawing {
             }
         }
         for (i, tint) in [SceneTint.blue, .amber].enumerated() {
-            currentWalker([0.29 + 0.45 * Float(i), 0, -1.27], yaw: .pi / 2, travel: 1.14, t: leave, size: 0.8, tint: tint)
+            currentWalker([0.29 + 0.45 * Float(i), 0, -1.41], yaw: .pi / 2, travel: 1.14, t: leave, size: 0.8, tint: tint)
         }
         campCall([1.386, 0.575, 0.392], reveal: alarm)
     }

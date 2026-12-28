@@ -146,7 +146,7 @@ import XCTest
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source))
         XCTAssertTrue(source.label.contains("Кровь из носа"))
-        XCTAssertTrue(source.label.contains("1/5"))
+        XCTAssertTrue(source.label.contains("3/5"))
     }
 
     func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
@@ -190,7 +190,7 @@ import XCTest
         capture("wildfire-order")
         let source = app.staticTexts["scene.reviewSource"].firstMatch
         XCTAssertTrue(app.reach(source))
-        XCTAssertTrue(source.label.contains("3/8"))
+        XCTAssertTrue(source.label.contains("6/11"))
         XCTAssertTrue(source.label.contains("«Дым от природного пожара»"))
         XCTAssertTrue(source.label.contains("N95"))
     }

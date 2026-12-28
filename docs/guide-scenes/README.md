@@ -17,9 +17,9 @@ The 11 guides are `camp-site`, `campfire-out`, `campfire`, `camping-carbon-monox
 
 ## Home, camp and roadside
 
-Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. There are 81 new studies. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. The model of two engines (`crashIgnition`) has no step of its own after the last text change, so the app does not show it. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
+Open **Now → Tools → 3D examples → Home, camp and roadside** in the same review session. There are 80 new studies. The four earlier studies above stay in **Safety examples**. Seven steps keep the text first. The 11 guides have 91 steps in total. The model of two engines (`crashIgnition`) has no step of its own after the last text change, so the app does not show it. The [register](studies.json) lists the object and environment models. The [movement storyboards](people/README.md) list the eight other models.
 
-Use the same camera position and time when you change a condition. The 36 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
+Use the same camera position and time when you change a condition. The 35 switches compare states without a real call, message or sensor reading. Use a second view to inspect a joint, a gap or a contact point. Read the scope and the full step below the player. Match each example to its source with `python3 scripts/verify-guide-scenes.py road-crash`. Replace `road-crash` with any guide ID in the table. The sources are for review. The studies still need approval.
 
 | Guide and new steps | What to inspect | Source for review |
 | --- | --- | --- |
@@ -63,7 +63,7 @@ The 13 outdoor guides are `altitude-sickness`, `avalanche`, `cold-water`, `distr
 
 ## Snow, water and natural hazards
 
-Open **Now → Tools → 3D examples → Snow, water and natural hazards** in a Debug session with `-showHiddenGuides`. The 13 guides have 100 steps. This group has 88 studies, including 52 comparisons. The app does not show the call from the shore in `fell-through-ice/2`: that step needs a new model. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
+Open **Now → Tools → 3D examples → Snow, water and natural hazards** in a Debug session with `-showHiddenGuides`. The 13 guides have 100 steps. This group has 87 studies, including 51 comparisons. The app does not show the call from the shore in `fell-through-ice/2`: that step needs a new model. The four studies above stay in **Safety examples**. Use the [object and terrain register](studies.json) and [movement storyboards](people/README.md) to find the model for a step. For the original plan and viewer test, run `python3 scripts/verify-guide-scenes.py river-crossing` with the applicable guide ID.
 
 Read the scope and full step below the player. Pause at a contact and turn the model. Switch conditions without changing the time or the camera. With Reduce Motion, compare the start, middle and end positions. The models show selected conditions only. Water levels, flow speed, slope, travel time and distances have no measurement scale. The references below are for review. No study has approval for public use.
 

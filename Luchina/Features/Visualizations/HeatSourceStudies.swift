@@ -391,7 +391,7 @@ extension SceneDrawing {
         }
         // Symptoms or an alarm have the same result: everyone goes out and calls.
         heatSounder([0.42, 1.78, -1.499], scale: 0.55, push: 0, sound: alternate ? phase(t, 0, 0.13) : 0)
-        group(visible: t > 0.348) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.348, 0.787)) }
+        group(visible: t > 0.82) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.82, 0.98)) }
     }
 
     mutating func fluePath(_ t: Float) {

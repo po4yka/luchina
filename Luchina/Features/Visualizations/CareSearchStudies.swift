@@ -260,7 +260,7 @@ extension SceneDrawing {
         box([1.24, 0.172, -0.059], [0.294, 0.341, 0.043], .sky, radius: 0.015)
         for x: Float in [0.947, 1.533] { box([x, 0.29, -0.059], [0.179, 0.132, 0.041], .blue) }
         // The ambulance leaves the hospital after the call. The bitten person does not travel to it.
-        let van = V3(1.24, 0, 0.3 + 0.46 * phase(t, 0.44, 0.958))
+        let van = V3(1.24, 0, 0.3 + 0.46 * phase(t, 0.62, 0.958))
         box(van + [0, 0.274, -0.055], [0.394, 0.348, 0.46], .porcelain, radius: 0.034)
         box(van + [0, 0.201, 0.224], [0.378, 0.203, 0.17], .porcelain, radius: 0.041)
         box(van + [0, 0.342, 0.177], [0.334, 0.126, 0.036], .sky, radius: 0.012)
