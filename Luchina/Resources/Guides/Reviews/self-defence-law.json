@@ -1,5 +1,5 @@
 {
-  "content": "0b132a1ab530868d",
+  "content": "735f368417ca059d",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1048,6 +1048,107 @@
         {
           "text": "Interface, both, minor: This legal card is marked medical and shows 'Not reviewed by a medical professional', which can make a reader think a legal review is not an issue or that the card gives medical guidance.",
           "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0b132a1ab530868d",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: Kyrgyz law speaks of violence dangerous to life and health (or its direct threat), but the step puts Kyrgyzstan with the others under 'a danger to life' only. Step 6 says 'life and health', so the card is not consistent.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The card states the intruder rules for the whole United Kingdom (also in steps 9 and 10), but the source region is GB and no cited text says that the rules cover all parts of the UK. The page refers to the Crown Prosecution Service, and the knife page shows that rules in Scotland can differ.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, ru, minor: The Belarus sentence has no subject ('когда без необходимости умышленно причинили смерть ... и вам ясно'), so a reader can think that another person caused the harm. English says 'if you intentionally ... cause'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The card says that defence of property in France never permits an intentional killing. The source adds a gloss that reads wider ('that is, cause the death of a person'), so a reader can think that an unintended death is permitted.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: 'The law does not limit the harm' is an inference for Kyrgyzstan and Tajikistan: their texts say that such defence is not a crime and define limits for other cases, but do not say 'any harm' as Turkmenistan does. Kyrgyz part 3 defines excess without an express exclusion of part 1.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The threat example is narrower than the source: it gives only words about killing you now, not words about immediate harm dangerous to life or threats to another person, and not a shown explosive or thing used as a weapon. A reader can think that a threat of grave injury does not count.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The signs of life-threatening violence omit the first example of the source: harm to health that creates a real threat to life, for example wounds to vital organs.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: 'Signs of it' / 'На него может указывать' has an unclear referent after 'violence ... or an immediate threat of it'; a reader can apply the list of attacks to the threat or not know what it refers to.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: 'Pregnant women and children under fourteen do not count as a group' can be read as 'they are not counted among the members of any group'. The source excludes an attack by pregnant women or children under fourteen from the definition of a group attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The Ukrainian text says to avert (prevent) an unlawful violent intrusion; the card says 'to stop' / 'остановить', which can suggest that the intrusion must already be in progress.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The Armenian condition is that the defender did not and could not realise the possibility of causing lesser harm. The card says 'that less harm was enough', which is a slightly different test.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The closing advice says 'if you can get away, do it' without 'safely', unlike step 7. A frightened person can try to flee when flight is more dangerous.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The step gives only 'get away'. The cited police page also gives the simple safety actions to run toward people or an open business, hide, and scream for help, and no step of the card gives them.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: For Armenia, the source says that a defender who could realise that there was no attack is liable for harm by negligence. The card says only 'you can be prosecuted', and omits that a real threat of attack is also covered by the mistake rule.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The source says 'pre-plan a trap for someone'; the card says 'prepare a trap ... for an intruder' / 'устроили ловушку', which suggests that only a trap already set counts.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The folding knife exception comes directly after advice about things carried for protection, so a reader can think that it is legal and sensible to carry such a knife to defend yourself. The source gives it only as an exception to the carry and sale rules.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: 'Protection is not in the official examples ... a court decides' does not say what the court decides (whether the reason is good), and a reader can think that protection will probably be accepted. The source list of examples is not complete and does not mention protection at all.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, ru, minor: 'Использовать ... с угрозой' is unnatural and can be misread (for example as 'use with a risk'). The meaning is 'use in a threatening way', for example 'угрожать ножом или оружием'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: No cited passage supports the advice to ask a lawyer as soon as you can after you used force. The lmpd and fr passages do not speak about a lawyer.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, ru, minor: 'Краже с насилием' is wrong in Russian legal use, where 'кража' is a secret, non-violent theft; violent theft is 'грабёж' or 'разбой'. A reader can fail to recognise the case.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, en, minor: 'Push back a person' can be read as only a physical push, but the source means to repel the person, and Russian says 'даёте отпор' (fight back).",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The source says that self-defence is presumed in two listed cases. The card says 'there are exceptions, for example', which does not say what changes (a presumption) and suggests more cases.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: A card about law shows 'Not reviewed by a medical professional'. It does not say that no lawyer reviewed it, and a reader can think that the legal content was reviewed.",
+          "resolution": "Corrected in the text from the cited passage."
         }
       ]
     }
