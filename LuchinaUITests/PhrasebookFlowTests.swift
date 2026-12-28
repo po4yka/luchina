@@ -34,17 +34,16 @@ final class PhrasebookFlowTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Phrasebook"].waitForExistence(timeout: 8))
     }
 
-    func testLockedPhrasebookHidesUrgentPhrases() {
+    func testLockedPhrasebookShowsApprovedUrgentPhrases() {
         openPhrasebook("en-GE")
         select("Georgian")
         // The list must also close if the language is already selected, for example the suggested one.
         select("Georgian")
-        XCTAssertTrue(text("phrases.hidden").waitForExistence(timeout: 8))
-        XCTAssertTrue(text("phrases.unchecked").exists)
-        XCTAssertFalse(app.buttons["phrase.ambulance"].exists || app.buttons["phrase.pharmacy"].exists)
+        XCTAssertTrue(text("phrases.unchecked").waitForExistence(timeout: 8))
+        XCTAssertFalse(text("phrases.hidden").exists)
         capture("list")
-        tap(app.buttons["phrase.water"])
-        XCTAssertEqual(text("phrase.text").label, "სად შემიძლია წყალი ვიშოვო?")
+        tap(app.buttons["phrase.ambulance"])
+        XCTAssertEqual(text("phrase.text").label, "გთხოვთ, გამოიძახეთ სასწრაფო დახმარება.")
         XCTAssertTrue(text("phrases.unchecked").exists)
         // The result depends on the voices of this simulator. One of the two states must show.
         let voiceState = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["phrase.play", "phrase.noVoice"])).firstMatch
