@@ -1,5 +1,5 @@
 {
-  "content": "13782d8fbf95d5cb",
+  "content": "04fb431e9598421c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -290,6 +290,59 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "13782d8fbf95d5cb",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The water check comes after the generator operating instructions and does not explicitly say to check before connecting the medical device. A reader could connect wet equipment before reaching this warning.",
+          "resolution": "No change, the card already covers this. The step prohibits to plug in anything wet."
+        },
+        {
+          "text": "Step 5, ru, medium: «Не намокли ли» focuses on whether the device, cords and batteries got wet. It does not explicitly tell readers to check for water damage that may remain after drying, as the English version and source do.",
+          "resolution": "Corrected. The Russian text now asks for damage by water."
+        },
+        {
+          "text": "Step 5, ru, medium: «Не подключайте к розетке» limits the warning to connecting equipment to a socket. The English warning is broader, and the FDA prohibits plugging in a power cord if either the cord or device is wet.",
+          "resolution": "Corrected. The Russian text prohibited only the socket; a generator is a danger too."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian version omits the English qualification «if needed» for using a cooler with ice. It presents the cooler as an equally applicable first choice.",
+          "resolution": "Corrected. The Russian text now has the condition for a cooler."
+        },
+        {
+          "text": "Step 5, both, high: Sterile packaging",
+          "resolution": "No change, left out on purpose. The step discards wet supplies; the last round adds no detail."
+        },
+        {
+          "text": "Step 8, both, high: The card creates an exception to the one-day disposal rule for life-critical refrigerated medicines when no replacement is available. Ready.gov gives a label-based exception and advises obtaining specific medical guidance, while the supplied evidence for retaining overheated medicine without a replacement concerns insulin specifically.",
+          "resolution": "No change, the card already covers this. The step asks a doctor before the person uses or discards the medicine."
+        },
+        {
+          "text": "Step 9, both, high: Exact limit for the insulin in a pump",
+          "resolution": "No change, left out on purpose. The step says to discard it when it got hot, which is the safer side."
+        },
+        {
+          "text": "Step 9, both, high: The exception to the 48-hour rule mentions only the pump instructions. The FDA also requires following the specific insulin product's prescribing information, which can specify a different reservoir storage time.",
+          "resolution": "No change, the card already covers this. The step gives the instructions of the pump the priority and the shorter time otherwise."
+        },
+        {
+          "text": "Step 11, both, high: The card warns that glucose readings may be wrong but omits the actions needed to check reliability. The FDA directs readers to consult the meter and strip instructions, follow storage and handling requirements, and perform quality-control checks, which is especially important when step 9 calls for close monitoring.",
+          "resolution": "No change, the card already covers this. The step warns that the reading can be wrong and asks for a doctor at once."
+        },
+        {
+          "text": "Step 11, both, high: The card tells readers to replace insulin without warning them to seek medical guidance before substituting a different insulin type and to monitor blood sugar closely during a switch. The passages identify potentially dangerous low blood sugar when switching products incorrectly.",
+          "resolution": "No change, the card already covers this. The step asks for a doctor at once."
+        },
+        {
+          "text": "Step 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, both, 15 medium, 6 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -324,6 +377,27 @@
         {
           "text": "Step 11, both, low: Uncertain: the step allows use of heated, possibly weaker insulin but does not tell the reader to check blood sugar more often; only step 9, for pump failure, says this.",
           "resolution": "No change, left out on purpose. The step asks for a replacement at once, and the step about the pump asks for more checks."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "04fb431e9598421c",
+      "findings": [
+        {
+          "text": "Step 4, both, low: The places where a generator must not run omit a shed; a reader may not count a shed as 'indoors' or as a garage.",
+          "resolution": "No change, left out on purpose. The step prohibits use indoors, and a shed is indoors."
+        },
+        {
+          "text": "Step 9, both, low: 'If it got hot' gives no limit for pump insulin; the passage says to discard it above 98.6 F (37 C). A reader can keep overheated insulin or discard usable insulin.",
+          "resolution": "No change, left out on purpose. Without a limit the reader discards the insulin sooner, which is the safer side."
+        },
+        {
+          "text": "Step 11, both, low: Uncertain: a reader told to use weaker, heated insulin is not told to check blood sugar often; the card says this only for pump failure in step 9.",
+          "resolution": "No change, left out on purpose. The step says that the reading can be wrong and asks for a doctor at once."
         }
       ]
     }

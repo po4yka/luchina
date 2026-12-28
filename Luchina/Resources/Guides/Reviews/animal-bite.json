@@ -334,6 +334,39 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2e9be154c2ff0806",
+      "findings": [
+        {
+          "text": "Step 1, both, high: A check of the response is not in the bite passages",
+          "resolution": "No change, left out on purpose. The card is for a person with a bite who can act; the severe bleeding card has the check."
+        },
+        {
+          "text": "Step 1, both, high: The general instruction to press a clean cloth firmly onto heavy bleeding comes before the exception for an open chest wound. A reader could cover the chest opening before reaching the warning, although the source requires the opening to remain exposed and permits pressure only for localised bleeding.",
+          "resolution": "No change, the card already covers this. The same step says not to cover an open chest wound and to press only on the bleeding place."
+        },
+        {
+          "text": "Step 2, both, high: Wash before the hospital for a large wound",
+          "resolution": "No change, left out on purpose. WHO asks for the wash at once; heavy bleeding, a chest wound and a torn-off part are excluded."
+        },
+        {
+          "text": "Step 4, both, high: The washing conditions omit the torn-off-part exception from step 2. A reader who has controlled the bleeding could start a 15-minute wash instead of continuing immediate transport with the amputated part.",
+          "resolution": "No change, the card already covers this. The step says to wash first only if no body part is torn off."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to squeeze a nonbleeding bite is a separate sentence with no explicit exception for an open chest wound or a wound where severe bleeding has just been controlled. A reader could apply it even when the preceding washing instruction does not apply.",
+          "resolution": "No change, the card already covers this. The step starts with no heavy bleeding and no open chest wound."
+        },
+        {
+          "text": "Step card, 2, 3, 4, 6, 8, 9, 10, both, 10 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

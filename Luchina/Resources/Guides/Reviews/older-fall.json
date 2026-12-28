@@ -303,6 +303,47 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9f5ca0221ff7f28b",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction for normal breathing does not explicitly say that the person is still unresponsive. A reader could apply the instruction not to turn and the referral to the unconsciousness card to a fully responsive person.",
+          "resolution": "No change, the card already covers this. The sentence follows the case of a person who does not respond."
+        },
+        {
+          "text": "Step 1, both, high: The card directs the reader to start CPR or consult another card before mentioning life-threatening bleeding. The source calls for immediate attention to life-threatening bleeding alongside safety and responsiveness, so a reader could miss severe bleeding during the initial assessment.",
+          "resolution": "No change, the card already covers this. The next step has the bleeding."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to press only around a wound if a bone is visible or a fracture is possible underneath has no support in the passages. The bleeding guideline calls for firm direct pressure on the bleeding site, and the fracture passage prohibits pushing a bone back into place without specifying this pressure exception.",
+          "resolution": "No change, the card already covers this. The card about a broken bone, which step 4 names, has the source."
+        },
+        {
+          "text": "Step 2, both, high: The general instruction to press firmly on the wound comes before the exception for a possible fracture. A reader acting immediately could already have applied the pressure that the next sentence tells them to avoid.",
+          "resolution": "No change, the card already covers this. The exception stands in the same step."
+        },
+        {
+          "text": "Step 3, both, low: For severe pain, an injured limb with an unusual colour or shape, and visible bone through the skin, the source allows either immediate emergency department attendance or an ambulance call. The card presents calling as the only option.",
+          "resolution": "No change, the card already covers this. A fall from a height gets the emergency call; step 4 limits each movement."
+        },
+        {
+          "text": "Step 3, ru, low: «Серьёзная авария» can suggest a vehicle or machinery accident and may not clearly include other major accidents at home covered by the English wording.",
+          "resolution": "No change, the card already covers this. The card for an unconscious person, which the step names, has the turn with a possible neck injury."
+        },
+        {
+          "text": "Step 6, ru, low: A personal alarm",
+          "resolution": "No change, left out on purpose. The alarm is for a person who cannot reach a phone; the step gives both."
+        },
+        {
+          "text": "Step 1, 3, 4, 5, 6, 7, 8, 9, 10, both, 3 high, 7 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

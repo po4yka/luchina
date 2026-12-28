@@ -586,6 +586,35 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "88415de3ce764112",
+      "findings": [
+        {
+          "text": "Step 3, both, high: The signs of relief come from the paediatric text The two texts agree that the treatment stops when the obstruction clears.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, high: A cough that is not strong",
+          "resolution": "No change, left out on purpose. The adult and the child texts treat a weak cough as an obstruction."
+        },
+        {
+          "text": "Step 3, both, high: The instructions for the first sets of blows and thrusts do not explicitly say to stop immediately if the person becomes unresponsive. This stopping condition appears only in step 6, after the instructions for all three techniques.",
+          "resolution": "No change, the card already covers this. The step names the loss of response; steps 4 and 5 apply only to a conscious person."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explain how to distinguish inability to answer the choking question from loss of responsiveness. A conscious person who cannot speak could be mistaken for someone who needs CPR.",
+          "resolution": "No change, the card already covers this. The step separates a person who cannot speak from a person who does not respond."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 18 medium, 14 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

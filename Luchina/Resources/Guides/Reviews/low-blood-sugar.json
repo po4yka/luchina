@@ -1,5 +1,5 @@
 {
-  "content": "8f2e1ebc2b2fd971",
+  "content": "2838b85bea11f0ac",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -403,6 +403,43 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8f2e1ebc2b2fd971",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The instruction to call immediately for abnormal responsiveness with alcohol use or unavailable glucagon comes after measuring blood sugar and giving sugar. This can delay an emergency call that the NHS requires immediately.",
+          "resolution": "No change, the card already covers this. A person who does not respond or cannot swallow gets the call first; sugar takes seconds."
+        },
+        {
+          "text": "Step 6, both, high: NHS checks again after the second dose; the Council calls without improvement The step follows the NHS and calls if there is no improvement.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, high: NHS treats the signs; the Council treats a low reading The step asks for the call if the person is still unwell.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, high: Dose of a medicine is not in the card",
+          "resolution": "No change, left out on purpose. The app never gives a dose; the plan of the person or the operator gives it."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the instruction to stay with the person until they have fully recovered. A helper could leave after giving glucagon or seeing the first signs of recovery and miss further loss of responsiveness.",
+          "resolution": "No change, the card already covers this. The step checks the person again and gives the call for a loss of response."
+        },
+        {
+          "text": "Step 3, 6, ru, 2 medium: «Измерить нечем» means only that there is no meter",
+          "resolution": "Corrected. The Russian text named only a missing meter; the English text covers each case without a reading."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, both, 12 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -437,6 +474,27 @@
         {
           "text": "Step 2, ru, low: RU says 'if he has not FULLY recovered within 10 minutes' ('не пришёл в себя полностью'), while EN and the passage say 'not recovered'; the threshold for telling the operator differs.",
           "resolution": "No change, left out on purpose. Without this word the Russian verb means only to wake up; the reader calls in the same case."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2838b85bea11f0ac",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: Steps 6 and 7 give the threshold only as 4 mmol/L, although step 3 also gives 70 mg/dL. A reader with an mg/dL meter can take a low value such as 55 as 'above 4', not repeat sugar and move to food.",
+          "resolution": "No change, the card already covers this. Step 3 gives the limit in both units, and step 6 names the unit."
+        },
+        {
+          "text": "Step 4, both, low: An amount of glucose tablets is given only for a person with diabetes (5); a person with malnutrition, who is in the card's scope, gets no amount, and no amount of gel is given. Uncertain whether this is intentional under the no-dose rule.",
+          "resolution": "No change, left out on purpose. No amount is added without a decision of the owner."
+        },
+        {
+          "text": "Step 2, both, low: The Russian text says to tell the operator if the person has not 'fully' recovered (полностью) within 10 minutes; the English says 'have not recovered'.",
+          "resolution": "No change, left out on purpose. A person who recovered only in part still needs help; the Russian text is on the safer side."
         }
       ]
     }

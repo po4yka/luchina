@@ -703,6 +703,31 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "442d438b56597008",
+      "findings": [
+        {
+          "text": "Step 4, both, high: The card omits looking for signs of life during the initial assessment. A child who shows other definite signs of life but is not breathing normally could be directed into compressions before the rescuer reaches step 15.",
+          "resolution": "No change, the card already covers this. Signs of life without normal breathing keep the rescue breaths; in doubt, CPR is the safer action."
+        },
+        {
+          "text": "Step 7, both, high: The instruction to start compressions after five attempts is unconditional. The card omits watching for gagging or coughing during the breaths and checking for definite signs of life before compressions, although the NHS directs continued rescue breathing alone when such signs are present.",
+          "resolution": "No change, the card already covers this. The step gives the case of signs of life."
+        },
+        {
+          "text": "Step 7, both, medium: NHS uses two fingers; RCUK uses two thumbs The newer RCUK text is the source of the step.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, both, 22 medium, 17 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

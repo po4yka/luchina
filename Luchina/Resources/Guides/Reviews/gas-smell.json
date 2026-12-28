@@ -298,6 +298,47 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8b1ce5f4d79b24ce",
+      "findings": [
+        {
+          "text": "Step 1, both, high: An uncontrolled leak is missing from the conditions for immediate evacuation. The card mentions it only in step 4, although Queensland explicitly calls for evacuation.",
+          "resolution": "No change, the card already covers this. The step names an uncontrolled leak; step 1 has a strong smell, a hiss and doubt."
+        },
+        {
+          "text": "Step 2, both, high: The prohibition on switching electrical devices on or off does not cover all use of electrical equipment that might create a spark. The explicit warnings against adjusting thermostats and appliance controls are also missing, which matters because step 3 instructs readers to turn off the gas at an appliance.",
+          "resolution": "No change, the card already covers this. The step prohibits to switch anything electrical."
+        },
+        {
+          "text": "Step 3, both, 2 high: The step puts the gas shutoff and the windows before the call",
+          "resolution": "No change, the card already covers this. The step is only for a weak smell without a hiss or doubt, and says not to stay if this cannot be done at once."
+        },
+        {
+          "text": "Step 4, both, high: The card omits an explicit reason to call the emergency number. Queensland requires this call if gas can still be smelled after the supply is turned off. An untrained reader may not recognise this as an uncontrolled leak.",
+          "resolution": "No change, the card already covers this. The step permits the emergency number in every case."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to call for a fire, explosion or uncontrolled leak does not say to call immediately once safely away. Its position after several other instructions may delay the call.",
+          "resolution": "No change, the card already covers this. The step says to leave at once and not to delay."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to take a sick or dizzy person outside comes after the reader has already been told to leave, call and keep people away. It should be clear during evacuation that assistance is given only if safe and without delaying escape.",
+          "resolution": "No change, the card already covers this. The step says to take the person along and not to go back."
+        },
+        {
+          "text": "Step 7, both, high: The instruction for someone who responds poorly or not at all but breathes normally does not explicitly require an emergency call. A reader may have called only the gas service in step 4 and proceed directly to the other card.",
+          "resolution": "No change, the card already covers this. The card for an unconscious person, which the step names, starts with the emergency call."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 9, both, 10 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

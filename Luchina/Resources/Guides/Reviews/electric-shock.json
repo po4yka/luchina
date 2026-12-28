@@ -363,6 +363,35 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "15ef707fc78a3b35",
+      "findings": [
+        {
+          "text": "Step 3, both, high: The instruction to shuffle away with tiny steps has no support in the supplied passages. The only specific escape technique described is jumping with feet close together when an immediate hazard forces someone to leave a vehicle.",
+          "resolution": "No change, the card already covers this. The source of the card about a fallen power line gives the small steps."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to tell the person not to move is unconditional. It could keep someone inside a vehicle during a fire or another immediate danger, for which the source explicitly permits emergency escape.",
+          "resolution": "No change, the card already covers this. The card about a fallen power line, which the step names, has the exit from a vehicle in a fire."
+        },
+        {
+          "text": "Step 4, both, high: The initial assessment omits checking the airway before breathing. Later steps assume the reader can determine whether the airway is open, but the first assessment never directs them to check it.",
+          "resolution": "No change, the card already covers this. The CPR cards, which the step names, open the airway before the check of breathing."
+        },
+        {
+          "text": "Step 5, both, high: The condition “while the airway stays open” could imply that a person with suspected trauma should be turned into the recovery position if the airway closes. The source excludes trauma from the recovery position and gives separate instructions for opening the airway while protecting the neck.",
+          "resolution": "No change, the card already covers this. The card for an unconscious person, which the step names, has the airway with a possible injury."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 12 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
