@@ -107,7 +107,7 @@ final class MapFlowTests: XCTestCase {
         let toggle = app.switches["map.options.images"]
         XCTAssertTrue(app.reach(toggle))
         // The row is a switch that contains the switch itself.
-        (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).tap()
+        (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).flip()
         app.navigationBars.buttons.element(boundBy: 0).tap()
     }
 
@@ -264,7 +264,8 @@ final class MapFlowTests: XCTestCase {
             tap(rhythm)
             // The guide must stay open while the rhythm runs.
             XCTAssertFalse(app.buttons["Stop the rhythm"].waitForNonExistence(timeout: 3), start)
-            for _ in 0 ..< 3 where !app.buttons["public.close"].exists { app.navigationBars.buttons.firstMatch.tap() }
+            // Wait for the end of the animation. Without the wait, a second tap closes Urgent.
+            for _ in 0 ..< 3 where !app.buttons["public.close"].appears(timeout: 2) { app.navigationBars.buttons.firstMatch.tap() }
             app.buttons["public.close"].tap()
             XCTAssertTrue(app.buttons["public.close"].waitForNonExistence(timeout: 8))
             _ = app.navigationBars["Test square"].waitForNonExistence(timeout: 5)

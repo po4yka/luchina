@@ -1,51 +1,54 @@
 {
-  "content": "3334ab3ca51d4271",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "water",
-        "text": "(low) 'suvni' (definite) means a particular water; for water in general drop the suffix; better: Qayerdan suv olsam bo‘ladi?",
-        "resolution": "Changed to: Qayerdan suv olsam bo‘ladi?"
-      },
-      {
-        "phrase": "shelter",
-        "text": "(low) 'saqlanish' reads as guarding against or avoiding a hazard more than finding shelter; better: Xavfdan qayerda panoh topish mumkin?",
-        "resolution": "Changed to: Xavfdan qayerda panoh topish mumkin?"
-      },
-      {
-        "phrase": "language",
-        "text": "(medium) can sound like 'I will not speak in your language'; better: Men sizning tilingizni bilmayman.",
-        "resolution": "Changed to: Men sizning tilingizni bilmayman."
-      },
-      {
-        "phrase": "followed",
-        "text": "(medium) 'ergashib yuribdi' can sound harmless; better: Kimdir meni ta’qib qilyapti.",
-        "resolution": "Changed to: Kimdir meni ta’qib qilyapti."
-      },
-      {
-        "phrase": "followed",
-        "text": "(low) 'ta’qib qilmoq' is bookish and can mean persecution; alternative: Kimdir orqamdan ergashib yuribdi.",
-        "resolution": "Not changed: the alternative can sound harmless."
-      },
-      {
-        "phrase": "stay-with-me",
-        "text": "(low) 'qoling' can sound like staying for good; alternative: Iltimos, yonimda bo‘lib turing.",
-        "resolution": "Changed to: Iltimos, yonimda bo‘lib turing."
-      },
-      {
-        "phrase": "speak-to-woman",
-        "text": "(low) '-moqchiman' states an intention and is not a polite request; better: Ayol kishi bilan gaplashsam bo‘ladimi?",
-        "resolution": "Changed to: Ayol kishi bilan gaplashsam bo‘ladimi?"
-      },
-      {
-        "phrase": "speak-to-woman",
-        "text": "(medium) without context it can be a wish to meet a woman; better: Iltimos, menga yordam beradigan ayol kishi kerak. U bilan gaplashsam bo‘ladimi?",
-        "resolution": "Not changed: the alternative has two sentences, and the source has the same limit. The context tells the reviewer to check this reading."
-      }
-    ]
-  },
-  "review": null
+  "content": "730f57d3b91aafd5",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "water",
+          "text": "(low) 'suvni' (definite) means a particular water; for water in general drop the suffix; better: Qayerdan suv olsam bo‘ladi?",
+          "resolution": "Changed to: Qayerdan suv olsam bo‘ladi?"
+        },
+        {
+          "phrase": "shelter",
+          "text": "(low) 'saqlanish' reads as guarding against or avoiding a hazard more than finding shelter; better: Xavfdan qayerda panoh topish mumkin?",
+          "resolution": "Changed to: Xavfdan qayerda panoh topish mumkin?"
+        },
+        {
+          "phrase": "language",
+          "text": "(medium) can sound like 'I will not speak in your language'; better: Men sizning tilingizni bilmayman.",
+          "resolution": "Changed to: Men sizning tilingizni bilmayman."
+        },
+        {
+          "phrase": "followed",
+          "text": "(medium) 'ergashib yuribdi' can sound harmless; better: Kimdir meni ta’qib qilyapti.",
+          "resolution": "Changed to: Kimdir meni ta’qib qilyapti."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'ta’qib qilmoq' is bookish and can mean persecution; alternative: Kimdir orqamdan ergashib yuribdi.",
+          "resolution": "Not changed: the alternative can sound harmless."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(low) 'qoling' can sound like staying for good; alternative: Iltimos, yonimda bo‘lib turing.",
+          "resolution": "Changed to: Iltimos, yonimda bo‘lib turing."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'ta’qib qilyapti' is official language and can mean persecution; the most natural text is: Kimdir orqamdan qolmay kelyapti.",
+          "resolution": "Changed to: Kimdir orqamdan qolmay kelyapti."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(low) 'istardim' is a soft wish; better: Iltimos, menga ayol kishi yordam bersin.",
+          "resolution": "Changed to: Iltimos, menga ayol kishi yordam bersin."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

@@ -1,8 +1,8 @@
 # Packages
 
-A package adds public content to the app: a map, satellite images, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
+A package adds public content to the app: a map, satellite images, a book, guide updates, a language model or a model for speech recognition. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**No package is available now.** There is no server and no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
+**Two packages are available: the map of Georgia and the satellite images of Georgia, version 1 of each.** [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
@@ -56,12 +56,13 @@ Never change a file below `<id>/<version>/`. Publish a new version.
 | --- | --- |
 | `format` | `1`. The app refuses a different number. |
 | `id` | 1–64 characters: `a`–`z`, `0`–`9`, `.` and `-`. The first character is a letter or a digit. An ID never changes. |
-| `type` | `map`, `book`, `document`, `guides`, `model` or `images` |
+| `type` | `map`, `book`, `document`, `guides`, `model`, `images` or `speech` |
 | `version` | A whole number from 1. Each change of the content or the manifest needs a higher number. |
 | `minimumApp` | Three numbers with dots. An earlier app refuses the package. |
 | `name` | Text for each interface language. `en` is required and is the fallback. |
 | `published`, `reviewed` | Dates as `YYYY-MM-DD`. `reviewed` is optional. For a map, `published` is the date of the data. For images, it is the last day of their period. |
-| `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. |
+| `languages`, `regions` | Language codes and two-letter country codes. Omit the field if it does not apply. `languages` is necessary for the type [`speech`](SPEECH.md#package). |
+| `memory` | Only for the type `model`, and necessary there. The memory in gigabytes that the iPhone must have, a whole number from 1 to 64. An iPhone with less memory cannot start the download. |
 | `license`, `attribution`, `source` | Required text and an HTTPS address. The app shows them before the download. |
 | `redistribution` | Optional. `true` only if the license permits a copy for another person. A missing value means no. Only then can the user [share](SHARING.md#share-nearby) a book. |
 | `size` | The sum of the file sizes in bytes. It is the size of the download and of the installed package. |
@@ -156,22 +157,21 @@ If a private key is lost, do the same steps. If someone else got the key, remove
 
 ## Open the downloads
 
-These points are open. The owner must complete them before a release can accept a package:
+This point is open. The owner must complete it before a release:
 
-- Create the production key and add the public key to `PackageTrust.keys`.
-- Select the hosting and set `PackageTrust.server` to its HTTPS address.
 - Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
-### Recommended hosting
+### Hosting
 
-Use Cloudflare R2 with a custom domain. The figures are from the [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) pages on 26 December 2026.
+The packages are in the public dataset repository [po4yka/luchina-packages](https://huggingface.co/datasets/po4yka/luchina-packages) on Hugging Face. The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The [models](MODELS.md#server) also use Hugging Face. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
 
 | Point | Value |
 | --- | --- |
-| Storage | 10 GB free, then $0.0185 for each GB in a month from 1 January 2027. 200 GB cost about $3.50 in a month. |
-| Data transfer to users | Free. This is the reason for the choice, because one map has several gigabytes. |
-| Requests | 10 million reads in a month are free, then $0.36 for each million. |
-| Public address | Use a custom domain. The `r2.dev` address has a rate limit and is only for tests. |
-| Cache | The Free, Pro and Business plans cache files up to 512 MB. The server sends larger files from the bucket. |
+| Storage | Free for public repositories, without a promised amount. Above some gigabytes, the content must have value for other users. |
+| File size | 500 GB or less. Hugging Face recommends less than 200 GB. |
+| Requests | 3,000 file requests in 5 minutes for each IP address without an account. The limit can change. |
+| Continued downloads | The server sends the app to a file address that is valid for about one hour. The app continues at this address. If the address is no longer valid, the app starts the file again from the first byte. A local server with the same behavior confirmed both cases in the simulator. A pause and a continued download from Hugging Face also worked in the simulator. |
 
-Check the maximum object size and the upload method for files above 5 GB before setup. R2 sees the IP address of the user and the selected package. Turn off request logs that you do not need. GitHub Releases needs no new account, but [limits each file](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) to less than 2 GiB, so it cannot hold large maps or models without splitting.
+Hugging Face gives no guarantee of the service, and the address is in the app. Thus a move to a different server needs a release of the app. Keep a copy of all signed packages, so that a move needs no new build of the data. The signature protects the content on each server. Hugging Face and its delivery network see the IP address of the user and the selected files.
+
+The alternatives are Cloudflare R2 and GitHub Releases. [R2](https://developers.cloudflare.com/r2/pricing/) has 10 GB free, then a price of $0.0185 for each GB in a month from 1 January 2027, and needs a domain. It has the same folders, so it is the first choice for a move. GitHub Releases has no folders and [limits each file](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) to less than 2 GiB.

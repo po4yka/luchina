@@ -110,6 +110,6 @@ To add a line, record it here and in `HELPLINES` in `scripts/verify-regions.py`.
 
 ## Review before distribution
 
-Review the source and the exact written and spoken wording for each country and language. Confirm leading zeros on screen, in the link and in speech. Document conflicts and withhold disputed claims. Do not promise coverage, an answer in a particular language or successful dispatch. Check carrier and territory limits again before release. The source check does not replace independent local review, a native speaker or a medical professional.
+Review the source and the exact written and spoken wording for each country and language. Confirm leading zeros on screen, in the link and in speech. Document conflicts and withhold disputed claims. Do not promise coverage, an answer in a particular language or successful dispatch. Check carrier and territory limits again before release. The project has no external reviewers, so compare each claim with a primary source of that country.
 
 The current data share one review date. Update this date only after checking the full set. Introduce per-record dates and review history before independent downloadable updates. The summaries use the repository license. Linked originals retain their own terms.

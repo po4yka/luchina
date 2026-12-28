@@ -1,21 +1,44 @@
 {
-  "content": "85325561073d8a33",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "police",
-        "text": "(low) 'міліцыя' is right in Belarus only; outside Belarus it sounds dated or odd; better (elsewhere): Калі ласка, выклічце паліцыю.",
-        "resolution": "Kept. The police in Belarus has this name."
-      },
-      {
-        "phrase": "injured",
-        "text": "(medium) 'паранены' suggests a wound from a weapon, but the cause is not known; better: Тут пацярпеў чалавек.",
-        "resolution": "Changed to: Тут пацярпеў чалавек."
-      }
-    ]
-  },
-  "review": null
+  "content": "36cccb90c7c2cfda",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "police",
+          "text": "(low) 'міліцыя' is right in Belarus only; outside Belarus it sounds dated or odd; better (elsewhere): Калі ласка, выклічце паліцыю.",
+          "resolution": "Kept. The police in Belarus has this name."
+        },
+        {
+          "phrase": "injured",
+          "text": "(medium) 'паранены' suggests a wound from a weapon, but the cause is not known; better: Тут пацярпеў чалавек.",
+          "resolution": "Changed to: Тут пацярпеў чалавек."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) can mean persecution over a long time; better: Нехта ідзе за мной.",
+          "resolution": "Not changed: the usual phrase for this danger. The alternative does not show a threat."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(low) can mean a short stay in company; better: Калі ласка, пабудзьце побач са мной.",
+          "resolution": "Not changed: a short stay for protection is the purpose."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(low) 'Я прашу, каб' is formal; better: Калі ласка, няхай мне дапаможа жанчына.",
+          "resolution": "Changed to: Калі ласка, няхай мне дапаможа жанчына."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(low) 'няхай' can sound like an instruction; better: Калі ласка, ці можа мне дапамагчы жанчына?",
+          "resolution": "Not changed: 'Калі ласка' makes the request polite."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

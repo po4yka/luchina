@@ -234,6 +234,23 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e0885b0f046b78fd",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The four-hour discard rule depends on whether ice or gel packs are available, without stating that they must actually have kept the food cold. Readers who have unused or insufficient ice could keep food that spent four hours in an uncooled fridge.",
+          "resolution": "No change, the card already covers this. The first sentence rejects food that was warm for the time limit, with or without ice."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, both, 8 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

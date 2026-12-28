@@ -71,20 +71,19 @@ import XCTest
             slider.adjust(toNormalizedSliderPosition: 0.5)
             let position = slider.value as? String
             XCTAssertNotNil(position)
-            let toggle = joints.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
             XCTAssertTrue(joints.shows("0"))
-            toggle.tap()
+            joints.flip()
             XCTAssertTrue(joints.shows("1"))
             XCTAssertEqual(slider.value as? String, position)
             capture("\(name)-joints")
             slider.adjust(toNormalizedSliderPosition: 1)
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 4))
-            toggle.tap()
+            joints.flip()
             XCTAssertTrue(joints.shows("0"))
             XCTAssertEqual(play.label, "Replay")
             play.tap()
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Pause", timeout: 3))
-            toggle.tap()
+            joints.flip()
             XCTAssertTrue(play.wait(for: \.label, toEqual: "Play", timeout: 3))
             app.navigationBars.buttons.element(boundBy: 0).tap()
         }
@@ -110,7 +109,7 @@ import XCTest
         let position = slider.value as? String
         let option = app.switches["scene.alternate"].firstMatch
         XCTAssertTrue(app.reach(option))
-        option.tap()
+        option.flip()
         XCTAssertEqual(option.value as? String, "1")
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
@@ -139,7 +138,7 @@ import XCTest
         let position = slider.value as? String
         let option = app.switches["scene.alternate"].firstMatch
         XCTAssertTrue(app.reach(option))
-        option.tap()
+        option.flip()
         XCTAssertEqual(option.value as? String, "1")
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
@@ -156,7 +155,7 @@ import XCTest
         let position = slider.value as? String
         let option = app.switches["scene.alternate"].firstMatch
         XCTAssertTrue(app.reach(option))
-        option.tap()
+        option.flip()
         XCTAssertEqual(option.value as? String, "1")
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
@@ -183,7 +182,7 @@ import XCTest
         let position = slider.value as? String
         let order = app.switches["scene.alternate"].firstMatch
         XCTAssertTrue(app.reach(order))
-        order.tap()
+        order.flip()
         XCTAssertEqual(order.value as? String, "1")
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
@@ -235,7 +234,7 @@ import XCTest
         let position = slider.value as? String
         let option = app.switches["scene.alternate"].firstMatch
         XCTAssertTrue(app.reach(option))
-        option.tap()
+        option.flip()
         XCTAssertEqual(option.value as? String, "1")
         XCTAssertNotNil(position)
         XCTAssertEqual(slider.value as? String, position)
@@ -320,7 +319,7 @@ import XCTest
                 if title == "Waiting for a reply" {
                     let reply = app.switches["scene.reply"].firstMatch
                     XCTAssertTrue(reply.isHittable)
-                    reply.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+                    reply.flip()
                     XCTAssertTrue(reply.shows("1"))
                     XCTAssertTrue(play.wait(for: \.label, toEqual: "Replay", timeout: 3))
                     let description = app.staticTexts["scene.description"].firstMatch

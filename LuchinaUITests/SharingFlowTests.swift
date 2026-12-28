@@ -104,7 +104,7 @@ final class SharingFlowTests: XCTestCase {
         let permit = app.switches["carrier.permit"]
         XCTAssertTrue(app.reach(permit))
         // The label of the row is not the control.
-        permit.switches.firstMatch.tap()
+        permit.switches.firstMatch.flip()
         XCTAssertEqual(permit.value as? String, "1")
         capture("permit")
     }

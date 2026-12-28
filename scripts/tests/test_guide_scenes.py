@@ -107,7 +107,7 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_a_study_needs_an_exact_visual_step(self):
         for change, error in [
-            (lambda b, s: b["objects"].pop("missing-child/5"), "without a storyboard"),
+            (lambda b, s: b["objects"].pop("intruder-at-home/6"), "without a storyboard"),
             (lambda b, s: b["objects"].update({"nosebleed/1": "forwardSeat"}), "expected a nonhuman"),
             (lambda b, s: s["roomSurvey"].update(step=4), "wrong step"),
             (lambda b, s: b["objects"].update({"missing-child/5": "tickLift"}), "invalid study|wrong step"),

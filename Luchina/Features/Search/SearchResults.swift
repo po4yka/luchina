@@ -6,6 +6,9 @@ enum SearchTarget: Hashable, Identifiable {
     case record(PlanRecord.Target)
     case place(InstalledPackage, Place)
     case page(InstalledPackage, BookHit)
+    case step(Guide, Int)
+    case passage(InstalledPackage, BookHit, String)
+    case question(String)
 
     var id: String {
         switch self {
@@ -13,6 +16,9 @@ enum SearchTarget: Hashable, Identifiable {
         case let .record(target): "record \(target)"
         case let .place(package, place): "place \(package.folder.path) \(place.id)"
         case let .page(package, hit): "page \(package.folder.path) \(hit.id)"
+        case let .step(guide, step): "step \(guide.id) \(guide.version) \(guide.title) \(step)"
+        case let .passage(package, hit, text): "passage \(package.folder.path) \(hit.id) \(text)"
+        case let .question(text): "question \(text)"
         }
     }
 
@@ -28,6 +34,9 @@ struct SearchTargetView: View {
         case let .record(record): PlanRecordView(target: record)
         case let .place(package, place): FoundPlace(package: current(package), place: place)
         case let .page(package, hit): BookView(package: current(package), page: hit.path)
+        case let .step(guide, step): GuideView(place: OpenGuide(guide: guide, step: step))
+        case let .passage(package, hit, text): BookView(package: current(package), page: hit.path, passage: text)
+        case let .question(text): AnswersView(question: text)
         }
     }
 
