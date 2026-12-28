@@ -71,6 +71,15 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         }
     }
 
+    /// A tracker and a monitored phone need different actions.
+    @Test(arguments: AppLanguage.allCases)
+    func aTrackerAndAPhoneFindTheirOwnGuide(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for query in try Queries.load(language).other where ["hidden-tracker", "phone-surveillance"].contains(query[1]) {
+            #expect(search.find(query[0]).first?.id == query[1], "\(query)")
+        }
+    }
+
     @Test(arguments: AppLanguage.allCases)
     func theEmergencyCallIsFirstWithoutApprovedGuides(_ language: AppLanguage) throws {
         let search = GuideSearch(app(language), library: reviewed), shown = Set(reviewed.guides.map(\.id) + ["emergency-call"])
