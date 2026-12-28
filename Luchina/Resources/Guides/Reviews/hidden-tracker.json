@@ -1,5 +1,5 @@
 {
-  "content": "0b193b3f8f3ec5af",
+  "content": "312de9d771e5c9b1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -77,6 +77,720 @@
         {
           "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
           "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0b193b3f8f3ec5af",
+      "findings": [
+        {
+          "text": "Step 0, ru, medium: The Russian title states that someone is tracking the reader with a tracker. The English title does not assert that tracking is taking place, and Apple describes innocent explanations for an alert.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The scope omits hearing an unfamiliar tracker sound without receiving a notification or finding a device. Apple treats this as a separate way to discover possible tracking.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The scope includes people who receive tracker alerts without limiting them to iPhone users, but the card provides no Android detection instructions. Apple describes automatic alerts on Android 6.0 or later and a manual scan option.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The scope refers to current iOS versions without giving the minimum versions for different tracker types. Readers with older phones cannot tell which alerts their phones support.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The interface says that a call stays in the phone's call history without qualification. The passages establish that stalkerware can monitor call history, but do not establish that every call necessarily remains there.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: If the interface messages about silence or trying the sound again appear on this card, readers could confuse the app's sound controls with the tracker's Play Sound function. The supplied interface text does not distinguish the two.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, high: For immediate danger, the card presents calling the police as an alternative to calling the emergency number. The stalking guidance specifically directs readers in immediate danger to the emergency number, and the alternative could lead them to use a non-emergency contact.",
+          "resolution": "Not changed. In some countries the police have their own urgent number, and both calls get help."
+        },
+        {
+          "text": "Step 1, ru, low: «Людное место» means a place with many people, while the English text and Apple specify a public place. The Russian wording may unnecessarily exclude a safe public location with few people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The card tells readers to contact a helpline or the police for safety planning before explaining that a monitored phone can expose those communications. The safer-device warning should precede the first non-emergency request for help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to plan safety with a helpline or the police makes outside assistance sound mandatory before taking action. The passages recommend considering the risk and making a safety plan, with an advocate as an available source of help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The passages identify victim advocates as people who can help make a safety plan. They do not establish that police everywhere provide this planning service.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The warning covers deleting, blocking or switching off anything on the phone. This is broader than the source warnings about changes that affect access, sharing, monitoring or evidence, and could discourage unrelated protective actions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits Apple's warning that changing sharing arrangements can cause the reader to lose access to important information or tools. It also omits the warning that individual apps can have their own notification settings for changes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The card does not establish at this point that evidence should be documented before removing a device or changing the other person's access to location information. The later photograph requirement covers disabling a tracker but does not clearly cover all removal and access changes.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: The safer-device test mentions past access but does not explicitly require that the person also has no access now. NNEDV specifies both past and current access.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not warn that the person may have access to cloud accounts even without monitoring software on the device. Using another device alone may leave activity visible through an accessible account.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, en, low: “Also not remotely” is awkward and may obscure the requirement to exclude both physical and remote access. The Russian wording expresses this more clearly.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits Find Nearby or Find as an alternative to playing a sound when the function is available. This removes a way to locate certain devices using distance and direction on supported iPhones.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the instruction to listen for the sound and the option to play it again if more time is needed to locate the item.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: Apple gives the possible explanations when the Play Sound option is unavailable. The card applies them to any inability to play a sound, which also suggests other playback failures have the same explanations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the overnight condition associated with Apple's explanation that the identifier might have changed. It also leaves the technical term “identifier” unexplained.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, ru, low: «У трекера сменился идентификатор» can read as a confirmed change, while the English version explicitly says the identifier may have changed. The Russian list would be clearer if the last possibility also used an explicit expression of uncertainty.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 4, both, medium: The search instruction is limited to pockets, bags and the car. Apple also says to check the person and anything in their possession that could contain the device, especially places they rarely check.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card directs readers to search when they cannot play or hear a sound, but it does not explicitly cover hearing the sound without locating the item. It also removes Apple's condition that the reader believes the item is still with them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The card gives no way to reopen a dismissed alert. Apple provides a route through Find My and the Items tab to review items previously detected with the reader.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card does not explain that the map's red dots show where an item was detected near the reader and do not show when its owner viewed its location. A reader using the alert map could mistake detections for evidence of active viewing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, ru, low: «Вам страшно за свою безопасность» puts the emphasis on feeling afraid. The English text and Apple cover feeling unsafe or believing there is a safety risk, even without pronounced fear.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 4, ru, low: The repeated instruction to go to a «людное место» narrows Apple's safe public location to a place with many people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, high: The identification procedure is presented for any tracker, including the GPS devices covered by the card. Apple describes this procedure for AirTags, Find My accessories and compatible Bluetooth devices, and does not establish that an arbitrary tracker can be identified this way.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction to hold the phone near the item until a notification appears. For an AirTag, Apple also specifies the white side, which matters when the reader cannot obtain a notification.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not say that tapping the notification opens a website. An offline reader may expect the information to appear within the phone or the safety app, and a monitored website visit can be visible to the other person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: When the original phone may be monitored, the card stops at taking a photograph with another device. It omits the option to use a safer NFC-capable smartphone to obtain AirTag information and preserve identifying details.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the Identify Found Item option at the bottom of the Items tab in Find My. This provides another way to obtain information about supported items.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, high: The card does not specify that the screenshot should capture the serial number or device ID and available owner information. Police may need the serial number as well as the physical device, and a photograph of the tracker alone may not preserve these details.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the explanation that the displayed phone-number digits or obscured email address may help identify the registered owner. It also omits the possibility of a lost-item message, which can help explain an unexpected discovery.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to report and keep every found tracker for the police is unconditional, even after the card acknowledges borrowed items. Apple makes law-enforcement contact conditional on a safety concern and says the physical item may be needed.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, medium: The English warning applies before moving the tracker at all. «Прежде чем уносить его» means before carrying it away and may allow the reader to move or remove it first.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 5, ru, low: «Не подносите к трекеру именно этот телефон» prohibits bringing the phone close to the tracker, while the English instruction prohibits scanning it with that phone. The passages support avoiding monitored activity but do not establish a danger from proximity alone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, high: The card makes saved photographs an absolute prerequisite for disabling the tracker. The sources recommend documenting evidence and considering safety, but do not require photographs specifically or say to leave tracking active if photographs cannot be obtained safely.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, high: The statement that the owner no longer sees the tracker's location after disabling it is stronger than Apple's statement that the owner stops receiving updates on its current location. Readers could wrongly conclude that previously disclosed locations are no longer visible.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: The card applies Apple's location-sharing and disabling claims to all trackers. The supplied instructions and outcomes cover specified Apple and compatible Bluetooth devices, not every hidden GPS or other tracker.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to ask police before taking a tracker home or to a secret location is a safety inference rather than a procedure stated in the passages. It does not explicitly warn that carrying an active tracker there can disclose that location even after asking for advice.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the actual control name, Instructions to Disable, and the instruction to follow the onscreen steps. Saying that the information page usually contains instructions gives an unsupported frequency and may leave an untrained reader unable to find them.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits Apple's warning that third-party disabling instructions come from the respective tracking network, have not been certified by Apple and may be unavailable or unavailable in the reader's language.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card omits that disabling the item also stops further unwanted tracking alerts for that item. Readers may otherwise expect continued notifications.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, ru, low: In «владелец может видеть, где он находится», the pronoun «он» can refer to either the owner or the tracker. Repeating «трекер» would remove the ambiguity.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 7, both, medium: The claim that an alert comes only after a tracker has moved with the reader for some time excludes another AirTag alert condition. Apple says an awake iPhone can also display an alert when a separated AirTag emits a sound indicating that it moved.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card describes movement over time as the sole alert condition without explaining the Unknown Accessory Detected alert. Apple describes that alert when certain nearby accessories are detected but Find My has trouble connecting to them or the server.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The settings list omits the separate Significant Locations setting that Apple describes for notifications on arrival at a significant location such as home. The two Apple passages give different System Services instructions, and the card presents only one.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card names the required settings without giving the full paths through Settings or identifying Allow Notifications as the switch to enable under Tracking Notifications. These omissions make the procedure harder to follow offline.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The sound warning refers to trackers generally. Apple describes sound behavior for specified devices and compatible accessories, so readers should not expect every hidden tracker to make a sound when moved.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: The warning about ineffective phone settings mentions only Bluetooth. Apple also explicitly warns that turning off Location Services or disabling the Find My network on the reader's device does not stop the owner from locating the specified items.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: The Bluetooth warning is stated for every tracker, while Apple's explicit warning covers AirTags, AirPods and Find My network accessories.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits vehicle tracking through roadside-assistance or safe-driver services. Someone whose location is known only during car journeys could wrongly concentrate on finding a physical tracker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the option to ask the mobile provider about active location-sharing services, particularly when the reader shares or previously shared a family plan with the other person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The suggested professional search is limited to the car. NNEDV also describes help checking other belongings and names a private investigator as another possible source of assistance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the possibility that friends or family are providing information to the person. This is relevant both to identifying the source and to deciding whom to tell in step 10.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The alternatives “only when you are in the car” and “always” leave out the source's explicit comparison with being followed on foot. A reader who is tracked in several situations but not continuously may not recognize the second pattern.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 8, en, low: “If only when you are in the car” and “If always” are heavily shortened conditions. Repeating what the person knows would make the decision easier to follow under stress.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 8, ru, low: «Если только когда вы в машине» and «Если всегда» are elliptical and awkward, particularly the sequence «если только когда». Repeating the predicate would make the conditions clearer.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 9, both, high: The instruction to take screenshots comes before the warning that a monitored phone can expose them. The safer-device or paper option should come first, with an explicit warning against creating sensitive records on a suspected monitored device.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits that screenshots are saved to the Photos library by default. This matters because stalkerware can access photos and the reader may incorrectly assume that a screenshot remains only in the app.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card instructs untrained readers to take screenshots in steps 5 and 9 without giving Apple's button combinations for iPhones with Face ID or a Home button.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The evidence list does not explicitly include emails, separate copies of emails or the advice to retain distressing correspondence. The general term “messages” may not convey all of these instructions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the Northern Ireland guidance to record telephone conversations if possible. The passage does not establish that recording is appropriate or permitted in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, en, low: “Keep it where this person cannot get to it” has an unclear antecedent after references to paper, a device, notes and screenshots. The Russian text more clearly identifies the records as what must be protected.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 10, both, medium: The unconditional instruction to report applies even to an unexplained alert or a borrowed item without evidence of stalking. The stalking guidance addresses people being stalked, while Apple conditions police contact on a safety concern.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, high: The card adds an exception about sudden silence being dangerous to the source's unconditional advice against engagement or replies. NNEDV discusses escalation after loss of access, but does not specifically advise continuing communication pending advice, which readers could infer here.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the broader instruction not to engage with the stalker and does not name calls, texts and emails as forms of contact to avoid. Avoiding confrontation and replies alone may be understood to permit initiating contact.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, ru, medium: «Не вступайте в конфликт» means avoid getting into a conflict. It is narrower than the English prohibition on confronting the person and could be understood to allow a calm confrontation.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 10, both, low: The instruction to ask contacts not to pass on any information is broader than NNEDV's explicit advice about protecting an address. The passages identify information gathering through other people but do not prescribe a blanket prohibition on sharing any information.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The final reference to a helpline does not repeat the availability condition from step 2. Someone reading this step independently could assume that a suitable service exists in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card omits the option to contact the telephone provider to ask whether it can act against unwanted calls. The source presents this as an inquiry, without guaranteeing that the provider can help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3b7b6839f411ca71",
+      "findings": [
+        {
+          "text": "Step 10, both, medium: The card adds an unsupported condition about sudden silence and then limits 'do not contact or confront, do not answer' to 'other cases', while the source states it without exception. A reader can understand that confronting or answering the person is acceptable when silence seems dangerous, and the card does not say what to avoid in that case.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 5, both, medium: Telling the police and keeping the tracker is conditional on the tracker not coming with a borrowed item, and nothing is said for the other case. The borrowed item (car, bag, gift) can belong to the person who tracks the reader, and the sources advise contacting law enforcement whenever the reader feels unsafe, with no such condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: The warning not to go home or to a secret place is only about a tracker the reader has found and wants to take along. A reader who got an alert but cannot find the tracker is not told that it can show a secret place to its owner.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The card omits Find Nearby (Precision Finding), which the sources give as a way to locate the tracker when it is available, for example when Play Sound does not help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The changed-identifier explanation loses its condition: the source says the identifier might have changed if the tracker was with you overnight.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'If you cannot play a sound, the tracker may no longer be with you' comes before the instruction to search, which is worded only for failing to find it 'by its sound'. A stressed reader without the Play Sound option can stop searching; the source applies the search to any failure to play, hear or locate, if the reader believes the item is still there.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card omits that the top of the iPhone should be held near the white side of an AirTag.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The bans on scanning with a monitored phone and the instruction to photograph the tracker are not stated in the passages; also no way is given to read the serial number and owner data with a safe NFC device when the phone is monitored.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: Before disabling, the card asks only for saved photos 'if possible'; the source asks to take a screenshot of the item and owner information for the records, which a photo of the tracker does not contain.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The claim that the owner still knows the places seen before has no direct support in the passages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the source setting to turn on Significant Locations to be notified on arrival at places such as home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The required settings are listed without where to find them (Settings paths), so a stressed reader may not be able to check them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: For location through a car, the card omits roadside assistance or safe driver services, and for phones it omits asking the mobile provider about location sharing, especially on a family plan.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: 'Block' is not in the passages, and the source warning to think about safety before looking for stalkerware (not only before removing it) is not carried over.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 2, en, low: 'Ask for help from another device' is awkward and can be read as asking the device for help; 'use another device to ask for help' is clearer (the Russian is clear).",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 0, both, low: The English title 'Hidden tracker' is neutral, but the Russian title states that the reader is being tracked with a tracker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, ru, low: The Russian scope lists three conditions without a conjunction between the first two ('где вы, если пришло'), which reads as one nested condition; 'где вы, или если пришло' is clearer.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d535e119d3662d5d",
+      "findings": [
+        {
+          "text": "Step 5, both, medium: If the phone may be monitored, the card only says to photograph the tracker with a safe device. It does not say that a safe NFC-capable phone held near the tracker can open its serial number and owner digits, which the police may need and which the reader otherwise does not record.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: The card says Bluetooth, Location Services and Find My iPhone 'must be on' with no caution for a phone that may be monitored or has location sharing set up. A reader who switches them on can let the person see where the phone is.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: The card says to save evidence first, but the warning not to make screenshots on a monitored phone comes only in step 9, after the actions of steps 4 and 5.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source says the identifier might have changed if the tracker was with you overnight. The card drops this condition.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the Find Nearby (Precision Finding) option that helps to locate the item when it is available.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say how to see a dismissed or earlier alert again (Find My, Items, Items Detected With You).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card says the owner may be near but gives no action for that case; the safe-place advice applies only if the reader cannot find the tracker and does not feel safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice about a safe place and a secret address covers only a tracker that was found (step 6). A reader with an alert and no tracker found is not told to avoid going to a secret place.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The card omits that the top of the iPhone must be near the white side of an AirTag, so the scan can fail.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Do not scan the tracker with this phone' and 'no harmless explanation' are not stated in the passages; the source condition for contacting the police is that you feel your safety is at risk.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The source says to take a screenshot of the item and owner information before disabling. The card asks only for photos of the tracker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'If possible after you have saved photos of it: the owner then gets no new locations' can be read as if saving photos stops the owner's updates. 'Then' must clearly refer to disabling.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card omits that after disabling, you also get no more unwanted tracking alerts for this item.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'The owner still knows the places that they saw before' is not stated in the passages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source also asks to turn on Significant Locations to be notified on arrival at a significant location such as home. The card omits it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: 'An item in your bag' (RU 'вещи в сумке') does not say that it means a tracker carried in the bag.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The card omits that car location tracking can come from a roadside assistance or safe driver service, and that the mobile provider can tell whether location sharing is in use. A search for a physical tracker alone can miss these.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: 'If the phone is not monitored, take screenshots' requires certainty that the reader cannot have; step 5 says 'if you do not think that the phone is monitored'.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 9, both, low: The card does not warn that screenshots are saved to Photos, which a person with account access may see, even if the phone itself is not monitored.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: 'Do not answer them either, but if sudden silence can be dangerous...' gives the order before its exception; a reader who already answers may stop at once. Put the condition first.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, ru, low: 'Ничего у него не выясняйте' (do not find anything out from them) is not the same as 'do not confront'.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "bff4682ca97410c2",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: The warning not to take a tracker home or to a secret place is given only for a tracker that was found. A reader who got an alert or suspects a tracker but cannot find it (steps 4, 7, 8) is not told to avoid going to a place that must stay secret, although the owner may see the location.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, low: Step 3 says 'First save evidence' without saying not to record it on a monitored phone; that warning comes only in step 9, so a reader may take screenshots or notes on the monitored phone first.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source offers Find Nearby (Precision Finding), where available, as a second way to locate the item; the card gives only Play Sound.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The condition on the identifier change is dropped: the source says the identifier might have changed if the item was with you overnight.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say how to open the alert again if it was dismissed or missed (Find My, Items, Items Detected With You).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Hold the top of the phone near it' omits that an AirTag must be approached near its white side; the reader may get no notification and think it does not work.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'If there is no harmless explanation for the tracker ... tell the police' adds a condition that is not in the passages and can lead the reader to dismiss a real tracker; it also differs from the unconditional report in step 10.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'Disable it ... after you have saved photos of it: the owner then gets no new locations' reads as if the loss of locations follows from saving photos, not from disabling. 'The owner still knows the places that they saw before' is not stated in the passages.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The list of settings for alerts omits Significant Locations (System Services), which the source gives so that you are notified when you arrive at a place such as home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card says these settings 'must be on' with no caution for a monitored phone or shared location, where turning on Location Services can show the person where you are.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: The source also says that disabling the Find My network on your device does not stop the owner from seeing the item's location; the card omits this case. It also extends the statement from Apple items to every tracker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: Car location can also come from a roadside assistance or safe driver service, and a phone provider or family plan may share location; neither is mentioned (the linked phone card does not mention them either).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: 'Tell friends, neighbours and colleagues' (RU 'Расскажите друзьям ...') does not say what to tell them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, ru, low: 'Ничего у него не выясняйте' means 'do not try to find anything out from him' and is weaker than 'do not confront'; a reader may still go to accuse the person.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 2, ru, low: EN gives the friend's phone or public computer as examples; RU drops 'for example' and reads as if these are the only safe devices.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, ru, low: The RU title 'За вами следят с помощью трекера' states that the reader is being tracked, while the EN title is neutral ('Hidden tracker').",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b716a83f1c0d6882",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: The step says Location Services, Bluetooth and Find My iPhone must be on, with no warning that turning them on can restart location sharing with the person who tracks you, or be noticed by that person, especially on a monitored phone. Step 3 warns only about deleting, blocking or switching off.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, medium: The Russian text adds a warning that is not in the English text: do not tell the person that you know about the tracking. The passages only say not to confront, engage or respond, and the English reader does not get this warning.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The step tells the reader to tap Play Sound without a warning that the sound can show a person nearby that the tracker was found, and without the source advice to consider safety before making changes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step omits Find Nearby (Precision Finding), which can locate an unknown AirTag when the sound does not help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source limits the changed identifier to the case when the item was with you overnight; the card drops this condition.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The step opens with 'if you find a tracker and this phone may be monitored', so the photo, scan and police instructions that follow can be read as applying only to a monitored phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The step does not say to hold the phone near the white side of an AirTag, so the scan can fail.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: 'Коснитесь его' after 'уведомление' is ambiguous: a stressed reader can understand it as 'touch the tracker' (the same applies less strongly to English 'tap it').",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: 'Если безобидного объяснения трекеру нет' is ungrammatical or unnatural; use 'безобидного объяснения появлению трекера нет'.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 5, both, low: 'If there is no harmless explanation for the tracker' is a condition that is not in the passages and can delay contact with the police while the reader looks for an explanation.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: Before disabling, the step asks only for photos of the tracker and does not repeat that the serial number and owner information should be recorded (step 5 covers the screenshot only if the information opens on a safe phone).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The settings have no path (Settings, Privacy & Security, Location Services, System Services; Notifications, Tracking Notifications), so an untrained reader may not find them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The step omits the Significant Locations setting that the newer Apple page lists for alerts on arrival at places such as home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The step omits other location sources from the passage: car roadside assistance or safe driver services, and asking the mobile provider about sharing, for example in a family plan (the linked phone card covers only the provider).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: 'Keep all records where this person cannot get to them' is not stated in the passages (safe but unsupported).",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: 'Если слежки за телефоном не подозреваете' is unnatural wording and can be read as surveillance for the phone; 'Если не думаете, что за телефоном следят' is clearer.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 0, both, low: The titles differ in meaning: English 'Hidden tracker', Russian 'You are being followed with a tracker', which states surveillance as a fact.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "312de9d771e5c9b1",
+      "findings": [
+        {
+          "text": "Step 0, ru, low: The Russian title 'За вами следят с помощью трекера' states that the reader is being tracked, while the English 'Hidden tracker' names only the topic; the scope includes cases, such as a single alert, where the item may be borrowed or harmless.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, en, low: 'Choose one that this person cannot get into now and never could' is hard to parse under stress and says 'never could' (ability) where the source and the Russian say the person never had access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian text drops 'for example': 'с телефона друга или общественного компьютера' reads as the only two allowed devices.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step gives only Play Sound and omits the Find Nearby (Precision Finding) option that both Apple pages offer to locate the item.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source says the identifier may have changed if the tracker was with you overnight; the card drops this condition, so the reader cannot judge whether that explanation applies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step does not say how to open a dismissed or missed alert again in the Find My app (Items, then the detected items).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The warning 'if you cannot find the tracker, do not go to a place that must stay secret' is not stated in the passages; it is an inference from the owner being able to see the location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The step opens with 'If you find a tracker and this phone may be monitored', so a reader who does not think the phone is monitored may skip the whole step; the photo, scan, screenshot and police advice apply to both cases.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Take a photo of the tracker' does not say with which phone, although photos taken on a monitored phone can be seen; only the context suggests the safe phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: For an AirTag the source says to hold the phone near the white side; the card omits this, so the scan can fail.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: 'сохраните трекер для неё' is awkward and the pronoun is easy to lose; 'сохраните трекер, чтобы передать полиции' is clear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The colon in 'after you have saved photos of it: the owner then gets no new locations' attaches the consequence to saving photos, not to disabling the tracker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: Before disabling, the step asks only for photos of the tracker, while the source says to keep a screenshot of the item and owner information for your records.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The source says that after disabling, you also stop receiving unwanted tracking alerts for this item; the card omits this.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'The owner still knows the places that they saw before' is not stated in any passage.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The list of settings omits Significant Locations, which the current Apple page says to turn on to be notified on arrival at a significant place such as home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The last sentence omits that disabling the Find My network on your iPhone also does not stop the owner seeing the item, and applies to any 'tracker' a statement the source makes about AirTag, AirPods and Find My accessories.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: For tracking only in the car, the card names only a hidden tracker and omits that the car's roadside assistance or safe driver service can report the location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The step omits the advice to ask the mobile provider whether location sharing services are in use, especially on a family plan with the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, ru, low: 'доступе к геопозиции через приложение или учётную запись' means access to location; the English says location sharing, so 'передаче геопозиции' is the matching term.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: 'Tell friends, neighbours and colleagues whom you trust' / 'Расскажите друзьям...' has no object; the source says to tell them about the stalking, so 'about it' / 'об этом' is missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
     }
