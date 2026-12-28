@@ -1,5 +1,5 @@
 {
-  "content": "6ac407c7fb3a1db5",
+  "content": "b37551e209d88ddb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2380,6 +2380,43 @@
         },
         {
           "text": "Interface, both, minor: The card has \"medical\": true, so the app shows 'Not reviewed by a medical professional' on a legal card. This is irrelevant and can suggest that the law content had some other review; the relevant notice is that no lawyer checked it.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6ac407c7fb3a1db5",
+      "findings": [
+        {
+          "text": "Step 10, both, major: In advice about carrying a thing for protection, the card gives the folding-knife exception without saying that a knife carried or used for self-defence is not covered by it or may count as a weapon. 'Only for such a knife, not for weapons' is unclear, and a reader can conclude that carrying a small folding knife for protection is legal.",
+          "resolution": "The exception for a folding knife is no longer in the text."
+        },
+        {
+          "text": "Step 11, both, minor: 'If you used force, ask a lawyer for advice as soon as you can' is not in either cited passage; neither mentions a lawyer after an attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: 'The law in France starts from the view that it was self-defence' does not say that this is only a presumption that can be disproved. A reader can think that force at night or against violent theft is always lawful, without limit.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The Russian threat example is narrowed to words that the attacker will kill you now. The source also includes a stated intent to cause life-threatening injury at once, and a threat to another person.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: For Turkmenistan the card says the limit applies when there is no direct threat of life-threatening violence. Part 2, which sets the limit, says 'threat' without 'direct'; only part 1 says 'direct'.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, en, minor: The same legal condition (Russian 'непосредственная угроза', also the same word in the Russian card) is 'direct threat' for Kazakhstan in step 2 but 'immediate threat' for Kazakhstan and Russia in step 6. An English reader can think that these are different tests.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: On this legal card the app shows 'Not reviewed by a medical professional' (the card is marked medical: true). The notice is irrelevant and can suggest that another professional, such as a lawyer, did review it, although the scope says that no lawyer did.",
           "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
