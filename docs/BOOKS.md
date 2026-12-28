@@ -4,7 +4,7 @@ The offline library shows reference books in the ZIM format of Kiwix. It is in N
 
 Books are reference material. Luchina has not reviewed them. Each screen of the library says this and tells the user never to use a book to calculate a dose. Books are not in Urgent, and no calculation of the app reads them.
 
-**No book is available now.** Books use the [package format](PACKAGES.md), which has no production key and no server. The Books screen says this.
+**No book is available now.** Books use the [package format](PACKAGES.md), but the [server](PACKAGES.md#hosting) has no book.
 
 ## Books and packages
 

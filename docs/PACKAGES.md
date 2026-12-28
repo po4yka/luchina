@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**No package is available now.** The server has no packages, and there is no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
+**Two packages are available: the map of Georgia and the satellite images of Georgia, version 1 of each.** [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains the production key and the address of the [server](#hosting). A version of the app without this key refuses each package. The checks on a physical iPhone are open. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
@@ -156,10 +156,8 @@ If a private key is lost, do the same steps. If someone else got the key, remove
 
 ## Open the downloads
 
-These points are open. The owner must complete them before a release can accept a package:
+This point is open. The owner must complete it before a release:
 
-- Create the production key and add the public key to `PackageTrust.keys`.
-- Sign the first packages and publish them on the [server](#hosting).
 - Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
 ### Hosting
@@ -171,7 +169,7 @@ The packages are in the public dataset repository [po4yka/luchina-packages](http
 | Storage | Free for public repositories, without a promised amount. Above some gigabytes, the content must have value for other users. |
 | File size | 500 GB or less. Hugging Face recommends less than 200 GB. |
 | Requests | 3,000 file requests in 5 minutes for each IP address without an account. The limit can change. |
-| Continued downloads | The server sends the app to a file address that is valid for about one hour. The app continues at this address. If the address is no longer valid, the app starts the file again from the first byte. A local server with the same behavior confirmed both cases in the simulator. The app has not used Hugging Face yet. |
+| Continued downloads | The server sends the app to a file address that is valid for about one hour. The app continues at this address. If the address is no longer valid, the app starts the file again from the first byte. A local server with the same behavior confirmed both cases in the simulator. A pause and a continued download from Hugging Face also worked in the simulator. |
 
 Hugging Face gives no guarantee of the service, and the address is in the app. Thus a move to a different server needs a release of the app. Keep a copy of all signed packages, so that a move needs no new build of the data. The signature protects the content on each server. Hugging Face and its delivery network see the IP address of the user and the selected files.
 
