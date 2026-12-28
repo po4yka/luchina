@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "powerplug.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -51,6 +51,15 @@
       "region": "AU",
       "published": "2025-04-01",
       "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "humalog": {
+      "title": "HUMALOG (insulin lispro) prescribing and patient information",
+      "publisher": "DailyMed, US National Library of Medicine",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f",
+      "region": "US",
+      "published": "2026-06-16",
+      "checked": "2026-12-28",
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
@@ -102,6 +111,18 @@
       "unit": "day",
       "source": "ndss",
       "quote": "(up to 25°C) for up to 28 days"
+    },
+    "hot": {
+      "amount": 37,
+      "unit": "celsius",
+      "source": "humalog",
+      "quote": "if it has been exposed to temperatures higher than 98.6°F (37°C)"
+    },
+    "hot-f": {
+      "amount": 98.6,
+      "unit": "fahrenheit",
+      "source": "insulin",
+      "quote": "If the pump insulin is exposed to temperatures above 98.6°F, throw it away"
     }
   },
   "title": {
@@ -159,7 +180,7 @@
     },
     {
       "text": {
-        "en": "Run a generator only outdoors, {away} metres ({away-feet} feet) or more from buildings, windows, doors and attached garages, exhaust away from windows and doors. Never indoors or in a garage, even with doors open: its carbon monoxide can kill. See the card “Use a generator safely”.",
+        "en": "Run a generator only outdoors, {away} metres ({away-feet} feet) or more from buildings, windows, doors and attached garages, exhaust away from windows and doors. Never indoors, in a basement or in a garage, even with doors open: its carbon monoxide can kill. See the card “Use a generator safely”.",
         "ru": "Генератор ставьте только на улице, не ближе {away} метров ({away-feet} футов) от зданий, окон, дверей и пристроенного гаража, выхлопом в сторону от окон и дверей. Не включайте в доме, подвале и гараже, даже с открытыми дверями: угарный газ убивает. См. карточку «Как безопасно пользоваться генератором»."
       },
       "support": [
@@ -251,8 +272,8 @@
     },
     {
       "text": {
-        "en": "Insulin pump: discard insulin in the reservoir, tubing and catheter after {pump} hours, unless the pump instructions differ, and at once if it got hot; the storage times below are not for it. If the pump fails or supplies run out, you may need injections: ask a doctor at once and check blood sugar often.",
-        "ru": "Помпа: инсулин в резервуаре, трубках и катетере выбрасывайте через {pump} часов, если инструкция не говорит иначе, и сразу, если нагрелся; сроки ниже не для него. Если помпа отказала или нет расходных материалов, могут понадобиться уколы: сразу спросите врача и чаще проверяйте сахар в крови."
+        "en": "Insulin pump: discard insulin in the reservoir, tubing and catheter after {pump} hours, unless the pump instructions differ, and at once if it was in heat above {hot} °C ({hot-f} °F); with no other insulin, do the previous step first. The storage times in the next step are not for it. If the pump does not work properly or supplies run out, you may need injections: ask a doctor at once and check blood sugar often.",
+        "ru": "Инсулиновая помпа: инсулин в резервуаре, трубках и катетере выбрасывайте через {pump} часов, если инструкция помпы не говорит иначе, и сразу, если он был в тепле выше {hot} °C ({hot-f} °F); если другого инсулина нет, сначала предыдущий шаг; сроки хранения из следующего шага не для него. Если помпа плохо работает или нет расходных материалов, могут понадобиться уколы: сразу спросите врача и чаще проверяйте сахар в крови."
       },
       "support": [
         {
@@ -262,12 +283,16 @@
         {
           "source": "insulin",
           "passage": "Insulin Pumps"
+        },
+        {
+          "source": "humalog",
+          "passage": "How should I store HUMALOG?"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep insulin in the fridge at {cold-low} to {cold-high} °C. Never use insulin that has been frozen. Insulin in use or kept outside the fridge can be at room temperature, up to {warm} °C, for {days} days. Without a fridge, keep all insulin cool, out of the sun. Discard diluted insulin, or insulin moved from its vial, within {weeks} weeks.",
+        "en": "Keep insulin in the fridge at {cold-low} to {cold-high} °C. Never use insulin that has been frozen. Insulin in use or kept outside the fridge can be at room temperature, up to {warm} °C, for up to {days} days. Without a fridge, keep all insulin as cool as possible, out of the sun. Discard diluted insulin, or insulin moved from its vial, within {weeks} weeks.",
         "ru": "Держите инсулин в холодильнике при {cold-low}–{cold-high} °C. Замерзавший не используйте. Инсулин, которым пользуетесь или который хранится вне холодильника, может быть при комнатной температуре, не выше {warm} °C, до {days} дней. Без холодильника держите весь инсулин как можно прохладнее, не на солнце. Разбавленный или извлечённый из флакона выбросьте не позже чем через {weeks} недели."
       },
       "support": [
