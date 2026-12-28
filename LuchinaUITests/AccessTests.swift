@@ -477,7 +477,7 @@ final class AccessTests: XCTestCase {
 
     private func flip(_ toggle: XCUIElement, in app: XCUIApplication) {
         for _ in 0 ..< 5 where !(toggle.exists && toggle.isHittable) { app.swipeUp(velocity: .slow) }
-        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        toggle.flip()
     }
 
     private func attach(_ app: XCUIApplication, _ name: String) {
@@ -671,7 +671,7 @@ final class InventoryFlowTests: XCTestCase {
         tap(app.buttons["tool.light"])
         let light = app.switches["light.steady"].firstMatch
         XCTAssertTrue(light.appears())
-        light.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        light.flip()
         XCTAssertTrue(light.becomesHittable(timeout: 4))
         XCTAssertTrue(light.shows("1"))
         tap(app.tabBars.buttons["Supplies"])
@@ -688,7 +688,7 @@ final class InventoryFlowTests: XCTestCase {
         XCTAssertFalse(app.buttons["editor.save"].isEnabled)
         let toggle = app.switches["medicine.confirmGeneric"].firstMatch
         XCTAssertTrue(toggle.appears())
-        toggle.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        toggle.flip()
         save()
         tap(app.buttons["cabinet.record"].firstMatch)
         // The form loads the saved values. That is not a change, so Cancel does not ask.
@@ -895,6 +895,9 @@ extension XCUIElement {
         Thread.sleep(forTimeInterval: seconds)
         return exists
     }
+    /// Moves a switch. A row is also a switch, and its control is at the trailing edge.
+    /// A tap is only 50 ms long. UIKit can ignore it if the app is busy during this time, so this holds longer, as a finger does.
+    func flip() { coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).press(forDuration: 0.2) }
     /// The new value can come after the tap.
     func shows(_ value: String, timeout: TimeInterval = 8) -> Bool {
         let change = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: self)

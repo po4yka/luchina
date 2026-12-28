@@ -107,7 +107,7 @@ final class MapFlowTests: XCTestCase {
         let toggle = app.switches["map.options.images"]
         XCTAssertTrue(app.reach(toggle))
         // The row is a switch that contains the switch itself.
-        (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).tap()
+        (toggle.switches.firstMatch.exists ? toggle.switches.firstMatch : toggle).flip()
         app.navigationBars.buttons.element(boundBy: 0).tap()
     }
 
