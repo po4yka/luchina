@@ -440,6 +440,43 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2838b85bea11f0ac",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The instruction to stay with the person until they have fully recovered is missing. A rescuer could leave after giving glucagon or seeing the first signs of recovery.",
+          "resolution": "No change, left out on purpose. The words about staying are not in the step; the checks after the injection and after the sugar keep the helper with the person."
+        },
+        {
+          "text": "Step 4, both, high: The card gives no glucose tablet dose for a person with chronic malnutrition without diabetes. RCUK specifies 15–20 g of glucose or dextrose for an awake person who can swallow.",
+          "resolution": "No change, left out on purpose. The passages give this amount in grams; the step tells the helper to give the tablets at once and to check again after the interval."
+        },
+        {
+          "text": "Step 5, both, high: The immediate call instruction for an abnormally responsive person who has been drinking alcohol or cannot receive glucagon comes after measurement and oral treatment. A rescuer may delay the emergency call while completing those steps. The step follows the NHS: sugar comes first for a person who can swallow; step 1 calls at once when the person does not respond.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, high: The sequence can make the rescuer wait 15 minutes, give more sugar and wait another 10 minutes before calling despite no improvement. RCUK says to call if the condition does not improve and does not require waiting through a second treatment cycle. The step follows the NHS, which repeats the sugar and calls if that does not help.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, high: The repeat-dose instruction requires safe swallowing but does not explicitly require wakefulness. The instruction to return to step 1 if the person stops responding comes after the repeat dose and further check, which could delay recognition that nothing must go in the mouth.",
+          "resolution": "No change, the card already covers this. The step gives sugar again only with safe swallowing, and step 1 forbids it without a response."
+        },
+        {
+          "text": "Step 6, both, medium: The repeat treatment instructions use only mmol/L even though step 3 also supports mg/dL. Someone using a meter that displays mg/dL must remember the earlier threshold during reassessment.",
+          "resolution": "No change, the card already covers this. The step names the unit, and step 3 gives the limit in both units."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, both, 16 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

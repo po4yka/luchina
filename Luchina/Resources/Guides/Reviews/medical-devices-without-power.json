@@ -343,6 +343,39 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "04fb431e9598421c",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The card omits the warning that touching a wet generator or a device connected to one can cause an electric shock. The instruction not to plug in wet equipment does not cover equipment already connected.",
+          "resolution": "No change, the card already covers this. The generator card has the warning about a wet generator and the devices connected to it."
+        },
+        {
+          "text": "Step 8, both, high: The wording excludes life-critical medicines with no alternative supply from the one-day disposal and immediate replacement rule, without saying what to do if medical advice is unavailable. Ready.gov gives only a label-based exception to that general rule.",
+          "resolution": "No change, the card already covers this. The step sends the reader to a doctor or the emergency number before the medicine is discarded."
+        },
+        {
+          "text": "Step 9, both, high: The card replaces the pump insulin disposal threshold of above 98.6 °F (37 °C) with the subjective phrase “got hot” or «нагрелся». Readers could discard usable insulin or continue using insulin that exceeded the limit.",
+          "resolution": "No change, left out on purpose. The step says to discard at once, which is the safer side; the limit in degrees is not in the step."
+        },
+        {
+          "text": "Step 10, both, high: The card applies the 25 °C limit to insulin in use and all insulin kept outside the refrigerator. NDSS gives that limit for insulin in use, while the FDA allows manufacturer-supplied vials and cartridges, opened or unopened, at 15–30 °C for up to 28 days. The card also omits the lower limit for that FDA storage range. The step follows the lower limit, which is the safer side.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11, both, high: The card tells readers to replace exposed insulin but omits the warning to seek medical advice before substituting a different insulin type and to monitor blood sugar closely during a switch. This matters if the usual insulin is unavailable.",
+          "resolution": "No change, the card already covers this. Steps 9 and 11 tell the reader to ask a doctor at once, and step 9 to check blood sugar often."
+        },
+        {
+          "text": "Step 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 17 medium, 6 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
