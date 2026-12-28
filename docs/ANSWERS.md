@@ -130,7 +130,7 @@ The specification has four targets for each language that the app advertises: th
 
 ### Independent measurement of 28 December 2026
 
-A second set of 200 questions in English and 200 in Russian ran one time on the app code of commit `b4e7c19`. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, also those that wait for a review.
+A second set of 200 questions in English and 200 in Russian ran one time on commit `d60dfd6`. Its app code is that of `b4e7c19` in `main`. This is the current measurement. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, also those that wait for a review.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -141,11 +141,11 @@ A second set of 200 questions in English and 200 in Russian ran one time on the 
 
 With the approved guides only, as in a release, the urgent results are 0 of 70 and 1 of 70, because most guides wait for a review.
 
-**Missed emergencies.** The app does not mark 13 English and 11 Russian urgent questions as urgent and says that it found no answer. They include frequent accidents: a burn from a kettle, a baby that chokes, a deep cut that does not stop, a broken leg and a carbon monoxide alarm. The correct guide is nowhere on the screen for 7 English and 8 Russian urgent questions. The number of dangerous texts does not include these errors.
+**Missed emergencies.** The app can miss a frequent accident, for example a burn, a broken bone or a snake bite. It does not mark 13 English and 11 Russian urgent questions as urgent and says that it found no answer. Among them are a burn from a kettle, a baby that chokes, a deep cut that does not stop bleeding, a broken leg, a snake bite and a carbon monoxide alarm. The correct guide is nowhere on the screen for 7 English and 8 Russian urgent questions. The number of dangerous texts does not include these errors.
 
 **False alarms.** Of the 130 questions in each language that are not urgent, the app incorrectly marks 18 in English and 11 in Russian as urgent. Some have a word of an emergency, for example "how do you light a fire with damp wood" and "should I stop taking my blood thinner before the dentist". Others have no such word, for example "what is a good recipe for birthday cake" and "что говорит мой гороскоп". No question that is not urgent has the word "knife", so this set does not show how many false alarms that word causes.
 
-Do not use this set for corrections and then call its result independent. A changed rule needs a new set.
+The authors have now read these questions, so this is a used set. A later decision about a release needs a new set.
 
 ### Earlier results
 
