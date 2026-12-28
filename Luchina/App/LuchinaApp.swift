@@ -239,7 +239,10 @@ private struct MainTabs: View {
                 MedicalCardStore.shared.load()
                 if let place = interrupted {
                     interrupted = nil
-                    resumed = place
+                    // The guide was open before. A sheet that moves in loses the first touch.
+                    var transaction = Transaction()
+                    transaction.disablesAnimations = true
+                    withTransaction(transaction) { resumed = place }
                 }
             }
         }

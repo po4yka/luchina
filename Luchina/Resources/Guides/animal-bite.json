@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "dog.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "who": {
       "title": "Rabies",
@@ -64,18 +64,18 @@
     "ru": "Укус животного или человека"
   },
   "scope": {
-    "en": "For bites and scratches from dogs, cats, bats, wild animals and people. Not for snake bites.",
-    "ru": "Для укусов и царапин от собак, кошек, летучих мышей, диких животных и людей. Не для укусов змей."
+    "en": "For bites and scratches from animals and people, licks on a wound, eyes, nose or mouth, and contact with a bat. Not for snakes.",
+    "ru": "Для укусов и царапин от животных и людей, а также если животное облизало рану, глаза, нос или рот или был прямой контакт с летучей мышью. Не для змей."
   },
   "terms": {
-    "en": "bite dog cat bat fox rat rabies scratch tetanus wound animal",
-    "ru": "укус укусила собака кошка летучая мышь лиса крыса бешенство поцарапала столбняк рана животное"
+    "en": "bite dog cat bat fox rat rabies scratch tetanus wound animal lick livestock",
+    "ru": "укус укусила собака кошка летучая мышь лиса крыса бешенство поцарапала столбняк рана животное облизала лизнула скот"
   },
   "steps": [
     {
       "text": {
-        "en": "If the wound bleeds heavily, first press a clean cloth firmly on it. Use the card “Severe bleeding”.",
-        "ru": "Если рана сильно кровоточит, сначала крепко прижмите её чистой тканью. Действуйте по карточке «Сильное кровотечение»."
+        "en": "Get away from the animal and do not touch it. If the wound bleeds heavily or is an open chest wound, call the emergency number. For heavy bleeding, press firmly on the bleeding place with a clean cloth and use the card “Severe bleeding”. Do not cover an open chest wound. If it bleeds, press only on the bleeding place.",
+        "ru": "Отойдите от животного и не трогайте его. Если рана сильно кровоточит или это открытая рана груди, звоните в экстренную службу. При сильном кровотечении крепко прижмите кровоточащее место чистой тканью и действуйте по карточке «Сильное кровотечение». Открытую рану груди не накрывайте. Если она кровоточит, прижимайте только кровоточащее место."
       },
       "support": [
         {
@@ -85,13 +85,49 @@
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Open chest wounds"
         }
       ]
     },
     {
       "text": {
-        "en": "If there is no heavy bleeding, wash the bite or scratch at once with soap and a lot of water for at least {wash} minutes. Do this also for a small scratch.",
-        "ru": "Если сильного кровотечения нет, сразу промывайте укус или царапину водой с мылом не меньше {wash} минут. Делайте это и при маленькой царапине."
+        "en": "Go to a hospital emergency department at once if the wound is large or deep, the bleeding does not stop, or a body part is torn off. Do not drive yourself: ask somebody else to drive, or call an ambulance. Wash the wound first only if there is no heavy bleeding, no open chest wound and no torn-off part.",
+        "ru": "Сразу отправляйтесь в приёмное отделение больницы, если рана большая или глубокая, кровь не останавливается или оторвана часть тела. Не садитесь за руль: попросите другого человека отвезти вас или вызовите скорую. Сначала промойте рану, только если нет сильного кровотечения, открытой раны груди и оторванной части тела."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "Go to A&E if"
+        },
+        {
+          "source": "who",
+          "passage": "Key facts"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wrap a torn-off part in a clean damp cloth and put it in a clean watertight bag, and that bag into a bag with ice or ice water. The part must not touch ice or freeze. Take it to hospital with the person.",
+        "ru": "Оторванную часть тела заверните в чистую влажную ткань, положите в чистый непромокаемый пакет, а его — в пакет со льдом или ледяной водой. Часть не должна касаться льда или замёрзнуть. Везите её вместе с пострадавшим."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Preservation of an amputated body part"
+        },
+        {
+          "source": "bites",
+          "passage": "Go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no heavy bleeding and no open chest wound, wash the wound or the licked or nibbled skin with soap and a lot of warm water for at least {wash} minutes, also a small scratch. If a bite broke the skin but does not bleed, gently squeeze it. Do not disturb a dressing or tourniquet that stops heavy bleeding.",
+        "ru": "Если нет ни сильного кровотечения, ни открытой раны груди, промывайте рану, а также облизанную или прихваченную зубами кожу большим количеством тёплой воды с мылом не меньше {wash} минут, даже маленькую царапину. Если укус повредил кожу, но не кровоточит, осторожно сожмите его. Не трогайте повязку или жгут, которые останавливают сильное кровотечение."
       },
       "support": [
         {
@@ -107,8 +143,24 @@
     },
     {
       "text": {
-        "en": "Then get medical help immediately, also for a small wound and also if you had a rabies vaccine. Rabies can come from a bite, a scratch, or a lick on a wound, the eyes, the nose or the mouth. Always get help after contact with a bat.",
-        "ru": "Затем немедленно обратитесь за медицинской помощью, даже если рана маленькая или вы привиты от бешенства. Бешенством можно заразиться через укус, царапину или если животное лизнуло рану, глаза, нос или рот. После контакта с летучей мышью помощь нужна всегда."
+        "en": "Pat the washed wound dry and cover it with a clean dressing.",
+        "ru": "Промокните промытую рану и накройте чистой повязкой."
+      },
+      "support": [
+        {
+          "source": "bites",
+          "passage": "What to do after animal or human bites"
+        },
+        {
+          "source": "bites",
+          "passage": "Go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Then get medical help immediately if an animal bit or scratched you, nibbled bare skin, or licked a wound, eyes, nose or mouth, and after any direct contact with a bat. Do this even for a small wound, and even if you had a rabies vaccine before. Abroad, get help there: do not wait until you return home.",
+        "ru": "Затем немедленно обратитесь за медицинской помощью, если животное укусило, поцарапало, прихватило зубами голую кожу или облизало рану, глаза, нос или рот, а также после прямого контакта с летучей мышью. Делайте это и при маленькой ране и если раньше делали прививку от бешенства. За границей обращайтесь там же, не ждите возвращения домой."
       },
       "support": [
         {
@@ -127,8 +179,8 @@
     },
     {
       "text": {
-        "en": "Do not wait for signs of rabies. Treatment can prevent the disease, but after the signs start, it is almost always fatal. In some countries the risk is very low: a medical professional decides which treatment is necessary.",
-        "ru": "Не ждите признаков бешенства. Лечение может предотвратить болезнь, но после появления признаков она почти всегда смертельна. В некоторых странах риск очень низкий: какое лечение нужно, решает медик."
+        "en": "Do not wait for signs of rabies: after they start, it is almost always fatal. Washing alone is not enough.",
+        "ru": "Не ждите признаков бешенства: после их появления оно почти всегда смертельно. Одного промывания недостаточно."
       },
       "support": [
         {
@@ -142,29 +194,17 @@
         {
           "source": "who",
           "passage": "Transmission"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Pat the wound dry and cover it with a clean dressing. Go to hospital if the wound is large or deep, or if you cannot stop the bleeding.",
-        "ru": "Осторожно промокните рану и накройте чистой повязкой. Отправляйтесь в больницу, если рана большая или глубокая либо кровь не останавливается."
-      },
-      "support": [
-        {
-          "source": "bites",
-          "passage": "What to do after animal or human bites"
         },
         {
-          "source": "bites",
-          "passage": "Go to A&E if"
+          "source": "rabies",
+          "passage": "When and where to get medical help"
         }
       ]
     },
     {
       "text": {
-        "en": "Get medical help urgently if the bite is on the hand, foot, face or head, if a person bit you, if a tooth or dirt is in the wound, or if you had no tetanus vaccine in the last {tetanus} years.",
-        "ru": "Срочно обратитесь за медицинской помощью, если укус на кисти, стопе, лице или голове, если укусил человек, если в ране зуб или грязь или если за последние {tetanus} лет вам не делали прививку от столбняка."
+        "en": "Get medical help urgently if the bite is on the hand, foot, face or head, if a person bit you, if something such as a tooth, hair or dirt may be in the wound, or if you had no tetanus vaccine in the last {tetanus} years.",
+        "ru": "Срочно обратитесь за помощью, если укус на кисти, стопе, лице или голове, укусил человек, в ране мог остаться например, зуб, волосы, шерсть или грязь либо за последние {tetanus} лет не было прививки от столбняка."
       },
       "support": [
         {
@@ -175,14 +215,22 @@
     },
     {
       "text": {
-        "en": "Later, get help at once if the bite is hot, swollen, smells bad or leaks fluid, or if you have a fever. Do not touch wild or stray animals, even if they look healthy.",
-        "ru": "Позже сразу обратитесь за помощью, если место укуса горячее, опухло, плохо пахнет или из него течёт жидкость либо у вас поднялась температура. Не трогайте диких и бездомных животных, даже если они выглядят здоровыми."
+        "en": "At any time, get help urgently if the bite is hot, swollen, painful, red or darker than the skin around it, smells bad or leaks fluid, or if you have a high temperature or feel hot, cold or shivery.",
+        "ru": "В любое время срочно обращайтесь к врачу, если место укуса горячее, опухло, болит, покраснело или темнее кожи вокруг, плохо пахнет или сочится, а также если у вас высокая температура, вам жарко, холодно или знобит."
       },
       "support": [
         {
           "source": "bites",
           "passage": "Get help from NHS 111 if"
-        },
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not touch wild or stray animals, even if they look healthy.",
+        "ru": "Не трогайте диких и бездомных животных, даже здоровых на вид."
+      },
+      "support": [
         {
           "source": "rabies",
           "passage": "How to reduce your risk of rabies"

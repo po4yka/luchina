@@ -1,5 +1,5 @@
 {
-  "content": "2b6a4f2a856e30fd",
+  "content": "442d438b56597008",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -287,6 +287,486 @@
         {
           "text": "Step 12, both, low: New (L18, L34): 'then return and continue' does not tell the rescuer to check the child again. The adult passage says to start CPR on return if the person is still unresponsive and not breathing normally; the paediatric passage says nothing about the return. The wording is on the safe side, so a change is optional.",
           "resolution": "No change. The wording is a cautious conclusion from the source, and the pull request lists it for the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "2b6a4f2a856e30fd",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope did not name adolescents and did not explain CPR.",
+          "resolution": "Corrected. The scope now names infants, children and adolescents and explains CPR. Source: RCUK Paediatric, chest compressions."
+        },
+        {
+          "text": "Step 1, both, low: Checking that the place is safe is less explicit than checking the safety of both the rescuer and the child.",
+          "resolution": "Corrected. Step 1 now names the child too. Source: RCUK Paediatric, PBLS, safety."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not tell a rescuer trained in paediatric basic life support to check breathing while waiting for the dispatcher to answer. The sequence may suggest waiting for the operator before assessing breathing.",
+          "resolution": "No change, left out on purpose. The source gives this only for a person trained in paediatric life support. The next steps check the breathing at once. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: The minute of CPR came before the check that CPR is necessary, and the shout for help was missing.",
+          "resolution": "Corrected. Step 2 and 2 now says to shout, and to do CPR for a minute only if the child needs CPR. Sources: RCUK Paediatric, single rescuer without a mobile phone; NHS 7."
+        },
+        {
+          "text": "Step 2, both, low: The card extends the paediatric one-minute rule to loss of signal. The paediatric passage specifies absence of a mobile phone, while the explicit no-signal scenario appears in the adult guidance with a different sequence.",
+          "resolution": "No change, the card already covers this. Without a signal a phone cannot make the call, so the condition is the same for the helper. RCUK Adult treats both conditions in the same way. Source: RCUK Adult, Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to carefully turn an unresponsive child onto their back before opening the airway is missing. The first instruction to turn the child onto their back appears only in the normal-breathing branch.",
+          "resolution": "Corrected. Step 3 and 4 now starts with this instruction. Source: NHS 3b."
+        },
+        {
+          "text": "Step 3, both, 2 high, 2 medium: The step about the airway did not name the chin bone, the soft part under the chin, the position for each age and a possible neck injury.",
+          "resolution": "Corrected. New step 3 and 4 is only about the airway and has all four points. Sources: NHS 3b; RCUK Paediatric, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The check did not say where to look, listen and feel, and the correction of the head came after the start of CPR.",
+          "resolution": "Corrected. New step 5 and 5 gives the position of the face and puts the correction first. Sources: NHS 4; RCUK Paediatric, Airway and assessment of breathing."
+        },
+        {
+          "text": "Step 3, 5, both, 2 medium: The first check and the first breaths do not mention signs of life.",
+          "resolution": "No change, the card already covers this. The decision for CPR depends on normal breathing, as in RCUK Paediatric. New step 17 and 17 names the signs of life that end CPR. Sources: RCUK Paediatric, PBLS; NHS 5b and 6."
+        },
+        {
+          "text": "Step 3, both, low: The full list of slow, laboured, gasping and panting breathing comes from the adult passage. The supplied child-specific passages explicitly identify gasping and infrequent, irregular breathing, but the card omits irregular breathing as an example.",
+          "resolution": "Corrected. Irregular breathing is now in the list. Sources: NHS 5b and 6; RCUK Adult, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, ru, medium: «Очень частое дыхание» means very rapid breathing, which is not equivalent to panting. It introduces an unspecified rate threshold and loses the description of the breathing pattern.",
+          "resolution": "Corrected. The Russian text now describes panting and gives no speed. Source: RCUK Adult, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 4, both, 2 medium: The step for normal breathing did not say how to hold the head on the side and when it is permitted to leave the child.",
+          "resolution": "Corrected. Step 6 and 6 now has both. Source: NHS 5a."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the particular reason to favour the recovery position when there is a risk of vomiting.",
+          "resolution": "No change, left out on purpose. The card permits the side position in each case except after an injury, so the reason does not change the action. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 4, both, low: The card gives a general minimum of one breathing check per minute. The paediatric passage specifically gives continuous monitoring or checks at least every minute for a child in the recovery position.",
+          "resolution": "No change, the card already covers this. A check at least every minute is also safe for the other position. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 5, both, medium: NHS removes a visible object from the mouth before the first breaths, RCUK removes it only after a breath that fails. The card follows RCUK. Sources: NHS 5b; RCUK Paediatric, Rescue breaths without equipment.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, 7, both, 2 low: The technique for a child of exactly one year is not clear.",
+          "resolution": "No change, the card already covers this. The scope says that an infant is under 1 year, so a child of one year is not an infant. Both sources use the same limits."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium, 2 low: The step about rescue breaths did not apply the time and the chest rise to infants, did not give the seal and the alternative for a small mouth.",
+          "resolution": "Corrected. Step 7, 7 and 8 now has these points for both ages. The slightly open mouth is left out for length. Sources: NHS, Rescue breaths for a baby and for a child; RCUK Paediatric, Rescue breaths without equipment."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly tell the rescuer to take their mouth away between breaths while maintaining the airway, watch the chest fall as air escapes, and take another breath.",
+          "resolution": "No change, left out on purpose. Left out for length: the step says to let the chest fall, which needs the mouth off."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: The step for a chest that does not rise had no warning against pushing the object deeper or bending the neck too far, and no limit for the attempts.",
+          "resolution": "Corrected. Step 8 has both warnings. Step 9 and 9 and 10 starts compressions after 5 attempts, even if the chest did not rise. Source: NHS 5c."
+        },
+        {
+          "text": "Step 7, both, high: NHS looks for signs of life after the first breaths and starts compressions only without them. RCUK starts compressions immediately after the breaths. The card follows RCUK. Sources: NHS 6; RCUK Paediatric, PBLS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, medium: A firm surface 'nearby' is a broader condition than one that is immediately available. It may prompt a rescuer to move the child and delay compressions.",
+          "resolution": "Corrected. Step 9 and 9 and 10 now says to use a firm surface only if one is right there. Source: RCUK Paediatric, Chest compressions."
+        },
+        {
+          "text": "Step 7, both, low: The instruction to remove clothing only if it interferes with compressions is missing.",
+          "resolution": "No change, left out on purpose. Left out for length: a rare condition that does not change the compressions."
+        },
+        {
+          "text": "Step 7, both, medium: RCUK gives the lower half of the breastbone for all ages, NHS the lower third for a child over 1 year, with a mark one finger above the end of the ribs. The card follows RCUK. Sources: RCUK Paediatric, Chest compressions; NHS 7.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, medium: For an infant, RCUK tells the helper to press with two thumbs and the hands around the chest. NHS tells the helper to press with two fingertips and not to use both hands. The card follows RCUK. Sources: RCUK Paediatric, Chest compressions; NHS 7.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 high, 2 medium, 1 low: The condition for the hand technique was too narrow, the technique itself was missing, and two Russian sentences were awkward.",
+          "resolution": "Corrected. Step 9 and 9 and 10 now gives the wider condition, the heel of the hand, the fingers off the ribs and straight arms. Sources: RCUK Paediatric, Chest compressions; NHS 7."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: A third of the chest is difficult to estimate, and the direction was not clear.",
+          "resolution": "Corrected. Step 10 and 11 now says from front to back and gives about 4 cm and about 5 cm. Source: NHS 7."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to allow full chest recoil omits releasing all pressure and avoiding leaning on the chest between compressions.",
+          "resolution": "Corrected. Step 10 and 11 now says not to lean on the chest. Source: RCUK Paediatric, Chest compressions."
+        },
+        {
+          "text": "Step 8, both, low: The card does not distinguish the compression rate from the actual number delivered in a minute that includes pauses for breaths. A reader may try to compensate for the pauses by compressing too fast.",
+          "resolution": "No change, left out on purpose. The rhythm on the screen gives the correct rate, and the pauses do not change it. Source: NHS 7."
+        },
+        {
+          "text": "Step 8, both, 2 low: The rate of the rhythm is not in the source, and \"plays\" can mean that the rhythm already runs.",
+          "resolution": "No change, the card already covers this. The value 110 is inside the range from the source. A unit test measures the rate, and the button next to the text starts it."
+        },
+        {
+          "text": "Step 9, both, high: The option to perform compression-only CPR appears after the mandatory five initial breaths and several breathing instructions. A rescuer unable or unwilling to give any breaths is not told at the outset to start compressions without them.",
+          "resolution": "Corrected. Step 7, 7 and 8 now has this choice. Source: RCUK Paediatric, compression-only CPR."
+        },
+        {
+          "text": "Step 9, both, medium: The 15:2 instruction says only 'if you are trained' after referring to CPR for children. RCUK specifies training in paediatric basic life support and explicitly assigns people trained only in adult basic life support to 30:2.",
+          "resolution": "No change, the card already covers this. The first sentence of the step names CPR for children, and the second sentence refers to it. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not explicitly tell the rescuer to reopen the airway with head tilt and chin lift before each subsequent pair of rescue breaths.",
+          "resolution": "Corrected. Step 12 and 12 now says it. Source: NHS 7."
+        },
+        {
+          "text": "Step 10, both, high: The helper's duties are not presented in the required sequence. The paediatric guidance says the helper should call the ambulance service while the first rescuer starts CPR, then fetch and attach the AED as soon as possible. The card could send the helper away before the call is made.",
+          "resolution": "Corrected. The helper now first makes sure that the emergency number is called. Source: RCUK Paediatric, PBLS, second rescuer."
+        },
+        {
+          "text": "Step 10, both, medium: The absolute instruction never to go looking for an AED when alone is stronger than the source, which prioritises calling and starting CPR over fetching and attaching an AED.",
+          "resolution": "No change, the card already covers this. The text now says not to leave the child to look for an AED. This agrees with the priority in the source. Source: RCUK Paediatric, PBLS, single rescuer."
+        },
+        {
+          "text": "Step 10, both, 1 high, 2 medium, 2 low: The steps about the AED did not say to use it at once and to turn it on, put the shock button too early, and left out automatic devices and the mode for a larger child.",
+          "resolution": "Corrected. Step 13 and 14 is now about the start and the mode, step 14 and 15 about the pads and step 16 and 16 about the shock. Sources: RCUK Adult, When and how to use an AED; RCUK Paediatric, Using an AED."
+        },
+        {
+          "text": "Step 11, both, 1 high, 1 medium, 1 low: The step about the pads did not name adult-size pads, bare skin and the centre of the rear pad.",
+          "resolution": "Corrected. Step 14 and 15 now has these points. Sources: RCUK Paediatric, Using an AED; RCUK Adult, When and how to use an AED."
+        },
+        {
+          "text": "Step 11, both, 2 medium, 1 low: The positions for a larger child, the breast tissue of adolescents and the case of exactly 25 kg are missing.",
+          "resolution": "No change, left out on purpose. Step 14 and 15 sends the reader to the pictures on the pads, which show the position for that device. Source: RCUK Paediatric, Using an AED."
+        },
+        {
+          "text": "Step 12, both, 2 medium, 1 low: The card did not say to check that nobody touches the child before the shock, the Russian text did not say who decides, and the rule about pauses excluded rescue breaths.",
+          "resolution": "Corrected. Step 16 and 16 now has all three points. Sources: RCUK Adult, When and how to use an AED; RCUK Paediatric, Chest compressions."
+        },
+        {
+          "text": "Step 12, both, 4 high: The end of CPR did not name professional help, the signs of life, the action after they return and a new check after the helper returns.",
+          "resolution": "Corrected. New step 17 and 17 has these points. Sources: NHS 6 and 8; RCUK Adult, Alerting the ambulance service."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "932ba39e2183f90c",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The card does not say to assess breathing while waiting for the emergency call to be answered. A rescuer may wait for the operator before proceeding, delaying CPR.",
+          "resolution": "No change, left out on purpose. Same as the first check: the source asks only a helper trained in paediatric life support to check while waiting, and the next steps check the breathing at once. Source: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to perform CPR for one minute before going for help is a separate sentence that can be read as applying to everyone. It needs to be explicitly restricted to a lone rescuer who cannot call and still needs to leave to obtain help.",
+          "resolution": "Corrected. Step 2 and 2 now ties the minute of CPR to the helper without a phone (\"In that case\"). Source: RCUK Paediatric, single rescuer without a mobile phone."
+        },
+        {
+          "text": "Step 3, both, medium: The general instruction to tilt the head back comes before the infant-specific restriction. A reader following each sentence immediately could tilt an infant's head too far before reaching the neutral-position instruction.",
+          "resolution": "Corrected. The infant limit is now in the first tilt sentence. Source: RCUK Paediatric, Airway."
+        },
+        {
+          "text": "Step 3, ru, low: The wording «приподнимите подбородок кончиками пальцев за кость» is awkward and can suggest gripping the bone. The source specifies placing the fingertips under the point of the chin.",
+          "resolution": "Corrected. Russian now says to put the fingertips only on the bone. Source: NHS 3b."
+        },
+        {
+          "text": "Step 6, ru, medium: «Охватите только рот либо только нос, а губы младенца сомкните» can be read as requiring the infant's lips to be closed in either case. The English text and the source require closing the lips only when breathing through the nose.",
+          "resolution": "Corrected. Russian now says to close the infant's lips only when blowing into the nose. Source: NHS, Rescue breaths for a baby."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Two-hand instructions could apply to thumbs; Russian named only force.",
+          "resolution": "Corrected. Step 9 and 9 and 10 gives straight arms and the heel of one or two hands; the interlocked fingers are left out for length. Sources: RCUK Paediatric, Chest compressions; NHS 7."
+        },
+        {
+          "text": "Step 11, both, low: The card does not explicitly say that anyone can use an AED without training. This reassurance could matter to an untrained reader deciding whether to use the device.",
+          "resolution": "Corrected. Step 13 and 14 now says that no training is needed. Source: RCUK Adult, Using an AED."
+        },
+        {
+          "text": "Step 12, both, medium: The pad instructions assume that a helper is present and do not explicitly tell a lone rescuer to attach the available pads with minimal interruption to CPR. The simultaneous CPR and pad application instruction is only achievable with two rescuers.",
+          "resolution": "Corrected. Step 14 and 15 now tells also a lone helper to attach the pads. Source: RCUK Paediatric, Using an AED."
+        },
+        {
+          "text": "Step 14, both, 1 high, 1 low: Last step lost the trauma exception and Russian did not name whose head.",
+          "resolution": "Corrected. Step 17 and 17 now says not after an injury and \"запрокинув ему голову\". Source: RCUK Paediatric, recovery position."
+        },
+        {
+          "text": "Step 6, 8, both, 2 high: Signs of life after the first breaths. Same as the first check and the owner's choice: the card follows RCUK (compressions immediately); NHS looks for signs of life first. Step 17 and 17 ends CPR at clear signs of life.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, 8, both, 3 medium: Removal of a visible object before the first breaths, infant technique, compression point. Same as the first check and the owner's choice: the card follows RCUK, not NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, 5, 6, both, 1 high, 2 medium, 3 low: Signs of life at the first check, breathing patterns, panting, skip of CPR, age of one year, amount of air.",
+          "resolution": "No change, the card already covers this. Step 5 and 5 decides on normal breathing, step 6 and 6 says not to start CPR, the scope gives infant as under 1 year, step 7, 7 and 8 limits the breath by the chest rise. Sources: RCUK Paediatric, PBLS."
+        },
+        {
+          "text": "Step 2, 7, 8, 9, 10, 11, 13, 14, both, 4 medium, 6 low: Second helper, five attempts in total, firm surface, rhythm, ratio training, AED search, child mode, pauses, monitoring, end of CPR.",
+          "resolution": "No change, the card already covers this. Step 2, 6 and 6, 9 and 9 and 10, 10 and 11, 12 and 12, 13 and 14, 16 and 16 and 17 and 17 already give these."
+        },
+        {
+          "text": "Step 2, 3, 4, 5, 6, 7, 9, 11, 12, 14, both, 1 high, 8 medium, 5 low: Phone versus signal, hand on forehead, keeping the airway during the check, vomiting reason, nose and mouth details, breaths between attempts, watching the fall, mouth inspection, rate versus count, exactly 25 kg, adult pad positions, breast tissue, resumed breaths, wording of the minute.",
+          "resolution": "No change, left out on purpose. Same as the first check or a detail of technique that the pictures on the pads and the steps already cover."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "3b6171b56678a11d",
+      "findings": [
+        {
+          "text": "Step 2, ru, low: «Слушайте оператора» means to listen to the operator. The English version and the source explicitly instruct the rescuer to follow the operator’s advice.",
+          "resolution": "No change, the card already covers this. In step 2 the Russian words to listen to the operator carry the sense of following the advice."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not tell rescuers trained in paediatric basic life support to check breathing while waiting for the call to connect. They may wait for an answer before assessing the child.",
+          "resolution": "No change, the card already covers this. Step 2 turns on the speaker, so steps 3 and 4 go on while the call connects."
+        },
+        {
+          "text": "Step 2, both, low: The one-minute CPR rule is extended to a rescuer with a phone but no signal. The paediatric passage specifies a rescuer without a mobile phone, while the adult passage covers loss of signal but gives a different sequence for seeking help.",
+          "resolution": "No change, the source does not support this. A phone with no signal cannot call, so it is the same case as no phone."
+        },
+        {
+          "text": "Step 3, both, medium: For a possible neck injury, the card omits the instruction to stop increasing the head tilt once the airway is open. The preceding instruction to extend an adolescent’s head fully could lead to unnecessary movement.",
+          "resolution": "No change, left out on purpose. Step 3 says to tilt a little at a time and the exact stop point is left out."
+        },
+        {
+          "text": "Step 3, ru, low: «Поднимите подбородок пальцами за кость» is awkward and could suggest gripping the bone. The source places the fingertips under the point of the chin.",
+          "resolution": "No change, the source does not support this. Step 3 says to lift on the bone and not on the soft part, which matches the NHS passage."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not explicitly say to keep the airway open and put the rescuer’s face close to the child’s nose and mouth during the breathing check. A rescuer could miss airflow and incorrectly start CPR.",
+          "resolution": "No change, the card already covers this. Step 3 sets the head and step 4 says to feel for breathing on the cheek."
+        },
+        {
+          "text": "Step 4, 7, both, 2 high: Signs of life before the first compressions. NHS looks for them first and RCUK goes straight to compressions, which the owner notes already list.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Irregular and fast breathing are said to be broader than the source.",
+          "resolution": "No change, the source does not support this. The NHS passage names irregular breaths and step 4 names panting as one abnormal pattern."
+        },
+        {
+          "text": "Step 5, both, medium: The NHS instructs the rescuer to remove an obvious, easily removable obstruction before the first rescue breath. The card delays this until a breath fails to raise the chest, following the sequence in the paediatric RCUK passage. NHS removes a visible object before the first breath and RCUK after a failed one, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The card does not tell the rescuer to open an older child’s mouth slightly while keeping the chin up. Sealing the rescuer’s mouth over closed lips could prevent effective breaths.",
+          "resolution": "No change, left out on purpose. Step 3 lifts the chin and the slightly open mouth of the NHS passage is left out."
+        },
+        {
+          "text": "Step 5, both, medium: For infants, covering the mouth and nose does not explicitly require an airtight seal. The NHS requires a seal whether the rescuer covers both openings or only one.",
+          "resolution": "No change, the card already covers this. Step 5 seals the mouth for a child and step 6 checks that the chest rises."
+        },
+        {
+          "text": "Step 5, both, low: Closing the infant’s nose when giving mouth-only breaths is an additional instruction. The NHS passage explicitly specifies closing the lips when using the nose but does not give the converse instruction.",
+          "resolution": "No change, the source does not support this. Closing the unused opening is what step 5 says for both cases and the source asks for a seal."
+        },
+        {
+          "text": "Step 5, ru, medium: «А второе закройте» can be read as always closing the second item named, the nose, even when the rescuer is breathing into it. The English “close the other” identifies the unused opening more clearly.",
+          "resolution": "No change, the card already covers this. In step 5 the second one means the opening that is not covered."
+        },
+        {
+          "text": "Step 5, both, low: The instructions for infants under one year and children over one year leave the exact age of one year unassigned. The same gap occurs in step 7 and in the NHS age headings.",
+          "resolution": "No change, the source does not support this. The age heading gap of the sources has no practical effect at exactly one year."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits taking the rescuer’s mouth away while keeping the airway open and watching the chest fall. A novice may maintain the seal and prevent air from escaping between breaths.",
+          "resolution": "No change, the card already covers this. Step 6 says to let the chest fall."
+        },
+        {
+          "text": "Step 6, both, low: The card omits blowing steadily and limiting the air to what makes the chest start to rise. “Until the chest rises” could encourage prolonged or excessive inflation if the chest does not rise promptly.",
+          "resolution": "No change, the card already covers this. Step 6 limits each breath to about one second."
+        },
+        {
+          "text": "Step 7, both, medium: The card limits switching from two thumbs to one or two hands to weak thumbs. RCUK permits switching whenever the two-thumb technique cannot produce high-quality compressions, regardless of the reason.",
+          "resolution": "No change, left out on purpose. Step 7 names weak thumbs, the usual reason to change the technique."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Infant technique and point of compression differ between NHS and RCUK. The card follows RCUK and the owner notes list both.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Hand stacking and shoulder position.",
+          "resolution": "No change, left out on purpose. Step 7 gives the heel of the hand, fingers off the ribs and straight arms."
+        },
+        {
+          "text": "Step 7, ru, low: «Если пальцы слабы» refers to fingers generally, whereas the English refers specifically to the thumbs. The Russian text also omits the explicit instruction to keep the fingers off the ribs.",
+          "resolution": "No change, the card already covers this. In step 7 the fingers follow the sentence about the thumbs and the ribs are named."
+        },
+        {
+          "text": "Step 7, both, low: The instruction to use a nearby firm surface could be read as moving the child from a bed to the floor. The paediatric passage says to use a firm surface if immediately available, while the adult passage expressly warns against such a transfer.",
+          "resolution": "No change, the source does not support this. The paediatric RCUK passage asks for a firm surface when one is right there."
+        },
+        {
+          "text": "Step 8, both, medium: The general minimum of one third of chest depth appears to apply to adolescents as well. RCUK gives adolescents a separate adult depth target of 5–6 cm, which could conflict with the one-third instruction.",
+          "resolution": "No change, the card already covers this. Step 8 gives the adolescent depth of 5 to 6 cm in the same sentence."
+        },
+        {
+          "text": "Step 8, both, 2 low: Compression rate and screen rhythm.",
+          "resolution": "No change, the source does not support this. The rate is the source value and the screen rhythm is inside it with its own button."
+        },
+        {
+          "text": "Step 10, both, medium: The helper’s AED task appears only after the complete CPR instructions and lacks an explicit instruction to fetch and attach the AED as soon as possible. RCUK assigns the helper the call while the first rescuer starts CPR, followed immediately by AED retrieval and attachment.",
+          "resolution": "No change, the card already covers this. Step 10 sends the helper for the device and step 11 says to use it at once."
+        },
+        {
+          "text": "Step 10, both, low: The absolute prohibition on leaving to look for an AED is stronger than the paediatric source, which says a lone rescuer should prioritise calling and starting CPR over fetching and attaching an AED.",
+          "resolution": "No change, the source does not support this. The source puts the call and CPR before fetching the device for a lone rescuer."
+        },
+        {
+          "text": "Step 11, en, low: “Follow it” is ambiguous for a novice. The Russian version and the source explicitly say to follow the device’s instructions.",
+          "resolution": "No change, the card already covers this. In step 11 it means the device that was just turned on."
+        },
+        {
+          "text": "Step 11, both, medium: “Under 25 kg” followed by “heavier” leaves the mode for a child weighing exactly 25 kg unclear. The same boundary is unclear for pad placement in step 12, and the source itself uses strict weight inequalities for pad placement.",
+          "resolution": "No change, the source does not support this. A child of exactly 25 kg is an edge that changes nothing in practice."
+        },
+        {
+          "text": "Step 11, both, low: The card does not explicitly identify adolescents as a group for standard adult mode. The source names them separately, while the card relies on weight alone.",
+          "resolution": "No change, the card already covers this. Step 11 gives standard mode to every heavier child."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning to avoid placing pads over breast tissue when using front-and-back placement in adolescents. Following generic pad pictures may not convey this restriction.",
+          "resolution": "No change, left out on purpose. Step 12 sends other pads and larger children to the pictures."
+        },
+        {
+          "text": "Step 12, both, low: “Follow the pictures” does not identify where to find them. The source specifies the diagrams on the AED or its pads.",
+          "resolution": "No change, the card already covers this. Step 11 says to turn on the device and follow it, and the pads carry the pictures."
+        },
+        {
+          "text": "Step 12, ru, low: Russian step 12 can be read as larger pads.",
+          "resolution": "Corrected. The English says other pads or a larger child."
+        },
+        {
+          "text": "Step 13, both, low: The instruction to press “the button” does not identify the shock button. The source distinguishes the shock button from the power button.",
+          "resolution": "No change, the card already covers this. Step 13 says to press the button if told."
+        },
+        {
+          "text": "Step 13, ru, medium: Russian step 13 can be read as restart whenever no shock was given, also while one waits.",
+          "resolution": "Corrected. The English says after a shock or if none is needed, as the source does."
+        },
+        {
+          "text": "Step 14, both, medium: The card does not qualify movement or coughing as clear signs of life. A rescuer could stop compressions for an uncertain movement, although RCUK says to interrupt CPR only for clear signs of life or an AED instruction.",
+          "resolution": "No change, the card already covers this. The NHS passage counts movement and coughing as signs of life in step 14."
+        },
+        {
+          "text": "Step 14, both, low: The card changes the endpoint from qualified help arriving to professionals taking over. This is a more restrictive stopping condition than the one stated in the NHS passage.",
+          "resolution": "No change, the card already covers this. Step 14 matches qualified help that arrives."
+        },
+        {
+          "text": "Step 15, both, medium: The instruction to continue rescue breaths does not explicitly say to continue until normal breathing returns or to resume compressions if definite signs of life disappear. The later instruction to reassess applies only after returning from seeking help.",
+          "resolution": "No change, left out on purpose. Step 15 ties rescue breaths to signs of life and ends with continued CPR when they are not there."
+        },
+        {
+          "text": "Step 15, both, medium: The repeated instruction to leave after one minute of CPR immediately follows the instruction for a child with signs of life who still needs rescue breaths. It is unclear whether the rescuer should leave such a child or what to do if someone has answered the earlier shout for help.",
+          "resolution": "No change, the card already covers this. Step 2 already limits leaving to a rescuer alone with no phone or signal."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "617da83e6ae05999",
+      "findings": [
+        {
+          "text": "Step 5, both, medium: Removal of an obvious, easily removable mouth obstruction is deferred until a rescue breath fails. The NHS instructs the rescuer to remove it before the initial breaths, although the RCUK paediatric passage also gives removal instructions after a failed breath. NHS removes a visible object before the first breath and RCUK after a failed one, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, high: The unconditional instruction to start compressions after five attempts omits checking for definite signs of life, including a gag or cough during the breaths. The NHS directs continued rescue breathing if signs of life are present, but the card explains this only in step 15, after instructing the reader to start compressions. NHS looks for signs of life first and RCUK goes to compressions, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Infant technique and point of compression NHS and RCUK differ; the card follows RCUK and the owner notes list both.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, both, 16 medium, 20 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "617da83e6ae05999",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: A lone rescuer with no phone is told to do CPR for 1 minute and then go for help, but is not told to come back and continue CPR. The instruction to return appears only in step 15, inside the case of a child with signs of life.",
+          "resolution": "Corrected. Danger: a child could stay without CPR. The step now says to come straight back and continue."
+        },
+        {
+          "text": "Step 15, both, low: The step starts with signs of life and no normal breathing (rescue breaths only) and ends with 'continue CPR' if the child does not respond and does not breathe normally, which also describes that same child. A reader can be unsure whether to give compressions. Uncertain.",
+          "resolution": "No change, left out on purpose. The step names signs of life first and CPR when they are absent, as NHS does."
+        },
+        {
+          "text": "Step 7, ru, low: English says 'fingers off the ribs'; Russian says only 'не на рёбра' about the heel of the hand, so the warning to keep the fingers lifted off the ribs is lost.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now keeps the fingers off the ribs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e09066d05d6069fc",
+      "findings": [
+        {
+          "text": "Step 2, ru, medium: The Russian drops 'In that case': 'Нужна СЛР — делайте её 1 минуту, только потом сходите за помощью' is a separate sentence that reads as a general rule. A rescuer who has a phone and is talking to the operator could stop CPR after 1 minute and leave the child.",
+          "resolution": "Corrected. Danger: a rescuer with a phone could stop CPR. The Russian condition is back for a person alone without a phone."
+        },
+        {
+          "text": "Step 15, both, low: Uncertain: the step is for a child with signs of life but no normal breathing, yet it ends 'If the child still does not respond and does not breathe normally, continue CPR' and never says to restart compressions when the signs of life stop. A reader may not know whether to give only breaths or also compressions.",
+          "resolution": "No change, left out on purpose. The step names signs of life first and CPR when they are absent, as NHS does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e74df5e24e373349",
+      "findings": [
+        {
+          "text": "Step 15, both, medium: Step 15 says to continue rescue breaths while there are signs of life, but never says to restart chest compressions if the signs of life stop (only the alone-with-no-phone path re-checks). A rescuer may keep giving only breaths to a child who has lost all signs of life.",
+          "resolution": "Corrected. Danger: the step now says to start compressions again when the signs of life stop."
+        },
+        {
+          "text": "Step 15, both, low: Uncertain: a rescuer who cannot or will not give breaths (allowed in step 9) gets no action for a child who moves or coughs but does not breathe normally: step 14 ends CPR on movement or coughing and step 15 offers only rescue breaths.",
+          "resolution": "No change, left out on purpose. The operator directs this rare case, and the step still asks for breaths."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "442d438b56597008",
+      "findings": [
+        {
+          "text": "Step 15, both, medium: 'Signs of life' is not defined: the source says they are movement, coughing or normal breathing, not gasps or irregular breaths, but step 15 omits this and only step 14 says gasps are not normal breathing. A rescuer may take gasping as a sign of life and give rescue breaths only, without compressions.",
+          "resolution": "No change, the card already covers this. The step before names the signs and says that gasps are not normal breathing."
         }
       ]
     }

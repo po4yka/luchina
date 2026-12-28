@@ -29,7 +29,7 @@ The search uses the words in the language of the interface, in the language of t
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
 
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
-- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
+- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes. In the text of a guide, two words of five letters that differ only in the last letter are not one word if one ends in a vowel and the other in a consonant. This rule is not for the title, the names and the terms. Thus "météo" does not find "meter".
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
 - Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight, because they tell who needs help and not what occurred.

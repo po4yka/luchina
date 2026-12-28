@@ -1,5 +1,367 @@
 {
-  "content": "e75339ce2cfc5e62",
-  "checks": [],
+  "content": "9411d7d435a336d7",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e75339ce2cfc5e62",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 1 low: Life-dependent devices got no emergency call, cold medicines were excluded and the Russian was heavy.",
+          "resolution": "Corrected. Step 1 now has both. Sources: FDA Medical Devices, General Safety; Ready.gov, Know Your Medical Needs."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Telling the utility and fire service and checking battery or generator use are not on this card.",
+          "resolution": "No change, the card already covers this. The card \"Medical devices and medicines without power\", to which step 1 refers, has both."
+        },
+        {
+          "text": "Step 2, en, medium: In an international card, “torch” can mean a burning torch. Specify a battery-powered or wind-up flashlight, especially because the FDA warns against flame-based lighting when oxygen is in use.",
+          "resolution": "No change, left out on purpose. Left out for length: wind-up torches are a matter of what a person has; the word torch has the context of light."
+        },
+        {
+          "text": "Step 2, both, low: The card turns advice to conserve the phone battery into an unconditional prohibition on using the phone light. The UK passage describes faster battery drain and expresses a preference.",
+          "resolution": "Corrected. Step 5 no longer has the absolute phone rule."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 3 low: No warning about water, the list looked complete and the surge time was missing.",
+          "resolution": "Corrected. Steps 6 and 7 have these. Sources: CDC, Inside the home; Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Cold storage times and discard rules are not on this card.",
+          "resolution": "No change, the card already covers this. \"Fridge and freezer without power\" has the times and refers to \"Food after a power cut\" for discard."
+        },
+        {
+          "text": "Step 4, ru, low: The Russian linked-card title «Холодильник без электричества» omits the freezer explicitly named in the English title. Readers looking for freezer guidance may think the link does not cover it.",
+          "resolution": "No change, the source does not support this. The card uses the exact Russian title of the referenced card."
+        },
+        {
+          "text": "Step 5, both, 2 high, 1 medium, 1 low: The distance, garages and tents and the Russian \"indoors\" were missing or narrow.",
+          "resolution": "Corrected. Step 3 now has them and refers to the generator card. Sources: Ready.gov, Using Appliances; NHS, prevent; FDA, carbon monoxide warning."
+        },
+        {
+          "text": "Step 5, both, 4 high, 1 low: The carbon monoxide trigger needed a flame, listed few signs and gave no action.",
+          "resolution": "Corrected. Step 4 now lists the signs, says go outside, call and use the card. Source: NHS, Symptoms and What to do."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium: Alarms, grid connection, wet generator, cords and refuelling are not on this card.",
+          "resolution": "No change, the card already covers this. \"Use a generator safely\", to which step 3 refers, has them."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: The power line step was late and had no ban on touching or on water.",
+          "resolution": "Corrected. It is now step 2. Sources: Be Ready; CDC, Outside the home."
+        },
+        {
+          "text": "Step 7, both, medium: The card moves outage reporting from the first action in the UK passage to step 7. This may delay reporting and obtaining local updates.",
+          "resolution": "No change, left out on purpose. Reporting does not remove a danger and comes after the steps that do."
+        },
+        {
+          "text": "Step 7, en, low: “Electricity company” is less specific than the UK source's local network operator and the Russian «электросетевую компанию». A reader may contact the supplier instead of the network operator.",
+          "resolution": "Corrected. Step 9 names the electricity network company. Source: Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 7, both, 2 low: The company, the telephone option and the wind-up radio were missing.",
+          "resolution": "No change, left out on purpose. Left out for length: the telephone option and radio modes change no action."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the advice to try calling the emergency number from a mobile in a life-threatening emergency when the landline lacks backup power. The UK passage explains that an emergency call may reach another available network.",
+          "resolution": "No change, left out on purpose. Left out for length: a person tries a mobile phone without this advice."
+        },
+        {
+          "text": "Step 8, both, 2 low: Closing doors and curtains, asking officials and a cold condition were missing and the Russian was awkward.",
+          "resolution": "Corrected. Step 11. Source: Be Ready; Ready.gov, Power Outage Tips."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Closing doors and curtains, asking officials and a cold condition were missing and the Russian was awkward.",
+          "resolution": "No change, left out on purpose. Left out for length: closing doors and asking officials are comfort; step 11 says to go to an open place."
+        },
+        {
+          "text": "Step 9, both, 1 medium, 1 low: The groups at risk from cold and sharing were not exact.",
+          "resolution": "Corrected. Step 12 names the groups. Source: Be Ready, during a power cut."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the suggestion to share blankets, clothing, food or other supplies if able and pass on important outage updates to neighbours.",
+          "resolution": "No change, left out on purpose. Left out for length: sharing supplies is not urgent."
+        },
+        {
+          "text": "Card, both, medium: The card gives no warning that the mains water supply may be disrupted or that an outage can cause water contamination. This matters during the first hours for drinking, food preparation and medical equipment that requires safe water.",
+          "resolution": "Corrected. Step 10 refers to the water cards. Sources: Be Ready, Power cuts; Ready.gov, Power Outages."
+        },
+        {
+          "text": "Card, both, medium: The card omits the immediate infant-feeding precaution that powdered formula is not sterile and requires freshly boiled water. The UK passage identifies ready-to-feed formula as the safest option when tap water is unavailable.",
+          "resolution": "No change, the card already covers this. The water cards, to which step 10 refers, send the reader to the infant feeding card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "414833db71ff79cb",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium: The device could be read as one that has power, and the Russian did not say medical.",
+          "resolution": "Corrected. Step 1 now says a medical device that needs electricity. Source: FDA Medical Devices, General Safety."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Which devices lead to the other card; wording of the cold medicine.",
+          "resolution": "No change, left out on purpose. Step 1 sends any such device or cold medicine to the card on medical devices."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium: Telling the company, supplier advice, settings, medicine temperature.",
+          "resolution": "No change, the card already covers this. The card on medical devices, to which step 1 refers, has these."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium, 1 low: Reporting a line, arcing, water, shock.",
+          "resolution": "No change, the card already covers this. Step 2 keeps people away and refers to the card \"Fallen power line\", which has the calls and the shock advice."
+        },
+        {
+          "text": "Step 3, both, high: The generator clearance rule mentions only windows. Ready.gov requires generators and fuel to be used at least 6 metres (20 feet) from windows, doors and attached garages, so the card could lead readers to position a generator beside a door or garage.",
+          "resolution": "Corrected. Step 3 now also keeps the distance from doors and attached garages. Source: Ready.gov, Generator Safety."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: Distance for every barbecue, the Russian word for grill, vented equipment, reasons.",
+          "resolution": "No change, left out on purpose. The wording is the safe side."
+        },
+        {
+          "text": "Step 3, both, high: The card omits the warning against running vehicles or other fuel-powered engines in enclosed spaces or where exhaust can enter through an open door or window.",
+          "resolution": "Corrected. Step 3 now forbids running a car engine in a garage. Source: NHS, How to prevent carbon monoxide poisoning."
+        },
+        {
+          "text": "Step 3, both, 2 high, 2 medium: Generator wiring, wet generator, cords and fuel, alarms.",
+          "resolution": "No change, the card already covers this. Step 3 refers to the card \"Use a generator safely\", which has these."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 2 low: Vomiting and tiredness were missing, nothing said not to go back, and the Russian list and fresh air wording were unclear.",
+          "resolution": "Corrected. Step 4 now has them. Source: NHS, Symptoms and What to do."
+        },
+        {
+          "text": "Step 4, both, 4 medium, 1 low: Changing symptoms, colour, level of care, appliances, driving.",
+          "resolution": "No change, left out on purpose. Leaving and calling is the safe side; the card \"Carbon monoxide\" has the rest."
+        },
+        {
+          "text": "Step 5, en, low: “Torch” can be ambiguous for an international English-speaking audience. The US passages use “flashlight” and one FDA passage uses “torches” for a lighting method to avoid when oxygen is in use.",
+          "resolution": "No change, left out on purpose. The word torch is followed by the context of light."
+        },
+        {
+          "text": "Step 6, both, 5 high: Electrical appliances in water, wet plugs and wiring, the main breaker, the condition for unplugging, and medical devices.",
+          "resolution": "Corrected. Steps 6 and 7 are divided and now have these. Source: CDC, Inside the home; FDA Medical Devices, Power Outage."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the instruction to shut off the electrical system immediately at the main breaker if power restoration reveals frayed wiring, sparks or a burning smell without visible fire.",
+          "resolution": "No change, left out on purpose. Sparks or a burning smell after the power returns is a later and rare case; the card is for the first hours."
+        },
+        {
+          "text": "Step 6, ru, low: «При включении тока» is an awkward and potentially unclear description of utility power returning. «При восстановлении электроснабжения» would express the English meaning more precisely.",
+          "resolution": "Corrected. The Russian step 7 now says when the power supply returns."
+        },
+        {
+          "text": "Step 7, both, 3 medium: Cold storage times, temperatures, discard rule.",
+          "resolution": "No change, the card already covers this. The card \"Fridge and freezer without power\" has these."
+        },
+        {
+          "text": "Step 7, 8, 9, both, 1 medium, 6 low: Doors closed, card title, reporting channels, radio modes, mobile mast, corded phone.",
+          "resolution": "No change, left out on purpose. No urgent action or limit changes."
+        },
+        {
+          "text": "Step 10, both, 1 high, 2 medium: Safe water and formula.",
+          "resolution": "No change, the card already covers this. Step 10 refers to the water cards, which refer to the infant feeding card."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 1 low: The card sent people out before the check of open places, and the Russian said empty rooms.",
+          "resolution": "No change, left out on purpose. Left out for length: the check with local officials and the unused rooms are no longer in the card; step 11 says to go to an open public place."
+        },
+        {
+          "text": "Step 12, both, 2 low: Clothes to share and the kind of news.",
+          "resolution": "No change, left out on purpose. No action changes."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "27dd7949ecf5398f",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The reference to ‘such devices’ can exclude powered medical devices that are needed for health but do not directly sustain life. The sources address all power-dependent medical devices.",
+          "resolution": "No change, left out on purpose. Step 1 names the card Medical devices and medicines without power for powered devices."
+        },
+        {
+          "text": "Step 1, ru, low: The Russian text says that the medical card exists, whereas the English text directs the reader to use it. This weakens the instruction.",
+          "resolution": "No change, left out on purpose. Naming the medical card is enough to send the reader to it."
+        },
+        {
+          "text": "Step 1, both, medium: There is no fallback if the home phone fails during a life-threatening emergency. The UK passage advises trying a mobile phone because an emergency call may reach another available network.",
+          "resolution": "No change, left out on purpose. A rare case; the reader usually calls from a mobile phone."
+        },
+        {
+          "text": "Step 2, both, low: The position of ‘on foot or by car’ and ‘пешком и на машине’ makes the warning awkward to parse. The specific prohibition on driving through water containing fallen lines could be clearer.",
+          "resolution": "Corrected. In step 2 the words on foot or by car hang on where the wires lie, in both languages."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Distances and appliances wider than in the source",
+          "resolution": "No change, left out on purpose. The wider rule is the safe side."
+        },
+        {
+          "text": "Step 3, both, medium: The generator-specific distance rule is compressed into a fragment at the end of a long sentence. A reader could miss that the preceding minimum distance is intended to apply to ‘any building’ as well.",
+          "resolution": "No change, left out on purpose. The phrase about a generator and any building reads correctly."
+        },
+        {
+          "text": "Step 3, ru, low: ‘Горелку’ does not clearly identify a camping stove. A reader with a portable camping cooker may not recognise that the warning applies to it.",
+          "resolution": "No change, left out on purpose. The Russian word is the usual one for a camping burner."
+        },
+        {
+          "text": "Step 3, ru, high: ‘Не заводите машину’ prohibits starting the car in the garage but does not explicitly prohibit leaving an already running engine on there. The English version and the sources prohibit running it.",
+          "resolution": "Corrected. The Russian says do not start the car, while English and the sources say do not run it in a garage."
+        },
+        {
+          "text": "Step 3, both, medium: The vehicle warning is limited to garages. The passages also warn against running vehicles or other engines in enclosed spaces and outside openings through which exhaust can enter a building.",
+          "resolution": "No change, left out on purpose. Exhaust through an outside opening is a rare case, and the card Carbon monoxide covers the symptoms."
+        },
+        {
+          "text": "Step 4, both, high: The card directs readers to call the emergency number for any listed symptom, including an isolated headache or nausea. The NHS distinguishes suspected symptoms requiring urgent medical advice from suspected exposure with specified severe symptoms requiring emergency help.",
+          "resolution": "No change, left out on purpose. Calling for any listed symptom is the safe side."
+        },
+        {
+          "text": "Step 4, both, low: The supplied passages recommend carbon monoxide alarms but do not explicitly give the card's emergency-call instruction for an alarm sounding without symptoms.",
+          "resolution": "No change, the source does not support this. The card Carbon monoxide gives the same call for an alarm without symptoms."
+        },
+        {
+          "text": "Step 4, both, medium: ‘Great tiredness’ and ‘сильная усталость’ introduce a severity threshold absent from the NHS symptom list. A reader with less pronounced tiredness could discount it.",
+          "resolution": "Corrected. NHS and the card Carbon monoxide say tiredness, so great adds a limit that no source has."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Vision loss, flushed face and loss of consciousness",
+          "resolution": "No change, left out on purpose. The list is long enough, and the named card Carbon monoxide gives vision loss and passing out."
+        },
+        {
+          "text": "Step 4, en, low: ‘Hard breathing’ is less precise than ‘shortness of breath’ or ‘difficulty breathing’ and can suggest heavy breathing after exertion. The Russian ‘одышка’ more closely reflects the symptom list.",
+          "resolution": "No change, left out on purpose. Hard breathing is understood."
+        },
+        {
+          "text": "Step 4, both, medium: The NHS advises stopping suspected carbon monoxide-producing appliances if possible before going outside. The card omits this conditional action, so the source may continue producing gas.",
+          "resolution": "No change, the source does not support this. The card Carbon monoxide says not to look for the source, so leaving first is the chosen rule."
+        },
+        {
+          "text": "Step 4, both, medium: ‘Get everyone out’ and ‘выведите всех’ could be read as requiring the reader to find or rescue everyone before leaving. The NHS directs the exposed person to go outside and does not instruct them to remain inside to evacuate others.",
+          "resolution": "No change, the card already covers this. Carbon monoxide step 1 says not to go back for a person left inside and to tell the service."
+        },
+        {
+          "text": "Step 4, both, low: The instruction never to go back lacks the NHS condition that re-entry must wait until medical advice has been obtained.",
+          "resolution": "No change, left out on purpose. Do not go back is the safe side."
+        },
+        {
+          "text": "Step 5, en, medium: ‘Torch’ can mean a burning torch in some countries. Specifying a battery-powered or wind-up flashlight would avoid confusion, particularly where oxygen is in use.",
+          "resolution": "No change, the source does not support this. Torch is the normal British word for a flashlight."
+        },
+        {
+          "text": "Step 5, both, low: The card turns advice to conserve the phone battery into an absolute prohibition on using the phone light. The UK passage describes faster battery drain and expresses a preference, leaving room to use the light when necessary.",
+          "resolution": "Corrected. A reader with no torch is told not to use the phone light and may take a candle."
+        },
+        {
+          "text": "Step 6, both, high: The main-breaker instruction applies only when wiring or equipment has already got wet. The CDC also requires action when circuits or equipment are in or near water.",
+          "resolution": "No change, left out on purpose. Equipment that is in water is wet, so the sentence covers the usual case."
+        },
+        {
+          "text": "Step 6, both, high: The card does not say to call an electrician to disconnect the power if the main switch cannot be reached without entering standing water. Readers are left without a safe alternative for disconnecting power.",
+          "resolution": "No change, left out on purpose. The card forbids stepping into water; calling an electrician for the switch is a rare next step."
+        },
+        {
+          "text": "Step 6, both, high: The card requires inspection before reusing affected equipment but does not clearly prohibit restoring power to the electrical system before inspection by a qualified electrician. It also omits the requirement that all equipment be completely dry before reuse.",
+          "resolution": "No change, the card already covers this. Step 6 requires an electrician to check before the equipment is used again."
+        },
+        {
+          "text": "Step 6, ru, high: ‘Мокрое не включайте’ can mean only that wet equipment must not be switched on. The English text and FDA explicitly prohibit plugging in a wet device or a wet power cord, even before switching it on.",
+          "resolution": "No change, left out on purpose. The Russian verb for switching on also covers plugging in."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Step 6 lets standing in water apply to the whole list or to an unclear thing.",
+          "resolution": "Corrected. CDC, Electrical Hazards, gives two separate rules."
+        },
+        {
+          "text": "Step 7, both, high: The unconditional instruction to leave a needed medical device on is unsupported and can conflict with the preceding wet-equipment warning. The FDA directs readers to disconnect power at the main breaker when electrical circuits and equipment have got wet.",
+          "resolution": "No change, left out on purpose. A wet medical device is a rare case, and step 6 forbids touching wet appliances."
+        },
+        {
+          "text": "Step 8, ru, low: The Russian cross-reference names only the refrigerator, while the English card title explicitly includes the freezer. Readers may be unsure whether the linked advice covers frozen food.",
+          "resolution": "No change, left out on purpose. The linked card covers the freezer too."
+        },
+        {
+          "text": "Step 9, both, medium: For households using power-dependent medical equipment, the general outage report does not tell readers to disclose that dependency or notify the fire department. The FDA specifically calls for both notifications.",
+          "resolution": "No change, left out on purpose. Telling the network company about a medical device is a later detail; step 1 makes the emergency call."
+        },
+        {
+          "text": "Step 10, both, medium: The card gives no warning about preparing powdered infant formula when the power cut prevents boiling water, even if tap water still runs and is considered safe. The UK passage requires freshly boiled water for powdered formula and identifies ready-to-feed formula as safest when tap water is unavailable.",
+          "resolution": "No change, left out on purpose. Baby formula belongs to the water and infant feeding cards."
+        },
+        {
+          "text": "Step 10, ru, low: The Russian text merely lists two available cards, while the English directs readers to use the applicable one. The Russian wording also makes the choice between the two less explicit.",
+          "resolution": "No change, left out on purpose. The reader can choose between two card titles."
+        },
+        {
+          "text": "Step 11, both, medium: ‘Open public place’ and especially ‘открытое общественное место’ can suggest an outdoor space. The source refers to a community location with power and directs readers to check which heating or cooling facilities are open.",
+          "resolution": "Corrected. The Russian open public place reads as an outdoor place, which is dangerous in great cold or heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "54df5392e943ce75",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The general instruction to keep away from fallen lines could lead someone to leave a car that a line has fallen across. The CDC specifically instructs the driver to stay inside and drive away if possible.",
+          "resolution": "Corrected. Danger: the step now says to stay in a car when a line fell on it."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: Engine in a garage and names of devices in Russian",
+          "resolution": "Corrected. The Russian step now forbids to start a car in a garage and names a grill and a camping stove."
+        },
+        {
+          "text": "Step 5, en, medium: “Torch” can mean a burning torch to some international readers. The FDA explicitly distinguishes battery-powered flashlights from torches when oxygen is in use.",
+          "resolution": "Corrected. The English word can mean an open flame: the step now asks for a battery torch."
+        },
+        {
+          "text": "Step 6, both, 3 high: Main breaker and water",
+          "resolution": "No change, left out on purpose. The step forbids to step into water and asks for an electrician before the next use."
+        },
+        {
+          "text": "Step 7, both, high: The unconditional instruction to leave a needed medical device on has no explicit support in the passages and could conflict with the instruction to disconnect power when equipment gets wet. The FDA specifically warns against using wet electrical connections for medical devices.",
+          "resolution": "No change, left out on purpose. The step excepts a device that a person needs; the card for medical devices holds wet equipment."
+        },
+        {
+          "text": "Step 1, 3, 4, 6, 8, 10, 11, both, 13 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9411d7d435a336d7",
+      "findings": [
+        {
+          "text": "Step 3, both, low: The added clause 'a generator from any building' (RU 'генератор — от любых зданий') is not in the passages, which give 6 m from windows, doors and attached garages; the elliptical wording is also hard to parse.",
+          "resolution": "No change, the card already covers this. Health Canada gives this distance from buildings; the named card has the source."
+        },
+        {
+          "text": "Step 6, both, low: The card says to turn off the main breaker without stepping into water but gives no action when that is impossible; the passage says to call an electrician to turn it off.",
+          "resolution": "No change, left out on purpose. The step forbids to step into water, which is the danger."
+        },
+        {
+          "text": "Step 7, both, low: Uncertain: 'turn off ... other appliances' can lead a reader to switch off or unplug the fridge and freezer, which then stay off when power returns.",
+          "resolution": "No change, left out on purpose. The card for the refrigerator holds this case."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

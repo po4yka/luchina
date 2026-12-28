@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "flashlight.on.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -70,9 +70,31 @@
       "published": "2026-08-26",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "outageko": {
+      "title": "정전 (Power Outages, Korean edition)",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/ko/power-outages",
+      "region": "US",
+      "published": "2025-10-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    },
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    }
+  },
   "title": {
     "en": "Power cut",
     "ru": "Отключили электричество"
@@ -82,16 +104,20 @@
     "ru": "Для первых часов без электричества дома."
   },
   "terms": {
-    "en": "power cut outage blackout electricity no light torch",
-    "ru": "отключили электричество нет света блэкаут свет пропал авария фонарик электроснабжение"
+    "en": "power cut outage blackout electricity no light torch carbon monoxide water medical device",
+    "ru": "отключили электричество нет света блэкаут свет пропал авария фонарик электроснабжение угарный газ вода медицинский прибор генератор"
   },
   "steps": [
     {
       "text": {
-        "en": "If someone needs a medical device that uses electricity, start with the card “Medical devices and medicines without power”.",
-        "ru": "Если кому-то нужен медицинский прибор, которому нужно электричество, начните с карточки «Медицинские приборы и лекарства без электричества»."
+        "en": "If a life depends on a powered medical device, call the emergency number now. For such devices and medicines from the fridge, use the card “Medical devices and medicines without power”.",
+        "ru": "Если от электрического медицинского прибора зависит жизнь, сразу звоните в экстренную службу. Для таких приборов и лекарств из холодильника есть карточка «Медицинские приборы и лекарства без электричества»."
       },
       "support": [
+        {
+          "source": "devices",
+          "passage": "General Safety"
+        },
         {
           "source": "devices",
           "passage": "Power Outage"
@@ -104,8 +130,68 @@
     },
     {
       "text": {
-        "en": "Use a torch, not candles. Save the phone battery: do not use the phone as a torch.",
-        "ru": "Светите фонариком, а не свечами. Берегите заряд телефона: не используйте его как фонарик."
+        "en": "On foot or by car, keep away from power lines, fallen lines and water where they lie. If a line fell on your car, stay inside. Use the card “Fallen power line”.",
+        "ru": "Пешком и на машине держитесь подальше от линий электропередачи, упавших проводов и воды, где они лежат. Если провод упал на вашу машину, оставайтесь в ней. Действуйте по карточке «Упала линия электропередачи»."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use grills, camping stoves and generators only outdoors, never in a garage or tent, even with doors and windows open, at least {away} metres ({away-feet} feet) from windows, doors, vents and attached garages, a generator from any building. Do not heat with a cooker or oven. Do not run a car in a garage, even with the door open. See the card “Use a generator safely”.",
+        "ru": "Гриль, походную горелку и генератор используйте только на улице, не в гараже и не в палатке, даже с открытыми дверями и окнами, не ближе {away} метров ({away-feet} футов) от окон, дверей, отдушин и пристроенных гаражей, генератор — от любых зданий. Не грейтесь плитой или духовкой. Не заводите машину в гараже, даже с открытыми воротами. См. карточку «Как безопасно пользоваться генератором»."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "devices",
+          "passage": "Warning about Potential Carbon Monoxide Problems"
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a carbon monoxide alarm sounds, or with headache, dizziness, nausea or vomiting, weakness or tiredness, confusion, hard breathing, chest or muscle pain or fainting, suspect carbon monoxide, which has no smell. Get everyone out at once, call the emergency number, do not go back, and use the card “Carbon monoxide”.",
+        "ru": "Если сработал датчик угарного газа или у кого-то головная боль, головокружение, тошнота или рвота, слабость, усталость, спутанность сознания, одышка, боль в груди или мышцах, обморок, это может быть угарный газ без запаха. Сразу выведите всех на улицу, звоните в экстренную службу, не возвращайтесь и действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use a battery torch (flashlight), not candles. Save the phone battery: if you have a torch, do not use the phone as one.",
+        "ru": "Светите фонариком, а не свечами. Берегите заряд: если есть фонарик, не светите телефоном."
       },
       "support": [
         {
@@ -120,23 +206,51 @@
     },
     {
       "text": {
-        "en": "Turn off irons, ovens, heaters and fryers. Unplug the television and computers: a power surge can damage them.",
-        "ru": "Выключите утюг, плиту, духовку, обогреватели и фритюрницу. Выньте из розеток телевизор и компьютеры: скачок напряжения может их повредить."
+        "en": "Do not touch wet appliances or switches. While you stand in water, do not touch anything electrical. Do not plug in anything wet. If wiring or equipment got wet, turn off the main breaker without stepping into water, and have an electrician check it before you use it again.",
+        "ru": "Не трогайте мокрые приборы и выключатели. Стоя в воде, не трогайте ничего электрического. Мокрое не подключайте к розетке. Если намокли проводка или приборы, отключите главный рубильник, не заходя в воду. До включения их должен проверить электрик."
       },
       "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
         },
         {
           "source": "outage",
-          "passage": "Power Outage Tips"
+          "passage": "Using Appliances During Power Outages"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the fridge and the freezer closed. Use the card “Fridge and freezer without power”.",
+        "en": "If safe, turn off cookers, irons, heaters and other appliances, and unplug the TV and computers: a surge when power returns can damage them. Do not turn off a needed medical device.",
+        "ru": "Если безопасно, выключите плиту, утюг, обогреватели и другие приборы, выньте вилки телевизора и компьютеров: скачок напряжения при возвращении тока может их повредить. Нужный медицинский прибор не выключайте."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the fridge and freezer closed. Use the card “Fridge and freezer without power”.",
         "ru": "Не открывайте холодильник и морозильник. Действуйте по карточке «Холодильник без электричества»."
       },
       "support": [
@@ -152,46 +266,30 @@
     },
     {
       "text": {
-        "en": "Never use a grill, a camping stove or a generator indoors. Do not heat the home with a gas cooker or an oven. If someone gets a headache or feels dizzy or sick near a flame or an engine, use the card “Carbon monoxide”.",
-        "ru": "Никогда не пользуйтесь в доме мангалом, туристической горелкой или генератором. Не обогревайте дом газовой плитой или духовкой. Если рядом с огнём или двигателем у кого-то заболела или закружилась голова или его тошнит, действуйте по карточке «Угарный газ»."
+        "en": "Report the cut to the electricity network company. Use a battery radio for news.",
+        "ru": "Сообщите об отключении в электросетевую компанию. Новости слушайте по радио на батарейках."
       },
       "support": [
+        {
+          "source": "powercut",
+          "passage": "Actions to take during a power cut"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If water stops or is unsafe, use the card “No running water” or “Warning about tap water”.",
+        "ru": "Если воды нет или она небезопасна, есть карточки «Нет воды в кране» и «Предупреждение о воде из-под крана»."
+      },
+      "support": [
+        {
+          "source": "powercut",
+          "passage": "Power cuts"
+        },
         {
           "source": "outage",
-          "passage": "Using Appliances During Power Outages"
+          "passage": "Power Outage Tips"
         },
-        {
-          "source": "co",
-          "passage": "How to prevent carbon monoxide poisoning"
-        },
-        {
-          "source": "co",
-          "passage": "Symptoms of carbon monoxide poisoning"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stay away from power lines. If a line is on the ground, use the card “Fallen power line”.",
-        "ru": "Держитесь подальше от линий электропередачи. Если провод лежит на земле, действуйте по карточке «Упала линия электропередачи»."
-      },
-      "support": [
-        {
-          "source": "powercut",
-          "passage": "Actions to take during a power cut"
-        },
-        {
-          "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Report the power cut to the electricity company. Follow the news on a radio with batteries.",
-        "ru": "Сообщите об отключении в электросетевую компанию. Следите за новостями по радио на батарейках."
-      },
-      "support": [
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
@@ -200,13 +298,17 @@
     },
     {
       "text": {
-        "en": "Keep warm with blankets and several layers of clothes. If it is very cold or very hot, go to a public place that has power.",
-        "ru": "Грейтесь одеялами и несколькими слоями одежды. В сильный холод или жару идите в общественное место, где есть электричество."
+        "en": "In the cold, wear layers. In great cold or heat, go to a public building that is open and has power.",
+        "ru": "В холод оденьтесь слоями. В сильный холод или жару идите в общественное здание, которое сейчас работает и где есть электричество."
       },
       "support": [
         {
           "source": "powercut",
           "passage": "Actions to take during a power cut"
+        },
+        {
+          "source": "outage",
+          "passage": "Power Outage Tips"
         },
         {
           "source": "outage",
@@ -216,8 +318,8 @@
     },
     {
       "text": {
-        "en": "Check on your neighbours, first on older people, families with small children and people who are ill.",
-        "ru": "Узнайте, как дела у соседей, прежде всего у пожилых, семей с маленькими детьми и больных."
+        "en": "Check on neighbours, especially older people, babies, young children and people with long-term illness.",
+        "ru": "Проверьте соседей, особенно пожилых, младенцев, маленьких детей и людей с хроническими болезнями."
       },
       "support": [
         {

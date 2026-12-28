@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "drop.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "aid": {
       "title": "First Aid Guidelines 2025",
@@ -47,8 +47,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe. Call the emergency number. Press firmly with your hand directly on the bleeding place.",
-        "ru": "Убедитесь, что вокруг безопасно. Позвоните в экстренную службу. Сильно прижмите рукой место, откуда идёт кровь."
+        "en": "Make sure that the place is safe. Press firmly with your hand directly on the place that bleeds and call the emergency number with the speaker on. If you are alone with no signal, keep pressing and shout for help. An open chest wound is different: do not cover it, and press only on the place that bleeds.",
+        "ru": "Убедитесь, что вокруг безопасно. Сильно прижмите рукой место, откуда идёт кровь, и позвоните в экстренную службу по громкой связи. Если вы одни и нет связи, продолжайте прижимать и зовите на помощь. Открытая рана груди — исключение: не закрывайте её и прижимайте только то место, откуда идёт кровь."
       },
       "support": [
         {
@@ -58,13 +58,17 @@
         {
           "source": "aid",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "aid",
+          "passage": "Open chest wounds"
         }
       ]
     },
     {
       "text": {
-        "en": "Leave an open chest wound uncovered. If necessary, press only on the place that bleeds. On any other wound, put a dressing directly on the wound, ideally a haemostatic one, and press firmly. If you have no dressing, use any clean material. On some parts of the body, you may have to pack the material into the wound.",
-        "ru": "Открытую рану груди оставьте незакрытой. Если нужно, прижимайте только то место, откуда идёт кровь. На любую другую рану положите повязку, лучше кровоостанавливающую, и сильно прижмите. Если повязки нет, возьмите любую чистую ткань. На некоторых частях тела ткань может понадобиться плотно вложить в саму рану."
+        "en": "Leave an open chest wound uncovered. If necessary, press only on the place that bleeds. On any other wound, put a dressing directly on the wound, ideally a haemostatic one, and press firmly. If you have no dressing, use any clean material. On some parts of the body, you may have to pack the dressing or the material into the wound.",
+        "ru": "Открытую рану груди оставьте незакрытой. Если нужно, прижимайте только то место, откуда идёт кровь. На любую другую рану положите повязку, лучше кровоостанавливающую, и сильно прижмите. Если повязки нет, возьмите любой чистый материал, например ткань. На некоторых частях тела повязку или этот материал может понадобиться плотно вложить в саму рану."
       },
       "support": [
         {
@@ -79,8 +83,8 @@
     },
     {
       "text": {
-        "en": "When the bleeding is under control, apply a pressure dressing.",
-        "ru": "Когда кровотечение удалось сдержать, наложите давящую повязку."
+        "en": "When the bleeding is under control, apply a pressure dressing, but not on an open chest wound.",
+        "ru": "Когда кровотечение удалось сдержать, наложите давящую повязку, но не на открытую рану груди."
       },
       "support": [
         {
@@ -91,8 +95,8 @@
     },
     {
       "text": {
-        "en": "If pressure does not control life-threatening bleeding from an arm or a leg, apply a tourniquet as soon as possible. Put it around the limb {above-min} to {above-max} cm above the wound, but not over a joint.",
-        "ru": "Если давление не останавливает опасное для жизни кровотечение из руки или ноги, как можно скорее наложите жгут. Оберните его вокруг конечности на {above-min}–{above-max} см выше раны, но не на суставе."
+        "en": "If firm pressure with your hand does not control life-threatening bleeding from an arm or a leg, apply a tourniquet as soon as possible. Put it around the limb {above-min} to {above-max} cm above the wound, but not over a joint. Without a tourniquet, keep pressing.",
+        "ru": "Если сильно прижимать рану рукой недостаточно и не удаётся сдержать опасное для жизни кровотечение из руки или ноги, как можно скорее наложите жгут. Оберните его вокруг конечности на {above-min}–{above-max} см выше раны, но не на суставе. Если жгута нет, продолжайте прижимать."
       },
       "support": [
         {

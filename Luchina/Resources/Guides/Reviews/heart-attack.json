@@ -1,5 +1,5 @@
 {
-  "content": "dc851777ccd633ce",
+  "content": "219cbe26e1ddb47f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -8,6 +8,307 @@
       "date": "2026-12-26",
       "content": "dc851777ccd633ce",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dc851777ccd633ce",
+      "findings": [
+        {
+          "text": "Card, both, medium: The scope suggests that chest pain must be present. The NHS lists several independent reasons to call emergency services even without chest pain, which the card itself includes in step 1.",
+          "resolution": "Corrected. The scope now says chest pain or other signs (NHS, Call 999 if)."
+        },
+        {
+          "text": "Card, both, low: The card does not say that a heart attack is life-threatening.",
+          "resolution": "No change, left out on purpose. Steps 1 and 2 say to call at once; the sentence adds no action (NHS, opening)."
+        },
+        {
+          "text": "Card, ru, low: «Для боли в груди» is an unnatural way to describe when to use the card. «При боли в груди, которая может быть признаком инфаркта» is clearer.",
+          "resolution": "Corrected. The Russian scope is rewritten in plain words (NHS, Symptoms)."
+        },
+        {
+          "text": "Step 1, both, high: The call is limited to NHS warning signs, while RCUK says to call for chest pain. RCUK, Chest pain: \"Call 999\". NHS, Urgent advice: chest pain with nausea or an unusual heartbeat goes to NHS 111. The card now follows RCUK and says to call for chest pain that can be a heart attack; NHS 111 advice stays only for breathlessness without those signs.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, medium: No scene safety check.",
+          "resolution": "No change, left out on purpose. Chest pain is a medical problem, not an accident scene; the general line of RCUK, Expectations, would delay the call."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Signs of breathing difficulty, colour on dark skin and pain in one arm are missing.",
+          "resolution": "Corrected. Steps 1 and 2 now give gasping, choking, unable to get words out, palms, and an arm (NHS, Call 999 if; Symptoms). The inside of the lips (RCUK, oxygen section) is left out, the NHS palms check is kept."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the recommendation to use a speakerphone when possible, especially when alone.",
+          "resolution": "Corrected. Step 1 says to use the speakerphone if possible (RCUK, Key points)."
+        },
+        {
+          "text": "Step 1, both, low: The call comes before positioning.",
+          "resolution": "No change, left out on purpose. The NHS order is kept: the call is the most important action (NHS, Call 999 if)."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: No comfortable or lying position and no reassurance.",
+          "resolution": "Corrected. Step 4 says to reassure, sit comfortably, or lie down if more comfortable (RCUK, Chest pain; NHS, While waiting)."
+        },
+        {
+          "text": "Step 2, ru, 1 medium, 1 low: Russian positioning wording is wrong or awkward.",
+          "resolution": "Corrected. Step 4 says to sit comfortably and lean the back on something stable (NHS, While waiting)."
+        },
+        {
+          "text": "Step 2, en, medium: The English instructions switch between addressing the patient directly and addressing a helper. A helper following the preceding instruction about someone who has passed out could read “Sit on the floor” as an instruction to themselves, whereas the Russian text explicitly identifies the patient.",
+          "resolution": "Corrected. Step 4 now addresses the helper in both languages."
+        },
+        {
+          "text": "Step 3, both, high: The aspirin dose is missing.",
+          "resolution": "No change, left out on purpose. Project rule: the cards do not name a medicine dose. Step 5 says the dose is not given and to ask the operator (NHS and RCUK give one)."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to take aspirin as soon as possible appears before the allergy warning and the instruction to ask about the dose. A reader acting on the first sentence could give aspirin before checking either.",
+          "resolution": "Corrected. The allergy warning is now the first sentence of step 5 (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 3, both, high: The aspirin instruction is conditional only on availability and adulthood. It omits the Resuscitation Council's explicit conditions of cardiac-sounding chest pain and waiting for emergency assistance, so it could also be applied to isolated symptoms listed in step 1.",
+          "resolution": "Corrected. Step 5 limits aspirin to this chest pain while waiting for the ambulance (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 3, both, high: The card does not clearly restrict medication assistance to a person who can take the medication themselves. Because step 1 includes someone who has passed out, a helper could proceed to give medication to an unresponsive person.",
+          "resolution": "Corrected. Step 5 says the person takes it themselves and must be awake and able (RCUK, self-administering)."
+        },
+        {
+          "text": "Step 3, both, medium: The source prefers chewable or dissolvable aspirin formulations. The card instead tells the reader to chew or dissolve the available aspirin, without distinguishing formulations.",
+          "resolution": "Corrected. Step 5 says a tablet to chew or dissolve is best (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 3, both, low: Aspirin help is limited to adults.",
+          "resolution": "No change, left out on purpose. Kept on purpose: it is the safer limit; RCUK names adults in the allergy exception."
+        },
+        {
+          "text": "Step 3, both, medium: No principle about using only trained medicines.",
+          "resolution": "No change, left out on purpose. Steps 5 and 6 limit help to what the person takes themselves (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 3, ru, 2 low: Russian aspirin wording is unnatural.",
+          "resolution": "Corrected. Step 5 is rewritten in short sentences."
+        },
+        {
+          "text": "Step 4, both, low: As prescribed is not stated by the passages.",
+          "resolution": "No change, left out on purpose. Kept on purpose: it limits the use of the person's own nitroglycerin and adds no dose (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 4, ru, low: «Помогите принять их» uses the same verb for tablets and spray, which can obscure how to use the spray. The English “help the person use them” is clearer for both forms.",
+          "resolution": "Corrected. Step 6 now says to use the medicine, which fits a spray and tablets (RCUK)."
+        },
+        {
+          "text": "Step 5, both, high: The first explicit instruction to check responsiveness and breathing comes after positioning and medication. The card needs an earlier decision point for someone who is already unresponsive or breathing abnormally, so the reader does not work through steps 2 to 4 first.",
+          "resolution": "Corrected. Step 3, before positioning and medicines, gives the CPR decision (RCUK, Introduction)."
+        },
+        {
+          "text": "Step 5, both, high: The card gives no alternative for a person with reduced responsiveness who does not meet the CPR criteria. The Resuscitation Council recommends a side-lying recovery position in this situation, except in cases of agonal breathing or trauma.",
+          "resolution": "Corrected. Step 3 sends a poorly responding, normally breathing person to the card Unconscious but breathing (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 5, both, high: The card directs the reader to another card without explicitly saying to start CPR immediately. It also omits the instruction to follow the emergency call handler's CPR guidance.",
+          "resolution": "Corrected. Step 3 says to start CPR at once and follow the operator (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 5, both, medium: The card changes the NHS CPR trigger from stopping breathing to not breathing normally. The latter wording appears in the Resuscitation Council's opioid poisoning instructions and is consistent with its general recognition guidance, but the supplied chest pain passage does not explicitly state this threshold.",
+          "resolution": "No change, the card already covers this. Not breathing normally is the RCUK criterion (Introduction) and it includes NHS stops breathing."
+        },
+        {
+          "text": "Step 5, both, medium: The card sends everybody to adult CPR.",
+          "resolution": "No change, left out on purpose. The card is about heart attack, which is an adult problem in practice; the CPR cards state their age limits."
+        },
+        {
+          "text": "Step 5, both, 2 low: No endpoint and unnatural check wording.",
+          "resolution": "Corrected. Step 3 says to stay until help arrives and check that the person responds and breathes normally (RCUK, Chest pain)."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: Urgent advice comes last and can look like a replacement for the emergency call.",
+          "resolution": "Corrected. Chest pain signs moved to step 1; step 7 gives advice only if there is no chest pain or emergency sign (NHS, RCUK)."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Heartbeat examples and the way to get advice are missing.",
+          "resolution": "Corrected. Step 1 names a fast, slow or irregular heartbeat; step 7 names a medical advice service or a doctor (NHS, Urgent advice)."
+        },
+        {
+          "text": "Step 6, ru, low: «Срочно обратитесь за медицинской помощью» means to seek urgent medical help, while the English card specifically says to obtain urgent medical advice. The Russian wording makes the distinction between the two levels of urgency less clear.",
+          "resolution": "Corrected. Russian step 7 now says to get urgent advice, not urgent help."
+        },
+        {
+          "text": "Step 6, both, 2 low: Indigestion description is incomplete or narrower in Russian.",
+          "resolution": "Corrected. Step 1 says burning, fullness or bloating, as with indigestion (NHS, Symptoms)."
+        },
+        {
+          "text": "Step 6, ru, low: «Пот» names sweat rather than the symptom of sweating. «Потливость» or «человек потеет» would express the English meaning more naturally.",
+          "resolution": "Corrected. Step 1 now uses the word for sweating in Russian."
+        },
+        {
+          "text": "Card, both, low: Interface labels could look like a medical review.",
+          "resolution": "No change, left out on purpose. This is interface text, not part of the card file."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b03f23d530c1c63f",
+      "findings": [
+        {
+          "text": "Step card, 1, ru, 2 low: Russian scope and symptom list were wrong in wording or grammar.",
+          "resolution": "Corrected. Scope says \"указывать на инфаркт\"; step 1 has two correct sentences."
+        },
+        {
+          "text": "Step 3, both, high: The instruction for someone who responds poorly but breathes normally does not clearly include someone who is completely unresponsive but breathing normally. The recovery-position passage covers decreased responsiveness whenever CPR criteria are not met, subject to its exceptions.",
+          "resolution": "Corrected. Step 3 now sends also a person who does not respond but breathes normally to the card Unconscious but breathing. Source: RCUK, Recovery position."
+        },
+        {
+          "text": "Step 4, both, high: The numbered sequence does not explicitly restrict sitting the person up to someone who is sufficiently responsive. A reader continuing after step 3 could move an unresponsive person out of the recovery position or interrupt CPR.",
+          "resolution": "Corrected. Step 4 now applies to a person who is awake. Source: RCUK, Recovery position and Chest pain."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: \"A tablet\" could mean one tablet, and the dose question came after the intake.",
+          "resolution": "Corrected. Step 5 asks the operator before the intake and says \"aspirin to chew or dissolve\". No dose is named. Source: RCUK, Chest pain."
+        },
+        {
+          "text": "Step 8, ru, 1 medium, 2 low: Russian fullness or bloating and the advice service.",
+          "resolution": "Corrected. Step 1 says fullness or bloating, step 7 names a medical advice service. Source: NHS, Symptoms and Urgent advice."
+        },
+        {
+          "text": "Step 1, 8, both, 2 medium: Chest pain with other signs: emergency call or urgent advice. Same as the first check: RCUK says to call for chest pain, NHS gives urgent advice for some combinations. The card follows RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 3, 6, 7, 8, both, 1 high, 7 medium, 1 low: Independent call reasons, heart rhythm, CPR threshold, trauma and side position, end of CPR, own nitroglycerin, start of CPR, breathlessness.",
+          "resolution": "No change, the card already covers this. Steps 1, 2, 3, 6 and 7 and the referenced cards give these."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 8, both, 1 high, 3 medium, 11 low: Scene safety, Russian speech wording, adults, abbreviation, order of comfort, chair, dose, training limit, adults and aspirin, unknown allergy, \"as prescribed\", English wording, explanations, interface text.",
+          "resolution": "No change, left out on purpose. Same as the first check; the dose follows the project rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "34f6e68683fa45c2",
+      "findings": [
+        {
+          "text": "Step 7, both, 2 high: NHS sends chest pain with nausea or a changed heartbeat to urgent advice. RCUK says to call for chest pain that sounds cardiac and NHS names a lower level for these cases.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, high: The requirement that there be no chest pain excludes sudden worsening of breathlessness accompanied by chest pain that does not meet the emergency criteria. The NHS gives no such exclusion.",
+          "resolution": "No change, the card already covers this. Chest pain is handled by step 1, so step 7 is only for breathing without it."
+        },
+        {
+          "text": "Step 4, both, high: Both sources specify 300 mg of aspirin. The card replaces this dose with an instruction to ask the operator, leaving readers without the dose if they cannot obtain an answer and potentially delaying treatment.",
+          "resolution": "No change, left out on purpose. By owner decision the card gives no aspirin amount and step 4 sends the reader to the operator."
+        },
+        {
+          "text": "Step 1, both, high: Step 1 limits the call to pain that squeezes, presses or spreads.",
+          "resolution": "Corrected. RCUK says to call for chest pain that sounds cardiac, and the owner notes say the card does so."
+        },
+        {
+          "text": "Step 1, both, 3 medium: Action without strong pain, pain in other places and vomiting.",
+          "resolution": "No change, left out on purpose. Step 1 gives the main signs and says an attack can happen without strong pain."
+        },
+        {
+          "text": "Step 3, 5, both, 2 medium: Order of rest, aspirin and staying with the person.",
+          "resolution": "No change, the card already covers this. Steps 3, 4 and 5 are all done while waiting."
+        },
+        {
+          "text": "Step 3, both, medium: The card directs readers to adult CPR without limiting the card's scope or that instruction to adults. The supplied heart attack passages do not establish that adult CPR instructions apply to every person covered by this card.",
+          "resolution": "No change, the card already covers this. The card CPR for an adult that step 3 names sends a child to the child card in its scope."
+        },
+        {
+          "text": "Step 4, both, medium: The phrase “this pain” is ambiguous. It could restrict aspirin to the particular pain patterns in step 1 or be understood as any chest pain, whereas the Resuscitation Council UK specifies chest pain that sounds cardiac.",
+          "resolution": "No change, the card already covers this. This pain in step 4 refers to the pain of step 1."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Step 4 tells to chew or dissolve in Russian and says dissolved in English.",
+          "resolution": "Corrected. RCUK asks for a chewable or dissolvable form of the medicine."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe. An untrained helper could approach someone in an unsafe location without first checking for danger.",
+          "resolution": "No change, left out on purpose. The scene check is left out of a card for chest pain."
+        },
+        {
+          "text": "Step 1, both, 2 low: Slow heartbeat and place of the burning.",
+          "resolution": "No change, the source does not support this. Step 1 lists these under signs of a heart attack and NHS names both."
+        },
+        {
+          "text": "Step 1, ru, 2 low: Russian words for fullness and sweating.",
+          "resolution": "No change, the source does not support this. The words name signs that the NHS passage gives."
+        },
+        {
+          "text": "Step 1, both, low: Turning on the speaker is presented as a mandatory step. The Resuscitation Council UK describes speakerphone use as preferable, especially when alone.",
+          "resolution": "No change, the source does not support this. Turning on the speaker is safe advice for the helper."
+        },
+        {
+          "text": "Step 2, ru, 1 medium, 1 low: Russian step 2 can tie skin colour to having passed out.",
+          "resolution": "Corrected. The English and NHS give lip and skin colour as a separate reason to call."
+        },
+        {
+          "text": "Step 3, both, low: The card uses absence of normal breathing as the CPR threshold, whereas the NHS heart attack passage says the person stops breathing. The broader wording appears elsewhere in the supplied guidelines for opioid poisoning, but the supplied cardiac arrest section does not explicitly define this threshold.",
+          "resolution": "No change, the card already covers this. Step 3 uses the CPR threshold of the CPR cards."
+        },
+        {
+          "text": "Step 3, ru, low: “Слушайте оператора” means to listen to the operator and is less explicit than the English instruction to follow the operator's directions.",
+          "resolution": "No change, the card already covers this. In step 3 the Russian words to listen to the operator carry the sense of following."
+        },
+        {
+          "text": "Step 5, both, 2 low: Reassurance and the chair.",
+          "resolution": "No change, the source does not support this. Step 5 asks for calm and allows a chair or lying down."
+        },
+        {
+          "text": "Step 7, ru, 2 low: Russian wording of step 7.",
+          "resolution": "No change, the source does not support this. It matches the English exclusions of severe difficulty and other emergency signs."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "219cbe26e1ddb47f",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card does not explicitly identify chest discomfort without pain or pain in the back, shoulders or upper abdomen as possible heart attack symptoms. Readers with these symptoms may not recognise the need for emergency help.",
+          "resolution": "No change, left out on purpose. The step calls for any chest pain and also for a possible heart attack without strong pain."
+        },
+        {
+          "text": "Step 4, both, high: Dose of a medicine is not in the card",
+          "resolution": "No change, left out on purpose. The app never gives a dose; the operator gives it, as decided before."
+        },
+        {
+          "text": "Step 7, both, high: The urgent advice route excludes all chest pain and omits the NHS triggers of chest pain with nausea, vomiting or an unusually fast, slow, skipping or fluttering heartbeat. A reader who does not recognise the pain as cardiac and does not suspect a heart attack may find no instruction to seek help. RCUK says to call for chest pain that sounds cardiac and NHS names a lower level for these cases.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, both, 8 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "219cbe26e1ddb47f",
+      "findings": [
+        {
+          "text": "Step 7, both, low: Step 7 sends sudden, non-severe breathing difficulty without chest pain or another sign to a doctor or advice service, but step 1 lists breathlessness as a heart attack sign and says to call the emergency number also without strong pain. A reader with sudden breathlessness from a heart attack may not call an ambulance (uncertain: NHS does put 'suddenly more short of breath' under 111).",
+          "resolution": "No change, left out on purpose. NHS gives this lower level for breathlessness alone, and step 1 calls for a possible heart attack."
+        }
+      ]
     }
   ],
   "decision": null
