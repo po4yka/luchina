@@ -1,5 +1,231 @@
 {
-  "content": "d982473606370767",
-  "checks": [],
+  "content": "2072ec18000299b9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d982473606370767",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card makes entering the nearest building conditional on being unable to leave the area. Ready.gov directs people outdoors to find the closest building for shelter, and CDC warns that leaving the area can be dangerous.",
+          "resolution": "No change. The passage for people outside first says to move to clean air at once, and then to find a building."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to leave immediately comes before checking official instructions and can be read as an unconditional order to evacuate, even when officials advise sheltering in place.",
+          "resolution": "No change. The step is for a person outside, and the source gives this action before the instructions of officials."
+        },
+        {
+          "text": "Step 1, both, medium: The card describes where the wind would blow if the reader were already upwind but does not explicitly tell the reader to move upwind of the source. Someone downwind may struggle to determine which way to move.",
+          "resolution": "No change. The step says that the air is cleaner where the wind blows from the reader to the source. That is the direction upwind."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to quickly identify the affected areas or the source of the chemical, if possible. The reader is told to avoid the source without being told to try to locate it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, en, low: The English scope says another chemical outdoors without specifying that it must be dangerous. The Russian scope explicitly specifies a dangerous substance.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, ru, low: The Russian title means a chemical accident and omits the outdoor setting. The English title identifies an outdoor chemical danger, and the passages also cover deliberate releases.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The card implies that officials will tell the reader what to do, but omits the warning that official information may not be available immediately and that people may need to assess immediate danger using available information.",
+          "resolution": "No change. Steps 1 and 3 give the actions that need no information from officials."
+        },
+        {
+          "text": "Step 2, both, low: The card omits television as an information source and does not explicitly identify local radio or mobile news applications as sources of current local instructions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card reduces official instructions to the choice between leaving and staying indoors. The passages also direct people to follow other instructions from local officials, which may vary with the particular threat.",
+          "resolution": "No change. The two actions are the ones that the reader must know in advance."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to leave a building containing the chemical is presented independently of the evacuation instruction. Ready.gov places this action under the condition that people have been told to evacuate.",
+          "resolution": "No change. If the chemical is inside, the building gives no shelter. The guide does not wait for an order there."
+        },
+        {
+          "text": "Step 3, both, high: The fallback applies only when there is no uncontaminated exit route. The source also says to shelter if clean air cannot be reached without passing through the affected area, even if an exit is accessible.",
+          "resolution": "Corrected. Step 3 now says to go out to clean air, so the second sentence also covers the case without clean air."
+        },
+        {
+          "text": "Step 3, both, medium: A closed room is presented as sufficient shelter when escape is impossible. The source calls for sheltering in place, which includes measures to prevent outside air from entering, and the card does not explicitly connect this branch to those measures.",
+          "resolution": "No change. Steps 5 to 9 give the measures for each person who stays indoors."
+        },
+        {
+          "text": "Step 4, both, high: The unconditional instruction to enter the nearest building can conflict with an evacuation order or directions to a designated shelter. CDC tells people away from home to check official information for the nearest shelter and follow local instructions.",
+          "resolution": "No change. Step 2 gives the instructions of officials priority."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the explicit warning that cars, trucks and other vehicles may not be airtight enough to provide protection.",
+          "resolution": "No change. The step sends the reader from the car into a building."
+        },
+        {
+          "text": "Step 4, ru, low: The expression «закройте вентиляцию» is imprecise. It can mean switching off the ventilation system rather than closing the vehicle's air vents.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to bring people inside is broader than the source's instruction to bring family and pets inside. It could be read as a direction to go outside to collect other people, which conflicts with the later warning against leaving shelter to help others.",
+          "resolution": "Corrected. Step 5 names the family and pets."
+        },
+        {
+          "text": "Step 5, both, low: The card says to lock all doors without distinguishing exterior and interior doors. Ready.gov specifies locking exterior doors and closing as many interior doors as possible, although CDC also uses the broader wording.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The list of equipment to turn off does not explicitly include the building's general ventilation system. Ready.gov says to turn ventilation systems off or set them to 100 percent recirculation so that they draw in no outside air.",
+          "resolution": "Corrected. Step 6 also names the ventilation."
+        },
+        {
+          "text": "Step 6, ru, low: «Закройте вентиляционные решётки» refers to closing the grilles, which may leave readers unsure what to do with fixed grilles. The source refers to closing the air vents themselves.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the central requirement to choose a room that can be sealed against outside air. An interior room with few windows does not necessarily meet that requirement.",
+          "resolution": "No change. An inner room with few windows is the room that is easy to seal. Step 8 gives the sealing."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to choose a room as far from the outside as possible and with as few openings as possible. It mentions only windows and an interior location.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The room-selection guidance omits a large room with a water source if possible. Taking water into the room does not convey the recommendation to select a room with a water source.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card tells readers to enter the room and shut the door before taking their phone, medicines and water. CDC instructs them to collect supplies before entering the safe room and shutting the door.",
+          "resolution": "Corrected. Step 7 now takes the supplies first and shuts the door last."
+        },
+        {
+          "text": "Step 7, both, medium: The emergency supply kit and the warning against taking a potentially contaminated kit are missing. The card also does not tell readers to take their sealing supplies into the room before closing it.",
+          "resolution": "No change. The step names the most important supplies."
+        },
+        {
+          "text": "Step 7, both, low: The card omits phone charging cables and does not explicitly include medicines for pets.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian version explicitly directs readers to climb as high as possible before selecting a room. The English version and CDC describe height as a criterion for selecting a suitable room, which leaves more room to consider whether it can be sealed.",
+          "resolution": "No change. Both texts ask for a high place in the building and an inner room."
+        },
+        {
+          "text": "Step 8, both, medium: The card makes all sealing conditional on additional official advice. Ready.gov includes this condition, but CDC directs people who are sheltering in place to seal their space using available supplies without requiring a separate instruction.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, high: The card omits specific openings that must be considered when sealing the room, including window air conditioners, bathroom and kitchen exhaust fans, and stove and dryer vents.",
+          "resolution": "No change. The step says \"vents\", and step 6 turns off the hood and the ventilation."
+        },
+        {
+          "text": "Step 8, both, medium: The card describes sealing gaps but does not clearly instruct readers to cover windows with plastic sheeting, seal vents with duct tape and tape around the door to prevent outside air from entering.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: Wet towels are presented as an interchangeable substitute for tape and plastic at every opening. Ready.gov specifically calls for duct tape and plastic sheeting on stove and dryer vents, and CDC limits its fabric fallback to vents and the space under the door.",
+          "resolution": "No change. The passage of Ready.gov lists wet towels for the gaps with the other materials."
+        },
+        {
+          "text": "Step 8, both, low: The card specifies generic tape rather than duct tape. Both passages identify duct tape as the sealing material.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The card omits other available sealing materials, including sheets or clothing when plastic is unavailable and wax paper or aluminum foil for gaps.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The breathing instruction applies only when gas may have entered. The source explicitly includes vapors as well as gas.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, high: The card limits decontamination to cases where the chemical got on the person. Ready.gov refers more broadly to people affected by a chemical agent, so readers with symptoms but no known surface contact may skip decontamination.",
+          "resolution": "No change. Step 12 sends each person with signs to medical help."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the condition that self-decontamination is recommended when medical help is not immediately available. Placing medical help after all the washing instructions may lead readers to delay available professional care.",
+          "resolution": "No change. To remove the chemical at once does not stop the way to help, and step 12 says to get help as soon as it is safe."
+        },
+        {
+          "text": "Step 10, both, medium: The instruction to remove all clothes comes before the exception for clothing normally pulled over the head. A reader acting sentence by sentence may already have pulled contaminated clothing over the head before reaching the cutting instruction.",
+          "resolution": "Corrected. The clothes that go over the head now come first."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the reason for cutting off clothing normally removed over the head, which is to prevent contact with the eyes, nose and mouth.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The instruction to bag everything is broader than the source's instruction to bag contaminated clothing and items. It also creates uncertainty about glasses and contact lenses, which are addressed separately in the next step.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 11, both, high: The card omits the source's specific procedure for decontaminating eyeglasses in household bleach and then rinsing and drying them. Readers are told only to wait until the glasses are clean, without any method or criterion for determining that.",
+          "resolution": "No change. The step prohibits to wear the glasses until they are clean. A bath of bleach in the home adds a danger."
+        },
+        {
+          "text": "Step 11, both, low: The handwashing instruction mentions soap but does not explicitly mention water, although the source specifies both.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not explicitly advise helping others decontaminate if possible. It only gives instructions for washing after assistance has already been provided.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The instruction to wash immediately after helping someone appears after the eye, face and hair washing instructions. The source places it with handwashing before those actions, and the card does not specify that the assistance means helping someone decontaminate.",
+          "resolution": "No change. The words \"if you helped someone else\" and \"at once\" set the time."
+        },
+        {
+          "text": "Step 12, both, medium: The symptom list omits burning in the lungs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning that many dead insects or birds may indicate a chemical release.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: The warning that some toxic chemicals have no smell appears near the end, after the reader has already been instructed to find clean air. Ready.gov gives this warning before the evacuation and shelter instructions.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 12, en, medium: The pronouns in 'Some have no smell' and 'If you have them' have unclear antecedents. Readers may be unsure whether 'them' refers to symptoms or chemicals, and the wording may suggest that several symptoms must be present.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 12, ru, medium: «Признаки отравления» identifies the symptoms as signs of poisoning. The English card refers to a poisonous chemical, and the source describes signs of a possible chemical release, which is a different claim.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 12, both, medium: The instruction to get medical help omits the specific direction to go to a medical facility for screening and professional treatment as soon as it is safe.",
+          "resolution": "No change. The step says to get medical help as soon as it is safe."
+        },
+        {
+          "text": "Step 13, both, high: The card omits the instruction that people who evacuated must return home only when authorities say it is safe. Its final warning applies only to people sheltering indoors.",
+          "resolution": "Corrected. Step 13 says not to go back before officials permit it."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits the instruction to follow local officials' safety directions when going outside after the all-clear.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits the instruction to call or text a friend or relative outside the affected area to report the reader's location and safety, and to use the emergency contact plan if separated.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 13, both, low: The card gives no indication that sheltering may last hours, days or longer, or that people may need to manage food and water supplies during an extended stay.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 13, both, low: The card does not explicitly tell readers to keep monitoring radio or mobile news while sheltering. The earlier instruction to listen for alerts may be understood as a one-time action.",
+          "resolution": "No change. Step 2 says to listen and to follow the alerts."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the shelter preparation measures for pets, including removing harmful plants and closing off spaces where small pets could hide or become trapped.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

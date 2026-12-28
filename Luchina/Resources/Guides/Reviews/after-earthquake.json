@@ -1,5 +1,235 @@
 {
-  "content": "0e1c5d479ba691b2",
-  "checks": [],
+  "content": "10c28fd8474c2f62",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0e1c5d479ba691b2",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The location condition omits people on a beach or near the sea who do not know whether they are on a low coast or in a designated tsunami zone. The NWS explicitly tells them to move away after an earthquake of any size or duration.",
+          "resolution": "Corrected. Step 1 now also names people near the sea."
+        },
+        {
+          "text": "Step 1, both, medium: The card applies immediate evacuation to every earthquake throughout a low coastal area. The NWS specifies strong or long shaking for the wider area, and the CDC specifies severe shaking lasting at least 20 seconds near shore, although Ready.gov gives broader advice for tsunami-prone areas.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to use a planned safe place outside the hazard or evacuation zone or follow evacuation signs. A reader could stop on slightly higher ground that is still inside the danger zone.",
+          "resolution": "No change. The NWS gives high ground or the largest distance as the action for a person without a safe place."
+        },
+        {
+          "text": "Step 1, both, medium: The card gives no minimum elevation or inland distance. The CDC specifies 2 miles (3 kilometres) inland or at least 100 feet (30 metres) above sea level, while Ready.gov gives a different inland distance of one mile for shelter planning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The card says to go to high ground or away from the water without specifying inland travel. Ready.gov and the CDC recommend getting as high and as far inland as possible, although the NWS also permits either option when a planned safe place is unavailable.",
+          "resolution": "No change. The NWS permits each of the two, and the guide uses its words."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits other natural tsunami warnings, including a sudden rise or retreat of the sea and a loud ocean roar. It also omits the warning that a tsunami could arrive within minutes.",
+          "resolution": "No change. This guide starts after an earthquake, and the reader must go without a wait for other signs."
+        },
+        {
+          "text": "Step 1, both, medium: The card says not to wait for a tsunami warning but does not explicitly say not to wait for evacuation orders. It also omits the instruction to follow a different evacuation route if local officials direct one.",
+          "resolution": "No change. The step says to go as soon as possible without a warning, so nothing is there to wait for."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not distinguish people already outside the hazard or evacuation zone. The tsunami passages tell them to stay where they are after a warning unless officials direct otherwise.",
+          "resolution": "No change. A person outside the zone does not match the condition of the step."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction assumes the reader is on land. The source gives distinct actions for people in the water, in a boat at sea, or in a harbor.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the explicit warning to stay out of the water and away from beaches and waterways. Avoiding a return to the coast does not cover someone already near a waterway.",
+          "resolution": "No change. Step 1 sends the reader away from the water, and step 2 prohibits the way back."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the warning to avoid floodwater, which may be deeper than it appears and contain dangerous debris, chemicals or sewage.",
+          "resolution": "Corrected. Step 7 says to stay away from flood water."
+        },
+        {
+          "text": "Step 2, ru, low: «К берегу и в опасную зону» joins the two destinations with 'and', while English uses 'or'. «Ни к берегу, ни в опасную зону» would make the separate prohibitions explicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to move away from a damaged building loses the explicit requirement to do so quickly. The CDC also explains that unusual noises may mean the building is about to collapse.",
+          "resolution": "No change. \"Go out and move away\" has no wait in it. The unusual noises are in the step."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not warn against using elevators or taking obviously weakened stairs or floors. The supplied evacuation guidance includes these precautions, although the explicit warning about weakened floors and stairs is in the explosion passage.",
+          "resolution": "No change. The guide \"Earthquake\", step 7, prohibits the lift."
+        },
+        {
+          "text": "Step 4, both, high: Aftershock protection appears after instructions to evacuate and leave buildings. The sources put protection from renewed shaking first and explicitly warn against running outside during shaking, so a reader should know to interrupt evacuation if shaking resumes.",
+          "resolution": "No change. A tsunami can come within minutes, so the way to high ground stays first. Step 4 applies \"each time\"."
+        },
+        {
+          "text": "Step 4, both, high: The card omits taking cover under a nearby sturdy table or desk and the alternative of sheltering near an interior wall away from windows. Covering only the head and neck leaves out an important protective action.",
+          "resolution": "Corrected. Step 4 names a strong table."
+        },
+        {
+          "text": "Step 4, both, high: ‘Hold on’ and «держитесь» do not identify what to hold. The sources say to hold the shelter and move with it, or hold the head and neck with both arms and hands if there is no shelter.",
+          "resolution": "Corrected. The words \"hold on\" are not there now. The step says to cover the head and neck until the shaking stops."
+        },
+        {
+          "text": "Step 4, ru, low: «Держитесь» can also mean 'stay strong' or 'hang in there'. The Russian instruction is particularly easy to mistake for encouragement instead of a physical action.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to drop to hands and knees has no exception for people who cannot do so. The sources give seated alternatives and tell wheelchair users to lock their wheels.",
+          "resolution": "Corrected. Step 4 gives the seated position for a person who cannot get down."
+        },
+        {
+          "text": "Step 4, both, high: The unconditional instruction to drop to hands and knees omits different actions for someone in a moving vehicle or in bed. The sources tell drivers to stop safely and remain in the vehicle and people in bed to stay there and protect their heads.",
+          "resolution": "No change. The guide \"Earthquake\" gives the actions in bed and in a car. This step has the general action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the outdoor instruction to stay outside and move to an open area away from buildings, trees, poles and utility lines before getting down low.",
+          "resolution": "No change. The guide \"Earthquake\", step 8, gives the action outside."
+        },
+        {
+          "text": "Step 4, both, low: The scope covers the first minutes and hours, and the card does not say that aftershocks can continue for days, weeks or months. Readers may underestimate how long they need to remain prepared.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card tells readers to help others if they can, which follows the CDC passage. Ready.gov adds a training condition that the card omits, and the card does not distinguish ordinary assistance from care requiring training.",
+          "resolution": "No change. The CDC gives the same words, and \"if you can\" sets the limit."
+        },
+        {
+          "text": "Step 5, both, high: The emergency call condition is limited to someone being badly hurt. The sources cover any medical emergency, including illness, and direct people who need other medical attention to contact a healthcare provider.",
+          "resolution": "Corrected. Step 5 also names a person who is very ill."
+        },
+        {
+          "text": "Step 5, ru, medium: «Ранены» and «тяжело ранен» can be understood as referring specifically to wounds. English 'hurt' and the source's 'injured' cover a wider range of injuries.",
+          "resolution": "Corrected. The Russian text uses a word for each type of injury."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction to get first aid promptly even for small wounds to reduce the risk of infection.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not tell readers to check gas, electrical and water lines for damage. It gives no action for a visibly broken line when there is no smell of gas.",
+          "resolution": "No change. The step prohibits flames and switches until the reader is sure that there is no leak."
+        },
+        {
+          "text": "Step 6, both, high: The gas instruction delegates the response to another card whose contents are unavailable here. The supplied passage specifies shutting off the main valve from outside if gas is smelled or a broken line is seen, and having a professional restore service.",
+          "resolution": "No change. The guide \"Smell of gas\" has the actions, and a second copy of them here would make this guide long."
+        },
+        {
+          "text": "Step 6, both, low: The card prohibits touching switches or appliances, while the CDC prohibits using appliances or light switches. The card broadens both the action and the types of switches covered.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the advice to use flashlights instead of candles during a power outage and the precautions for unavoidable candle use. Readers may assume an open flame is generally safe once a gas leak is ruled out.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, high: The equipment warning does not explain that fuel-burning equipment produces invisible, odorless carbon monoxide that can cause sudden illness and death. Its placement immediately after the gas-leak warning may make readers associate the danger with a detectable gas smell.",
+          "resolution": "No change. The step prohibits the use indoors in all cases, also without a smell. The guides on carbon monoxide give the reason."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the instruction to use a battery-powered or battery-backed carbon monoxide detector whenever fuel-burning equipment is used. It also omits the instruction to leave immediately and call the emergency number if the detector sounds.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The list of equipment omits other portable gasoline- or coal-burning equipment, including pressure washers. Conversely, the unqualified terms for generators and barbecues extend beyond the fuel-burning equipment specified in the CDC passage.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, ru, low: «Ставьте их только на улице» instructs people where to place the equipment, while English tells them where to operate it. «Используйте их только на открытом воздухе» would express the operating restriction directly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: The generator instruction omits the specified separation from attached garages and does not extend the outdoor distance requirement to generator fuel.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the warning to keep a generator dry and protected from rain and flooding. The source warns that touching a wet generator or connected equipment can cause electric shock.",
+          "resolution": "No change. The guide on the safe use of a generator is the place for this."
+        },
+        {
+          "text": "Step 6, both, medium: The generator advice omits cooling the generator before refueling to prevent fire and using a heavy-duty extension cord to connect appliances.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the warning never to use a gas range or oven to heat the home during a power outage.",
+          "resolution": "No change. This rule belongs to the guides on carbon monoxide."
+        },
+        {
+          "text": "Step 7, both, high: The card does not warn that downed or underground power lines can energize floodwater. It also omits the instruction not to touch wet electrical equipment or electrical equipment while standing in water, even if gas leaks have been ruled out.",
+          "resolution": "Corrected in part. Step 7 now prohibits flood water. The guide \"Flood water in the home\" gives the rule for wet switches."
+        },
+        {
+          "text": "Step 7, both, medium: ‘Fallen wires’ and «упавших проводов» may suggest wires lying on the ground. The CDC specifically warns that fallen power lines may still hang overhead and says to report them to the electric company.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The card omits damaged roads and bridges and the NWS warning to stay away from buildings, bridges and piers where heavy objects may fall during an aftershock. Restricting the building warning to visibly damaged buildings also narrows the NWS advice.",
+          "resolution": "No change. The step names damaged buildings. Step 1 already sends the people on the coast away."
+        },
+        {
+          "text": "Step 7, both, medium: The warning about fallen lines and unsafe structures appears only after evacuation, helping others and equipment instructions. The NWS includes these hazards in the immediate tsunami response, when readers may already be moving through damaged areas.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to call the emergency number and give the location of trapped people is not explicitly supported by the supplied rescue passage. That passage says to notify emergency services immediately once they are on scene, an action the card omits.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The specific prohibition on attempting a rescue comes from an explosion passage. The earthquake passage only explicitly prohibits removing heavy debris alone, and the card narrows the explosion passage's broader rescue prohibition to digging people out.",
+          "resolution": "No change. The Explosions passage gives the reason that also applies here: rubble can shift."
+        },
+        {
+          "text": "Step 8, both, high: A trapped reader is referred to another card without any immediate instructions. The supplied earthquake passages say to signal by text, tapping or whistle, protect the mouth, nose and eyes from dust, and avoid shouting. The linked card cannot be checked here.",
+          "resolution": "No change. The guide \"Trapped under rubble\" has these actions, and the step names it."
+        },
+        {
+          "text": "Step 8, both, medium: The instructions for someone who is trapped appear after several actions that require moving freely. Both earthquake passages address trapped readers much earlier in their immediate response guidance.",
+          "resolution": "No change. A trapped person finds the guide \"Trapped under rubble\" directly in the list of urgent guides."
+        },
+        {
+          "text": "Step 9, both, low: The card tells readers to send a message without saying to report that they are safe or to do so once they reach safety. Both details appear in the supplied communication guidance.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, ru, low: «Близким» includes close friends and other loved ones, while English specifies family. The broader Russian wording is supported by the tsunami passage but differs from the English card.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The instruction to listen to officials comes last, after family messaging. The sources say to obtain emergency information as soon as it is safe and to keep monitoring updates, including evacuation routes, areas to avoid and shelter locations.",
+          "resolution": "No change. Step 2 and step 3 already make the return depend on officials."
+        },
+        {
+          "text": "Step 10, both, low: The card gives no practical way to receive official information. The sources identify battery-powered radio or television and mobile text alerts, among other options.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The card introduces a blanket precaution until officials explicitly declare tap water safe. The supplied CDC passage instructs readers to follow local water precautions and avoid contaminated water, without imposing that universal clearance condition.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, high: The card provides no direct safe-water instructions, and the linked card is unavailable for verification. The CDC lists bottled, boiled or treated water and warns against using contaminated water for infant formula, ice, brushing teeth, food preparation, handwashing or dishes.",
+          "resolution": "No change. The guide \"Warning about tap water\" has these actions, and the step names it."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits food safety after a power outage, including keeping refrigerators and freezers closed and discarding improperly refrigerated perishables or food with unusual odor, color or texture.",
+          "resolution": "No change. The guide \"Food after a power cut\" has these actions."
+        },
+        {
+          "text": "Scope, both, medium: The card omits precautions for anyone starting cleanup in the first hours, including protective clothing, gloves, sturdy shoes, avoiding heavy debris removal alone and keeping children out of cleanup work.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the CDC warning to stay away from wild or stray animals after an earthquake and to report hazardous or dead animals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
