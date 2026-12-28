@@ -389,12 +389,15 @@ extension SceneDrawing {
             ball(p + [0, 0.369, 0], V3(repeating: 0.189), .skin)
             contact([x, 0, p.z], width: 0.43, depth: 0.43)
         }
-        group(visible: alternate && t > 0.348) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.348, 0.787)) }
+        // Symptoms or an alarm have the same result: everyone goes out and calls.
+        heatSounder([0.42, 1.78, -1.499], scale: 0.55, push: 0, sound: alternate ? phase(t, 0, 0.13) : 0)
+        group(visible: t > 0.348) { $0.heatCall([-0.968, 0, 0.949], phase(t, 0.348, 0.787)) }
     }
 
     mutating func fluePath(_ t: Float) {
         heatBase(3.326, 2.127, .bone)
-        let off = phase(t, 0.025, 0.287)
+        // No more wood goes in. The fire burns down while the window opens.
+        let off = phase(t, 0.025, 0.96)
         let inspect = phase(t, 0.518, 0.944)
         heatStove([-0.706, 0, -0.248], opening: 0, flame: 1 - off, section: true)
         box([0.843, 1.12, -0.918], [1.367, 2.24, 0.122], .silver, radius: 0.031)
@@ -435,13 +438,13 @@ extension SceneDrawing {
     mutating func stoveGap(_ t: Float) {
         heatBase(4.881, 2.808, .bone)
         heatStove([-1.549, 0, -0.199], opening: 0, flame: 0)
-        // Three equal spans start at the widest part of the casing, not its centre.
+        // One metre starts at the widest part of the casing, not its centre.
         let edge: Float = -0.9
         let move = phase(t, 0.027, 0.737)
         let span = 0.01 + phase(t, 0.23, 0.932) * 1.49
         box([edge + span / 2, 0.017, 0.218], [span, 0.034, 0.067], .amber)
-        for i in 0 ... 3 {
-            box([edge + Float(i) * 0.5, 0.018, 0.218], [0.034, 0.036, 0.259], .graphite)
+        for i in 0 ... 1 {
+            box([edge + Float(i) * 1.5, 0.018, 0.218], [0.034, 0.036, 0.259], .graphite)
         }
         let x = -0.075 + 1.231 * move
         for leg: Float in [-0.313, 0.313] {
@@ -716,10 +719,10 @@ extension SceneDrawing {
         let zone: Float = 0.964
         box([0, 0.007, 0], [2 * (wall + zone), 0.014, 2 * (front + zone)], .sand, radius: 0.006)
         heatHouse([0, 0.014, 0], scale: scale)
-        // One mark per foot from the exterior wall. The tap stays fixed above the clear area.
-        for i in 0 ... 30 {
-            let z: Float = i.isMultiple(of: 10) ? 0.271 : 0.106
-            box([wall + zone * Float(i) / 30, 0.027, -0.148], [0.013, 0.026, z], .graphite)
+        // One mark per metre from the exterior wall. The tap stays fixed above the clear area.
+        for i in 0 ... 10 {
+            let z: Float = i.isMultiple(of: 5) ? 0.271 : 0.106
+            box([wall + zone * Float(i) / 10, 0.027, -0.148], [0.013, 0.026, z], .graphite)
         }
         for i in 0 ..< 21 {
             let angle = Float(i) * 0.2992

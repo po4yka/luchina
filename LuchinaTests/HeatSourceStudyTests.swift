@@ -208,6 +208,22 @@ import Testing
         #expect(lastDiameter < 0.21)
     }
 
+    @Test func distanceMarksMatchTheMetresInTheGuides() {
+        let plot = VisualScene.clearLot.drawing(at: 1).parts.filter { $0.visible && $0.size.z == 0.271 }
+        #expect(plot.count == 3)
+        let gap = VisualScene.stoveGap.drawing(at: 1).parts.filter { $0.visible && $0.size == [0.034, 0.036, 0.259] }
+        #expect(gap.count == 2)
+    }
+
+    @Test func symptomsOrAnAlarmBothLeadOutsideAndToTheCall() {
+        for alternate in [false, true] {
+            func call(_ t: Float) -> Int {
+                VisualScene.stoveExit.drawing(at: t, alternate: alternate).parts.count { $0.visible && $0.center.x < -0.5 && $0.center.z > 0.6 }
+            }
+            #expect(call(0) < call(1))
+        }
+    }
+
     @Test func practiceRoutesSplitAroundTheTreesAndMeetAtTheSamePoint() throws {
         for t: Float in [0, 0.5, 1] {
             let first = try part(.wildfireDrill, t, [0.212, 0.255, 0.212])

@@ -242,9 +242,10 @@ extension SceneDrawing {
         }
         let flash = phase(t, 0.46, 0.817)
         let a = V3(1.18, 1.936, -0.371)
-        let b = V3(0.715, 0.966, 0.146)
-        let c = V3(1.256, 1.152, 0.324)
-        let d = V3(0.84, 0.023, 0.777)
+        let b = V3(0.715, 1.466, 0.146)
+        let c = V3(1.256, 1.552, 0.324)
+        let d = V3(0.84, 0.97, 0.777)
+        campFir([0.84, 0, 0.777], 0.97)
         for (i, pair) in [(a, b), (b, c), (c, d)].enumerated() {
             let u = max(0.001, min(1, 3 * flash - Float(i)))
             group(visible: flash * 3 > Float(i)) { draw in
@@ -498,7 +499,8 @@ extension SceneDrawing {
             rod(p - q.act([0.191, 0, 0]), p + q.act([0.183, 0, 0]), radius: 0.045, .wood)
             ball(p + q.act([0.196, 0.024, 0]), [0.194, 0.058, 0.137], .sage, rotation: q)
         }
-        campMeasure([-1.679, 0.081, 0], [1.679, 0.081, 0], campFront, clear)
+        // The clear strip starts at the outer face of the stones, not at the centre of the pit.
+        campMeasure([0.751, 0.081, 0], [1.679, 0.081, 0], campFront, clear)
         // Cutaway. The near sector is omitted to expose the floor at both depths.
         let dug = alternate ? phase(t, 0.533, 0.862) : 0
         let floor = 0.403 - 0.327 * dug
@@ -511,9 +513,6 @@ extension SceneDrawing {
                 let center = q.act([0, 0.515 + 0.425 * (1 - seat), -0.676])
                 d.box(center, [0.296, 0.196, 0.15], .aluminum, radius: 0.044, rotation: q)
             }
-        }
-        group(visible: alternate) { d in
-            d.campMeasure([0.537, floor, 0.334], [0.537, 0.428, 0.334], campRight, 1)
         }
     }
 
@@ -628,7 +627,9 @@ private extension SceneDrawing {
             }
         }
         campFire(p + [0, 0.12, 0], height: wet ? 0.244 : 0.774, time: t)
-        let alarm = phase(t, 0.287, 0.452)
+        // Everyone is clear of the fire before the call.
+        let leave = phase(t, 0.287, 0.587)
+        let alarm = phase(t, 0.6, 0.76)
         let ignite = phase(t, 0.287, 0.682)
         let base = wet ? V3(-1.254, 0.023, 0.572) : V3(-1.72, 0.113, 0.174)
         campFire(base, height: ember ? 0 : 0.864 * ignite, time: t)
@@ -641,6 +642,9 @@ private extension SceneDrawing {
                 d.ball(tip, [0.156, 0.112, 0.108], .clay)
                 d.ball(tip + [0.038, 0.014, 0.026], V3(repeating: 0.089), .gold)
             }
+        }
+        for (i, tint) in [SceneTint.blue, .amber].enumerated() {
+            currentWalker([0.29 + 0.45 * Float(i), 0, -1.27], yaw: .pi / 2, travel: 1.14, t: leave, size: 0.8, tint: tint)
         }
         campCall([1.386, 0.575, 0.392], reveal: alarm)
     }

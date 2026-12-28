@@ -750,15 +750,16 @@ extension SceneDrawing {
             let angle = simd_quatf(angle: side * 0.743, axis: alpineUp)
             box(deck + [1.657, 0.117, side * 0.251], [0.728, 0.369, 0.096], .silver, radius: 0.04, rotation: angle)
         }
+        // The anchor drops with or without a cabin.
+        let bow = deck + [1.882, 0.261, 0]
+        let depth = phase(t, 0.023, 0.581)
+        let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
+        rod(bow, hook, radius: 0.021, .wood)
+        rod(hook + [0, 0.199, 0], hook - [0, 0.116, 0], radius: 0.031, .graphite)
+        for sign: Float in [-1, 1] {
+            rod(hook - [0, 0.115, 0], hook + [sign * 0.146, 0.005, 0], radius: 0.027, .graphite)
+        }
         group(visible: !alternate) { d in
-            let bow = deck + [1.882, 0.261, 0]
-            let depth = phase(t, 0.023, 0.581)
-            let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
-            d.rod(bow, hook, radius: 0.021, .wood)
-            d.rod(hook + [0, 0.199, 0], hook - [0, 0.116, 0], radius: 0.031, .graphite)
-            for sign: Float in [-1, 1] {
-                d.rod(hook - [0, 0.115, 0], hook + [sign * 0.146, 0.005, 0], radius: 0.027, .graphite)
-            }
             d.hiker(deck + [0.13, 0, 0], size: 1.137, facing: .pi / 2, squat: phase(t, 0.21, 0.927))
         }
         group(visible: alternate) { d in

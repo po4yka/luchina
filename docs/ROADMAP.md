@@ -316,7 +316,7 @@ Each of the 353 new steps has a design and a viewer test. Of these, 267 have a [
 
 For the 11 home and camp guides, 85 steps now have a model for design review. Keep the symptom history (carbon monoxide, step 3), shelter timing (radiation emergency, step 3), burns referral (road crash, step 8) and reporting conditions (suspected explosive object, step 5) as text. Inspect the 36 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
-The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers all eight steps after the linked smoke guide changed its Russian title. The gallery test checks all 267 models against the bundled guides. A changed or withdrawn source still hides its models.
+The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers the eight steps with a model after the linked smoke guide changed its Russian title. The gallery test checks all 267 models against the bundled guides. A changed or withdrawn source still hides its models.
 
 The 13 outdoor guides have 92 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 88 models, including 25 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 52 pairs of conditions at the same position in the player. The other seven steps keep the text first.
 

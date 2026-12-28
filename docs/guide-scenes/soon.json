@@ -503,23 +503,23 @@
   },
   "altitude-sickness": {
     "version": 1,
-    "content": "c96c744be4e2429f",
+    "content": "9b957638e9a7f97d",
     "steps": [
       ["decision", "The urgent help panel stays in view beside the complete list of warning signs. A small diagram locates palms and soles on darker skin.", "Text first. Find the resting and alertness signs without a colour test or a trial walk. One sign can be enough for urgent help."],
-      ["terrain", "A vertical bracket connects the current altitude to the lower band in the guide. A descent trace begins at once if travel is possible.", "Compare elevation loss with path length. Select an impossible descent and check that the urgent help panel remains."],
+      ["terrain", "A vertical bracket connects the current altitude to the lower band in the guide. A descent trace begins at once if the descent is safe.", "Compare elevation loss with path length. Select an impossible descent and check that the urgent help panel remains."],
       ["decision", "An elevation profile marks the approximate risk height. A separate band starts at arrival and shows the usual onset interval beside possible symptoms.", "Move the arrival point. Check where elapsed time begins and why neither band excludes illness outside it."],
-      ["communication", "A message to the companions appears beside a tent on a contour. The rest marker stays there and the higher path stays closed while any sign remains.", "Clear some signs. Check that the uphill segment stays blocked and the original report stays visible."],
+      ["communication", "Without an emergency sign, a message to the companions appears beside a tent on a contour. The rest marker stays there and the higher path stays closed while any sign remains.", "Clear some signs. Check that the uphill segment stays blocked and the original report stays visible."],
       ["terrain", "Two events lead to the same conditional descent band. Worsening takes effect immediately. No improvement takes effect after the stated day.", "Move the day marker back. Compare the two events and verify that the model cannot provide a route if descent is impossible."],
       ["terrain", "Overnight tents form a stepped profile after several days below the guide height. Flat pairs mark rest days. Water stays available and alcohol is excluded.", "Compare consecutive sleeping heights above the second threshold, ignoring daytime peaks. Find each rest interval and the initial low stay."]
     ]
   },
   "camping-carbon-monoxide": {
     "version": 1,
-    "content": "70a6293954e737a2",
+    "content": "1951ab49cb7a924c",
     "steps": [
-      ["home", "An illness cue after present or recent combustion sends all occupants into fresh air. Shutdown is optional if feasible. Return stays closed pending medical advice.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
+      ["home", "An alarm or an illness cue after present or recent combustion, a generator included, sends all occupants into fresh air. Nobody goes back in, even to turn the appliance off.", "Switch between a tent, awning, caravan and cabin. Keep the appliance off from the start and check nobody waits inside."],
+      ["communication", "Outside, the emergency call comes first. The carbon monoxide card and, without a signal, the card for distress signals follow.", "Text first. Remove the signal. Both cards must stay available and nobody goes back in to find a signal."],
       ["communication", "Each urgent sign from the guide opens an emergency call example. Travel choices show another driver or an ambulance, followed by the carbon monoxide card.", "Choose weakness alone. Locate the emergency call and verify the affected person never takes the wheel."],
-      ["decision", "A symptom history can fade outdoors and recur. The urgent signs retain the call path and other signs retain prompt medical advice.", "Text first. A face, skin colour or clear air cannot establish exposure. Keep every sign visible and compare the two response paths without a diagnosis."],
       ["home", "Portable stoves, heaters, gas lamps and barbecues remain outside each enclosed space. An open flap, door or window changes the opening only.", "Open the largest flap and inspect the boundary. No portable appliance crosses it, even for brief heating."],
       ["equipment", "A barbecue remains outdoors after cooking. A timeline continues past the last flame to show that gas release can persist for hours during cooling.", "Scrub beyond the meal. Check that neither an empty grill nor elapsed time produces an indoor storage cue."],
       ["terrain", "The cook site stays level and clear of the tent entrance. A separate span shows the minimum gap between tents and caravans. The lit barbecue remains attended.", "Trace the illustrated exhaust away from the tent. Identify the endpoints of the spacing line and locate the awake observer."],
@@ -529,26 +529,26 @@
   },
   "distress-signals": {
     "version": 1,
-    "content": "fb4f2aee2f63a951",
+    "content": "3d0bf96437f3d6e6",
     "steps": [
-      ["communication", "With reception, an offline list collects location, incident, injuries, group size and a return number before the call symbol appears. A battery icon stays separate.", "Inspect the prepared entries before the simulated call. Find the injury details and confirm that no real location or energy estimate is used."],
+      ["communication", "An offline list collects location, incident, injuries, group size and a return number before the call symbol appears, even if the person's own network is not available. A battery icon stays separate.", "Inspect the prepared entries before the simulated call. Find the injury details and confirm that no real location or energy estimate is used."],
       ["communication", "An unsuccessful call exposes an emergency text draft with incident and location. A regional note shows where advance registration can be required.", "Switch registration conditions. Distinguish a draft from a sent message, receipt or a general promise of SMS service."],
+      ["equipment", "The example permits beacon activation only in danger to life. The sky above the antenna is open. A person marker stays beside the active unit until rescuers arrive.", "Remove the emergency condition or add an obstruction. Check the separate reasons for activation and placement and the absence of a delivery indicator."],
       ["equipment", "A whistle and a torch share a strip of long signal marks, a blank interval and a repeated set. The guide supplies both counts and durations.", "Count each group and locate the full pause. Compare whistle and light without sounding an alarm, flashing the screen or changing the real torch."],
       ["communication", "Signals repeat at a fixed point. A separate reply mark appears at a distance. A search marker can follow the direction toward the source.", "Stop on the reply and advance. Check that signals continue until someone reaches the source and that arrival has no predicted time."],
-      ["terrain", "A clearing seen from the air contains bright clothes and a mirror. Separate layouts form SOS or V from sticks or stones. A scale spans one letter at a time.", "Change the symbol and rotate overhead. Check each letter against the guide minimum, keeping the scale off the full word and the mirror free of glare."],
-      ["terrain", "A position pin and its copy in a sample rescue report coincide. A possible route stays hidden until direct contact from searchers.", "Advance through silence and an unrelated message. Check that the reported point and the person remain together."],
-      ["equipment", "The example permits beacon activation only in danger to life. The sky above the antenna is open. A person marker stays beside the active unit until rescuers arrive.", "Remove the emergency condition or add an obstruction. Check the separate reasons for activation and placement and the absence of a delivery indicator."]
+      ["terrain", "A clearing seen from the air contains bright cloth that nobody needs for warmth and a mirror. Separate layouts form SOS or V from sticks or stones. A scale spans one letter at a time.", "Change the symbol and rotate overhead. Check each letter against the guide minimum, keeping the scale off the full word and the mirror free of glare."],
+      ["terrain", "A position pin and its copy in a sample rescue report coincide. A possible route stays hidden until direct contact from searchers.", "Advance through silence and an unrelated message. Check that the reported point and the person remain together."]
     ]
   },
   "emergency-shelter": {
     "version": 1,
-    "content": "e9ba61a8f9fac9da",
+    "content": "341575929b144547",
     "steps": [
       ["terrain", "Daylight, wind marks and a dry patch identify a possible shelter. If its location is uncertain, the marker stays put while extra clothing and a ground layer appear.", "Hide the dry patch. Check that the search stops before energy runs down and the layer separates the person from the ground."],
       ["home", "A cutaway shows the occupied volume and the open entrance. Stoves, barbecues and other flames stay outside the shelter outline and unlit.", "Open the entrance fully. Verify that it never enables indoor combustion or gives a carbon monoxide clearance."],
-      ["terrain", "Wind passes over a rock and away from its sheltered side. The cave and tree options require an animal check. A storm excludes caves and isolated tall trees.", "Change wind direction, then add thunder. Inspect which choices disappear. The separate built shelter gives no assurance of skill or protection."],
+      ["terrain", "Wind passes over a rock and away from its sheltered side. The cave and tree options require an animal check. A storm excludes every natural shelter.", "Change wind direction, then add thunder. Inspect which choices disappear. The separate built shelter gives no assurance of skill or protection."],
       ["equipment", "The sheet of a tarpaulin or emergency cover extends above a dry space. Rain on the outer face moves toward the edges.", "Inspect the underside from both ends. Find the protected area without assuming that any particular fastening or pitch works in all weather."],
-      ["terrain", "A snow section reveals a trench around a medium tree with low branches. A second section opens a body-sized space under a buried branch that remains the roof.", "Change cases at equal depth. Identify the standing trunk and the buried roof separately. No cut should remove the supporting branch."],
+      ["terrain", "A snow section reveals a trench around a medium tree with low branches. A second section opens a body-sized space under a buried branch that remains the roof. Both spaces keep an opening for air.", "Change cases at equal depth. Identify the standing trunk and the buried roof separately. No cut should remove the supporting branch."],
       ["supplies", "A section separates a closed and tucked garment from cold ground or snow with evergreen branches or leaves. The snow wall remains to the side.", "Switch the bedding material. Inspect the gap below the garment and beside the wall. No colour or layer count indicates adequate warmth."],
       ["terrain", "The roof hides the occupant from a distant view. A contrasting sign remains outside the shelter and above the surrounding snow.", "Lower the search viewpoint and remove the sign. Compare how much remains visible without promising that searchers will see or hear it."],
       ["pair", "Two sheltered people observe each other. Separate examples show shivering, low energy, awkward hand motion and poor decisions beside the hypothermia reference.", "Inspect a case without shivering. Check that the other signs remain and no observer asks the person to perform a test."]
@@ -571,21 +571,21 @@
   },
   "lost-outdoors": {
     "version": 1,
-    "content": "9ee2e01ee17126e2",
+    "content": "10edc03497485302",
     "steps": [
       ["terrain", "The position stops away from the trail. A separate hypothetical path increases the distance to both the trail and the searchers.", "Compare the two distances from above. The hypothetical path must never become a route suggestion."],
       ["communication", "With a signal, the emergency call presents name and phone number first. Location or last known place follows, then companions, ages and injuries. The position stays fixed until contact.", "Interrupt the call after the first information group. Verify that the map does not invent a position or show a successful connection."],
       ["terrain", "A compass and visible landmarks orient a map at the stopped position. A missing match leaves the trail unresolved.", "Remove a landmark and hide the trail. Check that rotation of the map never moves the person or draws a speculative route."],
       ["terrain", "A view down the slope and along a stream reveals dense brush, a cliff and a waterfall beyond the nearest bend.", "Inspect behind the bend. Neither the slope nor the river should acquire an exit arrow or a moving person."],
       ["supplies", "A dry, warm layer appears under the tent. Removing the tent reveals the shelter card and leaves the person at the same location.", "Switch off the tent. Verify that the reference remains visible without assuming that a cover or clothing guarantees warmth."],
-      ["equipment", "Bright clothes spread on an open patch. A whistle and voice have different illustrative sound ranges. A searcher call receives a reply beside the signal card.", "Compare visibility and sound separately. Check the reply after a call. No distance or guarantee of detection is shown."],
+      ["equipment", "Bright cloth that nobody needs for warmth is spread on an open patch. A whistle and voice have different illustrative sound ranges. A searcher call receives a reply beside the signal card.", "Compare visibility and sound separately. Check the reply after a call. No distance or guarantee of detection is shown."],
       ["decision", "A daylight cycle continues while the person rests and phone use stays low. Search time, strength and battery are independent.", "Text first. Extend the example through another night. It must give no rescue time, numerical battery forecast or fixed contact schedule."],
       ["communication", "Before departure, a route and planned return time go to a trusted contact. A missed return prompts the contact to make the emergency call.", "Move the clock across the planned return and compare an on-time return. The example never sends a message or calls automatically."]
     ]
   },
   "mercury-spill": {
     "version": 1,
-    "content": "307d92240d457a50",
+    "content": "2ea66876030733d9",
     "steps": [
       ["home", "For a spill within the guide limit, other occupants and pets leave without crossing the beads. Outside openings widen while internal doors close. Children remain out.", "Trace each exit around the spill. Check which doors connect to other rooms and which lead outside."],
       ["decision", "A floor plan marks vacuuming, sweeping and tracking as spread hazards. A drain and potentially contaminated clothing remain isolated from the disposal and walking paths.", "Find all four prohibited routes without playing a cleanup attempt. Check that footwear has no path to another room."],
@@ -599,11 +599,11 @@
   },
   "nosebleed": {
     "version": 1,
-    "content": "ada0e9f49771166e",
+    "content": "be45da7dcb797a56",
     "steps": [
-      ["decision", "Separate the urgent symptoms, heavy loss, head injury and persistence beyond the guide interval. Show another driver or an ambulance and the person’s medicines.", "Reveal a single urgent sign before the interval. The transport choice must not wait for the time limit or put the affected person at the wheel."],
       ["body", "A seated figure bends forwards from the hips. The head follows with a small additional forward tilt. The mouth opens while both feet stay planted.", "Check the profile from the side. The chin moves forwards and down, the pelvis stays on the seat and the head never tips back."],
       ["hand", "Show two finger pads meeting the soft part just above the nostrils while the mouth stays open. Leave the hold interval to the guide.", "Check the side and front views. Distinguish the contact from the hard bridge. No release is triggered by the end of a short loop."],
+      ["decision", "Separate the urgent symptoms, heavy loss, head injury and persistence beyond the guide interval. Show another driver or an ambulance and the person’s medicines.", "Reveal a single urgent sign before the interval. The transport choice must not wait for the time limit or put the affected person at the wheel."],
       ["decision", "After bleeding stops, the guide’s care interval links the restrictions on touching the nose, hot drinks, alcohol, exertion, lifting and lying flat.", "Move the end of bleeding. The interval follows that event rather than the first pinch. No prohibited action is demonstrated."],
       ["decision", "Separate age, recurrence, medicines, clotting history and the listed physical signs as independent reasons for medical review.", "Select one reason at a time, including a child below the guide age. The example cannot classify severity by skin tone alone."]
     ]
@@ -637,29 +637,30 @@
   },
   "strong-wind": {
     "version": 1,
-    "content": "24ed2a7af984e145",
+    "content": "dacecc2a08b6df21",
     "steps": [
       ["home", "The view moves into a solid building and away from glass. It compares an interior room with a basement that disappears as a choice when flooding is possible.", "Toggle flood risk before water appears. Identify the remaining shelter away from windows."],
       ["terrain", "A section distinguishes a mobile home from a nearby strong building. A transfer marker reaches the latter before the wind strengthens.", "Inspect the starting structure and the wind timeline. The transfer belongs to the preparation interval."],
       ["terrain", "With no strong building nearby, a car offers cover. Without a car, the view marks trees, power lines and the roadside and shows shelter from flying and falling objects.", "Remove the car and rotate the terrain. Check the overhead exposure as well as the side facing debris."],
-      ["equipment", "Both hands remain on the wheel as speed falls and the gap to high-sided vehicles widens. A nearby strong building and a stopping place away from falling trees or lines form separate endpoints.", "Compare the two destinations. Watch wheel contact and clearance to a truck, bus and trailer through the slowdown."],
+      ["equipment", "Both hands remain on the wheel as speed falls and the gap to high-sided vehicles widens. A nearby strong building and a stopping place away from falling trees or lines form separate endpoints. The text gives the different stop for a dust storm.", "Compare the two destinations. Watch wheel contact and clearance to a truck, bus and trailer through the slowdown."],
       ["communication", "A downed line stops the approach even without sparks. The report example identifies the police or emergency service and opens the fallen line card.", "Remove all visible electrical effects. Verify the wire still blocks approach and no call is placed."],
       ["home", "A section shows water rising on the ground floor. A marker takes the dry stairs to the highest occupied level. The closed attic and flooded street remain outside its path.", "Trace the marker relative to water, upper landing and attic floor. Verify it never crosses water on foot or by car."],
       ["supplies", "Before strong wind arrives, an official warning appears. Loose outdoor furniture moves inside, the phone charges and supplies and medicines collect together.", "Compare the garden and indoor kit before and after preparation. Locate the charging connection."],
-      ["decision", "After the storm, debris separates the clear floor from damaged areas. Wet equipment and a person standing in water each block electrical contact. The generator card precedes any use.", "Try dry equipment with a wet floor, then wet equipment with a dry floor. Check both contact barriers and the generator handoff."]
+      ["decision", "After officials say that the storm is over, debris separates the clear floor from damaged areas. Wet equipment and a person standing in water each block electrical contact. A lull in a hurricane does not end the storm. The generator card precedes any use.", "Try dry equipment with a wet floor, then wet equipment with a dry floor. Check both contact barriers and the generator handoff."]
     ]
   },
   "tick-bite": {
     "version": 1,
-    "content": "a969c516e4b0b5aa",
+    "content": "4a19ed4fa566318b",
     "steps": [
       ["decision", "Group the emergency signs by airway, breathing, colour and responsiveness. Keep the child example distinct and the allergy card in reach.", "Any one urgent sign must reveal help. No skin colour, rash or set of combined symptoms is required."],
       ["equipment", "An enlarged side section separates the tip of fine tweezers from the broad body of the tick. A dedicated remover stays a separate option.", "Move the camera level with the skin. Locate the narrow grip close to the surface and check the gap to the abdomen."],
       ["equipment", "With the tips already near the skin, close them at the attachment point. Lift the tick upwards with the tips. The skin plane and the body width stay fixed.", "Compare front and side projections. Lift must follow contact with no twist, lateral drag or squeezing of the body. The example cannot confirm complete removal."],
-      ["supplies", "Two alternatives share a marked skin patch. One shows antiseptic and the other shows soap with water.", "Select each option separately. The mark identifies the site and cannot indicate that infection has been prevented."],
-      ["decision", "An observation strip separates early and later rash windows in the guide from other possible symptoms. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the urgent review prompt still appears for the listed signs, including a bruise-like appearance on darker skin."],
+      ["supplies", "Two alternatives share a marked skin patch. One shows antiseptic and the other shows soap with water. The text adds an early visit to a doctor where ticks can carry encephalitis.", "Select each option separately. The mark identifies the site and cannot indicate that infection has been prevented."],
+      ["decision", "Nervous system signs open the emergency call. Fever, aches or a round or oval rash open an urgent visit to a doctor.", "Text first. Hide the bite history. Both levels of urgency must stay available and the model cannot assess a symptom."],
+      ["decision", "An observation strip separates early and later rash windows in the guide after a bite. Exposure history appears even when no bite was seen.", "Hide the bite history. Check that the walk in a forest or grass is still reported to the doctor and that the rash can look like a bruise on darker skin."],
       ["body", "An inspection sequence separates clothing from skin, then reveals separate child and pet outlines.", "Inspect every layer without a pain marker. No scan declares a person or animal free of ticks."],
-      ["supplies", "A trouser hem enters the sock opening. A light swatch makes a dark speck easier to see. A separate panel distinguishes clothing and skin from the cleared path.", "Inspect the overlap from the side and compare fabric contrast. No repellent amount, product recommendation or guarantee of protection appears."]
+      ["supplies", "A trouser hem enters the sock opening. A light swatch makes a dark speck easier to see. A separate panel distinguishes clothing and skin from the cleared path. The label of the repellent decides where it is used.", "Inspect the overlap from the side and compare fabric contrast. No repellent amount, product recommendation or guarantee of protection appears."]
     ]
   }
 }
