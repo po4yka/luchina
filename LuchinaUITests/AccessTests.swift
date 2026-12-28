@@ -145,7 +145,8 @@ final class AccessTests: XCTestCase {
         // A full swipe can move the first card above the screen. A short drag cannot.
         let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-        for _ in 0 ..< 20 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
+        // In landscape, the list of guides is longer than 20 drags.
+        for _ in 0 ..< 60 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
             from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
         }
         button.tap()
