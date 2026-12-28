@@ -1,0 +1,93 @@
+{
+  "content": "87ad05771d34587c",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "264b295b47163961",
+      "findings": [
+        {
+          "text": "Step 7, both: the warning comes after the action.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both: the removal of a device is not named.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 0, both: the card does not say that the steps in Safety Check are only for an iPhone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, both: old phone numbers are missing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 5, 8 and 11, ru: three phrases are not clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 7 and 9, both: screenshots in a shared account and an account that is already open on the phone.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "996ac4542caa2abd",
+      "findings": [
+        {
+          "text": "Step 5, ru, low: the text can mean that the reader must not find out who watches them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, ru, low: a phrase about help is not natural.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 2, en, low: the sentence about access is not clear.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Steps 0, 8, 9 and 12, both, medium: the first iOS version, the passcode, emergency contacts, accounts that are already open and old cloud accounts.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "87ad05771d34587c",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: screenshots can be visible to a person with access to the account.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11, both, medium: no warning about a phone that this person gave as a gift.",
+          "resolution": null
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

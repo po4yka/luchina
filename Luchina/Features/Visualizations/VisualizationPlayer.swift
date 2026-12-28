@@ -34,6 +34,7 @@ struct ScenePlayback {
 struct VisualizationPlayer: View {
     let scene: VisualScene
     var guideLanguage = false
+    var gallery = false
     @Environment(\.appLocale) private var app
     @Environment(\.accessibilityReduceMotion) private var reducedMotion
     @Environment(\.scenePhase) private var phase
@@ -41,16 +42,33 @@ struct VisualizationPlayer: View {
     @State private var viewpoint: SceneViewpoint?
     @State private var highlight = false
     @State private var visible = false
+    @State private var unavailable = false
+    @State private var alternate = false
+    @State private var showsJoints = false
     private var camera: SceneViewpoint { viewpoint ?? .overview(scene) }
+    private var canvasHeight: CGFloat { gallery ? 334 : 268 }
 
     var body: some View {
         VStack(spacing: 12) {
-            Text(scene.description(guideLanguage ? app.guides : app))
-                .font(.body).fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
-            if visible && phase == .active {
-                SceneSurface(scene: scene, progress: playback.progress,
-                             viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight)
+            let language = guideLanguage ? app.guides : app
+            ZStack(alignment: .topLeading) {
+                // Reserve both captions so the model stays in place when the view changes.
+                if scene.hasJointView {
+                    Text(scene.description(language, showsJoints: !showsJoints))
+                        .hidden().accessibilityHidden(true)
+                }
+                Text(scene.description(language, alternate: alternate, showsJoints: showsJoints))
+                    .accessibilityIdentifier("scene.description")
+            }
+            .font(.body).fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if unavailable {
+                ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
+            } else if visible && phase == .active {
+                SceneSurface(scene: scene, progress: playback.progress, alternate: alternate, showsJoints: showsJoints,
+                             viewpoint: Binding { camera } set: { viewpoint = $0 }, highlight: $highlight,
+                             unavailable: $unavailable)
+                    .frame(height: canvasHeight)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(scene.title(guideLanguage ? app.guides : app))
                     .accessibilityHint(app.text("Rotate the model or choose a viewpoint.", table: "Visualizations"))
@@ -58,15 +76,30 @@ struct VisualizationPlayer: View {
                     .accessibilityAddTraits(highlight ? .isSelected : [])
                     .accessibilityIdentifier("scene.surface")
             } else {
-                Color.clear.frame(height: 268)
+                Color.clear.frame(height: canvasHeight)
             }
-            cameraButtons
-            Divider()
-            if reducedMotion {
-                stillPositions
-            } else {
-                playbackControls
-                    .dynamicTypeSize(...DynamicTypeSize.xLarge)
+            if !unavailable {
+                if scene.hasJointView {
+                    Toggle(app.text("Show joint motion", table: "Visualizations"), isOn: $showsJoints)
+                        .onChange(of: showsJoints) { playback.stop() }
+                        .accessibilityIdentifier("scene.joints")
+                }
+                if let comparison = scene.comparison {
+                    Toggle(app.text(comparison, table: "Visualizations"), isOn: $alternate)
+                        .onChange(of: alternate) {
+                            if scene == .awaitReply { playback.seek(1) }
+                            else { playback.stop() }
+                        }
+                        .accessibilityIdentifier(scene == .awaitReply ? "scene.reply" : "scene.alternate")
+                }
+                cameraButtons
+                Divider()
+                if reducedMotion {
+                    stillPositions
+                } else {
+                    playbackControls
+                        .dynamicTypeSize(...DynamicTypeSize.xLarge)
+                }
             }
         }
         .buttonStyle(.borderless)
@@ -74,6 +107,7 @@ struct VisualizationPlayer: View {
         .onDisappear { visible = false; playback.stop() }
         .onScrollVisibilityChange(threshold: 0.01) { if !$0 { playback.stop() } }
         .onChange(of: phase) { if phase != .active { playback.stop() } }
+        .onChange(of: unavailable) { if unavailable { playback.stop() } }
         .onChange(of: reducedMotion) { playback.stop(reducedMotion: reducedMotion) }
         .task(id: playback.playing) {
             let clock = ContinuousClock()
@@ -180,8 +214,11 @@ struct VisualizationPlayer: View {
 private struct SceneSurface: View {
     let scene: VisualScene
     let progress: Float
+    let alternate: Bool
+    let showsJoints: Bool
     @Binding var viewpoint: SceneViewpoint
     @Binding var highlight: Bool
+    @Binding var unavailable: Bool
     @Environment(\.colorScheme) private var scheme
     @GestureState private var zoom: Float = 1
     @State private var renderer: SceneRenderer?
@@ -191,12 +228,17 @@ private struct SceneSurface: View {
             let aspect = Float(proxy.size.width / max(1, proxy.size.height))
             let view = viewpoint.magnified(by: zoom)
             RealityView { content in
-                let session = SceneRenderer(scene)
+                guard let session = try? SceneRenderer(scene) else {
+                    unavailable = true
+                    return
+                }
                 session.install(in: &content)
-                session.render(scene, at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight)
+                session.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                                 alternate: alternate, showsJoints: showsJoints)
                 renderer = session
             } update: { _ in
-                renderer?.render(scene, at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight)
+                renderer?.render(at: progress, view: view, aspect: aspect, dark: scheme == .dark, highlight: highlight,
+                                 alternate: alternate, showsJoints: showsJoints)
             } placeholder: {
                 ProgressView()
             }
@@ -207,8 +249,10 @@ private struct SceneSurface: View {
                 .updating($zoom) { value, state, _ in state = Float(value.magnification) }
                 .onEnded { value in viewpoint = viewpoint.magnified(by: Float(value.magnification)) })
         }
-        .frame(height: 268)
-        .background(Color(uiColor: .secondarySystemGroupedBackground), in: .rect(cornerRadius: 22))
+        .background {
+            RadialGradient(colors: [Color(uiColor: .systemGray5), Color(uiColor: .secondarySystemGroupedBackground)],
+                           center: .init(x: 0.45, y: 0.41), startRadius: 8, endRadius: 224)
+        }
         .clipShape(.rect(cornerRadius: 22))
     }
 }

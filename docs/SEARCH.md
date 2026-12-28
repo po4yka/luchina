@@ -66,7 +66,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1379 queries: 1014 urgent texts, 238 other texts and 127 texts that have no guide. Each language has between 102 and 125 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1461 queries: 1014 urgent texts, 320 other texts and 127 texts that have no guide. Each language has between 102 and 125 urgent texts with spelling errors, other word forms and other writing systems.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
