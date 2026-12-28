@@ -93,3 +93,51 @@ struct SceneDrawing {
         cylinder((from + to) / 2, radius: radius, height: max(0.0001, length), tint, rotation: orientation)
     }
 }
+
+extension SceneDrawing {
+    /// Faces at the same depth flicker as the model turns. Where flat faces of two colors share a plane,
+    /// the part drawn later lies above. The result is the growth of each part on every side.
+    /// One step is about a tenth of a pixel, so it does not move an edge that the reader can see.
+    static func lifts(in poses: [[Part]]) -> [Float] {
+        guard let start = poses.first else { return [] }
+        var steps = Array(repeating: 0, count: start.count)
+        let flat = start.indices.filter { start[$0].shape != .ball }
+        for (order, upper) in flat.enumerated() {
+            for lower in flat[..<order] where steps[lower] >= steps[upper] {
+                if poses.contains(where: { $0[upper].sharesPlane(with: $0[lower]) }) { steps[upper] = steps[lower] + 1 }
+            }
+        }
+        return steps.map { 0.0002 * Float($0) }
+    }
+}
+
+extension SceneDrawing.Part {
+    private var axes: simd_float3x3 { simd_float3x3(rotation) }
+
+    /// Neither part is a ball. Test a face plane of each, then look for a gap along the edges of both.
+    /// A round end counts as its bounding square. An extra step there is harmless.
+    func sharesPlane(with other: Self) -> Bool {
+        guard visible, other.visible, tint != other.tint else { return false }
+        let offset = other.center - center
+        let reach = simd_length(size) + simd_length(other.size)
+        guard simd_length_squared(offset) < reach * reach / 4 else { return false }
+        let own = axes, others = other.axes
+        func half(_ axes: simd_float3x3, _ size: V3, _ direction: V3) -> Float {
+            simd_dot(abs(direction * axes), size) / 2
+        }
+        func isFlat(_ part: Self, _ axes: simd_float3x3, along direction: V3) -> Bool {
+            let turn = abs(direction * axes)
+            if case .box = part.shape { return turn.max() > 0.99999 }
+            return turn.y > 0.99999
+        }
+        let level = [own.columns.0, own.columns.1, own.columns.2].contains { normal in
+            guard isFlat(self, own, along: normal), isFlat(other, others, along: normal) else { return false }
+            let ends = half(own, size, normal) - half(others, other.size, normal)
+            return abs(abs(simd_dot(offset, normal)) - abs(ends)) < 0.0001
+        }
+        guard level else { return false }
+        return [own.columns.0, own.columns.1, own.columns.2, others.columns.0, others.columns.1, others.columns.2].allSatisfy {
+            abs(simd_dot(offset, $0)) < half(own, size, $0) + half(others, other.size, $0) - 0.001
+        }
+    }
+}

@@ -92,7 +92,7 @@ Follow 019–023 with 024–026, then connect purchases, reminders and views. Te
 
 These items do not block the 0.3 exit. Start with LUC-045 through LUC-049. Every tool must work in airplane mode without a download. Ask for a permission only when the user opens a tool that needs it. Explain what still works after a refusal. Check sensors, light and sound on a physical iPhone.
 
-Status on 27 December 2026: LUC-045 through LUC-057 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. The buttons for water and hospital need a map, and no map is available to users yet. See [Preparedness experience](EXPERIENCE.md).
+Status on 27 December 2026: LUC-045 through LUC-057 are implemented and pass the simulator checks. The checks on a physical iPhone in [Testing](TESTING.md) are open. The buttons for water and hospital need a map. Only the map of Georgia is available for download. See [Preparedness experience](EXPERIENCE.md).
 
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Status on 26 December 2026: the guide format, the approval rule and the withdraw
 | Evacuation and family communication | 5 each |
 | Children, older adults and pets | 6 |
 
-Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and human review of urgent translations.
+Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, versions, sources, license, dates, review record, search terms, speech, illustrations and timers where useful. Test offline withdrawal of a known bad version after a signed update. Require the medical content review for medical material and the [check of urgent translations](PHRASEBOOK.md#checks-and-approval).
 
 | ID | Priority | Work and acceptance |
 | --- | --- | --- |
@@ -185,7 +185,7 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-062 | P0 | Play a CPR rhythm of 110 beats per minute with sound and a visible beat. Include the rate in the medical content review of LUC-061. Measure the rate for two minutes. Check silent mode and an audio interruption. |
 | LUC-063 | P0 | Explain how to make water safer by boiling, disinfection and filtration. State when a method does not work, such as with chemical contamination. Show the source for each time and quantity. Complete the medical content review. |
 | LUC-064 | P2 | Add a timer for sheltering after a nuclear explosion. Use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
-| LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require human review of urgent phrases. Track these languages separately from the interface. |
+| LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require checks by models from two vendors and the approval of the owner for urgent phrases. Track these languages separately from the interface. |
 
 Status on 26 December 2026: LUC-065 is partial. The phrasebook has 31 phrases in 22 languages. The app hides the 21 urgent phrases until a person reviews each translation.
 
@@ -205,7 +205,7 @@ Complete LUC-066 first. Maps, books and models all depend on it.
 | LUC-069 | P0 | Find a route offline to a listed place, a meeting point or any point on the map. Support walking and driving. Report when no route exists or the saved area is too small. Compare sample routes with known roads. |
 | LUC-070 | P2 | Offer satellite images as a separate download with a capture date. Review the source, license, resolution and size before adding them. |
 
-Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public package need the owner. LUC-067, LUC-068 and LUC-069 work in the simulator with a sample area. No map is available to users until a production key and a server exist. Routes work only for countries with traffic on the right side, because the road tiles have no data about the side. The checks on a physical iPhone, a large country, address search, tracks and return paths are open. LUC-070 works in the simulator with a sample package: the map can show images with 10 m for each pixel, with their source and date. The image files of Andorra and Georgia were built from the mosaics of the third quarter of 2026. The simulator showed the images of Georgia from a package with a test key. A package with the production key, a test together with a real map of the same country, its hosting and a check on a physical iPhone are open.
+Status on 26 December 2026: LUC-066 is partial. The download manager and the signed package format of LUC-015 are implemented and pass the tests with a local server. The production key, the hosting and the first public packages exist. See [the hosting](PACKAGES.md#hosting). LUC-067, LUC-068 and LUC-069 work in the simulator with a sample area. The map of Georgia is available for download, without a road network for routes. Routes work only for countries with traffic on the right side, because the road tiles have no data about the side. The checks on a physical iPhone, a large country, address search, tracks and return paths are open. LUC-070 works in the simulator with a sample package: the map can show images with 10 m for each pixel, with their source and date. The image files of Andorra and Georgia were built from the mosaics of the third quarter of 2026. The images of Georgia are available for download with the production key, together with a map of Georgia. See [the hosting](PACKAGES.md#hosting). The simulator showed the images below this map. The check on a physical iPhone is open.
 
 ## 0.10 — Recovery, documents and paper
 
@@ -258,7 +258,7 @@ Allow 4–6 weeks for stabilization. The original 0.2–1.0 estimate was 35–52
 | LUC-079 | 1.3 | P2 | Let other phones relay family messages. Encrypt each message so that only the recipient can read it. Do not add a public feed or promise delivery. Test three iPhones when the first and last cannot connect directly. |
 | LUC-080 | 1.3 | P2 | Share installed books with nearby devices over local Wi-Fi without internet. Let the user start and stop sharing. Offer only packages that permit redistribution. Never expose the private plan. |
 
-Status on 27 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. No book is available to users until a production key and a server exist. LUC-074 is partial: the catalog separates software manuals and adds them to a set only on request. The real files of Git, Python and ArchWiki open in the simulator, and their search works. The Git manual needs its version, the license text and its exact source text beside the file before publication. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and native speakers for the search words. See [Search](SEARCH.md). The other items of this table are not started. LUC-079 is in the app, and the code and the simulator tests are complete. The test with three physical iPhones, when the first and last cannot connect directly, is open. LUC-080 is in the app, and the code and the simulator tests are complete. A test with two physical iPhones and signed book packages that permit redistribution are open. A release build has nothing to share before that.
+Status on 28 December 2026: LUC-072 and LUC-073 work in the simulator with sample books. The production key and the server exist, but no book is published. LUC-074 is partial: the catalog separates software manuals and adds them to a set only on request. The real files of Git, Python and ArchWiki open in the simulator, and their search works. The Git manual needs its version, the license text and its exact source text beside the file before publication. LUC-075 is in the app: one field searches guides, the plan, map places and books. Open for LUC-075: a check on a physical iPhone, and a check of the search words by a model from a second vendor. See [Search](SEARCH.md). LUC-076, LUC-077 and LUC-078 are partial. An independent measurement on 28 December 2026 gave the correct urgent guide first for 42 of 70 questions in English and 43 of 70 in Russian. The target is 95%. Thus a release does not show the answers. See [Answers](ANSWERS.md#evaluation) and [Translation](TRANSLATION.md). LUC-079 is in the app, and the code and the simulator tests are complete. The test with three physical iPhones, when the first and last cannot connect directly, is open. LUC-080 is in the app, and the code and the simulator tests are complete. A test with two physical iPhones and signed book packages that permit redistribution are open. A release build has nothing to share before that.
 
 ## Interactive 3D examples
 
@@ -293,36 +293,36 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 The register covers **125 of 128 cards and 1,010 of 1,041 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
 
-Count each step once across all languages. Six steps have a model in a public guide. The 910 proposed interactions include 412 Debug studies. The other 498 proposals have no model. A design or study does not change the approval of a guide.
+Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 410 Debug studies. The other 499 proposals have no model. Two more studies (`iceVoice` and `crashIgnition`) stay hidden because they do not match the current guides. A design or study does not change the approval of a guide.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| [Immediate](guide-scenes/immediate.json) | 55 | 431 | 0 | 393 | 38 |
-| [Soon](guide-scenes/soon.json) | 46 | 387 | 0 | 353 | 34 |
+| [Immediate](guide-scenes/immediate.json) | 55 | 434 | 0 | 392 | 42 |
+| [Soon](guide-scenes/soon.json) | 46 | 388 | 0 | 353 | 35 |
 | [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
-| Total | 125 | 1,010 | 6 | 910 | 94 |
+| Total | 125 | 1,014 | 6 | 909 | 99 |
 
 #### The next 45 cards
 
-Each of the 353 new steps has a design and a viewer test. Of these, 267 have a [working model for review](guide-scenes/README.md) and 86 keep the text first. All proposed visual interactions in these 45 guides now have a Debug model. The four groups below give the order for review. They do not change the urgency of a card.
+Each of the 357 new steps has a design and a viewer test. Of these, 265 have a [working model for review](guide-scenes/README.md) and 91 keep the text first. One proposed interaction, the call from the shore (`fell-through-ice`, step 2), needs a new model. The four groups below give the order for review. They do not change the urgency of a card.
 
 | Group | Cards | Steps | Debug models | Other visual proposals | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| At home and at camp | 11 | 89 | 85 | 0 | 4 |
-| Snow, water and other outdoor hazards | 13 | 99 | 92 | 0 | 7 |
-| Care, search and protection | 10 | 77 | 59 | 0 | 18 |
+| At home and at camp | 11 | 91 | 84 | 0 | 7 |
+| Snow, water and other outdoor hazards | 13 | 100 | 91 | 1 | 8 |
+| Care, search and protection | 10 | 78 | 59 | 0 | 19 |
 | Personal safety | 11 | 88 | 31 | 0 | 57 |
-| Total | 45 | 353 | 267 | 0 | 86 |
+| Total | 45 | 357 | 265 | 1 | 91 |
 
-For the 11 home and camp guides, 85 steps now have a model for design review. Keep the symptom history (carbon monoxide, step 3), shelter timing (radiation emergency, step 3), burns referral (road crash, step 8) and reporting conditions (suspected explosive object, step 5) as text. Inspect the 36 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
+For the 11 home and camp guides, 84 steps now have a model for design review. Keep the call and the next cards (camping carbon monoxide, step 2), shelter timing (radiation emergency, step 3), burns referral (road crash, step 7), reporting conditions (suspected explosive object, step 5) and shelter during a wildfire (wildfire near home, steps 3–5) as text. Inspect the 35 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
-The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers all eight steps after the linked smoke guide changed its Russian title. The gallery test checks all 267 models against the bundled guides. A changed or withdrawn source still hides its models.
+The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers the eight steps with a model after the linked smoke guide changed its Russian title. The gallery test checks all models against the bundled guides. A changed or withdrawn source still hides its models.
 
-The 13 outdoor guides have 92 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 88 models, including 25 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 52 pairs of conditions at the same position in the player. The other seven steps keep the text first.
+The 13 outdoor guides have 91 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 87 models, including 24 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 51 pairs of conditions at the same position in the player. Eight steps keep the text first.
 
 The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) adds 55 models for care, search and protection and 28 for personal safety. Seven earlier models stay in **Safety examples**. Compare 52 pairs of conditions without a change of time or camera. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
 
-Next, check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 86 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
+Next, check comprehension with readers and get an independent review of each safety model. Recheck the content code for each guide after a text or interface change. Do not enable a model on the strength of the coverage count. Keep the 91 text steps separate. A model cannot determine consent, a diagnosis, the safety of a location or whether help will arrive.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 

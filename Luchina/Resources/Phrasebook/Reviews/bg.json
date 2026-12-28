@@ -1,10 +1,24 @@
 {
-  "content": "45dabcad88769ae8",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": []
-  },
-  "review": null
+  "content": "1d59774649d54ee1",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(low) can mean harassment over a long time; better: Някой върви след мен.",
+          "resolution": "Not changed: the usual phrase for this danger. The alternative does not show a threat."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(low) 'някоя жена' is slightly casual; better: Моля, нека ми помогне жена.",
+          "resolution": "Not changed: 'някоя' prevents the meaning 'my wife'. The earlier phrase with 'жена' only had this doubt. The second back translation has no doubt. A reviewer must confirm it."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

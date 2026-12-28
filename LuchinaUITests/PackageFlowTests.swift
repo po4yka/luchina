@@ -9,9 +9,9 @@ final class PackageFlowTests: XCTestCase {
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
-        if let server {
-            app.launchArguments += ["-packageTest", folder, "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
-        }
+        // Without a server, the key is not usable, so the downloads are closed.
+        app.launchArguments += ["-packageTest", folder, "-packageKey", "\"\(server == nil ? "-" : TestPackage.publicKey)\"",
+                                "-packageServer", "\"\(server?.address ?? "https://example.com")\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         openPackages()
@@ -44,9 +44,9 @@ final class PackageFlowTests: XCTestCase {
     }
 
     // One language for each test. The runner is slow, and a test must stay short.
-    func testReleaseStateIsClosedInEnglish() { checkClosed("en-001") }
-    func testReleaseStateIsClosedInRussian() { checkClosed("ru-GE") }
-    func testReleaseStateIsClosedInGeorgian() { checkClosed("ka-GE") }
+    func testDownloadsAreClosedWithoutKeyInEnglish() { checkClosed("en-001") }
+    func testDownloadsAreClosedWithoutKeyInRussian() { checkClosed("ru-GE") }
+    func testDownloadsAreClosedWithoutKeyInGeorgian() { checkClosed("ka-GE") }
 
     private func checkClosed(_ locale: String) {
         open(nil, locale: locale, large: true)

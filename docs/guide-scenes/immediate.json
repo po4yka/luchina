@@ -469,11 +469,11 @@
   },
   "armed-attack": {
     "version": 1,
-    "content": "5849a5609d93179b",
+    "content": "b8076168bf500eb5",
     "steps": [
       ["terrain", "An open escape path extends beyond the entrance. A bag and camera stay behind. A second marker may join or pause.", "Pause the companion. The first marker still leaves immediately when the exit is usable. No detour returns to collect belongings."],
       ["home", "When escape is blocked, switch between a view of cover and an occluded sight line. Identify materials by section and keep the guide warning with each sample.", "Rotate to check mutual visibility. Concealment and the material alone must never certify protection from a shot."],
-      ["home", "In a fictional room, identify exits before the latch closes. A cabinet blocks the door. The occupant moves back into cover and the phone loses sound and vibration.", "Remove the furniture layer to distinguish the barrier from the lock. The occupant stays away after locking. Both phone cues must stop."],
+      ["home", "In a fictional room, identify exits before the latch closes. A cabinet blocks the door. The occupant moves back into cover, away from the door and the windows, and the phone loses sound and vibration.", "Remove the furniture layer to distinguish the barrier from the lock. The occupant stays away after locking. Both phone cues must stop."],
       ["communication", "A call control appears only in the safe state. A separate listening state leaves the outgoing voice track empty.", "Switch off speech. The operator channel must remain available without a claim that a silent call conveys a location."],
       ["communication", "A schematic report groups the event and place, count, last positions, direction, appearance and weapons separately from casualties, hostages and openings.", "Hide the current positions. Last known direction must stay distinct from the observer’s location. Unknown details stay blank."],
       ["terrain", "Only in the safe example does a warning outside the building stop approaching visitors short of the entrance.", "Remove the safety condition. No route sends a witness back towards the building or into a confrontation."],
@@ -483,69 +483,70 @@
   },
   "avalanche": {
     "version": 1,
-    "content": "33226ddef6d6ffc4",
+    "content": "9a3433596011827b",
     "steps": [
       ["terrain", "A second release area and the debris below appear before the approach line. The line stays closed while a second slide threatens. The guide explains urgency.", "Remove the second hazard in the example. Check that action can start immediately and that the burial time never appears as a safe period."],
       ["communication", "With one person the call or SOS precedes the search. With a group one person signals while others start. Loss of service leaves the search visible.", "Switch group size during the same opening frame. Remove reception and check that the search does not wait for a reply or another call attempt."],
-      ["equipment", "A flag marks the last sighting. A transceiver moves downslope. A snow section shows how probe contact locates a point and its depth. A separate case uses only a probe.", "Distinguish the fixed flag, the search region and the contact below the surface. Hide the transceiver and check that no electronic fix appears."],
+      ["equipment", "A flag marks the last sighting. The search starts on the surface below it. Every transceiver in the group changes from send to search and one moves downslope. A snow section shows how probe contact locates a point and its depth. A separate case uses only a probe.", "Distinguish the fixed flag, the search region and the contact below the surface. Hide the transceiver and check that no electronic fix appears."],
       ["terrain", "A slope section places the digging site a little downhill of the buried marker. An opening advances toward it. Snow moves to either side first, then downslope.", "Rotate to a side view. Check that the space above the marker stays intact. With a second helper, inspect the change of places behind the digging edge."],
-      ["decision", "At first access to the person the breathing check appears. Absent breathing opens a choice of adult or child and infant CPR references.", "Compare an adult and an infant at the same point of access. The figure cannot determine breathing or start compressions automatically."],
+      ["decision", "At first access to the person the snow is cleared from the mouth and nose, then the breathing check appears. Absent breathing opens a choice of adult or child and infant CPR references. Severe bleeding opens its own card.", "Compare an adult and an infant at the same point of access. The figure cannot determine breathing or start compressions automatically."],
       ["supplies", "Dry insulation unfolds around the recovered figure, with separate coverage at the head and neck. The hypothermia guide remains visible.", "Lift the outer layer in the cutaway to find all three protected areas. The model gives no temperature or recovery result."],
-      ["terrain", "A forecast precedes a slope profile. The steep band and the ground below it share a boundary. Separate overlays show fresh slides, cracks, collapse, sound and recent weather changes.", "Vary the slope around the guide angle. Identify the area below it, then inspect rain, snow, wind and warming independently. No missing sign certifies a route."],
+      ["terrain", "A forecast precedes a slope profile. The steep band and the ground below it share a boundary. Separate overlays show fresh slides, cracks, collapse, sound and recent weather changes.", "Vary the slope around the guide angle. Identify the area below it, then inspect rain, snow, wind and warming independently. An avalanche is possible without any of these signs."],
       ["equipment", "Each companion has a helmet and a separate equipment set. A cutaway shows a worn transceiver in transmit mode, a probe and a shovel.", "Inspect the second pack with one tool absent. Distinguish owning the kit from knowing how to use it and keep solo travel excluded."]
     ]
   },
   "being-followed": {
     "version": 1,
-    "content": "8ec0c9f9df9433a1",
+    "content": "a45f967f7db5f6b8",
     "steps": [
-      ["terrain", "Trace a street crossing toward the nearest busy, well-lit place. Offer a second crossing as an option on the way.", "At the first sign the direct route already exists. Neither certainty nor a fixed number of crossings is required. No pursuer appears."],
-      ["communication", "Keep the emergency call visible. Show the shout for help only in immediate danger with other people nearby.", "Remove the people from the immediate danger example. Only the shout cue disappears. No call or sound starts."],
-      ["terrain", "If the person has not reached a busy place and the following continues, compare an occupied shop or home with a request to a passerby.", "Trace both paths. Neither enters the telephone box. The person at the destination gives no automatic response."],
-      ["equipment", "For a pedestrian followed by a vehicle, show the immediate call and the path away. Keep the shout separate from the optional alarm.", "Switch off the alarm. The immediate call, movement away from the vehicle and shout remain. The diagram makes no sound."],
-      ["equipment", "Use a car cutaway to close every window, lock doors and boot and show slow forward travel. Pair it with the conditional police station route.", "Inspect the rear lock as well as side doors. Keep the call visible, exclude home and require an open station for the optional destination."],
-      ["communication", "Place a safety condition before the two recall prompts for appearance and vehicle registration, then show reporting to police.", "Text first. The prompts appear only after safety. No photo, number plate, note entry or contact with police is simulated."]
+      ["terrain", "On foot, trace the direct way to the nearest place with people, if possible a lit one. Offer two street crossings only as an option on the way.", "The direct route arrives first. The detour takes longer. Neither certainty nor a fixed number of crossings is required. No pursuer appears. The text sends people in a vehicle to step 5, and a driver does not read."],
+      ["communication", "Keep the emergency call and the request for police visible. Show the shout for help only in immediate danger with other people nearby.", "Remove the people from the immediate danger example. Only the shout cue disappears. No call or sound starts. The text allows a call on the way."],
+      ["terrain", "If the following continues, compare people in a shop, another business or an occupied home with a request to a passerby.", "Trace both paths. Neither enters the enclosed telephone box. The person at the destination gives no automatic response."],
+      ["equipment", "For a pedestrian followed by an unknown vehicle or threatened by a driver, show the immediate call and the path away. Keep the shout separate from the optional alarm.", "Switch off the alarm. The immediate call, movement away from the vehicle and shout remain. The diagram makes no sound."],
+      ["equipment", "Use a car cutaway to close every window, lock doors and boot and show slow forward travel. The driver speaks to a phone in a holder. Pair it with the conditional police station route.", "Inspect the rear lock as well as side doors. The phone never leaves the holder. The text gives the call to a passenger if there is one. Without a hands-free call, the driver first reaches a place with people. Exclude home and require an open station for the optional destination."],
+      ["communication", "Place a safety condition before the recall prompts for vehicle registration, vehicle and appearance, then show reporting to police, even with few details.", "Text first. The prompts appear only after safety. In danger, the emergency call comes first. No photo, number plate, note entry or contact with police is simulated."]
     ]
   },
   "cold-water": {
     "version": 1,
-    "content": "8a024b585d1d7708",
+    "content": "da7311e230cce281",
     "steps": [
       ["body", "A section through the surface shows fast chest movement and a gasp after sudden immersion. The figure does not start a hard swim.", "Pause with the water close to the mouth. Locate the breathing risk without a countdown to recovery."],
-      ["body", "The trunk reclines, arms and legs spread and the head stays above the surface as breathing settles.", "Compare the spread of the limbs from above with the head position from the side."],
+      ["body", "The trunk reclines, arms and legs spread and the head goes back until the ears are in the water while the face stays clear as breathing settles.", "Compare the spread of the limbs from above with the head position from the side. Check that the ears are in the water and that the clothes and shoes stay on."],
       ["body", "Once breathing is calm the person can call for help or hold a floating support. The object takes part of the load as the chest rises out of the water.", "Switch from calling to the support. Check which parts move above the surface after contact."],
       ["terrain", "A shore section separates an immediately accessible exit from a route that requires swimming. The latter appears only with calm breathing and a reachable safe destination.", "Toggle each condition alone. Check that an unreachable exit never attracts the marker across open water."],
-      ["body", "When escape is out of reach, the knees draw up together and the arms close against the sides. The head stays out. A group view shows people close together.", "Inspect leg spacing and head clearance, then count the faces that remain above water in the group."],
+      ["body", "When escape is out of reach, a person in a life jacket waits for help. The knees draw up together and the arms close against the sides. The head stays out. A group view shows people close together.", "Check that every tucked figure wears a life jacket. Inspect leg spacing and head clearance, then count the faces that remain above water in the group."],
       ["supplies", "After exit, a call symbol leads to dry shelter and a change from wet clothing to dry layers or blankets. The warm bath stays excluded. Cooling may continue.", "Slide the outer layer away. Identify the wet items outside the dry cover and find the hypothermia reference without a rising temperature claim."],
       ["equipment", "A life jacket fits over clothing selected for the water temperature before the boat or water edge comes into reach. An air reading sits apart.", "Vary only air temperature. Check which reading controls the clothing example and when the jacket is already on."]
     ]
   },
   "fell-through-ice": {
     "version": 1,
-    "content": "7915f78af216dc95",
+    "content": "ef52524fc767087d",
     "steps": [
-      ["communication", "An observer on the bank gives an exact sample location in an emergency call. The hole and a pet or person remain beyond the shoreline.", "Switch from a person to a pet. Check that neither an ice path nor entry into the water appears and the call stays immediate."],
-      ["pair", "From the bank the observer calls to the person in the opening. The person floats on the back with limbs apart. Standing or moving toward the voice depends on ability.", "Compare a deep opening with a reachable bottom. The observer stays ashore in both views."],
+      ["communication", "An observer on the bank gives an exact sample location in an emergency call. The hole and a pet or person remain beyond the shoreline. Without a signal the observer shouts for help and goes on.", "Switch from a person to a pet. Check that neither an ice path nor entry into the water appears and the call stays immediate."],
+      ["pair", "From the shore the caller shouts. The person in the hole first controls the breathing, holds the edge of the ice, kicks and slides out flat to the side from which they came. The back float is the second choice.", "Compare the way out over the edge with the back float. The caller stays on land, nobody stands on the ice and the float appears only after the way out does not work."],
       ["pair", "A low helper on solid ground extends a loose pole across the ice edge. A pull toward land and release under an inward pull are separate outcomes.", "Follow the helper’s grip when the load reverses. Confirm that neither knee slides onto the sheet."],
       ["pair", "Floating objects and a rope are alternative throws. The far end lands past the person. The retained end stays with the low helper. The rope rests across the chest on the back float.", "Trace the rope over the water opening. Find the retained end and the moment the slack comes out before the pull."],
-      ["decision", "The pull ends at the edge. A separate symbol for lifting stays blocked while help is absent.", "Add a reply without an arriving helper. Check that the figure never rises out of the hole from that reply."],
+      ["decision", "The person at the edge responds and help is near, so the helper waits before a lift. The text covers a person who does not respond and help that is not near.", "Check that the caption limits this wait to both conditions and that the figure does not rise out of the hole during the wait."],
       ["body", "The view switches to the person in the water. Breathing settles before a call for help. A coat section shows air still inside the winter layers.", "Watch the fast initial gasp and locate the trapped air. Check that clothing remains on throughout."],
       ["body", "The person turns toward the incoming tracks, braces both arms on intact ice and kicks to slide out. If the edge breaks, the hands clear loose pieces and progress shifts slowly toward shore.", "Compare the forearm supports before and after fracture. Tracks show the approach direction and give no strength guarantee."],
-      ["body", "Once out, the person stays flat and rolls away from the opening toward the nearest bank. A contact patch follows the supporting side.", "Look along the ice surface during a full roll. Confirm that the load never shifts to standing feet."],
+      ["body", "Once out, the person stays flat and rolls away from the opening back the way the person came. A contact patch follows the supporting side.", "Look along the ice surface during a full roll. Confirm that the load never shifts to standing feet."],
       ["body", "If exit fails, the face tilts up and the abdomen rises. Arms and legs extend while small hand and foot movements support the float.", "Check both air openings against the waterline during the movement. Find the path that stays in the water."],
-      ["decision", "After rescue the breathing check separates the age-specific CPR reference from gentle transfer to warmth, removal of wet clothing and the hypothermia guide. Urgent hospital care remains common.", "Select self-rescue and normal breathing. Check that the immediate hospital requirement remains visible and age changes only the CPR reference."]
+      ["decision", "After rescue the helper checks the breathing. Without a response and without normal breathing, the rescue breaths and the CPR card for the age come at once. Urgent hospital care applies in each case.", "Switch from normal breathing to no breathing. Check that the dry cover does not delay CPR and that the immediate hospital requirement remains visible."],
+      ["decision", "A person who breathes normally but does not respond needs the card for that condition before the hypothermia card. A person who responds needs the hypothermia card. Everyone who was in the water goes to hospital.", "Text first. Select a self-rescue with normal breathing. The immediate hospital requirement must stay visible."]
     ]
   },
   "intruder-at-home": {
     "version": 1,
-    "content": "05f18ae5758cfd14",
+    "content": "2373c6e3d0d40b07",
     "steps": [
-      ["terrain", "The returning resident stops outside a suspected break-in, moves to another place and only then sees the police call symbol.", "Trace the route from above. It never enters the house to confirm a suspicion. No police response is simulated."],
-      ["terrain", "A clear exit lets the resident leave without intersecting the other person’s path. The blocked example removes that route.", "Close the exit. No branch instructs the resident to block, capture or follow anyone."],
-      ["home", "Lock the room from inside before the emergency call from there. Show waiting for the police without an estimated arrival.", "Seek past silence. The lock stays closed. No confrontation or automatic arrival follows."],
-      ["communication", "Pair the request for police with the present location and intrusion. Keep a description of the person or vehicle conditional on observation.", "The location of the caller stays distinct from the house. No live call starts and no witness description is required."],
-      ["home", "Let police inspect the home first. Then mark the displaced item and a possible object left behind.", "The overlay changes. Leave objects in place. Keep the limit on touching and the instruction to tell police."],
-      ["home", "Locate the charged phone, flashlight, first aid kit and water. The inside bolt enters its keeper after the door closes.", "Inspect the bolt. Keep household exit practice and the written call plan separate from an active intrusion."]
+      ["terrain", "The returning resident stops outside a suspected break-in, moves to another place away from the home and only then sees the police call symbol.", "Trace the route from above. It never enters the house to confirm a suspicion. No police response is simulated."],
+      ["terrain", "A clear exit lets the resident leave at once without intersecting the other person’s path. The blocked example removes that route.", "Close the exit. No branch instructs the resident to look for, block, capture or follow anyone."],
+      ["home", "Lock or block the room from inside before the emergency call from there. Show waiting for the police without an estimated arrival.", "Seek past silence. The lock stays closed. No confrontation or automatic arrival follows. The text covers a second call and a room that the resident cannot reach."],
+      ["communication", "Pair the request for police with the house address first, then with the place of the caller and what the caller knows. Keep a description of the person or vehicle conditional on observation.", "The location of the caller stays distinct from the house. No live call starts and no witness description is required. Nobody goes closer to see more."],
+      ["home", "Let police inspect the home first and say when it is safe to go in. Then mark the displaced item and a possible object left behind.", "The overlay changes. Leave objects in place. Keep the limit on touching and the instruction to tell police."],
+      ["home", "Locate the charged phone, flashlight, first aid kit and water. The inside bolt enters its keeper after the door closes.", "Inspect the bolt. Keep household exit practice, the written plan, the closed door for strangers and the advice for children separate from an active intrusion."]
     ]
   },
   "kidnapped": {
@@ -568,13 +569,13 @@
   },
   "landslide": {
     "version": 1,
-    "content": "23251d94c1afdb63",
+    "content": "c7dab01b95a0228b",
     "steps": [
       ["terrain", "A nearby slide, a sound cue or an official order starts the exit route. Luggage remains where it was before the first cue.", "Try each cue alone. Verify that nobody waits for the moving debris to enter the view or turns back for a bag."],
       ["terrain", "Contours cross the flow path. An exposed position moves uphill at once while the flow continues down the slope.", "Turn the model to the side. Compare the change in elevation of the route and the moving debris."],
       ["terrain", "Water or mud cuts a road. A second front approaches a bridge before it reaches the deck. The valley floor and low ground remain outside the route.", "Pause while the bridge is still dry. Check that approaching flow already excludes it and that the route avoids low places."],
       ["terrain", "Separate examples show a sudden stream change, cracks, leaning trees or poles and a jammed door. Captions cover rumbling, breaking trees and stones. Any sign starts departure.", "Select falling water without mud, then a sound alone. Neither case needs a visible landslide before departure."],
-      ["communication", "The emergency call and the warning to neighbours appear beyond the hazard boundary. The scene keeps the original danger area in view.", "Trace both actions back to the safe position. No warning route takes the caller back into the flow."],
+      ["communication", "The emergency call and the warning to neighbours appear beyond the hazard boundary. A person who cannot leave calls too. The scene keeps the original danger area in view.", "Trace both actions back to the safe position. No warning route takes the caller back into the flow."],
       ["decision", "At night, heavy rain falls near the slope. A resident stays awake with warnings available. The early departure option depends on road conditions.", "Text first. Close the road in the example. Check that the storm remains a travel risk even with the road open."],
       ["terrain", "A second slide or flood crosses the first deposit. From outside, a witness marks possible trapped or injured people for rescuers.", "Rotate behind the witness. Verify an uninterrupted sightline to the marked place without a search path into the debris."],
       ["home", "A section locates broken pipes, wires and road damage for a report. Two inspection areas cover the building and surrounding soil.", "Inspect the ground separately from the structure. An unchecked area keeps the return route closed."]
@@ -582,13 +583,13 @@
   },
   "lightning": {
     "version": 1,
-    "content": "0abdb5a7c3890ffb",
+    "content": "57d4fae78b5fc4c2",
     "steps": [
       ["home", "At thunder, separate routes lead inside a building with power and plumbing or into a metal-roof car as its windows close. A tent, an open shelter and a small shed remain exposed.", "Remove the nearest option. Check that none of the outdoor structures replaces it and that the car windows meet their frames."],
       ["decision", "A second strike remains possible beside the emergency call and move to safety. Contact with the person needs no discharge delay. Absent breathing leads to the appropriate CPR card.", "Text first. Change age and breathing separately. Verify both CPR references and that the scene gives no waiting period before contact."],
       ["terrain", "With no building or car in reach, the route leaves open or high ground and passes lower trees in the forest. It continues toward shelter away from isolated tall objects.", "Inspect the skyline from the route. Neither a tree, a low point nor lying down gives a safe endpoint outdoors."],
       ["terrain", "Shoreline, wet surfaces, poles and metal fences define separate exposures. Group positions spread apart while they move away from those features.", "Use the overhead view to check separation between people as well as clearance from the fence and water. No exact radius is implied."],
-      ["equipment", "A boat returns to land where possible. If it cannot, a section distinguishes the enclosed cabin clear of metal from a cabinless boat with anchor down and a low occupant.", "Switch the boat type while return is unavailable. Check anchor and occupant height only in the open boat case."],
+      ["equipment", "A boat returns to land where possible. If it cannot, a section distinguishes the enclosed cabin clear of metal from an open boat with a low occupant. The anchor goes down in both.", "Switch the boat type while return is unavailable. Check that the anchor drops in both cases and that only the occupant of the open boat gets low."],
       ["home", "A room section shows distance from openings, balcony, concrete walls and floor. The mobile phone is separate from cords, wired phone, plugged-in devices and plumbing.", "Trace each contact surface. No plug moves during the storm, no tap opens, and the person neither lies on concrete nor leans on it."],
       ["decision", "Each thunder event resets the start of the wait shown in the card. The sheltered position remains fixed for the full interval after the latest event.", "Text first. Add thunder just before the first interval ends. Verify that the previous end point no longer permits departure."]
     ]
@@ -610,25 +611,25 @@
   },
   "person-in-water": {
     "version": 1,
-    "content": "fd9677528a18346f",
+    "content": "3e1e6496cba82c71",
     "steps": [
-      ["communication", "From dry land, a witness uses the emergency call and identifies the exact location beside the person in the water.", "Change the viewpoint to water level. Check the witness stays out of the water and the location distinguishes the correct bank."],
+      ["communication", "From dry land, a witness uses the emergency call and identifies the exact location beside the person in the water. Without a signal the witness shouts for help and goes on.", "Change the viewpoint to water level. Check the witness stays out of the water and the location distinguishes the correct bank."],
       ["body", "A call from shore directs a back float with arms and legs apart. Standing or swimming toward the caller depends on ability.", "Check that neither a reachable bottom nor enough strength to swim is assumed."],
       ["pair", "A low rescuer on firm ground extends a releasable pole or branch. A steady pull brings the other person closer. A pull toward the edge triggers release.", "Switch the direction of load. Check the rescuer can let go without a tether or entering the water."],
       ["pair", "A floating object reaches the person. With a rope the free end goes past them. The rescuer keeps the other end and pulls low after the person lies back with the rope across the chest.", "Compare a capped empty bottle, ball or life ring with the rope case. Check the order of throw, hold and pull."],
-      ["pair", "At the edge the rescuer waits for help before any lift. The person remains supported in the water.", "Pause before help arrives. The body must not rise onto the bank under a single pull."],
+      ["pair", "At the edge the rescuer waits for help before a lift because the person responds and help is near. The text covers the other cases. The person remains supported in the water.", "Pause before help arrives. Check that the caption limits this wait to both conditions. The body must not rise onto the bank under a single pull."],
       ["decision", "Once the person is out, breathing determines the next card. Absent breathing leads to the adult or child and infant CPR reference.", "Text first. Change age after selecting absent breathing. The model cannot verify a breath or teach a breathing check."],
-      ["pair", "For a breathing person, gentle movement to warmth and continuing observation accompany removal of wet clothes, drying and dry cover. Slow warming starts at chest and stomach. The hypothermia card remains visible.", "Inspect the order and location of the dry layers. No bath, rapid heat or limb-first warming appears."]
+      ["pair", "For a breathing person, gentle movement to warmth and continuing observation come first. The hypothermia card gives the change to dry layers. An unresponsive person who breathes normally needs the card for that condition first.", "Check that the observer watches the breathing throughout. The dry layers are a preview of the hypothermia card. No bath, rapid heat or limb-first warming appears."]
     ]
   },
   "radiation-emergency": {
     "version": 1,
-    "content": "02c048c8975f2fb2",
+    "content": "7f14717e0f85db4c",
     "steps": [
       ["home", "Occupants and pets enter the nearest building immediately. A cutaway compares the basement and centre with window positions and shows the intervening walls, including brick and concrete.", "Count the layers to the exterior at each position. The wall count cannot give a radiation dose."],
-      ["body", "An explosion warning reveals available cover. An outdoor figure lies face down before the blast wave passes. The route to the nearest building follows the wave.", "Compare the skin exposure in profile and check the order of cover, wave and entry."],
+      ["body", "An explosion while the person is outside, or a warning with no building in reach, reveals available cover. An outdoor figure lies face down before the blast wave passes. The route to the nearest building follows the wave.", "Compare the skin exposure in profile and check the order of cover, wave and entry."],
       ["terrain", "After a detonation, a schematic compares a nearby basement, multistorey building, underground car park and metro station. Immediate travel needs safe access within a few minutes.", "Text first. Keep the guide estimate for falling dust separate from access time. No countdown, personal route or waiting period follows from the estimate."],
-      ["home", "A building section shows a window and exterior door closing, a damper turning across the flue and an outside-air fan coming to rest. The text also covers outside-air cooling and heating.", "Check both hinges, the damper across the passage and the stopped fan. No seal or protection level is certified."],
+      ["home", "A building section shows a window and exterior door closing, a damper turning across the flue and an outside-air fan coming to rest. The text also covers outside-air cooling and heating.", "Check both hinges, the damper across the passage and the stopped fan. The caption must keep the damper open while there is a fire or warm embers. No seal or protection level is certified."],
       ["body", "An outdoor exposure example separates the outer layer gently from the body and into a bag. The bag stays clear of people and pets. Hands remain away from the face.", "Follow the outer surface into the bag. Inspect the gap to eyes, nose and mouth."],
       ["decision", "Soap and water cover hair and skin. Without washing facilities, a clean damp cloth reaches exposed areas. A separate pet view shows gentle brushing before washing.", "Compare the two human paths and the outdoor pet path. Neither household wipes nor sanitizer substitutes for the stated materials."],
       ["decision", "A shelter timeline shows the initial stay, an official release and separate direct dangers including fire, gas, collapse and serious injury. The interval alone never opens the exit.", "Advance beyond the stated hours without clearance. Compare an early official message with an immediate danger inside."],
@@ -654,36 +655,35 @@
   },
   "rip-current": {
     "version": 1,
-    "content": "e1d00dd2a733750f",
+    "content": "4e9ceaeb0d18ccc1",
     "steps": [
       ["terrain", "A surface marker drifts seaward in the current as the beach recedes. A side view retains the waterline throughout the drift.", "Compare horizontal travel with depth. The marker stays afloat and there is no effort against the current."],
-      ["body", "Where the bottom is within reach, the person stands and walks out of the water.", "Change the depth. Walking requires actual foot support and does not become a swimming motion."],
+      ["body", "Where the bottom is within reach, the person stands and wades out of the water.", "Change the depth. Walking requires actual foot support and does not become a swimming motion."],
       ["terrain", "With the bottom out of reach, a marker travels parallel to the beach until the pull stops, then moves diagonally toward shore and away from the current.", "View from above. Trace the bend outside the outgoing stream. The second leg must increase separation from the stream as it approaches land."],
-      ["body", "If shore is out of reach, the person floats with the head back and ears in the water, faces the beach and raises a hand to call.", "Check that the call does not depend on standing, reaching land or lifting the whole head."],
+      ["body", "If shore is out of reach, the person floats with the head back, the ears in the water and the arms and legs stretched out, faces the beach and raises a hand to call.", "Check that the call does not depend on standing, reaching land or lifting the whole head."],
       ["communication", "A shore witness alerts lifeguards or uses the emergency number while the person remains offshore. The water rescue reference stays beside the call.", "Hide the lifeguards. Verify the call option remains and no path follows the swimmer into the current."],
-      ["terrain", "A flat, darker strip can interrupt the breakers. Piers, breakwaters and rocks stay separate from the supervised area with beach signs, flags and a companion.", "Remove the dark strip. Check that this never proves safe water or cancels a flag, a sign or the need for company and lifeguards."]
+      ["terrain", "A flat, darker strip can interrupt the breakers. Where waves break, the swimmer stays within standing depth. Piers, breakwaters and rocks stay separate from the supervised area with beach signs, flags and a companion.", "Remove the dark strip. Check that this never proves safe water or cancels a flag, a sign or the need for company and lifeguards."]
     ]
   },
   "road-crash": {
     "version": 1,
-    "content": "8d38a2822d9149d6",
+    "content": "89c4af28b4bf1b5b",
     "steps": [
-      ["terrain", "A road section shows approaching traffic and fire exposure before the helper moves. Hazard lights come on. A warning appears only if possible. Oil and glass remain visible near the vehicles.", "Compare the view from approaching traffic with the helper’s approach. Identify what can prevent a safe warning or approach."],
-      ["equipment", "An overview shows each involved engine stopping, a smoke-free area and gloves from the first aid kit when available.", "Select each vehicle to check its engine state. Remove the kit and keep the smoking restriction visible."],
+      ["terrain", "A road section shows approaching traffic and fire exposure before the helper moves. Hazard lights come on. The text adds a person on fire, the engines and the ban on smoking. A warning appears only if possible. Oil and glass remain visible near the vehicles.", "Compare the view from approaching traffic with the helper’s approach. Identify what can prevent a safe warning or approach."],
       ["communication", "A witness or a delegate prepares the urgent report. A junction view supplies exact location, traffic direction and vehicle count. Separate fields record entrapment, bleeding, breathing difficulty or no response.", "Reverse the traffic arrow and add a vehicle. Verify both changes reach the sample report without placing a call."],
-      ["decision", "An occupant stays in the vehicle unless danger inside changes the decision. The rider’s helmet has its own essential-removal condition. No extraction technique is shown.", "Toggle fire in the vehicle. Check that the rider’s helmet condition remains independent and no routine removal follows."],
+      ["decision", "An occupant stays in the vehicle unless danger inside, or no response without normal breathing, changes the decision. The neck stays still. The rider’s helmet has its own essential-removal condition. No extraction technique is shown.", "Toggle fire in the vehicle. Check that the rider’s helmet condition remains independent and no routine removal follows."],
       ["pair", "A helper checks response at the shoulders and speaks. Only without a response does a chin lift precede inspection of chest movement, sound and breath on the cheek. The next card depends on normal breathing and age.", "Compare response, normal breathing and abnormal breathing. Check the observation points and the adult or paediatric handoff."],
-      ["hand", "A protected hand first checks for an embedded object. Side padding leaves the object undisturbed. Only the example without an object shows firm pressure through the cleanest available material. Both examples lead to the severe bleeding card.", "Inspect the contact in section. Switch object presence and compare the central gap with cloth contact across the wound."],
+      ["hand", "A protected hand first checks for an embedded object. Side padding leaves the object undisturbed. Only the example without an object shows firm pressure through the cleanest available material. An open chest wound stays uncovered. Both examples lead to the severe bleeding card.", "Inspect the contact in section. Switch object presence and compare the central gap with cloth contact across the wound."],
       ["pair", "A companion remains with the injured person, keeps a dry covering in place and offers reassurance. The person stays out of traffic. Food and drink stay separate.", "Check the companion remains after the covering settles. Follow the road boundary and inspect the empty hands."],
       ["decision", "A burn finding opens the burns and scalds card while keeping its full conditions available.", "Text first. This step only refers to another card. Verify the correct destination without adding treatment or delaying access."]
     ]
   },
   "snake-bite": {
     "version": 1,
-    "content": "d8f605376f40eff0",
+    "content": "b5fb0f11d701d1dc",
     "steps": [
-      ["terrain", "The observer moves away from the snake’s location. A wider view shows the increasing separation without a capture route.", "Track the gap over time. The camera never follows the observer closer for identification or intervention."],
-      ["decision", "Suspected bite alone opens urgent care. A separate transport layer shows another driver or an ambulance with the person’s medicines.", "Hide symptoms. The same urgent options stay visible and the affected person never takes the driver’s seat."],
+      ["terrain", "The observer and the bitten person move away from the snake’s location. A wider view shows the increasing separation without a capture route.", "Track the gap over time. The camera never follows the observer closer for identification or intervention."],
+      ["decision", "Suspected bite alone opens urgent care. An ambulance leaves the hospital after the call. A journey to the hospital with another driver is only for the case when no ambulance can come.", "Hide symptoms. The call stays immediate. Check that the ambulance leaves the hospital only after the call and that no part of the scene sends the bitten person to the hospital."],
       ["body", "Keep the affected limb supported and still. A separate example shows a stable side position only if possible.", "Compare the two supported positions. The limb stays quiet and a turn is never required."],
       ["hand", "A helper releases a loose fastener and removes free jewellery beside a stationary limb. A separate outline explains possible loss of clearance.", "Change the outline size without changing the limb position. Never pull a stuck item or represent swelling as certain."],
       ["decision", "Keep the bite marker untouched. Group the warnings against cutting, suction and tight bands, including a tourniquet, belt or dressing.", "Text first. Do not demonstrate any of the prohibited methods, even as a crossed-out moving example."],
@@ -693,14 +693,14 @@
   },
   "tsunami": {
     "version": 1,
-    "content": "cfae0d69ed59f947",
+    "content": "f6f0e040a51fddb5",
     "steps": [
       ["terrain", "Separate coastal views show strong or long shaking, a roar, abrupt high water or sudden withdrawal that uncovers the seabed. One sign or an official warning triggers departure.", "Show withdrawal alone, then an official warning with a calm sea. Neither case waits for a second cue or a predicted arrival time."],
       ["body", "During shaking the person drops to hands and knees, covers head and neck and holds on. Departure begins when shaking stops. An aftershock repeats protection.", "Restart shaking during departure. Check that the person returns to cover before moving on."],
-      ["terrain", "Beach evacuation signs lead inland and uphill. Even a weak earthquake felt on the beach starts the departure.", "Lower the example shaking strength. Trace both increasing height and distance from the sea along the signed route."],
-      ["terrain", "After earthquake damage, the route gives buildings, bridges, piers and fallen lines a wide berth. A cross section follows the river back to the sea.", "Change to the aftershock view. Check falling objects and the connected river stay clear of the route even inland."],
+      ["terrain", "Beach evacuation signs lead inland and uphill. Even a weak earthquake felt on the beach starts the departure on foot. A tall, strong building of reinforced concrete is the reserve when a safe place is too far.", "Lower the example shaking strength. Trace both increasing height and distance from the sea along the signed route."],
+      ["terrain", "After earthquake damage, the route gives buildings, bridges, piers and fallen lines a wide berth. The text keeps the one exception for a tall, strong building of reinforced concrete. A cross section follows the river back to the sea.", "Change to the aftershock view. Check falling objects and the connected river stay clear of the route even inland."],
       ["hand", "A person already caught by the water holds a floating trunk as both drift together.", "Compare the hand and trunk against a fixed landmark. The trunk remains afloat and never acts as a fixed anchor."],
-      ["terrain", "A boat already at sea moves farther out. At the harbour the occupant leaves the boat and continues inland to high ground.", "Switch the starting location. The moored boat stays at the harbour and the offshore boat has no return path toward shore."],
+      ["terrain", "A boat already at sea faces the waves and moves farther out. At the harbour the occupant leaves the boat and continues inland to high ground.", "Switch the starting location. The moored boat stays at the harbour and the offshore boat has no return path toward shore."],
       ["terrain", "A second wave reaches farther inland in one example. A barrier across the return road stays closed after withdrawal and after the warning ends, until officials permit return.", "Compare the two high-water marks. Remove permission and scrub through the final retreat. Neither the receding water nor elapsed time opens the road."],
       ["communication", "Emergency calls and family texts use separate paths. A section below flood water reveals hidden objects and possible electrical danger. Damaged or surrounded buildings remain closed.", "Select a family update. Confirm the text option, then inspect the submerged hazards without a path through water or into a building."]
     ]
@@ -720,14 +720,14 @@
   },
   "unexploded-device": {
     "version": 1,
-    "content": "245497b3c4e9d5d2",
+    "content": "437a85a87e4df723",
     "steps": [
       ["terrain", "The approach ends as soon as an unidentified object is noticed. The object stays fixed beyond the marker with no contact or inspection controls.", "Rotate the view without moving the observer. Check the gap remains and no object manipulation is available."],
-      ["body", "When the ground is uncertain, both feet stay planted. A voice cue warns nearby people and calls for help while others keep away.", "Inspect both feet before and after the warning. Verify that no helper approaches."],
+      ["body", "When the ground is uncertain, both feet stay planted. A voice cue warns nearby people and calls for help while others keep away. The text covers a person in a vehicle.", "Inspect both feet before and after the warning. Verify that no helper approaches."],
       ["terrain", "A fixed observation point frames possible hazards, signs and the last known safe road. Unknown ground interrupts any connection to it. The observer waits for trained help.", "Pan from the same point. Verify there is no probe, route based on footprints or claim that a visual scan establishes safety."],
-      ["terrain", "Only a confirmed safe road or path permits a marker to recede along it. A warning keeps other people away. Uncertain footing keeps the marker still.", "Remove confirmation and replay. Check both road edges and verify that no shortcut crosses unknown ground."],
+      ["terrain", "Only a confirmed safe road or path permits a marker to recede along it. For a possible homemade bomb the text gives the minimum distance. A warning keeps other people away. Uncertain footing keeps the marker still.", "Remove confirmation and replay. Check both road edges and verify that no shortcut crosses unknown ground."],
       ["communication", "An example separates the restriction on transmitting near the object from reporting the observation and its location when farther away on a safe path.", "Text first. Keep the guide distance and the safe-path condition together. No scale drawing can establish a safe position or enable a live call."],
-      ["decision", "An injury beyond uncertain ground reveals the call for help. The observer stays in place and the approach remains closed because other hazards may be present.", "Compare a visible injury with an empty view. Neither opens a route to the site or overrides the nearby transmission restriction."],
+      ["decision", "An injury beyond uncertain ground reveals the call for help. The observer stays in place and the approach remains closed because other hazards may be present. The text gives the distance for a place that surely has no mines.", "Compare a visible injury with an empty view. Neither opens a route to the site or overrides the nearby transmission restriction."],
       ["terrain", "A fictional former conflict area distinguishes paved roads and well-used paths from high grass, bushes and road shoulders. Local information and warning signs limit travel.", "Trace the walking and driving boundaries. Add a warning to a familiar path and check that familiarity does not override it."],
       ["terrain", "A wide view keeps abandoned buildings, military vehicles, discarded objects, holes and disturbed soil outside the travel area. No item can be collected.", "Inspect the ground from the same viewpoint. Check that neither a step onto a hole nor a stride across it is offered."]
     ]
@@ -748,15 +748,18 @@
   },
   "wildfire-near-home": {
     "version": 1,
-    "content": "e7b56486b88c3f8f",
+    "content": "5d2bcf40a0973820",
     "steps": [
       ["decision", "An official evacuation order starts departure at once. Pets, documents and a bag join only if ready without delay. The evacuation card remains available.", "Move the bag out of reach. Compare the departure time with the ready-bag view and check there is no return trip."],
-      ["communication", "When fire cuts off the exit, the caller describes the exact location. The house on the phone identifies the place in the example. Lights come on at that house.", "Match the house on the screen to the lit building. The model cannot send a location or confirm that help will arrive."],
+      ["communication", "When fire cuts off the exit, the caller stays in the closed building, on the side away from the fire, and describes the exact location. The house on the phone identifies the place in the example. Lights come on at that house.", "Match the house on the screen to the lit building. The model cannot send a location or confirm that help will arrive."],
+      ["home", "The people stay inside while the fire passes. A fire in the building or the end of the fire outside opens the way to burnt or bare ground.", "Text first. Set the building on fire before the fire outside has passed. The way out must open at once and lead to ground without flames."],
+      ["equipment", "Without a building, a car stops off the road behind a solid structure or away from plants. Windows and vents close, the engine stops and the lights stay on. The people lie on the floor under a blanket.", "Text first. Compare the parking places. The car must not move again after the fire has passed."],
+      ["terrain", "Without a building or a car, a solid object, a ditch or a place without plants gives cover. The person lies face down with covered skin.", "Text first. Remove the solid object. Check that the choice moves to a ditch or bare ground and stays away from glass."],
       ["decision", "A respirator appears if available. For smoke alone without an evacuation order, compare a room with doors and windows closed with a public building exposed to less smoke.", "Toggle the order. Check the open doorway and the path past the window. Read the respirator rating in the guide. The model cannot show its rating."],
       ["communication", "A sample official bulletin identifies which public shelters are open. A separate charging lead connects to the phone.", "Withdraw one opening notice. Verify the place loses its open status while the charging state stays unchanged."],
-      ["terrain", "Before fire season, a perimeter measured from the house clears of dry leaves and other fuel. A hose feeds from a reel at the outside tap. It follows the boundary to all four corners without crossing the walls.", "Count the intervals from the exterior wall. Trace the hose to the far corners. Check that the tap and the hose already on the ground stay in place."],
+      ["terrain", "Before fire season, a perimeter measured from the house clears of dry leaves and other fuel. A hose feeds from a reel at the outside tap. It follows the boundary to all four corners without crossing the walls.", "Count one interval for each metre from the exterior wall. Trace the hose to the far corners. Check that the tap and the hose already on the ground stay in place."],
       ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
-      ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
+      ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. The text adds fallen wires. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
     ]
   }

@@ -15,8 +15,8 @@ The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 mo
 | --- | ---: | ---: | ---: |
 | Hands and objects | 6 | 43 | 43 |
 | Body position and movement | 23 | 85 | 85 |
-| People together | 14 | 60 | 59 |
-| Total | 43 | 188 | 187 |
+| People together | 14 | 60 | 58 |
+| Total | 43 | 188 | 186 |
 
 The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
 
@@ -24,7 +24,7 @@ The outdoor group adds one hand study, 15 body studies and nine interactions. Ch
 
 The last eight motion models include two hand actions, four body positions and two interactions. Stop at the soft part of the nose and at the open bracelet. Inspect the support under the limb and the position of the clothing at the ankle. Check which parts of the body stay still while the inspection marks move. In the conversation, check the chair spacing and the pause after the first nod. Switch to silence. Neither person moves closer.
 
-In `nosebleed/2`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
+In `nosebleed/1`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
 
 ## Read a storyboard
 

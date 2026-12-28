@@ -572,9 +572,9 @@ extension SceneDrawing {
     mutating func coastShaking(_ t: Float, alternate: Bool) {
         floorSlab(width: 2.496, depth: 4.384)
         let first = phase(t, 0, 0.236) - phase(t, 0.646, 0.852)
-        let again = alternate ? phase(t, 0.759, 0.923) : 0
-        let cover = phase(t, 0.237, 0.339) - phase(t, 0.568, 0.644)
-        let protect = alternate ? phase(t, 0.92, 1) : 0
+        let again = alternate ? phase(t, 0.75, 0.88) : 0
+        let cover = phase(t, 0.237, 0.359) - phase(t, 0.568, 0.72)
+        let protect = alternate ? phase(t, 0.885, 1) : 0
         let sway = 0.062 * sin(.pi * 8 * phase(t, 0.03, 0.563))
         let second = alternate ? 0.05 * sin(.pi * 6 * phase(t, 0.755, 1)) : 0
         kneelUnderTable(x: 0, drop: min(1, first + again), cover: cover + protect, shift: sway + second)
@@ -618,8 +618,9 @@ extension SceneDrawing {
                 radius: 0.035, .silver)
         }
         damagedHome([-0.744, 0, -0.499], fall: phase(t, 0.283, 0.591))
-        downedLine([0.473, 0, -0.599])
-        currentWalker([-1.219, 0, 1.193], yaw: .pi / 2, travel: 3.44, t: t)
+        downedLine([0.473, 0, -0.8])
+        // At this size, 10 metres from the wire is 1.58.
+        currentWalker([-0.919, 0, 1.66], yaw: .pi / 2, travel: 1.8, t: t, size: 0.34)
     }
 
     mutating func coastTimber(_ t: Float) {
@@ -699,7 +700,7 @@ extension SceneDrawing {
         box([0, -0.105, 0], [4.982, 0.21, 3.591], .slate, radius: 0.077)
         box([-1.763, 0.282, 0], [1.445, 0.572, 3.572], .sand, radius: 0.074)
         damagedHome([0.622, 0, -0.982], fall: 1)
-        downedLine([-0.676, 0, 0.207])
+        downedLine([0.8, 0, 0.207])
         box([0.722, 0.219, 0], [3.517, 0.438, 3.579], .glass, radius: 0.042)
         let cut = phase(t, 0.109, 0.796)
         let depth = 3.561 - cut * 2.933
@@ -710,7 +711,8 @@ extension SceneDrawing {
             box(p, [0.561, 0.144, 0.177], n.isMultiple(of: 2) ? .wood : .clay,
                 radius: 0.032, rotation: simd_quatf(angle: 0.495 + Float(n), axis: surfaceUp))
         }
-        currentWalker([-1.749, 0.568, -0.435], yaw: .pi / 2, travel: 0, t: 0, signal: 0.28 * cut)
+        // At this size, 10 metres from the wire is 2.32.
+        currentWalker([-1.749, 0.568, -0.435], yaw: .pi / 2, travel: 0, t: 0, size: 0.5, signal: 0.28 * cut)
         let phone = V3(-1.764, 0.949, 0.967)
         box(phone, [0.717, 1.206, 0.085], .ink, radius: 0.041)
         box(phone + [0, 0, 0.045], [0.651, 1.076, 0.026], .porcelain, radius: 0.012)

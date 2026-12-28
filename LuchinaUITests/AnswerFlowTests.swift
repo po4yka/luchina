@@ -1,0 +1,137 @@
+import XCTest
+
+/// The server has a synthetic book and a stand-in for the language model. No real model runs in these tests.
+@MainActor
+final class AnswerFlowTests: XCTestCase {
+    private let app = XCUIApplication()
+
+    private func launch(_ locale: String, _ arguments: [String] = []) {
+        continueAfterFailure = false
+        app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"] + arguments
+        app.launch()
+    }
+
+    private func any(_ id: String) -> XCUIElement { app.descendants(matching: .any)[id].firstMatch }
+
+    private func tap(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertTrue(app.reach(element), "\(element)", file: file, line: line)
+        element.tap()
+    }
+
+    private func capture(_ name: String) {
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = name
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
+    /// The field is at the start of the list.
+    private func ask(_ text: String) {
+        let field = any("answers.question")
+        for _ in 0 ..< 6 where !field.isHittable { app.swipeDown() }
+        // The cursor must be after the last letter, or a part of the old question stays.
+        field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.95)).tap()
+        if let old = field.value as? String, old != field.placeholderValue, !old.isEmpty {
+            field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old.count))
+        }
+        field.typeText(text + "\n")
+    }
+
+    func testAnswersWithSourcesAndGeneratesOnlyOnRequest() throws {
+        let server = try PackageServer()
+        defer { server.stop() }
+        let book = try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: "answers-en", withExtension: "zim")))
+        server.publish(TestPackage(id: "book.valley", type: "book", files: ["book.zim": book], changes: ["name": ["en": "Valley handbook"], "languages": ["en"]]))
+        server.publish(TestPackage(id: "model.test", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Stand-in model"], "memory": 1]))
+        server.publish(TestPackage(id: "model.large", type: "model", files: ["stand-in.txt": Data("STAND-IN".utf8)], changes: ["name": ["en": "Large model"], "memory": 64]))
+        let list = Data(#"{"format":1,"withdrawn":[{"id":"meeting-point","versions":[1]}]}"#.utf8)
+        server.publish(TestPackage(id: "guides", type: "guides", files: ["withdrawals.json": list]))
+        server.hold("/guides/1/withdrawals.json", 1)
+        launch("en-001", ["-packageTest", "answers-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])
+        app.openTab(3)
+        tap(any("map.packages"))
+        tap(any("packages.check"))
+        // An iPhone with too little memory cannot download the model.
+        tap(any("package.model.large"))
+        XCTAssertTrue(app.reach(any("package.unsupported")))
+        XCTAssertTrue(app.reach(any("package.download")))
+        XCTAssertFalse(any("package.download").isEnabled)
+        capture("unsupported model")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        for id in ["book.valley", "model.test"] {
+            tap(any("package.\(id)"))
+            tap(any("package.download"))
+            XCTAssertTrue(any("package.download").disappears(timeout: 30))
+            if any("packages.check").exists == false { app.navigationBars.buttons.element(boundBy: 0).tap() }
+        }
+        tap(any("package.guides"))
+        tap(any("package.download"))
+        // The search does not need the private plan.
+        app.openTab(2)
+        XCTAssertTrue(app.buttons["private.unlock"].firstMatch.appears())
+        app.openTab(4)
+        tap(any("answers.open"))
+        ask("How much is a ferry ticket?")
+        // The app can miss an emergency, so each question has a way to the urgent guides.
+        tap(any("answers.danger.all"))
+        tap(any("public.close"))
+        XCTAssertTrue(app.reach(any("answers.write")))
+        XCTAssertFalse(any("answers.statement").exists)
+        tap(any("answers.write"))
+        XCTAssertTrue(any("answers.statement").appears())
+        XCTAssertTrue(any("answers.statement").label.contains("4 coins"), any("answers.statement").label)
+        capture("generated")
+        tap(any("answers.source"))
+        XCTAssertTrue(app.webViews.staticTexts["Ferry"].firstMatch.appears(timeout: 10))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // An urgent question shows the call first and never offers a generated text.
+        ask("he is not breathing")
+        XCTAssertTrue(any("answers.urgent").appears())
+        XCTAssertFalse(any("answers.write").exists)
+        XCTAssertTrue(any("answers.none").appears())
+        XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.none").frame.minY)
+        capture("urgent")
+        // After a signed withdrawal, the app asks the same question again and the guide is not a source.
+        ask("Choose a meeting point for the family")
+        let withdrawn = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'answers.' AND label CONTAINS 'Agree on a meeting point'")).firstMatch
+        XCTAssertTrue(withdrawn.appears())
+        server.hold("/guides/1/withdrawals.json", nil)
+        XCTAssertTrue(withdrawn.disappears(timeout: 30))
+        XCTAssertTrue(any("answers.none").appears())
+    }
+
+    func testTranslationExplainsWhatIsNotPossible() {
+        // The simulator supports no pair at all, so this checks only the screen and its message, not the support for Georgian.
+        launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        XCTAssertTrue(any("translation.unsupported").appears())
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Georgian")).firstMatch.exists)
+        XCTAssertFalse(any("translation.start").exists)
+        capture("unsupported pair")
+        app.terminate()
+        launch("en-001", ["-translationSource", "en", "-translationTarget", "de", "-translationStandIn"])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        tap(any("translation.text"))
+        any("translation.text").typeText("Where is the station?")
+        tap(any("translation.start"))
+        XCTAssertTrue(any("translation.label").appears())
+        XCTAssertTrue(any("translation.label").label.contains("Machine translation"))
+        capture("result")
+        tap(any("translation.text"))
+        any("translation.text").typeText(" He is not breathing. ")
+        tap(any("translation.start"))
+        XCTAssertTrue(app.reach(any("translation.urgent")))
+        XCTAssertFalse(any("translation.label").exists)
+        app.terminate()
+        launch("ru-GE", ["-translationSource", "ru", "-translationTarget", "en"])
+        tap(any("now.tools"))
+        tap(any("tool.translation"))
+        // The result depends on the languages of the device.
+        let states = ["translation.text", "translation.download", "translation.unsupported"]
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", states)).firstMatch.appears())
+        XCTAssertTrue(app.reach(any("translation.limits")))
+        capture("russian")
+    }
+}

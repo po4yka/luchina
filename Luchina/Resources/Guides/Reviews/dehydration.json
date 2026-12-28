@@ -1,5 +1,5 @@
 {
-  "content": "8120077fdcc3a0eb",
+  "content": "8faeee5d4e97efe2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -347,6 +347,56 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8120077fdcc3a0eb",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The emergency instruction for drowsiness, inability to sit up without help and inability to drink enough because of vomiting does not explicitly require suspected cholera. This conflicts with steps 8 and 9, which give urgent advice for overlapping symptoms, and extends the WHO emergency criteria beyond their stated context.",
+          "resolution": "No change, the card already covers this. An emergency call for these signs is the safer reading."
+        },
+        {
+          "text": "Step 3, ru, medium: «В больницу» directs the reader to a hospital, which is more restrictive than the English health centre and the facilities listed by WHO. This could delay access to nearby treatment.",
+          "resolution": "Corrected. The Russian text named only a hospital; the English text and WHO name a health centre."
+        },
+        {
+          "text": "Step 4, both, medium: WHO permits juice in cholera; the NHS says to avoid it Step 7 permits another drink when there is no safe water.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, medium: The card makes other drinks a fallback only when safe water is unavailable. WHO permits other fluids when rehydration solution is unavailable and explicitly says water alone is insufficient for someone who is dehydrated.",
+          "resolution": "No change, the card already covers this. The step says that water alone is not enough and asks for the solution first."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 7, 8, 11, 12, 13, both, 9 medium, 18 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8faeee5d4e97efe2",
+      "findings": [
+        {
+          "text": "Step 4, both, high: The absolute ban on juice and fizzy drinks conflicts with WHO's cholera advice, which explicitly permits juice and soda as alternative fluids. Step 7 does not clearly explain that the earlier ban can be overridden when suitable fluids are unavailable. Step 4 follows the NHS; step 7 permits another drink without alcohol if there is no safe water.",
+          "resolution": null
+        },
+        {
+          "text": "Step 13, both, high: The unconditional instruction to stay home for two symptom-free days can conflict with leaving immediately for emergency care or a cholera treatment centre. The NHS applies the two-day restriction specifically to school and work.",
+          "resolution": "No change, the card already covers this. Steps 1, 2, 3 and 8 send the person to help; the rule about staying at home comes after them."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, both, 12 medium, 22 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -356,6 +406,19 @@
         {
           "text": "Step 8, both, low: Uncertain: step 8 lists 'fast breathing' and 'a drowsy child' as urgent, non-emergency signs, while step 1 says to call the emergency number for quick breaths or unusual sleepiness with signs of dehydration (dark urine in step 8 is such a sign). A reader may choose the slower option.",
           "resolution": "No change, left out on purpose. The first step holds the emergency signs, and the sources overlap here."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8faeee5d4e97efe2",
+      "findings": [
+        {
+          "text": "Step 7, both, low: Step 7 allows 'another drink without alcohol' when there is no safe water, but step 4 forbids fruit juice, fizzy drinks and caffeine without any exception. A reader may refuse the only available drink.",
+          "resolution": "No change, the card already covers this. Step 7 is the exception for a person without safe water, and it says so."
         }
       ]
     }

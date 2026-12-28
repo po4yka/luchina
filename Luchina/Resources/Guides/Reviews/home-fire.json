@@ -282,6 +282,39 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "93db62defb4550af",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The small-fire exception appears to permit tackling a very small pan fire when the escape route is clear. The specific pan-fire guidance says never to tackle it yourself, regardless of size.",
+          "resolution": "No change, the card already covers this. The next sentences send a pan fire to its own card."
+        },
+        {
+          "text": "Step 2, both, high: The water prohibition covers burning oil but does not explicitly cover every burning pan. The source prohibits throwing water over a burning pan without restricting this warning to oil fires.",
+          "resolution": "No change, the card already covers this. The kitchen fire card, which the step names, prohibits water on a burning pan."
+        },
+        {
+          "text": "Step 5, both, high: Blocking gaps does not clearly include covering ventilation openings. The source explicitly tells trapped occupants to cover both vents and cracks around doors to keep smoke out.",
+          "resolution": "No change, the card already covers this. The card for a person trapped by a fire, which the step names, has the vents."
+        },
+        {
+          "text": "Step 8, both, high: The instruction for burning clothes appears after evacuation, calling and staying outside, without saying that it takes immediate priority if clothes catch fire during escape. A reader following the numbered sequence could continue moving instead of stopping immediately.",
+          "resolution": "No change, the card already covers this. The step says to stop at once: do not run, drop and roll."
+        },
+        {
+          "text": "Step 8, both, high: The card gives no immediate alternative for someone who cannot drop and roll. The source says to smother the flames with a blanket or towel, and the card directs readers to the linked instructions only after the fire is out.",
+          "resolution": "No change, the card already covers this. The card about burning clothes, which the step names, has the blanket."
+        },
+        {
+          "text": "Step card, 2, 3, 4, 5, 6, 7, 8, 9, both, 7 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

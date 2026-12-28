@@ -149,7 +149,8 @@ private func use(_ url: URL) async -> Bool {
 }
 
 @MainActor @Suite struct BookBrowserTests {
-    private func wait(_ limit: Duration = .seconds(15), _ condition: () async -> Bool) async throws {
+    /// A busy CI computer needed 16 seconds to start the process of a web page. The wait stops as soon as the condition is true.
+    private func wait(_ limit: Duration = .seconds(60), _ condition: () async -> Bool) async throws {
         let end = ContinuousClock.now + limit
         while await !condition() {
             try #require(ContinuousClock.now < end)
@@ -159,6 +160,28 @@ private func use(_ url: URL) async -> Bool {
 
     private func value(_ view: WKWebView, _ script: String) async -> String? {
         try? await view.evaluateJavaScript(script, in: nil, contentWorld: .defaultClient) as? String
+    }
+
+    /// A link to a passage must open the page also if the text is not there.
+    @Test func opensAPageWithAPassage() async throws {
+        let html = "<!doctype html><html><head><title>Page</title></head><body>" + String(repeating: "<p>line</p>", count: 300) + "<p>The ferry leaves at noon.</p></body></html>"
+        for (passage, isFound) in [("The ferry leaves", true), ("Not on this page", false)] {
+            let browser = BookBrowser(resolve: { $0 }, load: { BookPage(path: $0, type: "text/html", data: Data(html.utf8)) })
+            browser.view.frame = CGRect(x: 0, y: 0, width: 320, height: 480)
+            // A web view scrolls to a found text only in a window.
+            let scene = try #require(UIApplication.shared.connectedScenes.first as? UIWindowScene)
+            let window = UIWindow(windowScene: scene)
+            window.addSubview(browser.view)
+            window.isHidden = false
+            defer { window.isHidden = true }
+            browser.open("page", passage: passage)
+            if isFound { try await wait { browser.view.scrollView.contentOffset.y > 1000 } } else {
+                try await wait { await self.value(browser.view, "document.readyState") == "complete" && !browser.view.isLoading }
+                try await Task.sleep(for: .milliseconds(500))
+                #expect(browser.view.scrollView.contentOffset.y <= 0)
+            }
+            #expect(!browser.pageFailed)
+        }
     }
 
     private static func hostile(_ server: String) -> String {

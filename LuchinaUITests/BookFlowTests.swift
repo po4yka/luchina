@@ -8,9 +8,9 @@ final class BookFlowTests: XCTestCase {
     private func open(_ server: PackageServer?, locale: String = "en-001", large: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests"]
-        if let server {
-            app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""]
-        }
+        // Without a server, the key is not usable, so the downloads are closed.
+        app.launchArguments += ["-packageTest", "books-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(server == nil ? "-" : TestPackage.publicKey)\"",
+                                "-packageServer", "\"\(server?.address ?? "https://example.com")\""]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
         app.launch()
         tap(app.descendants(matching: .any)["now.tools"].firstMatch)
@@ -106,12 +106,14 @@ final class BookFlowTests: XCTestCase {
         let manual = app.switches["offer.book.manual-git.en"]
         XCTAssertFalse(manual.exists)
         let travel = app.switches["offer.book.wikivoyage.en"]
-        tap(travel.switches.firstMatch)
+        XCTAssertTrue(app.reach(travel.switches.firstMatch))
+        travel.switches.firstMatch.flip()
         // The new value can come after the tap.
         XCTAssertTrue(app.switches.matching(NSPredicate(format: "identifier == 'offer.book.wikivoyage.en' AND value == '0'")).firstMatch.appears())
         if !app.switches["books.manuals"].isHittable { app.swipeDown() }
         // A tap in the middle of a row does not change its switch.
-        tap(app.switches["books.manuals"].switches.firstMatch)
+        XCTAssertTrue(app.reach(app.switches["books.manuals"].switches.firstMatch))
+        app.switches["books.manuals"].switches.firstMatch.flip()
         XCTAssertTrue(manual.waitForExistence(timeout: 8))
         XCTAssertEqual(manual.value as? String, "1")
         // The book that the user removed does not come back.
@@ -180,7 +182,7 @@ final class BookFlowTests: XCTestCase {
         XCTAssertTrue(app.descendants(matching: .any)["books.notice"].firstMatch.waitForExistence(timeout: 8))
     }
 
-    func testReleaseStateIsClosedInGeorgian() {
+    func testDownloadsAreClosedWithoutKeyInGeorgian() {
         open(nil, locale: "ka-GE", large: true)
         XCTAssertFalse(app.buttons["books.choose"].exists)
         for _ in 0 ..< 4 where !app.descendants(matching: .any)["books.closed"].firstMatch.exists { app.swipeUp() }

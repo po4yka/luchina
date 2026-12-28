@@ -26,10 +26,10 @@ const QUERY_LIMIT: usize = 200;
 const NAME: f32 = 1.2;
 const TEXT: f32 = 0.35;
 const FORM: f32 = 0.9;
-const TYPO: f32 = 0.6;
+pub(crate) const TYPO: f32 = 0.6;
 
 /// Words without a subject. They are keys, not spellings.
-const STOP: &[&str] = &[
+pub(crate) const STOP: &[&str] = &[
     // English
     "a an and are at but by can cannot cant do does for from get has have he her him his how i in is it me my no not of off on or our out she the they this to up was we what when with without you your",
     // Russian and Ukrainian
@@ -72,11 +72,377 @@ const PAIN: &str = "pain pains hurt hurts ache aching боль боли боли
 const SMELL: &str = "smell smells odor odour stink запах пахнет воняет пахне тхне смердить riecht geruch gestank stinkt odeur sent pue olor huele odore puzza puzzo zapach czuć śmierdzi სუნი";
 /// Together with a negation, these words tell that a person needs resuscitation.
 const BREATH: &str = "breathing breathe breath breathes дышит дышат дыхания дихає дихання atmet atmung respire respiration respira respiración respiro oddycha oddechu სუნთქავს სუნთქვა pulse пульс пульса пульсу puls pouls pulso polso tętna პულსი";
-const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
+pub(crate) const NOT: &str = "not no isnt stopped without не нет без перестал перестала немає нема перестав перестала kein keine keinen nicht ne pas plus sans non senza smesso sin dejó nie bez przestał przestała არ აღარ";
 /// These also stand after the word.
 const NOT_AFTER: &str = "nicht pas plus нет немає";
 /// "Cannot breathe" is a different subject, because the person is conscious.
 const CAN: &str = "can kann";
+/// Words for a state in which a person needs help at once, also in the past, for each language. One of them is urgent, however long the sentence is. The same place in each language has the same state, and a guide with one of its words in its names is about it. Languages do not share words: "brand" is a fire only in German.
+const STATES: [(&str, [&str; 9]); 9] = [
+    (
+        "en",
+        [
+            "unconscious unresponsive fainted faint collapsed",
+            "choking choked choke suffocating",
+            "bleeding bleeds bled hemorrhage hemorrhaging haemorrhage haemorrhaging",
+            "poisoned poisoning overdose overdosed",
+            "seizure seizures convulsion convulsions",
+            "electrocuted electrocution",
+            "fire burning flames",
+            "stroke",
+            "drowning drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed suicide suicidal",
+        ],
+    ),
+    (
+        "ru",
+        [
+            "сознания сознание обморок обмороке",
+            "подавился подавилась поперхнулся поперхнулась задыхается",
+            "кровотечение кровоточит истекает окровавлен окровавлена",
+            "отравился отравилась отравление передозировка",
+            "судороги судорог припадок",
+            "",
+            "пожар пожара горит загорелся загорелась загорелось огонь",
+            "инсульт",
+            "тонет тонут утонул утонула захлебнулся захлебнулась посинел посинела порезали пырнули подстрелили рожает стреляют стрельба граната гранату взрыв взорвалось лавина лавиной авария дтп самоубийство суицид",
+        ],
+    ),
+    (
+        "uk",
+        [
+            "непритомний непритомна непритомність знепритомнів знепритомніла свідомість свідомості",
+            "вдавився вдавилася вдавилась похлинувся похлинулася задихається",
+            "кровотеча кровоточить",
+            "отруївся отруїлася отруєння передозування",
+            "судоми",
+            "",
+            "пожежа пожежу горить загорівся загорілася вогонь",
+            "інсульт",
+            "тоне тонуть потонув потонула втопився втопилася посинів посиніла порізали народжує стріляють стрілянина граната гранату вибух лавина аварія дтп самогубство суїцид",
+        ],
+    ),
+    (
+        "de",
+        [
+            "bewusstlos bewusstlose ohnmächtig ohnmacht",
+            "verschluckt ersticken erstickt",
+            "blutet blutete blutend blutung verblutet verbluten",
+            "vergiftet vergiftung überdosis",
+            "krampfanfall krämpfe",
+            "stromschlag",
+            "feuer brand brennt flammen",
+            "schlaganfall",
+            "ertrinkt ertrinken ertrunken niedergestochen schießerei explosion lawine unfall selbstmord suizid",
+        ],
+    ),
+    (
+        "fr",
+        [
+            "inconscient inconsciente connaissance évanoui évanouie évanouissement",
+            "étouffe étouffé étouffée étouffement",
+            "saigne saignait saignement hémorragie ensanglanté ensanglantée",
+            "empoisonné empoisonnée empoisonnement intoxication intoxiqué surdose",
+            "convulsions",
+            "électrocuté électrocutée électrisé électrisée",
+            "feu incendie flammes brûle",
+            "avc",
+            "noie noyé noyée noyer poignardé poignardée accouche fusillade explosion avalanche accident suicide suicider",
+        ],
+    ),
+    (
+        "es",
+        [
+            "inconsciente conocimiento desmayó desmayado desmayada desmayo",
+            "atragantó atraganta atragantado atragantada atragantamiento",
+            "sangra sangrando sangrado desangra desangrando desangrado hemorragia",
+            "envenenado envenenada envenenamiento intoxicado intoxicada intoxicación sobredosis",
+            "convulsión convulsiones",
+            "electrocutado electrocutada electrocutó",
+            "fuego incendio llamas arde ardiendo",
+            "ictus",
+            "ahoga ahogando ahogó ahogado ahogada apuñalado apuñalada apuñalaron tiroteo explosión avalancha accidente suicidio suicidarse",
+        ],
+    ),
+    (
+        "it",
+        [
+            "incosciente conoscenza svenuto svenuta svenimento sensi",
+            "soffoca soffocando soffocato soffocamento",
+            "sanguina sanguinando sanguinamento dissanguando dissanguato emorragia",
+            "avvelenato avvelenata avvelenamento intossicato intossicata intossicazione overdose",
+            "convulsioni",
+            "folgorato folgorata folgorazione",
+            "fuoco incendio fiamme brucia",
+            "ictus",
+            "annega annegando annegato annegata accoltellato accoltellata partorendo sparatoria esplosione valanga incidente suicidio suicidarsi",
+        ],
+    ),
+    (
+        "pl",
+        [
+            "nieprzytomny nieprzytomna przytomność przytomności zemdlał zemdlała omdlenie",
+            "zakrztusił zakrztusiła krztusi dusi dusił dusiła dławi zadławił zadławiła udławił udławiła",
+            "krwawi krwawił krwawiła wykrwawia wykrwawi krwawienie krwotok",
+            "zatruł zatruła zatrucie przedawkował przedawkowała przedawkowanie",
+            "drgawki drgawek",
+            "poraził porażenie",
+            "pożar ogień pali płonie",
+            "udar",
+            "tonie tonął utonął utonęła topi rodzi strzelanina strzelają wybuch lawina wypadek samobójstwo",
+        ],
+    ),
+    (
+        "ka",
+        [
+            "უგონოდ გონება",
+            "გადასცდა იხრჩობა",
+            "სისხლდენა",
+            "მოიწამლა მოწამვლა",
+            "კრუნჩხვა გულყრა",
+            "",
+            "ხანძარი ცეცხლი იწვის",
+            "ინსულტი",
+            "იხრჩობა დაიხრჩო მშობიარობს ისვრიან აფეთქება ზვავი ავარია თვითმკვლელობა",
+        ],
+    ),
+];
+/// The place of the states without a guide of their own. Only the emergency call is correct for them.
+const NO_GUIDE: usize = 8;
+/// The place of the state "bleeding".
+const BLEEDING: usize = 2;
+/// Together with a negation, these words tell that a person does not react. They belong to the first state.
+const REACTION: &str = "wake waking wakes respond responding responds react reacting reacts move moving moves answer answering answers heartbeat просыпается проснется просыпаться разбудить очнулся очнется реагирует реагировать отвечает шевелится шевелиться двигается себя прокидається прокинутися розбудити реагує відповідає ворушиться рухається aufwacht aufwachen wacht wecken reagiert reagieren ansprechbar bewegt antwortet réveille réveiller réagit réagir bouge bouger répond despierta despertar reacciona responde mueve sveglia svegliarsi svegliare reagisce risponde muove budzi obudzić dobudzić reaguje odpowiada rusza იღვიძებს რეაგირებს პასუხობს მოძრაობს ინძრევა";
+/// A thing or a service can also give no answer.
+const SERVICE: &str = "phone app website site internet wifi bank email letter message bus train lift computer телефон сайт интернет банк письмо сообщение автобус поезд лифт компьютер приложение інтернет лист повідомлення поїзд ліфт handy bus zug aufzug nachricht téléphone courriel ascenseur teléfono correo ascensor tren telefono ascensore treno poczta winda pociąg ტელეფონი ინტერნეტი ლიფტი";
+/// Two words that are near in the sentence tell of an accident, but one of them does not: hard to breathe, a birth, a wish to die, a bite of a snake, a fall from a height, a person and a car, pills or a coin in the mouth, a flooded home, blue skin. Smoke, gas and a flood are also subjects of a preparation, so a word of `PREPARATION` wins over them. The number is the state.
+const SIGNS: [(&str, &str, usize, bool); 20] = [
+    (
+        "hard trouble difficulty struggling barely трудно тяжело еле важко ледь schwer kaum mal difficilement peine dificultad cuesta fatica difficoltà trudno trudności ledwo უჭირს ძლივს",
+        BREATH,
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "giving gave went going",
+        "birth labour labor",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "wife sister daughter friend woman she started begun жены жена сестры сестра дочери дочь подруги подруга женщины женщина начались начинаются дружини дружина сестри доньки жінки жінка почалися починаються frau schwester tochter freundin eingesetzt femme soeur sœur fille amie commencé mujer esposa hermana hija amiga empezó moglie sorella figlia amica donna iniziate cominciate żona żony siostra siostry córka córki kobieta zaczął zaczęły ცოლს ცოლი დას ქალს დაეწყო დაიწყო",
+        "labor labour contractions роды схватки пологи перейми wehen accoucher contractions parto contracciones doglie travaglio contrazioni poród skurcze porodowe მშობიარობა",
+        NO_GUIDE,
+        true,
+    ),
+    // "Die" is an article in German, so the English words are a sign of their own.
+    ("want wants wanted wanna", "die", NO_GUIDE, false),
+    (
+        "хочу хочет хочется хоче хочеться will möchte veux veut quiero quiere voglio vuole chcę chce მინდა უნდა",
+        "умереть померти sterben mourir morir morirme morire umrzeć სიკვდილი",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "kill killing убить убью убьет покончить вбити покінчити umbringen töten tuer uccidere zabić zabiję",
+        "myself himself herself themselves yourself собой себя собою себе mich sich me se mi si się",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "snake viper adder змея змеи гадюка змія гадюка schlange kreuzotter serpent vipère serpiente culebra víbora serpente vipera wąż żmija გველი გველმა",
+        "bit bite bitten укусила укусил укусила вкусила gebissen biss mordu mordue morsure mordió mordido mordedura morso morsicato ukąsił ukąsiła ugryzł ugryzła უკბინა ნაკბენი",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "fell fallen falls выпал выпала упал упала випав випала впав впала gefallen gestürzt tombé tombée cayó caído caduto caduta wypadł wypadła spadł spadła ჩამოვარდა გადმოვარდა",
+        "window balcony roof ladder окна окно балкона крыши лестницы вікна балкона даху fenster balkon dach leiter fenêtre toit échelle ventana balcón techo finestra balcone tetto scala okna balkonu dachu drabiny ფანჯრიდან აივნიდან სახურავიდან",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "car truck bus train машина машиной автомобиль автобус поезд автомобіль auto lkw zug voiture camion coche auto macchina treno samochód pociąg მანქანა მანქანამ",
+        "hit сбила сбил сбило збила збив angefahren überfahren renversé renversée écrasé atropelló atropellado atropellada investito investita potrącił potrąciło potrącił დაეჯახა",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "swallowed ate took taken проглотил проглотила съел съела наглотался наглоталась выпил выпила проковтнув проковтнула наковтався випив випила verschluckt geschluckt avalé avalée tragó tragado ingerito ingoiato ingoiata połknął połknęła zjadł zjadła გადაყლაპა დალია",
+        "pills tablets coin battery bleach detergent таблетки таблеток монету батарейку уксус отбеливатель таблетку пігулки пігулок tabletten münze batterie comprimés pièce pile pastillas moneda pila pastiglie moneta batteria tabletki tabletek monetę baterię აბები მონეტა ელემენტი",
+        3,
+        false,
+    ),
+    (
+        "house home flat apartment basement дом квартиру подвал дім квартиру підвал haus keller wohnung maison cave appartement casa sótano piso cantina dom piwnica piwnicę mieszkanie სახლი სარდაფი",
+        "flooding flooded floods затопило затапливает заливает затоплює überflutet inondé inondée inonde inunda inundada inundó allagata allagato allaga zalewa zalało დაიტბორა",
+        NO_GUIDE,
+        true,
+    ),
+    (
+        "turning turned went skin lips face кожа губы лицо шкіра губи haut lippen peau lèvres piel labios pelle labbra skóra usta",
+        "blue посинел посинела посинели посинів посиніла blau bleu bleue bleues azul azules morado blu sinieje sine siny",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "cannot cant не not nicht pas no non nie ვერ",
+        "swallow drooping",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "smoke smoking smokes дым дымит дымится дыму дима димить rauch raucht qualmt fumée fume humo humea fumo dym dymi კვამლი",
+        "house home flat apartment basement stairs stairwell corridor battery charger oven socket дом доме квартире подъезде лестнице коридоре подвале батарея аккумулятор зарядка розетка будинку квартирі під'їзді коридорі батарея акумулятор haus wohnung treppenhaus keller akku steckdose maison appartement escalier cave batterie prise casa piso escalera sótano batería enchufe appartamento scale cantina batteria presa domu mieszkaniu klatce piwnicy bateria gniazdko სახლში ბინაში სადარბაზოში ბატარეა",
+        6,
+        true,
+    ),
+    (
+        "gas газ газом газу gaz გაზი გაზის",
+        "smell smells leak leaking hissing kitchen house flat apartment basement пахнет запах утечка шипит кухне квартире доме подвале подъезде пахне витік кухні квартирі будинку підвалі riecht geruch leck küche wohnung haus keller sent odeur fuite cuisine appartement maison cave huele olor fuga cocina piso casa sótano odore perdita cucina appartamento cantina czuć ulatnia wyciek kuchni mieszkaniu domu piwnicy სუნი გაჟონვა სამზარეულოში ბინაში სახლში",
+        NO_GUIDE,
+        true,
+    ),
+    (
+        "water flood вода воды wasser eau agua acqua woda წყალი",
+        "rising rises rose поднимается прибывает піднімається прибуває steigt monte sube sale podnosi przybiera მატულობს",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "under под під unter sous bajo sotto pod ქვეშ",
+        "ice rubble avalanche лед льдом лёд льдом завалом завалами лавиной кригу кригою eis trümmern glace décombres hielo escombros ghiaccio macerie lodem gruzami ყინულის ნანგრევებში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "dragged swept pulled carried уносит унесло относит виносить abgetrieben emporté arrastra trascina porwał მიაქვს",
+        "sea shore current берега море течение течением берег meer strömung mer courant mar corriente mare corrente morze prąd ზღვა ზღვაში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "car машина машине машину автомобиль авто машині auto voiture coche macchina samochód მანქანა",
+        "water вода воде воду воді wasser eau agua acqua wodzie წყალში",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "wire line cable провод кабель провід kabel stromleitung câble ligne cable línea cavo linea przewód linia კაბელი ხაზი",
+        "fell fallen down lying упал упала оборвался впав впала обірвався gefallen gerissen tombé tombée caído cayó caduto caduta spadł spadła zerwał ჩამოვარდა",
+        NO_GUIDE,
+        true,
+    ),
+];
+/// Words that tell of a time before or after the danger. They win only over a weak sign: a word of a name or a near phrase.
+const PREPARATION: &str = "charge pay open allowed dose doza доза дозу зарядить оплатить открыт открыто страховку wash сколько prepare preparing store storing buy test check choose install week tomorrow prevent plan подготовиться подготовить хранить купить проверить проверять выбрать установить неделе завтра заранее предотвратить план підготуватися підготувати зберігати купити перевірити вибрати потрібно тижні завтра заздалегідь vorbereiten lagern kaufen prüfen wählen woche morgen vorbeugen préparer stocker acheter vérifier choisir semaine demain prévenir preparar prepararse guardar comprar comprobar elegir semana mañana prevenir preparare prepararsi conservare comprare controllare scegliere settimana domani prevenire przygotować przechowywać kupić sprawdzić wybrać tydzień jutro zapobiec მოვემზადო მომზადება შევინახო ვიყიდო შევამოწმო ხვალ კვირაში";
+/// A guide with this word in its title is not only for a child.
+const ADULT: &str = "adult adults взрослый взрослому взрослого дорослий дорослому erwachsene erwachsener erwachsenen adulte adulto adulti dorosły dorosłego dorosłemu ზრდასრული ზრდასრულის";
+/// A person or a place, for the example phrases. Only English and Russian have them.
+const HERE: &str = "we us everybody toddler shes hes мы нам my our his her she he someone somebody man woman boy girl baby child kid son daughter wife husband mother father mum mom dad brother sister friend neighbour neighbor grandfather grandmother grandpa grandma colleague people person house home flat apartment kitchen room car street stairs corridor garage basement building мой моя мою моего моей наш наша нас меня мне у он она его ее муж жена мама папа мать отец брат брата сестра сын сына дочь дочка ребенок ребенка малыш бабушка дедушка друг подруга сосед соседка соседи человек человека мужчина женщина коллега люди дом доме квартира квартире кухня кухне комната комнате подъезд подъезде машина машине улице гараж гараже подвал подвале здание";
+/// More forms of `BREATH`, only for a complete sentence: "stopped breathing", "cannot breathe".
+const BREATHED: &str = "breathed дышать дышал дышала дихати дихав дихала atmen atmete geatmet respirer respirait respirar respiraba respirare respirava oddychać oddychał oddychała სუნთქავდა";
+const STOPPED: &str = "stops cannot cant wont doesnt dont didnt hasnt wasnt перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
+/// Blood is a danger, whatever the verb is, because a list of verbs is never complete. The exceptions are a word of a donation or a test near it (the second text) and an exact phrase such as "blood pressure" (the third text). "Pressure" alone is not an exception: a person also presses on a wound. Beside a donation or a test, a word of the fourth text still tells of danger.
+const BLOOD: [(&str, [&str; 4]); 9] = [
+    (
+        "en",
+        [
+            "blood bloody",
+            "donate donates donated donating donation donor transfusion",
+            "blood pressure, blood type, blood types, blood group, blood sample, blood samples, blood test, blood tests, blood testing, blood sugar, blood glucose, blood count, blood bank, blood work, blood results, blood drawn, blood orange, blood oranges, give blood, gave blood, giving blood, draw blood",
+            "losing loses lost pouring gushing spurting flowing coughing coughs vomiting vomited everywhere covered stop stopping",
+        ],
+    ),
+    (
+        "ru",
+        [
+            "кровь крови кровью",
+            "сдать сдаю сдавать сдавал сдавала сдал сдала сдают сдача сдачи сдачу донор донора донором донорство анализ анализа анализы анализов",
+            "группа крови, группу крови, группы крови, сахар в крови, сахара в крови, переливание крови, переливания крови, давление крови, взяли кровь, взять кровь, берут кровь, брали кровь, проверить кровь",
+            "теряет потерял потеряла течёт льётся хлещет хлынула кашляет рвота весь вся остановить останавливается",
+        ],
+    ),
+    (
+        "uk",
+        [
+            "кров крові кров'ю",
+            "здати здаю здавати здавав здавала здав здала здача здачі донор донора донором аналіз аналізу аналізи аналізів",
+            "група крові, групу крові, групи крові, цукор у крові, цукор в крові, цукру у крові, цукру в крові, переливання крові, тиск крові, взяли кров, взяти кров, брали кров",
+            "втрачає втратив втратила тече ллється хлеще хлинула кашляє блює весь вся зупинити спинити зупиняється спиняється",
+        ],
+    ),
+    (
+        "de",
+        [
+            "blut blutes",
+            "spenden spende spendet gespendet blutspende spender untersuchung untersuchen abgenommen abnehmen",
+            "test für mein blut, zucker im blut, druck des blutes",
+            "verliert verloren läuft fließt strömt spritzt spuckt hustet erbricht überall stoppen stillen auf",
+        ],
+    ),
+    (
+        "fr",
+        [
+            "sang",
+            "donneur donneuse",
+            "donner mon sang, donner son sang, donner du sang, donné mon sang, donné du sang, donne mon sang, don du sang, don de sang, prise de sang, prises de sang, analyse de sang, analyses de sang, test de sang, échantillon de sang, groupe de sang, transfusion de sang, pression du sang, sucre dans le sang, sang froid",
+            "perd perdu coule gicle crache craché vomi vomit tousse partout plein couvert arrête arrêter",
+        ],
+    ),
+    (
+        "es",
+        [
+            "sangre",
+            "donar donado donación donante análisis transfusión",
+            "doné sangre, dono sangre, prueba de sangre, pruebas de sangre, muestra de sangre, tipo de sangre, grupo de sangre, presión de la sangre, azúcar en sangre, azúcar en la sangre",
+            "pierde perdiendo perdido brota chorros escupe vomita tose cubierto lleno parar detener",
+        ],
+    ),
+    (
+        "it",
+        [
+            "sangue",
+            "donare donato donazione donatore analisi esame esami prelievo trasfusione",
+            "dono sangue, campione di sangue, gruppo di sangue, gruppo del sangue, pressione del sangue, zucchero nel sangue, bistecca al sangue",
+            "perde perdendo perso sgorga schizza sputa vomita tossisce ovunque pieno coperto esce fermare ferma",
+        ],
+    ),
+    (
+        "pl",
+        [
+            "krew krwi krwią",
+            "oddać oddaję oddawać oddałem oddałam oddanie oddania dawca dawcą badanie badania badań pobieranie pobierania transfuzja",
+            "test krwi, wyniki krwi, próbka krwi, próbkę krwi, próbki krwi, ciśnienie krwi, ciśnienia krwi, grupa krwi, grupę krwi, grupy krwi, cukier we krwi, cukru we krwi",
+            "traci stracił straciła leci cieknie tryska leje wymiotuje kaszle wszędzie zatamować zatrzymać",
+        ],
+    ),
+    (
+        "ka",
+        [
+            "სისხლი სისხლის სისხლს სისხლით სისხლში",
+            "ჩაბარება ჩავაბარო დონორი დონორობა ანალიზი ანალიზის გადასხმა",
+            "სისხლის ჯგუფი, ჯგუფი გაქვთ სისხლის, სისხლის წნევა, შაქარი სისხლში, შაქრის დონე სისხლში, სისხლის გაღება",
+            "კარგავს სდის მოსდის მომდის ასხამს ახველებს შევაჩერო",
+        ],
+    ),
+];
+/// Ordinary words that look like another form of a word in the names of a guide: "chess" and "chest", "closed" and "a person close to you", "паром" (a ferry) and "пароль", "кровать" (a bed) and "кровь", "attente" (a queue) or "attention" and "attentat".
+const OTHER_WORDS: &str = "chess closed паром кровать кровати кроватью кровле кровля attente attentes attention attentif attentive attento attenta attenti attente atento atenta atentos atentas sanguin sanguine sangria sangrias";
+/// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
+const EVERYDAY: [&str; 11] = [
+    "keine kaltes after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
+    "kitchen pan frying cooking oil кухня кухни кухне кухню сковорода сковороду масло кухні сковороди олія олію küche pfanne öl cuisine poêle huile cocina sartén aceite cucina padella olio kuchnia kuchni kuchnię patelnia patelnię olej სამზარეულო სამზარეულოში სამზარეულოსთვის ტაფა ზეთი",
+    "house home building дом дома доме дому здание здания здании будинок будинку будинки будівля будівлі haus hause gebäude maison bâtiment casa edificio dom domu budynek budynku სახლი სახლში სახლის შენობა შენობის",
+    "car машина машины машине машину автомобиль автомобиля машини машині авто auto wagen voiture coche macchina samochód samochodu samochodem samochodzie მანქანა მანქანის მანქანით",
+    "water вода воды воде воду води воді wasser eau l'eau agua acqua l'acqua nell'acqua woda wody wodę wodzie წყალი წყლის წყალში",
+    "power electricity electric line wire cable электричество электричества электричеством линия линии провод провода електрика електрику електрики лінія лінії дріт strom stromleitung leitung électricité l'électricité d'électricité électrique ligne câble electricidad eléctrica línea cable elettricità elettrica linea cavo prąd prądu linia linii kabel დენი დენის ხაზი ხაზის",
+    "battery lithium phone charge charger телефон телефона зарядить зарядка зарядити заряджання handy telefon laden aufladen téléphone recharger charger móvil teléfono cargar telefono ricaricare caricare telefonu naładować ładowarka ტელეფონი დავტენო დატენვა батарея батареи батарею батарейка батарейку батарейки аккумулятор аккумулятора батарейки акумулятор акумулятора batterie batterien akku pile batería pila batteria bateria baterii baterię akumulator akumulatora ბატარეა ელემენტი აკუმულატორი",
+    // "The bus goes back to the sea" is ordinary. "The sea is pulling back" has a word of each line.
+    "sea goes back море моря морю meer zurück mer mar mare morze morza ზღვა ზღვაზე უკან",
+    "pulling zieht retire retira ritira cofa ушло",
+    "gas cylinder bottle газ газа газовый баллон баллона газу газовий балон балона gasflasche flasche gaz bouteille bombona botella bombola bottiglia butla butlę butelka გაზი გაზის ბალონი",
+    "clothes sugar одежда одежду одежды сахар сахара одяг одягу цукор цукру kleidung zucker vêtements sucre ropa azúcar vestiti zucchero ubranie ubrania cukier cukru ტანსაცმელი შაქარი",
+];
 /// The other words of a query about a child tell the subject.
 const PERSON: f32 = 0.5;
 
@@ -166,16 +532,16 @@ fn key(word: &str, is_latin: bool) -> Vec<char> {
     key
 }
 
-fn keys(text: &str) -> Vec<Vec<char>> {
+pub(crate) fn keys(text: &str) -> Vec<Vec<char>> {
     words(text).into_iter().map(|word| word.0).collect()
 }
 
 /// The key, the written word without accents, and if it has only Latin letters.
-type Word = (Vec<char>, String, bool);
+pub(crate) type Word = (Vec<char>, String, bool);
 /// A word of the query if it counts, its meaning, and its rank.
 type Term<'a> = (Option<&'a [char]>, Option<char>, Rank);
 
-fn words(text: &str) -> Vec<Word> {
+pub(crate) fn words(text: &str) -> Vec<Word> {
     let mut words = Vec::new();
     let mut word = String::new();
     let mut is_latin = true;
@@ -187,6 +553,8 @@ fn words(text: &str) -> Vec<Word> {
             }
             // Accents as separate characters, and the signs inside a word.
             '\u{300}'..='\u{36f}' | '\'' | '’' | 'ʼ' | '`' | '´' => {}
+            // A copied text can have invisible characters in a word.
+            '\u{ad}' | '\u{200b}'..='\u{200f}' | '\u{2060}'..='\u{206f}' | '\u{feff}' => {}
             _ if letter.is_alphanumeric() => {
                 is_latin &= letter < '\u{250}';
                 fold(letter, &mut word);
@@ -214,6 +582,162 @@ struct Meanings {
     not: Vec<Word>,
     not_after: Vec<Word>,
     can: Vec<Word>,
+}
+
+/// One language of `BLOOD`.
+struct Blood {
+    language: &'static str,
+    words: Vec<Word>,
+    ordinary: Vec<Word>,
+    phrases: Vec<Vec<Word>>,
+    danger: Vec<Word>,
+}
+
+/// The words of `subjects`.
+struct Vocabulary {
+    states: Vec<(&'static str, Vec<Vec<Word>>)>,
+    reaction: Vec<Word>,
+    service: Vec<Word>,
+    signs: Vec<(Vec<Word>, Vec<Word>, usize, bool)>,
+    preparation: Vec<Word>,
+    here: Vec<Word>,
+    adult: Vec<Word>,
+    everyday: Vec<Vec<Word>>,
+    breath: Vec<Word>,
+    stopped: Vec<Word>,
+    other_words: Vec<Word>,
+    blood: Vec<Blood>,
+}
+
+static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
+    states: STATES
+        .iter()
+        .map(|(language, groups)| (*language, groups.iter().map(|group| words(group)).collect()))
+        .collect(),
+    reaction: words(REACTION),
+    service: words(SERVICE),
+    signs: SIGNS
+        .iter()
+        .map(|(a, b, state, is_weak)| (words(a), words(b), *state, *is_weak))
+        .collect(),
+    preparation: words(PREPARATION),
+    here: words(HERE),
+    adult: words(ADULT),
+    everyday: EVERYDAY.iter().map(|group| words(group)).collect(),
+    breath: words(&format!("{BREATH} {BREATHED}")),
+    stopped: words(&format!("{NOT} {STOPPED}")),
+    other_words: words(OTHER_WORDS),
+    blood: BLOOD
+        .iter()
+        .map(|(language, [blood, ordinary, phrases, danger])| Blood {
+            language,
+            words: words(blood),
+            ordinary: words(ordinary),
+            phrases: phrases.split(',').map(words).collect(),
+            danger: words(danger),
+        })
+        .collect(),
+});
+
+/// The word or another form of it, but no spelling error.
+fn is_in(group: &[Word], word: &Word) -> bool {
+    let is_same = |known: &Word| {
+        let is_long = word.0.len() > 4 && known.0.len() > 4;
+        let common = word
+            .0
+            .iter()
+            .zip(&known.0)
+            .take_while(|(a, b)| a == b)
+            .count();
+        // "Insulin" is not a form of "insult", a stroke in Russian: one of the words must lose no more than a vowel.
+        let rest = if word.0.len() < known.0.len() {
+            &word.0[common..]
+        } else {
+            &known.0[common..]
+        };
+        let is_vowel = |rest: &[char]| rest.len() == 1 && "aeiou".contains(rest[0]);
+        // "Storm" is not a form of "store".
+        let is_form = rest.is_empty()
+            || is_vowel(rest)
+                && (word.0.len() != known.0.len()
+                    || is_vowel(&word.0[common..]) && is_vowel(&known.0[common..]));
+        known == word || is_long && is_form && quality(&word.0, &known.0, false, false) > TYPO
+    };
+    group.iter().any(is_same)
+}
+
+impl Vocabulary {
+    /// "Does not breathe", "stopped breathing", "cannot breathe": the other word is near and can be on both sides.
+    fn has_no_breath(&self, words: &[Word], index: usize) -> bool {
+        let near = &words[index.saturating_sub(3)..words.len().min(index + 3)];
+        is_in(&self.breath, &words[index]) && near.iter().any(|word| is_in(&self.stopped, word))
+    }
+
+    /// The state of a word in this language or in English.
+    fn state(&self, word: &Word, language: &str) -> Option<usize> {
+        let mut groups = self
+            .states
+            .iter()
+            .filter(|item| item.0 == language || item.0 == "en");
+        groups.find_map(|(_, groups)| groups.iter().position(|group| is_in(group, word)))
+    }
+
+    /// The word is exactly "blood", because "bed" is similar in Russian. The languages are the same as in `state`.
+    fn blood(&self, word: &Word, language: &str) -> Option<&Blood> {
+        self.blood.iter().find(|item| {
+            (item.language == language || item.language == "en") && item.words.contains(word)
+        })
+    }
+
+    /// The states of a complete text. A state without a guide of its own is `NO_GUIDE`.
+    fn states(&self, words: &[Word], language: &str) -> Vec<usize> {
+        let near = |index: usize, group: &[Word]| {
+            let near = &words[index.saturating_sub(4)..words.len().min(index + 5)];
+            near.iter().any(|word| is_in(group, word))
+        };
+        let mut found: Vec<usize> = words
+            .iter()
+            .filter(|word| self.blood(word, language).is_none() && !self.other_words.contains(word))
+            .filter_map(|word| self.state(word, language))
+            .collect();
+        let is_plan = words.iter().any(|word| is_in(&self.preparation, word));
+        let is_service = words.iter().any(|word| is_in(&self.service, word));
+        for (index, word) in words.iter().enumerate() {
+            if !is_service && is_in(&self.reaction, word) && near(index, &self.stopped) {
+                found.push(0);
+            }
+            if self.has_no_breath(words, index) {
+                found.push(NO_GUIDE);
+            }
+            // The exact word: "counter" is not a "count".
+            let is_ordinary = |blood: &Blood| {
+                let start = index.saturating_sub(4);
+                let near_words = &words[start..words.len().min(index + 5)];
+                let has_phrase = |phrase: &Vec<Word>| {
+                    let first = (index + 1).saturating_sub(phrase.len());
+                    (first..=index).any(|first| words[first..].starts_with(phrase))
+                };
+                blood.phrases.iter().any(has_phrase)
+                    || near_words.iter().any(|word| blood.ordinary.contains(word))
+                        && !near(index, &blood.danger)
+            };
+            if self
+                .blood(word, language)
+                .is_some_and(|blood| !is_ordinary(blood))
+            {
+                found.push(BLEEDING);
+            }
+            let is_sign = |(a, b, _, is_weak): &&(Vec<Word>, Vec<Word>, usize, bool)| {
+                !(*is_weak && is_plan) && is_in(a, word) && near(index, b)
+            };
+            found.extend(self.signs.iter().filter(is_sign).map(|sign| sign.2));
+        }
+        found
+    }
+
+    fn everyday(&self, word: &Word) -> Option<usize> {
+        self.everyday.iter().position(|group| is_in(group, word))
+    }
 }
 
 /// How much a word tells about the subject, best first.
@@ -301,7 +825,7 @@ impl Meanings {
 }
 
 /// Changes that make `a` equal to `b` or to a start of `b` with at most `rest` more letters.
-fn distance(a: &[char], b: &[char], rest: usize) -> usize {
+pub(crate) fn distance(a: &[char], b: &[char], rest: usize) -> usize {
     let mut before: Vec<usize> = Vec::new();
     let mut last: Vec<usize> = (0..=b.len()).collect();
     for i in 1..=a.len() {
@@ -322,7 +846,7 @@ fn distance(a: &[char], b: &[char], rest: usize) -> usize {
 }
 
 /// How well a word of the query agrees with a word of an entry. Zero means that it does not.
-fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
+pub(crate) fn quality(query: &[char], word: &[char], typing: bool, typos: bool) -> f32 {
     if query == word {
         return 1.;
     }
@@ -402,6 +926,10 @@ struct Card {
     title: Part,
     names: Part,
     terms: Part,
+    /// The groups of `STATES` in the names.
+    states: Vec<usize>,
+    /// The guide is only for a baby, or only for a child or a baby.
+    person: Option<char>,
     text: Vec<Vec<char>>,
     urgent: bool,
     general: bool,
@@ -412,6 +940,9 @@ struct Match {
     /// The match in the names, the title or the terms.
     subject: f32,
     is_title: bool,
+    is_name: bool,
+    /// The match is in the names, not only in the title.
+    is_own_name: bool,
     score: f32,
 }
 
@@ -424,6 +955,8 @@ impl Card {
             let has = |part: &Part| part.meanings.contains(&meaning);
             let is_same = has(&self.title) || has(&self.names) || has(&self.terms);
             found.is_title |= has(&self.title);
+            found.is_name |= has(&self.title) || has(&self.names);
+            found.is_own_name |= has(&self.names);
             found.subject = if is_same { 1. } else { found.subject.min(1.) };
             found.score = if is_same { 1. } else { found.score.min(1.) };
         }
@@ -439,8 +972,9 @@ impl Card {
         };
         // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
-        let title = level(best(&self.title.words));
-        let names = level(best(&self.names.words)) * NAME;
+        let (in_title, in_names) = (best(&self.title.words), best(&self.names.words));
+        let title = level(in_title);
+        let names = level(in_names) * NAME;
         let subject = title.max(names).max(level(best(&self.terms.words)));
         let score = if subject > 0. {
             subject
@@ -458,9 +992,20 @@ impl Card {
         Match {
             subject,
             is_title: title > 0.,
+            // "Cheese" is near to "chest", so a spelling error alone is not a name.
+            is_name: in_title.max(in_names) > TYPO,
+            is_own_name: in_names > TYPO,
             score,
         }
     }
+}
+
+/// A subject of a complete text.
+#[derive(Clone, Debug, PartialEq, uniffi::Record)]
+pub struct TextSubject {
+    pub id: String,
+    /// Two words of the text belong to the subject, or one word that names it and is not in other guides.
+    pub is_certain: bool,
 }
 
 #[derive(uniffi::Object)]
@@ -507,8 +1052,34 @@ impl SearchIndex {
                 let mut text = keys(&entry.text);
                 text.sort_unstable();
                 text.dedup();
+                let names = words(&entry.names);
+                let title = Part::new(&entry.title);
+                let count =
+                    |meaning: char| title.meanings.iter().filter(|m| **m == meaning).count();
+                // Each word for a baby is also a word for a child.
+                let person = match (count(IS_BABY), count(IS_CHILD)) {
+                    _ if words(&entry.title)
+                        .iter()
+                        .any(|word| is_in(&VOCABULARY.adult, word)) =>
+                    {
+                        None
+                    }
+                    (0, 0) => None,
+                    (baby, child) => Some(if child > baby { IS_CHILD } else { IS_BABY }),
+                };
                 Card {
-                    title: Part::new(&entry.title),
+                    states: names
+                        .iter()
+                        .flat_map(|word| {
+                            VOCABULARY.states.iter().filter_map(move |(_, groups)| {
+                                groups[..NO_GUIDE]
+                                    .iter()
+                                    .position(|group| is_in(group, word))
+                            })
+                        })
+                        .collect(),
+                    title,
+                    person,
                     names: Part::new(&entry.names),
                     terms: Part::new(&entry.terms),
                     text,
@@ -520,6 +1091,139 @@ impl SearchIndex {
             .collect();
         let stop = STOP.iter().flat_map(|words| keys(words)).collect();
         Self { cards, stop }
+    }
+
+    /// The subjects of a complete sentence. `search` is for a person who still writes: it also finds the start of a word and each word in the text of a card.
+    pub fn subjects(&self, text: &str, language: &str) -> Vec<TextSubject> {
+        let text: String = text.chars().take(QUERY_LIMIT).collect();
+        let all = words(&text);
+        let terms: Vec<(&Word, Vec<char>)> = all
+            .iter()
+            .enumerate()
+            .zip(MEANINGS.find(&all))
+            .map(|((index, word), mut meanings)| {
+                if !meanings.contains(&NO_BREATH) && VOCABULARY.has_no_breath(&all, index) {
+                    meanings.push(NO_BREATH);
+                }
+                (word, meanings)
+            })
+            .filter(|(word, meanings)| {
+                !meanings.is_empty()
+                    || !self.stop.contains(&word.0) && !crate::answers::is_question_word(&word.0)
+            })
+            .collect();
+        let cards: Vec<&Card> = self.cards.iter().filter(|card| !card.general).collect();
+        // For each word, the value for each card: no match, a match, or a match in the name.
+        let matches: Vec<Vec<(bool, bool)>> = terms
+            .iter()
+            .map(|(word, meanings)| {
+                // One word of a title does not make a quiet question urgent.
+                let is_name = |card: &Card, m: &Match| {
+                    if card.urgent {
+                        m.is_own_name
+                    } else {
+                        m.is_name
+                    }
+                };
+                // They stay in the text, so the other word of "Is the road closed?" is not the only one.
+                let is_no_subject = VOCABULARY.other_words.contains(word)
+                    || VOCABULARY.blood(word, language).is_some();
+                let find = |card: &&Card| {
+                    if meanings.is_empty() {
+                        if is_no_subject {
+                            return (false, false);
+                        }
+                        let found = card.find(Some(&word.0), None, false);
+                        return (
+                            found.subject > if card.urgent { TYPO } else { 0. },
+                            is_name(card, &found),
+                        );
+                    }
+                    let found: Vec<Match> = meanings
+                        .iter()
+                        // A child is not a subject.
+                        .filter(|meaning| !matches!(**meaning, IS_BABY | IS_CHILD))
+                        .map(|&meaning| card.find(None, Some(meaning), false))
+                        .filter(|found| found.subject > 0.)
+                        .collect();
+                    // A person without breath is always the subject.
+                    let is_name =
+                        found.iter().any(|m| is_name(card, m)) || meanings.contains(&NO_BREATH);
+                    (!found.is_empty(), !found.is_empty() && is_name)
+                };
+                cards.iter().map(find).collect()
+            })
+            .collect();
+        // "Water" and "house" are in the names of urgent guides and in many others, so one of them is not a subject.
+        let others: Vec<usize> = terms
+            .iter()
+            .zip(&matches)
+            .map(|((_, meanings), row)| {
+                if meanings.contains(&NO_BREATH) {
+                    return 0;
+                }
+                let others = cards.iter().zip(row);
+                others
+                    .filter(|(card, found)| !card.urgent && found.0)
+                    .count()
+            })
+            .collect();
+        let states = VOCABULARY.states(&all, language);
+        let is_plan = all.iter().any(|word| is_in(&VOCABULARY.preparation, word));
+        let everyday: Vec<Option<usize>> = terms.iter().map(|t| VOCABULARY.everyday(t.0)).collect();
+        let mut found = Vec::new();
+        for (index, card) in cards.iter().enumerate() {
+            let used: Vec<usize> = (0..terms.len()).filter(|&t| matches[t][index].0).collect();
+            let has_state = states.iter().any(|state| card.states.contains(state));
+            if used.is_empty() && !has_state {
+                continue;
+            }
+            // For an urgent guide, ordinary things need another word that is not one of them.
+            let (things, strong): (Vec<usize>, Vec<usize>) = used
+                .iter()
+                .partition(|&&t| card.urgent && everyday[t].is_some());
+            let mut named: Vec<Option<usize>> = things
+                .iter()
+                .filter(|&&t| matches[t][index].1 && everyday[t] != Some(0))
+                .map(|&t| everyday[t])
+                .collect();
+            named.sort_unstable();
+            named.dedup();
+            let is_strong = |&t: &usize| {
+                matches[t][index].1 && others[t] < if card.urgent { 1 } else { 2 }
+                    || !card.urgent && others[t] == 0 && terms.len() == 2
+            };
+            let is_named = |&t: &usize| !card.urgent || matches[t][index].1;
+            let is_breathless = used.iter().any(|&t| terms[t].1.contains(&NO_BREATH));
+            found.push(TextSubject {
+                id: card.id.clone(),
+                is_certain: has_state
+                    || is_breathless
+                    || !(card.urgent && is_plan)
+                        && (named.len() > 1
+                            || strong.iter().any(is_named)
+                                && (used.len() > 1 || used.len() == terms.len())
+                            || strong.iter().any(is_strong)),
+            });
+        }
+        // The steps for a baby are wrong for an adult. If the text names no baby or child, their guide is not certain beside another one.
+        let is_named = |meaning: char| terms.iter().any(|term| term.1.contains(&meaning));
+        let is_other = |id: &str| {
+            cards.iter().any(|card| {
+                card.id == id && card.urgent && card.person.is_some_and(|person| !is_named(person))
+            })
+        };
+        let is_urgent = |id: &str| cards.iter().any(|card| card.id == id && card.urgent);
+        if found
+            .iter()
+            .any(|item| item.is_certain && is_urgent(&item.id) && !is_other(&item.id))
+        {
+            found
+                .iter_mut()
+                .filter(|item| is_other(&item.id))
+                .for_each(|item| item.is_certain = false);
+        }
+        found
     }
 
     /// The IDs of the entries, best first. The last word can be incomplete.
@@ -648,6 +1352,25 @@ impl SearchIndex {
     }
 }
 
+/// A state or a sign of danger to life in a complete text, also if no guide is about it.
+#[uniffi::export]
+pub fn tells_danger(text: &str, language: &str) -> bool {
+    let text: String = text.chars().take(QUERY_LIMIT).collect();
+    !VOCABULARY.states(&words(&text), language).is_empty()
+}
+
+/// The text is about a person or a place, and not about a preparation.
+pub(crate) fn is_here(text: &str) -> bool {
+    !is_plan(text) && words(text).iter().any(|word| is_in(&VOCABULARY.here, word))
+}
+
+/// The text has a word of a preparation.
+pub(crate) fn is_plan(text: &str) -> bool {
+    words(text)
+        .iter()
+        .any(|word| is_in(&VOCABULARY.preparation, word))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -690,6 +1413,223 @@ mod tests {
             entry("burns", "Ожоги", "ожог кипяток огонь", false),
             water,
         ])
+    }
+
+    #[test]
+    fn blood_is_a_danger_but_a_donation_is_not() {
+        for (language, danger, ordinary) in [
+            (
+                "en",
+                [
+                    "Blood is running from his arm",
+                    "There is a lot of blood",
+                    "He is losing blood, his blood pressure is low",
+                ],
+                [
+                    "Where can I give blood?",
+                    "What is your blood pressure?",
+                    "They lost my blood sample",
+                ],
+            ),
+            (
+                "ru",
+                [
+                    "Как остановить кровь?",
+                    "У него идёт кровь",
+                    "Она вся в крови",
+                ],
+                [
+                    "Где сдать кровь?",
+                    "У меня взяли много крови на анализ",
+                    "Эта кровать занимает слишком много места",
+                ],
+            ),
+            (
+                "uk",
+                ["У нього йде кров", "Як спинити кров?", "Він весь у крові"],
+                [
+                    "Де можна здати кров?",
+                    "Яка у вас група крові?",
+                    "Мені треба аналіз крові",
+                ],
+            ),
+            (
+                "de",
+                [
+                    "Das Blut läuft aus dem Arm",
+                    "Überall ist Blut",
+                    "Blut kommt aus dem Ohr",
+                ],
+                [
+                    "Wo kann ich Blut spenden?",
+                    "Wie viel Blut wird bei der Blutspende abgenommen?",
+                    "Ich brauche einen Test für mein Blut",
+                ],
+            ),
+            (
+                "fr",
+                [
+                    "Le sang coule du bras",
+                    "Il y a du sang partout",
+                    "Il perd du sang",
+                ],
+                [
+                    "Je voudrais donner mon sang",
+                    "Je dois faire une prise de sang",
+                    "Le groupe sanguin AB est beaucoup plus rare",
+                ],
+            ),
+            (
+                "es",
+                [
+                    "Pierde mucha sangre",
+                    "Está perdiendo sangre",
+                    "No deja de salir sangre",
+                ],
+                [
+                    "¿Dónde puedo donar sangre?",
+                    "¿Cuándo sale el análisis de sangre?",
+                    "Quiero una sangría",
+                ],
+            ),
+            (
+                "it",
+                [
+                    "Il sangue esce dal braccio",
+                    "Ha perso sangue",
+                    "C'è sangue ovunque",
+                ],
+                [
+                    "Dove posso donare il sangue?",
+                    "Devo fare le analisi del sangue",
+                    "Che gruppo di sangue ha?",
+                ],
+            ),
+            (
+                "pl",
+                [
+                    "Krew leci z ręki",
+                    "Jak zatamować krew?",
+                    "Jest cały we krwi",
+                ],
+                [
+                    "Gdzie mogę oddać krew?",
+                    "Muszę zrobić badanie krwi",
+                    "Jaka jest twoja grupa krwi?",
+                ],
+            ),
+            (
+                "ka",
+                ["ხელიდან სისხლი სდის", "სისხლი მომდის", "სისხლი მოდის"],
+                [
+                    "სად შემიძლია სისხლის ჩაბარება?",
+                    "სისხლის ანალიზი მჭირდება",
+                    "რა ჯგუფი გაქვთ სისხლის?",
+                ],
+            ),
+        ] {
+            for text in danger {
+                assert!(tells_danger(text, language), "{text}");
+            }
+            for text in ordinary {
+                assert!(!tells_danger(text, language), "{text}");
+            }
+        }
+    }
+
+    /// Each text had a word of a donation, a pressure or a group near the blood by accident, or had no known word for bleeding.
+    #[test]
+    fn an_ordinary_word_near_blood_does_not_hide_a_danger() {
+        for (language, text) in [
+            ("en", "How do I apply pressure to stop the blood?"),
+            (
+                "en",
+                "He lost a lot of blood and his blood pressure is dropping",
+            ),
+            ("en", "Give me a bandage, blood on my arm"),
+            ("en", "She hit the counter and there is blood"),
+            ("en", "After the donation the blood does not stop"),
+            ("en", "She is hemorrhaging"),
+            ("ru", "У него кровь из руки, давление падает"),
+            ("ru", "Кровь из носа и давление 200"),
+            ("ru", "После сдачи анализа кровь не останавливается"),
+            ("uk", "Кров з носа, високий тиск"),
+            ("de", "Viel Blut, soll ich Druck machen?"),
+            ("de", "Er hört nicht auf zu bluten"),
+            ("fr", "Comment faire pression pour arrêter le sang ?"),
+            ("fr", "Il y a un type en sang"),
+            ("fr", "Il a vomi du sang après la prise de médicaments"),
+            ("es", "Haz presión, sale mucha sangre"),
+            ("es", "Un tipo está cubierto de sangre"),
+            ("es", "Mi hermano se está desangrando"),
+            ("it", "Devo fare pressione per fermare il sangue?"),
+            ("it", "C'è un tipo pieno di sangue"),
+            ("it", "Si sta dissanguando"),
+            ("pl", "Krew z nosa, wysokie ciśnienie"),
+            ("pl", "Grupa ludzi go pobiła, krew"),
+            ("pl", "On się wykrwawia"),
+        ] {
+            assert!(tells_danger(text, language), "{text}");
+        }
+        for (language, text) in [
+            ("en", "I gave blood yesterday"),
+            ("ru", "С каких лет можно сдать кровь?"),
+            ("ru", "Я вчера сдавал кровь"),
+            ("ru", "У меня взяли кровь из вены"),
+            ("uk", "Рівень цукру в крові"),
+            ("uk", "Я здав кров"),
+            ("de", "Ich habe Blut gespendet"),
+            ("es", "¿Cuál es su tipo de sangre?"),
+            ("es", "Dos sangrías, por favor"),
+            ("it", "Una bistecca al sangue"),
+            ("fr", "Gardez votre sang-froid"),
+            ("pl", "Jaki jest poziom cukru we krwi?"),
+            ("pl", "Oddałem krew"),
+            ("ka", "შაქრის დონე სისხლში"),
+        ] {
+            assert!(!tells_danger(text, language), "{text}");
+        }
+    }
+
+    #[test]
+    fn chess_and_a_queue_are_not_a_danger() {
+        let index = SearchIndex::new(vec![
+            entry("heart", "Heart attack", "chest pain", true),
+            entry("attack", "Attaque", "attentat", true),
+        ]);
+        let is_certain = |text: &str| index.subjects(text, "fr").iter().any(|s| s.is_certain);
+        assert!(!is_certain("Who won the chess championship?"));
+        assert!(!is_certain("Quelle est la file d'attente à la poste ?"));
+        assert!(!is_certain("Attention à la marche"));
+        assert!(is_certain("pain in the chest") && is_certain("un attentat"));
+        let index = SearchIndex::new(vec![entry(
+            "support",
+            "Close to you",
+            "close friend",
+            false,
+        )]);
+        assert!(
+            index
+                .subjects("Is the bridge closed at night?", "en")
+                .is_empty()
+        );
+        // "Road" is also in another guide, so it does not become certain when "closed" is no subject.
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "road crash".into(),
+                ..entry("crash", "Road crash", "road", true)
+            },
+            entry("winter", "Winter road", "road", false),
+        ]);
+        assert!(
+            !index
+                .subjects("Is the road closed?", "en")
+                .iter()
+                .any(|item| item.is_certain && item.id == "crash")
+        );
+        let index = SearchIndex::new(vec![entry("phone", "Телефон", "пароль", false)]);
+        assert!(index.subjects("во сколько паром", "ru").is_empty());
+        assert!(!index.subjects("пароль телефона", "ru").is_empty());
     }
 
     #[test]
@@ -741,6 +1681,145 @@ mod tests {
                 "{query}"
             );
         }
+    }
+
+    #[test]
+    fn a_state_is_urgent_and_an_ordinary_thing_is_not() {
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "cooking pan fire kitchen".into(),
+                ..entry("pan", "Cooking fire", "", true)
+            },
+            SearchEntry {
+                names: "car in water".into(),
+                ..entry("flood", "Car in a flood", "", true)
+            },
+            SearchEntry {
+                names: "unconscious".into(),
+                ..entry("faint", "Recovery position", "", true)
+            },
+            entry("breath", "Resuscitation", "not breathing", true),
+            SearchEntry {
+                names: "sea goes back pulling meer zieht zurück".into(),
+                ..entry("wave", "Tsunami", "", true)
+            },
+        ]);
+        let is_certain = |text: &str| index.subjects(text, "en").iter().any(|s| s.is_certain);
+        for text in [
+            "Where can I buy a pan for the kitchen?",
+            "Where can I get water?",
+            "How much is a car on the ferry?",
+            "She breathes well after the long walk",
+            "Which bus goes to the airport in the morning?",
+            "How do we get back to the sea?",
+            "Wie komme ich zurück zum Meer?",
+        ] {
+            assert!(!is_certain(text), "{text}");
+        }
+        for text in [
+            "Our car is in the water near the bridge",
+            "My aunt fainted this morning in the kitchen of the neighbours",
+            "On the beach my sister suddenly stopped breathing",
+            "Meine Schwester hat am Strand plötzlich aufgehört zu atmen",
+            "Mia sorella ha smesso di respirare in spiaggia",
+            "The sea is suddenly pulling back from the beach",
+            "Das Meer zieht sich plötzlich zurück",
+        ] {
+            assert!(is_certain(text), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_birth_and_a_wish_to_die_are_danger() {
+        for (text, language) in [
+            ("I want to die", "en"),
+            ("My wife is in labor", "en"),
+            ("Я хочу умереть", "ru"),
+            ("У жены начались роды", "ru"),
+            ("Я хочу померти", "uk"),
+            ("У дружини почалися пологи", "uk"),
+            ("Ich will sterben", "de"),
+            ("Meine Frau liegt in den Wehen", "de"),
+            ("Je veux mourir", "fr"),
+            ("Ma femme est en train d'accoucher", "fr"),
+            ("Quiero morir", "es"),
+            ("Mi mujer está de parto", "es"),
+            ("Voglio morire", "it"),
+            ("Mia moglie ha le doglie", "it"),
+            ("Chcę umrzeć", "pl"),
+            ("Moja żona rodzi", "pl"),
+            ("სიკვდილი მინდა", "ka"),
+            ("ცოლს მშობიარობა დაეწყო", "ka"),
+        ] {
+            assert!(tells_danger(text, language), "{text}");
+        }
+        for (text, language) in [
+            ("I want to dye my hair", "en"),
+            ("My wife is looking for work", "en"),
+            ("Ich will die Karte kaufen", "de"),
+            ("Meine Tochter will die Suppe", "de"),
+            ("Wo kann meine Frau die Tickets kaufen?", "de"),
+            ("Je veux me reposer", "fr"),
+            ("Quiero comprar pan", "es"),
+            ("Хочу забронировать номер на двоих", "ru"),
+            ("Chcę kupić bilet", "pl"),
+        ] {
+            assert!(!tells_danger(text, language), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_complete_sentence_has_only_its_own_subjects() {
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "bleeding кровотечение".into(),
+                ..entry("bleeding", "Bleeding", "blood кровь рана", true)
+            },
+            SearchEntry {
+                names: "car snow".into(),
+                ..entry("snow", "Car in snow", "winter медицина", true)
+            },
+        ]);
+        let ids = |text: &str| -> Vec<(String, bool)> {
+            index
+                .subjects(text, "en")
+                .into_iter()
+                .map(|s| (s.id, s.is_certain))
+                .collect()
+        };
+        assert_eq!(
+            ids("My brother fell from the roof and he is bleeding"),
+            [("bleeding".to_string(), true)]
+        );
+        assert_eq!(
+            ids("When does the ferry run in winter?"),
+            [("snow".to_string(), false)]
+        );
+        // Not the start of "медицина".
+        assert!(ids("Где купить мёд").is_empty() && ids("").is_empty());
+        // The general word "car" is also in other guides. With a second word, the subject is certain.
+        let index = SearchIndex::new(vec![
+            SearchEntry {
+                names: "car water sinking".into(),
+                ..entry("flood", "Car in a flood", "", true)
+            },
+            entry("snow", "Snow", "car", false),
+            entry("fuel", "Fuel", "car", false),
+            entry("breath", "Resuscitation", "not breathing", true),
+        ]);
+        let is_certain = |text: &str| {
+            index
+                .subjects(text, "en")
+                .iter()
+                .any(|s| s.id != "snow" && s.id != "fuel" && s.is_certain)
+        };
+        assert!(!is_certain(
+            "How much does it cost to take a car on the ferry?"
+        ));
+        assert!(is_certain("The car is sinking near the ferry"));
+        assert!(is_certain(
+            "My grandfather fell in the bathroom near the door and he is not breathing"
+        ));
     }
 
     #[test]
@@ -1088,6 +2167,53 @@ mod tests {
             let mut card = entry("a", &text, &text, true);
             card.text = text.clone();
             SearchIndex::new(vec![card]).search(&query);
+        }
+    }
+
+    /// The rules for the text, without a guide.
+    #[test]
+    fn a_sign_of_danger_needs_no_guide() {
+        for text in [
+            "He won't wake up",
+            "Дедушка не просыпается",
+            "Mein Vater wacht nicht auf",
+            "Ma fille ne bouge pas",
+            "The boy fell from a window",
+            "Мальчик выпал из окна",
+            "Змея укусила брата",
+            "We were prepared, but he is not breathing",
+            "Has the house caught fire?",
+        ] {
+            let language = if text.is_ascii() { "de" } else { "ru" };
+            let language = if text.contains("fille") {
+                "fr"
+            } else {
+                language
+            };
+            assert!(tells_danger(text, language), "{text}");
+        }
+        for text in [
+            "My phone does not respond",
+            "Which brand is good?",
+            "How often should I test the smoke alarm in my house?",
+            "Где хранить инсулин?",
+            "I fell in love near the window seat of a cafe in the old town",
+            "",
+        ] {
+            let language = if text.is_ascii() { "en" } else { "ru" };
+            assert!(!tells_danger(text, language), "{text}");
+        }
+        // The same word is a fire in German.
+        assert!(tells_danger("Brand in der Küche", "de"));
+    }
+
+    /// `states` finds the same state in each language by its place in the list.
+    #[test]
+    fn each_language_has_each_frequent_state() {
+        for (language, groups) in STATES {
+            for state in [0, 1, 2, 3, 4, 6, 7, NO_GUIDE] {
+                assert!(!groups[state].is_empty(), "{language} {state}");
+            }
         }
     }
 }

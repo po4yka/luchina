@@ -1,5 +1,5 @@
 {
-  "content": "730f4d401e78d0aa",
+  "content": "09c7b1093c337e1d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -358,6 +358,60 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "730f4d401e78d0aa",
+      "findings": [
+        {
+          "text": "Step 3, both, high: The instruction to extinguish candles when leaving does not specify leaving the room. A reader may understand it as leaving the home and leave a burning candle in an empty room.",
+          "resolution": "Corrected. Both texts now say to put out candles when the person leaves the room."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to turn off the heater when leaving does not explicitly include leaving the room while remaining at home. The source requires portable heaters to be switched off whenever the user is out of the room.",
+          "resolution": "Corrected. Both texts now say to switch the heater off when the person leaves the room."
+        },
+        {
+          "text": "Step 8, both, high: The stated generator distance alone does not prevent exhaust from entering a building. The card omits directing exhaust away from openings and closing nearby or downwind windows and doors, which can matter immediately when choosing where to run it.",
+          "resolution": "No change, the card already covers this. The card about a generator, which the step names, has the exhaust and the windows."
+        },
+        {
+          "text": "Step 9, both, high: The action trigger excludes suspected carbon monoxide poisoning when no alarm has sounded and none of the listed symptoms has appeared. The NHS directs people to go outside and seek medical advice whenever they suspect poisoning.",
+          "resolution": "No change, the card already covers this. The step names the alarm and the signs; the card about carbon monoxide has the rest."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 19 medium, 19 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "09c7b1093c337e1d",
+      "findings": [
+        {
+          "text": "Step 8, both, high: The card omits the warning never to change camping-stove gas cartridges near ignition sources. Changing a cartridge outdoors, as a reader might infer from step 7, does not satisfy that warning by itself.",
+          "resolution": "No change, left out on purpose. Step 7 moves the change of a cylinder outdoors; the last round adds no detail."
+        },
+        {
+          "text": "Step 9, both, high: The card makes any listed symptom alone a reason to evacuate and call the emergency number, without requiring suspected carbon monoxide exposure. The NHS distinguishes suspected mild symptoms requiring urgent medical advice from specified emergency symptoms, while Health Canada requires an emergency call when an alarm sounds. The step follows Health Canada and calls in both cases, which is the safer side.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, medium: For suspected poisoning without an alarm, the NHS advises stopping suspected appliances if possible before going outside. The card applies the immediate alarm-evacuation sequence to both situations and omits this conditional step. The step follows Health Canada: everyone goes out at once.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 17 medium, 26 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -366,6 +420,23 @@
       "findings": [
         {
           "text": "Step 6, 8, 9, both, 4 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "09c7b1093c337e1d",
+      "findings": [
+        {
+          "text": "Step 9, both, low: The carbon monoxide symptom list omits loss of vision, so a reader with only that symptom may not leave. The named card may cover it (not checked).",
+          "resolution": "No change, the card already covers this. The card about carbon monoxide, which the step names, has the full list of signs."
+        },
+        {
+          "text": "Step 2, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]

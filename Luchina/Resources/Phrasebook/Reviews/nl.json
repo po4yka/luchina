@@ -1,26 +1,39 @@
 {
-  "content": "26cb1da873f1b381",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "shelter",
-        "text": "(low) 'het gevaar' implies a specific known danger; better: Waar kan ik veilig schuilen?",
-        "resolution": "Changed to: Waar kan ik veilig schuilen?"
-      },
-      {
-        "phrase": "place",
-        "text": "(low) 'op deze plek' is slightly less idiomatic for a destination; better: Hoe kom ik op deze locatie? / Hoe kom ik hier? (when pointing)",
-        "resolution": "Changed to: Hoe kom ik op deze locatie?"
-      },
-      {
-        "phrase": "followed",
-        "text": "(low) 'achtervolgt' suggests an active chase; alternative: Iemand volgt me.",
-        "resolution": "Not changed: the alternative can mean a follower on a social network."
-      }
-    ]
-  },
-  "review": null
+  "content": "e02b89b844b83e68",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(low) 'het gevaar' implies a specific known danger; better: Waar kan ik veilig schuilen?",
+          "resolution": "Changed to: Waar kan ik veilig schuilen?"
+        },
+        {
+          "phrase": "place",
+          "text": "(low) 'op deze plek' is slightly less idiomatic for a destination; better: Hoe kom ik op deze locatie? / Hoe kom ik hier? (when pointing)",
+          "resolution": "Changed to: Hoe kom ik op deze locatie?"
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'achtervolgt' suggests an active chase; alternative: Iemand volgt me.",
+          "resolution": "Not changed: the alternative can mean a follower on a social network."
+        },
+        {
+          "phrase": "followed",
+          "text": "(medium) 'achtervolgt' suggests a chase; better: Iemand volgt me.",
+          "resolution": "Not changed: the alternative can mean a follower on a social network. Open doubt: a reviewer must compare both texts."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(low) more direct than the form with 'u'; better: Blijft u alstublieft bij me.",
+          "resolution": "Not changed: 'alstublieft' is polite and the other phrases use the same form."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

@@ -36,7 +36,7 @@ The [work list](ROADMAP.md#03--personal-readiness) defines LUC-019 through LUC-0
 - **INV-03** — Start with 72 hours. Support 1, 3, 7, 14, 30 and custom targets from 1 to 365 days. Generate purchases for physical shortages. Keep saved quantities and show any uncovered amount after a change in target, consumption or stock. Include that amount in the share preview. Show cash and medicine gaps for manual review. Allow manual items, estimated line costs and a purchase mark. Require confirmation to add a batch and remove its purchase in one save. Track additional categories separately.
 - **INV-04** — Show expired, soon to expire and overdue inventory. Count today and the printed date in the seven-day warning period. The scheduled alert and the review list must agree. Allow a local review interval. Ask for notification access only on request. Use a generic message. Denial must leave the inventory available. Keep private values off Now until unlock.
 - **INV-05** — Accept legacy plans with the previous numeric tolerance. Leave the original bytes intact until a successful save. Export only on request. Use an independent random recovery key. Reject a wrong key, damaged file, unknown version or invalid records before offering replacement. Confirm the replacement. Keep the current plan on cancellation or failure.
-- **INV-06** — Add German, French, Spanish, Italian, Polish, Ukrainian and Georgian interfaces. Keep the guide language visible and separate until each urgent translation has human review. Check every interface with all 40 selections, accessibility sizes and protected states. Keep release evidence separate from automated data checks.
+- **INV-06** — Add German, French, Spanish, Italian, Polish, Ukrainian and Georgian interfaces. Keep the guide language visible and separate until models from two vendors checked each urgent translation and the owner approved it. Check every interface with all 40 selections, accessibility sizes and protected states. Keep release evidence separate from automated data checks.
 
 ## Medicine cabinet in 0.4
 
@@ -120,7 +120,7 @@ Measure actual package sizes. Always show required space before download and let
 
 ## Medical content review
 
-The project has no medical specialist. The owner checks medical content with the help of several language models. This is not a professional review, and the app must not present it as one.
+The project has no external specialists: no doctor, lawyer, instructor or native speaker. No check waits for one. The owner checks medical and other content with the help of several language models. This is not a professional review, and the app must not present it as one.
 
 1. Write each step from a current official source. Record the source, date, region and supporting passage for each step, number and warning. Use your own wording if the source license does not permit copying.
 2. Ask at least two models from different vendors to compare the card with those passages. Do not show one model the answer of another. Ask for missing steps, changed order, changed limits and claims without support.

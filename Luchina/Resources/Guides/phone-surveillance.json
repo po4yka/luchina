@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "lock.iphone",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": {
     "appletracker": {
       "title": "Detect unwanted trackers",
@@ -80,7 +80,7 @@
   },
   "scope": {
     "en": "If someone can get into your phone or accounts, or knows about your messages, calls or location. The steps about Safety Check are only for an iPhone with a current iOS version.",
-    "ru": "Если кто-то имеет доступ к вашему телефону или учётным записям либо знает о ваших сообщениях, звонках или местоположении. Шаги про «Проверку безопасности» — только для iPhone с актуальной версией iOS."
+    "ru": "Если кто-то имеет или может получить доступ к вашему телефону или учётным записям либо знает о ваших сообщениях, звонках или местоположении. Шаги про «Проверку безопасности» — только для iPhone с актуальной версией iOS."
   },
   "terms": {
     "en": "spyware stalkerware spy app phone hacked monitored access to my phone account password location sharing safety check stalking",
@@ -105,8 +105,8 @@
     },
     {
       "text": {
-        "en": "If you think that someone can see what you do on this phone, ask for help from another device. Use one that this person has never had access to, also not remotely, for example the phone of a friend or a public computer.",
-        "ru": "Если думаете, что кто-то может видеть ваши действия в этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера."
+        "en": "If you think that someone can see what you do on this phone, use another device to ask for help. Choose one that this person cannot get into now and never could, in person or remotely, for example the phone of a friend or a public computer. A monitored phone may also listen: do not talk about your plans near it.",
+        "ru": "Если думаете, что кто-то может видеть, что вы делаете на этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека нет и никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера. Телефон, за которым следят, может и подслушивать: не обсуждайте рядом с ним свои планы."
       },
       "support": [
         {
@@ -116,6 +116,10 @@
         {
           "source": "nnedvphone",
           "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "What is Stalkerware?"
         }
       ]
     },
@@ -141,8 +145,8 @@
     },
     {
       "text": {
-        "en": "Save evidence. Write down what happened and when. Keep messages, letters and parcels, and take screenshots. If you think that this phone is monitored, the person can see notes and screenshots on it: write on paper or on a safe device, and keep it where this person cannot get to it.",
-        "ru": "Сохраняйте доказательства. Записывайте, что и когда произошло. Храните сообщения, письма и посылки, делайте снимки экрана. Если думаете, что за этим телефоном следят, человек может увидеть в нём заметки и снимки экрана: пишите на бумаге или на безопасном устройстве и храните записи там, куда у него нет доступа."
+        "en": "Save evidence. If you think that this phone is monitored, do not make notes or screenshots on it, because the person can see them: write on paper or on a safe device. Write down what happened and when. Keep messages, letters and parcels. If you do not think that the phone is monitored, take screenshots. Keep all records where this person cannot get to them.",
+        "ru": "Сохраняйте доказательства. Если думаете, что за этим телефоном следят, не делайте на нём заметок и снимков экрана, потому что человек может их увидеть: пишите на бумаге или на безопасном устройстве. Записывайте, что и когда произошло. Храните сообщения, письма и посылки. Если не думаете, что за телефоном следят, делайте снимки экрана. Все записи храните там, куда у этого человека нет доступа."
       },
       "support": [
         {
@@ -165,8 +169,8 @@
     },
     {
       "text": {
-        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not confront the person who tracks you and do not answer them. But if sudden silence can be dangerous, first ask the police or a helpline for advice.",
-        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не вступайте в конфликт с тем, кто за вами следит, и не отвечайте ему. Но если внезапное молчание может быть опасно, сначала посоветуйтесь с полицией или линией помощи."
+        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not contact or confront the person who tracks you. Do not answer them either, but if sudden silence can be dangerous, first ask the police or a helpline for advice.",
+        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не связывайтесь с тем, кто за вами следит, и не выясняйте с ним отношения. На его сообщения и звонки тоже не отвечайте, но если внезапное молчание может быть опасно, сначала попросите совета в полиции или на линии помощи."
       },
       "support": [
         {
@@ -189,8 +193,8 @@
     },
     {
       "text": {
-        "en": "Think about when the person knows where you are. If only when you are in the car, the tracker may be in it: the police or a car mechanic may be able to check, and the card “Hidden tracker” helps. If always, the cause may be your phone, an item in your bag, or location sharing in an app or an account.",
-        "ru": "Подумайте, когда именно человек знает, где вы. Если только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе; о трекерах рассказывает карточка «За вами следят с помощью трекера». Если всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись."
+        "en": "Think about when the person knows where you are. If they know it only when you are in the car, a tracker may be in it: the police or a car mechanic may be able to check, and the card “Hidden tracker” helps. If they always know it, the cause may be your phone, an item in your bag, or location sharing in an app or an account. Check this sharing in your apps and accounts, and ask your mobile provider if it is on, for example in a family plan. Before you switch anything off, read the next steps.",
+        "ru": "Подумайте, когда именно человек знает, где вы. Если ему это известно, только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе; о трекерах рассказывает карточка «За вами следят с помощью трекера». Если известно всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись. Проверьте этот доступ в приложениях и учётных записях и спросите у мобильного оператора, не включён ли он, например в семейном тарифе. Прежде чем что-то отключать, прочитайте следующие шаги."
       },
       "support": [
         {
@@ -205,8 +209,8 @@
     },
     {
       "text": {
-        "en": "Others can notice any change. If this phone is monitored, the person can also see that you use Safety Check. When it is safe, open Settings, Privacy & Security, Safety Check on the iPhone. Before you change anything, take screenshots of who has access: if this phone may be monitored, use the camera of a safe device instead. Manage Sharing & Access lets you check each person and app and saves changes at once. Emergency Reset immediately stops the sharing that Safety Check controls, for all people and apps. You can lose access to information that you need.",
-        "ru": "Любое изменение могут заметить. Если за телефоном следят, человек может увидеть и то, что вы открывали «Проверку безопасности». Когда это безопасно, откройте на iPhone «Настройки», «Конфиденциальность и безопасность», «Проверка безопасности». Прежде чем что-то менять, сделайте снимки экрана, на которых видно, у кого есть доступ. Если за телефоном могут следить, вместо этого сфотографируйте экран другим, безопасным устройством. «Управление доступом» позволяет проверить каждого человека и каждое приложение и сразу сохраняет изменения. «Экстренный сброс» сразу закрывает всем людям и приложениям доступ, которым управляет «Проверка безопасности». Вы сами можете потерять доступ к нужным сведениям."
+        "en": "Others can notice any change, and you can lose access to information that you need. If this phone is monitored, the person can also see that you use Safety Check. When it is safe, open Settings, Privacy & Security, Safety Check on the iPhone. Before you change anything, save a record of who has access: if this phone may be monitored, take a photo of the screen with a safe device, and if not, take screenshots. Manage Sharing & Access lets you check each person and app, stop the sharing that you choose, and saves changes at once. Emergency Reset immediately stops the sharing that Safety Check controls, for all people and apps.",
+        "ru": "Любое изменение могут заметить, а вы сами можете потерять доступ к нужным сведениям. Если за телефоном следят, человек может увидеть и то, что вы открывали «Проверку безопасности». Когда это безопасно, откройте на iPhone «Настройки», «Конфиденциальность и безопасность», «Проверка безопасности». Прежде чем что-то менять, сохраните сведения о том, у кого есть доступ: если за телефоном могут следить, сфотографируйте экран другим, безопасным устройством, а если нет, сделайте снимки экрана. «Управление доступом» позволяет проверить каждого человека и каждое приложение, закрыть доступ выборочно и сразу сохраняет изменения. «Экстренный сброс» сразу закрывает всем людям и приложениям доступ, которым управляет «Проверка безопасности»."
       },
       "support": [
         {
@@ -233,8 +237,8 @@
     },
     {
       "text": {
-        "en": "When it is safe, use Safety Check to remove devices that you do not know or that this person uses. Check the phone numbers that confirm your identity. Make sure that only you can unlock the phone with Face ID or Touch ID. If you think that this phone is monitored, do not change passwords on it: first read the next steps. If you do not think that this phone is monitored, change the password of your Apple Account and the passcode of the iPhone.",
-        "ru": "Когда это безопасно, удалите в «Проверке безопасности» устройства, которые вам незнакомы или которыми пользуется этот человек. Проверьте номера телефонов, по которым подтверждается ваша личность. Убедитесь, что по Face ID или Touch ID телефон открываете только вы. Если думаете, что за этим телефоном следят, не меняйте на нём пароли: сначала прочитайте следующие шаги. Если слежки за телефоном не подозреваете, смените пароль Аккаунта Apple и код-пароль iPhone."
+        "en": "When it is safe, use Safety Check to remove devices and computers that you do not know or that this person uses. Check the phone numbers that confirm your identity and the emergency contacts, and correct them if necessary. Set an iPhone passcode that this person does not know, and make sure that only you can unlock the phone with Face ID or Touch ID. If you think that this phone is monitored, do not change the passwords of your accounts on it: first read the next steps. If you do not think that this phone is monitored, change the password of your Apple Account. After all changes, open Safety Check again and make sure that the changes are saved.",
+        "ru": "Когда это безопасно, удалите в «Проверке безопасности» устройства и компьютеры, которые вам незнакомы или которыми пользуется этот человек. Проверьте номера телефонов, по которым подтверждается ваша личность, и контакты на случай ЧП, при необходимости исправьте их. Задайте код-пароль iPhone, которого этот человек не знает, и убедитесь, что по Face ID или Touch ID телефон можете открыть только вы. Если думаете, что за этим телефоном следят, не меняйте на нём пароли своих учётных записей: сначала прочитайте следующие шаги. Если не думаете, что за телефоном следят, смените пароль Аккаунта Apple. После всех изменений снова откройте «Проверку безопасности» и убедитесь, что изменения сохранились."
       },
       "support": [
         {
@@ -248,13 +252,21 @@
         {
           "source": "nnedvplan",
           "passage": "Steps to Increase Security"
+        },
+        {
+          "source": "applecheck",
+          "passage": "Verify your changes"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Preventing Stalkerware"
         }
       ]
     },
     {
       "text": {
-        "en": "Safety Check does not change your accounts in services of other companies, the sharing in social networks or devices with another Apple Account. Check them separately. If you think that this phone is monitored, change passwords, also the password of your Apple Account, only when it is safe and from a safe device, and do not sign in to these accounts on this phone.",
-        "ru": "«Проверка безопасности» не меняет ваши учётные записи в сервисах других компаний, доступ, открытый в соцсетях, и устройства с другим Аккаунтом Apple. Проверьте их отдельно. Если думаете, что за этим телефоном следят, меняйте пароли, в том числе пароль Аккаунта Apple, только когда это безопасно, и только с безопасного устройства, и не входите в эти учётные записи с этого телефона."
+        "en": "Safety Check does not change your accounts in services of other companies, the sharing in social networks, your devices with another Apple Account or the sharing settings of other apps on an iPad or Mac. Check them separately. Some services tell other people about a change: check this first. When it is safe, change the passwords that this person may know: use a different one for each account, and turn on two-factor authentication. If you think that this phone is monitored, change passwords only from a safe device, also the password of your Apple Account, and then do not use these accounts on this phone.",
+        "ru": "«Проверка безопасности» не меняет ваши учётные записи в сервисах других компаний, доступ, открытый в соцсетях, доступ на ваших устройствах с другим Аккаунтом Apple и настройки доступа других приложений на iPad или Mac. Проверьте всё это отдельно. Некоторые сервисы сообщают об изменениях другим людям: сначала проверьте это. Когда это безопасно, смените пароли, которые этот человек может знать: у каждой учётной записи должен быть свой пароль. Включите двухфакторную аутентификацию. Если думаете, что за этим телефоном следят, меняйте пароли, в том числе пароль Аккаунта Apple, только с безопасного устройства, и потом не пользуйтесь этими учётными записями на этом телефоне."
       },
       "support": [
         {
@@ -264,13 +276,21 @@
         {
           "source": "nnedvplan",
           "passage": "Steps to Increase Security"
+        },
+        {
+          "source": "applecare",
+          "passage": "Safety considerations"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Preventing Stalkerware"
         }
       ]
     },
     {
       "text": {
-        "en": "If you think that there is spyware on the phone, save evidence first. Before you erase the phone, ask the police if they want to examine it: evidence can disappear with the data.",
-        "ru": "Если подозреваете, что в телефоне шпионская программа, сначала сохраните доказательства. Прежде чем стирать данные, спросите в полиции, нужно ли полицейским осмотреть телефон: вместе с данными могут исчезнуть и доказательства."
+        "en": "Spyware is hard to notice, and a specialist may be needed to find it. If you think that it is on the phone, save evidence first. Before you erase the phone, ask the police if they want to examine it: evidence can disappear with the data.",
+        "ru": "Шпионскую программу трудно заметить, и чтобы её найти, может понадобиться специалист. Если подозреваете, что она есть в телефоне, сначала сохраните доказательства. Прежде чем стирать данные, спросите в полиции, нужно ли полицейским осмотреть телефон: вместе с данными могут исчезнуть и доказательства."
       },
       "support": [
         {
@@ -281,8 +301,8 @@
     },
     {
       "text": {
-        "en": "If you change to another phone, you can keep the old one and not erase it: the person can then think that you still use it and not try to get into the new one. First think how the person can react, if possible with a helpline. The person may see everything that you do on the old phone and where this phone is: do not use it to ask for help and do not take it to a place that must stay secret. Before you use the new phone, read the next step, and do not turn on location sharing on it.",
-        "ru": "Если переходите на другой телефон, старый можно оставить и не стирать: тогда человек может думать, что вы им ещё пользуетесь, и не пытаться добраться до нового. Сначала продумайте, как он может себя повести, по возможности со специалистами линии помощи. Этот человек может видеть всё, что вы делаете на старом телефоне, и где находится этот телефон: не обращайтесь с него за помощью и не берите его в место, о котором этот человек не должен знать. Прежде чем пользоваться новым, прочитайте следующий шаг и не включайте на нём передачу геопозиции."
+        "en": "If you change to another phone, you can keep the old one and not erase it: the person can then think that you still use it and not try to get into the new one. First think how the person can react, if possible with a helpline. The person may see everything that you do on the old phone and where this phone is: except in an emergency, do not use it to ask for help, and do not take it to a place that must stay secret. Before you use the new phone, read the next step, and do not turn on location sharing on it.",
+        "ru": "Если переходите на другой телефон, старый можно оставить и не стирать с него данные: тогда человек может думать, что вы им ещё пользуетесь, и не пытаться добраться до нового. Сначала продумайте, как он может себя повести, по возможности со специалистами линии помощи. Этот человек может видеть всё, что вы делаете на старом телефоне, и знать, где находится этот телефон: не обращайтесь с него за помощью, если это не экстренный случай, и не берите его в место, о котором этот человек не должен знать. Прежде чем пользоваться новым, прочитайте следующий шаг и не включайте на нём передачу геопозиции."
       },
       "support": [
         {
@@ -301,8 +321,8 @@
     },
     {
       "text": {
-        "en": "When it is safe, use another phone or erase the monitored one. In both cases, use a new account that this person cannot get into, and do not connect it to the old accounts or phone numbers. Set a passcode that this person does not know. A full erase of the phone removes spyware in most cases, but not always. Do not restore apps or files from a backup: the spyware can come back.",
-        "ru": "Когда это безопасно, перейдите на другой телефон или сотрите данные на том, за которым следят. В обоих случаях используйте новую учётную запись, к которой у этого человека нет доступа, и не связывайте её со старыми учётными записями и номерами телефона. Задайте код-пароль, которого этот человек не знает. Полное стирание данных удаляет шпионскую программу в большинстве случаев, но не всегда. Не восстанавливайте приложения и файлы из резервной копии: шпионская программа может вернуться."
+        "en": "If you think that there is spyware on the phone, use another phone or erase the monitored one completely, with a reset to factory settings. Do either only when it is safe. In both cases, use a new account that this person cannot get into, and do not connect it to the old accounts or phone numbers. Set a passcode that this person does not know. Do not let this person use or update the phone, and do not use a phone or tablet that they give to you or your children. A full erase of the phone removes spyware in most cases, but not always. Do not restore apps or files from a backup: the spyware can come back.",
+        "ru": "Если подозреваете шпионскую программу, перейдите на другой телефон или полностью сотрите данные на том, за которым следят, со сбросом до заводских настроек. И то и другое делайте, только когда это безопасно. В обоих случаях используйте новую учётную запись, к которой у этого человека нет доступа, и не связывайте её со старыми учётными записями и телефонными номерами. Задайте код-пароль, которого этот человек не знает. Не давайте этому человеку пользоваться телефоном или обновлять его и не пользуйтесь телефоном или планшетом, который он подарил вам или вашим детям. Полное стирание данных удаляет шпионскую программу в большинстве случаев, но не всегда. Не восстанавливайте приложения и файлы из резервной копии: шпионская программа может вернуться."
       },
       "support": [
         {
@@ -312,6 +332,10 @@
         {
           "source": "nnedvplan",
           "passage": "Get a new device"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Preventing Stalkerware"
         }
       ]
     }

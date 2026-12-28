@@ -523,6 +523,7 @@ dependencies = [
  "cc",
  "proptest",
  "snow",
+ "tinyasr",
  "uniffi",
  "ur",
 ]
@@ -922,6 +923,10 @@ dependencies = [
  "quote",
  "syn 3.0.10",
 ]
+
+[[package]]
+name = "tinyasr"
+version = "0.1.0"
 
 [[package]]
 name = "toml"

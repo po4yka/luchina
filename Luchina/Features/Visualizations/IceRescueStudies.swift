@@ -80,6 +80,14 @@ extension SceneDrawing {
                 let body = RescuePose(chest, yaw: -0.13 * lane, pitch: -0.19, gaze: -0.14,
                                       coat: lane == 0 ? .teal : .blue)
                 d.rescueTorso(body, breathing: 0.28 * sin(.pi * t))
+                // The tuck applies only in a life jacket. The panels end above the drawn-up thighs.
+                for side: Float in [-1, 1] {
+                    let panel = body.point(side * 0.137, -0.12, 0.196)
+                    d.box(panel, [0.262, 0.46, 0.13], .amber, radius: 0.055, rotation: body.frame)
+                    d.box(panel + body.frame.act([0, 0.115, 0.064]), [0.174, 0.066, 0.011], .porcelain,
+                          radius: 0.005, rotation: body.frame)
+                }
+                d.box(body.point(0, -0.19, 0.268), [0.15, 0.06, 0.035], .graphite, radius: 0.012, rotation: body.frame)
                 d.rescueRipple(chest, close, radius: 0.428)
                 for side: Float in [-1, 1] {
                     d.rescueLeg(body, side, flex: 0.24 + 1.97 * close, bend: 0.34 + 1.84 * close,

@@ -1,31 +1,39 @@
 {
-  "content": "86e5247737e8be70",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "write",
-        "text": "(medium) no object, 'please write' leaves the listener asking what; better: Vă rog să-mi scrieți asta.",
-        "resolution": "Changed to: Vă rog să-mi scrieți asta."
-      },
-      {
-        "phrase": "fire",
-        "text": "(low) slightly calqued and unnatural; better: E un incendiu aici!",
-        "resolution": "Changed to: E un incendiu aici!"
-      },
-      {
-        "phrase": "son",
-        "text": "(low) 'a dispărut' can sound like a long-term case of a missing person; better: Nu-mi găsesc fiul.",
-        "resolution": "Kept. The meaning is clear."
-      },
-      {
-        "phrase": "daughter",
-        "text": "(low) 'a dispărut' can sound like a long-term case of a missing person; better: Nu-mi găsesc fiica.",
-        "resolution": "Kept. The meaning is clear."
-      }
-    ]
-  },
-  "review": null
+  "content": "b979f85c9191832c",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "write",
+          "text": "(medium) no object, 'please write' leaves the listener asking what; better: Vă rog să-mi scrieți asta.",
+          "resolution": "Changed to: Vă rog să-mi scrieți asta."
+        },
+        {
+          "phrase": "fire",
+          "text": "(low) slightly calqued and unnatural; better: E un incendiu aici!",
+          "resolution": "Changed to: E un incendiu aici!"
+        },
+        {
+          "phrase": "son",
+          "text": "(low) 'a dispărut' can sound like a long-term case of a missing person; better: Nu-mi găsesc fiul.",
+          "resolution": "Kept. The meaning is clear."
+        },
+        {
+          "phrase": "daughter",
+          "text": "(low) 'a dispărut' can sound like a long-term case of a missing person; better: Nu-mi găsesc fiica.",
+          "resolution": "Kept. The meaning is clear."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) can also mean surveillance; better: Cineva merge după mine.",
+          "resolution": "Not changed: the usual phrase for this danger. The alternative does not show a threat."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

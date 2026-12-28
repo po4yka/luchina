@@ -132,9 +132,11 @@ private let part = "tiles/a.bin"
         changed.append(UInt8(ascii: " "))
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: changed, signature: signed.signature).open(keys: keys, app: "0.6.0") }
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: signed.manifest, signature: Data()).open(keys: keys, app: "0.6.0") }
-        // The state of a release without a production key.
+        // The state of a version without a production key.
         #expect(throws: PackageError.untrusted) { try signed.open(keys: [], app: "0.6.0") }
         #expect(!PackageTrust(keys: [], server: URL(string: "https://example.com")).canDownload)
+        #expect(PackageTrust(server: URL(string: "https://example.com")).keys.allSatisfy { (try? Curve25519.Signing.PublicKey(rawRepresentation: $0)) != nil })
+        #expect(PackageTrust().canDownload && PackageTrust().keys.count == PackageTrust.keys.count && PackageTrust.server?.scheme == "https")
         // A change of the key accepts both keys.
         let next = Curve25519.Signing.PrivateKey()
         #expect(throws: Never.self) { try signed.open(keys: [next.publicKey.rawRepresentation] + keys, app: "0.6.0") }
@@ -517,9 +519,14 @@ private let part = "tiles/a.bin"
 
     private func withdrawals(_ id: String) -> Data { Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[1]}]}"#.utf8) }
 
-    private func library(_ test: Fixture) -> GuideLibrary {
+    private func library(_ test: Fixture?) -> GuideLibrary {
         GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
-                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
+                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test?.folder)
+    }
+
+    /// The packages of these tests withdraw only `meeting-point`. The owner can approve more guides in the app.
+    private func remaining() -> Set<String> {
+        Set(library(nil).guides.map(\.id)).subtracting(["meeting-point"])
     }
 
     @Test func `a start before the first unlock never opens the setup`() {
@@ -569,7 +576,7 @@ private let part = "tiles/a.bin"
             let good = try Data(contentsOf: url)
             for damaged in [Data(), Data("{".utf8), nil] {
                 if let damaged { try damaged.write(to: url) } else { try files.removeItem(at: url) }
-                #expect(library(test).guides.map(\.id) == ["share-status"], "\(name)")
+                #expect(Set(library(test).guides.map(\.id)) == remaining(), "\(name)")
             }
             try good.write(to: url)
         }
@@ -608,7 +615,7 @@ private let part = "tiles/a.bin"
         try await test.fails(.storage, "guides")
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: installed)
         #expect(test.store.installed["guides"]?.manifest.version == 1)
-        #expect(library(test).guides.map(\.id) == ["share-status"])
+        #expect(Set(library(test).guides.map(\.id)) == remaining())
         test.store.start("guides")
         try await test.wait { test.store.installed["guides"]?.manifest.version == 2 }
     }

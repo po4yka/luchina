@@ -54,7 +54,7 @@ class GuideSceneTests(unittest.TestCase):
         self.groups["plan"]["go-bag"]["content"] = "stale"
         output = io.StringIO()
         with (mock.patch.dict(verifier["main"].__globals__, read=lambda: (self.groups, self.active),
-                              check_people=lambda *_: (0, 0)),
+                              check_people=lambda *_: (0, 0, [])),
               mock.patch("sys.argv", ["verify-guide-scenes.py", "go-bag"]), contextlib.redirect_stdout(output)):
             verifier["main"]()
         self.assertRegex(output.getvalue(), "Warning: go-bag: stale design")
@@ -66,17 +66,17 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 187))
-        for group, count in (("pair", 59), ("body", 85), ("hand", 43)):
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies)[:2], (188, 186))
+        for group, count in (("pair", 58), ("body", 85), ("hand", 43)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
         self.assertEqual(len(studies), 412)
-        self.assertEqual(len(boards["objects"]), 225)
+        self.assertEqual(len(boards["objects"]), 224)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
                   "wildfire-near-home", "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
-        self.assert_visual_coverage(guides, 85)
+        self.assert_visual_coverage(guides, 84)
 
     def test_outdoor_studies_cover_each_visual_step_once(self):
         guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
@@ -99,23 +99,34 @@ class GuideSceneTests(unittest.TestCase):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
-        actual = [(row["guide"], row["step"]) for row in studies.values() if row["guide"] in guides]
+        # The guide has no step for crashIgnition any more. The app hides it.
+        actual = [(row["guide"], row["step"]) for name, row in studies.items()
+                  if row["guide"] in guides and name != "crashIgnition"]
         self.assertEqual(len(expected), count)
         self.assertCountEqual(actual, expected)
 
     def test_a_study_needs_an_exact_visual_step(self):
         for change, error in [
-            (lambda b, s: b["objects"].pop("tick-bite/3"), "without a storyboard"),
-            (lambda b, s: b["objects"].update({"nosebleed/2": "forwardSeat"}), "expected a nonhuman"),
-            (lambda b, s: s["roomSurvey"].update(step=4), "stale study"),
-            (lambda b, s: s["insideLatch"].update(content="old"), "stale study"),
-            (lambda b, s: b["objects"].update({"missing-child/5": "tickLift"}), "invalid study|stale study"),
+            (lambda b, s: b["objects"].pop("intruder-at-home/6"), "without a storyboard"),
+            (lambda b, s: b["objects"].update({"nosebleed/1": "forwardSeat"}), "expected a nonhuman"),
+            (lambda b, s: s["roomSurvey"].update(step=4), "wrong step"),
+            (lambda b, s: b["objects"].update({"missing-child/5": "tickLift"}), "invalid study|wrong step"),
         ]:
             with self.subTest(error=error):
                 boards, studies = verifier["read_people"]()
                 change(boards, studies)
                 with self.assertRaisesRegex(ValueError, error):
                     verifier["check_people"](self.groups, boards, studies)
+
+    def test_a_study_waits_for_a_comparison_after_a_text_change(self):
+        boards, studies = verifier["read_people"]()
+        hidden = set(verifier["check_people"](self.groups, boards, studies)[2])
+        self.assertNotIn("insideLatch", hidden)
+        studies["insideLatch"]["content"] = "old"
+        self.assertEqual(set(verifier["check_people"](self.groups, boards, studies)[2]), hidden | {"insideLatch"})
+        # A step can disappear from the guide. Only a hidden study can stay without a storyboard.
+        del boards["objects"]["intruder-at-home/6"]
+        verifier["check_people"](self.groups, boards, studies)
 
     def test_text_first_cannot_enable_a_study(self):
         boards, studies = verifier["read_people"]()
@@ -130,8 +141,8 @@ class GuideSceneTests(unittest.TestCase):
             (lambda b, s: b["hand"]["go-bag/4"].update(view=" "), "incomplete storyboard"),
             (lambda b, s: b["body"]["earthquake/6"].update(b["body"]["earthquake/4"]), "duplicate storyboard"),
             (lambda b, s: b["pair"]["pets/1"].update(content="stale"), "stale storyboard"),
-            (lambda b, s: s["pillowCover"].update(step=6), "stale study"),
-            (lambda b, s: s["alarmPress"].update(step=True), "stale study"),
+            (lambda b, s: s["pillowCover"].update(step=6), "wrong step"),
+            (lambda b, s: s["alarmPress"].update(step=True), "wrong step"),
             (lambda b, s: b["hand"]["go-bag/4"].update(scene=None), "without a storyboard"),
         ]:
             with self.subTest(error=error):

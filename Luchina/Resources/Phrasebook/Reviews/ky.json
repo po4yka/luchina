@@ -1,46 +1,59 @@
 {
-  "content": "82da79cd87b276bc",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "water",
-        "text": "(low) accusative 'сууну' means a particular water; better: Суу кайдан алса болот?",
-        "resolution": "Changed to: Суу кайдан алса болот?"
-      },
-      {
-        "phrase": "language",
-        "text": "(low) 'not speak in your language' is slightly calqued; better: Мен сиздин тилди билбейм.",
-        "resolution": "Changed to: Мен сиздин тилиңизди билбейм."
-      },
-      {
-        "phrase": "in-danger",
-        "text": "(low) 'коркунучта турам' is slightly unnatural; better: Мен коркунучта калдым.",
-        "resolution": "Changed to: Мен коркунучта калдым."
-      },
-      {
-        "phrase": "injured",
-        "text": "(low) may be heard as 'the man got injured'; better: Бир киши жаракат алды.",
-        "resolution": "Changed to: Бир киши жаракат алды."
-      },
-      {
-        "phrase": "language",
-        "text": "(medium) grammar: after \"сиздин\" the noun needs the possessive suffix, \"тилди\" lacks it (colloquial at best); better: Мен сиздин тилиңизди билбейм.",
-        "resolution": "Changed to: Мен сиздин тилиңизди билбейм."
-      },
-      {
-        "phrase": "followed",
-        "text": "(medium) 'ээрчип жүрөт' can mean harmless company; better: Бирөө артымдан аңдып келе жатат.",
-        "resolution": "Changed to this text."
-      },
-      {
-        "phrase": "followed",
-        "text": "(low) 'келе жатат' is correct only while the speaker moves; better: Бирөө мени аңдып жүрөт.",
-        "resolution": "Changed to: Бирөө мени аңдып жүрөт."
-      }
-    ]
-  },
-  "review": null
+  "content": "264e9dd38089ebf7",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "water",
+          "text": "(low) accusative 'сууну' means a particular water; better: Суу кайдан алса болот?",
+          "resolution": "Changed to: Суу кайдан алса болот?"
+        },
+        {
+          "phrase": "language",
+          "text": "(low) 'not speak in your language' is slightly calqued; better: Мен сиздин тилди билбейм.",
+          "resolution": "Changed to: Мен сиздин тилиңизди билбейм."
+        },
+        {
+          "phrase": "in-danger",
+          "text": "(low) 'коркунучта турам' is slightly unnatural; better: Мен коркунучта калдым.",
+          "resolution": "Changed to: Мен коркунучта калдым."
+        },
+        {
+          "phrase": "injured",
+          "text": "(low) may be heard as 'the man got injured'; better: Бир киши жаракат алды.",
+          "resolution": "Changed to: Бир киши жаракат алды."
+        },
+        {
+          "phrase": "language",
+          "text": "(medium) grammar: after \"сиздин\" the noun needs the possessive suffix, \"тилди\" lacks it (colloquial at best); better: Мен сиздин тилиңизди билбейм.",
+          "resolution": "Changed to: Мен сиздин тилиңизди билбейм."
+        },
+        {
+          "phrase": "followed",
+          "text": "(medium) 'ээрчип жүрөт' can mean harmless company; better: Бирөө артымдан аңдып келе жатат.",
+          "resolution": "Changed to this text."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'келе жатат' is correct only while the speaker moves; better: Бирөө мени аңдып жүрөт.",
+          "resolution": "Changed to: Бирөө мени аңдып жүрөт."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'аңдып' means covert watching more than walking behind; the most natural text is: Бирөө артымдан калбай келе жатат.",
+          "resolution": "Changed to: Бирөө артымдан калбай келе жатат. It fits best while the speaker moves."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(medium) 'каалайт элем' can mean a wish in the past; better: Сураныч, мага аял киши жардам берсинчи.",
+          "resolution": "Changed to: Сураныч, мага аял киши жардам берсинчи."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

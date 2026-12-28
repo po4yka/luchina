@@ -138,6 +138,19 @@ extension Household {
     #expect(batch.attention(at: date, interval: 7, app: en) == "Review overdue")
 }
 
+/// Draw with the processor. `ImageRenderer.uiImage` waits two seconds for the graphics chip and then has no pixels.
+@MainActor private func snapshot(_ view: some View) -> Data? {
+    var png: Data?
+    ImageRenderer(content: view).render { size, draw in
+        png = UIGraphicsImageRenderer(size: size).pngData { context in
+            context.cgContext.translateBy(x: 0, y: size.height)
+            context.cgContext.scaleBy(x: 1, y: -1)
+            draw(context.cgContext)
+        }
+    }
+    return png
+}
+
 @Test(arguments: AppLanguage.allCases)
 @MainActor func `international inventory`(_ language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "DE")
@@ -155,13 +168,12 @@ extension Household {
     let host = UIHostingController(rootView: view)
     let narrow = host.sizeThatFits(in: CGSize(width: 288, height: 3000))
     #expect(narrow.width <= 288 && narrow.height > 100)
-    let renderer = ImageRenderer(content: view.frame(width: 288).padding().background(Color.white).environment(\.colorScheme, .light))
-    let png = try #require(renderer.uiImage?.pngData())
+    let png = try #require(snapshot(view.frame(width: 288).padding().background(Color.white).environment(\.colorScheme, .light)))
     Attachment.record(png, named: "Supplies-\(language.rawValue).png")
     let dark = SupplySummary(report: report, target: 3)
         .environment(\.appLocale, app).dynamicTypeSize(.large)
         .frame(width: 288).padding().background(Color.black).environment(\.colorScheme, .dark)
-    let darkImage = try #require(ImageRenderer(content: dark).uiImage?.pngData())
+    let darkImage = try #require(snapshot(dark))
     Attachment.record(darkImage, named: "Dark-\(language.rawValue).png")
 }
 
