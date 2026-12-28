@@ -23,7 +23,7 @@ The app searches while the plan is locked. It does not read the plan. It does no
 2. Search each book with all words, then with one word less, then with single words. Read at most six pages and 2000 passages of each book. Each book has a limit of 10 seconds, and the app searches in at most three books at the same time. More books need more time.
 3. Divide a page into passages at its headings and paragraphs. A text such as "Never do this:" stays with each text after it, to the next heading or the end of its list. If it is longer than 300 characters, the app leaves out the texts that need it. Scripts and elements with an attribute that hides them are not text. The app does not read style sheets, so it can show text that a style sheet hides.
 4. Give each passage a value for the words that it has. This search accepts other word forms, spelling errors and letters of another writing system, as in [Search](SEARCH.md).
-5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. A word with a spelling error and another ending does not count, because Austria is not Australia. A name with a capital letter needs the same word, with at most one other letter at its end, because Niger is not Nigeria. If no passage has a word of the question, there is no answer.
+5. A passage has sufficient evidence only if it has most words of the question and its own text has a part of them. Each word of a question with two or more words must be in a passage that also has another word of the question. Thus, a new guide about another subject does not make an answer. A word with a spelling error and another ending does not count, because Austria is not Australia. A name with a capital letter needs the same word, with at most one other letter at its end, because Niger is not Nigeria. If no passage has a word of the question, there is no answer.
 
 ## Urgent and medical subjects
 
@@ -32,8 +32,11 @@ The app searches while the plan is locked. It does not read the plan. It does no
 - The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "drowning" or "fire". `STATES` has these words for each of the nine languages, and the app uses only the language of the interface and English. "Brand" is a fire in German, but not in English. The length of the sentence and a question word have no effect.
 - A negation is near a sign of life: "does not breathe", "won't wake up", "is not moving". A text about a phone, a lift or a letter that does not answer is not urgent.
 - Two words of an accident are near: a fall and a window, a snake and a bite, a car and a hit, pills and "swallowed". `SIGNS` has these pairs.
+- The text has the word "blood". `BLOOD` has it for each language. If a word of a donation, a test, a pressure or a group is near, another word such as "losing" must also be near. Thus, a nosebleed is urgent for this check. No speaker checked the lists in Ukrainian, Polish and Georgian.
 - One word is in the search names of an urgent guide, and no other guide has it. A word that is only in the title does not count. If the text has two words of the guide, or no other word, a shared name is sufficient: "earthquake" alone is urgent.
 - The nearest example phrase describes danger to life, as in the next section. Only English and Russian have phrases.
+
+`OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject.
 
 Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
@@ -55,7 +58,7 @@ The app uses this order in these places:
 - The urgent mark. The nearest phrase of all guides must describe danger to life. It needs a value of at least 0.3 and a word for a person or a place, or a value of at least 0.5. The sets of questions gave these limits: a higher one missed more emergencies.
 - The first guide for an urgent question, if no guide is certainly about the text.
 - The answer, if no passage has sufficient evidence. The first guide needs a value of at least 0.45, and it must also be a certain subject of the question. The phrases alone never make an answer, because almost each text has some letters in common with a phrase.
-- The links below "No answer found". A guide needs a value of at least 0.3. The project's own small set gave this limit. A language without phrases has no links.
+- The links below "No answer found". A guide needs a value of at least 0.35. The project's own small set gave this limit. A language without phrases has no links.
 
 If the best guide is an urgent guide that waits for a review, the emergency call takes its place. Without a number to call, the list is empty, because a similar guide can be wrong.
 

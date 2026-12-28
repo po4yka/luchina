@@ -68,8 +68,10 @@ final class AnswerFinder {
     }
 
     nonisolated static let limit = 5
-    /// The similarity for a link to a guide below "No answer found". Most questions about other subjects stay below it. The value comes from the own test set.
+    /// The similarity for a guide about danger beside an urgent question. The value comes from the own test set.
     private nonisolated static let nearGuide: Float = 0.3
+    /// A link below "No answer found" needs more. Most questions about other subjects stay below it, but a part of a word can be the same: "championship" and "relationship".
+    private nonisolated static let linkedGuide: Float = 0.35
     /// The nearest phrase must be so similar that its guide can be an answer. Lower values gave more false answers in the test sets.
     private nonisolated static let similar: Float = 0.45
     private nonisolated static let pageLimit = 6
@@ -100,7 +102,7 @@ final class AnswerFinder {
             let danger = near.filter { $0.isDanger && $0.guide.id != urgent?.id && $0.guide.id != SearchTerms.call && (!isUrgent || $0.score >= Self.nearGuide || certain.contains($0.guide.id)) }
                 .prefix(2).map(\.guide)
             let result = Result(question: question, urgent: urgent, isUrgent: isUrgent, needsReview: subjects.needsReview(question),
-                                guides: Array(near.filter { $0.score >= Self.nearGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
+                                guides: Array(near.filter { $0.score >= Self.linkedGuide }.map(\.guide).filter { guide in guide.urgency != .immediate && !danger.contains { $0.id == guide.id } }.prefix(3)), danger: danger)
             let best = near.first.flatMap { $0.score >= Self.similar && certain.contains($0.guide.id) ? $0.guide.id : nil }
             return (result, Self.steps(Guide.catalog(app, library: library), app), certain, best)
         }.value

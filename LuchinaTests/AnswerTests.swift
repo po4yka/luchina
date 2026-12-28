@@ -267,6 +267,17 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         #expect(ordinary.filter { subjects.isUrgent($0) } == [])
     }
 
+    /// A false mark stops a translation completely, and here the names of all guides count too.
+    @Test(arguments: [(AppLanguage.english, "What is your blood pressure?", "There is a lot of blood"), (.russian, "Где кровать?", "У него идёт кровь"),
+                      (.ukrainian, "Де можна здати кров?", "У нього йде кров"), (.german, "Wo kann ich Blut spenden?", "Überall ist Blut"),
+                      (.french, "Je voudrais donner mon sang", "Il y a du sang partout"), (.french, "Attention à la marche", "un attentat"),
+                      (.spanish, "¿Dónde puedo donar sangre?", "Está perdiendo sangre"), (.italian, "Dove posso donare il sangue?", "Ha perso sangue"),
+                      (.polish, "Gdzie mogę oddać krew?", "Jak zatamować krew?"), (.georgian, "სად შემიძლია სისხლის ჩაბარება?", "სისხლი მომდის")])
+    func ordinaryBloodDoesNotStopATranslation(_ language: AppLanguage, _ ordinary: String, _ danger: String) {
+        let subjects = SubjectCheck(AppLocale(language: language, region: "DE"))
+        #expect(!subjects.namesDanger(ordinary) && subjects.namesDanger(danger))
+    }
+
     /// The numbers are in `docs/ANSWERS.md`. The author of the code wrote the questions and used all of them for corrections, so they are not an independent evaluation.
     @Test(arguments: ["en", "ru"]) func controlQuestions(_ language: String) async throws {
         let sets = try #require(JSONDecoder().decode([String: [String: [[String]]]].self, from: resource("answer-questions", "json"))[language])

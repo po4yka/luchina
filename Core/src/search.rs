@@ -186,6 +186,8 @@ const STATES: [(&str, [&str; 9]); 9] = [
 ];
 /// The place of the states without a guide of their own. Only the emergency call is correct for them.
 const NO_GUIDE: usize = 8;
+/// The place of the state "bleeding".
+const BLEEDING: usize = 2;
 /// Together with a negation, these words tell that a person does not react. They belong to the first state.
 const REACTION: &str = "wake waking wakes respond responding responds react reacting reacts move moving moves answer answering answers heartbeat просыпается проснется просыпаться разбудить очнулся очнется реагирует реагировать отвечает шевелится шевелиться двигается себя прокидається прокинутися розбудити реагує відповідає ворушиться рухається aufwacht aufwachen wacht wecken reagiert reagieren ansprechbar bewegt antwortet réveille réveiller réagit réagir bouge bouger répond despierta despertar reacciona responde mueve sveglia svegliarsi svegliare reagisce risponde muove budzi obudzić dobudzić reaguje odpowiada rusza იღვიძებს რეაგირებს პასუხობს მოძრაობს ინძრევა";
 /// A thing or a service can also give no answer.
@@ -298,6 +300,83 @@ const HERE: &str = "we us everybody toddler shes hes мы нам my our his her 
 /// More forms of `BREATH`, only for a complete sentence: "stopped breathing", "cannot breathe".
 const BREATHED: &str = "breathed дышать дышал дышала дихати дихав дихала atmen atmete geatmet respirer respirait respirar respiraba respirare respirava oddychać oddychał oddychała სუნთქავდა";
 const STOPPED: &str = "stops cannot cant wont doesnt dont didnt hasnt wasnt перестаёт перестает перестає aufgehört aufgehörte arrêté arrête cessé cesse deja dejado smette przestaje შეწყვიტა შეუწყდა ვერ ვეღარ";
+/// Blood is a danger, whatever the verb is, because a list of verbs is never complete. The second text has the words of an ordinary subject: a donation, a test, a pressure, a group. Beside them, only a word of the third text tells of danger.
+const BLOOD: [(&str, [&str; 3]); 9] = [
+    (
+        "en",
+        [
+            "blood bloody",
+            "donate donates donated donating donation donor give giving pressure type group sample test tests testing sugar transfusion count bank orange oranges",
+            "losing loses pouring gushing spurting flowing coughing vomiting everywhere covered",
+        ],
+    ),
+    (
+        "ru",
+        [
+            "кровь крови кровью",
+            "сдать сдаю сдавать сдал сдала сдача сдачи донор донора донором донорство анализ анализа анализы давление давления группа группу группы сахар переливание",
+            "теряет потерял потеряла течёт льётся льёт хлещет хлынула кашляет рвота весь вся",
+        ],
+    ),
+    (
+        "uk",
+        [
+            "кров крові кров'ю",
+            "здати здаю здавати здача донор донора донором аналіз аналізу аналізи тиск тиску група групу групи цукор переливання",
+            "втрачає втратив втратила тече ллється хлеще хлинула кашляє блює весь вся",
+        ],
+    ),
+    (
+        "de",
+        [
+            "blut blutes",
+            "spenden spende spendet blutspende spender probe test untersuchung abgenommen abnehmen druck gruppe zucker",
+            "verliert verloren läuft fließt strömt spritzt spuckt hustet erbricht überall",
+        ],
+    ),
+    (
+        "fr",
+        [
+            "sang",
+            "donner donneur donneuse don analyse analyses prise test tension pression groupe type sucre transfusion",
+            "perd perdu coule gicle crache vomit tousse partout",
+        ],
+    ),
+    (
+        "es",
+        [
+            "sangre",
+            "donar donación donante análisis prueba muestra presión tipo grupo azúcar transfusión",
+            "pierde perdiendo perdido brota chorros escupe vomita tose",
+        ],
+    ),
+    (
+        "it",
+        [
+            "sangue",
+            "donare donazione donatore analisi esame esami prelievo campione pressione gruppo tipo zucchero trasfusione",
+            "perde perdendo perso sgorga schizza sputa vomita tossisce ovunque",
+        ],
+    ),
+    (
+        "pl",
+        [
+            "krew krwi krwią",
+            "oddać oddaję oddawać oddanie oddania dawca dawcą badanie badania próbka próbki ciśnienie ciśnienia grupa grupę grupy cukier transfuzja",
+            "traci stracił straciła leci cieknie tryska leje wymiotuje kaszle wszędzie",
+        ],
+    ),
+    (
+        "ka",
+        [
+            "სისხლი სისხლის სისხლს სისხლით სისხლში",
+            "ჩაბარება ჩავაბარო დონორი დონორობა ანალიზი ანალიზის წნევა ჯგუფი შაქარი გადასხმა",
+            "კარგავს სდის მოსდის მომდის ასხამს ახველებს",
+        ],
+    ),
+];
+/// Ordinary words that look like another form of a word in the names of a guide: "chess" and "chest", "closed" and "a person close to you", "паром" (a ferry) and "пароль", "кровать" (a bed) and "кровь", "attente" (a queue) or "attention" and "attentat".
+const OTHER_WORDS: &str = "chess closed паром кровать кровати кроватью кровле кровля attente attentes attention attentif attentive attento attenta attenti attente atento atenta atentos atentas sanguin sanguine sangria";
 /// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
 const EVERYDAY: [&str; 9] = [
     "after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
@@ -461,6 +540,8 @@ struct Vocabulary {
     everyday: Vec<Vec<Word>>,
     breath: Vec<Word>,
     stopped: Vec<Word>,
+    other_words: Vec<Word>,
+    blood: Vec<(&'static str, [Vec<Word>; 3])>,
 }
 
 static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
@@ -480,6 +561,11 @@ static VOCABULARY: LazyLock<Vocabulary> = LazyLock::new(|| Vocabulary {
     everyday: EVERYDAY.iter().map(|group| words(group)).collect(),
     breath: words(&format!("{BREATH} {BREATHED}")),
     stopped: words(&format!("{NOT} {STOPPED}")),
+    other_words: words(OTHER_WORDS),
+    blood: BLOOD
+        .iter()
+        .map(|(language, texts)| (*language, texts.map(words)))
+        .collect(),
 });
 
 /// The word or another form of it, but no spelling error.
@@ -525,6 +611,14 @@ impl Vocabulary {
         groups.find_map(|(_, groups)| groups.iter().position(|group| is_in(group, word)))
     }
 
+    /// The word is exactly "blood", because "bed" is similar in Russian. The languages are the same as in `state`.
+    fn blood(&self, word: &Word, language: &str) -> Option<&[Vec<Word>; 3]> {
+        let mut texts = self.blood.iter();
+        texts
+            .find(|item| (item.0 == language || item.0 == "en") && item.1[0].contains(word))
+            .map(|item| &item.1)
+    }
+
     /// The states of a complete text. A state without a guide of its own is `NO_GUIDE`.
     fn states(&self, words: &[Word], language: &str) -> Vec<usize> {
         let near = |index: usize, group: &[Word]| {
@@ -533,6 +627,7 @@ impl Vocabulary {
         };
         let mut found: Vec<usize> = words
             .iter()
+            .filter(|word| self.blood(word, language).is_none() && !self.other_words.contains(word))
             .filter_map(|word| self.state(word, language))
             .collect();
         let is_plan = words.iter().any(|word| is_in(&self.preparation, word));
@@ -543,6 +638,11 @@ impl Vocabulary {
             }
             if self.has_no_breath(words, index) {
                 found.push(NO_GUIDE);
+            }
+            if let Some([_, ordinary, danger]) = self.blood(word, language)
+                && (!near(index, ordinary) || near(index, danger))
+            {
+                found.push(BLEEDING);
             }
             let is_sign = |(a, b, _, is_weak): &&(Vec<Word>, Vec<Word>, usize, bool)| {
                 !(*is_weak && is_plan) && is_in(a, word) && near(index, b)
@@ -867,7 +967,10 @@ impl SearchIndex {
             })
             .filter(|(word, meanings)| {
                 !meanings.is_empty()
-                    || !self.stop.contains(&word.0) && !crate::answers::is_question_word(&word.0)
+                    || !self.stop.contains(&word.0)
+                        && !crate::answers::is_question_word(&word.0)
+                        && !VOCABULARY.other_words.contains(word)
+                        && VOCABULARY.blood(word, language).is_none()
             })
             .collect();
         let cards: Vec<&Card> = self.cards.iter().filter(|card| !card.general).collect();
@@ -1129,6 +1232,155 @@ mod tests {
             entry("burns", "Ожоги", "ожог кипяток огонь", false),
             water,
         ])
+    }
+
+    #[test]
+    fn blood_is_a_danger_but_a_donation_is_not() {
+        for (language, danger, ordinary) in [
+            (
+                "en",
+                [
+                    "Blood is running from his arm",
+                    "There is a lot of blood",
+                    "He is losing blood, his blood pressure is low",
+                ],
+                [
+                    "Where can I give blood?",
+                    "What is your blood pressure?",
+                    "They lost my blood sample",
+                ],
+            ),
+            (
+                "ru",
+                [
+                    "Как остановить кровь?",
+                    "У него идёт кровь",
+                    "Она вся в крови",
+                ],
+                [
+                    "Где сдать кровь?",
+                    "У меня взяли много крови на анализ",
+                    "Эта кровать занимает слишком много места",
+                ],
+            ),
+            (
+                "uk",
+                ["У нього йде кров", "Як спинити кров?", "Він весь у крові"],
+                [
+                    "Де можна здати кров?",
+                    "Яка у вас група крові?",
+                    "Мені треба аналіз крові",
+                ],
+            ),
+            (
+                "de",
+                [
+                    "Das Blut läuft aus dem Arm",
+                    "Überall ist Blut",
+                    "Blut kommt aus dem Ohr",
+                ],
+                [
+                    "Wo kann ich Blut spenden?",
+                    "Wie viel Blut wird bei der Blutspende abgenommen?",
+                    "Ich brauche einen Test für mein Blut",
+                ],
+            ),
+            (
+                "fr",
+                [
+                    "Le sang coule du bras",
+                    "Il y a du sang partout",
+                    "Il perd du sang",
+                ],
+                [
+                    "Je voudrais donner mon sang",
+                    "Je dois faire une prise de sang",
+                    "Le groupe sanguin AB est beaucoup plus rare",
+                ],
+            ),
+            (
+                "es",
+                [
+                    "Pierde mucha sangre",
+                    "Está perdiendo sangre",
+                    "No deja de salir sangre",
+                ],
+                [
+                    "¿Dónde puedo donar sangre?",
+                    "¿Cuándo sale el análisis de sangre?",
+                    "Quiero una sangría",
+                ],
+            ),
+            (
+                "it",
+                [
+                    "Il sangue esce dal braccio",
+                    "Ha perso sangue",
+                    "C'è sangue ovunque",
+                ],
+                [
+                    "Dove posso donare il sangue?",
+                    "Devo fare le analisi del sangue",
+                    "Che gruppo di sangue ha?",
+                ],
+            ),
+            (
+                "pl",
+                [
+                    "Krew leci z ręki",
+                    "Jak zatamować krew?",
+                    "Jest cały we krwi",
+                ],
+                [
+                    "Gdzie mogę oddać krew?",
+                    "Muszę zrobić badanie krwi",
+                    "Jaka jest twoja grupa krwi?",
+                ],
+            ),
+            (
+                "ka",
+                ["ხელიდან სისხლი სდის", "სისხლი მომდის", "სისხლი მოდის"],
+                [
+                    "სად შემიძლია სისხლის ჩაბარება?",
+                    "სისხლის ანალიზი მჭირდება",
+                    "რა ჯგუფი გაქვთ სისხლის?",
+                ],
+            ),
+        ] {
+            for text in danger {
+                assert!(tells_danger(text, language), "{text}");
+            }
+            for text in ordinary {
+                assert!(!tells_danger(text, language), "{text}");
+            }
+        }
+    }
+
+    #[test]
+    fn chess_and_a_queue_are_not_a_danger() {
+        let index = SearchIndex::new(vec![
+            entry("heart", "Heart attack", "chest pain", true),
+            entry("attack", "Attaque", "attentat", true),
+        ]);
+        let is_certain = |text: &str| index.subjects(text, "fr").iter().any(|s| s.is_certain);
+        assert!(!is_certain("Who won the chess championship?"));
+        assert!(!is_certain("Quelle est la file d'attente à la poste ?"));
+        assert!(!is_certain("Attention à la marche"));
+        assert!(is_certain("pain in the chest") && is_certain("un attentat"));
+        let index = SearchIndex::new(vec![entry(
+            "support",
+            "Close to you",
+            "close friend",
+            false,
+        )]);
+        assert!(
+            index
+                .subjects("Is the bridge closed at night?", "en")
+                .is_empty()
+        );
+        let index = SearchIndex::new(vec![entry("phone", "Телефон", "пароль", false)]);
+        assert!(index.subjects("во сколько паром", "ru").is_empty());
+        assert!(!index.subjects("пароль телефона", "ru").is_empty());
     }
 
     #[test]
