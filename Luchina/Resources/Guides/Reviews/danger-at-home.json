@@ -1,5 +1,5 @@
 {
-  "content": "e321489cbba4293a",
+  "content": "85c65bfc03a17888",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -127,6 +127,115 @@
         {
           "text": "Interface, both, minor: The interface warns that a call stays in the call history, but gives no action, such as using another phone. The source tells the reader to avoid a home or shared phone when calling for help.",
           "resolution": "Corrected. The guide now says not to use a home or shared phone for the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e321489cbba4293a",
+      "findings": [
+        {
+          "text": "Step 5, both, major: \"Try not to call for help on a home phone or a shared phone\" gives no reason and no exception. A person in immediate danger whose only phone is a home or shared phone can read it as a reason not to call the emergency service, which conflicts with step 1.",
+          "resolution": "Corrected. The step now gives the reason and tells the reader to use any phone in danger."
+        },
+        {
+          "text": "Step 3, both, minor: The step says only that violence can become worse after leaving, directly after \"You do not have to leave today\". It omits that abuse usually becomes worse over time and that help is needed soon, so a frightened reader can conclude that staying is the safer choice.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The immediate-danger step does not say what to do if the person cannot speak. The source gives this together with the emergency call, but the card mentions it only in the last step and as something to find out in advance; step 1 could at least point to it.",
+          "resolution": "No change. The method is different in each country. The last step tells the reader to find it in advance."
+        },
+        {
+          "text": "Step 6, both, minor: The card says \"a safe place\" but omits that the packing-list passage puts the documents outside the home. A reader can hide everything in the home, where the abuser can find it or where the reader cannot get it after leaving.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: Medicine is not in the list of things to prepare; the card only says to ask a doctor about extra medicines. The source lists medicine with money and clothing, and the doctor advice also covers glasses, hearing aids and other necessary medical items, which the card drops.",
+          "resolution": "Corrected. Medicines are now in the list."
+        },
+        {
+          "text": "Step 6, both, minor: \"Identity documents\" / \"удостоверения личности\" is narrower than the source list. A parent may not think of the birth certificates of the children or of immigration papers; in Russian a birth certificate is usually not called \"удостоверение личности\".",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits the source advice to take evidence of the abuse, such as threatening notes, reports and pictures of injuries. This can matter later for protection, although it is not needed for the immediate escape.",
+          "resolution": "Corrected. The step now names evidence, if it is safe to keep it."
+        },
+        {
+          "text": "Step 6, both, minor: The card says to hide spare car keys but does not give the purpose: to be able to leave if the usual keys are taken. Without it, the reader may hide the keys where they cannot be reached quickly.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: \"It can help you to make a plan\" is cited to the wrong passage. \"Who can I talk to\" says only that counselors help talk through the steps of leaving; the help with a safety plan is stated in \"How can I plan to leave and keep myself safe?\", which this step does not cite.",
+          "resolution": "Corrected. The step now cites this passage."
+        },
+        {
+          "text": "Step 7, both, minor: The advice to find a helpline for the country is supported only by a passage about one US hotline. The govuk passage that lists helplines by nation is a better support but is not cited.",
+          "resolution": "Corrected. The step now cites this passage."
+        },
+        {
+          "text": "Step 7, ru, minor: \"Там помогут\" refers to the helpline, but \"как там вызвать полицию\" in the next sentence refers to the country. The second \"там\" can be read as calling the police through the helpline.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 7, both, minor: \"Your country\" / \"в вашей стране\" can be read as the country of citizenship. A migrant or traveller needs the helpline and the silent-call method of the country where they are now.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The helpline comes only in the last step and without the facts that lower the barrier to a call. The source page puts the hotline in its first warning and says that the call is free and needs no name or address (this is stated for the US hotline, so it needs careful wording for other regions).",
+          "resolution": "No change. The facts about cost and names are for one country. Urgent steps come first."
+        },
+        {
+          "text": "Step 7, both, minor: The card covers people who cannot speak but not people who are deaf or cannot use a phone. The source says that text access must be registered before the danger, so it belongs in a plan.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, en, minor: \"After a person leaves\" does not say who leaves. The card uses \"the person who hurts you\" for the abuser, so the sentence can be read as the abuser leaving; the source means the victim.",
+          "resolution": "Corrected in the text."
+        },
+        {
+          "text": "Step 3, both, minor: The languages differ. Russian says \"не расскажет о нём обидчику\" (about the plan), but English says only \"will not tell the person who hurts you\" and does not say what must not be told.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: \"Talk only to\" / \"Говорите только с теми\" is stricter than the source, which says \"Try to\". The card also gives no examples of whom to ask, such as a doctor or a school, so an isolated person can decide that there is nobody to talk to.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives a flat instruction to use a public computer or another person's phone, but the source passage \"Warning\" says only that it may be safer. The condition is lost for a person whose movements are watched or who cannot go out safely.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The step warns only about visited websites. The govuk text also describes abusers who read texts, emails and letters, so a reader can think that messages about the plan on their own phone are safe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The card presents a shelter as a place to choose, but does not say that its location is usually not public and that it must be found through a helpline or online. The source also describes these shelters as places for women and children, a limit that the card does not mention.",
+          "resolution": "Corrected. The last step now says that the helpline can help to find a shelter."
+        },
+        {
+          "text": "Step 4, both, minor: The code word is described only as a word that \"means danger\". The card omits its purpose: to tell others about the danger without the abuser noticing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, minor: \"Номера ... убежища\" without a qualifier can be understood as a civil-defence shelter, especially in an emergency app. Step 4 explains the term, but a frightened person may read step 5 alone.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Title, both, minor: The title does not show that the card is about violence at home. \"Leave home safely\" / \"Безопасный уход из дома\" can be read as evacuation, and as an instruction to leave although step 3 says that leaving today is not necessary; if the neutral title is deliberate for discretion, this is a trade-off.",
+          "resolution": "No change. The title is neutral on purpose, because another person can see the list. The scope gives the subject."
+        },
+        {
+          "text": "Scope, both, minor: \"Someone at home\" / \"кто-то дома\" can exclude a family member who lives elsewhere. The source includes family members without that limit.",
+          "resolution": "Corrected in the scope."
+        },
+        {
+          "text": "Interface, ru, minor: \"Проверено %@\" can be read as a check of the content by an expert, next to the lines that say \"Не проверено\". English \"Checked on\" has a weaker form of the same ambiguity; the date is the date when the source was checked.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
     }

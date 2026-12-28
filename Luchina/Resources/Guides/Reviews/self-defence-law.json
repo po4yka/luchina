@@ -1,5 +1,5 @@
 {
-  "content": "061796177a8b1bb3",
+  "content": "8407e516cada9f6b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -232,6 +232,83 @@
         {
           "text": "Scope: For the sources by, de, de33, kz, lmpd and uz, the published date is the same as the check date, 2026-12-27. This is probably the date of access, and it can make the legal texts look newly published.",
           "resolution": "Kept. The format asks for the date checked if a page prints no date. The pull request names these pages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "061796177a8b1bb3",
+      "findings": [
+        {
+          "text": "Step 11, both, minor: \"If you used force, you can ask for a lawyer\" has no support in either cited passage. No supplied source text states a right to a lawyer after self-defence, and the card gives it as true in all regions.",
+          "resolution": "Corrected. The sentence about a lawyer is removed."
+        },
+        {
+          "text": "Step 10, both, minor: \"Some weapons are always illegal\" / \"запрещено всегда\" is too absolute, because the source gives legal exemptions. The claim comes from the section \"Banned knives and weapons\", which the card does not cite.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The last sentence says only \"weapon\" / \"оружием\", but the source says any knife or weapon. A reader, mainly in Russian, can think that a threat with a kitchen knife is not included. It is also not clear if this sentence is about the United Kingdom only or all countries.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: \"A court looks at the time, the place and the situation\" follows a sentence about Russia, Belarus and Kazakhstan, so it reads as a rule for all three. Only the Russian source gives it, and that source also lists the method of attack, earlier events and the emotional state of the defender.",
+          "resolution": "Corrected. The sentence is now only about Russia and has the full list."
+        },
+        {
+          "text": "Step 6, both, minor: \"Words alone can be not enough\" is an inference. The source says that a direct threat can be expressed in words about immediate killing or life-threatening harm, if the situation gives grounds to fear it. The card gives only the negative side, so a person who gets a real death threat can think that the right does not apply.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The last sentence gives an armed attack as an addition for Kazakhstan only. A reader in Russia can conclude that an attack with a weapon does not give the wider right there, but the Russian source names use of a weapon, strangling and arson as signs of danger to life.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The condition \"you have real grounds to fear it\" is applied to Russia and Kazakhstan. The text of the Kazakhstan article gives only a direct threat of such violence, without this condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: For Kazakhstan, the card limits the break-in and arson rule to a home. The source also includes other premises, so the card makes the right narrower than the law.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: \"The law does not limit the harm to the attacker\" comes after step 4, which says to use only the necessary force. The card does not explain that this is an exception to step 4, so a frightened reader can see a contradiction or read it as permission for any violence.",
+          "resolution": "Corrected. The step now says that it is an exception to the limits."
+        },
+        {
+          "text": "Step 4, both, minor: The limit for Russia is given for an attack that \"is not a danger to life\", but a direct threat of life-threatening violence is also outside this limit. The step does not say this. The reader finds it only in step 6.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits a condition that protects the defender. In Belarus the mismatch must be clear to the defender, and in Russia the defender must have understood that the harm was not necessary.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The sentence about Russia and Belarus is very hard to read, because one condition for Russia is put between the two countries. A stressed reader can apply \"not a danger to life\" to Belarus or miss it for Russia. Two separate sentences would be clearer.",
+          "resolution": "Corrected. Each country now has its own sentence."
+        },
+        {
+          "text": "Step 9, both, minor: For Russia, the card limits provocation to the purpose of hurting a person. The source includes provocation as a pretext for any unlawful act, for example hooliganism or hiding another crime.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: \"Other countries can also have such a rule\" has no support in the cited passages. The French passage requires defence during the attack, and the German passage requires a present attack.",
+          "resolution": "Corrected. The sentence is removed."
+        },
+        {
+          "text": "Step 2, both, minor: The English text says \"before the intruder attacks you\", but the Russian text says only \"не дожидаясь, пока на вас нападут\" and does not mention an intruder. The source page is about intruders, so the Russian text is wider.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 3, both, minor: The English text says \"a pause is not the end\" without saying of what, while the Russian text says \"не конец нападения\". The card also omits the other rule in the same point: defence can still be lawful if the defender by mistake thought that the attack continued.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: The app can show \"Not reviewed by a medical professional\" on this card, because \"medical\" is true. The content is legal, so the notice does not fit and does not tell the reader that no lawyer reviewed the card.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
     }
