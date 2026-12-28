@@ -95,7 +95,7 @@ final class SignalSound {
             try session.setActive(true)
             // The user can stop the sound while the session starts.
             try Task.checkCancellation()
-            // iOS can select the speaker only in a category that also records. The app does not ask for the microphone.
+            // iOS can select the speaker only in a category that also records. A sound must not ask for the microphone.
             if usesExternalOutput { throw Problem.externalOutput }
             let player = try AVAudioPlayer(data: sound)
             player.numberOfLoops = -1

@@ -1,8 +1,8 @@
 {
-  "content": "8b84f3a0890d3121",
+  "content": "b31e4df4b4fcdf4d",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
     "date": "2026-12-27",
     "findings": [
       {
@@ -19,6 +19,21 @@
         "phrase": "followed",
         "text": "(low) 'переслідує' can also mean harassment over time; alternative: За мною хтось іде.",
         "resolution": "Not changed: the alternative does not show a threat."
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) can mean harassment over a long time; better: За мною хтось іде.",
+        "resolution": "Not changed: the usual phrase for this danger. The alternative does not show a threat."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(low) 'Я прошу, щоб' is formal and insistent; better: Будь ласка, нехай мені допоможе жінка.",
+        "resolution": "Changed to: Будь ласка, нехай мені допоможе жінка."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(low) 'нехай' can sound like an instruction; better: Будь ласка, чи може мені допомогти жінка?",
+        "resolution": "Not changed: 'Будь ласка' makes the request polite."
       }
     ]
   },

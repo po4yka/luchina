@@ -1,6 +1,6 @@
 # Belarusian phrases (be)
 
-Version 1, content code `85325561073d8a33`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
+Version 1, content code `36cccb90c7c2cfda`. `scripts/verify-phrases.py --write` made this file. Do not edit it.
 
 Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. Check the urgent phrases first. You do not need the app.
 
@@ -21,6 +21,7 @@ Return the table with the content code, the date, and one line about you, for ex
 | in-danger | I am in danger. | The speaker is in danger now. | Я ў небяспецы. | |
 | followed | Someone is following me. | A person goes after the speaker now and can be a threat. Not a follower on a social network. | Мяне нехта пераследуе. | |
 | stay-with-me | Please stay with me. | To a stranger, for protection in this place. Not an invitation to stay for the night. | Калі ласка, пабудзьце са мной. | |
+| woman-help | I would like a woman to help me. | To a doctor, the police or staff. The speaker asks for a woman as the helper. It must not mean the wife of the speaker or a wish to meet a woman. | Калі ласка, няхай мне дапаможа жанчына. | |
 | danger-here | Is it dangerous here? |  | Тут небяспечна? | |
 | exit | Where is the exit? | The way out of a building. | Дзе выхад? | |
 | allergy-severe | I have a severe allergy. |  | У мяне моцная алергія. | |
@@ -31,7 +32,6 @@ Return the table with the content code, the date, and one line about you, for ex
 | daughter | My daughter is missing. | The speaker cannot find a child. It must not mean that the child died. | Мая дачка знікла. | |
 | call-number | Please call this number. | The speaker shows a telephone number. It can be a call for help. | Калі ласка, патэлефануйце па гэтым нумары. | |
 | phone | May I use your phone? | It can be a call for help. | Можна скарыстацца вашым тэлефонам? | |
-| speak-to-woman | I would like to speak to a woman. | To a doctor, the police or staff. The speaker wants a woman to help. Not a wish to meet a woman, and not the wife of the speaker. | Можна мне пагаварыць з жанчынай? | |
 | yes | Yes | Also the answer to a question about health or danger. | Так | |
 | no | No | Also the answer to a question about health or danger. | Не | |
 
