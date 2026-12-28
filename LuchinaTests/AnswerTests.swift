@@ -335,12 +335,12 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 /// The release targets of `docs/SPECIFICATION.md` for each kind of question.
 private let targets = [("urgent", 0.95), ("useful", 0.85), ("none", 0.9)]
 
-/// Set TEST_RUNNER_ANSWER_SET to a folder with `questions-en.json` and `questions-ru.json`. Other persons or programs must write the questions without a look at the code.
+/// Set TEST_RUNNER_ANSWER_SET to the start of a path: with `/folder/independent-2`, the test reads `/folder/independent-2-en.json` and `/folder/independent-2-ru.json`. Other persons or programs must write the questions without a look at the code.
 @MainActor @Test(.enabled(if: ProcessInfo.processInfo.environment["ANSWER_SET"] != nil), arguments: ["en", "ru"])
 func independentQuestions(_ language: String) async throws {
     struct Item: Decodable { let q: String, expected: String, kind: String, features: [String] }
-    let folder = URL(filePath: try #require(ProcessInfo.processInfo.environment["ANSWER_SET"]))
-    let items = try JSONDecoder().decode([Item].self, from: Data(contentsOf: folder.appending(path: "questions-\(language).json")))
+    let set = try #require(ProcessInfo.processInfo.environment["ANSWER_SET"])
+    let items = try JSONDecoder().decode([Item].self, from: Data(contentsOf: URL(filePath: "\(set)-\(language).json")))
     let app = language == "en" ? english : russian, books = try [book(language)]
     let all = everyGuide
     let subjects = GuideSearch(app, library: all)

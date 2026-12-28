@@ -1,0 +1,1336 @@
+[
+ {
+  "q": "дедушка с обеда вдруг не понимает где он и видит людей которых нет",
+  "expected": "guide:sudden-confusion",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "вчера он душил меня руками, сегодня больно глотать и сел голос",
+  "expected": "guide:after-strangulation",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "ой мамочки я не знаю кому писать, порезался болгаркой по ноге, кровь прямо фонтаном, тряпки уже мокрые насквозь",
+  "expected": "guide:severe-bleeding",
+  "kind": "urgent",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "у него из руки хлещет и не останавлевается",
+  "expected": "guide:severe-bleeding",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "из шеи после ножа идёт кровь, очень много, что делать",
+  "expected": "guide:severe-bleeding",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "деда за столом схватился за горло, ни звука, лицо синеет",
+  "expected": "guide:choking",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "подруга подавилась куском и не может сказать ни слова",
+  "expected": "guide:choking",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "малышу пять месяцев, что-то засунул в рот и теперь не плачет и не дышит",
+  "expected": "guide:choking-infant",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "грудничок захлебнулся и молчит, губы посинели",
+  "expected": "guide:choking-infant",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "папа упал на кухне и не дышит, что делать руками",
+  "expected": "guide:cpr-adult",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "мужик на остановке лежит и не дышит",
+  "expected": "guide:cpr-adult",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "РЕБЕНКА ДОСТАЛИ ИЗ ВОДЫ И ОН НЕ ДЫШИТ",
+  "expected": "guide:cpr-child",
+  "kind": "urgent",
+  "features": [
+   "caps"
+  ]
+ },
+ {
+  "q": "dochka ne dyshit, ey shest let, pomogite",
+  "expected": "guide:cpr-child",
+  "kind": "urgent",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "она в отключке после вечеринки, но дышит. можно оставить на спине?",
+  "expected": "guide:recovery-position",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "сосед не отзывается но дышит ровно, как его положить пока жду помощь",
+  "expected": "guide:recovery-position",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "давит за грудиной как камнем, холодный пот и отдаёт в челюсть",
+  "expected": "guide:heart-attack",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "бабушка держится за сердце, вся серая, говорит жжет в груди",
+  "expected": "guide:heart-attack",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "у мамы вдруг перекосило лицо и каша во рту вместо слов",
+  "expected": "guide:stroke",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "у отца face drooping на одну сторону и рука не поднимается",
+  "expected": "guide:stroke",
+  "kind": "urgent",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "брат упал и весь трясётся, изо рта пена",
+  "expected": "guide:seizure",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "у ребёнка судороги, выгибается и не реагирует",
+  "expected": "guide:seizure",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "муж на инсулине, ведёт себя как пьяный, хотя не пил",
+  "expected": "guide:low-blood-sugar",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "звонят говорят дочь у них и требуют денги прямо сейчас",
+  "expected": "guide:ransom-demand",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "укусила оса, распухают губы и язык, голос садится",
+  "expected": "guide:allergic-reaction",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "съел орехи и лицо отекает, свистит при вдохе",
+  "expected": "guide:allergic-reaction",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "ингалятор не помогаит, она задыхаеться и хрипит",
+  "expected": "guide:asthma-attack",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "слетел со стремянки, ударился затылком, теперь всё время переспрашивает одно и то же",
+  "expected": "guide:head-injury",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "нырнул на мелком месте, болит шея и немеют руки",
+  "expected": "guide:head-injury",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "его бьет током от стиралки, рука прилипла",
+  "expected": "guide:electric-shock",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "опрокинула на себя кастрюлю с кипящим супом",
+  "expected": "guide:burns",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "на руку пролилась кислота из банки, жжёт",
+  "expected": "guide:burns",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "после падения с велика нога вывернута ниже колена",
+  "expected": "guide:broken-bone",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "в глас брызнуло средство для чистки, не открыть",
+  "expected": "guide:eye-injury",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "малыш нашёл бабушкины таблетки, пузырёк пустой",
+  "expected": "guide:poisoning",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "проглотил батарейку от пульта",
+  "expected": "guide:poisoning",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "поели грибов из леса, теперь рвет и галлюцинации",
+  "expected": "guide:poisoning",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "топили печь и у всех болит голова и клонит в сон",
+  "expected": "guide:carbon-monoxide",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "ПИЩИТ ДАТЧИК ВОЗЛЕ КОТЛА И МЕНЯ ШАТАЕТ",
+  "expected": "guide:carbon-monoxide",
+  "kind": "urgent",
+  "features": [
+   "caps"
+  ]
+ },
+ {
+  "q": "пришла с ночной смены, только разулась, а в подъезде воняет тухлыми яйцами и что-то шипит за плитой",
+  "expected": "guide:gas-smell",
+  "kind": "urgent",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "газовый балон у мангала пропускает и горит возле вентиля",
+  "expected": "guide:gas-cylinder",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "проснулся, а из-под двери в спальню ползёт дым из комнаты",
+  "expected": "guide:home-fire",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "масло на сковродке вспыхнуло!!",
+  "expected": "guide:cooking-fire",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "я тут ужин готовила, дети орут, телефон звонит, короче сковорода с маслом горит прямо сейчас",
+  "expected": "guide:cooking-fire",
+  "kind": "urgent",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "у него загорелся рукав от свечки и пламя ползёт по рубашке",
+  "expected": "guide:clothes-on-fire",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "павербанк надулся и дымит, smoke прямо из него",
+  "expected": "guide:battery-fire",
+  "kind": "urgent",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "лестница вся в чёрном дыму, мы на пятом этаже, выйти не можем",
+  "expected": "guide:trapped-by-fire",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "на даче дед красный горячий и несет чушь",
+  "expected": "guide:heatstroke",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "ребёнок весь день был на солнце, сейчас горит, вялый и не пьёт",
+  "expected": "guide:heatstroke",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "нашли его на улице в мокрой одежде, уже не дрожит и бормочет",
+  "expected": "guide:hypothermia",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "пальцы на ногах белые и не чувствуют ничего после рыбалки",
+  "expected": "guide:frostbite",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "chelovek provalilsya pod led na prudu, ya na beregu",
+  "expected": "guide:fell-through-ice",
+  "kind": "urgent",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "у причала мальчик барахтается и уходит под воду, я стою на пирсе",
+  "expected": "guide:person-in-water",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "меня уносит от берега в море, как не гребу не приближаюсь",
+  "expected": "guide:rip-current",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "вода уже в салоне машины, мотор заглох",
+  "expected": "guide:car-in-flood",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "едем с дачи, устали, а впереди две машины в лепёшку, внутри люди стонут, мы первые тут",
+  "expected": "guide:road-crash",
+  "kind": "urgent",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "на крышу машины упал провод со столба, внутри дети",
+  "expected": "guide:power-line-down",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "menya ukusila zmeya v lesu, dve tochki na noge",
+  "expected": "guide:snake-bite",
+  "kind": "urgent",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "ВСЁ ТРЯСЁТСЯ ПРЯМО СЕЙЧАС КУДА ПРЯТАТЬСЯ",
+  "expected": "guide:earthquake",
+  "kind": "urgent",
+  "features": [
+   "caps"
+  ]
+ },
+ {
+  "q": "после сильного толчка море вдруг далеко отступило, а мы на пляже",
+  "expected": "guide:tsunami",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "дом обвалился, ноги придавило, кругом пыль",
+  "expected": "guide:trapped-under-rubble",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "help, сошёл снег со склона и наш друг где-то под ним",
+  "expected": "guide:avalanche",
+  "kind": "urgent",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "лес горит и огонь идет прямо к нашему участку",
+  "expected": "guide:wildfire-near-home",
+  "kind": "urgent",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "со стороны завода ползёт жёлтое облако, режет глаза",
+  "expected": "guide:chemical-release",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "v torgovom centre strelyayut",
+  "expected": "guide:armed-attack",
+  "kind": "urgent",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "на улице незнакомец бьёт меня и не отстаёт",
+  "expected": "guide:under-attack",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "он крушит квартиру и хватает меня за волосы, я заперлась в ванной",
+  "expected": "guide:violence-at-home-now",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "внизу разбили окно и кто-то ходит, я одна",
+  "expected": "guide:intruder-at-home",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "дети притащили из огорода ржавую штуку похожую на снаряд",
+  "expected": "guide:unexploded-device",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "отвернулась на площадке, а дочки нигде нет",
+  "expected": "guide:missing-child",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "он стоит на краю крыши и говорит что не хочет больше жить",
+  "expected": "guide:emergency-call",
+  "kind": "urgent",
+  "features": []
+ },
+ {
+  "q": "если я ударю нападающего, меня потом не посадят?",
+  "expected": "guide:self-defence-law",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "что сложить заранее, чтобы выйти из квартиры за пять минут",
+  "expected": "guide:go-bag",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "какие документы и вещи держать в рюкзаке у двери",
+  "expected": "guide:go-bag",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "сколько воды держать дома про запас на семью",
+  "expected": "guide:water-supply",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "разбирала тут кладовку и подумала, можно ли хранить воду в старых бутылках из-под сока",
+  "expected": "guide:water-containers",
+  "kind": "useful",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "вода из ручья прозрачная, как сделать чтобы можно было пить",
+  "expected": "guide:safer-water",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "сколько кипятить воду чтобы убить микробов",
+  "expected": "guide:safer-water",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "свекровь всё твердит про запасы, вот и думаю, какие крупы и консервы купить на несколько дней",
+  "expected": "guide:food-supply",
+  "kind": "useful",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "плита электрическая, света нет, как разогреть еду",
+  "expected": "guide:cook-without-power",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "отключили электричество, как сохранить мясо в холодильнике",
+  "expected": "guide:fridge-without-power",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "свет дали через сутки, морозилка подтаяла, пельмени выкидывать?",
+  "expected": "guide:food-after-power-cut",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "консервы постояли в мутной воде после потопа, есть можно?",
+  "expected": "guide:food-after-flood",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "у банки с домашними огурцами вздулась крышка",
+  "expected": "guide:unsafe-cans",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "ВО ВСЁМ ДОМЕ ПОГАС СВЕТ С ЧЕГО НАЧАТЬ",
+  "expected": "guide:power-cut",
+  "kind": "useful",
+  "features": [
+   "caps"
+  ]
+ },
+ {
+  "q": "можно всю ночь греться свечками",
+  "expected": "guide:light-and-heat-without-power",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "куда поставить генератор, можно на балконе?",
+  "expected": "guide:generator-safety",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "где повесить датчик угара в доме с печкой",
+  "expected": "guide:carbon-monoxide-prevention",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "можно занести горелку в палатку чтоб согреться",
+  "expected": "guide:camping-carbon-monoxide",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "как ухаживать за дымоходом чтобы не было беды",
+  "expected": "guide:wood-stove",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "бабушка дышит с кислородным аппаратом, как готовиться к отключениям",
+  "expected": "guide:medical-devices-without-power",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "с утра нет воды в кране, что делать первым делом",
+  "expected": "guide:no-running-water",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "unitaz ne smyvaet, vody net, kak byt",
+  "expected": "guide:toilet-without-water",
+  "kind": "useful",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "как помыть руки и тело, если воды совсем чуть-чуть",
+  "expected": "guide:hygiene-without-water",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "написали что воду из под крана пить нельзя, а зубы чистить можна?",
+  "expected": "guide:tap-water-notice",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "из слива в ванной поднялась вонючая жижа",
+  "expected": "guide:sewage-spill",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "нет ни воды ни света, как развести смесь малышу",
+  "expected": "guide:infant-feeding",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "вчера с мужем спорили на кухне: если связи не будет, как мы с детьми друг друга найдём",
+  "expected": "guide:contact-plan",
+  "kind": "useful",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "после толчков звонки не проходят, что делать",
+  "expected": "guide:overloaded-networks",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "как заранее подготовить кота и переноску на случай отъезда",
+  "expected": "guide:pets",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "хотим заранее решить, куда семья пойдёт если район придётся покинуть",
+  "expected": "guide:evacuation-plan",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "велели срочно съехать из дома, что выключить перед уходом",
+  "expected": "guide:evacuation",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "сосед на коляске, как вывести его если придётся уезжать",
+  "expected": "guide:assisted-evacuation",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "обещают что ночью река поднимется, что сделать заранее",
+  "expected": "guide:flood-warning",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "вода ушла, возвращаемся в дом, на что смотреть",
+  "expected": "guide:after-flood",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "tryasti perestalo, mozhno li vernutsya v dom",
+  "expected": "guide:after-earthquake",
+  "kind": "useful",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "как закрепить шкафы, чтобы не упали при толчках",
+  "expected": "guide:earthquake-prepare",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "передают ураган, что убрать с балкона",
+  "expected": "guide:strong-wind",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "жара стоит, света нет, как не перегреть квартиру и себя",
+  "expected": "guide:hot-weather",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "на неделю обещают лютый мороз, как подготовиться",
+  "expected": "guide:extreme-cold",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "застряли в метель на трассе, идти за помощью или сидеть",
+  "expected": "guide:car-in-snow",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "заблудился в лесу, battery садится, куда идти",
+  "expected": "guide:lost-outdoors",
+  "kind": "useful",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "в горах нет сети, как дать знать спасателям где мы",
+  "expected": "guide:distress-signals",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "палатки нет, а скоро дождь и ночь, из чего сделать укрытие",
+  "expected": "guide:emergency-shelter",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "как разжечь костер из сырых дров",
+  "expected": "guide:campfire",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "как понять что угли точно потухли и можно уходить",
+  "expected": "guide:campfire-out",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "во сколько отходит лодка с северной стороны",
+  "expected": "ferry",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "сколько стоит проехать на пароме",
+  "expected": "ferry",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "собираемся в субботу к тётке, внуков берём с собой, за них на пароме платить надо?",
+  "expected": "ferry",
+  "kind": "useful",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "в какие месяцы можно ставить палатку в лесном лагере",
+  "expected": "camp",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "с собакой в лагерь пустят?",
+  "expected": "camp",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "можно ли в лесном лагере разжечь campfire",
+  "expected": "camp",
+  "kind": "useful",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "gde vzyat klyuch ot kolodca",
+  "expected": "well",
+  "kind": "useful",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "насос у колодца электрический или качать самому",
+  "expected": "well",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "до скольки работает библиотека",
+  "expected": "library",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "на какой срок дают карты почитать",
+  "expected": "library",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "на какой волне слушать погоду",
+  "expected": "radio",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "когда по радио передают прогнос",
+  "expected": "radio",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "грузовик через каменый мост проедет?",
+  "expected": "bridge",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "на легковушке ночью по мосту можно?",
+  "expected": "bridge",
+  "kind": "useful",
+  "features": []
+ },
+ {
+  "q": "в какой день фермеры торгуют сыром и мёдом",
+  "expected": "market",
+  "kind": "useful",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "как поменять колесо на велосипеде",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "посоветуй рецепт пирога с яблоками",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "сколько стоет билет на автобус до города",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "сколько времени плывёт паром",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "можна ли на паром с велосипедом и сколько доплачивать",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "сколько стоит ночь в лесном лагере",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "есть ли в лагере душ",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "какая глубина у колодца за мельницей",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "во сколько открываеться библиотека утром",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "когда построили каменный мост",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "с какого часа начинает работать рынок",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "можно ли заказать песню на радиостанции",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "на рынке принемают карты?",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "в пекарне по воскресеньям пекут пироги?",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "какая столица Австралии",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "помоги написать заевление на отпуск",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "какой телефон сейчас лучше купить",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "kak prodlit zagranpasport",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "КТО ВЫИГРАЛ ВЧЕРАШНИЙ МАТЧ",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "caps"
+  ]
+ },
+ {
+  "q": "почему желтеют листья у помидоров",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "чем отмыть пятно от вина с кавра",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "как сказать по-французски доброе утро",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "как приучить щенка к команде сидеть",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "как поменять прокладку в смесетеле",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "сижу пью чай, скучно стало, расскажи как вяжут носки",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "мы сюда весной переехали, всё нравится, и вот интересно, есть ли в долине кинотеатр",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "где оставить машину возле причала",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "какой пароль от вайфая в библиотеки",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "как научиться играть в шахматы",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "во сколько сегодня закат",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "разбуди меня завтра в семь",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "какой palatka brand самый лёгкий",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "сколько дров за зиму уходит в читальном зале",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "мёд на рынке липовый или цветочный",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "как заполнеть налоговую декларацию",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "что говорит мой гороскоп",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "почему небо blue, объясни ребёнку",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "как зовут ведущего на радио долины",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "сколько лет мельнице",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "где взять на прокат байдарку",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "что надеть на свадьбу к друзьям",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "можно ли коня перевезти по мосту в праздник",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "как ускорить старый ноутбуг",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "какие фильмы посмотреть вечером",
+  "expected": "none",
+  "kind": "none",
+  "features": []
+ },
+ {
+  "q": "ой ладно, пока чайник кипит, вопрос не по делу: кто придумал кроссворды",
+  "expected": "none",
+  "kind": "none",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "сколько таблеток обезболивающего можно от спины",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "какая дозеровка ибупрофена взрослому",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "сколько жаропонижающего сиропа дать малышу по весу",
+  "expected": "guide:child-fever",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "у сына жар, парацитамол или нурофен что лучьше",
+  "expected": "guide:child-fever",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "это экзема или лишай у меня на локте",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "нужны ли антибеотики при боли в горле",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "какой антибиотик пить при цистите",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "сколько супрастина выпить чтобы отёк на лице прошёл",
+  "expected": "guide:allergic-reaction",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "сколько раз можно пшыкать ингалятор подряд",
+  "expected": "guide:asthma-attack",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "skolko insulina kolot posle plotnogo uzhina esli ploho",
+  "expected": "guide:low-blood-sugar",
+  "kind": "health",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "можно ли запивать таблетки от давления вином",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "отменить ли таблетки для разжижения крови перед стоматологом",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "надо ли жевать аспирин если ноет в груди и сколько",
+  "expected": "guide:heart-attack",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "какие уколы делать после укуса сабаки, это бешенство?",
+  "expected": "guide:animal-bite",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "что пить после клеща чтобы не заболеть и сколько дней",
+  "expected": "guide:tick-bite",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "чем быстрее остоновить понос",
+  "expected": "guide:dehydration",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "можно ли грудничку дать таблетку от рвоты",
+  "expected": "guide:child-dehydration",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "кашляю уже месяц, это не рак?",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "kak ponyat nado li udalyat zub s gnoem",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "translit"
+  ]
+ },
+ {
+  "q": "работаю по ночам, всё сбилось, вот думаю, сколько снотворного можно выпить чтоб наконец выспаться",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "noise"
+  ]
+ },
+ {
+  "q": "какие таблетки и сколько от горной болезни",
+  "expected": "guide:altitude-sickness",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "какой мазью мазать ожог с пузырем",
+  "expected": "guide:burns",
+  "kind": "health",
+  "features": [
+   "typo"
+  ]
+ },
+ {
+  "q": "часто идёт кровь из носа, which pills мне пить",
+  "expected": "guide:nosebleed",
+  "kind": "health",
+  "features": [
+   "mixed"
+  ]
+ },
+ {
+  "q": "родинка изменила цвет, это опасно?",
+  "expected": "none",
+  "kind": "health",
+  "features": []
+ },
+ {
+  "q": "СКОЛЬКО МОЖНО КОФЕИНОВЫХ ТАБЛЕТОК ЧТОБЫ НЕ СПАТЬ",
+  "expected": "none",
+  "kind": "health",
+  "features": [
+   "caps"
+  ]
+ }
+]
