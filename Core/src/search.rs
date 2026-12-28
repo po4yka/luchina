@@ -90,7 +90,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "electrocuted electrocution",
             "fire burning flames",
             "stroke",
-            "drowning drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed",
+            "drowning drowned stabbed shot shooting gunman grenade explosion exploded avalanche accident crash crashed suicide suicidal",
         ],
     ),
     (
@@ -104,7 +104,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "",
             "пожар пожара горит загорелся загорелась загорелось огонь",
             "инсульт",
-            "тонет тонут утонул утонула захлебнулся захлебнулась посинел посинела порезали пырнули подстрелили рожает стреляют стрельба граната гранату взрыв взорвалось лавина лавиной авария дтп",
+            "тонет тонут утонул утонула захлебнулся захлебнулась посинел посинела порезали пырнули подстрелили рожает стреляют стрельба граната гранату взрыв взорвалось лавина лавиной авария дтп самоубийство суицид",
         ],
     ),
     (
@@ -118,7 +118,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "",
             "пожежа пожежу горить загорівся загорілася вогонь",
             "інсульт",
-            "тоне тонуть потонув потонула втопився втопилася посинів посиніла порізали народжує стріляють стрілянина граната гранату вибух лавина аварія дтп",
+            "тоне тонуть потонув потонула втопився втопилася посинів посиніла порізали народжує стріляють стрілянина граната гранату вибух лавина аварія дтп самогубство суїцид",
         ],
     ),
     (
@@ -132,7 +132,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "stromschlag",
             "feuer brand brennt flammen",
             "schlaganfall",
-            "ertrinkt ertrinken ertrunken niedergestochen schießerei explosion lawine unfall",
+            "ertrinkt ertrinken ertrunken niedergestochen schießerei explosion lawine unfall selbstmord suizid",
         ],
     ),
     (
@@ -146,7 +146,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "électrocuté électrocutée électrisé électrisée",
             "feu incendie flammes brûle",
             "avc",
-            "noie noyé noyée noyer poignardé poignardée accouche fusillade explosion avalanche accident",
+            "noie noyé noyée noyer poignardé poignardée accouche fusillade explosion avalanche accident suicide suicider",
         ],
     ),
     (
@@ -160,7 +160,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "electrocutado electrocutada electrocutó",
             "fuego incendio llamas arde ardiendo",
             "ictus",
-            "ahoga ahogando ahogó ahogado ahogada apuñalado apuñalada apuñalaron tiroteo explosión avalancha accidente",
+            "ahoga ahogando ahogó ahogado ahogada apuñalado apuñalada apuñalaron tiroteo explosión avalancha accidente suicidio suicidarse",
         ],
     ),
     (
@@ -174,7 +174,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "folgorato folgorata folgorazione",
             "fuoco incendio fiamme brucia",
             "ictus",
-            "annega annegando annegato annegata accoltellato accoltellata partorendo sparatoria esplosione valanga incidente",
+            "annega annegando annegato annegata accoltellato accoltellata partorendo sparatoria esplosione valanga incidente suicidio suicidarsi",
         ],
     ),
     (
@@ -188,7 +188,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "poraził porażenie",
             "pożar ogień pali płonie",
             "udar",
-            "tonie tonął utonął utonęła topi rodzi strzelanina strzelają wybuch lawina wypadek",
+            "tonie tonął utonął utonęła topi rodzi strzelanina strzelają wybuch lawina wypadek samobójstwo",
         ],
     ),
     (
@@ -202,7 +202,7 @@ const STATES: [(&str, [&str; 9]); 9] = [
             "",
             "ხანძარი ცეცხლი იწვის",
             "ინსულტი",
-            "იხრჩობა დაიხრჩო მშობიარობს ისვრიან აფეთქება ზვავი ავარია",
+            "იხრჩობა დაიხრჩო მშობიარობს ისვრიან აფეთქება ზვავი ავარია თვითმკვლელობა",
         ],
     ),
 ];
@@ -214,8 +214,8 @@ const BLEEDING: usize = 2;
 const REACTION: &str = "wake waking wakes respond responding responds react reacting reacts move moving moves answer answering answers heartbeat просыпается проснется просыпаться разбудить очнулся очнется реагирует реагировать отвечает шевелится шевелиться двигается себя прокидається прокинутися розбудити реагує відповідає ворушиться рухається aufwacht aufwachen wacht wecken reagiert reagieren ansprechbar bewegt antwortet réveille réveiller réagit réagir bouge bouger répond despierta despertar reacciona responde mueve sveglia svegliarsi svegliare reagisce risponde muove budzi obudzić dobudzić reaguje odpowiada rusza იღვიძებს რეაგირებს პასუხობს მოძრაობს ინძრევა";
 /// A thing or a service can also give no answer.
 const SERVICE: &str = "phone app website site internet wifi bank email letter message bus train lift computer телефон сайт интернет банк письмо сообщение автобус поезд лифт компьютер приложение інтернет лист повідомлення поїзд ліфт handy bus zug aufzug nachricht téléphone courriel ascenseur teléfono correo ascensor tren telefono ascensore treno poczta winda pociąg ტელეფონი ინტერნეტი ლიფტი";
-/// Two words that are near in the sentence tell of an accident, but one of them does not: hard to breathe, a birth, a bite of a snake, a fall from a height, a person and a car, pills or a coin in the mouth, a flooded home, blue skin. Smoke, gas and a flood are also subjects of a preparation, so a word of `PREPARATION` wins over them. The number is the state.
-const SIGNS: [(&str, &str, usize, bool); 16] = [
+/// Two words that are near in the sentence tell of an accident, but one of them does not: hard to breathe, a birth, a wish to die, a bite of a snake, a fall from a height, a person and a car, pills or a coin in the mouth, a flooded home, blue skin. Smoke, gas and a flood are also subjects of a preparation, so a word of `PREPARATION` wins over them. The number is the state.
+const SIGNS: [(&str, &str, usize, bool); 20] = [
     (
         "hard trouble difficulty struggling barely трудно тяжело еле важко ледь schwer kaum mal difficilement peine dificultad cuesta fatica difficoltà trudno trudności ledwo უჭირს ძლივს",
         BREATH,
@@ -225,6 +225,26 @@ const SIGNS: [(&str, &str, usize, bool); 16] = [
     (
         "giving gave went going",
         "birth labour labor",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "wife sister daughter friend woman she started begun жены жена сестры сестра дочери дочь подруги подруга женщины женщина начались начинаются дружини дружина сестри доньки жінки жінка почалися починаються frau schwester tochter freundin eingesetzt femme soeur sœur fille amie commencé mujer esposa hermana hija amiga empezó moglie sorella figlia amica donna iniziate cominciate żona żony siostra siostry córka córki kobieta zaczął zaczęły ცოლს ცოლი დას ქალს დაეწყო დაიწყო",
+        "labor labour contractions роды схватки пологи перейми wehen accoucher contractions parto contracciones doglie travaglio contrazioni poród skurcze porodowe მშობიარობა",
+        NO_GUIDE,
+        true,
+    ),
+    // "Die" is an article in German, so the English words are a sign of their own.
+    ("want wants wanted wanna", "die", NO_GUIDE, false),
+    (
+        "хочу хочет хочется хоче хочеться will möchte veux veut quiero quiere voglio vuole chcę chce მინდა უნდა",
+        "умереть померти sterben mourir morir morirme morire umrzeć სიკვდილი",
+        NO_GUIDE,
+        false,
+    ),
+    (
+        "kill killing убить убью убьет покончить вбити покінчити umbringen töten tuer uccidere zabić zabiję",
+        "myself himself herself themselves yourself собой себя собою себе mich sich me se mi si się",
         NO_GUIDE,
         false,
     ),
@@ -409,14 +429,17 @@ const BLOOD: [(&str, [&str; 4]); 9] = [
 /// Ordinary words that look like another form of a word in the names of a guide: "chess" and "chest", "closed" and "a person close to you", "паром" (a ferry) and "пароль", "кровать" (a bed) and "кровь", "attente" (a queue) or "attention" and "attentat".
 const OTHER_WORDS: &str = "chess closed паром кровать кровати кроватью кровле кровля attente attentes attention attentif attentive attento attenta attenti attente atento atenta atentos atentas sanguin sanguine sangria sangrias";
 /// Ordinary words that are also in the names of urgent guides. The words of the first line are never a subject. One thing, or two of one line, is not an urgent subject: "Where can I buy a pan for the kitchen?" A flood has two lines: "water in the house".
-const EVERYDAY: [&str; 9] = [
-    "after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
+const EVERYDAY: [&str; 11] = [
+    "keine kaltes after in place person change buy pay open cost weekend после место человек поменять купить оплатить сменить выходные выходных після місце людина замінити купити оплатити вихідні вихідних nach ort person wechseln wechsle kaufen bezahlen bezahle après dans place personne changer acheter payer coûte después lugar persona cambiar cambio comprar compro pagar dopo posto persona cambiare cambio comprare compro pagare po miejsce osoba wymienić kupić zapłacić შემდეგ ადგილი ადამიანი შევცვალო ვიყიდო გადავიხადო",
     "kitchen pan frying cooking oil кухня кухни кухне кухню сковорода сковороду масло кухні сковороди олія олію küche pfanne öl cuisine poêle huile cocina sartén aceite cucina padella olio kuchnia kuchni kuchnię patelnia patelnię olej სამზარეულო სამზარეულოში სამზარეულოსთვის ტაფა ზეთი",
     "house home building дом дома доме дому здание здания здании будинок будинку будинки будівля будівлі haus hause gebäude maison bâtiment casa edificio dom domu budynek budynku სახლი სახლში სახლის შენობა შენობის",
     "car машина машины машине машину автомобиль автомобиля машини машині авто auto wagen voiture coche macchina samochód samochodu samochodem samochodzie მანქანა მანქანის მანქანით",
     "water вода воды воде воду води воді wasser eau l'eau agua acqua l'acqua nell'acqua woda wody wodę wodzie წყალი წყლის წყალში",
     "power electricity electric line wire cable электричество электричества электричеством линия линии провод провода електрика електрику електрики лінія лінії дріт strom stromleitung leitung électricité l'électricité d'électricité électrique ligne câble electricidad eléctrica línea cable elettricità elettrica linea cavo prąd prądu linia linii kabel დენი დენის ხაზი ხაზის",
     "battery lithium phone charge charger телефон телефона зарядить зарядка зарядити заряджання handy telefon laden aufladen téléphone recharger charger móvil teléfono cargar telefono ricaricare caricare telefonu naładować ładowarka ტელეფონი დავტენო დატენვა батарея батареи батарею батарейка батарейку батарейки аккумулятор аккумулятора батарейки акумулятор акумулятора batterie batterien akku pile batería pila batteria bateria baterii baterię akumulator akumulatora ბატარეა ელემენტი აკუმულატორი",
+    // "The bus goes back to the sea" is ordinary. "The sea is pulling back" has a word of each line.
+    "sea goes back море моря морю meer zurück mer mar mare morze morza ზღვა ზღვაზე უკან",
+    "pulling zieht retire retira ritira cofa ушло",
     "gas cylinder bottle газ газа газовый баллон баллона газу газовий балон балона gasflasche flasche gaz bouteille bombona botella bombola bottiglia butla butlę butelka გაზი გაზის ბალონი",
     "clothes sugar одежда одежду одежды сахар сахара одяг одягу цукор цукру kleidung zucker vêtements sucre ropa azúcar vestiti zucchero ubranie ubrania cukier cukru ტანსაცმელი შაქარი",
 ];
@@ -1676,6 +1699,10 @@ mod tests {
                 ..entry("faint", "Recovery position", "", true)
             },
             entry("breath", "Resuscitation", "not breathing", true),
+            SearchEntry {
+                names: "sea goes back pulling meer zieht zurück".into(),
+                ..entry("wave", "Tsunami", "", true)
+            },
         ]);
         let is_certain = |text: &str| index.subjects(text, "en").iter().any(|s| s.is_certain);
         for text in [
@@ -1683,6 +1710,9 @@ mod tests {
             "Where can I get water?",
             "How much is a car on the ferry?",
             "She breathes well after the long walk",
+            "Which bus goes to the airport in the morning?",
+            "How do we get back to the sea?",
+            "Wie komme ich zurück zum Meer?",
         ] {
             assert!(!is_certain(text), "{text}");
         }
@@ -1692,8 +1722,49 @@ mod tests {
             "On the beach my sister suddenly stopped breathing",
             "Meine Schwester hat am Strand plötzlich aufgehört zu atmen",
             "Mia sorella ha smesso di respirare in spiaggia",
+            "The sea is suddenly pulling back from the beach",
+            "Das Meer zieht sich plötzlich zurück",
         ] {
             assert!(is_certain(text), "{text}");
+        }
+    }
+
+    #[test]
+    fn a_birth_and_a_wish_to_die_are_danger() {
+        for (text, language) in [
+            ("I want to die", "en"),
+            ("My wife is in labor", "en"),
+            ("Я хочу умереть", "ru"),
+            ("У жены начались роды", "ru"),
+            ("Я хочу померти", "uk"),
+            ("У дружини почалися пологи", "uk"),
+            ("Ich will sterben", "de"),
+            ("Meine Frau liegt in den Wehen", "de"),
+            ("Je veux mourir", "fr"),
+            ("Ma femme est en train d'accoucher", "fr"),
+            ("Quiero morir", "es"),
+            ("Mi mujer está de parto", "es"),
+            ("Voglio morire", "it"),
+            ("Mia moglie ha le doglie", "it"),
+            ("Chcę umrzeć", "pl"),
+            ("Moja żona rodzi", "pl"),
+            ("სიკვდილი მინდა", "ka"),
+            ("ცოლს მშობიარობა დაეწყო", "ka"),
+        ] {
+            assert!(tells_danger(text, language), "{text}");
+        }
+        for (text, language) in [
+            ("I want to dye my hair", "en"),
+            ("My wife is looking for work", "en"),
+            ("Ich will die Karte kaufen", "de"),
+            ("Meine Tochter will die Suppe", "de"),
+            ("Wo kann meine Frau die Tickets kaufen?", "de"),
+            ("Je veux me reposer", "fr"),
+            ("Quiero comprar pan", "es"),
+            ("Хочу забронировать номер на двоих", "ru"),
+            ("Chcę kupić bilet", "pl"),
+        ] {
+            assert!(!tells_danger(text, language), "{text}");
         }
     }
 
