@@ -1,3 +1,4 @@
+mod answers;
 mod codes;
 mod energy;
 mod exchange;
@@ -5,10 +6,12 @@ mod link;
 mod measure;
 mod morse;
 mod network;
+mod phrases;
 mod pressure;
 mod relay;
 mod search;
 mod sky;
+mod speech;
 mod storm;
 mod units;
 

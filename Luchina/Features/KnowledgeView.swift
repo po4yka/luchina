@@ -101,15 +101,39 @@ struct KnowledgeView: View {
     @State private var cache = GuideSearchCache()
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
+    @State private var speech = SpeechInput()
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
 
     private var words: String { String(query.trimmed.prefix(BookReader.queryLimit)) }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            // The best result of a changed query is at the start, and the list keeps its position without this.
+            list.onChange(of: words) { proxy.scrollTo(Self.start, anchor: .top) }
+        }
+    }
+
+    private static let start = "knowledge.start"
+
+    @ViewBuilder private var list: some View {
         // A signed update can withdraw a guide while this list is open.
         let revision = PackageStore.shared.guideRevision
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
-            EmergencyCall()
+            EmergencyCall().id(Self.start)
+            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
+                Section {
+                    NavigationLink(value: SearchTarget.question(words)) {
+                        DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")
+                    }
+                    .accessibilityIdentifier("answers.open")
+                }
+            }
+            // The urgent screen shows only what helps at once.
+            if session?.urgent == false, SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
+                Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
+            }
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
@@ -136,6 +160,9 @@ struct KnowledgeView: View {
             if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
+        .speechInput(speech, language: app.language.rawValue)
+        // The cover hides the stop button.
+        .onChange(of: opened != nil) { if $1 { speech.cancel() } }
         // A correction can replace the name of a place or a person.
         .autocorrectionDisabled()
         .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {

@@ -253,6 +253,8 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Search](SEARCH.md) describes the search in guides, the plan, maps and books.
 
+[Answers](ANSWERS.md) describes the passages for a question and the optional language model. [Translation](TRANSLATION.md) describes the translation of a text with iOS. [Speech input](SPEECH.md) describes how the core writes speech as text.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.

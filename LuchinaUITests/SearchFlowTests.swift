@@ -40,6 +40,24 @@ final class SearchFlowTests: XCTestCase {
         try Data(contentsOf: XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: type)))
     }
 
+    /// The list keeps its position, so the best guide of a changed query was above the visible part.
+    func testAChangedQueryShowsTheStartOfTheList() {
+        launch("en-001", ["-showHiddenGuides"])
+        app.openTab(4)
+        let field = app.searchFields.firstMatch, best = any("guide.home-fire")
+        tap(field)
+        field.typeText("fire")
+        XCTAssertTrue(best.appears())
+        for _ in 0 ..< 4 {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.55)).press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)))
+        }
+        XCTAssertFalse(best.exists && best.isHittable)
+        // The field keeps the cursor, and the query is never empty.
+        field.typeText(" home")
+        XCTAssertTrue(best.appears() && best.isHittable)
+        capture("changed query")
+    }
+
     func testFindsPublicSourcesWithALockedPlan() throws {
         let server = try PackageServer()
         defer { server.stop() }
