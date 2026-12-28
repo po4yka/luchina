@@ -101,15 +101,20 @@ final class AnswerFlowTests: XCTestCase {
     }
 
     func testAnUrgentAnswerIsVisibleWithTheLargestText() {
-        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
-        app.openTab(4)
-        tap(any("answers.open"))
-        ask("Папа упал и не дышит")
-        // No scroll: the user does not know that there is more below.
-        XCTAssertTrue(any("answers.urgent").becomesHittable(timeout: 10))
-        Thread.sleep(forTimeInterval: 1)
-        XCTAssertLessThanOrEqual(any("answers.urgent").frame.maxY, app.tabBars.firstMatch.frame.minY + 1)
-        capture("urgent large text")
+        // One number, several numbers, and no number.
+        for (locale, question, help) in [("ru-GE", "Папа упал и не дышит", "answers.urgent"), ("ru-KZ", "Папа упал и не дышит", "answers.urgent"),
+                                         ("en-001", "My father is not breathing", "answers.urgent.guide")] {
+            launch(locale, ["-showHiddenGuides", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+            app.openTab(4)
+            tap(any("answers.open"))
+            ask(question)
+            // No scroll: the user does not know that there is more below.
+            XCTAssertTrue(any(help).becomesHittable(timeout: 10), locale)
+            Thread.sleep(forTimeInterval: 1)
+            XCTAssertLessThanOrEqual(any(help).frame.maxY, app.tabBars.firstMatch.frame.minY + 1, locale)
+            capture("urgent large text \(locale)")
+            app.terminate()
+        }
     }
 
     func testTranslationExplainsWhatIsNotPossible() {
