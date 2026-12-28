@@ -182,6 +182,191 @@
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0133163b0d6c73a4",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope does not explicitly mention a headlock or something wrapped tightly around the neck. A reader may not recognise these as forms of neck pressure covered by the card.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, ru, low: “Предплечьем” means a forearm, which is narrower than “an arm” in English. The source also covers headlocks without specifying which part of the arm applies pressure.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, ru, low: “Несколько дней, недель или больше назад” is awkward and leaves the longer time interval unclear. “Несколько дней, недель или даже лет назад” would make the intended scope clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, both, medium: The card omits the explicit warning that there is no safe way to strangle someone and that every occurrence carries a risk to life. The warning about a fatal next attack does not fully convey the danger of the current or first attack.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 1, both, high: The card directs the reader to the unconscious-but-breathing card without warning that a person with trauma must not be moved into the recovery position. Neck compression can involve injury, so an unconditional referral could lead to an unsafe movement.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, high: The card does not explain that agonal breathing is abnormal and must not lead to the recovery-position pathway. An untrained reader could mistake gasping for normal breathing and delay CPR.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction omits using the phone speaker and checking breathing while waiting for the emergency call to be answered. A reader could wait until the call is complete before checking breathing.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, high: There is no alternative procedure for a lone rescuer without a phone or network connection. The source says to shout for help, continue assessing breathing, and leave briefly to summon help if nobody is likely to come, then immediately start CPR if indicated on return.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits shouting for nearby help and arranging for an automated external defibrillator to be found and used as early as possible. The referenced CPR cards are unavailable here, so their coverage of these actions cannot be verified.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, medium: The listed source section on recognising cardiac arrest is absent from the supplied passages. The available adult guidance supports CPR for an unresponsive person who is not breathing normally, but the specific child and infant CPR pathway cannot be verified from these excerpts.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to check the person and start CPR comes before the warning about an attacker who remains dangerous. A reader could approach the injured person while the attacker still poses a threat.",
+          "resolution": "No change. An unresponsive person needs the call first. Step 2 says to call also if the attacker is still a danger."
+        },
+        {
+          "text": "Step 1, ru, low: “СЛР” is not expanded. An untrained reader may not understand the abbreviation during an emergency.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, en, low: “CPR” is not expanded. An untrained reader may not understand the abbreviation during an emergency.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, both, high: The stroke warning omits difficulty understanding speech. The source says to call the emergency number for this sign even if the person can speak clearly.",
+          "resolution": "No change. Step 3 sends a confused person to a hospital at once, and step 2 gives three clear signs of a stroke."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the practical checks of asking the person to smile and raise both arms. It also does not identify a drooping mouth or eye as a possible stroke sign, which could make less obvious weakness harder to recognise.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, ru, low: “Перекосило лицо” does not explicitly convey the English condition that one side of the face droops. It may suggest a more obvious distortion than the drooping of an eye or mouth described in the source.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, high: The hospital instruction for weakness or changed breathing overlaps with the emergency-call instruction for arm weakness or difficulty breathing. The card does not explicitly say that the emergency-call instruction takes priority when both apply.",
+          "resolution": "No change. Step 2 with the emergency call comes before step 3."
+        },
+        {
+          "text": "Step 3, both, medium: The card directs everyone with a listed condition to a hospital immediately. The sources specify urgent care or offer several options, including a doctor, an urgent medical centre, a hospital or an ambulance, particularly for pregnancy and swelling.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, both, medium: The card treats any change in breathing as an immediate hospital indication. MEDSAC specifies a significant change in breathing, while the other passages identify breathing difficulty or worsening symptoms.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, both, medium: Loss of bladder or bowel control is a serious sign of oxygen deprivation, but the supplied passages do not explicitly make it an independent indication for immediate hospital attendance. The card assigns a more specific level of care than the source gives.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, both, medium: The scope includes events from many years ago, but the instruction does not distinguish recent fainting, loss of bladder or bowel control, or pregnancy at the time of the event from remote or unrelated circumstances. A reader could interpret a resolved event years ago or a later pregnancy as requiring immediate hospital attendance now.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, medium: The urgent neurological warning is narrower than the source's general category of neurological symptoms. The card does not mention memory changes or explain that loss of consciousness can occur as a delayed collapse.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The symptom list omits neck pain, painful breathing, vision or hearing disturbances, agitation, nausea and vomiting. Readers may not recognise these as possible effects of neck compression when deciding whether the later advice about new symptoms applies.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, ru, low: “Изменились голос или дыхание” has awkward number agreement with alternatives joined by “или”. “Изменился голос или изменилось дыхание” makes it clearer that either change is sufficient.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: “Отекла шея или язык” makes the feminine verb appear to apply to the masculine noun “язык”. “Отекла шея или отёк язык” avoids the agreement problem.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: “Непроизвольно вышла моча или кал” is awkward and uses a feminine verb with alternatives of different genders. A direct description of losing control of the bladder or bowel would be clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The starting point for the first 24 hours without driving is implicit. Because the card also covers remote events, a reader could count from the medical visit or from reading the card instead of from the neck compression.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the advice to avoid contact sports for several weeks. This is a specific recovery precaution in the source.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: The card omits physical and emotional rest, taking a few days off work or school if needed, and returning to gentle exercise when ready.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, both, medium: The source identifies involuntary urination or defecation as a serious sign of oxygen deprivation. “This can mean” and “Это может означать” weaken that warning and leave unclear which of the preceding events the explanation refers to.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, ru, low: “Непроизвольно вышла моча или кал” repeats the awkward wording and gender agreement problem from step 3.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explain that oxygen deprivation can cause confusion and incomplete memory of the attack. A person who cannot give a clear account may not recognise this as a possible effect of the injury.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to get immediate medical help for any new or worsening symptom applies without a time limit. The source distinguishes immediate help for worsening symptoms in the first few days from seeking help for ongoing concerns weeks or months later.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly warn that swelling around the windpipe can worsen over time or that a stroke can occur days, weeks or months after the attack. The general warning about delayed symptoms loses these specific dangers.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits possible psychological and cognitive effects, including flashbacks, sleep problems, anxiety, memory problems and difficulty concentrating. It also omits the advice to seek help if psychological symptoms are severe or do not start to settle after several weeks.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, ru, low: “Через часы” is unnatural in this context. “Через несколько часов” would convey the delay more clearly.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The privacy warning is limited to someone looking at the phone and finding notes. The source also warns that someone with access to a phone or computer can inspect browsing history, that it cannot be completely erased, and that a friend's phone or a public computer may be safer when seeking help online.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to write down symptoms and injuries comes before the privacy precaution and gives no option to avoid making a record if there is no safe place to keep it. An abuser could discover the record before it is secured.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The source about device access specifically discusses browsing history. It does not establish that storing notes in a place another person cannot see is sufficient protection against someone who has access to the device.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 8, both, medium: The card recommends contacting police or a support service without connecting that action to the device-safety warning. A person using a monitored device to look for help could expose that activity to the abuser.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The source says people who strangle someone once are very likely to do it again. “Likely” and “скорее всего” reduce the stated strength of the recurrence warning.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the specific warning that strangulation by a controlling partner is associated with an increased risk of being killed by that partner in the future. The warning about a fatal next episode does not fully describe the broader risk of future violence.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: “Support service” and “служба поддержки” are vague, especially in an app where they could mean technical support. The sources identify specialist services for people experiencing abuse or violence.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, en, low: “Not sure about the police” is less precise than the Russian wording and the source. The intended uncertainty concerns whether to report the attack to the police.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
     }
   ],
   "decision": null
