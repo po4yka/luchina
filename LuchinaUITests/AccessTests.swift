@@ -402,7 +402,8 @@ final class AccessTests: XCTestCase {
             // The tools update during this time.
             XCTAssertFalse(app.buttons["Start the rhythm"].appears(timeout: 3))
             XCTAssertTrue(app.buttons["Stop the rhythm"].exists)
-            for _ in 0 ..< 3 where !app.buttons["public.close"].exists { app.navigationBars.buttons.firstMatch.tap() }
+            // Wait for the end of the animation. Without the wait, a second tap closes Urgent.
+            for _ in 0 ..< 3 where !app.buttons["public.close"].appears(timeout: 2) { app.navigationBars.buttons.firstMatch.tap() }
             app.buttons["public.close"].tap()
             XCTAssertTrue(app.buttons["public.close"].disappears())
         }
