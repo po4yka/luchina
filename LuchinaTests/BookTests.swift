@@ -149,7 +149,8 @@ private func use(_ url: URL) async -> Bool {
 }
 
 @MainActor @Suite struct BookBrowserTests {
-    private func wait(_ limit: Duration = .seconds(15), _ condition: () async -> Bool) async throws {
+    /// A busy CI computer needed 16 seconds to start the process of a web page. The wait stops as soon as the condition is true.
+    private func wait(_ limit: Duration = .seconds(60), _ condition: () async -> Bool) async throws {
         let end = ContinuousClock.now + limit
         while await !condition() {
             try #require(ContinuousClock.now < end)
