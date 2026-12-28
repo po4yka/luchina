@@ -1,5 +1,5 @@
 {
-  "content": "970dbab9b6b544eb",
+  "content": "1f766ede366815bd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -86,6 +86,87 @@
         },
         {
           "text": "Interface, both, minor: The card metadata gives 2026-12-27 as the publication date of all three sources, the same as the check date. The supplied source texts show no publication date; for Toronto this date appears only as the capture time.",
+          "resolution": "No change. The page prints no date. The format then uses the date checked, and the pull request names these pages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "970dbab9b6b544eb",
+      "findings": [
+        {
+          "text": "Step 1, both, minor: The card omits the Toronto step to make noise and scream to create witnesses and deter the robber. PSNI also says to call out if other people are near, but in its section on being followed. If the omission is deliberate because noise can escalate the violence, record that decision.",
+          "resolution": "No change. Noise conflicts with the advice of two sources to comply and not to resist. The guide keeps the safer advice."
+        },
+        {
+          "text": "Step 1, both, minor: \"Give the robber what they demand\" / \"Отдайте то, что требуют\" has no limit to things. A frightened person can read it as full compliance with any demand, such as going somewhere with the robber; Toronto and PSNI speak only of items and valuables, although Long Beach says to comply with demands.",
+          "resolution": "Corrected. The step now speaks only of things."
+        },
+        {
+          "text": "Step 2, both, minor: The source limits this advice to following a suspect out of a business or home. The card applies it to every robbery, which is sensible but wider than the cited passage.",
+          "resolution": "No change. The reason in the source, that the police must catch the suspect, applies in each place."
+        },
+        {
+          "text": "Step 3, both, minor: The order can be read as: call first, where you stand, and go to a safe place only to wait. If the robber is still near, moving to safety first is safer; Toronto gives the call and the safe place together, and PSNI (for being followed) puts the safe location first.",
+          "resolution": "No change. The call comes after the robber is gone or after the reader got away."
+        },
+        {
+          "text": "Step 3, both, minor: The condition \"as soon as the robber is gone or you got away\" is not stated in this form. Long Beach says \"After a robbery\", but Toronto says to call immediately without a condition, so \"or you got away\" is the card's own addition.",
+          "resolution": "No change. The condition keeps the reader from a call in front of the robber."
+        },
+        {
+          "text": "Step 3, both, minor: The phone is often the stolen item, but the card does not say what to do without one, for example to ask a passerby or go to an open business for help. Toronto gives this kind of help-seeking only for a person who is being followed.",
+          "resolution": "No change. The reader has the phone with this guide. The source has no advice for this case."
+        },
+        {
+          "text": "Step 3, ru, minor: \"Вы ушли от него\" (you walked away from him) is weaker than \"you got away\" (you escaped). \"Вы в безопасности\" or \"вам удалось уйти\" would be clearer.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 4, both, minor: The severe bleeding instruction comes only after the call and after \"wait for the police\". A reader who follows the steps in order can delay the control of life-threatening bleeding.",
+          "resolution": "Corrected. The step now says to use the other card at once and not to wait for the police."
+        },
+        {
+          "text": "Step 4, both, minor: The sentence about severe bleeding and the other card is not supported by the cited passage, which says only to seek medical attention if injured. It is an internal cross-reference without a source.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Step 5, both, minor: \"Immediately write down\" / \"Сразу запишите\" competes with the call, the safe place and medical help in steps 3 and 4. It is not clear that writing comes after them, so a reader can stop to write while still in danger.",
+          "resolution": "Corrected. The step now starts when the reader is safe."
+        },
+        {
+          "text": "Step 5, both, minor: Toronto says to make a mental note of the description, and Long Beach says to be a good witness during the robbery. The card gives only the later writing step, so the advice to notice details at the time is lost.",
+          "resolution": "No change. The step for the time after the robbery is sufficient, and safety is first during it."
+        },
+        {
+          "text": "Step 5, both, minor: The card says \"build\" / \"телосложение\" where the source says weight. The meaning is close, but it is not the listed item.",
+          "resolution": "No change. The build shows the weight that a witness can see."
+        },
+        {
+          "text": "Step 5, both, minor: The list covers only the robber, the vehicle and the time. Long Beach also asks for everything about the crime itself, so what happened and what was taken are not prompted.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, minor: \"Транспорт\" is less specific than \"vehicles\" and can be read as public transport. \"Машину или другой транспорт\" would be clearer.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, both, minor: The passage speaks of stolen documents and lists only identity and government documents. \"Bank cards\" is an inference from \"Financial Institutions\", and the card does not say to have the cards blocked.",
+          "resolution": "No change. The source names financial institutions, and a bank decides how to protect the cards."
+        },
+        {
+          "text": "Scope, ru, minor: \"Силой или угрозой\" is slightly unnatural; \"силой или угрозами\" reads more clearly. The meaning is the same as in English.",
+          "resolution": "Corrected in the scope."
+        },
+        {
+          "text": "Interface, both, minor: English calls the item a \"Luchina guide\", but Russian calls it \"Карточка\", and step 4 calls it a \"card\" in English. The two English names can make a reader unsure what to look for.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: In the card metadata, all three sources have \"published\" 2026-12-27, the same as the check date. No supplied source text states a publication date; for Toronto this is the capture date, so the value is unsupported if the app shows it.",
           "resolution": "No change. The page prints no date. The format then uses the date checked, and the pull request names these pages."
         }
       ]

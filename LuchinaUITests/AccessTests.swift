@@ -183,7 +183,7 @@ final class AccessTests: XCTestCase {
             if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
                 XCTAssertTrue(app.buttons["public.close"].appears(), start)
-                XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
+                XCTAssertTrue(app.buttons["public.close"].stays(for: 2), start)
                 app.buttons["public.close"].tap()
                 XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
             }
@@ -728,7 +728,7 @@ final class InventoryFlowTests: XCTestCase {
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: -0.8)).tap()
         field.typeText("2")
         swipeFormDown()
-        XCTAssertFalse(save.disappears(timeout: 2))
+        XCTAssertTrue(save.stays(for: 2))
         XCTAssertEqual(field.value as? String, "2")
         tap(app.buttons["editor.cancel"])
         XCTAssertTrue(discard.appears())
@@ -889,6 +889,11 @@ extension XCUIElement {
     }
 
     func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
+    /// An animation can hide an element for a moment, so this reads it only at the end.
+    func stays(for seconds: TimeInterval) -> Bool {
+        Thread.sleep(forTimeInterval: seconds)
+        return exists
+    }
     /// The new value can come after the tap.
     func shows(_ value: String, timeout: TimeInterval = 8) -> Bool {
         let change = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: self)
