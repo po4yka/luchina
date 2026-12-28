@@ -1,5 +1,5 @@
 {
-  "content": "cba2983fbca30f11",
+  "content": "eb88f64ae0b1d4ab",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -322,6 +322,39 @@
         {
           "text": "Step 9, both, 2 low: No bare hands for chemicals and vomit in step 9.",
           "resolution": "No change, the source does not support this. This is about collecting items, not about first aid, and is a safe precaution decided earlier."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cba2983fbca30f11",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card offers immediate transport to hospital before checking responsiveness and breathing. A reader could start transporting someone who needs immediate CPR.",
+          "resolution": "No change, the card already covers this. Step 2 is the check of response and breathing, and the call stands first."
+        },
+        {
+          "text": "Step 1, 6, both, 3 high: Order of the call and the rinse",
+          "resolution": "No change, the card already covers this. Steps 6 and 7 ask for the rinse and the call at once and for more rinsing until help comes."
+        },
+        {
+          "text": "Step 5, both, high: The opioid instructions omit reassessment after naloxone and continued observation until emergency assistance arrives. The earlier general instruction to watch breathing does not clearly tell the helper to check the person's response again after treatment or remain with them.",
+          "resolution": "No change, the card already covers this. Step 2 says to watch the breathing, and the operator stays on the line."
+        },
+        {
+          "text": "Step 6, both, medium: The supplied passages give different rinsing durations that may apply to chemical eye burns. The eye injuries passage specifies at least 20 minutes, while the chemical burns passage includes eyes and gives about 1 hour for the affected area without an explicit eye exception. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, ru, medium: «Пока помощь не примут медики» reverses the intended meaning by making medical staff the recipients of help. «Пока медики не возьмут оказание помощи на себя» would convey the English instruction.",
+          "resolution": "Corrected. English and Russian differ: the Russian words turned the meaning round and now say that medical staff take over."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 17 medium, 9 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

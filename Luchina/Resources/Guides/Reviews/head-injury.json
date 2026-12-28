@@ -363,6 +363,39 @@
           "resolution": "No change, left out on purpose. Step 11 keeps the main limits."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "25b7324111bcb915",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card directs the reader to check breathing and start CPR before explaining how to check and open the airway or turn a face-down person. A reader who follows the steps in order may miss the necessary airway and positioning instructions before starting CPR.",
+          "resolution": "No change, the card already covers this. The next step holds the airway and a person who lies face down."
+        },
+        {
+          "text": "Step 3, both, high: For an unresponsive person lying face down, the card omits the explicit instruction to check whether the airway is open and hold the neck stable before deciding whether to roll them. An untrained reader may not know how to decide whether the turn is necessary.",
+          "resolution": "No change, left out on purpose. The step names the cases for the turn and keeps the head in line, as decided before."
+        },
+        {
+          "text": "Step 3, both, medium: The referral to the unconscious-but-breathing card does not identify the spinal injury precautions for turning the person. St John Ambulance permits a recovery position when the airway cannot be maintained, with specific precautions, while RCUK generally advises against the recovery position in trauma. The referral could be unsafe if the linked card gives only the standard technique. RCUK and St John differ on turning after trauma, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The emergency criteria omit someone who looks very drowsy but has not yet repeatedly fallen asleep or become unable to keep their eyes open. The CDC identifies very marked drowsiness itself as a danger sign requiring immediate emergency help.",
+          "resolution": "No change, left out on purpose. The step names a person who keeps falling asleep or cannot keep the eyes open."
+        },
+        {
+          "text": "Step 8, both, high: The option to go directly to an emergency department after regaining consciousness does not exclude people who also have an emergency sign from steps 5–7 or a suspected neck injury. Readers could choose private transport despite an earlier instruction to call the emergency number.",
+          "resolution": "No change, left out on purpose. The earlier steps call the emergency number for these signs before the reader comes to this step."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 15 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

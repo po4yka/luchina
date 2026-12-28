@@ -227,6 +227,27 @@
           "resolution": "Corrected. The source keeps the hands close to the chest and lands with feet together."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9f792ca0584826d2",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The card applies the 10-metre distance to shuffling away on foot. Seattle specifies at least 20 feet for this situation, while BC Hydro gives the larger 10-metre general exclusion distance. The card adopts the more conservative limit. Seattle City Light says at least 20 feet, BC Hydro says 10 metres.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The card says to stay away from a person who received a shock but omits the explicit minimum distance of 10 metres (33 feet) from that person. Step 1 gives distances from the line and certain vehicles only.",
+          "resolution": "No change, left out on purpose. Step 1 gives the distance from the line and from each thing it touches; the step forbids to touch the person."
+        },
+        {
+          "text": "Step card, 1, 2, 4, 5, 6, 7, 9, both, 12 medium, 9 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

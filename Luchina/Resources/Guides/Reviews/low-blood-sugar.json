@@ -1,5 +1,5 @@
 {
-  "content": "703c1af7db8f565c",
+  "content": "a63c3c9a6c68a513",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -350,6 +350,55 @@
         {
           "text": "Step 7, both, low: When measurement is impossible, the card permits food as soon as the person is better. RCUK specifies recovery from symptoms before the snack, while the NHS permits improvement together with a confirmed reading above 4 mmol/L.",
           "resolution": "No change, the source does not support this. Step 7 asks for improvement and a reading if one is possible, which fits both sources."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "703c1af7db8f565c",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The referral to the recovery-position card applies only to someone who does not respond at all. RCUK also recommends the recovery position for people with reduced responsiveness who do not need CPR, subject to the breathing and trauma exceptions.",
+          "resolution": "No change, left out on purpose. A person who still responds gets the emergency call in this card, as decided before."
+        },
+        {
+          "text": "Step 2, en, high: “You can use their glucagon injection” may be understood as having access to it. The NHS explicitly requires that the rescuer know how to use it, which the Russian version states more clearly.",
+          "resolution": "Corrected. English and Russian differ: the English step now asks that the reader knows how to use the injection."
+        },
+        {
+          "text": "Step 2, ru, high: “Не пришёл в себя” can mean that the person has not regained consciousness. Someone who wakes but remains confused or responds abnormally may therefore miss the 10-minute escalation that the English text describes as failure to recover.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now asks for full recovery."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the instruction to stay with the person until they have fully recovered. A rescuer may leave someone who has only started to recover after glucagon.",
+          "resolution": "No change, left out on purpose. The operator is on the line and gives the next acts."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: Amount of sugar for each case",
+          "resolution": "No change, left out on purpose. The card keeps the amounts that a source gives and does not calculate other ones."
+        },
+        {
+          "text": "Step 4, both, high: “Part in the cheek” and “часть за щеку” omit the instruction to hold some gel in the cheek and swallow the rest. A reader cannot tell what to do with the remaining gel.",
+          "resolution": "No change, left out on purpose. A part in the cheek means that the person swallows the other part."
+        },
+        {
+          "text": "Step 5, both, high: The immediate call for someone responding abnormally who has been drinking alcohol or lacks usable glucagon comes after measurement and oral treatment. Someone who still responds and can swallow may therefore have emergency help delayed.",
+          "resolution": "No change, the card already covers this. Step 1 calls for a person who does not respond or cannot swallow."
+        },
+        {
+          "text": "Step 6, both, high: The sequence can make the rescuer wait 15 minutes and then another 10 minutes before calling despite no improvement. RCUK says to call if the condition does not improve and does not require waiting for a second treatment to fail.",
+          "resolution": "No change, left out on purpose. The sources give both times in this order, as decided before."
+        },
+        {
+          "text": "Step 6, both, high: The repeat-dose instruction checks safe swallowing but omits the explicit requirement that the person be awake. The instruction to return to step 1 if responsiveness is lost appears only after the repeat dose and further wait.",
+          "resolution": "No change, the card already covers this. The step asks for safe swallowing and sends back to step 1 if the person stops responding."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, both, 15 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

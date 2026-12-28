@@ -271,6 +271,31 @@
           "resolution": "No change, the source does not support this. It matches the English exclusions of severe difficulty and other emergency signs."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "219cbe26e1ddb47f",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card does not explicitly identify chest discomfort without pain or pain in the back, shoulders or upper abdomen as possible heart attack symptoms. Readers with these symptoms may not recognise the need for emergency help.",
+          "resolution": "No change, left out on purpose. The step calls for any chest pain and also for a possible heart attack without strong pain."
+        },
+        {
+          "text": "Step 4, both, high: Dose of a medicine is not in the card",
+          "resolution": "No change, left out on purpose. The app never gives a dose; the operator gives it, as decided before."
+        },
+        {
+          "text": "Step 7, both, high: The urgent advice route excludes all chest pain and omits the NHS triggers of chest pain with nausea, vomiting or an unusually fast, slow, skipping or fluttering heartbeat. A reader who does not recognise the pain as cardiac and does not suspect a heart attack may find no instruction to seek help. RCUK says to call for chest pain that sounds cardiac and NHS names a lower level for these cases.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, both, 8 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

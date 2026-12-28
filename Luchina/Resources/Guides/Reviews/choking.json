@@ -1,5 +1,5 @@
 {
-  "content": "b54d2eefe393943a",
+  "content": "88415de3ce764112",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -545,6 +545,43 @@
         {
           "text": "Step 10, both, 2 low: Examination is wider and stronger than the adult source.",
           "resolution": "No change, the source does not support this. A stricter examination rule causes no harm."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b54d2eefe393943a",
+      "findings": [
+        {
+          "text": "Step 1, ru, low: The Russian instruction to monitor the cough omits the English instruction to stay with the person. The NHS explicitly says not to leave a coughing child.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to stay."
+        },
+        {
+          "text": "Step 2, both, high: A rescuer could interpret failure to answer the choking question as unresponsiveness and start CPR on a conscious person who cannot speak. The card does not explain how to check responsiveness, including the verbal and tactile check specified for children.",
+          "resolution": "No change, left out on purpose. A person who cannot speak but stands and coughs is conscious; the card keeps the order of RCUK."
+        },
+        {
+          "text": "Step 3, both, high: Steps 3–6 apply loud breathing or crying as independent reasons to stop treatment in adults as well as children. These signs are given only in the paediatric passage, while the adult guidance requires relief of the obstruction or a return to effective coughing.",
+          "resolution": "No change, left out on purpose. The signs show an open airway at each age, as decided before."
+        },
+        {
+          "text": "Step 4, ru, low: The Russian version prescribes kneeling behind a child, while the English version allows standing or kneeling. It also omits the explicit direction to lean the person forward.",
+          "resolution": "Corrected. The Russian step now names the forward lean; to kneel behind a child is right."
+        },
+        {
+          "text": "Step 4, ru, low: The fragment 'Кулак между пупком и грудиной, не на рёбра, обхватите рукой' mixes an implied placement instruction with an imperative and omits 'другой'. It is less clear than the English instruction to position the fist and grasp it with the other hand.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now names the other hand."
+        },
+        {
+          "text": "Step 8, both, high: After opening the airway, the card directs the rescuer straight to rescue breaths without checking breathing or signs of life, even if the object has just been removed. The choking passage calls for immediate breaths on loss of consciousness, but the general paediatric guidance specifies a check of no more than 10 seconds and different care for an unresponsive child who is clearly breathing effectively.",
+          "resolution": "No change, the source does not support this. The choking passage asks for the breaths at once when the child becomes unconscious."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 18 medium, 16 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "d45ef05882489654",
+  "content": "8b1ce5f4d79b24ce",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -253,6 +253,47 @@
         {
           "text": "Step 9, both, low: The card combines the requirement to have a suspected unsafe appliance checked with a requirement to repair a leak. HSE requires an appliance check even when no leak has been confirmed, so the combined condition is unclear if the specialist finds no leak.",
           "resolution": "No change, the card already covers this. Step 9 keeps the appliance unused until the specialist has checked it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d45ef05882489654",
+      "findings": [
+        {
+          "text": "Step 1, 3, both, 2 high: Uncontrolled leak, fire or explosion before the indoor step",
+          "resolution": "No change, the card already covers this. Step 1 sends the reader out for a strong smell, a hiss, a fire, an explosion or any doubt."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the specific instruction to call the emergency number if gas can still be smelled after the supply has been turned off. An untrained reader may not recognise this as an uncontrolled leak and may call only the gas service.",
+          "resolution": "No change, left out on purpose. Step 4 calls the gas emergency service in each case and the emergency number for an uncontrolled leak."
+        },
+        {
+          "text": "Step 4, both, high: The emergency call for a fire, explosion or uncontrolled leak appears after three steps and has no explicit urgency. Queensland calls for immediate notification, so the card should make clear that the reader must call as soon as they are away from the gas.",
+          "resolution": "No change, the card already covers this. Step 1 sends the reader out at once for these cases, and the call is the next act outside."
+        },
+        {
+          "text": "Step 6, both, 2 high: Help for a sick person on the way out",
+          "resolution": "No change, left out on purpose. The step says to take the person along and never to go back."
+        },
+        {
+          "text": "Step 6, both, high: The card does not clearly direct the reader to call the emergency number for a person who is ill. Step 4 allows a call to the gas service alone, and telling that service about symptoms may be mistaken for obtaining medical help.",
+          "resolution": "No change, the card already covers this. The step names the emergency service."
+        },
+        {
+          "text": "Step 6, ru, 1 medium, 1 low: The Russian step did not name the emergency service, and one pronoun was unclear",
+          "resolution": "Corrected. English and Russian differ: the step now names the service and the person who remains inside."
+        },
+        {
+          "text": "Step 7, both, high: For a person who responds poorly or not at all but breathes normally, the card gives only a link to another card. It does not make clear that emergency medical help is needed if the reader has so far contacted only the gas service.",
+          "resolution": "No change, the card already covers this. The named card starts with the call to the emergency number."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 9, both, 14 medium, 9 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

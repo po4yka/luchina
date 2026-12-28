@@ -1,5 +1,5 @@
 {
-  "content": "9eaea0dd046ca14f",
+  "content": "93db62defb4550af",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,6 +249,35 @@
         {
           "text": "Step 9, both, medium: The first aid instructions do not explicitly require checking that the scene is safe before approaching the person or starting CPR. Although this step follows the evacuation instructions, a reader who goes directly to it could attempt treatment in danger.",
           "resolution": "No change, the card already covers this. The earlier steps move the reader and the person out before step 9."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9eaea0dd046ca14f",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The small-fire exception can be read as permission to fight a small pan fire. The Home Office explicitly says not to tackle a pan fire yourself, regardless of its size, and prohibits water on any burning pan, not just burning oil.",
+          "resolution": "No change, the card already covers this. The step sends the reader to the kitchen fire card for a burning pan."
+        },
+        {
+          "text": "Step 4, both, medium: The absolute ban on lifts omits the USFA exception when the fire department directs residents to use one. Fire Kills supports the absolute ban, so the passages differ on this point. USFA and Fire Kills differ on the lift, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The instruction to block gaps does not mention ventilation openings. Ready.gov explicitly says to cover vents as well as cracks around doors to keep smoke out.",
+          "resolution": "No change, the card already covers this. The step says to block the gaps, and the card for trapped people names the vents."
+        },
+        {
+          "text": "Step 8, both, high: The card does not say to keep rolling until the flames are out. “Then use the card” could prompt someone to stop rolling and consult the app while their clothes are still burning.",
+          "resolution": "Corrected. Danger: a reader could stop too early. The step now says to roll until the fire is out, as Ready.gov says."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 9 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

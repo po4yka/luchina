@@ -1,5 +1,5 @@
 {
-  "content": "30140768b75c4da2",
+  "content": "1fbfe52c183d90da",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -233,6 +233,31 @@
         {
           "text": "Step 8, both, low: “Anything that is charging” and “то, что заряжается” can be understood to mean only the battery or device receiving the charge. The source explicitly prohibits covering the charger as well.",
           "resolution": "No change, left out on purpose. Do not cover anything that is charging takes in the charger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "30140768b75c4da2",
+      "findings": [
+        {
+          "text": "Step 4, ru, medium: The Russian version omits the explicit instruction to open the window before calling for help. “Зовите в окно на помощь” does not make this action clear.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to open the window."
+        },
+        {
+          "text": "Step 6, both, high: “Go away from it” and “отойдите подальше” can mean stepping back while remaining in the same area. The source explicitly instructs readers to leave the area.",
+          "resolution": "No change, the card already covers this. The step says to go away from the battery, and step 1 sends everybody out for smoke or fire."
+        },
+        {
+          "text": "Step 6, both, high: The explicit prohibition on using or charging a battery covers only the second list of danger signs. Readers might resume charging a battery that was hot, swollen, noisy or unusually smelly after switching it off and unplugging it.",
+          "resolution": "No change, the card already covers this. The first sentence already says to stop using it at once and to unplug it."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, both, 1 high, 12 medium, 16 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

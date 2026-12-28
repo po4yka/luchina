@@ -352,6 +352,35 @@
           "resolution": "No change, the card already covers this. Step 9 asks for hospital treatment in English and for a hospital in Russian."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5956a9e9207910b1",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card permits the reader to inject if they believe they know how, without requiring training or direction from emergency services. RCUK specifies self-administration or administration by a trained person and allows emergency services to direct an untrained helper.",
+          "resolution": "No change, the card already covers this. The step tells a person who does not know how to call first and to follow the operator, as RCUK allows."
+        },
+        {
+          "text": "Step 2, ru, medium: «Есть автоинъектор с адреналином» omits the English condition that the person has the injector. It could be read as permission to use any available injector, including one belonging to someone else.",
+          "resolution": "No change, left out on purpose. The next sentence speaks of the person and the source allows the injector of that person; no other injector is named."
+        },
+        {
+          "text": "Step 2, both, medium: The card generally puts injection before the emergency call and trigger removal. This follows the NHS injection-first sequence, but RCUK lists calling, positioning and removing the trigger before injection. The card also puts starting the timer and initial positioning before the call, which can delay it beyond the NHS sequence. NHS puts the injection first and RCUK lists the call first, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, low: The second-dose condition matches RCUK's instruction for persistent symptoms but differs from the NHS condition of no improvement. If symptoms have improved but remain present, the card directs a second dose while the NHS wording does not. NHS says not improved and RCUK says persist, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 6, 7, both, 12 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

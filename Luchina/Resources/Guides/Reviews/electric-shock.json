@@ -1,5 +1,5 @@
 {
-  "content": "1936a3bc9c767792",
+  "content": "dbc0bc969b216b48",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -318,6 +318,47 @@
         {
           "text": "Step 9, both, medium: The card advises going to an emergency department without warning people with electrical burns against driving themselves. The NHS explicitly instructs them to have someone else drive or call an ambulance.",
           "resolution": "No change, left out on purpose. The advice not to drive is left out of step 9."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1936a3bc9c767792",
+      "findings": [
+        {
+          "text": "Step 3, both, low: The card selects more than 10 metres as a single minimum distance. Better Health Channel says more than 8–10 metres and Healthdirect says at least 6 metres. The card uses the more conservative end of the available guidance. Better Health and Healthdirect give different distances, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, high: The instruction to shuffle away with tiny steps is unsupported by the supplied passages. The only specific escape technique given is to jump with feet close together when an immediate hazard forces someone to leave a vehicle.",
+          "resolution": "No change, left out on purpose. BC Hydro and Seattle City Light, the sources of the card for a fallen line, give this way to leave."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to shuffle away if nearer than 10 metres has no exception for someone inside a vehicle with a power line over it. The source says to stay inside unless an immediate hazard makes that impossible, so following this step before opening the linked card could be dangerous.",
+          "resolution": "Corrected. Danger: the step now speaks only of a reader on foot. A person in a car must stay inside."
+        },
+        {
+          "text": "Step 4, both, high: The initial assessment omits an explicit airway check before assessing breathing. The first mention of an open airway comes in step 5, after the reader has already had to decide whether breathing is normal.",
+          "resolution": "No change, left out on purpose. The call and resuscitation need only no response and no normal breathing; the next step holds the airway."
+        },
+        {
+          "text": "Step 5, ru, low: “Не поворачивайте его на бок” prohibits turning the person onto their side. The English wording “do not turn them” prohibits turning in any direction, which matters if the person is face down.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now forbids each turn while the airway is open."
+        },
+        {
+          "text": "Step 6, both, medium: The card makes the ambulance call conditional on listed symptoms or circumstances. Healthdirect gives conditional criteria, but Better Health Channel includes an ambulance call in its general first-aid sequence without those restrictions. Better Health calls an ambulance for each shock and Healthdirect lists signs, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, high: The card permits movement to keep the airway open but gives no warning to keep the neck stable and aligned or to get help when rolling an unresponsive person from face down onto their back. These precautions matter if the reader must move someone after a fall.",
+          "resolution": "No change, the card already covers this. The card for an unconscious person who breathes holds the care of the neck and the turn."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 16 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

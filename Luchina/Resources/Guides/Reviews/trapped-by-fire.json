@@ -1,5 +1,5 @@
 {
-  "content": "8384504decedf365",
+  "content": "073b87bc1df92c53",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -156,6 +156,31 @@
         {
           "text": "Step 7, both, medium: The card does not tell readers to call the emergency number once outside if they could not call from the room. Step 1 allows for a room without a phone, so the fire could remain unreported.",
           "resolution": "No change, left out on purpose. Step 3 gives the call; a rare case without a phone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8384504decedf365",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The unconditional instruction to gather everyone could lead a reader to try to reach someone who is inaccessible. The card does not make clear that readers should report that person's location instead of continuing an unsafe rescue attempt.",
+          "resolution": "No change, left out on purpose. The step gathers the people who are near, and step 3 tells the operator where the others are."
+        },
+        {
+          "text": "Step 5, both, high: The card limits the instruction to wait for rescue to people two or more floors above ground level. Fire Kills says to wait on any upper floor, while the Home Office allows possible window escape from one floor above ground. The card resolves this safety-critical difference without retaining the more cautious instruction for that floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, en, medium: “Only from the ground floor or one floor above may you get out” can sound like permission to escape from either floor. The Home Office says escape may be possible, and the Russian version retains that uncertainty with «иногда».",
+          "resolution": "Corrected. English and Russian differ: the English step now says that this is possible only sometimes."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 7, both, 10 medium, 5 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

@@ -280,6 +280,39 @@
           "resolution": "No change, the source does not support this. RCUK trauma rule supports turning only an uninjured person."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "101afcf0362886aa",
+      "findings": [
+        {
+          "text": "Step 4, both, high: The card says that side-turning instructions apply only from age one, but step 3 sends an injured infant directly to steps 8–10, where step 9 instructs the reader to turn an injured person onto their side. The passages do not resolve how to apply that manoeuvre to an injured infant.",
+          "resolution": "No change, left out on purpose. No passage gives a separate turn for an infant with an injury; the operator directs this rare case."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the instruction to consider opening the airway with a jaw thrust while keeping the neck neutral. Together with the absolute prohibition on head tilt, this leaves the reader without the source's airway-opening option before proceeding to a roll.",
+          "resolution": "No change, left out on purpose. The jaw thrust needs training, as decided before."
+        },
+        {
+          "text": "Step 8, both, high: The face-down turning instruction does not explicitly require the person to be unresponsive. The source limits this manoeuvre to an unresponsive person and warns against forcing an uncooperative person into any position.",
+          "resolution": "No change, the card already covers this. The step speaks of a person who does not respond, and step 3 forbids force."
+        },
+        {
+          "text": "Step 9, both, high: The passages conflict on turning an injured person onto their side. St John Ambulance directs a recovery position for suspected spinal injury when the airway cannot stay open, while RCUK prohibits the recovery position in trauma and describes other airway measures. The card adopts the exception and extends it to any injury without resolving that conflict. RCUK excludes trauma, St John permits the position when the airway does not stay open.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, 2 high: Turn without a team, and the head in line",
+          "resolution": "No change, the card already covers this. The step turns the whole body in one piece, and a helper holds the head and neck."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 13 medium, 14 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

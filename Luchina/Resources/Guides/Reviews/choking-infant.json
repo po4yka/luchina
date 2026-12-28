@@ -1,5 +1,5 @@
 {
-  "content": "1b737b2b13e22242",
+  "content": "b28deeaca8200b84",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -297,6 +297,35 @@
         {
           "text": "Step 6, both, 3 high, 1 medium: Breath technique, chest that does not rise, compressions only and card change.",
           "resolution": "Corrected. The CPR card named in step 6 holds these as recorded before; I did not reread it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1b737b2b13e22242",
+      "findings": [
+        {
+          "text": "Step 3, ru, high: The condition 'кашляет слабо или беззвучно' excludes an infant who cannot cough at all and may exclude an infant who coughs audibly but cannot breathe in properly. Both situations require intervention while the infant is conscious.",
+          "resolution": "No change, the card already covers this. A silent cough is in the Russian condition, and step 2 names an infant who cannot cry, cough or breathe."
+        },
+        {
+          "text": "Step 6, ru, medium: The Russian version specifies a firm surface but omits the requirement that it also be flat. The English version includes both requirements.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now asks for a flat surface."
+        },
+        {
+          "text": "Step 6, both, high: The card does not convey that CPR must start immediately on loss of consciousness. Requiring the reader to open another card before starting rescue breaths could delay the five initial breaths prescribed for choking.",
+          "resolution": "No change, left out on purpose. The card for resuscitation holds the breaths, and the step says where to start there."
+        },
+        {
+          "text": "Step 6, both, medium: The unconditional instruction not to leave the infant gives a lone rescuer without a mobile phone no way to summon help. RCUK specifies performing CPR for one minute before going to seek help in this situation, although the NHS gives an unconditional instruction to stay.",
+          "resolution": "No change, left out on purpose. NHS and RCUK differ for a rescuer without a phone; the card for resuscitation holds this case."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, both, 7 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }
