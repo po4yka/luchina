@@ -75,7 +75,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1439 queries: 1063 urgent texts, 249 other texts and 127 texts that have no guide. Each language has between 103 and 131 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 166 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1470 queries: 1063 urgent texts, 280 other texts and 127 texts that have no guide. Each language has between 103 and 131 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 215 texts that need the correct first guide, about falls, knife wounds, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 
