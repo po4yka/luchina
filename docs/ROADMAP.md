@@ -291,16 +291,16 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 ### Phase 4. Guide coverage
 
-The register covers **125 of 128 cards and 1,008 of 1,039 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
+The register covers **125 of 128 cards and 1,010 of 1,041 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
 
-Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 412 Debug studies. The other 497 proposals have no model. A design or study does not change the approval of a guide.
+Count each step once across all languages. Six steps have a model in a public guide. The 910 proposed interactions include 412 Debug studies. The other 498 proposals have no model. A design or study does not change the approval of a guide.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | [Immediate](guide-scenes/immediate.json) | 55 | 431 | 0 | 393 | 38 |
-| [Soon](guide-scenes/soon.json) | 46 | 385 | 0 | 352 | 33 |
+| [Soon](guide-scenes/soon.json) | 46 | 387 | 0 | 353 | 34 |
 | [Plan](guide-scenes/plan.json) | 24 | 192 | 6 | 164 | 22 |
-| Total | 125 | 1,008 | 6 | 909 | 93 |
+| Total | 125 | 1,010 | 6 | 910 | 94 |
 
 #### The next 45 cards
 
@@ -316,6 +316,8 @@ Each of the 353 new steps has a design and a viewer test. Of these, 267 have a [
 
 For the 11 home and camp guides, 85 steps now have a model for design review. Keep the symptom history (carbon monoxide, step 3), shelter timing (radiation emergency, step 3), burns referral (road crash, step 8) and reporting conditions (suspected explosive object, step 5) as text. Inspect the 36 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
+The [wildfire review](guide-scenes/README.md#wildfire-near-your-home) covers all eight steps after the linked smoke guide changed its Russian title. The gallery test checks all 267 models against the bundled guides. A changed or withdrawn source still hides its models.
+
 The 13 outdoor guides have 92 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 88 models, including 25 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 52 pairs of conditions at the same position in the player. The other seven steps keep the text first.
 
 The [care and protection group](guide-scenes/README.md#care-search-and-personal-safety) adds 55 models for care, search and protection and 28 for personal safety. Seven earlier models stay in **Safety examples**. Compare 52 pairs of conditions without a change of time or camera. For the other 31 steps, use a second angle to check an obstruction, contact or sequence. Keep the full step and its conditions below the example. Check the hand position, the order of a call and a search, the conditions for an exit and the distinction between a request and a reply.
@@ -324,13 +326,13 @@ Next, check comprehension with readers and get an independent review of each saf
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 
-The 93 entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
+The 94 entries marked **Text first** need information that a model cannot establish. These include the local collection point, school release rules and a person's medical history. Keep the question visible. Reuse the surrounding scene only if a reviewer can show how it helps the reader find or compare that information. Do not invent a local route, a diagnosis or a successful outcome.
 
 #### Delivery order
 
 1. **App guides, 6 steps.** [Meeting points](../Luchina/Resources/Guides/meeting-point.json) shows two landmarks, the time and contact on one plan, then a copy for each person. [Share your status](../Luchina/Resources/Guides/share-status.json) separates a local entry, an unsent draft and a reply. Compare the same exchange with and without a reply. Match the fictional people on the plan to their portraits on the phones. These examples use no household data.
-2. **Objects and places, 482 steps.** Reuse equipment (131), supplies (98), home (117) and terrain (136). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
-3. **Communication and decisions, 338 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
+2. **Objects and places, 482 steps.** Reuse equipment (131), supplies (98), home (118) and terrain (135). Start with the bag, rooms and routes. Show a fit, a clearance, a path or a barrier. Use a cutaway if the important contact is hidden.
+3. **Communication and decisions, 340 steps including the six above.** Keep the condition and consequence together. Compare outcomes at the same scale. Stop at an unknown state when only a person or an authority can provide the answer.
 4. **People, 188 steps.** The [movement storyboards](guide-scenes/people/README.md) cover 78 guides. Each gives the view, initial support, motion and a check for the viewer. The first 145 all have a Debug model. The 43 new storyboards include 23 body movements, six hand actions and 14 interactions. Of the 43, 42 have Debug models. The consent step in `after-sexual-assault/9` keeps the text first. The [29 hand studies](guide-scenes/people/README.md#hands-and-objects) add finger motion, opposed grips and checks for contact and clearance. Sixteen have a second condition. The [55 body studies](guide-scenes/people/README.md#body-movements) include two comparisons. The [31 interaction studies](guide-scenes/people/README.md#working-together) include eight. Each comparison counts as one step. Check each contact from two directions. Review the age group, side, joint motion and timing before linking a scene. Resolve the differences between sources for the child and infant models. Keep unreleased safety work outside the public gallery.
 
 These groups describe reusable models. They do not change the urgency of the cards. Within each group, use the urgent order and review related steps as one sequence. For every step, ask a viewer to perform its test without coaching. Record which action the viewer could explain. Revise or defer any model that obscures a condition or adds no information.

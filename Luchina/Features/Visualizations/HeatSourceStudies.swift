@@ -636,12 +636,12 @@ extension SceneDrawing {
         let light = phase(t, 0.539, 0.823)
         box([-0.356, 0.005, 0.516], [1.431, 0.01, 1.12], .sand)
         heatHouse([-0.363, 0, -0.469], scale: 1.037, lit: light)
+        let flame = SceneProfile([[0, 0.68], [0.12, 0.94], [0.25, 1], [0.48, 0.76], [0.8, 0.26], [1, 0.02]])
         for i in 0 ..< 6 {
             let x = -1.45 + Float(i) * 0.38
-            let height: Float = i.isMultiple(of: 2) ? 0.731 : 0.476
-            let flame = V3(x, height * 0.5, 0.833)
-            ball(flame, [0.381, height, 0.272], .amber)
-            ball([x, height * 0.308, 0.917], [0.241, height * 0.627, 0.189], .gold)
+            let height: Float = (i.isMultiple(of: 2) ? 0.731 : 0.476) + 0.063 * sin(12 * t + Float(i) * 4)
+            turned([x, 0.01 + height * 0.5, 0.833], [0.396, height, 0.272], flame, .clay)
+            turned([x, 0.01 + height * 0.323, 0.92], [0.269, height * 0.646, 0.192], flame, .amber)
         }
         let phone = V3(1.106, 0, 0.043)
         heatCall(phone, call)
@@ -665,13 +665,15 @@ extension SceneDrawing {
         box(hinge + q.act([-0.461, 0, 0]), [0.922, 1.606, 0.076], .wood, radius: 0.029, rotation: q)
         ball(hinge + q.act([-0.816, 0, 0.095]), V3(repeating: 0.114), .brass)
         let exit: Float = alternate ? phase(t, 0, 0.888) : 0
-        let person = V3(-0.117, 0, 0.85 - 1.964 * exit)
+        let person = V3(-0.076, 0, 0.85 - 1.83 * exit)
         heatPawn(person, .blue)
-        ball(person + [0, 0.291, 0.068], [0.162, 0.091, 0.083], .porcelain)
+        let facing = simd_quatf(angle: -.pi * phase(exit, 0, 0.24), axis: heatUp)
+        ball(person + facing.act([0, 0.291, 0.068]), [0.162, 0.091, 0.083], .porcelain, rotation: facing)
+        // Smoke stays outside the window. Keep the doorway clear even in plan view.
         for i in 0 ..< 7 {
-            let x = -1.72 + Float(i) * 0.252
-            let y = 1.221 + 0.164 * Float(i % 3) + 0.28 * close
-            ball([x, y, -1.107], [0.541, 0.267, 0.382], .grayHair)
+            let x = -1.77 + Float(i) * 0.163
+            let y = 1.221 + 0.164 * Float(i % 3) + 0.28 * phase(t, 0.05, 0.88)
+            ball([x, y, -1.107], [0.455, 0.267, 0.382], .grayHair)
         }
         group(visible: !alternate) { d in
             d.heatHall([1.356, 0, 0.135], scale: 1.098)
@@ -722,7 +724,7 @@ extension SceneDrawing {
         for i in 0 ..< 21 {
             let angle = Float(i) * 0.2992
             let distance = Float(i % 3) * 0.181
-            let shift = phase(t, 0.012 + distance * 0.54, 0.259 + distance * 0.62)
+            let shift = phase(t, 0.012 + distance * 0.37, 0.197 + distance * 0.42)
             let x = (wall + 0.395 + distance + shift * 0.927) * cos(angle)
             let z = (front + 0.468 + distance + shift * 0.921) * sin(angle)
             group(visible: shift < 0.954) { draw in
@@ -730,17 +732,60 @@ extension SceneDrawing {
                 draw.ball([x, 0.042 + 0.248 * shift, z], [0.187, 0.056, 0.102], .wood, rotation: yaw)
             }
         }
-        let tap = V3(wall + 0.132, 0.234, 0.153)
-        rod(tap - [0.132, 0, 0], tap, radius: 0.048, .brass)
-        rod(tap, tap + [0, -0.181, 0], radius: 0.046, .brass)
-        let anchor = tap + [0, -0.181, 0]
-        let extend = phase(t, 0.489, 0.748)
-        let pivot = phase(t, 0.769, 0.996)
-        let tip = V3(anchor.x + 0.218 + extend, 0.053, anchor.z + extend * (1.452 - 3.215 * pivot))
-        let knee = heatMix(anchor, tip, 0.51) + V3(0, 0, 0.298 * (1 - extend))
-        rod(anchor, knee, radius: 0.039, .blue)
-        rod(knee, tip, radius: 0.039, .blue)
-        rod(heatMix(knee, tip, 0.826), tip, radius: 0.061, .brass)
+        let tap = V3(wall, 0.26, 0.296)
+        let hub = tap + V3(0.39, 0, 0)
+        rod(tap, hub, radius: 0.038, .brass)
+        rod(tap + [0.112, 0, 0], tap + [0.112, 0.132, 0], radius: 0.027, .brass)
+        box(tap + [0.112, 0.132, 0], [0.136, 0.044, 0.067], .clay, radius: 0.014)
+        for side: Float in [-1, 1] {
+            cylinder(hub + heatRight * (side * 0.156), radius: 0.238, height: 0.032, .graphite, rotation: heatAxle)
+        }
+        let payout = phase(t, 0.353, 0.971)
+        // The cross-section of hose on the reel decreases with the length paid out.
+        let radius = sqrt(0.22 * 0.22 - 0.039 * payout)
+        cylinder(hub, radius: radius, height: 0.285, .blue, rotation: heatAxle)
+        let outlet = hub + [0, -0.201, 0.289]
+        rod(hub - heatUp * radius, outlet, radius: 0.039, .blue)
+        lotHose(from: outlet, payout: payout)
+    }
+
+    /// Pay out the hose around the walls. Each length already on the ground stays in place.
+    private mutating func lotHose(from outlet: V3, payout: Float) {
+        let x: Float = 1.877, z: Float = 1.648
+        let corners = [outlet, V3(x, outlet.y, z), V3(-x, outlet.y, z),
+                       V3(-x, outlet.y, -z), V3(x, outlet.y, -z)]
+        var path = [outlet]
+        for i in 1 ... 3 {
+            let corner = corners[i]
+            let a = corner + simd_normalize(corners[i - 1] - corner) * 0.29
+            let b = corner + simd_normalize(corners[i + 1] - corner) * 0.29
+            for j in 0 ... 6 {
+                let u = Float(j) / 6
+                path.append(heatMix(heatMix(a, corner, u), heatMix(corner, b, u), u))
+            }
+        }
+        path.append(corners[4])
+        let lengths = zip(path, path.dropFirst()).map { simd_distance($0, $1) }
+        let total = lengths.reduce(0, +)
+        var remaining = 0.25 + (total - 0.25) * payout
+        var tip = outlet
+        var direction = heatFront
+        for (i, length) in lengths.enumerated() {
+            let heading = (path[i + 1] - path[i]) / length
+            let amount = min(length, max(0, remaining))
+            let end = path[i] + heading * amount
+            group(visible: amount > 0) { d in
+                d.rod(path[i], end, radius: 0.039, .blue)
+                d.ball(path[i], V3(repeating: 0.078), .blue)
+            }
+            if amount > 0 {
+                tip = end
+                direction = heading
+            }
+            remaining -= length
+        }
+        rod(tip - direction * 0.107, tip, radius: 0.058, .brass)
+        ball(tip, V3(repeating: 0.092), .graphite)
     }
 
     mutating func wildfireDrill(_ t: Float, alternate: Bool) {

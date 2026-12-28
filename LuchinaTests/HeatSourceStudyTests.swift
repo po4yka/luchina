@@ -145,6 +145,69 @@ import Testing
         }
     }
 
+    @Test func theCallerIdentifiesTheBlockedHouseBeforeItsWindowsLightUp() {
+        for frame in 0 ... 32 {
+            let visible = VisualScene.wildfireLights.drawing(at: Float(frame) / 32).parts.filter(\.visible)
+            let roofs = visible.filter { $0.tint == .teal }
+            let windows = visible.filter { $0.tint == .gold }
+            if frame == 0 { #expect(roofs.count == 2) }
+            if frame >= 13 { #expect(roofs.count == 4) }
+            if frame <= 17 { #expect(windows.isEmpty) }
+            if frame >= 18 { #expect(windows.count == 4) }
+        }
+    }
+
+    @Test func smokeAtTheWindowNeverCoversTheExitOnThePlan() throws {
+        let view = SceneViewpoint.overview(.smokeRoom)
+        let right = simd_normalize(simd_cross(V3(0, 1, 0), view.direction))
+        for frame in 0 ... 40 {
+            let t = Float(frame) / 40
+            let person = try part(.smokeRoom, t, [0.212, 0.255, 0.212], alternate: true)
+            let stay = try part(.smokeRoom, t, person.size)
+            let door = try part(.smokeRoom, t, [0.922, 1.606, 0.076], alternate: true)
+            let smoke = VisualScene.smokeRoom.drawing(at: t, alternate: true).parts.filter { $0.tint == .grayHair }
+            #expect(!smoke.isEmpty && smoke.allSatisfy { $0.center.x + $0.size.x / 2 < -0.54 })
+            #expect(stay.center.z == 0.85)
+            let edge = door.center + door.rotation.act([-door.size.x / 2, 0, 0])
+            #expect(simd_dot(edge - person.center, right) > 0.126 + door.size.z / 2)
+            if frame == 40 {
+                #expect(person.center.z < -0.75)
+                let shut = try part(.smokeRoom, t, door.size)
+                #expect(abs(shut.center.x - person.center.x) < 0.01)
+            }
+        }
+    }
+
+    @Test func theHoseReachesAllFourCornersWithoutCrossingTheHouse() throws {
+        var corners = Set<Int>()
+        var previous: [V3] = []
+        var lastDiameter: Float = 1
+        for frame in 0 ... 120 {
+            let t = Float(frame) / 120
+            let parts = VisualScene.clearLot.drawing(at: t).parts.filter(\.visible)
+            let drum = try #require(parts.first { $0.tint == .blue && $0.size.y == 0.285 })
+            #expect(drum.size.x <= lastDiameter)
+            lastDiameter = drum.size.x
+            let joints = parts.filter { $0.tint == .blue && $0.shape == .ball }.map(\.center)
+            #expect(joints.starts(with: previous))
+            previous = joints
+            let tip = try #require(parts.first { $0.tint == .graphite && $0.shape == .ball })
+            if abs(tip.center.x) > 1.62 && abs(tip.center.z) > 1.38 {
+                corners.insert((tip.center.x > 0 ? 1 : 0) + (tip.center.z > 0 ? 2 : 0))
+            }
+            for (a, b) in zip(joints, (joints + [tip.center]).dropFirst()) {
+                let outsideX = a.x * b.x > 0 && min(abs(a.x), abs(b.x)) > 0.61
+                let outsideZ = a.z * b.z > 0 && min(abs(a.z), abs(b.z)) > 0.41
+                #expect(outsideX || outsideZ)
+            }
+            if frame > 43 {
+                #expect(!parts.contains { $0.tint == .wood && $0.shape == .ball })
+            }
+        }
+        #expect(corners == Set(0 ... 3))
+        #expect(lastDiameter < 0.21)
+    }
+
     @Test func practiceRoutesSplitAroundTheTreesAndMeetAtTheSamePoint() throws {
         for t: Float in [0, 0.5, 1] {
             let first = try part(.wildfireDrill, t, [0.212, 0.255, 0.212])
@@ -182,6 +245,20 @@ import Testing
             #expect(!draw.parts.contains { $0.visible && $0.tint == .silver })
             let arm = try part(.buriedHeat, 1, [1.393, 0.133, 0.071], alternate: permission)
             #expect((arm.center.y > 1.4) == permission)
+        }
+    }
+
+    @Test func theClothingStaysOnAndResidualDustRemainsAfterWetting() {
+        for frame in 0 ... 32 {
+            let parts = VisualScene.wetRubble.drawing(at: Float(frame) / 32).parts.filter(\.visible)
+            #expect(parts.filter { $0.tint == .rubber }.count == 2)
+            #expect(parts.filter { $0.tint == .gold }.count == 4)
+            #expect(parts.contains { $0.tint == .porcelain && $0.center.y > 1.8 })
+            if frame < 15 { #expect(!parts.contains { $0.tint == .water }) }
+            if frame == 32 {
+                #expect(parts.filter { $0.tint == .water }.count == 8)
+                #expect(parts.contains { $0.tint == .silver && $0.center.x > 0 && $0.size.x > 0.1 })
+            }
         }
     }
 }

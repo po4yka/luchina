@@ -171,6 +171,30 @@ import XCTest
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
+    func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
+        launch("ru-GE", review: true)
+        tap("now.tools")
+        tap("tool.visualizations")
+        tap("scene.homeStudies")
+        tap("scene.smokeRoom")
+        let slider = app.sliders["scene.progress"].firstMatch
+        XCTAssertTrue(app.reach(slider))
+        slider.adjust(toNormalizedSliderPosition: 0.65)
+        let position = slider.value as? String
+        let order = app.switches["scene.alternate"].firstMatch
+        XCTAssertTrue(app.reach(order))
+        order.tap()
+        XCTAssertEqual(order.value as? String, "1")
+        XCTAssertNotNil(position)
+        XCTAssertEqual(slider.value as? String, position)
+        capture("wildfire-order")
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.contains("3/8"))
+        XCTAssertTrue(source.label.contains("«Дым от природного пожара»"))
+        XCTAssertTrue(source.label.contains("N95"))
+    }
+
     func testSafetyGalleryKeepsTheSelectedWaterLevel() {
         checkSideView(group: "scene.hazardStudies", scene: "scene.floodFloors", image: "upper-floor-side")
     }

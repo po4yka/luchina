@@ -225,7 +225,7 @@ struct SceneViewpoint: Equatable {
         case .ashLid: (-0.29, 0.43)
         case .wildfireLeave: (-0.29, 0.69)
         case .wildfireLights: (0.28, 0.45)
-        case .smokeRoom: (0.28, 0.41)
+        case .smokeRoom: (0.13, 0.63)
         case .shelterBulletin: (-0.32, 0.81)
         case .clearLot: (0.23, 0.97)
         case .wildfireDrill: (-0.1, 0.9)

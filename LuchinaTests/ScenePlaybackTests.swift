@@ -244,6 +244,13 @@ import UIKit
         let codes = files.mapValues { GuideReview.content($0) }
         let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
         #expect(studies == current)
+        // Count the promised gallery entries before filtering by content. Otherwise a stale
+        // guide could remove all its examples from both sides of the comparison above.
+        let additional = Set(hazards + home + outdoor + protection)
+        #expect(additional.count == 267)
+        #expect(additional.subtracting(studies).isEmpty)
+        // All steps of the 45th guide, after-sexual-assault, keep the text first.
+        #expect(Set(additional.compactMap { sources[$0.id]?.guide }).count == 44)
         for scene in current.filter({ $0.homeStudy || $0.outdoorStudy || $0.protectionStudy }) {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })

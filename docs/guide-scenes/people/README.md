@@ -184,7 +184,7 @@ In **Rest with support** and **A separate tray**, change the switch at a fixed p
 | sudden-confusion/3 | Corners of the mouth | Compare both mouth corners with the fixed line. The eyes stay level. |
 | unsafe-cans/1 | Drooping eyelids | Compare the eyelids with the brows and the two images in a separate panel. |
 | heart-attack/1 | From chest to jaw | Compare the chest outline with the paths towards the arms and jaw. The torso stays at rest. |
-| wildfire-smoke/2 | From chest to back | Follow the path around the ribs to the back. The body does not twist. |
+| wildfire-smoke/3 | From chest to back | Follow the path around the ribs to the back. The body does not twist. |
 | head-injury/1 | Head and shoulder | Compare the ear and shoulder with the fixed marks. Nobody adjusts the neck. |
 | head-injury/4 | Eyes closing | Compare both eyelids with the fixed brow. No attempt to stand or walk. |
 | head-injury/5 | Around the ear | Follow the locations on one stationary head. The marks do not represent wounds. |

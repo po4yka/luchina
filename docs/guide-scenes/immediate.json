@@ -748,13 +748,13 @@
   },
   "wildfire-near-home": {
     "version": 1,
-    "content": "cd5f0d76a18f7afd",
+    "content": "e7b56486b88c3f8f",
     "steps": [
       ["decision", "An official evacuation order starts departure at once. Pets, documents and a bag join only if ready without delay. The evacuation card remains available.", "Move the bag out of reach. Compare the departure time with the ready-bag view and check there is no return trip."],
-      ["communication", "A blocked exit reveals an emergency call with a fictional exact location. Lights come on at that location. Rescue arrival stays unknown.", "Compare the location described with the lit building. Advance time without an arrival or delivery promise."],
-      ["decision", "A respirator appears if available. For smoke alone without an evacuation order, compare a room with doors and windows closed with a public building exposed to less smoke.", "Toggle an evacuation order. Check that the indoor smoke-only branch no longer applies and the mask rating matches the guide."],
+      ["communication", "When fire cuts off the exit, the caller describes the exact location. The house on the phone identifies the place in the example. Lights come on at that house.", "Match the house on the screen to the lit building. The model cannot send a location or confirm that help will arrive."],
+      ["decision", "A respirator appears if available. For smoke alone without an evacuation order, compare a room with doors and windows closed with a public building exposed to less smoke.", "Toggle the order. Check the open doorway and the path past the window. Read the respirator rating in the guide. The model cannot show its rating."],
       ["communication", "A sample official bulletin identifies which public shelters are open. A separate charging lead connects to the phone.", "Withdraw one opening notice. Verify the place loses its open status while the charging state stays unchanged."],
-      ["terrain", "Before fire season, a perimeter measured from the house clears of dry leaves and other fuel. A hose pivots from its outside supply to the far edges of the lot.", "Measure from the exterior wall against the guide minimum. Compare the cleared area with the separate area the hose can reach."],
+      ["terrain", "Before fire season, a perimeter measured from the house clears of dry leaves and other fuel. A hose feeds from a reel at the outside tap. It follows the boundary to all four corners without crossing the walls.", "Count the intervals from the exterior wall. Trace the hose to the far corners. Check that the tap and the hose already on the ground stay in place."],
       ["terrain", "A fictional home has several exit routes and a chosen destination. The household rehearses with a prepared bag and pets.", "Switch exits in the rehearsal. Follow all household and pet markers to the planned destination without using saved locations."],
       ["terrain", "Return waits for official permission. After clearance the view still marks ash, burned trees, smouldering debris and embers. A section shows heat below the surface.", "Remove visible smoke. Find the buried heat and verify that permission has not removed the local hazards."],
       ["equipment", "A clothing view checks long sleeves, trousers, work gloves, thick soles and a respirator. A separate debris close-up compares dust before and after wetting.", "Rotate from cuffs to soles before the water reaches the rubble. Check that reduced dust does not imply clean air."]
