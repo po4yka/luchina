@@ -134,10 +134,42 @@ import Testing
         #expect(end.filter { $0.tint == .amber }.count == 8)
     }
 
+    @Test func theCallAfterARobberyStartsAtTheSafePlace() throws {
+        for alternate in [true, false] {
+            let safe = try reader(parts(.refugeAfter, 1, alternate))
+            var calls = 0
+            for frame in 0 ... 64 {
+                let pose = parts(.refugeAfter, Float(frame) / 64, alternate)
+                guard call(pose) else { continue }
+                calls += 1
+                #expect(try simd_distance(reader(pose), safe) < 0.0001)
+            }
+            #expect(calls > 8 && calls < 40)
+        }
+    }
+
+    @Test func theHouseAddressComesBeforeThePlaceOfTheCaller() throws {
+        for alternate in [true, false] {
+            func marker(_ t: Float, _ tint: SceneTint, _ width: Float) throws -> V3 {
+                try #require(parts(.refugeLocation, t, alternate).first { $0.tint == tint && abs($0.size.x - width) < 0.0001 }).center
+            }
+            #expect(try marker(0.5, .clay, 0.388) == marker(1, .clay, 0.388))
+            #expect(try marker(0.5, .amber, 0.344) == marker(0, .amber, 0.344))
+            #expect(try marker(1, .clay, 0.388).z < marker(1, .amber, 0.344).z)
+        }
+    }
+
+    @Test func aStolenDocumentAlsoPointsToTheBank() {
+        // The arrow from the document crosses to the side of the bank. The card arrow stays at -1.09.
+        func crossing(_ alternate: Bool) -> Int {
+            parts(.refugeIssuers, 1, alternate).filter { $0.tint == .amber && abs($0.center.x) < 0.7 }.count
+        }
+        #expect(crossing(false) == 3)
+        #expect(crossing(true) == 0)
+    }
+
     @Test func theWitnessCannotBeAConditionForAnEmergencyCall() {
         for alternate in [true, false] {
-            #expect(!call(parts(.refugeAfter, 0.42, alternate)))
-            #expect(call(parts(.refugeAfter, 0.5, alternate)))
             #expect(call(parts(.refugeWitnesses, 0.28, alternate)))
             #expect(call(parts(.refugeWitnesses, 1, alternate)))
         }
