@@ -122,7 +122,8 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// The guides of `library` are the answer for an urgent question, and they are before all books.
-    @Test(arguments: [("My father has chest pain", "heart-attack"), ("she has a stroke", "stroke"), ("a person is choking", "choking"), ("severe bleeding from the leg", "severe-bleeding")])
+    @Test(arguments: [("My father has chest pain", "heart-attack"), ("she has a stroke", "stroke"), ("a person is choking", "choking"), ("severe bleeding from the leg", "severe-bleeding"),
+                      ("My son is drowning", "person-in-water"), ("A snake bit my leg", "snake-bite")])
     func theUrgentGuideIsFirst(_ question: String, _ id: String) async throws {
         let result = try await ask(question, books: [book("en")], library: everyGuide)
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
@@ -171,7 +172,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// No guide is about these accidents, so the call is first and not a guide about another subject.
-    @Test(arguments: ["My son is drowning", "A snake bit my leg", "My wife is giving birth", "My brother was stabbed", "Our house is flooding"])
+    @Test(arguments: ["My wife is giving birth", "My brother was stabbed", "Our house is flooding"])
     func theCallIsFirstWithoutAGuide(_ question: String) async throws {
         // Not each region has a guide for the call. Then the screen has only the numbers or the text that none is verified.
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {

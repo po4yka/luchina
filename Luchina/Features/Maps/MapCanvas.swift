@@ -92,6 +92,7 @@ struct MapCanvas: UIViewRepresentable {
     final class Coordinator: NSObject, @MainActor MLNMapViewDelegate {
         private struct Look: Equatable {
             let area: String
+            let images: URL?
             let language: AppLanguage
             let isDark: Bool
         }
@@ -108,12 +109,13 @@ struct MapCanvas: UIViewRepresentable {
         }
 
         private static func look(_ view: MapCanvas) -> Look {
-            Look(area: view.area.id, language: view.app.language, isDark: view.scheme == .dark)
+            Look(area: view.area.id, images: view.model.images?.tiles, language: view.app.language, isDark: view.scheme == .dark)
         }
 
         func style(_ view: MapCanvas) -> String {
             do {
-                return try MapStyle.json(tiles: view.area.tiles, glyphs: view.glyphs, language: view.app.language, isDark: view.scheme == .dark)
+                return try MapStyle.json(tiles: view.area.tiles, glyphs: view.glyphs, images: view.model.images?.tiles,
+                                         language: view.app.language, isDark: view.scheme == .dark)
             } catch {
                 Task { view.model.drawingFailed = true }
                 return #"{"version":8,"sources":{},"layers":[]}"#

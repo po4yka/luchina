@@ -151,6 +151,8 @@ struct Exchange: Codable, Equatable {
     var outgoing: [Outgoing] = []
     var messages: [FamilyMessage] = []
     var offers: [PlanOffer] = []
+    /// Envelopes for other iPhones. No value before the first use.
+    var relay: Relay?
 
     var active: [Peer] { peers.filter { $0.removed == nil } }
 
@@ -288,7 +290,7 @@ extension Household {
         guard let index = history.firstIndex(where: { $0.id == id }), let me else { throw ExchangeError.ownerMissing }
         let report = history[index]
         let sequence = self.sequence(at: index)
-        // Each person sends their own status. There is no relay, and nobody gets a report about themselves.
+        // Each person sends their own status. Another iPhone can carry it only in a sealed envelope, and nobody gets a report about themselves.
         guard report.source != .exchange, exchange?.peer(peer).map({ $0.member != report.member }) != false else { throw ExchangeError.damaged }
         try withExchange { exchange in
             guard !exchange.deliveries(of: id).contains(where: { $0.peer == peer && $0.withdrawn != true }) else { return }
@@ -344,6 +346,7 @@ extension Household {
             exchange.peers[index].lastContact = date
             let ids = exchange.outgoing.filter { $0.peer == peer.id && wasReceived(received: confirmed, counter: $0.counter) }.map(\.id)
             exchange.mark(Set(ids), .acknowledged, at: date)
+            exchange.pruneRelay(at: date)
             self.exchange = exchange
             return false
         }
@@ -496,6 +499,7 @@ extension Household {
         guard let index = exchange?.peers.firstIndex(where: { $0.id == id && $0.removed == nil }) else { return }
         exchange?.peers[index].removed = date
         exchange?.offers.removeAll { $0.peer == id }
+        exchange?.relay?.forget(id)
         exchange?.withdraw(for: id, at: date)
         // A later trust needs a new decision to keep copies.
         recovery?.accepts.remove(id)

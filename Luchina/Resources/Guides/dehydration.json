@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "humidity.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "dv": {
       "title": "Diarrhoea and vomiting",
@@ -34,6 +34,15 @@
       "published": "2026-05-01",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "whopos": {
+      "title": "WHO position paper on Oral Rehydration Salts to reduce mortality from cholera",
+      "publisher": "World Health Organization (ReliefWeb)",
+      "url": "https://reliefweb.int/report/zimbabwe/who-position-paper-oral-rehydration-salts-reduce-mortality-cholera",
+      "region": "001",
+      "published": "2008-12-08",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -78,6 +87,18 @@
       "unit": "day",
       "source": "dv",
       "quote": "not been sick or had diarrhoea for at least 2 days"
+    },
+    "stop": {
+      "amount": 12,
+      "unit": "year",
+      "source": "dv",
+      "quote": "do not give children under 12 medicine to stop diarrhoea"
+    },
+    "aspirin": {
+      "amount": 16,
+      "unit": "year",
+      "source": "dv",
+      "quote": "do not give aspirin to children under 16"
     }
   },
   "title": {
@@ -85,8 +106,8 @@
     "ru": "Понос, рвота и обезвоживание"
   },
   "scope": {
-    "en": "For adults and for children from {child} years. For a younger child, use the card “Diarrhoea and vomiting: young child”.",
-    "ru": "Для взрослых и детей от {child} лет. Для ребёнка младше используйте карточку «Понос и рвота у маленького ребёнка»."
+    "en": "Diarrhoea, vomiting or both, in adults and children from {child} years. For a child under {child} years, use the card “Diarrhoea and vomiting: young child”.",
+    "ru": "Понос, рвота или то и другое у взрослых и детей от {child} лет. Для ребёнка младше {child} лет откройте карточку «Понос и рвота у маленького ребёнка»."
   },
   "terms": {
     "en": "diarrhoea diarrhea vomiting dehydration stomach bug food poisoning rehydration salts ors cholera",
@@ -95,24 +116,60 @@
   "steps": [
     {
       "text": {
-        "en": "Call the emergency number if the person is confused or hard to wake, has cold, pale, blue or grey skin, or breathes fast or with difficulty. Also call for vomit with blood or like coffee grounds, green vomit, a stiff neck, a sudden severe headache or belly pain, or possible poisoning.",
-        "ru": "Звоните в экстренную службу, если человек сбит с толку или его трудно разбудить, кожа холодная, бледная, синяя или серая, дыхание частое или затруднённое. Также звоните при рвоте с кровью или похожей на кофейную гущу, при зелёной рвоте, если шея не сгибается, внезапно сильно заболели голова или живот либо возможно отравление."
+        "en": "Call the emergency number if the person is hard to wake, confused or not responding as usual, breathes with great difficulty or with many quick short breaths, or has blue, grey, pale or blotchy skin, lips or tongue. With signs of dehydration, such as sunken eyes, call also for any breathing difficulty, quick breaths, unusual sleepiness or cold skin.",
+        "ru": "Звоните в экстренную службу, если человека трудно разбудить, сознание спутано, реакция необычная, дышать очень тяжело, дыхание частое и неглубокое или кожа, губы, язык синие, серые, бледные или пятнистые. При признаках обезвоживания (например, запали глаза) звоните и при трудном или частом дыхании, необычной сонливости или холодной коже."
       },
       "support": [
         {
-          "source": "dehyd",
-          "passage": "Call 999 or go to A&E if"
-        },
-        {
           "source": "dv",
           "passage": "Call 999 or go to A&E if you or your child"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Call 999 or go to A&E if"
         }
       ]
     },
     {
       "text": {
-        "en": "Drink a lot of water. If you feel sick, start with small sips and drink more little by little. Do not drink alcohol, drinks with caffeine, fruit juice or fizzy drinks.",
-        "ru": "Пейте много воды. Если тошнит, начните с маленьких глотков и понемногу пейте больше. Не пейте алкоголь, напитки с кофеином, фруктовый сок и газировку."
+        "en": "Call the emergency number also for vomit with blood or like coffee grounds, green vomit (in a child also yellow-green), a stiff neck, pain from bright light, sudden severe pain in the head or belly, or if the person may have swallowed poison. Do not drive to hospital yourself: ask somebody to drive or call an ambulance.",
+        "ru": "Звоните в экстренную службу и в этих случаях: рвота с кровью или похожая на кофейную гущу; зелёная (у ребёнка и жёлто-зелёная) рвота; шея плохо сгибается; больно смотреть на яркий свет; внезапная сильная боль в голове или животе; человек мог проглотить что-то ядовитое. Не садитесь за руль сами: пусть вас отвезут в больницу, или вызовите скорую."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Call 999 or go to A&E if you or your child"
+        },
+        {
+          "source": "dv",
+          "passage": "What we mean by severe pain"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Call 999 or go to A&E if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cholera is possible with a lot of watery diarrhoea, sometimes like rice water, or if there is cholera where you are. Start oral rehydration solution at once, continue even if it comes back, and go to a health centre fast. Call the emergency number for drowsiness, confusion, weakness too great to sit up without help, or if the person cannot drink enough because of vomiting. With possible cholera, call also for severe diarrhoea, muscle cramps or dizziness.",
+        "ru": "Возможна холера, если понос водянистый и очень обильный, иногда как рисовый отвар, или вокруг холера. Сразу пейте раствор для регидратации, даже если он выходит обратно, и срочно отправляйтесь в больницу. Звоните в экстренную службу, если человек сонный, сознание спутано, он не может от слабости сидеть сам или из-за рвоты пить достаточно. При возможной холере звоните и при сильном поносе, судорогах мышц, головокружении."
+      },
+      "support": [
+        {
+          "source": "whoors",
+          "passage": "What are the signs and symptoms of cholera?"
+        },
+        {
+          "source": "whoors",
+          "passage": "What should I do if I am caring for someone with cholera?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Drink plenty of safe water or squash to replace lost fluid, in small sips if you feel sick. Do not drink alcohol, caffeine, fruit juice or fizzy drinks.",
+        "ru": "Пейте много безопасной воды или разбавленного сиропа, при тошноте маленькими глотками. Не пейте алкоголь, напитки с кофеином, сок и газировку."
       },
       "support": [
         {
@@ -127,8 +184,8 @@
     },
     {
       "text": {
-        "en": "Oral rehydration powder replaces the lost sugar and salts. Mix it with safe water exactly as the packet says. For safe water, use the card “Make water safer”.",
-        "ru": "Порошок для регидратации возвращает потерянные сахар и соли. Разведите его безопасной водой точно по инструкции на пакете. Как получить безопасную воду, смотрите в карточке «Как сделать воду безопаснее»."
+        "en": "With dehydration, water alone is not enough: sip an oral rehydration solution, mixed with safe water as the packet says.",
+        "ru": "При обезвоживании одной воды мало: пейте глотками раствор для регидратации, разведённый безопасной водой по инструкции."
       },
       "support": [
         {
@@ -143,12 +200,24 @@
     },
     {
       "text": {
-        "en": "If you have no powder, mix {water} litre of safe water, {sugar} teaspoons of sugar and half a teaspoon ({salt}) of salt. If you do not have these either, keep drinking any safe drink without alcohol and get medical help fast.",
-        "ru": "Если порошка нет, смешайте {water} литр безопасной воды, {sugar} чайных ложек сахара и половину чайной ложки ({salt}) соли. Если нет и этого, пейте любой безопасный напиток без алкоголя и скорее обратитесь за медицинской помощью."
+        "en": "Without powder, mix {water} litre of safe water, {sugar} level teaspoons of sugar and only {salt} of a level teaspoon (half a teaspoon) of salt. Never add more salt.",
+        "ru": "Без порошка смешайте {water} литр безопасной воды, {sugar} чайных ложек сахара без горки и только {salt} чайной ложки соли без горки (половину чайной ложки). Больше соли не кладите."
       },
-      "speech": {
-        "en": "If you have no powder, mix {water} litre of safe water, {sugar} teaspoons of sugar and half a teaspoon of salt. If you do not have these either, keep drinking any safe drink without alcohol and get medical help fast.",
-        "ru": "Если порошка нет, смешайте {water} литр безопасной воды, {sugar} чайных ложек сахара и половину чайной ложки соли. Если нет и этого, пейте любой безопасный напиток без алкоголя и скорее обратитесь за медицинской помощью."
+      "support": [
+        {
+          "source": "whoors",
+          "passage": "How can I use oral rehydration solution to treat someone with cholera?"
+        },
+        {
+          "source": "whopos",
+          "passage": "WHO position paper on Oral Rehydration Salts to reduce mortality from cholera"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot make either solution, continue to drink safe water, or without it another drink without alcohol, and get medical help fast.",
+        "ru": "Если нельзя приготовить ни один раствор, пейте безопасную воду. Если её нет, пейте другой безалкогольный напиток. Скорее обратитесь к врачу."
       },
       "support": [
         {
@@ -159,14 +228,10 @@
     },
     {
       "text": {
-        "en": "Get medical help urgently if the person cannot keep fluid down, has blood in the diarrhoea, or still has dark urine, little urine or dizziness after rehydration drinks. Also get help for diarrhoea for more than {diarrhoea} days or vomiting for more than {vomiting} days.",
-        "ru": "Срочно обратитесь за медицинской помощью, если жидкость не удерживается, в поносе есть кровь или после раствора для регидратации моча всё ещё тёмная, её мало или кружится голова. Обратитесь за помощью и в том случае, если понос длится больше {diarrhoea} дней или рвота больше {vomiting} дней."
+        "en": "Without the emergency signs above, get medical help urgently for unusual tiredness or a drowsy child, lasting dizziness on standing, dark or less urine, fast breathing or heartbeat, or a child crying with few or no tears.",
+        "ru": "Без опасных признаков выше срочно обратитесь к врачу в любом из случаев: необычная усталость; сонливость у ребёнка; стойкое головокружение при вставании; тёмная моча или мочи меньше обычного; частое дыхание или сердцебиение; ребёнок плачет без слёз или почти без слёз."
       },
       "support": [
-        {
-          "source": "dv",
-          "passage": "Call 111 now if"
-        },
         {
           "source": "dehyd",
           "passage": "Ask for an urgent GP appointment or get help from NHS 111 if"
@@ -175,8 +240,32 @@
     },
     {
       "text": {
-        "en": "Eat when you feel able to. Rest. Older people and people with a weak immune system must get medical advice early.",
-        "ru": "Ешьте, когда сможете. Отдыхайте. Пожилым людям и людям со слабым иммунитетом лучше рано посоветоваться с медиком."
+        "en": "Get help just as urgently if the person keeps vomiting and cannot keep fluid down, has blood in the diarrhoea or bleeds from the bottom, is still dehydrated after rehydration solution, or diarrhoea lasts over {diarrhoea} days or vomiting over {vomiting} days.",
+        "ru": "Так же срочно обратитесь к врачу, если рвота не прекращается и жидкость не удерживается, в поносе есть кровь или она идёт из заднего прохода, после раствора обезвоживание не проходит, понос дольше {diarrhoea} дней или рвота дольше {vomiting} дней."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Call 111 now if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not give anti-diarrhoea medicine to a child under {stop} years, or aspirin under {aspirin} years.",
+        "ru": "Детям до {stop} лет не давайте лекарства от поноса, до {aspirin} лет — аспирин."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "How to treat diarrhoea and vomiting yourself"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get advice early if you are older, have a weak immune system or a condition such as diabetes.",
+        "ru": "Пожилым, людям со слабым иммунитетом или болезнью вроде диабета лучше сразу посоветоваться с врачом."
       },
       "support": [
         {
@@ -186,13 +275,33 @@
         {
           "source": "dv",
           "passage": "A pharmacist can help with diarrhoea and vomiting"
+        },
+        {
+          "source": "dehyd",
+          "passage": "Causes of dehydration"
         }
       ]
     },
     {
       "text": {
-        "en": "Wash your hands often with soap. Clean the toilet, taps and door handles every day. If possible, do not prepare food for others. Stay at home until {home} days have passed without diarrhoea or vomiting.",
-        "ru": "Часто мойте руки с мылом. Каждый день мойте туалет, краны и дверные ручки. По возможности не готовьте еду для других. Оставайтесь дома, пока не пройдёт {home} дня без поноса и рвоты."
+        "en": "Wash your hands often with soap, wash soiled things separately and do not prepare food for others. With possible cholera, use safe water and do not touch stool or vomit directly.",
+        "ru": "Часто мойте руки с мылом, грязное стирайте отдельно, не готовьте другим. При возможной холере используйте только безопасную воду, кала и рвоты не касайтесь."
+      },
+      "support": [
+        {
+          "source": "dv",
+          "passage": "Diarrhoea and vomiting can spread easily"
+        },
+        {
+          "source": "whoors",
+          "passage": "Someone in my household has cholera. How can I avoid others getting infected?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay at home until {home} days have passed without diarrhoea or vomiting.",
+        "ru": "Оставайтесь дома, пока не пройдёт {home} дня без поноса и рвоты."
       },
       "support": [
         {

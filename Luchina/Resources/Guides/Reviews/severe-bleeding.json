@@ -1,5 +1,5 @@
 {
-  "content": "30de055e5d298bcb",
+  "content": "b1c9058986c59319",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -44,6 +44,80 @@
       "version": 1,
       "date": "2026-12-26",
       "content": "c9430ef3a4c35ddc",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "30de055e5d298bcb",
+      "findings": [
+        {
+          "text": "Step 1, 3, both, 1 high, 1 medium: The exception for an open chest wound came after the first pressure, and the step about a pressure dressing did not repeat it.",
+          "resolution": "Corrected. Steps 1 and 3 now name the exception. Source: First Aid, Open chest wounds."
+        },
+        {
+          "text": "Step 2, both, low: The card omits the conditional option for trained responders with suitable equipment to use a specialised non-occlusive or vented dressing, including the instructions to ensure free air outflow and watch for obstruction. This omission is less consequential for the stated untrained audience.",
+          "resolution": "No change, left out on purpose. The source gives this only for a trained person with special equipment. Source: First Aid, Open chest wounds."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: The Russian text permitted only fabric, and the text about packing did not include the dressing.",
+          "resolution": "Corrected. Step 2 now says any clean material, and the dressing or the material. Source: First Aid, Control of life-threatening bleeding."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The condition for a tourniquet did not say that direct pressure with the hand failed, and the Russian text asked for a complete stop.",
+          "resolution": "Corrected. Step 4 now names firm pressure with the hand and says \"control\" in both languages. Source: First Aid, Control of life-threatening bleeding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b1c9058986c59319",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card puts direct pressure before the emergency call and suggests doing both together. The source puts the emergency call first for both severe bleeding and open chest wounds.",
+          "resolution": "No change, the source does not support this. Step 1 presses and calls at the same time with the speaker."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to use the speakerphone is not supported by the supplied passages. A reader could mistake it for a requirement before making the call.",
+          "resolution": "No change, the source does not support this. The same RCUK guideline advises a speakerphone in its key points."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction for a person who is alone without a signal to keep pressing and shout for help is not covered by the passages. The card gives no further action if nobody responds and the emergency call remains impossible.",
+          "resolution": "No change, the source does not support this. Shouting adds no treatment and is a way to get the call made."
+        },
+        {
+          "text": "Step 1, ru, low: “Зовите на помощь” means to call for help and does not explicitly convey the English instruction to shout. “Кричите, зовите на помощь” would make the intended action clearer.",
+          "resolution": "No change, the source does not support this. The Russian words mean to call out for help."
+        },
+        {
+          "text": "Step 1, both, high: The general instruction to press firmly comes before the open chest wound exception. A reader who acts immediately could cover the opening with a hand before reading that the wound must remain exposed and that pressure is only for localised bleeding when necessary.",
+          "resolution": "No change, the card already covers this. Step 1 names the chest exception; the order, action first, is deliberate (commit 7b9d7e5)."
+        },
+        {
+          "text": "Step 2, both, medium: The card says that some wounds may need packing but gives no way for an untrained reader to identify those sites. The source also leaves the sites unspecified, so the passages do not resolve this ambiguity.",
+          "resolution": "No change, left out on purpose. The source does not name the sites either."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to keep pressing when no tourniquet is available is an inference from the initial pressure instruction. The passages do not explicitly describe what to do when manual pressure has failed and no tourniquet is available.",
+          "resolution": "No change, the source does not support this. Keeping the pressure follows the pressure bullet and adds no new action."
+        },
+        {
+          "text": "Step 4, both, low: “Above the wound” and “выше раны” can be read as a direction relative to the ground when the limb is raised or bent. The same ambiguity occurs in step 6 for the second tourniquet and is also present in the source.",
+          "resolution": "No change, left out on purpose. The card repeats the words of the source."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b1c9058986c59319",
       "findings": []
     }
   ],

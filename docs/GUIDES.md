@@ -2,7 +2,7 @@
 
 Each guide is one file in [Luchina/Resources/Guides](../Luchina/Resources/Guides). The file name is the ID. Xcode copies the folder, so a new guide does not change the project file. [GuideLibrary](../Luchina/App/GuideLibrary.swift) reads the files at first use. It leaves out an invalid file and keeps the others. The [verifier](../scripts/verify-guides.py) applies stricter rules in the script tests, which CI runs.
 
-The regional emergency call guide stays in [Regions.json](../Luchina/Resources/Regions.json), because its text must agree with the numbers of the region.
+The regional emergency call guide stays in [Regions.json](../Luchina/Resources/Regions.json), because its text must agree with the numbers of the region. [Helplines](COUNTRY_SUPPORT.md#helplines) are in the same file. Each line names the IDs of its guides, so a guide file contains no helpline.
 
 ## Approval gate
 
@@ -13,7 +13,7 @@ The app hides a guide until the owner approves it. The list, search and speech g
 - The owner's decision is `approved` for this exact content.
 - The withdrawal list does not contain this version.
 
-The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. The app and the verifier calculate the code independently. After any change of these files, the old checks and the old decision do not count. Put interface text that is not on a card in another catalog.
+The review record is a separate file with the same name in [Guides/Reviews](../Luchina/Resources/Guides/Reviews). A content code identifies the content. It covers all bytes of the guide file and the text of [Guides.xcstrings](../Luchina/Resources/Guides.xcstrings) in all languages, because a wrong warning or button near a step is as dangerous as a wrong step. For a discreet guide, the code also covers the text of [DiscreetGuides.xcstrings](../Luchina/Resources/DiscreetGuides.xcstrings), which only these guides show. A change of that catalog does not affect the codes of the other guides. The app and the verifier calculate the code independently. After any change of the covered content, the old checks and the old decision do not count. Put interface text that is not on a card in another catalog.
 
 The guides `meeting-point` and `share-status` explain the app. Their bundled versions are exempt. A version from a package needs a review record. Do not add an ID to this exemption. A development build shows hidden guides with the launch argument `-showHiddenGuides`. A release build ignores it.
 
@@ -30,12 +30,28 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | --- | --- |
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
+| `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
 | `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+## Discreet guides
+
+Use `discreet` if the reader can be in danger because another person sees the guide. The app then changes these things:
+
+- It does not open the guide again after the app was in the background, also after a call. It does not keep the step or a timer. Other guides open at the same step. An ordinary guide that waits below a discreet guide also closes.
+- Each step shows Quick close. One tap stops speech, closes all screens, locks the plan and shows the start screen without the search text. Unsaved text in an open editor or in Settings is lost. The question before reading also has this button.
+- The app asks before it reads a step aloud.
+- Each step tells that a call stays in the call history. The call needs no additional tap.
+- A widget, Siri or the Action button replaces the guide without a question, because a fast close is safer here.
+- The card shows "Not reviewed by a specialist in support for victims of violence." below the medical line.
+
+The list and the search show the title of a discreet guide as usual. The mode does not hide the app and does not remove all traces. Do not promise this in a guide. See [the limits](SECURITY.md#another-person-picks-up-the-phone).
+
+To test the mode, start a Debug simulator build with `-showHiddenGuides -discreetGuide burns`. The second argument marks one bundled guide as discreet. Device builds and Release builds ignore it.
 
 ## Content review
 

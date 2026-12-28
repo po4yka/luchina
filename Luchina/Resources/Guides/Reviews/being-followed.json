@@ -1,0 +1,176 @@
+{
+  "content": "8ec0c9f9df9433a1",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1af857f7bd2448d3",
+      "findings": [
+        {
+          "text": "Step 3, both, major: The order is changed. The sources put crossing the street before going to the busy or well-lit place, but the card puts it after the reader has reached that place and called, so a literal reader can leave safety and go back to the street to test the follower.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: Step 1 says that the reader does not have to be sure, but step 3 then tells the reader to check. A frightened person can think that proof is necessary and delay; the source gives the check only as an option ('You can check').",
+          "resolution": "Corrected. The check is now an option on the way to a safe place."
+        },
+        {
+          "text": "Step 2, both, major: The scope includes a vehicle that follows the reader outdoors, but no step is for a person on foot who is followed by a vehicle. The source steps for this case (get away as quickly as possible, scream, set off a personal alarm) are missing, and the card limits shouting to when people are near.",
+          "resolution": "Corrected. A step for a person on foot and a vehicle is added."
+        },
+        {
+          "text": "Step 6, both, minor: The step covers only a vehicle and its driver. A reader who was followed by a person on foot is not told to write down and report what that person looked like.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The source says to write the details down as soon as possible afterwards. The card says only 'When you are safe' and loses the urgency, so details can be forgotten.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, minor: 'Зайдите в дом' can be read as entering any apartment building, including an empty entrance hall or stairwell, where the reader can be trapped. The source means an occupied home; 'где есть люди' can be read as applying only to 'заведение'.",
+          "resolution": "Corrected. The text now says a shop or another place where there are people."
+        },
+        {
+          "text": "Step 4, both, minor: 'Go into a home' / 'зайдите в дом' can be read as the reader's own home, which shows the follower where the reader lives. Only the car step says not to go home.",
+          "resolution": "Corrected. The word \"home\" is removed from this step."
+        },
+        {
+          "text": "Step 4, both, minor: The cited passage warns only about an enclosed telephone box. The card extends this to every small closed place, which the source does not say, and it can make the reader avoid a small shop that is a good refuge.",
+          "resolution": "Corrected. The text names the telephone box and similar small spaces."
+        },
+        {
+          "text": "Step 4, ru, minor: 'Где вас могут запереть' means 'where you can be locked in'. The English and the source say 'trapped', which also includes a blocked exit without a lock.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The source advice for a park or other isolated area is missing: when a passerby is present, turn to the follower and ask loudly if they are following you. The card gives no advice for isolated places; the omission can be deliberate because the advice is confrontational.",
+          "resolution": "No change. The advice to speak to the follower can start a confrontation."
+        },
+        {
+          "text": "Step 1, both, minor: 'Busy or well-lit' lets the reader choose a lit but empty place. PSNI supports 'or', but the other cited source requires the place to be both well-lit and populated.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, ru, minor: 'Если опасность рядом' means 'if danger is nearby'. The English and the source say 'in immediate danger', so the condition is different and weaker in Russian.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, minor: 'Не останавливайтесь, даже если едете медленно' means 'do not stop, even if you are driving slowly'. The source means that slow movement is enough; the Russian loses this and reads as an absolute ban on stopping, also at a red light.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The step says 'Call the police' where step 2 says 'Call the emergency number'. The reader can think that a different, non-emergency police number is necessary, but the source tells the driver to dial the emergency number.",
+          "resolution": "Corrected. All steps use the emergency number."
+        },
+        {
+          "text": "Step 5, both, minor: The reader is told to keep driving and to call at the same time, without a caution about hands-free use or a passenger making the call. A frightened driver who holds a phone can crash; the given sources also have no such caution.",
+          "resolution": "No change. The sources give no such caution."
+        },
+        {
+          "text": "Step 5, both, minor: The source starts with trying to remain calm, and the card omits this. It is relevant to a frightened driver.",
+          "resolution": "No change. A request to be calm is not an action."
+        },
+        {
+          "text": "Step 5, en, minor: 'Boot' (and 'registration number' in step 6) is British wording. Readers in North America say 'trunk' and 'license plate' and can misunderstand, although the card must work in all regions.",
+          "resolution": "Corrected. The text gives both words for the trunk and uses \"number plate\"."
+        },
+        {
+          "text": "Step 5, ru, minor: 'Не езжайте' and 'езжайте' are colloquial forms and not standard Russian for a public safety card; 'не поезжайте' / 'поезжайте' is standard. The meaning is not changed.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Scope, both, minor: The English limits the card to being followed 'outdoors'. The Russian has no such limit, so the scope is different in the two languages.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Title, ru, minor: 'Вас преследуют' is stronger than 'Someone follows you' and can mean pursuit, persecution or long-term stalking. A reader who only suspects that someone walks behind them can think that the card is not for them.",
+          "resolution": "No change in the title. The scope now says that it only seems to the reader that someone follows them."
+        },
+        {
+          "text": "Interface, both, minor: The card has 'medical': true, so the app can show 'Not reviewed by a medical professional' on a card without medical content. This label can confuse the reader or reduce trust in correct advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        },
+        {
+          "text": "Interface, both, minor: For psni, toronto and longbeach the 'published' date is the same as the 'checked' date, and the supplied page texts show no publication date. If the app shows this date, it makes the pages look newly published.",
+          "resolution": "No change. The page prints no date. The format then uses the date checked, and the pull request names these pages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "26871670dfe4c0c6",
+      "findings": [
+        {
+          "text": "Step 4, both, major: The call to the emergency service comes last, after getting away, shouting and using the alarm. The source puts the immediate call first and lists the other actions as additional steps, so a reader who stops partway may not call.",
+          "resolution": "Corrected. The call now comes first in this step."
+        },
+        {
+          "text": "Step 5, both, minor: The order is changed: the card starts with windows, doors and trunk, and only then says to keep the car moving. The source gives calm and movement first, so a frightened driver may stop to check the windows and locks.",
+          "resolution": "Corrected. The step now starts with the movement of the car."
+        },
+        {
+          "text": "Step 5, both, minor: The step tells a driver to keep moving and to make a call at the same time, with no word about hands-free use or a passenger making the call. Handling a phone while frightened and driving can cause a crash; the sources do not address this either.",
+          "resolution": "No change. The sources give no such caution."
+        },
+        {
+          "text": "Step 5, both, minor: The source's advice to try to remain calm is left out, although it is the first thing the source tells a driver who is being followed.",
+          "resolution": "No change. A request to be calm is not an action."
+        },
+        {
+          "text": "Step 2, both, minor: The source advises calling out for help when in immediate danger and when other people are about. The card drops the second condition, so a person alone in an empty place may spend time shouting; the vehicle passage does advise screaming without this condition.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: Step 1 already sends the reader to an open shop, and step 3 again says to go into a shop if the person still follows. A reader who is already in the shop gets no new action and may think they must leave for another place.",
+          "resolution": "Corrected. The step now applies only to a reader who has not reached such a place."
+        },
+        {
+          "text": "Step 3, both, minor: The card has no advice for a park or other isolated area, where no busy place is near. The source gives a specific action there: when a passerby is present, turn to the follower and ask loudly if they are following you.",
+          "resolution": "No change. The advice to speak to the follower can start a confrontation."
+        },
+        {
+          "text": "Step 3, both, minor: The source also names an occupied home as a place to seek help. The card names only a shop or another place with people, so a reader on a residential street may not think of knocking at a house.",
+          "resolution": "Corrected. The step now names a home where there are people."
+        },
+        {
+          "text": "Step 3, both, minor: The source warns only about an enclosed telephone box. The extension to \"a similar small space\" / \"другие тесные места\" is an inference, and a frightened reader could apply it to a small shop that is a good refuge.",
+          "resolution": "Corrected. The step now names only the telephone box."
+        },
+        {
+          "text": "Step 1, both, minor: \"You do not have to be sure\" / \"Быть уверенным не обязательно\" is not stated in either cited passage. It is a reasonable inference from the advice to act on the first sign, but no source says it directly.",
+          "resolution": "No change. The source tells the reader to act on the first sign, and this sentence says the same."
+        },
+        {
+          "text": "Step 1, ru, minor: English says \"well-lit\", but Russian says only \"освещённое\" (lit). \"Хорошо освещённое\" would match the English and the sources.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 4, both, minor: The step limits the advice to a person who walks, but the source passage does not say this and also covers feeling threatened by a motorist. The step also does not say where to go, so \"get away as quickly as you can\" could lead a reader into traffic or an empty side street.",
+          "resolution": "No change. The passage is about a person who is outdoors on foot. The step before gives the places to go to."
+        },
+        {
+          "text": "Step 4, ru, minor: \"Карманная сирена\" for \"personal alarm\" may be unfamiliar to some readers, who may not recognise it as the personal safety alarm they carry.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Scope, both, minor: The scope speaks of being followed outdoors, and the Russian \"на улице за вами идёт человек или едет машина\" reads as if the reader is on foot. Step 5 is for a reader in a car, who may think that the card does not apply.",
+          "resolution": "Corrected. The scope now includes walking and driving."
+        },
+        {
+          "text": "Scope, en, minor: \"For a person or a vehicle that seems to follow you\" can be read as if the card is addressed to the follower. The Russian \"Если вам кажется, что...\" does not have this ambiguity.",
+          "resolution": "Corrected in the scope."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked as medical, so the note \"Not reviewed by a medical professional\" probably appears on it. The card has no medical content, so the note can confuse a frightened reader or make them doubt correct safety advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

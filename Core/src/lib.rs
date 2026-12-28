@@ -8,6 +8,7 @@ mod morse;
 mod network;
 mod phrases;
 mod pressure;
+mod relay;
 mod search;
 mod sky;
 mod storm;

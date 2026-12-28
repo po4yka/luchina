@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "rip-current",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "beach.umbrella.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nwsripmain": {
+      "title": "Before You Go in the Water",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/ripcurrent-surviving",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "coastbeach": {
+      "title": "Beach safety",
+      "publisher": "HM Coastguard",
+      "url": "https://hmcoastguard.uk/on-the-beach",
+      "region": "GB",
+      "published": "2026-12-24",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Rip current",
+    "ru": "Отбойное течение"
+  },
+  "scope": {
+    "en": "For a strong current that carries you away from a beach on the sea or a large lake.",
+    "ru": "Для сильного течения, которое уносит от берега на море или большом озере."
+  },
+  "terms": {
+    "en": "rip current sea ocean beach waves carried away from shore swimmer",
+    "ru": "отбойное обратное течение тягун море пляж волны уносит от берега уносит в море не могу доплыть"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay calm. The current carries you away from the shore, but it does not pull you under. Do not swim against it: you will soon be exhausted.",
+        "ru": "Сохраняйте спокойствие. Течение уносит от берега, но не затягивает под воду. Не плывите против него: вы быстро выбьетесь из сил."
+      },
+      "support": [
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current:"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Do not try to swim against a rip current"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you can touch the bottom, stand up and walk out. Do not swim.",
+        "ru": "Если достаёте до дна, встаньте и идите к берегу. Не плывите."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "Stand up if you can, wade to safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot stand, swim along the shore until the current does not pull you any more. Then swim to the shore at an angle away from the current.",
+        "ru": "Если до дна не достать, плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения."
+      },
+      "support": [
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current:"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "If possible, swim parallel to the shore"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you cannot reach the shore, relax and float with your head back and your ears in the water. Turn your face to the shore, raise a hand and shout for help.",
+        "ru": "Если доплыть до берега не можете, расслабьтесь и держитесь на воде, откинув голову так, чтобы уши были в воде. Повернитесь лицом к берегу, поднимите руку и зовите на помощь."
+      },
+      "support": [
+        {
+          "source": "nwsripmain",
+          "passage": "How to Survive a Rip Current:"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "relax and float with your head back"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Raise your hand and shout for help."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you see somebody in the current, tell the lifeguards or call the emergency number. Do not go in after the person. Use the card “Somebody is in trouble in water”.",
+        "ru": "Если течение уносит другого человека, позовите спасателей на пляже или звоните в экстренную службу. Не входите в воду за ним. Откройте карточку «Человек тонет»."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "If you see someone caught in a rip current"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before you swim, look for a strip of flat, darker water between waves. That can be a rip current. Stay away from piers, breakwaters and rocks. Obey the signs and flags on the beach. Swim where there are lifeguards, and never swim alone.",
+        "ru": "Прежде чем зайти в воду, посмотрите, нет ли между волнами полосы ровной воды, которая темнее остальной. Это может быть отбойное течение. Держитесь подальше от пирсов, волнорезов и скал. Соблюдайте знаки и флаги на пляже. Купайтесь там, где есть спасатели, и никогда не купайтесь в одиночку."
+      },
+      "support": [
+        {
+          "source": "coastbeach",
+          "passage": "Rip currents are difficult to spot"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Keep away from rocks, piers and groynes."
+        },
+        {
+          "source": "nwsripmain",
+          "passage": "If at all possible, only swim at beaches with lifeguards."
+        }
+      ]
+    }
+  ]
+}

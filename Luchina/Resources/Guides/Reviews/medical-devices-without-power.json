@@ -1,5 +1,332 @@
 {
-  "content": "e5e623405e6d8d19",
-  "checks": [],
+  "content": "13782d8fbf95d5cb",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e5e623405e6d8d19",
+      "findings": [
+        {
+          "text": "Card, ru, low: «Прибор от сети» limits the scope to mains-powered devices. The English scope and the sources cover devices that use electricity, including those powered by batteries.",
+          "resolution": "Corrected. The Russian scope now says a device that works on electricity. Sources: Ready.gov, Medical Needs; FDA, Power Outage."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to call even if the battery still works is an added clarification. The FDA requires immediate emergency assistance for anyone who depends on a device to stay alive but does not explicitly discuss a working backup battery.",
+          "resolution": "No change, left out on purpose. The call with a working battery is a cautious reading of \"seek emergency services immediately\" and was kept. Source: FDA devices, General Safety."
+        },
+        {
+          "text": "Step 2, both, 2 low: Order and the maker as a source of information.",
+          "resolution": "Corrected. Steps 2 and 3. Source: FDA devices, Power Outage."
+        },
+        {
+          "text": "Step 2, both, medium: The card tells readers to check whether a generator is compatible but omits the instruction to locate one if possible. It also gives no instruction to arrange an available alternative power source.",
+          "resolution": "No change, left out on purpose. Left out for length: finding a generator is preparation."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to contact the distributor or manufacturer if the device appears damaged or a backup device is needed.",
+          "resolution": "Corrected. Step 3 says to contact the supplier or maker about a damaged device; a spare is preparation. Source: FDA devices."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 1 low: Generator distance, enclosed spaces, gas danger and Russian wording.",
+          "resolution": "Corrected. Step 4; the detector is on the generator card. Sources: Ready.gov, Generator Safety; FDA, carbon monoxide warning."
+        },
+        {
+          "text": "Step 2, both, medium: The generator advice omits protection from rain and flooding, the shock risk from touching connected equipment, heavy-duty extension cords, cooling before refueling and following the manufacturer's instructions. The linked card cannot be checked for these precautions.",
+          "resolution": "No change, the card already covers this. The card \"Use a generator safely\" has these points, and step 4 refers to it. Source: Ready.gov, Generator Safety."
+        },
+        {
+          "text": "Step 4, both, 2 low: Oxygen condition and lights.",
+          "resolution": "Corrected. Step 6 says where oxygen is in use, flashlights and lanterns; candles stay prohibited. Source: FDA devices, General Safety."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: No water check, breaker, clean and dry, good light.",
+          "resolution": "Corrected. Step 5. Source: FDA devices, General Safety and Power Outage."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning to keep the device and supplies clean and dry and to work on the device only in a well-lit area. The FDA specifically includes refilling insulin pumps and checking glucose meters.",
+          "resolution": "No change, left out on purpose. Left out for length: keeping clean and dry and good light are care of the device."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 1 low: No plan without a cold fridge, no guidance for critical medicines, vague \"warm\".",
+          "resolution": "Corrected. Step 7 has the cooler and the higher temperature; step 8 has the call for a life-critical medicine. Source: Ready.gov, Food Storage and Know Your Medical Needs."
+        },
+        {
+          "text": "Step 7, both, 2 high, 1 medium, 2 low: Disposal was missing and the exception was wider than the source.",
+          "resolution": "Corrected. Step 8 says throw away unless the label says otherwise, after more than a day. Source: Ready.gov, Returning After A Power Outage."
+        },
+        {
+          "text": "Step 8, both, 2 high, 1 medium: No normal storage limits for insulin and diluted insulin.",
+          "resolution": "Corrected. Step 10. Source: FDA insulin, Insulin for Injection."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the special storage rules for once-weekly Awiqli pens. The FDA permits up to 12 weeks below 86°F at room temperature, counting combined time, and limits an in-use pen to 12 weeks even if refrigerated.",
+          "resolution": "No change, left out on purpose. The once-weekly pen may be stored longer; the card names vials and cartridges, so it does not shorten or lengthen its limit wrongly. Source: FDA insulin, Awiqli."
+        },
+        {
+          "text": "Step 8, both, 2 high, 3 medium: \"Warm\" was undefined, no direct heat, no end point, a doctor was required.",
+          "resolution": "Corrected. Steps 10 and 11 give room temperature, away from the sun, use of heated insulin and its end. Source: FDA insulin, Extreme Temperatures."
+        },
+        {
+          "text": "Step 8, both, 4 high, 1 medium: Pump threshold, set change time, instructions, order and pump failure.",
+          "resolution": "Corrected. Step 9 comes before the general insulin steps. Source: FDA insulin, Insulin Pumps and Special Storage."
+        },
+        {
+          "text": "Step 8, both, medium: The card gives no warning that heat and humidity can damage glucose meters and test strips and produce inaccurate results. The FDA advises checking their instructions and performing quality-control checks.",
+          "resolution": "Corrected. Step 11. Source: FDA devices, blood glucose meters."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the explanation that a power interruption can reset a device to its default mode. Naming this possibility would clarify what readers should look for when checking settings.",
+          "resolution": "Corrected. Step 12. Source: FDA devices, Power Outage."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1a5195ef1b190966",
+      "findings": [
+        {
+          "text": "Step 1, 8, both, 1 medium, 1 low: The call while the battery works, and the call before a life-critical medicine is missed, are cautious readings.",
+          "resolution": "No change, left out on purpose. As in the first check; the call is the safe side."
+        },
+        {
+          "text": "Step 1, 3, both, 1 medium, 1 low: Evacuation before bad weather, and a backup plan made in advance.",
+          "resolution": "No change, left out on purpose. The card is for a power cut that has started."
+        },
+        {
+          "text": "Step 3, 9, both, 3 medium, 1 low: Russian wording if possible; other reservoir limits; a pump that works badly; no doctor.",
+          "resolution": "No change, left out on purpose. Step 9 says to follow the insulin and pump instructions and to get a doctor's guidance."
+        },
+        {
+          "text": "Step 4, both, 2 high: The generator distance left out buildings, and the direction of the exhaust.",
+          "resolution": "Corrected. Step 4 now says both. Source: Health Canada, Generator safety."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The gas was not named and the Russian was vague.",
+          "resolution": "Corrected. Step 4 now names carbon monoxide in the exhaust. Source: Ready.gov; Health Canada."
+        },
+        {
+          "text": "Step 4, both, 2 high, 3 medium: Alarm, wet generator, cords, fuel, people and pets.",
+          "resolution": "No change, the card already covers this. Step 4 refers to the card \"Use a generator safely\", which has the generator rules."
+        },
+        {
+          "text": "Step 4, 5, both, 4 medium, 3 low: Vented fixed equipment, the breaker condition, good light, pests, re-use, water for devices, care of devices.",
+          "resolution": "No change, left out on purpose. The wording is the safe side or the case is rare."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: The Russian said before switching on; the device itself was not checked for water.",
+          "resolution": "Corrected. Step 5 says to check the device for water and not to plug in anything wet. Source: FDA devices, Power Outage."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning against using wet disposable devices or products from wet or damaged sterile packaging. Keeping supplies dry does not explain what to do after they get wet.",
+          "resolution": "Corrected. Step 5 now says not to use single-use supplies that got wet. Source: FDA devices, Re-use and Sterility."
+        },
+        {
+          "text": "Step 6, en, low: In some English-speaking countries, 'torch' means a battery flashlight. Readers could understand the prohibition as contradicting the preceding instruction.",
+          "resolution": "No change, left out on purpose. Left out for length: step 6 allows only battery lights, so torches need no name."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium, 1 low: Candles and flames; a cooler for medicines; ice from unsafe water.",
+          "resolution": "No change, left out on purpose. The wider ban is safe; step 7 asks a pharmacist about each medicine."
+        },
+        {
+          "text": "Step 7, ru, low: «Сколько каждое может пробыть» leaves the time unit and the noun implicit. «Как долго каждое лекарство можно хранить» would make the question clearer under stress.",
+          "resolution": "Corrected. The Russian step 7 now says how long each medicine can be kept."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 low: The order let a person throw away the only life-critical medicine before the call; unclear object; packaging instead of label.",
+          "resolution": "Corrected. Step 8 now puts the call first. Source: Ready.gov, Returning After A Power Outage; FDA devices, General Safety."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium: The discard temperature for pump insulin.",
+          "resolution": "No change, left out on purpose. The source gives it only in Fahrenheit and the card does not convert. \"Became hot\" is on the safe side."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium: The exception for the infusion set also removed the freezing warning; the set was not explained.",
+          "resolution": "Corrected. Step 9 now excepts only the storage times and names the parts. Source: FDA insulin, Special Storage: Insulin Pumps."
+        },
+        {
+          "text": "Step 9, both, high: The card omits checking compatibility before using a different insulin in a pump and the explicit warnings against pump use of Humalog U-200, Lyumjev U-200 and insulin icodec. The FDA also notes that Merilog is not labeled for pump use.",
+          "resolution": "No change, left out on purpose. The card never tells the person to put a different insulin in the pump."
+        },
+        {
+          "text": "Step 9, ru, low: «Расходники» is informal technical shorthand that an untrained reader may not understand. «Расходные материалы для помпы» is more explicit.",
+          "resolution": "Corrected. The Russian step 9 now says consumable materials in full words."
+        },
+        {
+          "text": "Step 10, both, medium: The 25°C and 28-day rule for insulin in use matches NDSS, but the FDA also permits opened or unopened manufacturer-supplied vials and cartridges at 15–30°C for up to 28 days. The card does not explain the different limits or give a storage duration for unopened insulin without refrigeration. NDSS says up to 25 degrees; FDA says up to 86 degrees Fahrenheit, both for 28 days. The card keeps the stricter NDSS limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 10, 11, 12, both, 2 high, 3 medium, 2 low: The once-weekly pen, unopened insulin, extreme cold, replacement, a different insulin type, meter storage, power surges.",
+          "resolution": "No change, left out on purpose. The card limits are on the safe side, forbids frozen insulin and refers to the instructions and a doctor."
+        },
+        {
+          "text": "Step 10, both, 3 medium: After two weeks instead of within; Russian poured into another container.",
+          "resolution": "Corrected. Step 10 now says within, and removed from the factory vial. Source: FDA insulin, Insulin for Injection."
+        },
+        {
+          "text": "Step 11, both, high: The card mentions possible damage to glucose meters and strips but omits that readings may be inaccurate and that users should perform quality-control checks. This matters because step 9 relies on close blood sugar monitoring.",
+          "resolution": "Corrected. Step 11 now says that readings can be wrong. Source: FDA devices, Dealing with Heat and Humidity."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f101a46f8c050863",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Backup device and apparent damage.",
+          "resolution": "No change, left out on purpose. Step 3 sends to the supplier; a spare is preparation."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Wet generator and closing windows.",
+          "resolution": "No change, the card already covers this. Step 4 names the generator card."
+        },
+        {
+          "text": "Step 4, ru, low: «Выхлопом от окон и дверей» is an awkward and potentially unclear way to specify the exhaust direction. The source explicitly says to direct the exhaust away from windows and doors.",
+          "resolution": "Corrected. The Russian exhaust direction lacks a word and can be misread."
+        },
+        {
+          "text": "Step 5, ru, medium: «Мокрое не включайте» can mean do not switch wet equipment on. The English text and the source specifically prohibit plugging it into a power outlet, even before switching it on.",
+          "resolution": "Corrected. Russian says do not switch on and English says do not plug in."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Water damage after drying and the breaker condition.",
+          "resolution": "No change, left out on purpose. The wording is on the safe side."
+        },
+        {
+          "text": "Step 5, both, low: The instruction not to step into water is not stated in the supplied passages. They warn about wet electrical equipment and electric shock but do not give this specific instruction.",
+          "resolution": "No change, the source does not support this. The CDC electrical page of the generator card says it, though this card does not cite that page."
+        },
+        {
+          "text": "Step 5, 6, both, 3 medium: Sterile packs, safe water and light.",
+          "resolution": "No change, left out on purpose. Rare cases or care of the device."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Ice for every cold medicine and unsafe ice.",
+          "resolution": "No change, left out on purpose. The owner note already records that the sources speak of insulin only."
+        },
+        {
+          "text": "Step 7, ru, low: «Сумке со льдом» can mean an ordinary bag containing ice. The English word “cooler” specifies an insulated container.",
+          "resolution": "Corrected. The Russian words mean an ordinary bag with ice and not a cool box."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Step 8 does not say whom to ask and how soon, and Russian shifts the day limit.",
+          "resolution": "Corrected. Ready.gov asks to contact a doctor or pharmacist at once."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to call the emergency number before discarding a life-critical medicine or missing a dose is not explicitly supported by the passages. They advise obtaining specific medical guidance for critical medicines and reserve the explicit immediate emergency-services instruction for dependence on a life-sustaining device.",
+          "resolution": "No change, the source does not support this. Calling first is the safe side."
+        },
+        {
+          "text": "Step 9, both, high: “Got hot” and «нагрелся» replace the precise pump-insulin disposal threshold of above 98.6°F (37°C). A reader could discard usable insulin after slight warming or keep insulin exposed to temperatures above the stated limit.",
+          "resolution": "No change, left out on purpose. The source gives Fahrenheit only; open owner point."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Product sheet, a pump that works badly and frequency of checks.",
+          "resolution": "No change, left out on purpose. Step 9 names the instructions and a doctor."
+        },
+        {
+          "text": "Step 10, 11, both, 3 medium, 1 low: Unopened insulin, the weekly pen, extreme cold and the meaning of heated.",
+          "resolution": "No change, left out on purpose. The limits of the card are on the safe side."
+        },
+        {
+          "text": "Step 10, en, high: “Never use frozen insulin” can be read as applying only while the insulin is frozen. The source and Russian version prohibit using insulin that has ever been frozen, including after it thaws.",
+          "resolution": "Corrected. English can be read as only while frozen, and Russian says ever frozen."
+        },
+        {
+          "text": "Step 10, 11, both, 1 medium, 1 low: Direct heat and meter control checks.",
+          "resolution": "No change, left out on purpose. Left out for length."
+        },
+        {
+          "text": "Step 11, both, 1 high, 1 low: Step 11 lets heated insulin be used although step 9 discards heated pump insulin, and Russian is weaker.",
+          "resolution": "Corrected. The two steps clash and English and Russian differ."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "02d067fbc4d1db99",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The water check comes after the instruction to run a generator and does not explicitly say to check before connecting the medical device. A reader following the steps in order could connect wet equipment first.",
+          "resolution": "No change, the card already covers this. The step says not to plug in anything wet, and the card for a generator repeats it."
+        },
+        {
+          "text": "Step 5, ru, low: «Не используйте» means do not use, while the English explicitly says to discard wet single-use supplies. The Russian wording could be understood as allowing use after drying.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to throw the wet supplies away."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to discard medicines appears before the exception for a life-critical medicine with no replacement. A reader who acts on the first sentence could discard the only supply before reading the warning.",
+          "resolution": "Corrected. Danger: a reader could throw away the only supply. The step now starts with the medicine that keeps a person alive."
+        },
+        {
+          "text": "Step 9, both, high: The card replaces the explicit pump-insulin discard threshold of above 98.6°F (37°C) with «got hot» or «нагрелся». Readers could retain insulin exposed above the threshold or discard insulin after much less warming.",
+          "resolution": "No change, left out on purpose. A person has no thermometer in the pump; the step asks to discard insulin that got hot."
+        },
+        {
+          "text": "Step 10, both, low: The 25°C limit is supported by NDSS, but the FDA allows up to 30°C for specified vials and cartridges. Presenting 25°C as the only limit may cause readers to treat usable insulin as heat-damaged. NDSS gives 25 degrees and FDA 30; the card keeps the safer limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11, both, high: The card warns that heat and humidity can cause inaccurate glucose readings but gives no action to verify them. The FDA instructs users to consult the meter and strip instructions and perform quality-control checks, which is particularly important when step 9 calls for frequent monitoring.",
+          "resolution": "No change, left out on purpose. The step warns about wrong readings and the instructions of the meter hold the test."
+        },
+        {
+          "text": "Step 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, both, 20 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2e052ea901c843c9",
+      "findings": [
+        {
+          "text": "Step 9, both, low: 'At once if it got hot' gives no limit; the passage says to discard pump insulin exposed above 37 C (98.6 F), and the only temperature on the card is 25 C, so the reader cannot judge.",
+          "resolution": "No change, left out on purpose. The step asks to discard insulin that got hot, which is the safe side."
+        },
+        {
+          "text": "Step 10, both, medium: The 28-day room-temperature limit is stated only for insulin 'in use', but FDA applies it to opened and unopened vials and cartridges. A reader without a fridge may treat unopened insulin kept warm for months as fully good.",
+          "resolution": "Corrected. A limit was too narrow: the step now covers insulin that is kept outside the refrigerator, as FDA says."
+        },
+        {
+          "text": "Step 8, both, low: 'After more than a day without power, throw away other medicines' ignores step 7, so medicines kept cold all the time in a cooler with ice would also be thrown away. Uncertain: the Ready.gov passage is worded the same way.",
+          "resolution": "No change, the card already covers this. Step 7 holds medicines that stay cold in a cooler, and the label decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "13782d8fbf95d5cb",
+      "findings": [
+        {
+          "text": "Step 9, both, low: Pump insulin is to be discarded 'at once if it got hot', but no temperature is given, and step 10 speaks of 25 °C for other insulin. A reader cannot tell what counts as hot and can keep overheated insulin or discard usable insulin.",
+          "resolution": "No change, left out on purpose. The step asks to discard insulin that got hot, which is the safe side."
+        },
+        {
+          "text": "Step 11, both, low: Uncertain: the step allows use of heated, possibly weaker insulin but does not tell the reader to check blood sugar more often; only step 9, for pump failure, says this.",
+          "resolution": "No change, left out on purpose. The step asks for a replacement at once, and the step about the pump asks for more checks."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

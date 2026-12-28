@@ -60,6 +60,8 @@ A receipt proves that the trusted iPhone stored the event. It does not prove tha
 
 The keys exist only inside the encrypted snapshot and in memory while the plan is open. Locking the plan stops the search, closes the connections and hides the messages. iOS asks for the camera, Bluetooth and local network only after the user taps Scan a code, Connect nearby or Send. After a refusal, the other radio, the codes and SMS continue to work.
 
+[Relay, local sharing and large files](SHARING.md#threat-model) has the threat model of the carrier, the storage of received files and the public server for books.
+
 The exchange uses CryptoKit and the `snow` library. No independent person reviewed this protocol or its implementation. Get such a review before you rely on it against a capable attacker.
 
 ## Location and motion
@@ -69,6 +71,20 @@ The compass and the sky tool use the location only while their screens are open.
 The [map](MAPS.md) reads the location once after a tap and keeps it in memory. The app refuses each network request of the map library.
 
 The app does not use the microphone and does not request access to it. The whistle and Morse code use an audio category that can only play sound.
+
+## Another person picks up the phone
+
+An aggressor can take the phone while the reader has a guide about violence open, or soon after. The author of such a guide marks it as [discreet](GUIDES.md#discreet-guides).
+
+| Threat | Protection | What remains |
+| --- | --- | --- |
+| The person opens the app after the reader left it | The app closes a discreet guide in the background and does not keep its place. It shows the start screen. The app switcher shows the privacy cover. | The app itself, its name and the list of guides stay visible. The person can find the same guide in the list. |
+| The person comes near while the guide is open | Quick close needs one tap and no confirmation. It removes the guide, the search text and the open plan from the screen. | The person can see the screen before the tap. A screenshot or a screen recording keeps the text. |
+| People nearby hear the guide | The app asks before it reads a step aloud. Quick close stops speech. | VoiceOver reads the screen without this question. |
+| The person looks for calls | Each step tells that a call stays in the call history. | The app cannot remove a call from the history. Other devices with the same Apple Account and the bill of the operator can also show it. |
+| The person looks at the browser | None. A source link opens only after a tap. | The browser can keep the page in its history. |
+
+This mode does not hide the app and does not remove all traces. It gives no protection against a person who watches the phone with other software or who can unlock it and read other apps.
 
 ## User-controlled backups and reminders
 
@@ -89,6 +105,6 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).
 - The system message composer receives a plain text status, an optional place, optional coordinates and a timestamp. The user selects the recipient and confirms sending. The message can remain in Messages and on the recipient's devices. The plan's encryption does not cover those copies.
 - The user can print or share a PDF of the family plan. The user selects the contacts, points, times and numbers and sees the final document first. The file and the paper are not encrypted. Anyone who gets them can read them. The share sheet writes a copy to the temporary folder of the app. The app deletes the files in this folder when the plan locks and when the app starts. A printer, a print service or the target app can keep a copy. The PDF contains no supplies, medicines, reports or city.
-- Reading a guide aloud can reveal it to people nearby. The app does not read the private plan through this action.
+- Reading a guide aloud can reveal it to people nearby. The app asks first if the guide is discreet. The app does not read the private plan through this action.
 
 The design assumes an uncompromised operating system. It cannot protect a plan from someone who can authenticate as the device owner. The prototype has no independent security audit. Check Keychain behavior and lifecycle transitions on a physical device before release. Follow [Verification](TESTING.md) and use only synthetic records.

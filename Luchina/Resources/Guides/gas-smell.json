@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "wind",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "gasleak": {
       "title": "What To Do If You Smell Natural Gas",
@@ -51,8 +51,8 @@
     "ru": "Пахнет газом"
   },
   "scope": {
-    "en": "For the smell or the hiss of gas from a pipe, a cooker or a boiler. For a gas cylinder, use the card “Gas cylinder leak or fire”.",
-    "ru": "Когда пахнет газом или слышно шипение из трубы, плиты или котла. Если газ идёт из баллона, действуйте по карточке «Утечка или пожар у газового баллона»."
+    "en": "For the smell or the hiss of gas from a pipe, a cooker or a boiler, in a building or outdoors. Gas often smells like rotten eggs. For a gas cylinder, use the card “Gas cylinder leak or fire”.",
+    "ru": "Когда пахнет газом или слышно, как он шипит: из трубы, плиты или котла, в здании или на улице. Газ часто пахнет тухлыми яйцами. Если газ идёт из баллона, действуйте по карточке «Утечка или пожар у газового баллона»."
   },
   "terms": {
     "en": "gas leak smell hiss natural gas cooker boiler pipe explosion rotten eggs",
@@ -61,8 +61,28 @@
   "steps": [
     {
       "text": {
-        "en": "Do not make a spark: do not smoke, do not light a flame, put out open flames. Do not touch light switches, plugs or the doorbell. Do not use a phone near the smell.",
-        "ru": "Не допускайте искр: не курите, не зажигайте огонь, погасите открытое пламя. Не трогайте выключатели, розетки и дверной звонок. Не пользуйтесь телефоном там, где пахнет газом."
+        "en": "If there is a fire or an explosion, the smell is strong, you hear hissing or you are not sure, leave at once and tell others to leave. Do not delay, touch switches or call from inside. Do not use the lift.",
+        "ru": "Если начался пожар, был взрыв, сильно пахнет газом, слышно шипение или вы не уверены, сразу уходите и скажите другим уйти. Не задерживайтесь, не трогайте выключатели и не звоните изнутри. Не пользуйтесь лифтом."
+      },
+      "support": [
+        {
+          "source": "gasleak",
+          "passage": "If you smell gas inside:"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you hear the sound of escaping gas, follow these steps:"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not smoke or light a flame. Put out open flames, but not if you must leave at once. Do not switch anything electrical on or off, including lights and the doorbell, and do not plug or unplug. Do not use a phone where gas smells or hisses, or near that place.",
+        "ru": "Не курите и не зажигайте огонь. Погасите открытое пламя, но не тогда, когда нужно сразу уходить. Ничего электрического не включайте и не выключайте, даже свет и дверной звонок. Не вставляйте вилки в розетки и не вынимайте их. Не пользуйтесь телефоном там, где пахнет или шипит газ, и рядом."
       },
       "support": [
         {
@@ -77,24 +97,8 @@
     },
     {
       "text": {
-        "en": "If the smell is strong, you hear gas hissing or you are not sure, leave the building at once. Tell the others to leave. Do not use the lift.",
-        "ru": "Если пахнет сильно, слышно шипение или вы не уверены, сразу выходите из здания. Скажите другим, чтобы тоже выходили. Не пользуйтесь лифтом."
-      },
-      "support": [
-        {
-          "source": "gasleak",
-          "passage": "If you smell gas inside:"
-        },
-        {
-          "source": "gasleak",
-          "passage": "If you hear the sound of escaping gas, follow these steps:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Only if the smell is weak, you hear no gas and you can do it quickly: turn off the gas at the cooker or at the main valve and open the windows and doors. Then leave the area where it smells.",
-        "ru": "Только если пахнет слабо, шипения не слышно и это можно сделать быстро: перекройте газ на плите или на вводе в дом и откройте окна и двери. Потом уйдите оттуда, где пахнет."
+        "en": "Only if you are indoors, the smell is weak, there is no hiss and you have no doubt, quickly turn off the gas at the appliance, open all doors and windows and, if you know where, turn off the gas at the meter. Then go outside. If you cannot do this at once, do not stay.",
+        "ru": "Только если вы в помещении, пахнет слабо, шипения нет и вы не сомневаетесь, быстро перекройте газ у прибора, откройте все двери и окна и, если знаете где, перекройте газ у счётчика. Затем выйдите на улицу. Если сразу это сделать нельзя, не задерживайтесь."
       },
       "support": [
         {
@@ -109,8 +113,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number or the gas emergency service from outside, away from the smell.",
-        "ru": "Звоните в экстренную службу или в аварийную газовую службу с улицы, подальше от запаха."
+        "en": "From outside or a neighbour’s home, away from the gas, call the gas emergency service or the emergency number. For a fire, explosion or uncontrolled leak, call the emergency number.",
+        "ru": "С улицы или от соседей, подальше от газа, звоните в аварийную газовую или экстренную службу. При пожаре, взрыве или неконтролируемой утечке звоните именно в экстренную службу."
       },
       "support": [
         {
@@ -120,13 +124,17 @@
         {
           "source": "gas",
           "passage": "What should I do if I suspect an appliance is unsafe?"
+        },
+        {
+          "source": "gassafe",
+          "passage": "What to do if you smell gas or if there is a fire"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep other people away. Do not look for the leak. Do not start a car or a machine where gas can be.",
-        "ru": "Не подпускайте других людей. Не ищите место утечки. Не заводите машину и не включайте технику там, где может быть газ."
+        "en": "Keep people away. Do not look for the leak. Where gas can be, do not drive, park or start a vehicle or machine.",
+        "ru": "Не подпускайте людей. Не ищите утечку. Там, где может быть газ, не ездите, не паркуйтесь и не заводите транспорт и технику."
       },
       "support": [
         {
@@ -141,14 +149,30 @@
     },
     {
       "text": {
-        "en": "If someone feels sick or dizzy, take them outside and tell the emergency service. Give first aid only outside, in the fresh air, away from the gas. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Если кого-то тошнит или кружится голова, выведите его на улицу и скажите об этом экстренной службе. Первую помощь оказывайте только на улице, на свежем воздухе, подальше от газа. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "If someone feels sick or dizzy, take them with you into fresh air and tell the emergency service. Do not go back inside for anyone: say where they are.",
+        "ru": "Если человека тошнит или кружится голова, выведите его с собой на свежий воздух и скажите экстренной службе. Ни за кем не возвращайтесь: скажите, где остался человек."
       },
       "support": [
         {
           "source": "gassafe",
           "passage": "Properties of fuel gases"
         },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "gasleak",
+          "passage": "If you hear the sound of escaping gas, follow these steps:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give first aid only outside, away from the gas. If someone does not respond and does not breathe normally (gasping is not breathing), call the emergency number and start CPR with “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, use “Unconscious but breathing”.",
+        "ru": "Первую помощь — только на улице, вдали от газа. Если человек не реагирует и не дышит нормально (судорожные вздохи не в счёт), звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, но реагирует плохо или никак, откройте карточку «Без сознания, но дышит»."
+      },
+      "support": [
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
@@ -177,8 +201,8 @@
     },
     {
       "text": {
-        "en": "Do not turn the gas on again yourself. Do not use the appliance until a gas specialist has checked it.",
-        "ru": "Не открывайте газ снова сами. Не пользуйтесь прибором, пока его не проверит специалист газовой службы."
+        "en": "Do not turn the gas back on yourself: call the gas company. Do not use or touch an appliance that may be unsafe until a registered gas specialist has checked it and repaired the leak.",
+        "ru": "Не включайте газ сами: звоните в газовую компанию. Не трогайте прибор, который может быть опасен, и не пользуйтесь им, пока газовый специалист с допуском не проверит его и не устранит утечку."
       },
       "support": [
         {
@@ -188,6 +212,10 @@
         {
           "source": "gas",
           "passage": "What should I do if I suspect an appliance is unsafe?"
+        },
+        {
+          "source": "gassafe",
+          "passage": "How to do to leak check of your gas system"
         }
       ]
     }

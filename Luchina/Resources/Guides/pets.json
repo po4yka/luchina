@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "pets": {
       "title": "Prepare Your Pets for Disasters",
@@ -28,14 +28,30 @@
     "ru": "Чтобы подготовить кошку, собаку или другое животное к эвакуации или долгому пребыванию дома."
   },
   "terms": {
-    "en": "pet dog cat animal carrier evacuation shelter food leash microchip",
-    "ru": "питомец собака кошка кот животное переноска эвакуация укрытие корм поводок чип"
+    "en": "pet dog cat animal carrier evacuation shelter food leash microchip horse goat pig kit",
+    "ru": "питомец собака кошка кот животное переноска эвакуация укрытие корм поводок чип лошадь коза свинья набор"
   },
   "steps": [
     {
       "text": {
-        "en": "If you must leave your home, take your pets with you. A pet that stays behind can get lost, injured or die.",
-        "ru": "Если нужно покинуть дом, возьмите животных с собой. Оставленное животное может потеряться, пострадать или погибнуть."
+        "en": "At the first warning of a storm or disaster, bring pets indoors. Follow local alerts and officials. If you leave home, take your pets: a pet left behind can get lost, injured or worse.",
+        "ru": "При первом предупреждении о буре или бедствии заводите животных в дом. Следите за оповещениями и выполняйте указания властей. Уезжая, берите животных с собой: оставленное животное может потеряться, пострадать или погибнуть."
+      },
+      "support": [
+        {
+          "source": "pets",
+          "passage": "Stay Informed"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Find a place in advance that accepts your pet: many shelters and hotels do not. Arrange for someone to care for or evacuate your pet if you cannot.",
+        "ru": "Заранее найдите место, где примут животное: многие убежища и гостиницы не принимают. Договоритесь, кто присмотрит за ним или вывезет его, если вы не сможете."
       },
       "support": [
         {
@@ -46,32 +62,8 @@
     },
     {
       "text": {
-        "en": "Find a place in advance where you can go with your pet. Many public shelters and hotels do not accept animals.",
-        "ru": "Заранее найдите место, куда можно приехать с животным. Многие общественные убежища и гостиницы не принимают животных."
-      },
-      "support": [
-        {
-          "source": "pets",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Agree with a neighbour, a friend or a relative who can look after your pet or take it away if you cannot.",
-        "ru": "Договоритесь с соседом, другом или родственником, кто присмотрит за животным или вывезет его, если вы не сможете."
-      },
-      "support": [
-        {
-          "source": "pets",
-          "passage": "Make a Plan"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Prepare food and water for several days, a bowl, regular medicine, and litter or bags. Keep food and medicine in waterproof containers and check the dates.",
-        "ru": "Подготовьте еду и воду на несколько дней, миску, постоянные лекарства, наполнитель или пакеты. Храните корм и лекарства в непромокаемых контейнерах и проверяйте сроки."
+        "en": "Make a home kit and a light evacuation kit: food and water for several days, a bowl, regular medicines in a waterproof container, a pet first aid kit and, if used, litter. Check that food and medicine are fresh.",
+        "ru": "Соберите набор для дома и лёгкий для эвакуации: корм и воду на несколько дней, миску, лекарства, которые животное принимает регулярно, в непромокаемом контейнере, аптечку для животного и, если нужно, наполнитель. Проверяйте свежесть корма и лекарств."
       },
       "support": [
         {
@@ -82,8 +74,8 @@
     },
     {
       "text": {
-        "en": "Prepare a carrier for each pet, a spare leash and a collar with a tag. Keep copies of the documents and a photo of you together with the pet. A microchip with your current phone number helps to find the pet.",
-        "ru": "Подготовьте переноску для каждого животного, запасной поводок и ошейник с адресником. Держите копии документов и фото, где вы вместе с животным. Чип с вашим актуальным номером телефона помогает найти животное."
+        "en": "Prepare a carrier, a collar with an identification tag and a leash. Keep copies of the documents and a photo of you with your pet. Microchip it, keep your phone number current and add a contact outside your area.",
+        "ru": "Подготовьте переноску, ошейник с адресником и поводок. Храните копии документов и фото, где вы вместе с животным. Поставьте микрочип, обновляйте свой телефон в базе чипов и добавьте контакт человека из другой местности."
       },
       "support": [
         {
@@ -98,8 +90,8 @@
     },
     {
       "text": {
-        "en": "Let the pet get used to the carrier: leave it open, with a familiar blanket and treats. Learn where your pet hides, so that you can find it quickly.",
-        "ru": "Приучите животное к переноске: оставляйте её открытой, со знакомым одеялом и лакомством. Запомните, где животное прячется, чтобы быстро его найти."
+        "en": "Get your cat or dog used to the carrier in advance. Note where it hides.",
+        "ru": "Заранее приучайте кошку или собаку к переноске. Запомните, где животное прячется."
       },
       "support": [
         {
@@ -110,13 +102,13 @@
     },
     {
       "text": {
-        "en": "Bring pets indoors at the first warning of a storm or another danger.",
-        "ru": "Заводите животных в дом при первом предупреждении о буре или другой опасности."
+        "en": "For horses, goats, pigs and other large animals, prepare before a disaster: identification, two routes, transport, experienced handlers and a destination with food, water and veterinary care. Evacuate early. If you cannot evacuate them at all, decide whether to move them into a barn or turn them loose outside.",
+        "ru": "Лошадям, козам, свиньям и другим крупным животным заранее подготовьте опознавательные знаки, два маршрута, транспорт, людей, умеющих обращаться с ними, и место с кормом, водой и ветеринарной помощью. Эвакуируйте их заранее. Если вывезти их невозможно, решите: перевести в сарай или выпустить на открытый участок."
       },
       "support": [
         {
           "source": "pets",
-          "passage": "Stay Informed"
+          "passage": "Tips for Large Animals"
         }
       ]
     }

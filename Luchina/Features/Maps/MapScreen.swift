@@ -15,6 +15,7 @@ struct MapScreen: View {
 
     @Environment(\.appLocale) private var app
     @Environment(\.scenePhase) private var phase
+    @Environment(\.dynamicTypeSize) private var textSize
     @Environment(Session.self) private var session
     let model: MapModel
     var store = PackageStore.shared
@@ -23,6 +24,8 @@ struct MapScreen: View {
     private var packages: [InstalledPackage] {
         store.installed.values.filter { $0.manifest.type == .map }.sorted { $0.manifest.title(app).localizedStandardCompare($1.manifest.title(app)) == .orderedAscending }
     }
+
+    private var imagePackages: [InstalledPackage] { store.installed.values.filter { $0.manifest.type == .images } }
 
     var body: some View {
         Group {
@@ -43,6 +46,7 @@ struct MapScreen: View {
             }
         }
         .task(id: packages.map(\.manifest.id) + packages.map { String($0.manifest.version) }) { await model.open(packages) }
+        .task(id: imagePackages.map { $0.manifest.id + "/\($0.manifest.version)" }.sorted()) { await model.openImages(imagePackages) }
     }
 
     private func empty(title: String, detail: String, symbol: String) -> some View {
@@ -57,7 +61,10 @@ struct MapScreen: View {
             if let plan = session.household {
                 PointSections(plan: plan)
             } else {
-                Section(app.text("Meeting points")) { UnlockView(tab: .map) }
+                Section(app.text("Meeting points")) {
+                    // The view has its own margins. With the row margins, long words break on a small iPhone.
+                    UnlockView(tab: .map).listRowInsets(.horizontal, 0)
+                }
             }
         }
     }
@@ -135,6 +142,14 @@ struct MapScreen: View {
 
     private var zoomButtons: some View {
         VStack(spacing: 12) {
+            // At accessibility sizes, the map has no space for a third button. The options have the switch.
+            if model.areaImages != nil, !textSize.isAccessibilitySize {
+                Button(app.text("Satellite images", table: "Maps"), systemImage: model.showsImages ? "photo.fill" : "photo") {
+                    model.showsImages.toggle()
+                }
+                .accessibilityAddTraits(model.showsImages ? .isSelected : [])
+                .accessibilityIdentifier("map.images")
+            }
             Button(app.text("Zoom in", table: "Maps"), systemImage: "plus") { model.zoom(by: 1) }.accessibilityIdentifier("map.zoomIn")
             Button(app.text("Zoom out", table: "Maps"), systemImage: "minus") { model.zoom(by: -1) }.accessibilityIdentifier("map.zoomOut")
         }
@@ -173,7 +188,15 @@ struct MapScreen: View {
             if let destination { routeBar(destination) }
             HStack(spacing: 12) {
                 Button { panel = .places } label: {
-                    Label(app.text("Places", table: "Maps"), systemImage: "magnifyingglass").frame(maxWidth: .infinity, minHeight: 32)
+                    // On a small iPhone with large text, the word has space only without the symbol. A long word gets smaller.
+                    Group {
+                        if textSize.isAccessibilitySize {
+                            Text(app.text("Places", table: "Maps"))
+                        } else {
+                            Label(app.text("Places", table: "Maps"), systemImage: "magnifyingglass")
+                        }
+                    }
+                    .lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: .infinity, minHeight: 32)
                 }
                 .buttonStyle(.borderedProminent)
                 .accessibilityIdentifier("map.places")
@@ -192,8 +215,18 @@ struct MapScreen: View {
             Text(area.manifest.attribution + " · " + app.text("Data of \(app.day(area.manifest.published))", table: "Maps"))
                 .font(.caption)
                 .foregroundStyle(.secondary)
+                // Two sources below the map need space. The options show both in the full text size.
+                .dynamicTypeSize(...(model.images == nil ? .accessibility5 : .accessibility1))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("map.attribution")
+            if let images = model.images?.manifest {
+                Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("map.images.attribution")
+            }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
@@ -244,7 +277,7 @@ private struct MapButton: ButtonStyle {
 struct MapOptions: View {
     @Environment(\.appLocale) private var app
     @Environment(Session.self) private var session
-    let model: MapModel
+    @Bindable var model: MapModel
     let packages: [InstalledPackage]
 
     var body: some View {
@@ -283,6 +316,14 @@ struct MapOptions: View {
                     Text(app.text("About this map", table: "Maps"))
                 } footer: {
                     Text(app.text("Volunteers collect this data. A road, a path or a place can be missing, closed or in a different position. Follow the signs and the officials on site.", table: "Maps"))
+                }
+            }
+            if let images = model.areaImages?.manifest {
+                Section {
+                    Toggle(app.text("Satellite images", table: "Maps"), isOn: $model.showsImages).accessibilityIdentifier("map.options.images")
+                    Text(app.text("Satellite images: \(images.attribution) (up to \(app.day(images.published))). They do not show the present situation.", table: "Maps"))
+                    LabeledContent(app.text("License", table: "Packages"), value: images.license)
+                    Link(app.text("Source", table: "Packages"), destination: images.source)
                 }
             }
         }

@@ -61,7 +61,7 @@ final class SearchFlowTests: XCTestCase {
     func testFindsPublicSourcesWithALockedPlan() throws {
         let server = try PackageServer()
         defer { server.stop() }
-        try server.publish(TestPackage(id: "map.andorra", files: ["map.pmtiles": sample("andorra", "pmtiles"), "places.json": sample("andorra-places", "json")],
+        try server.publish(TestPackage(id: "map.andorra", type: "map", files: ["map.pmtiles": sample("andorra", "pmtiles"), "places.json": sample("andorra-places", "json")],
                                        changes: ["attribution": "© OpenStreetMap contributors", "license": "ODbL-1.0", "published": "2026-12-25", "regions": ["AD"]]))
         try server.publish(TestPackage(id: "book.test", type: "book", files: ["book.zim": sample("book", "zim")], changes: ["languages": ["ru"]]))
         launch("ru-GE", ["-packageTest", "search-" + UUID().uuidString.lowercased(), "-packageKey", "\"\(TestPackage.publicKey)\"", "-packageServer", "\"\(server.address)\""])

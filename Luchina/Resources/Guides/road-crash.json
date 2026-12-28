@@ -1,0 +1,136 @@
+{
+  "format": 1,
+  "id": "road-crash",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "car.side.rear.and.collision.and.car.side.front",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "highway": {
+      "title": "The Highway Code, Annex 7: First aid on the road",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Road crash",
+    "ru": "Авария на дороге"
+  },
+  "scope": {
+    "en": "For people who are first at a crash with injured people.",
+    "ru": "Для тех, кто первым оказался на месте аварии с пострадавшими."
+  },
+  "terms": {
+    "en": "car crash accident road collision injured motorcyclist helmet highway",
+    "ru": "авария ДТП столкновение машина сбили человека пострадавшие мотоциклист шлем дорога трасса"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Protect yourself first. The main dangers are another crash and fire. Switch on your hazard lights and, if you can, warn other drivers. Go to the cars with care: there can be oil and broken glass.",
+        "ru": "Сначала убедитесь, что вам ничего не угрожает. Главные опасности: новое столкновение и пожар. Включите аварийные огни и, если можете, предупредите других водителей. Подходите к машинам осторожно: там могут быть разлитое масло и битое стекло."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "1. Deal with danger"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Switch off all engines. Do not let anyone smoke. Put on gloves from a first aid kit if you have them.",
+        "ru": "Заглушите все двигатели. Не давайте никому курить. Наденьте перчатки из аптечки, если они есть."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "1. Deal with danger"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number as soon as possible, or ask somebody to do it. Say the exact place and the direction of the traffic, and how many vehicles there are. Say if somebody is trapped, bleeds heavily, finds it hard to breathe or does not respond.",
+        "ru": "Как можно скорее позвоните в экстренную службу или попросите кого-нибудь. Назовите точное место, направление движения и сколько транспортных средств попало в аварию. Скажите, если кто-то не может выбраться из машины, сильно истекает кровью, если кому-то трудно дышать или он не отвечает."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "2. Get help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not move injured people out of a vehicle unless they are in danger there, for example from fire. Do not take the helmet off a motorcyclist unless this is essential.",
+        "ru": "Не вытаскивайте пострадавших из машины, если им там не угрожает опасность, например пожар. Не снимайте шлем с мотоциклиста без крайней необходимости."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "3. Help those involved"
+        },
+        {
+          "source": "highway",
+          "passage": "1. Deal with danger"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Shake the person gently by the shoulders and ask loudly if everything is all right. If there is no response, lift the chin and check that the person breathes normally: look at the chest, listen, and feel for breath on your cheek. If the person does not breathe normally, use the card “CPR for an adult” or “CPR for a child or an infant”. If the person breathes normally, use the card “Unconscious but breathing”.",
+        "ru": "Осторожно потрясите человека за плечи и громко спросите, всё ли в порядке. Если он не отвечает, поднимите ему подбородок и проверьте, нормально ли он дышит: смотрите на грудь, слушайте и почувствуйте дыхание щекой. Если нормального дыхания нет, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу». Если дышит нормально, откройте карточку «Без сознания, но дышит»."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "4. Provide emergency care"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Look for bleeding, and protect yourself from the blood. First check if an object, such as glass, is stuck in the wound. If there is one, do not remove it and do not press on it: build up padding on both sides of it. If there is none, press firmly on the wound with the cleanest material that you have. Use the card “Severe bleeding”.",
+        "ru": "Проверьте, нет ли кровотечения, и старайтесь не касаться крови голыми руками. Сначала посмотрите, не застрял ли в ране предмет, например стекло. Если застрял, не вынимайте его и не давите на него: обложите его с обеих сторон чем-нибудь мягким. Если предмета нет, сильно прижмите рану самым чистым материалом, какой есть. Действуйте по карточке «Сильное кровотечение»."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "C - Circulation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep injured people warm, dry and calm. Do not leave them alone, and do not let them walk into the traffic. Do not give them food or drink.",
+        "ru": "Следите, чтобы пострадавшим было тепло и сухо, успокаивайте их. Не оставляйте их одних и не давайте выйти на проезжую часть. Не давайте им есть и пить."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "3. Help those involved"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For burns, use the card “Burns and scalds”.",
+        "ru": "При ожогах откройте карточку «Ожоги»."
+      },
+      "support": [
+        {
+          "source": "highway",
+          "passage": "Burns"
+        }
+      ]
+    }
+  ]
+}

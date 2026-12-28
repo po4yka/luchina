@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "square.stack.3d.down.right.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "explosions": {
       "title": "Explosions",
@@ -79,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "Cover your mouth and nose with clothing or a cloth to keep out dust.",
-        "ru": "Прикройте рот и нос одеждой или тканью, чтобы не вдыхать пыль."
+        "en": "Cover your mouth and nose with clothing or a cloth to keep out dust. Protect your eyes too.",
+        "ru": "Прикройте рот и нос одеждой или тканью, чтобы не вдыхать пыль. Берегите и глаза."
       },
       "support": [
         {
@@ -99,8 +99,8 @@
     },
     {
       "text": {
-        "en": "Do not light matches or a lighter: gas can explode.",
-        "ru": "Не пользуйтесь спичками и зажигалкой: газ может взорваться."
+        "en": "Do not light matches, a lighter or any other flame: gas can explode.",
+        "ru": "Не зажигайте спички, зажигалку и любой другой огонь: газ может взорваться."
       },
       "support": [
         {
@@ -115,8 +115,20 @@
     },
     {
       "text": {
-        "en": "If you have a phone, call the emergency number. Also send a text message that says where you are.",
-        "ru": "Если есть телефон, позвоните в экстренную службу. Отправьте и сообщение о том, где вы."
+        "en": "Check if you are hurt. If you bleed heavily, use the card “Severe bleeding”.",
+        "ru": "Проверьте, не ранены ли вы. Если сильно идёт кровь, действуйте по карточке «Сильное кровотечение»."
+      },
+      "support": [
+        {
+          "source": "eqready",
+          "passage": "After an Earthquake"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you have a phone, call the emergency number. Also send your family a text message that says where you are: it can get through when a call does not.",
+        "ru": "Если есть телефон, позвоните в экстренную службу. Отправьте близким текстовое сообщение о том, где вы: оно может дойти, когда не дозвониться."
       },
       "support": [
         {
@@ -151,7 +163,7 @@
     },
     {
       "text": {
-        "en": "Use a whistle or a torch if you have one.",
+        "en": "Give signals with a whistle or a flashlight if you have one.",
         "ru": "Подавайте сигналы свистком или фонариком, если они есть."
       },
       "support": [
@@ -163,7 +175,7 @@
     },
     {
       "text": {
-        "en": "Shout only if nothing else is left: when you shout, you breathe in dust.",
+        "en": "Shout only if you have no other way to give a signal: when you shout, you breathe in dust.",
         "ru": "Кричите, только если других способов нет: при крике вы вдыхаете пыль."
       },
       "support": [
@@ -175,8 +187,8 @@
     },
     {
       "text": {
-        "en": "Do not make sudden movements. Stay calm and save your strength.",
-        "ru": "Не делайте резких движений. Сохраняйте спокойствие и берегите силы."
+        "en": "Do not make sudden movements. Wait for the rescuers, stay calm and save your strength. If the shaking starts again, cover your head and neck until it stops.",
+        "ru": "Не делайте резких движений. Ждите спасателей, сохраняйте спокойствие и берегите силы. Если толчки начнутся снова, закройте голову и шею, пока они не закончатся."
       },
       "support": [
         {
@@ -190,6 +202,10 @@
         {
           "source": "kgbag",
           "passage": "ГРАЖДАНАМ РЕКОМЕНДУЕТСЯ ИМЕТЬ “ТРЕВОЖНЫЙ ЧЕМОДАНЧИК”"
+        },
+        {
+          "source": "cdceqafter",
+          "passage": "Expect aftershocks."
         }
       ]
     }

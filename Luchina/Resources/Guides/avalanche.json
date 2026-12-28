@@ -1,0 +1,184 @@
+{
+  "format": 1,
+  "id": "avalanche",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "mountain.2.circle.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "readyav": {
+      "title": "Avalanche",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/avalanche",
+      "region": "US",
+      "published": "2026-11-10",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "comprescue": {
+      "title": "Companion Rescue",
+      "publisher": "US National Avalanche Center, avalanche.org",
+      "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/",
+      "region": "US",
+      "published": "2022-12-15",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "shovel": {
+      "title": "Strategic Shoveling",
+      "publisher": "US National Avalanche Center, avalanche.org",
+      "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/strategic-shoveling/",
+      "region": "US",
+      "published": "2022-12-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "lavo": {
+      "title": "Avalanche Safety",
+      "publisher": "US National Park Service, Lassen Volcanic",
+      "url": "https://www.nps.gov/lavo/planyourvisit/avalanche_safety.htm",
+      "region": "US",
+      "published": "2024-11-25",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "time": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "comprescue",
+      "quote": "Most avalanche burial victims have less than 15 minutes"
+    },
+    "slope": {
+      "amount": 30,
+      "unit": "count",
+      "source": "readyav",
+      "quote": "slopes steeper than 30 degrees"
+    }
+  },
+  "title": {
+    "en": "Avalanche",
+    "ru": "Лавина"
+  },
+  "scope": {
+    "en": "For people who saw an avalanche bury somebody, and for a trip to the mountains in snow.",
+    "ru": "Для тех, на чьих глазах человека засыпало лавиной, и для выхода в заснеженные горы."
+  },
+  "terms": {
+    "en": "avalanche snow slide buried mountain ski snowboard transceiver beacon probe shovel",
+    "ru": "лавина снег сошла засыпало завалило горы склон лыжи сноуборд лавинный датчик бипер щуп лопата"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Before you go to the person, check if another avalanche can come down. If it is safe, act at once: most buried people suffocate in less than {time} minutes.",
+        "ru": "Прежде чем идти к человеку, оцените, может ли сойти ещё одна лавина. Если безопасно, действуйте сразу: большинство засыпанных задыхаются меньше чем за {time} минут."
+      },
+      "support": [
+        {
+          "source": "comprescue",
+          "passage": "Companion Rescue"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number or send an SOS signal, then start to search. If there are more people, one calls and the others search. If there is no signal, do not lose time: search.",
+        "ru": "Позвоните в экстренную службу или подайте сигнал SOS, затем начинайте искать. Если вас несколько, один звонит, остальные ищут. Если связи нет, не теряйте времени: ищите."
+      },
+      "support": [
+        {
+          "source": "readyav",
+          "passage": "Stay Safe During an Avalanche"
+        },
+        {
+          "source": "comprescue",
+          "passage": "Depending on your group size"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Remember the place where you last saw the person. Search down the slope from it. Use an avalanche transceiver, then a probe to find the exact place and depth. If you have no transceiver, search with the probe.",
+        "ru": "Запомните место, где видели человека в последний раз. Ищите ниже него по склону. Используйте лавинный датчик, затем щупом найдите точное место и глубину. Если датчика нет, ищите щупом."
+      },
+      "support": [
+        {
+          "source": "comprescue",
+          "passage": "A basic rescue involves"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stand a little below the person on the slope and dig towards the person, not from above. Throw the snow to the sides first, then down the slope. If there are more people, take turns.",
+        "ru": "Встаньте чуть ниже человека по склону и копайте в его сторону, а не сверху. Снег отбрасывайте сначала в стороны, потом вниз по склону. Если вас несколько, сменяйте друг друга."
+      },
+      "support": [
+        {
+          "source": "shovel",
+          "passage": "Shovel downhill of the victim"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "As soon as you reach the person, check the breathing. Use the card “CPR for an adult” or “CPR for a child or an infant” if the person does not breathe.",
+        "ru": "Как только доберётесь до человека, сразу проверьте дыхание. Если он не дышит, откройте карточку «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "readyav",
+          "passage": "Stay Safe During an Avalanche"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the person dry and warm, also the head and neck. Use the card “Hypothermia”.",
+        "ru": "Держите человека в тепле и сухости, укройте также голову и шею. Действуйте по карточке «Переохлаждение»."
+      },
+      "support": [
+        {
+          "source": "readyav",
+          "passage": "Returning After an Avalanche"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Before a trip, read the avalanche forecast. Stay away from slopes steeper than {slope} degrees and from the areas below them. Signs of danger: new avalanches, cracks in the snow, snow that sinks, hollow sounds, heavy snow or rain in the last day, snow moved by wind, fast warming.",
+        "ru": "Перед выходом прочитайте лавинный прогноз. Держитесь подальше от склонов круче {slope} градусов и мест под ними. Признаки опасности: свежие лавины, трещины в снегу, снег оседает под ногами, гулкие звуки, сильный снег или дождь за последние сутки, снег, нанесённый ветром, быстрое потепление."
+      },
+      "support": [
+        {
+          "source": "readyav",
+          "passage": "How to Protect Yourself from an Avalanche"
+        },
+        {
+          "source": "lavo",
+          "passage": "Recognize Red Flags"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Each person must wear a transceiver that is switched on and set to transmit, carry a probe and a shovel, and know how to use them. Wear a helmet. Do not go alone.",
+        "ru": "У каждого должны быть лавинный датчик, включённый на передачу, щуп и лопата, и каждый должен уметь ими пользоваться. Наденьте шлем. Не ходите в одиночку."
+      },
+      "support": [
+        {
+          "source": "lavo",
+          "passage": "Avalanche Safety Gear"
+        },
+        {
+          "source": "lavo",
+          "passage": "Travel with a partner"
+        }
+      ]
+    }
+  ]
+}
