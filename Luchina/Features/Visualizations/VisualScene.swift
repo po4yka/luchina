@@ -637,7 +637,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .streetVoice: "Immediate danger, people nearby"
         case .onFootAlarm: "With a personal alarm"
         case .sharedTraces: "Trusted person’s phone"
-        case .rememberedContacts: "Second phone available"
+        case .rememberedContacts: "Secret second phone"
         case .outsideKit: "Spare car keys"
         case .privateDetails: "Full trust"
         case .pourInView: "Origin unknown"
@@ -1969,13 +1969,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .refugeOutside: app.text("The path turns away from the door. The call symbol appears at a different place.", table: "Visualizations")
         case .refugePassage: app.text("The resident leaves only through a clear exit. The two paths never cross.", table: "Visualizations")
         case .refugeWait: app.text("If leaving is unsafe, the call is made from inside. The bolt stays closed while waiting.", table: "Visualizations")
-        case .refugeLocation: app.text("The caller and the house have separate markers in the police request.", table: "Visualizations")
-        case .refugeInspection: app.text("The police inspect first. Then outlines mark objects without moving them.", table: "Visualizations")
+        case .refugeLocation: app.text("The police request gives the house address first. The caller has a separate marker.", table: "Visualizations")
+        case .refugeInspection: app.text("The police inspect first and say when it is safe to go in. Then outlines mark objects without moving them.", table: "Visualizations")
         case .refugeNoChase: app.text("The round marker stops. The other one moves away alone.", table: "Visualizations")
-        case .refugeAfter: app.text("The call follows separation. The waiting place is away from the scene.", table: "Visualizations")
+        case .refugeAfter: app.text("First comes the safe place, away from the robbery. The call starts there at once.", table: "Visualizations")
         case .refugeInjury: app.text("Medical help stays in view. Severe bleeding adds a separate card.", table: "Visualizations")
         case .refugeRecall: app.text("Once safe, separate time and direction from details of appearance. Unknown details stay blank.", table: "Visualizations")
-        case .refugeIssuers: app.text("The stolen card points to the bank and the stolen document to its issuer.", table: "Visualizations")
+        case .refugeIssuers: app.text("The stolen card points to its bank. The stolen document points to its issuer and to the bank.", table: "Visualizations")
         case .refugeShop: app.text("If escape is possible, compare a route to an open shop with a route to people.", table: "Visualizations")
         case .refugeShout: app.text("The cries for help are directed at witnesses. The handset means a request to call police.", table: "Visualizations")
         case .refugeWitnesses: app.text("The call from a safe place is separate from the request for witnesses to stay.", table: "Visualizations")
@@ -1991,13 +1991,13 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .callNotes: app.text("An image can disappear. The example keeps the copy, messages and notes apart.", table: "Visualizations")
         case .recordingNotice: app.text("Where available, iPhone call recording notifies both parties. The recorder is a separate device.", table: "Visualizations")
         case .limitedCircle: app.text("Only the helper and police are connected. The wider contact list stays separate.", table: "Visualizations")
-        case .litStore: app.text("Both routes lead to people and light. Crossing the street is optional.", table: "Visualizations")
+        case .litStore: app.text("On foot, both routes lead to people and light. Crossing is optional and takes longer.", table: "Visualizations")
         case .streetVoice: app.text("The call stays in view. A shout is added only in immediate danger with people nearby.", table: "Visualizations")
         case .onFootAlarm: app.text("With or without an alarm, the person moves away from the car, calls and shouts.", table: "Visualizations")
-        case .securedCar: app.text("The windows rise as the car moves. Check the locks on all four doors and the boot.", table: "Visualizations")
-        case .sharedTraces: app.text("When the history disappears, messages can remain. Compare a separate device.", table: "Visualizations")
+        case .securedCar: app.text("The windows rise as the car moves. All four doors and the boot lock. The driver speaks without holding the phone.", table: "Visualizations")
+        case .sharedTraces: app.text("The history cannot be cleared completely, and messages can remain. Compare a separate device.", table: "Visualizations")
         case .rememberedContacts: app.text("The first phone disappears. The people whose numbers you remember stay in view.", table: "Visualizations")
-        case .outsideKit: app.text("Papers, money, clothes and medicines go together. Spare keys are optional.", table: "Visualizations")
+        case .outsideKit: app.text("Papers, money, clothes and medicines go where the other person will not find them. Spare keys are optional.", table: "Visualizations")
         case .privateDetails: app.text("Compare the home and work tabs. The bank drawer stays locked even with full trust.", table: "Visualizations")
         case .publicSquare: app.text("The first meeting stays among people, away from both homes.", table: "Visualizations")
         case .twoMeetingTimes: app.text("The plan shows the place and the person. The call and the return have separate clocks.", table: "Visualizations")

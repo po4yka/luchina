@@ -149,7 +149,7 @@ import Testing
         #expect(mesh.coordinates[0].x == 0 && mesh.coordinates[24].x == 1)
     }
 
-    @Test func allProfilesHaveFiniteNormalsAndNondegenerateFaces() {
+    @Test func allSurfacesHaveFiniteNormalsAndNondegenerateFaces() {
         var profiles: Set<SceneProfile> = []
         for scene in VisualScene.allCases {
             var parts = scene.drawing(at: 0).parts
@@ -159,8 +159,15 @@ import Testing
             }
         }
         #expect(!profiles.isEmpty)
-        for profile in profiles {
-            let surface = ProfileSurface(profile)
+        var surfaces: [(name: String, surface: ProfileSurface)] = []
+        for sides in [16, 64] {
+            surfaces += profiles.map { ("\($0)", ProfileSurface($0, sides: sides)) }
+            let sphere = ProfileSurface(.sphere(rings: sides / 2), sides: sides, rounds: false)
+            #expect(sphere.triangles.count == 3 * sides * (sides - 2))
+            surfaces.append(("sphere", sphere))
+            surfaces.append(("box", ProfileSurface(box: [1, 0.4, 0.7], radius: 0.196, steps: sides / 8)))
+        }
+        for (name, surface) in surfaces {
             #expect(!surface.triangles.isEmpty)
             #expect(surface.positions.count == surface.normals.count)
             #expect(surface.positions.count == surface.coordinates.count)
@@ -174,7 +181,125 @@ import Testing
                 let face = simd_cross(surface.positions[b] - surface.positions[a], surface.positions[c] - surface.positions[a])
                 return simd_dot(face, surface.normals[a] + surface.normals[b] + surface.normals[c]) > 0
             }
-            #expect(valid, "Invalid face in \(profile)")
+            #expect(valid, "Invalid face in \(name)")
+        }
+    }
+
+    @Test func aCurveIsRoundedButStraightWallsAndDrawnPointsStay() throws {
+        // A coarse dome: each drawn bend is 45 degrees.
+        let half = Float(0.5).squareRoot()
+        let dome = SceneProfile([[0, 0], [(1 - half) / 2, half], [0.5, 1], [(1 + half) / 2, half], [1, 0]])
+        let round = ProfileSurface(dome, sides: 48)
+        for point in dome.points {
+            #expect(round.positions.contains { simd_distance($0, [point.y / 2, point.x - 0.5, 0]) < 0.0001 })
+        }
+        // The chords of the drawn outline cut 0.038 into the sphere.
+        #expect(round.positions.allSatisfy { abs(simd_length($0) - 0.5) < 0.012 })
+
+        // The chamfers of a fitting are shallow enough to round. Its wall must not bulge or taper.
+        let fitting = ProfileSurface(SceneProfile([[0, 0.7], [0.1, 0.8], [0.9, 0.8], [1, 0.7]]), sides: 48)
+        let radii = fitting.positions.map { simd_length(SIMD2($0.x, $0.z)) }
+        #expect(try #require(radii.max()) < 0.40001)
+        #expect(!fitting.positions.contains { abs($0.y) < 0.399 && $0.y != 0 })
+        // A sharp edge adds no rings: two caps and one wall.
+        #expect(ProfileSurface(SceneProfile([[0, 1], [1, 1]]), sides: 48).triangles.count == 48 * 4 * 3)
+    }
+
+    @Test func aBevelFillsTheBoxAndKeepsTheTextureUpright() throws {
+        let size = V3(2, 1, 0.6)
+        let box = ProfileSurface(box: size, radius: 0.05, steps: 2)
+        #expect(box.triangles.count == 6 * 5 * 5 * 2 * 3)
+        for axis in 0 ..< 3 {
+            #expect(abs(try #require(box.positions.map { $0[axis] }.max()) - size[axis] / 2) < 0.0001)
+            #expect(abs(try #require(box.positions.map { $0[axis] }.min()) + size[axis] / 2) < 0.0001)
+        }
+        #expect(box.coordinates.allSatisfy { $0.min() > -0.0001 && $0.max() < 1.0001 })
+        for i in box.positions.indices where box.normals[i].z > 0.9999 {
+            #expect(simd_distance(box.coordinates[i], [box.positions[i].x / 2 + 0.5, box.positions[i].y + 0.5]) < 0.0001)
+        }
+    }
+
+    /// The limit is for the whole scene. A small part must not cost as much as a head.
+    @Test @MainActor func everySceneStaysWithinTheTriangleBudget() throws {
+        var meshes = SceneMeshes()
+        var counts: [ObjectIdentifier: Int] = [:]
+        for scene in VisualScene.allCases {
+            var total = 0
+            for (part, reach) in zip(scene.drawing(at: 0).parts, SceneLayout(scene).reach) {
+                let mesh = try meshes.mesh(for: part, reach: reach).mesh
+                let count = counts[ObjectIdentifier(mesh)] ?? mesh.contents.models.reduce(0) { sum, model in
+                    model.parts.reduce(sum) { $0 + ($1.triangleIndices?.count ?? 0) / 3 }
+                }
+                counts[ObjectIdentifier(mesh)] = count
+                total += count
+            }
+            #expect(total > 0 && total < 300_000, "\(scene.id) has \(total) triangles")
+        }
+    }
+
+    @Test func theLaterOfTwoSharedFacesLiesAbove() {
+        var drawing = SceneDrawing()
+        drawing.box([0, 0.1, 0], [2, 0.2, 1], .slate)
+        drawing.box([0, 0.15, 0], [1.8, 0.1, 0.8], .silver)
+        drawing.cylinder([0.5, 0.1, 0], radius: 0.1, height: 0.2, .brass)
+        // The next parts share a height with the mat, but not a visible area, a color or a flat face.
+        drawing.box([3, 0.1, 0], [2, 0.2, 1], .wood)
+        drawing.box([0, 0.1, 0.2], [1, 0.2, 0.2], .slate, rotation: simd_quatf(angle: 0.3, axis: [0, 0, 1]))
+        drawing.ball([0, 0.1, 0], [0.2, 0.2, 0.2], .amber)
+        #expect(SceneDrawing.lifts(in: [drawing.parts]) == [0, 0.0002, 0.0004, 0, 0, 0])
+
+        var apart = SceneDrawing()
+        apart.box([0, 0.1, 0], [2, 0.2, 1], .slate)
+        apart.box([0, 0.4, 0], [1.8, 0.1, 0.8], .silver)
+        apart.box([0, 0.1, 0], [2, 0.2, 1], .slate)
+        var met = SceneDrawing()
+        met.box([0, 0.1, 0], [2, 0.2, 1], .slate)
+        met.box([0, 0.15, 0], [1.8, 0.1, 0.8], .silver)
+        met.box([0, 0.1, 0], [2, 0.2, 1], .slate)
+        // One meeting during the motion is enough.
+        #expect(SceneDrawing.lifts(in: [apart.parts]) == [0, 0, 0])
+        #expect(SceneDrawing.lifts(in: [apart.parts, met.parts]) == [0, 0.0002, 0.0004])
+    }
+
+    /// A shared face can put a part above a contact shadow, which lies 0.0015 above its support.
+    @Test(arguments: VisualScene.allCases)
+    func aLiftedSupportStaysUnderItsContactShadow(_ scene: VisualScene) {
+        let poses = scene.poses()
+        let lifts = SceneDrawing.lifts(in: poses)
+        #expect(lifts.allSatisfy { $0 < 0.0031 })
+        // `contactsStayOnTheirSurfacesAndMotionIsFullyTracked` keeps the height of each shadow fixed.
+        let shadows = scene.drawing(at: 0).contacts.map(\.center.y)
+        for parts in poses {
+            for (part, lift) in zip(parts, lifts) where lift > 0.0013 {
+                let top = part.center.y + simd_dot(abs(part.rotation.inverse.act([0, 1, 0])), part.size) / 2
+                #expect(!shadows.contains { abs($0 - top) < 0.001 })
+            }
+        }
+    }
+
+    /// One step is 1/60 s at normal speed. The limit is 35 degrees.
+    @Test(arguments: VisualScene.allCases)
+    func aHandNeverFlipsBetweenTwoFrames(_ scene: VisualScene) {
+        for alternate in scene.comparison == nil ? [false] : [false, true] {
+            var last = scene.drawing(at: 0, alternate: alternate).parts
+            let skin = last.indices.filter { index in
+                if case .turned = last[index].shape { last[index].tint == .skin } else { false }
+            }
+            guard !skin.isEmpty else { return }
+            for step in 1 ... 240 {
+                let time = Float(step) / 240
+                let parts = scene.drawing(at: time, alternate: alternate).parts
+                let steady = skin.allSatisfy { index in
+                    let from = last[index], to = parts[index]
+                    // The spin of a round link is not visible. A flat palm also shows its other side.
+                    let axes: [V3] = to.size.x == to.size.z ? [[0, 1, 0]] : [[0, 1, 0], [0, 0, 1]]
+                    return !from.visible || !to.visible || axes.allSatisfy {
+                        simd_dot(from.rotation.act($0), to.rotation.act($0)) > 0.819
+                    }
+                }
+                #expect(steady, "A hand turns too fast at \(time), second example: \(alternate)")
+                last = parts
+            }
         }
     }
 
@@ -205,9 +330,10 @@ import Testing
         drawing.turned(.zero, [1, 2, 1], part, .brass)
         drawing.turned([0, 2, 0], [0.6, 1, 0.8], part, .aluminum)
         var meshes = SceneMeshes()
-        let first = try meshes.mesh(for: drawing.parts[0])
-        let second = try meshes.mesh(for: drawing.parts[1])
+        let first = try meshes.mesh(for: drawing.parts[0], reach: [1, 2, 1])
+        let second = try meshes.mesh(for: drawing.parts[1], reach: [1, 1, 0.9])
         #expect(first.mesh === second.mesh)
+        #expect(try meshes.mesh(for: drawing.parts[1], reach: [0.1, 1, 0.1]).mesh !== second.mesh)
         #expect(SceneDrawing.Contact.material() != nil)
     }
 

@@ -475,15 +475,15 @@
   },
   "after-assault": {
     "version": 1,
-    "content": "78939b5a66d66ac4",
+    "content": "cc31f65eb19dcf95",
     "steps": [
-      ["decision", "Keep ongoing danger, danger to children and serious injury together with the immediate call instruction. Keep the move to safety conditional.", "Text first. All three reasons are visible at once. No animation can delay the call or promise a safe exit."],
-      ["decision", "Keep each condition with its card name for severe bleeding or pressure on the neck. Separate medical care from the request to record injuries.", "Text first. Check that the severe bleeding reference comes first and the neck pressure reference stays visible. No image can assess an injury."],
-      ["communication", "Use separate frames for initial photos, damage at home and possible later bruises. Show home damage only for an attack at home.", "Text first. Keep the trusted person option when storage on the phone or at home is unsafe. The camera and photo library stay closed."],
-      ["supplies", "Start with the shirt already off. When the person changes clothes, the unwashed shirt goes into a paper bag for the police. Use a cutaway to show contact.", "Scrub across the rim. The cloth clears the sides and settles on the base. If the attack was at home, other objects stay in place until police inspection. Keep the instruction against cleaning or tidying."],
-      ["communication", "Separate witness details from the description of an unknown attacker and from messages, videos and diary entries.", "Text first. Appearance, clothing, weapons, vehicle and direction apply to an unknown attacker. The model collects no names, numbers, descriptions or files."],
-      ["communication", "Keep prompt reporting by phone or at a station together. Show the ordinary police number only for a nonurgent report. Keep the request for company and the need to mention threats or pressure.", "Text first. A companion is a request. The earlier photos and notes are not conditions for a report. No example places a call or records a report."],
-      ["communication", "Show friends, family, neighbours and victim support as independent options for fear, lack of safety or questions. Include early professional support for mental health.", "Check each anonymous branch without a police report, a contact list or a call. No example can assess recovery or promise help."]
+      ["decision", "Keep a continuing or possible new attack, an urgent need for police, children and serious injury together with the immediate call instruction. Show the move to safety, with the children, only when a safe call is not possible. Keep the list of facts for the call.", "Text first. All reasons for the call are visible at once. No animation can delay the call or promise a safe exit."],
+      ["decision", "Keep each condition with its card name for severe bleeding or pressure on the neck. Keep the examination by a doctor even without visible injuries. Separate medical care from the request to record injuries.", "Text first. Check that the severe bleeding reference comes first and the neck pressure reference stays visible. No image can assess an injury."],
+      ["communication", "When it is safe, use separate frames for initial photos, damage at home and possible later bruises. Show home damage only for an attack at home.", "Text first. No photo stays on a device that the attacker can see. Keep the trusted person option. The camera and photo library stay closed."],
+      ["supplies", "Start with the shirt already off. When the person changes clothes, the unwashed shirt goes into a paper bag, and the bag goes to the police. Use a cutaway to show contact.", "Scrub across the rim. The cloth clears the sides and settles on the base. If the attack was at home, other objects stay in place until the police agree, but only if this is not dangerous. Keep the instruction against cleaning, washing or tidying."],
+      ["communication", "Separate the event and its time, the description of each attacker, the optional witness details, and the messages, videos and diary entries. Keep the records where the attacker cannot find them.", "Text first. The notes start only after safety. A name applies only if it is known. The model collects no names, numbers, descriptions or files."],
+      ["communication", "Keep prompt reporting independent of the other steps. Show a station or the usual police number only for a nonurgent report. Keep the request for company and the need to mention earlier violence, fear or pressure. New danger returns to the emergency call.", "Text first. A companion is a request. The earlier photos and notes are not conditions for a report. No example places a call or records a report."],
+      ["communication", "Show friends, family, neighbours and victim support as independent options for fear, lack of safety or questions. Keep the question about a safe place to stay. Include early psychological help.", "Check each anonymous branch without a police report, a contact list or a call. No example can assess recovery or promise help."]
     ]
   },
   "after-sexual-assault": {
@@ -610,14 +610,14 @@
   },
   "robbery": {
     "version": 1,
-    "content": "1f766ede366815bd",
+    "content": "52365d0040918ead",
     "steps": [
-      ["decision", "Place personal safety above the value of possessions. Keep the cautions about argument, resistance and weapons beside the instruction.", "Text first. Do not stage an encounter or imply that an exchange guarantees safety."],
+      ["decision", "Place personal safety above the value of possessions. Keep the cautions about argument, resistance and weapons beside the instruction. Keep the look of the robber as an optional observation.", "Text first. Do not stage an encounter or imply that an exchange guarantees safety."],
       ["terrain", "Two abstract paths separate. The affected person’s path stops and never follows the departing marker.", "Scrub past departure. No pursuit line, tracking feature or instruction to intercept appears."],
-      ["communication", "Either departure condition reveals emergency contact. A waiting point remains separate from the incident site.", "Compare who left first. The safe waiting place must not depend on a confirmed dispatch or an arrival time."],
-      ["decision", "Keep care for injuries independent of the police. Show the severe bleeding card as an immediate branch.", "Remove the severe bleeding condition. The care option remains. Nothing waits for police or starts treatment."],
-      ["communication", "After safety, separate the event and missing property from recalled features, transport, time and direction.", "Leave personal details blank. No portrait, suspect match or actual entry is needed to show the direction field."],
-      ["communication", "A card and an identity document point to a bank and an issuing authority respectively.", "Select one stolen item or both. No account data, request for credentials or confirmation of cancellation appears."]
+      ["communication", "Either departure condition first leads to a safe waiting point away from the incident site. The emergency contact appears there at once.", "Compare who left first. The call never starts before the safe place. The waiting place must not depend on a confirmed dispatch or an arrival time. The text covers a stolen phone."],
+      ["decision", "Keep care for injuries independent of the police. Show the severe bleeding card as an immediate branch for the reader or another person.", "Remove the severe bleeding condition. The care option remains. Nothing waits for police or starts treatment."],
+      ["communication", "After safety, separate the event, time and missing property from the recalled features of each robber, transport and direction.", "Leave personal details blank. No portrait, suspect match or actual entry is needed to show the direction field."],
+      ["communication", "A bank card points to its bank. An identity document points to the issuing authority and to the bank.", "Select one stolen item or both. No account data, request for credentials or confirmation of cancellation appears."]
     ]
   },
   "spiked-drink": {

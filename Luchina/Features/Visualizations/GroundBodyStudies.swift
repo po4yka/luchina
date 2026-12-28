@@ -14,6 +14,13 @@ private func floorBlend(_ first: V3, _ last: V3, _ p: Float) -> V3 {
     first + (last - first) * p
 }
 
+/// The columns match the frame that `fingers` builds from the same two directions.
+private func handFrame(_ forward: V3, palm: V3) -> simd_quatf {
+    let axis = simd_normalize(forward)
+    let normal = simd_normalize(palm - axis * simd_dot(axis, palm))
+    return simd_quatf(simd_float3x3(columns: (simd_cross(axis, normal), axis, normal)))
+}
+
 /// Model space has a fixed floor at y = 0. Positive Z is the direction of travel.
 private struct FloorBody {
     var hip: V3
@@ -174,10 +181,13 @@ extension SceneDrawing {
             let nape = body.point(-0.145, 0.98, -0.192)
             var wrist = floorBlend(target, side > 0 ? grip : nape, lift)
             wrist.x += side * (side < 0 ? 0.399 : 0.051) * sin(.pi * lift)
-            let forward = side > 0 ? floorFront : floorBlend(floorFront, body.frame.act([0.22, -1, 0]), lift)
-            let normal = side > 0 ? floorBlend(-floorUp, floorRight, lift)
-                                  : floorBlend(-floorUp, body.frame.act(floorFront), lift)
-            floorArm(body, side, to: wrist, fingers: forward, palm: normal, pole: [side, -0.22, -0.67],
+            // The fingers point almost the opposite way at the neck. Turn the whole hand.
+            // A straight blend of the two directions passes near zero and flips the hand in one frame.
+            let flat = handFrame(floorFront, palm: -floorUp)
+            let held = side > 0 ? handFrame(floorFront, palm: floorRight)
+                                : handFrame(body.frame.act([0.22, -1, 0]), palm: body.frame.act(floorFront))
+            let hand = simd_slerp(flat, held, lift)
+            floorArm(body, side, to: wrist, fingers: hand.act(floorUp), palm: hand.act(floorFront), pole: [side, -0.22, -0.67],
                      grip: side > 0 ? lift : 0)
             contact([planted.x, 0, planted.z + 0.08], width: 0.22, depth: 0.33, strength: 0.38 * arm * (1 - lift))
         }
