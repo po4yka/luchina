@@ -1,8 +1,8 @@
 {
-  "content": "82da79cd87b276bc",
+  "content": "d6488c7b573e1fad",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
     "date": "2026-12-27",
     "findings": [
       {
@@ -39,6 +39,16 @@
         "phrase": "followed",
         "text": "(low) 'келе жатат' is correct only while the speaker moves; better: Бирөө мени аңдып жүрөт.",
         "resolution": "Changed to: Бирөө мени аңдып жүрөт."
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) 'аңдып' means covert watching more than walking behind; the most natural text is: Бирөө артымдан калбай келе жатат.",
+        "resolution": "Changed to: Бирөө артымдан калбай келе жатат. It fits best while the speaker moves."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(medium) 'каалайт элем' can mean a wish in the past; better: Сураныч, мага аял киши жардам берсинчи.",
+        "resolution": "Changed to: Сураныч, мага аял киши жардам берсинчи."
       }
     ]
   },

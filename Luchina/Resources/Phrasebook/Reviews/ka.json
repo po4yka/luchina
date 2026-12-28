@@ -1,8 +1,8 @@
 {
-  "content": "24565e5a29059579",
+  "content": "1417a4534d04b9b3",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
     "date": "2026-12-27",
     "findings": [
       {
@@ -34,6 +34,16 @@
         "phrase": "stay-with-me",
         "text": "(low) the new text can sound like emotional support, and 'ჩემს გვერდით' looks more careful; better: გთხოვთ, ჩემს გვერდით დარჩეთ.",
         "resolution": "Not changed: the short form is standard and the text has no meaning of a night."
+      },
+      {
+        "phrase": "followed",
+        "text": "(low) 'მომყვება' can mean 'comes with me', but 'უკან' mostly removes this meaning; better: ვიღაც უკან ამყვა.",
+        "resolution": "Not changed: a comparison with 'მომდევს' and 'მითვალთვალებს' selected this text as the most natural. The second back translation has no doubt. Open doubt: the meaning 'comes with me' must be excluded by a reviewer."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(medium) 'მინდა' is a demand without 'please'; better: თუ შეიძლება, ქალი დამეხმაროს.",
+        "resolution": "Changed to: თუ შეიძლება, ქალი დამეხმაროს. This text has no further check."
       }
     ]
   },
