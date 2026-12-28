@@ -31,17 +31,40 @@ A new recording replaces the text in the field. The recording does not hold off 
 | `model.tzf` | One model of TinyASR, uncompressed. The project publishes `.tzf.gz`. |
 | `vad.onnx` | Silero VAD (MIT), uncompressed. Each package has its own copy, because a package must work without other packages. |
 
-Both files are necessary. `languages` is also necessary and has the codes of the model. These five packages have the nine languages of the interface. The sizes are for the compressed files.
+Both files are necessary. `languages` is also necessary and has the codes of the model. These five packages have the nine languages of the interface. The sizes are for the two files, as the user downloads them.
 
 | Model | Languages | Size |
 | --- | --- | --- |
-| `en-ru-uk` | English, Russian, Ukrainian | 33 MB |
-| `fr-de` | French, German | 32 MB |
-| `en-es-it-pt` | English, Spanish, Italian, Portuguese | 32 MB |
-| `pl-cs-sk` | Polish, Czech, Slovak | 32 MB |
-| `ka-hy` | Georgian, Armenian | 37 MB |
+| `en-ru-uk` | English, Russian, Ukrainian | 40 MB |
+| `fr-de` | French, German | 39 MB |
+| `en-es-it-pt` | English, Spanish, Italian, Portuguese | 39 MB |
+| `pl-cs-sk` | Polish, Czech, Slovak | 42 MB |
+| `ka-hy` | Georgian, Armenian | 43 MB |
 
-The license of the models is GPL-3.0-or-later. Name TinyASR, Silero VAD (MIT) and the training data [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (CC BY 3.0) in `attribution`.
+The license of the models is GPL-3.0-or-later. Name TinyASR, Silero VAD (MIT) and the training data [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (CC BY 3.0) in `attribution`. The builder does this. The license text of Silero VAD is in the [licenses of the app](../scripts/licenses/silero-vad.txt).
+
+## Build and publish
+
+Only the owner signs and publishes. The app accepts no package before the [open points](PACKAGES.md#open-the-downloads) are complete.
+
+1. Build the files and the manifests. The script downloads 169 MB from Hugging Face. It uses one revision and checks the hash of each file and the languages of each model.
+
+    ```sh
+    ./scripts/build-speech.py .build/speech-packages
+    ```
+
+2. Check that `minimumApp` in the script is the first released version with the type `speech`. An earlier app without this type shows the package as not valid.
+3. Sign the packages into the output folder with the catalog of all packages.
+
+    ```sh
+    for package in .build/speech-packages/*/; do ./scripts/package.sh sign /Volumes/Keys/luchina-1.key "$package/manifest.json" "$package/files" output/; done
+    ```
+
+4. [Verify the output](PACKAGES.md#create-a-key-and-sign) with the public key.
+5. Upload the folders `speech.*/1/` to the server first and `catalog.json` last. If the catalog is first, the app offers files that the server does not have.
+6. Install each package on an iPhone and speak one sentence in each language.
+
+For a new revision of the models, change `REVISION`, the hashes and `published` in [the script](../scripts/build-speech.py), and use `--version` with a higher number.
 
 ## Accuracy
 
