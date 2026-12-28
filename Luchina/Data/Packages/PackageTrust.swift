@@ -5,7 +5,7 @@ struct PackageTrust: Sendable {
     /// Base64 of the public Ed25519 keys. Without a key, the app refuses every package.
     static let keys: [String] = []
     /// The HTTPS address of the folder that contains `catalog.json`.
-    static let server: URL? = nil
+    static let server: URL? = URL(string: "https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main")
 
     let keys: [Data]
     let server: URL?

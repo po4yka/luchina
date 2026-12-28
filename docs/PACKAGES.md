@@ -2,7 +2,7 @@
 
 A package adds public content to the app: a map, satellite images, a book, guide updates or a model. The user starts each download. The app checks the signature and each hash before it installs a package. An installed package works offline and with a locked plan.
 
-**No package is available now.** There is no server and no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
+**No package is available now.** The server has no packages, and there is no production key. [PackageTrust](../Luchina/Data/Packages/PackageTrust.swift) contains an empty key list, so the app refuses every package. The Offline packages screen says this. See [Open the downloads](#open-the-downloads).
 
 ## Files on the server
 
@@ -159,12 +159,12 @@ If a private key is lost, do the same steps. If someone else got the key, remove
 These points are open. The owner must complete them before a release can accept a package:
 
 - Create the production key and add the public key to `PackageTrust.keys`.
-- Create the repository of the [hosting](#hosting) and set `PackageTrust.server` to its HTTPS address.
+- Sign the first packages and publish them on the [server](#hosting).
 - Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
 ### Hosting
 
-Use a public dataset repository on [Hugging Face](https://huggingface.co). The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/<account>/<repository>/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
+The packages are in the public dataset repository [po4yka/luchina-packages](https://huggingface.co/datasets/po4yka/luchina-packages) on Hugging Face. The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
 
 | Point | Value |
 | --- | --- |
