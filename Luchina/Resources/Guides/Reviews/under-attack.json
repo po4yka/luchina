@@ -1,5 +1,144 @@
 {
-  "content": "059ac7efac52bdff",
-  "checks": [],
+  "content": "ccd90721fde072dc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "059ac7efac52bdff",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The passages do not establish the rule for switching to the armed attack card when someone shoots or attacks many people. The distinction between these situations and the armed attack covered in step 4 is unclear.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, ru, low: The comma after «человек» unnecessarily separates the place of the attack from the verb. The sentence also reads as an unfinished conditional clause.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the instruction to tell someone what is happening or has happened when you reach a place of safety.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, high: The unconditional instruction to keep shouting can conflict with hiding, negotiating calmly or deciding how to respond to an armed attacker. Continuing to shout could reveal a hiding place or increase danger when the person judges silence to be safer.",
+          "resolution": "No change. Step 1 puts the choice that the person thinks is safest first, and step 4 gives hiding and calm talk for a person who cannot get away. Avon and Somerset Police says to shout loudly and not to stop."
+        },
+        {
+          "text": "Step 2, both, low: The card presents shouting for help and shouting for someone to call the police as two required actions. Avon presents them as alternatives.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to surrender possessions loses the explicit condition that someone threatens you and tries to steal them. Avon advises considering surrender when someone attempts to take something.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, en, low: “Wants your things” is broader than the Russian «требуют вещи», which means someone demands them. The English wording could include a person who has made no demand or attempt to take anything.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the advice to take note of the offender’s description for the police report.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: The card limits calm conversation, gaining time and hiding to situations where escape is impossible. The passages also present these as options that can help create an opportunity to escape.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the options of speaking assertively and distracting the attacker before fleeing.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The advice about an armed attacker omits the factors the person should consider when making a decision, including physical ability, location and the perceived chance of success.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the warning that an uncertain or incomplete escape attempt could be more dangerous than waiting for another opportunity.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, ru, low: «Если убежать нельзя» can mean that running is impossible or forbidden. The English condition concerns being unable to get away by any means.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, ru, low: «Которое подходит каждому человеку и при каждом нападении» awkwardly joins a person and a circumstance under the same verb. «Нет правила, подходящего для всех людей и всех случаев нападения» would be clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, medium: The card directs everyone to call the emergency number after reaching safety, even if the emergency has ended. The passages distinguish emergencies and crimes in progress from situations where a person is safe and needs to make a non-emergency report.",
+          "resolution": "No change. After an attack the emergency number is the contact that a reader in each country can find. Numbers for calls that are not urgent are national."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction does not explicitly say to contact the police at the first safe opportunity. A reader who cannot reach a safe place could interpret the wording as a reason to delay a call that they can safely make.",
+          "resolution": "No change. Step 2 already asks other people to call the police during the attack."
+        },
+        {
+          "text": "Step 7, both, high: After pressure on the neck, the card directs the reader to another card without explicitly telling them to get medical help as soon as possible, even without visible injuries. The preceding condition about being injured could lead someone with no apparent injury to delay care.",
+          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
+        },
+        {
+          "text": "Step 7, both, high: Medical help appears after contacting the emergency service and asking witnesses to stay. The card does not make clear that urgent medical care after strangulation must not wait for police reporting or arrangements with witnesses.",
+          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the warning that dangerous injuries after neck pressure can be hidden and worsen later. Worsening breathing or swallowing difficulties, weakness or confusion require immediate medical help, even after a medical examination.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 7, both, medium: The wording about someone squeezing the neck may not be understood to include a headlock or pressure from a tightly wrapped object. The source defines strangulation as pressure on the neck and explicitly includes these mechanisms.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 7, en, low: “Also if you see no marks” is awkward and less clear than “even if you see no marks”. The Russian version expresses the exception clearly.",
+          "resolution": "Corrected. The step now says to get medical help as soon as possible, even without marks, and to open the card about pressure on the neck."
+        },
+        {
+          "text": "Step 7, both, medium: After sexual violence, the card only directs the reader to another card. It does not explicitly say that medical and other support are available even when the person has no apparent physical injury.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 7, both, low: The title of the linked sexual violence card could suggest that help is available only in the first few days. The supplied NHS passage sets no such time limit.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, ru, low: «Помощь врача» is narrower than “Medical help”. The source includes care from nurses and other trained staff as well as doctors.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The general instruction to get medical help for any injury after any attack is broader than the supplied medical passages. They address strangulation and sexual assault, while the cited safety planning passage contains no medical guidance.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ccd90721fde072dc",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The step tells the reader to shout and not stop, without a condition, while step 4 offers calm talk or hiding. It does not say that shouting is one option, so a reader who hides or faces a weapon can see a conflict.",
+          "resolution": "No change. Step 1 puts the choice that the person thinks is safest first, and step 4 gives hiding and calm talk for a person who cannot get away. Avon and Somerset Police says to shout loudly and not to stop."
+        },
+        {
+          "text": "Step 5, both, low: The card leaves out the source warning that a weak attempt to resist or escape can be worse than no attempt, which helps the reader to decide about physical defence.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, both, low: 'Whatever you did to survive, you are not to blame' goes further than the sections cited for this step. The nearest cited text is only about an armed attack; the direct support is in the ifas leaflet, which is cited for step 7 only.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, low: The advice to remember what the attacker looked like and tell the police is missing.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The general instruction to get medical help for an injury has no direct support in the cited passage: the paovs excerpt only defines a safety plan. The neck and sexual violence parts are supported.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
