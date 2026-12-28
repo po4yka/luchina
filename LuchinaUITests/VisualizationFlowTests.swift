@@ -91,10 +91,10 @@ import XCTest
     }
 
     #if DEBUG
-    /// The app hides a study when its guide changes, until a new review of the model.
+    /// The app hides a study when its guide changes, until a new review of the model. It also hides a group without studies.
     private func openStudy(_ id: String) throws {
         let button = app.buttons["scene.\(id)"].firstMatch
-        try XCTSkipUnless(app.reach(button), "The guide of the study \(id) changed. Review the model again.")
+        try XCTSkipUnless(app.reach(button), "\(id) is hidden, because a guide changed. Review the model again.")
         button.tap()
     }
 
@@ -102,7 +102,7 @@ import XCTest
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.handStudies")
+        try openStudy("handStudies")
         try openStudy("doorBackCheck")
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
@@ -121,7 +121,7 @@ import XCTest
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.protectionStudies")
+        try openStudy("protectionStudies")
         let close = app.buttons["scene.quickClose"].firstMatch
         XCTAssertTrue(close.becomesHittable(timeout: 6))
         try openStudy("sharedTraces")
@@ -133,7 +133,7 @@ import XCTest
     }
 
     func testProtectionGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "scene.protectionStudies", scene: "noseTransport", image: "passenger-seat")
+        try checkSideView(group: "protectionStudies", scene: "noseTransport", image: "passenger-seat")
         let slider = app.sliders["scene.progress"]
         slider.adjust(toNormalizedSliderPosition: 0.72)
         let position = slider.value as? String
@@ -150,7 +150,7 @@ import XCTest
     }
 
     func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "scene.outdoorStudies", scene: "shelterLayers", image: "shelter-layers")
+        try checkSideView(group: "outdoorStudies", scene: "shelterLayers", image: "shelter-layers")
         let slider = app.sliders["scene.progress"]
         slider.adjust(toNormalizedSliderPosition: 0.72)
         let position = slider.value as? String
@@ -167,7 +167,7 @@ import XCTest
     }
 
     func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() throws {
-        try checkSideView(group: "scene.homeStudies", scene: "campDaylight", image: "camp-daylight")
+        try checkSideView(group: "homeStudies", scene: "campDaylight", image: "camp-daylight")
         XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
@@ -175,7 +175,7 @@ import XCTest
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.homeStudies")
+        try openStudy("homeStudies")
         try openStudy("smokeRoom")
         let slider = app.sliders["scene.progress"].firstMatch
         XCTAssertTrue(app.reach(slider))
@@ -196,18 +196,18 @@ import XCTest
     }
 
     func testSafetyGalleryKeepsTheSelectedWaterLevel() throws {
-        try checkSideView(group: "scene.hazardStudies", scene: "floodFloors", image: "upper-floor-side")
+        try checkSideView(group: "hazardStudies", scene: "floodFloors", image: "upper-floor-side")
     }
 
     func testBodyGalleryLetsTheViewerSeekAndChangeTheView() throws {
-        try checkSideView(group: "scene.bodyStudies", scene: "quakeDrop", image: "body-review-side")
+        try checkSideView(group: "bodyStudies", scene: "quakeDrop", image: "body-review-side")
     }
 
     private func checkSideView(group: String, scene: String, image: String) throws {
         launch("ru-GE", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap(group)
+        try openStudy(group)
         try openStudy(scene)
         let slider = app.sliders["scene.progress"]
         XCTAssertTrue(app.reach(slider))
@@ -226,7 +226,7 @@ import XCTest
         launch("en-001", review: true)
         tap("now.tools")
         tap("tool.visualizations")
-        tap("scene.interactions")
+        try openStudy("interactions")
         try openStudy("responseWatch")
         XCTAssertTrue(app.staticTexts["scene.medicalNotice"].firstMatch.appears())
         let slider = app.sliders["scene.progress"]
