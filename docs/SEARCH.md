@@ -34,7 +34,7 @@ The search uses the words in the language of the interface, in the language of t
 - It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
 - It joins two or three words that together are a word of a title or a name. Thus "heat stroke" finds "heatstroke" and not a stroke, and "to die" has a meaning although "die" is an article in German.
-- A word for a person or a blow is the subject only if no other word of the text finds an entry. Thus "mom phone" finds the contact "Mom" in the plan, and "mom has a stroke" finds the guide for a stroke.
+- A word for a person, a child or a blow, and the German word for a fall, is the subject only if no other word of the text finds an entry. Thus "mom phone" finds the contact "Mom" in the plan, and "mom has a stroke" finds the guide for a stroke.
 - "Himself" and similar English words help only an entry that another word of the text finds. Thus "wants to kill himself" gives the emergency call, and "burned herself" can still find the burn.
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
 - Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight beside another subject, because they tell who needs help and not what occurred.
@@ -75,7 +75,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1438 queries: 1062 urgent texts, 249 other texts and 127 texts that have no guide. Each language has between 103 and 131 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 164 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1439 queries: 1063 urgent texts, 249 other texts and 127 texts that have no guide. Each language has between 103 and 131 urgent texts with spelling errors, other word forms and other writing systems. The file also has 46 texts about a birth or a suicide, 166 texts that need more than one word, about falls, electric shock, lightning, heatstroke, head injury and choking, ten persons and eight life-threatening conditions for each language. A test joins each person with each condition, and the first guide must be the same as without the person.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 

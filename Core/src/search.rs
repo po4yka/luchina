@@ -56,10 +56,10 @@ matka matki matce matkę mamy mamie mamę ojciec ojca ojcu tata taty tacie tatę
 ქმარმა მეუღლემ ცოლმა დედა დედას დედამ დედაჩემი დედაჩემს მამა მამას მამამ მამაჩემი მამაჩემს ძმა ძმას ძმამ დას დამ ბებია ბებიას ბებიამ ბაბუა ბაბუას ბაბუამ მეგობარი მეგობარს მეგობარმა მეზობელი მეზობელს მეზობელმა კოლეგა კოლეგას კოლეგამ თანამშრომელი თანამშრომელს კაცი კაცს კაცმა ქალი ქალს ქალმა ჩემი ჩემს ჩემმა";
 
 /// Words with one meaning in all languages. A query with one of them agrees with each entry that has another of them.
-/// A blow of any kind. The other word tells the subject: the current, the lightning, the heat or the head. These words are spellings too, and they follow the rule for a person.
+/// A blow of any kind, and a fall in German, where only one guide has the word. The other word tells the subject: the current, the lightning, the heat or the head. These words are spellings too, and they follow the rule for a person.
 const BLOW: &str = "hit hits hitting struck strike strikes blow knocked \
 удар удара ударил ударила ударило ударили ударился ударилась вдарив вдарила вдарило вдарили вдарився вдарилась \
-schlag schläge geschlagen getroffen angeschlagen coup coups frappé frappée heurté cogné \
+schlag schläge geschlagen getroffen angeschlagen gestürzt hingefallen coup coups frappé frappée heurté cogné \
 golpe golpes golpeado golpeada golpeó golpeé colpo colpi colpito colpita battuto \
 uderzenie uderzył uderzyła uderzyło uderzony დარტყმა დაარტყა დაარტყეს";
 /// A husband, a wife or a partner. Beside another subject, they have no weight, because they must not lead to the guides on violence.
@@ -228,6 +228,7 @@ static RANKS: LazyLock<HashMap<Word, Rank>> = LazyLock::new(|| {
         (BLOW, Rank::Blow),
         (REFLEXIVE, Rank::Blow),
         (PEOPLE, Rank::Person),
+        (CHILD, Rank::Person),
         (SPOUSE, Rank::Spouse),
     ]
     .into_iter()
@@ -795,6 +796,28 @@ mod tests {
     }
 
     /// The plan uses the same index. There a person can be the subject.
+    /// "Gestürzt" is a rare word, so the guide for a fall was before the guide for an unconscious person.
+    #[test]
+    fn a_fall_is_the_subject_without_another_one() {
+        let index = SearchIndex::new(vec![
+            entry("fall", "Sturz", "gestürzt", true),
+            entry("unconscious", "Seitenlage", "bewusstlos", true),
+            entry("cpr", "Reanimation", "bewusstlos", true),
+            entry("child", "Kind", "Kind", true),
+        ]);
+        for (query, id) in [
+            ("gestürzt", "fall"),
+            ("Kind gestürzt", "fall"),
+            ("Oma gestürzt und bewusstlos", "unconscious"),
+        ] {
+            assert_eq!(
+                index.search(query).first().map(String::as_str),
+                Some(id),
+                "{query}"
+            );
+        }
+    }
+
     #[test]
     fn a_word_for_a_person_is_the_subject_without_another_one() {
         let names = [
