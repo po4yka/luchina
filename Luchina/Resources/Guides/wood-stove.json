@@ -1,0 +1,186 @@
+{
+  "format": 1,
+  "id": "wood-stove",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "fireplace.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-27",
+  "sources": {
+    "nhsco": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "epainstall": {
+      "title": "Wood-Burning Installation and Maintenance",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/wood-burning-installation-and-maintenance",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "epawood": {
+      "title": "Best Wood-Burning Practices",
+      "publisher": "US EPA",
+      "url": "https://www.epa.gov/burnwise/best-wood-burning-practices",
+      "region": "US",
+      "published": "2026-10-13",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "usfawood": {
+      "title": "Heating Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prevent-fires/heating/",
+      "region": "US",
+      "published": "2023-05-04",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "clear": {
+      "amount": 3,
+      "unit": "foot",
+      "source": "usfawood",
+      "quote": "Keep anything that can burn at least 3 feet from all heat sources"
+    }
+  },
+  "title": {
+    "en": "Heat with a wood stove",
+    "ru": "Как топить дровяную печь"
+  },
+  "scope": {
+    "en": "For a stove or a fireplace with a chimney in the home. For a flame or barbecue without a chimney, use the card “Light and heat without power”.",
+    "ru": "Для печи или камина с дымоходом в доме. Об открытом огне и мангале без дымохода читайте в карточке «Свет и тепло без электричества»."
+  },
+  "terms": {
+    "en": "wood stove fireplace firewood chimney flue ashes smoke soot heating",
+    "ru": "печь печка камин буржуйка дрова дымоход труба заслонка зола сажа дым топить отопление"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If people have a headache, feel dizzy or sick, or are confused, think of carbon monoxide. Everyone must go outside. Do not go back in until you have medical advice. If somebody finds it hard to breathe, is confused, weak or unconscious, or has chest or muscle pain, call the emergency number. Use the card “Carbon monoxide”.",
+        "ru": "Если у людей болит или кружится голова, их тошнит или у них спутано сознание, подумайте об угарном газе. Все должны выйти на улицу. Не возвращайтесь, пока не получите совет медиков. Если человеку трудно дышать, у него спутано сознание, он ослаб, потерял сознание либо у него болит грудь или мышцы, звоните в экстренную службу. Действуйте по карточке «Угарный газ»."
+      },
+      "support": [
+        {
+          "source": "nhsco",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "nhsco",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you smell smoke in the home, stop the stove and open a window. Make sure that the flue is open. Then call a stove or chimney professional.",
+        "ru": "Если в доме пахнет дымом, погасите печь и откройте окно. Убедитесь, что заслонка дымохода открыта. Затем вызовите печника или трубочиста."
+      },
+      "support": [
+        {
+          "source": "epainstall",
+          "passage": "Do you smell smoke in your home?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put a carbon monoxide alarm with a loud sound in each room where something burns gas, oil, coal or wood. Ask a professional to clean and inspect the stove and chimney each year. A crack in the chimney can let in smoke or cause a fire.",
+        "ru": "Поставьте датчик угарного газа с громким сигналом в каждой комнате, где есть печь или другой прибор на газе, дровах, угле или жидком топливе. Каждый год зовите специалиста, чтобы он почистил и осмотрел печь и дымоход. Через трещину в дымоходе может пойти дым или начаться пожар."
+      },
+      "support": [
+        {
+          "source": "nhsco",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "usfawood",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "epainstall",
+          "passage": "Wood-Burning Installation and Maintenance"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep everything that can burn at least {clear} feet from the stove: curtains, furniture, books, paper. Keep a fire extinguisher ready.",
+        "ru": "Всё, что может гореть, держите не ближе {clear} футов от печи: шторы, мебель, книги, бумагу. Держите наготове огнетушитель."
+      },
+      "support": [
+        {
+          "source": "usfawood",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "epawood",
+          "passage": "Safe Wood-Burning Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Light the fire with newspaper, thin dry sticks or a natural fire starter. Never use petrol, kerosene or lighter fluid.",
+        "ru": "Разжигайте газетой, тонкими сухими щепками или натуральной растопкой. Никогда не используйте бензин, керосин или жидкость для розжига."
+      },
+      "support": [
+        {
+          "source": "epawood",
+          "passage": "Safe Wood-Burning Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Burn only dry, split wood, not freshly cut wood. Do not burn rubbish, cardboard, plastic, rubber, painted or treated wood, plywood, chipboard, driftwood from the sea, or wet, rotten or mouldy wood. They can give off poisonous substances and damage the stove.",
+        "ru": "Топите только сухими колотыми дровами, не свежесрубленными. Не сжигайте мусор, картон, пластик, резину, крашеную или пропитанную древесину, фанеру, ДСП, выброшенное морем дерево, а также сырые, гнилые или заплесневелые дрова. Они могут выделять ядовитые вещества и портить печь."
+      },
+      "support": [
+        {
+          "source": "epawood",
+          "passage": "Building a Fire"
+        },
+        {
+          "source": "epawood",
+          "passage": "What Not to Burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the stove doors closed: carbon monoxide can come out into the home. Open them only to add wood or to stir the fire. Do not let the fire smoulder: that is not safe.",
+        "ru": "Держите дверцы печи закрытыми: через них в дом может пойти угарный газ. Открывайте их, только чтобы подложить дрова или поворошить огонь. Не давайте дровам тлеть: это небезопасно."
+      },
+      "support": [
+        {
+          "source": "epawood",
+          "passage": "Safe Wood-Burning Practices"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take the ashes out regularly. Put them in a metal container with a lid. Keep it outdoors on a surface that cannot burn.",
+        "ru": "Регулярно выгребайте золу. Складывайте её в металлическую ёмкость с крышкой. Держите ёмкость на улице на негорючей поверхности."
+      },
+      "support": [
+        {
+          "source": "epawood",
+          "passage": "Safe Wood-Burning Practices"
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "content": "03e5ce6b1296a73c",
+  "content": "2e9be154c2ff0806",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -8,6 +8,343 @@
       "date": "2026-12-26",
       "content": "03e5ce6b1296a73c",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "03e5ce6b1296a73c",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Scope of exposures and animals",
+          "resolution": "Corrected. Licks on a wound, eyes, nose or mouth, direct bat contact added; the scope says animals (WHO, Exposure risk; NHS Rabies)."
+        },
+        {
+          "text": "Card, both, low: The scope extends the instructions to human scratches, which the supplied passages do not specifically address. The NHS general bite guidance concerns bites that have broken the skin.",
+          "resolution": "No change, left out on purpose. Keeping human scratches in the scope only adds washing and care; it removes no warning."
+        },
+        {
+          "text": "Step 1, 7, both, 1 medium, 1 low: Safety from the animal",
+          "resolution": "Corrected. Step 1 starts with getting away; last step: do not touch (NHS Rabies, Don't)."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 low: Severe bleeding",
+          "resolution": "Corrected. Step 1 calls the emergency number first and allows any clean material (RCUK, Control of bleeding)."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not tell the reader to check responsiveness and breathing when assessing a seriously injured person.",
+          "resolution": "No change, left out on purpose. The card \"Severe bleeding\" and the call cover a seriously injured person; a bite seldom changes breathing checks."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Washing condition and method",
+          "resolution": "Corrected. \"As soon as there is no heavy bleeding\", warm water, a lot of water in Russian, licked or nibbled skin (WHO; NHS bites)."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the NHS instruction to gently squeeze a bite wound to encourage slight bleeding unless it is already bleeding. The passage says this can help reduce infection risk.",
+          "resolution": "Corrected. Squeeze gently if the bite does not bleed (NHS bites, Do)."
+        },
+        {
+          "text": "Step 2, both, low: The card applies the 15-minute washing requirement to all bites and scratches, including human ones. WHO specifies this duration for potential rabies exposure, while the NHS general bite guidance gives no duration.",
+          "resolution": "No change, left out on purpose. The WHO duration for possible rabies is safe for every bite."
+        },
+        {
+          "text": "Step 3, 5, both, 3 high, 1 low: Emergency criteria came late and without transport advice",
+          "resolution": "Corrected. New step 2: emergency department at once, no self-driving, wash first if bleeding allows (NHS bites; WHO)."
+        },
+        {
+          "text": "Step 3, both, medium: The card requires immediate medical help for every bite or scratch regardless of the source or exposure circumstances. The passages distinguish suspected rabies exposure, travel-related exposure, and specific urgent or emergency bite criteria.",
+          "resolution": "No change, left out on purpose. Asking for help after every animal bite is the safer rule; the card does not judge the animal's rabies risk."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: When to get medical help",
+          "resolution": "Corrected. Licks listed, direct bat contact, help abroad (NHS Rabies, Urgent advice)."
+        },
+        {
+          "text": "Step 3, ru, low: The construction 'через укус, царапину или если животное лизнуло' awkwardly coordinates nouns governed by a preposition with a conditional clause. Using parallel constructions would make the transmission routes clearer.",
+          "resolution": "No change, left out on purpose. Left out for length: the list of criteria is written as one sentence."
+        },
+        {
+          "text": "Step 4, both, low: The statement that risk is very low in some countries may encourage readers to discount an exposure without assessment. The NHS specifically notes that even in the UK, where rabies is very rare, some bats carry it.",
+          "resolution": "Corrected. Step 7: washing alone is not enough (WHO)."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium, 1 low: Rabies explanation",
+          "resolution": "No change, left out on purpose. Left out for length: reasons and care after the event."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 low: Drying, covering and chest wounds",
+          "resolution": "Corrected. Cover step follows washing, open chest wound stays open (NHS; RCUK)."
+        },
+        {
+          "text": "Step 5, both, high: There are no instructions for a body part torn off by a bite. The passages advise controlling severe bleeding first, wrapping and sealing the part, keeping it cold without direct ice contact or freezing, and taking it to hospital with the injured person.",
+          "resolution": "Corrected. New step for a torn-off part, method from RCUK; NHS says clean tissue, plastic bag, ice around."
+        },
+        {
+          "text": "Step 6, both, medium: Foreign object",
+          "resolution": "Corrected. \"tooth, hair or dirt\" (NHS bites, Urgent advice)."
+        },
+        {
+          "text": "Step 6, ru, low: The sequence 'если в ране зуб или грязь или если' is difficult to parse because two adjacent uses of 'или' connect different levels of the list. The reader may miss the separate tetanus condition.",
+          "resolution": "No change, left out on purpose. Left out for length: the criteria are written as one sentence."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Signs of infection",
+          "resolution": "Corrected. \"At any time\", pain and colour, hot, cold or shivery (NHS bites, Urgent advice)."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the NHS advice on pain and swelling relief with paracetamol or ibuprofen and the associated warning that children under 16 should not take aspirin.",
+          "resolution": "No change, left out on purpose. Pain relief is comfort advice; leaving it out removes no danger."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "95aefc439152bb2a",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: Human scratches, intact skin and nibbles in the scope",
+          "resolution": "No change, left out on purpose. The wider scope only adds washing and care; steps 4 and 6 name nibbling."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to avoid touching the animal applies to every animal, whereas the explicit NHS warning concerns wild or stray animals. The broader prohibition is not stated in the passages.",
+          "resolution": "No change, left out on purpose. Not touching the animal is the safe side."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Response check and speakerphone",
+          "resolution": "No change, left out on purpose. A bite seldom changes breathing; the call and the card Severe bleeding cover a serious injury, as before."
+        },
+        {
+          "text": "Step 1, 3, both, 1 medium, 2 low: Kinds of dressing, container and label",
+          "resolution": "No change, left out on purpose. Not needed to prevent harm."
+        },
+        {
+          "text": "Step 1, both, medium: The card refers readers to a separate bleeding card without stating that controlled life-threatening bleeding requires a pressure dressing or that uncontrolled life-threatening limb bleeding requires rapid escalation. The contents of the referenced card cannot be verified from the passages supplied.",
+          "resolution": "No change, the card already covers this. The card Severe bleeding holds pressure dressing and tourniquet."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: Washing before departure had no method",
+          "resolution": "Corrected. Step 2 refers to the washing step."
+        },
+        {
+          "text": "Step 2, both, medium: The card gives the instruction to leave for hospital before explaining how to preserve a torn-off body part. A reader following the steps in order could leave the part behind.",
+          "resolution": "Corrected. Step 3 says to take a torn-off part to hospital (RCUK, Preservation)."
+        },
+        {
+          "text": "Step 2, en, low: 'Somebody else drives' is a statement rather than a clear instruction to ask another person to drive. The Russian version gives a clearer direction.",
+          "resolution": "No change, left out on purpose. Understandable."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Speed of transport of the part and Russian wording",
+          "resolution": "Corrected. Step 3; the part goes with the person (RCUK, Preservation)."
+        },
+        {
+          "text": "Step 3, both, medium: The card gives no alternative when ice is unavailable. RCUK permits ice water, a cooler or instant cold packs and explicitly requires continuous cooling.",
+          "resolution": "Corrected. Step 3: ice water when there is no ice (RCUK)."
+        },
+        {
+          "text": "Step 4, both, high: 'Licked place' includes the eyes, nose and mouth listed in the scope, so readers may interpret this as an instruction to wash those areas with soap for 15 minutes. The passages identify mucosal exposure as serious but specify soap and water for wound washing without giving these instructions for the eyes or other mucous membranes.",
+          "resolution": "Corrected. Step 4 washes a licked wound, not eyes or mouth; step 6 sends to medical help (WHO)."
+        },
+        {
+          "text": "Step 4, both, medium: The 15-minute minimum is extended to every bite and scratch, including human bites and scratches. WHO specifies this duration for potential rabies exposure, while the NHS general bite instructions give no duration.",
+          "resolution": "No change, left out on purpose. The WHO duration is safe for every bite, as before."
+        },
+        {
+          "text": "Step 4, both, 2 high: Squeezing and washing after heavy bleeding",
+          "resolution": "Corrected. Step 4: squeeze only a bite that broke the skin; do not disturb dressing or tourniquet (NHS bites; RCUK)."
+        },
+        {
+          "text": "Step 4, ru, 3 low: Russian wording of washing and nibbling",
+          "resolution": "Corrected. Steps 4 and 6."
+        },
+        {
+          "text": "Step 5, both, 2 high: Open chest wound: call, and do not cover",
+          "resolution": "Corrected. Step 1 (RCUK, Open chest wounds)."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the NHS options for pain and swelling and the accompanying warning that children under 16 should not take aspirin. The warning is relevant if readers independently consider pain relief.",
+          "resolution": "No change, left out on purpose. The card names no pain medicine."
+        },
+        {
+          "text": "Step 6, both, medium: The card requires immediate medical help after any animal bite, scratch, nibble or listed lick in every country. WHO refers to potentially rabid animals, and the NHS distinguishes exposures abroad from domestic bat exposures, so the universal rule is broader than the supplied guidance.",
+          "resolution": "No change, left out on purpose. Help after every animal bite is the safer rule, as before."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Immediately after bat contact; two independent conditions",
+          "resolution": "Corrected. Step 6 (WHO)."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly include minor abrasions without bleeding or saliva contamination of broken skin or mucous membranes through contact other than licking. WHO identifies these as exposure routes, and readers may overlook them if no bite, scratch or lick occurred.",
+          "resolution": "No change, the card already covers this. Scratches and licked wounds are in step 6."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Details of vaccine and antibodies",
+          "resolution": "No change, left out on purpose. A medical professional decides; step 6 already says help immediately."
+        },
+        {
+          "text": "Step 7, both, 2 low: Human saliva and bats in low-risk countries",
+          "resolution": "No change, left out on purpose. No change of the action."
+        },
+        {
+          "text": "Step 7, both, 2 low: Doctor after treatment abroad",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        },
+        {
+          "text": "Step 8, both, medium: The card lists teeth, hair and dirt without indicating that these are examples of foreign objects. The NHS advises urgent help for suspected objects in the wound more generally.",
+          "resolution": "Corrected. Step 8: something such as a tooth, hair or dirt (NHS, Urgent advice)."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the fact that a clinician may offer testing for hepatitis B, hepatitis C and HIV after a human bite. This is a specific consequence of human bites described in the source.",
+          "resolution": "No change, left out on purpose. A test that the hospital offers, not an action."
+        },
+        {
+          "text": "Step 9, both, medium: The card makes pain, redness or darker skin independent triggers for urgent help. The NHS presents these as possible accompanying signs of a hot or swollen bite, so the card broadens the urgent-care criteria.",
+          "resolution": "No change, left out on purpose. Broader criteria for urgent help are the safe side."
+        },
+        {
+          "text": "Step 9, ru, 2 low: Russian high temperature and feeling hot or cold",
+          "resolution": "No change, left out on purpose. Left out for length: the temperature signs are merged into one short phrase that keeps each sign."
+        },
+        {
+          "text": "Step 10, both, medium: The prohibition on feeding animals is narrowed to wild or stray animals and zoo animals. The NHS says not to feed any animals while travelling abroad and explicitly includes animal sanctuaries.",
+          "resolution": "No change, left out on purpose. Left out for length: prevention, not an action after a bite."
+        },
+        {
+          "text": "Step 10, both, low: The card presents the prevention instructions as universal, while the NHS passage frames them as advice for travel abroad. This changes the stated context of the recommendations.",
+          "resolution": "No change, left out on purpose. The advice is safe at home too."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dc3a31aaebbe0bda",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium: Scope leaves out human scratches and nibbles",
+          "resolution": "No change, left out on purpose. The wider scope only adds washing and care; steps 4 and 6 name nibbling (earlier decision)."
+        },
+        {
+          "text": "Card, both, medium: The scope and step 6 describe saliva exposure only through licking. They can exclude other direct contact of infected saliva with the eyes, mouth or broken skin.",
+          "resolution": "No change, left out on purpose. Saliva that reaches eyes or broken skin other than by a lick is a rare case."
+        },
+        {
+          "text": "Card, ru, low: «Вы коснулись летучей мыши» suggests that the person touched the bat. It may exclude contact initiated by the bat, which the English scope and the source include.",
+          "resolution": "Corrected. Russian scope says the person touched the bat; English scope and step 6 mean any direct contact."
+        },
+        {
+          "text": "Step 1, both, medium: The initial assessment omits checking whether the injured person responds and breathes normally. A helper could proceed with wound care despite a more immediate threat to life.",
+          "resolution": "No change, left out on purpose. A bite seldom changes breathing; the call and the card Severe bleeding cover a serious injury."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to press firmly with a cloth applies to every open chest wound and conflicts with the following instruction to leave it uncovered. The source permits direct pressure only when necessary to control localised bleeding and requires the opening to remain exposed.",
+          "resolution": "Corrected. Step 1 tells to press with a cloth on any open chest wound and then not to cover it; RCUK allows pressure only to control bleeding."
+        },
+        {
+          "text": "Step 1, both, medium: The wording can make finding a clean cloth seem necessary before applying pressure. The source calls for immediate direct manual pressure before applying a dressing.",
+          "resolution": "No change, left out on purpose. The card Severe bleeding, named in step 1, gives the pressure method."
+        },
+        {
+          "text": "Step 2, 3, both, 1 high, 1 medium, 1 low: Washing first can delay a torn-off part, and step 2 English wording about the driver is awkward",
+          "resolution": "Corrected. RCUK asks to retrieve the part and take it to hospital as quickly as possible; step 2 says to wash first."
+        },
+        {
+          "text": "Step 2, ru, low: «Пусть отвезёт другой человек или скорая» leaves the action of calling an ambulance implicit. The English version explicitly tells the reader to call one.",
+          "resolution": "No change, the source does not support this. The Russian sentence names the ambulance as the one that takes the person, which is clear."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Liquid for the cloth, no ice, label on the container",
+          "resolution": "No change, left out on purpose. Details of RCUK that hospital transport does not depend on."
+        },
+        {
+          "text": "Step 4, both, 2 medium: Washing time for human bites and method for eyes or mouth",
+          "resolution": "No change, left out on purpose. The WHO time is safe for every bite; step 4 washes only wounds and skin."
+        },
+        {
+          "text": "Step 4, 5, both, 1 medium, 1 low: Endpoint of squeezing and gentle drying",
+          "resolution": "No change, left out on purpose. Small details of the NHS method."
+        },
+        {
+          "text": "Step 4, both, medium: The exclusion for heavy bleeding and open chest wounds grammatically applies only to the washing sentence. The separate squeezing instruction could be applied to an open chest bite or a wound whose bleeding has just been controlled.",
+          "resolution": "No change, left out on purpose. Squeezing a chest bite that does not bleed is a rare case; step 1 says not to cover it."
+        },
+        {
+          "text": "Step 4, ru, 2 low: Russian step 4 has an ambiguous double condition and an unclear word for nibbled skin",
+          "resolution": "Corrected. Step 2 and step 6 already use the clear forms."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Help after every exposure and purpose of the help",
+          "resolution": "No change, left out on purpose. Asking for help every time is the safe side; step 7 names rabies."
+        },
+        {
+          "text": "Step 6, both, 2 low: Vaccine sentence can be read as a new dose and the Russian lacks a comma",
+          "resolution": "Corrected. NHS means an earlier vaccination does not remove the need for care."
+        },
+        {
+          "text": "Step 8, both, 2 low: Step 8 gives a closed list and uses a word for animal hair only",
+          "resolution": "Corrected. NHS gives the objects as examples; the English says hair and covers human bites."
+        },
+        {
+          "text": "Step 9, both, 3 low: Details of the infection signs",
+          "resolution": "No change, left out on purpose. Broader triggers are safe; step 9 compares with the skin around in English and the Russian keeps the sense."
+        },
+        {
+          "text": "Step 9, ru, medium: «Жар или озноб» does not explicitly include feeling cold without shivering. The English version and the source list feeling cold as a separate reason to seek urgent help.",
+          "resolution": "No change, the source does not support this. The Russian word for shivering chills includes feeling cold."
+        },
+        {
+          "text": "Step 10, both, low: The warning prohibits touching wild or stray animals but omits the advice to avoid approaching them. A reader could still go near an apparently healthy animal and risk another exposure.",
+          "resolution": "No change, left out on purpose. Step 10 says not to touch such animals; not approaching is prevention."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c60f3d02bc9c1d2b",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to press a clean cloth firmly onto any heavily bleeding wound precedes the exception for an open chest wound. A reader could cover the chest opening or follow the severe bleeding card before seeing the exception.",
+          "resolution": "No change, the card already covers this. The same step forbids to cover an open chest wound and says to press only on the bleeding place."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to wash first can delay emergency department care by at least 15 minutes for a large or deep wound or persistent bleeding that is not heavy. The NHS requires immediate attendance, and the passages do not establish this priority for washing over emergency transport.",
+          "resolution": "No change, left out on purpose. The step before sends the reader to hospital for a large or deep wound; washing is the first act in WHO."
+        },
+        {
+          "text": "Step 4, both, high: Step 4 omits the torn-off part exception from step 2. Once severe bleeding is controlled, a reader could spend 15 minutes washing an amputation wound before transport despite the instruction to take the part and person to hospital as quickly as possible.",
+          "resolution": "No change, the card already covers this. The step about the torn-off part sends the reader to hospital at once."
+        },
+        {
+          "text": "Step 9, ru, 2 medium: Russian signs of infection were narrower",
+          "resolution": "Corrected. English and Russian differ: the step now names feeling cold and skin that is darker than the skin around."
+        },
+        {
+          "text": "Step card, 1, 3, 4, 5, 6, 8, 9, 10, both, 3 high, 9 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2e9be154c2ff0806",
+      "findings": [
+        {
+          "text": "Step 8, ru, low: Faulty Russian: 'в ране мог остаться например, зуб, волосы, шерсть или грязь' has a broken parenthetical (missing comma before 'например', misplaced wording) and reads badly; e.g. 'в ране могло что-то остаться, например зуб, волосы, шерсть или грязь'.",
+          "resolution": "No change, left out on purpose. A comma; the meaning is clear."
+        }
+      ]
     }
   ],
   "decision": null

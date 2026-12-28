@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "water.waves",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
@@ -55,18 +55,18 @@
     "ru": "Еда после наводнения"
   },
   "scope": {
-    "en": "For food, dishes and cans that flood water may have touched.",
-    "ru": "Для еды, посуды и консервов, на которые могла попасть вода наводнения."
+    "en": "For food, drinks, dishes and cans that flood water or storm water may have touched.",
+    "ru": "Для еды, напитков, посуды и консервов, которых могла коснуться паводковая или ливневая вода."
   },
   "terms": {
-    "en": "flood food cans water contaminated throw away dishes",
-    "ru": "наводнение потоп паводок еда консервы посуда грязная вода выбросить затопило"
+    "en": "flood food cans water contaminated throw away dishes storm water illness",
+    "ru": "наводнение потоп паводок еда консервы посуда грязная вода выбросить затопило паводок паводковая вода ливень"
   },
   "steps": [
     {
       "text": {
-        "en": "Do not eat food that flood water may have touched. Unsafe food can look and smell normal.",
-        "ru": "Не ешьте еду, на которую могла попасть вода наводнения. Опасная еда может нормально выглядеть и пахнуть."
+        "en": "Throw away food and drinks that flood or storm water may have touched, except the cans and pouches below. Also throw away food with an unusual smell, colour or texture and perishable food not kept cold in a power cut (see the card “Food after a power cut”). Never taste it: unsafe food can seem normal. If you are not sure, throw it away.",
+        "ru": "Выбросьте еду и напитки, которых могла коснуться паводковая или ливневая вода, кроме банок и пакетов, описанных ниже. Выбросьте и еду с необычным запахом, цветом или консистенцией и скоропортящиеся продукты, которые без электричества не хранились в холоде (см. карточку «Еда после отключения электричества»). Не пробуйте её: опасная еда может казаться нормальной. Не уверены — выбросьте."
       },
       "support": [
         {
@@ -81,8 +81,8 @@
     },
     {
       "text": {
-        "en": "Throw away food in cardboard, in packages that are not waterproof, and in containers with screw caps, snap lids, crimped caps or a pull ring. Throw away all home-made preserves.",
-        "ru": "Выбросьте еду в картоне, в упаковках, которые пропускают воду, и в ёмкостях с закручивающейся, защёлкивающейся или обжатой крышкой либо с кольцом для открывания. Выбросьте все домашние заготовки."
+        "en": "Throw away food in cardboard (also juice, milk and formula boxes), in packages that are not waterproof, or with screw, twist, snap, flip or crimped caps or pull tabs, and home-canned food that the water may have touched. Also throw away cans and packages that are open, swollen, leaking, rusty, dented, cracked or holed.",
+        "ru": "Выбросьте еду в картоне (включая сок, молоко и смесь), в пропускающей воду упаковке, под винтовой, защёлкивающейся, откидной или обжимной крышкой или с кольцом для открывания, и затронутые водой домашние консервы. Выбросьте открытые, вздутые, текущие, ржавые, помятые, треснувшие и пробитые банки и упаковки."
       },
       "support": [
         {
@@ -92,18 +92,6 @@
         {
           "source": "foodafter",
           "passage": "Throw away these foods"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Throw away cans that are swollen, leaking, rusty, dented or cracked, or that have holes.",
-        "ru": "Выбросьте консервные банки, которые вздулись, текут, заржавели, помяты, треснули или пробиты."
-      },
-      "support": [
-        {
-          "source": "foodpower",
-          "passage": "Keep Food Safe"
         },
         {
           "source": "foodstock",
@@ -113,8 +101,24 @@
     },
     {
       "text": {
-        "en": "You can keep factory-made cans that are all metal and have no damage, but only after this step and the next two. Note the contents and the expiry date and remove the label. Brush off the dirt, wash the can with soap and rinse it with safe water.",
-        "ru": "Можно оставить неповреждённые заводские банки целиком из металла, но только после этого шага и двух следующих. Запишите, что внутри и какой срок годности, и снимите этикетку. Счистите грязь, вымойте банку с мылом и ополосните безопасной водой."
+        "en": "To drink, cook, prepare food and wash, use only safe water: untouched bottled water without a smell, or boiled or disinfected water. Use the card “Make water safer”.",
+        "ru": "Для питья, готовки и мытья берите только безопасную воду: бутилированную без запаха, которой не коснулась паводковая или ливневая вода, кипячёную или обеззараженную. Действуйте по карточке «Как сделать воду безопаснее»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Keep Water Safe"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Baby Formula Tip"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep only undamaged factory all-metal cans without a pull tab and soft retort pouches (shelf-stable ones, such as juice or seafood pouches), after this step and the next two. Note the contents and expiry date, remove labels if you can, brush off dirt, wash with soap and water and rinse with safe water.",
+        "ru": "Оставить можно лишь целые заводские цельнометаллические банки без кольца для открывания и мягкие реторт-пакеты (что хранятся без холодильника, например с соком или морепродуктами) после этого и двух следующих шагов. Запишите содержимое и срок годности, по возможности снимите этикетку, счистите грязь, вымойте с мылом и ополосните безопасной водой."
       },
       "support": [
         {
@@ -129,8 +133,8 @@
     },
     {
       "text": {
-        "en": "Put the closed cans in water, bring it to the boil and boil for {boil} minutes.",
-        "ru": "Положите закрытые банки в воду, доведите её до кипения и кипятите {boil} минуты."
+        "en": "Cover the closed cans and pouches with water in a pot, bring to the boil and boil for {boil} more minutes.",
+        "ru": "Залейте закрытые банки и пакеты в кастрюле водой так, чтобы она их покрывала, доведите до кипения и кипятите ещё {boil} минуты."
       },
       "support": [
         {
@@ -146,8 +150,8 @@
     },
     {
       "text": {
-        "en": "Let the cans dry in the air for at least {dry} hour before you open or store them. Write the contents and the expiry date on each can. Eat this food as soon as possible.",
-        "ru": "Дайте банкам высохнуть на воздухе не меньше {dry} часа, прежде чем открывать или убирать их. Напишите на каждой банке, что внутри и какой срок годности. Съешьте эту еду как можно скорее."
+        "en": "Let them air-dry for at least {dry} hour before you open or store them, label them with a permanent marker. Eat this food as soon as possible, after the check in the next step.",
+        "ru": "Прежде чем открыть или убрать банки и пакеты, сушите их на воздухе не меньше {dry} часа. Подпишите их несмываемым маркером. Еду съешьте как можно скорее, но сначала проверьте по следующему шагу."
       },
       "support": [
         {
@@ -158,8 +162,24 @@
     },
     {
       "text": {
-        "en": "Throw away wooden cutting boards, bottle teats and dummies that flood water touched.",
-        "ru": "Выбросьте деревянные разделочные доски, соски для бутылочек и пустышки, на которые попала вода наводнения."
+        "en": "Throw a can or pouch away with the food if it sprays liquid or foam, or if the food is mouldy or has an unusual smell, colour or texture.",
+        "ru": "Выбросьте банку или пакет с едой, если брызжет жидкость или пена, еда заплесневела или у неё необычный запах, цвет или консистенция."
+      },
+      "support": [
+        {
+          "source": "foodafter",
+          "passage": "Throw away these foods"
+        },
+        {
+          "source": "foodstock",
+          "passage": "Food Safety and Sanitation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Throw away wooden cutting boards, bottle teats and dummies that flood or storm water touched.",
+        "ru": "Выбросьте деревянные разделочные доски, соски и пустышки, которых коснулась паводковая или ливневая вода."
       },
       "support": [
         {
@@ -170,20 +190,24 @@
     },
     {
       "text": {
-        "en": "Wash metal and ceramic dishes, cutlery and can openers with soap and, if you have it, hot water. Rinse them, then boil them in clean water.",
-        "ru": "Металлическую и керамическую посуду, приборы и консервные ножи вымойте с мылом, по возможности горячей водой. Ополосните, потом прокипятите в чистой воде."
+        "en": "Wash touched metal and ceramic dishes, utensils and can openers with soap and water, rinse with safe water, boil and air-dry them. Wash and rinse surfaces that touch food, then wipe them with diluted unscented bleach and let them air-dry.",
+        "ru": "Металлическую и керамическую посуду, приборы и открывалки, которых коснулась паводковая или ливневая вода, вымойте с мылом, ополосните безопасной водой, прокипятите и высушите на воздухе. Поверхности, которых касается еда, вымойте, ополосните, протрите разбавленным отбеливателем без отдушек и дайте высохнуть на воздухе."
       },
       "support": [
         {
           "source": "foodpower",
           "passage": "Keep Food Safe"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Clean and sanitize food-contact surfaces that have been flooded"
         }
       ]
     },
     {
       "text": {
-        "en": "Use only safe water for drinking, cooking and washing dishes. Use the card “Make water safer” and, for a baby, the card “Feed an infant without safe water”.",
-        "ru": "Пейте, готовьте и мойте посуду только с безопасной водой. Действуйте по карточке «Как сделать воду безопаснее», а для младенца по карточке «Как кормить младенца без безопасной воды»."
+        "en": "For a baby, if you can, use ready formula that needs no water, and use the card “Feed an infant without safe water”.",
+        "ru": "Младенцу по возможности давайте готовую жидкую смесь, в которую не надо добавлять воду; см. карточку «Как кормить младенца без безопасной воды»."
       },
       "support": [
         {
@@ -193,6 +217,18 @@
         {
           "source": "foodpower",
           "passage": "Baby Formula Tip"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone becomes ill after food, get medical advice at once, even days or weeks later. For vomiting or diarrhoea, use the card “Diarrhoea, vomiting and dehydration”; for food from a damaged can, also “Unsafe canned food and botulism”.",
+        "ru": "Если после еды кому-то плохо, даже через дни или недели, сразу обратитесь к врачу. При рвоте или поносе действуйте по карточке «Понос, рвота и обезвоживание»; если еда из повреждённой банки — и по карточке «Опасные консервы и ботулизм»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "Take Action"
         }
       ]
     }

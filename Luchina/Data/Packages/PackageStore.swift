@@ -16,6 +16,12 @@ final class PackageStore {
         var total: Int64 { received.values.reduce(0, +) }
     }
 
+    struct Unfinished: Identifiable, Equatable {
+        let manifest: PackageManifest
+        let received: Int64
+        var id: String { manifest.id }
+    }
+
     enum Check: Equatable {
         case none, running, done
         case failed(PackageError)
@@ -31,6 +37,8 @@ final class PackageStore {
     /// Packages on this iPhone that the app cannot use, for example after the removal of a key.
     private(set) var unreadable: Set<String> = []
     private(set) var transfers: [String: Transfer] = [:]
+    /// Books that an iPhone nearby did not send completely. They use space until the user continues or removes them.
+    private(set) var unfinished: [Unfinished] = []
     private(set) var offers: [String: PackageManifest] = [:]
     /// Entries of the last catalog that the app does not offer.
     private(set) var refused = 0
@@ -53,6 +61,7 @@ final class PackageStore {
     @ObservationIgnored private var resumed: Set<String> = []
     @ObservationIgnored private var delivered: Set<String> = []
     @ObservationIgnored private var connected = false
+    @ObservationIgnored private var receiving: String?
     @ObservationIgnored private var listener: Task<Void, Never>?
 
     init(folder: PackageFolder = .main, settings: UserDefaults = .standard, space: (@Sendable () -> Int64)? = nil,
@@ -212,12 +221,66 @@ final class PackageStore {
         }
     }
 
+    /// Installs a package whose files come from an iPhone nearby or from a folder. The checks are the same as for a download.
+    /// `fetch` writes the complete file and can continue an incomplete one. A failure keeps the received files.
+    func add(_ package: SignedPackage, fetch: @escaping @Sendable (PackageManifest.File, URL) async throws -> Void) async throws {
+        let manifest = try package.open(keys: trust.keys, app: trust.app)
+        guard manifest.canBeShared else { throw ShareError.notPermitted }
+        let id = manifest.id
+        let (results, report) = AsyncStream.makeStream(of: Result<Void, any Error>.self)
+        enqueue(id) { store in
+            do {
+                store.receiving = id
+                try await store.receive(package, fetch)
+                report.yield(.success(()))
+            } catch { report.yield(.failure(error)) }
+            store.receiving = nil
+            store.refresh()
+            report.finish()
+        }
+        for await result in results { return try result.get() }
+        throw CancellationError()
+    }
+
+    private func receive(_ package: SignedPackage, _ fetch: @Sendable (PackageManifest.File, URL) async throws -> Void) async throws {
+        let folder = folder
+        try folder.prepare()
+        let id = try package.open(keys: trust.keys, app: trust.app).id
+        guard transfers[id]?.state != .checking else { throw PackageError.storage }
+        // An older offer must not delete the files of a newer version.
+        if let staged = try? folder.stagedPackage(id)?.open(keys: trust.keys, app: trust.app), let offered = try? package.open(keys: trust.keys, app: trust.app),
+           staged.version > offered.version { throw PackageError.notNewer }
+        await halt(id)
+        let manifest = try folder.stage(package, for: id)
+        // The user can continue with a download if there is a server.
+        folder.setStop(.init(error: nil, received: 0), id)
+        if transfers[id] != nil { transfers[id] = Transfer(manifest: manifest, state: .paused, received: [:]) }
+        let missing = folder.missing(manifest)
+        guard freeSpace >= missing.reduce(0, { $0 + $1.size }) + Self.reserve else { throw PackageError.noSpace }
+        for file in missing {
+            let partial = folder.partialFile(id, manifest.version, file.path)
+            try await fetch(file, partial)
+            try folder.receive(partial, id: id, version: manifest.version, path: file.path)
+        }
+        try await Task.detached(priority: .userInitiated) { try folder.install(id) }.value
+        transfers[id] = nil
+    }
+
+    /// The books that the user can give to another person.
+    var shareable: [InstalledPackage] { installed.values.filter(\.manifest.canBeShared) }
+
     /// Reads the installed packages again.
     func refresh() {
         let found = folder.installed()
         if installed.filter({ $0.value.manifest.type == .guides }) != found.packages.filter({ $0.value.manifest.type == .guides }) { reloadGuides() }
         installed = found.packages
         unreadable = found.unreadable.union(folder.unreadableStaging())
+        unfinished = folder.unfinished().filter { receiving != $0.manifest.id && transfers[$0.manifest.id] == nil }.map { Unfinished(manifest: $0.manifest, received: $0.received) }
+        #if DEBUG && targetEnvironment(simulator)
+        if settings.bool(forKey: "simulateUnfinishedBook"), let manifest = try? PackageManifest.read(Data(#"{"format":1,"id":"book.synthetic","type":"book","version":1,"minimumApp":"0.1.0","name":{"en":"Synthetic book with a long title","ru":"Учебная книга с длинным названием"},"published":"2026-12-26","license":"CC0-1.0","attribution":"Synthetic data","source":"https://example.com/","size":5000000000,"files":[{"path":"book.zim","size":5000000000,"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}]}"#.utf8), app: trust.app) {
+            unfinished = [Unfinished(manifest: manifest, received: 2_500_000_000)]
+        }
+        #endif
         if !connected, !sessions.isEmpty { Task { await reconnect() } }
     }
 

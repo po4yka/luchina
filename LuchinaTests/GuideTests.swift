@@ -51,13 +51,15 @@ private func approved(_ id: String) throws -> Bool {
 func `a guide without the decision of the owner stays hidden`(language: AppLanguage) throws {
     let app = AppLocale(language: language, region: "GE")
     let shown = Set(Guide.catalog(app).map(\.id))
+    // One index for all texts. A new index for each text took more than two minutes.
+    let search = GuideSearch(app)
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
         #expect(try shown.contains(id) == approved(id), "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(try Guide.matching(text, in: app).contains { $0.id == id } == approved(id), "\(id)")
+            #expect(try search.find(text).contains { $0.id == id } == approved(id), "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
@@ -118,6 +120,42 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     #expect(try !visible(both, NSNull(), file: JSONSerialization.data(withJSONObject: guide)))
 }
 
+@Test func `a guide is discreet only if its file says so`() throws {
+    func guide(_ value: Any?) throws -> Guide {
+        var file = try object("burns")
+        file["discreet"] = value
+        return try Guide(GuideDocument.load(JSONSerialization.data(withJSONObject: file), id: "burns"), .english)
+    }
+    #expect(try guide(true).discreet)
+    #expect(try !guide(false).discreet)
+    #expect(try !guide(nil).discreet)
+    #expect(throws: (any Error).self) { try guide("true") }
+}
+
+/// A change of the text for discreet guides must not cancel the checks of the other guides.
+@Test func `only a discreet guide includes the discreet text in its code`() throws {
+    let changed = GuideReview.discreetInterface + Data("x".utf8)
+    for (id, data) in GuideLibrary.bundledFiles {
+        let isDiscreet = try GuideDocument.load(data, id: id).discreet == true
+        #expect((GuideReview.content(data) != GuideReview.content(data, discreet: changed)) == isDiscreet, "\(id)")
+    }
+    // The first 16 hexadecimal digits of SHA-256, as in `verify-guides.py`.
+    for (file, expected) in [(#"{"discreet":true}"#, "80fdb7414cf2006a"), (#"{"discreet":false}"#, "2d18167492827145")] {
+        #expect(GuideReview.content(Data(file.utf8), interface: Data("a".utf8), discreet: Data("b".utf8)) == expected)
+    }
+}
+
+@Test @MainActor func `the session keeps the place in a guide but not in a discreet guide`() {
+    let session = Session()
+    var guide = Guide(id: "test", title: "Test", icon: "book", keywords: "", steps: [.init(text: "One"), .init(text: "Two")])
+    session.guide = OpenGuide(guide: guide, step: 1)
+    session.lock()
+    #expect(session.guide?.step == 1)
+    guide.discreet = true
+    session.guide = OpenGuide(guide: guide, step: 1)
+    #expect(session.guide == nil)
+}
+
 @Test func `a withdrawn version is hidden and a later version is not`() throws {
     let files = GuideLibrary.bundledFiles
     func ids(_ versions: String, showHidden: Bool = false) -> Set<String> {
@@ -169,41 +207,44 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
 
 /// These numbers come from the sources. Keep them separate from the guide files.
 @Test(arguments: [
-    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2]),
-    ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120,
-                   "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8]),
+    ("cpr-adult", ["depth-min": 5, "depth-max": 6, "rate-min": 100, "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "attempts": 2]),
+    ("cpr-child", ["infant": 1, "alone": 1, "check": 10, "first-breaths": 5, "breath": 1, "depth-min": 5, "depth-max": 6, "rate-min": 100,
+                    "rate-max": 120, "rhythm": 110, "compressions": 30, "breaths": 2, "trained-compressions": 15, "weight": 25, "age": 8, "infant-depth": 4, "child-depth": 5]),
     ("severe-bleeding", ["above-min": 5, "above-max": 7]),
-    ("choking", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
-    ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5, "first-breaths": 5]),
-    ("burns", ["cooling": 20, "window": 3, "child": 5, "rinse": 1]),
+    ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
+    ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
+    ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
     ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
                      "drops": 2, "stand": 30, "stand-again": 15]),
     ("recovery-position", ["infant": 1, "turn": 30]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
     ("asthma-attack", ["again": 10, "doctor": 2]),
-    ("seizure", ["limit": 5]),
-    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15]),
-    ("poisoning", ["rinse": 1]),
-    ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24]),
+    ("seizure", ["limit": 5, "breaths": 5]),
+    ("low-blood-sugar", ["low": 4, "lowmg": 70, "again": 15, "glucagon": 10, "recheck": 10, "drive": 45, "tablets": 5]),
+    ("poisoning", ["rinse": 1, "eye": 20]),
+    ("head-injury", ["height": 1, "stairs": 5, "infant": 1, "watch": 24, "sport": 3]),
     ("electric-shock", ["line": 10, "cooling": 20]),
-    ("broken-bone", ["cold": 20]),
+    ("broken-bone", ["cold": 20, "gap-min": 2, "gap-max": 3, "check": 15]),
     ("eye-injury", ["rinse": 20, "better": 24]),
     ("animal-bite", ["wash": 15, "tetanus": 10]),
-    ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2]),
+    ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
     ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
-    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "aspirin": 16]),
-    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1]),
+    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
+                      "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
+    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
+                         "altitude": 1000, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
     ("older-fall", ["move": 30]),
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
     ("generator-safety", ["away": 6, "away-feet": 20]),
-    ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40]),
-    ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40]),
+    ("fridge-without-power", ["fridge": 4, "full": 48, "half": 24, "cold": 4, "cold-f": 40, "warm": 2, "heat": 1, "hot-f": 90, "hot": 32]),
+    ("food-after-power-cut", ["fridge": 4, "warm": 2, "heat": 1, "cold": 4, "cold-f": 40, "veg": 6, "hot-f": 90, "hot": 32]),
     ("food-after-flood", ["boil": 2, "dry": 1]),
-    ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1]),
-    ("cook-without-power", ["away": 6, "away-feet": 20, "cold": 4, "cold-f": 40]),
+    ("unsafe-cans", ["boil": 10, "more": 1, "climb": 1000, "honey": 1, "min": 4, "max": 8]),
+    ("cook-without-power", ["fridge": 4, "away": 6, "away-feet": 20, "cold": 4, "cold-f": 40, "grill-feet": 10, "bleach": 1,
+                             "water": 10]),
     ("food-supply", ["days": 3, "water": 3]),
     ("water-supply", ["litres": 3, "days": 3, "months": 6]),
     ("water-containers", ["low": 5, "high": 9, "bleach": 1, "water": 1, "wait": 30]),
@@ -217,6 +258,28 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("extreme-cold", ["infant": 1]),
     ("go-bag", ["days": 3]),
     ("missing-relative", ["wait": 24]),
+    ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
+    ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
+    ("medical-devices-without-power", ["away": 6, "pump": 48, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),
+    ("power-cut", ["away-feet": 20, "away": 6]),
+    ("sudden-confusion", ["window": 24]),
+    ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),
+    ("avalanche", ["time": 15, "slope": 30]),
+    ("camp-site", ["bears": 200, "food": 200]),
+    ("campfire", ["tents": 15, "flames": 3, "clear": 10, "depth": 1, "size": 3]),
+    ("camping-carbon-monoxide", ["tents": 6]),
+    ("distress-signals", ["signals": 6, "minute": 1, "letters": 3]),
+    ("lightning", ["wait": 30]),
+    ("mercury-spill", ["air": 24]),
+    ("nosebleed", ["hold": 10, "hold-end": 15, "child": 2, "care": 24]),
+    ("radiation-emergency", ["arrive": 10, "stay": 24]),
+    ("river-crossing", ["pole": 2]),
+    ("tick-bite", ["late": 3, "early": 1, "early-end": 4]),
+    ("unexploded-device", ["phone": 100]),
+    ("wildfire-near-home", ["mask": 95, "zone": 30]),
+    ("wood-stove", ["clear": 3]),
+    ("after-strangulation", ["drive": 24]), ("after-sexual-assault", ["hiv": 72, "contraception": 120]),
+    ("spiked-drink", ["watch": 24, "trace": 12]),
 ] as [(String, [String: Double])])
 func `guide quantities match the sources`(id: String, expected: [String: Double]) throws {
     let guide = try GuideDocument.load(#require(GuideLibrary.bundledFiles[id]), id: id)

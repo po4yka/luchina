@@ -1,0 +1,676 @@
+import RealityKit
+import simd
+import SwiftUI
+import UIKit
+
+struct SceneViewpoint: Equatable {
+    var yaw: Float
+    var elevation: Float
+    var zoom: Float = 1
+
+    static func overview(_ scene: VisualScene) -> Self {
+        let angles: (Float, Float) = switch scene {
+        case .height: (-0.42, 0.24)
+        case .compass: (0, 1.08)
+        case .flashlight: (-0.58, 0.37)
+        case .apartment, .meeting: (0.47, 0.68)
+        case .checkInTime: (0.28, 0.68)
+        case .planCopies: (0.25, 0.78)
+        case .localStatus: (-0.31, 0.25)
+        case .messageDraft: (0.31, 0.28)
+        case .awaitReply: (0.2, 0.21)
+        case .backpack: (0.41, 0.36)
+        case .hand: (-0.43, 0.21)
+        case .body: (1.02, 0.16)
+        case .pair: (0.31, 0.28)
+        case .filter: (0.24, 0.19)
+        #if DEBUG
+        case .alarmPress: (0.76, 0.34)
+        case .pipeTap: (0.42, 0.36)
+        case .canOpener: (0.27, 0.96)
+        case .sealPouch: (0.36, 0.38)
+        case .seatedCover: (0.75, 0.29)
+        case .pillowCover: (0.16, 0.72)
+        case .cabinBreath: (0.47, 0.18)
+        case .floorReach: (-0.17, 0.95)
+        case .exitRehearsal: (0.48, 0.39)
+        case .quietCorner: (0.31, 0.42)
+        case .petExit: (0.41, 0.35)
+        case .waterOffer: (0.15, 0.27)
+        case .adultResponse: (0.24, 0.39)
+        case .adultHeel: (0.77, 0.62)
+        case .adultRecoil: (0.44, 0.29)
+        case .recoveryArm: (-0.15, 1.06)
+        case .recoveryCheek: (-0.35, 0.92)
+        case .recoveryRoll: (-0.58, 0.88)
+        case .childResponse: (0.18, 0.84)
+        case .childAirway: (0.06, 0.28)
+        case .childPalm: (0.57, 0.72)
+        case .childPads: (0, 0.16)
+        case .infantSupport: (-0.24, 0.24)
+        case .infantBack: (-0.12, 0.84)
+        case .infantTurn: (-0.22, 0.83)
+        case .infantHold: (-0.28, 0.2)
+        case .bleedContact: (-0.48, 0.69)
+        case .clothContact: (0.25, 0.51)
+        case .clearWrist: (-0.27, 0.7)
+        case .legSupport: (0.39, 0.78)
+        case .coughExchange: (0.12, 0.22)
+        case .backSupport: (2.17, 0.56)
+        case .abdominalGrip: (0.73, 0.25)
+        case .chestGrip: (0.78, 0.26)
+        case .breathingSeal: (0, 0.18)
+        case .alignedRoll: (-0.42, 0.72)
+        case .clearHazards: (-0.27, 1.07)
+        case .freeSpace: (-0.12, 1.09)
+        case .wakingCheck: (-0.38, 0.54)
+        case .coolPack: (-0.38, 0.68)
+        case .coverAtRest: (0.35, 0.65)
+        case .uprightSeat: (0.3, 0.19)
+        case .responseWatch: (0.06, 0.26)
+        case .conversationCheck: (-0.18, 0.22)
+        case .introduction: (0.16, 0.25)
+        case .coolingWatch: (0.16, 0.27)
+        case .rinseAndCall: (0.32, 0.39)
+        case .handSupervision: (0.15, 0.28)
+        case .infantWarmth: (-0.57, 0.27)
+        case .feedingPause: (-0.35, 0.3)
+        case .sharedWarmth: (-0.42, 0.69)
+        case .warmConversation: (-0.14, 0.17)
+        case .sharedSeat: (0.24, 0.29)
+        case .freshAir: (0.26, 0.58)
+        case .shelteredRoute: (0.38, 0.71)
+        case .selfCheck: (-0.07, 0.23)
+        case .neighbourOffer: (-0.19, 0.31)
+        case .contactMatch: (0.18, 0.98)
+        case .routePartner: (0.57, 0.91)
+        case .watchPan: (-0.27, 0.35)
+        case .petCarer: (0.21, 0.42)
+        case .quakeDrop: (1.02, 0.34)
+        case .tableGrip: (0.96, 0.24)
+        case .aftershockHold: (1.04, 0.28)
+        case .householdDrill: (0.48, 0.31)
+        case .smokeCrawl: (1.23, 0.24)
+        case .strideStop: (1.07, 0.24)
+        case .faceCoverDrop: (1.11, 0.46)
+        case .coveredRoll: (0.41, 0.55)
+        case .dustCloth: (0.64, 0.16)
+        case .stillSurvey: (0.42, 0.84)
+        case .shelteredHead: (0.86, 0.25)
+        case .soleShuffle: (0.95, 0.34)
+        case .sillJump: (1.14, 0.2)
+        case .landingShuffle: (0.86, 0.42)
+        case .restAfterFall: (0.68, 1.01)
+        case .rollToSupport: (1.04, 0.49)
+        case .riseToSeat: (1.13, 0.3)
+        case .hipLandmarks: (0.57, 0.68)
+        case .supportedRest: (1.05, 0.18)
+        case .cabinMobility: (0.94, 0.19)
+        case .mealAtRest: (-0.69, 0.32)
+        case .lipContour: (0.56, 0.09)
+        case .irritationSites: (0.32, 0.13)
+        case .armDrift: (-0.17, 0.18)
+        case .oneBodySide: (0.16, 0.12)
+        case .mouthCorner: (0.0, 0.04)
+        case .droopingLids: (-0.08, 0.04)
+        case .chestPaths: (0.08, 0.14)
+        case .chestToBack: (1.46, 0.32)
+        case .neckReference: (1.38, 0.08)
+        case .wakefulness: (0.13, 0.08)
+        case .earLandmarks: (1.02, 0.18)
+        case .biteLocations: (0.41, 0.18)
+        case .ribReturn: (0.29, 0.23)
+        case .infantScalp: (-0.92, 0.82)
+        case .infantTone: (-0.22, 0.52)
+        case .childEyeContour: (-0.36, 0.07)
+        case .childBreathing: (0.74, 0.36)
+        case .feverLayers: (0.24, 0.91)
+        case .spongeWash: (-0.23, 0.94)
+        case .eyewearAside: (0.32, 0.83)
+        case .eyeFlow: (0.71, 0.39)
+        case .openEye: (0.22, 0.29)
+        case .dustRinse: (-0.28, 0.2)
+        case .coolPatch: (0.19, 0.66)
+        case .looseCuff: (0.26, 0.72)
+        case .heatSkin: (-0.29, 0.12)
+        case .coolCloth: (0.63, 0.28)
+        case .evacuationWear: (0.43, 0.23)
+        case .winterLayers: (0.42, 0.18)
+        case .coldDoorway: (0.42, 0.49)
+        case .seatedShiver: (0.34, 0.2)
+        case .underArms: (0.31, 0.25)
+        case .dressedHand: (0.19, 0.46)
+        case .feetAtRest: (0.62, 0.22)
+        case .keyPass: (-0.11, 0.58)
+        case .doorBackCheck: (-0.72, 0.29)
+        case .linerChange: (0.32, 0.63)
+        case .floodTin: (0.25, 0.57)
+        case .tinBeforeHeat: (0.24, 0.57)
+        case .storedWater: (-0.22, 0.39)
+        case .wristDrops: (-0.16, 0.26)
+        case .stingClear: (-0.31, 0.36)
+        case .bitePressure: (0.23, 0.32)
+        case .biteWash: (-0.23, 0.82)
+        case .biteDressing: (-0.13, 0.48)
+        case .filmEdges: (0.41, 0.39)
+        case .waterproofPatch: (-0.29, 0.67)
+        case .powderAway: (0.28, 0.63)
+        case .chemicalCall: (0.22, 0.51)
+        case .visibleAtLip: (-0.19, 0.83)
+        case .protectEye: (-0.42, 0.31)
+        case .freeFinger: (-0.55, 0.66)
+        case .waterCheck: (0.21, 1.05)
+        case .careWash: (-0.19, 0.83)
+        case .soapBetweenFingers: (0.17, 0.63)
+        case .gelCoverage: (-0.22, 0.6)
+        case .soapInstead: (0.2, 0.69)
+        case .tapDecision: (-0.26, 0.53)
+        case .wipeAndGel: (0.24, 0.74)
+        case .floodSkin: (0.18, 0.66)
+        case .cleanupHands: (-0.21, 0.76)
+        case .separateBedding: (0.22, 0.74)
+        case .workClothes: (-0.22, 0.68)
+        case .emberSoak: (0.19, 0.57)
+        case .beadSweep: (-0.19, 0.64)
+        case .airIntakes: (0.28, 0.32)
+        case .floodFloors: (-0.24, 0.2)
+        case .probeLine: (0.23, 0.36)
+        case .ripEscape: (-0.12, 0.94)
+        case .snowBed: (0.32, 0.42)
+        case .waveSeries: (-0.27, 0.59)
+        case .tickLift: (-0.55, 0.21)
+        case .forwardSeat: (1.01, 0.06)
+        case .roomSurvey: (-0.26, 0.12)
+        case .insideLatch: (0.37, 0.32)
+        case .shopOrPasserby: (-0.24, 0.66)
+        case .bookedTaxi: (0.19, 0.91)
+        case .paperBag: (-0.24, 0.39)
+        case .campDaylight: (0.37, 0.53)
+        case .creekRise: (0.24, 0.5)
+        case .deadLimb: (-0.36, 0.37)
+        case .fallPaths: (0.27, 0.37)
+        case .ridgeExposure: (-0.26, 0.36)
+        case .tentAspect: (0.49, 0.61)
+        case .sparkGap: (-0.32, 0.64)
+        case .bearSpacing: (0.14, 0.85)
+        case .fireVeto: (0.3, 0.47)
+        case .coveredAir: (0.29, 0.41)
+        case .fireClearance: (-0.24, 0.36)
+        case .clearRing: (0.38, 0.73)
+        case .toolsFirst: (-0.27, 0.48)
+        case .woodLayers: (0.23, 0.55)
+        case .flameLimits: (-0.25, 0.35)
+        case .brushAlarm: (0.23, 0.56)
+        case .fireToWater: (-0.31, 0.58)
+        case .lastHeat: (0.27, 0.42)
+        case .buriedGlow: (0.24, 0.23)
+        case .scrapeLogs: (0.3, 0.62)
+        case .pourAgain: (-0.26, 0.47)
+        case .ashHover: (0.24, 0.28)
+        case .rimAlarm: (0.23, 0.56)
+        case .tentExit: (-0.35, 0.59)
+        case .passengerHelp: (-0.19, 0.81)
+        case .tentFlap: (0.28, 0.47)
+        case .coolingGrill: (0.24, 0.55)
+        case .levelCooksite: (-0.18, 0.79)
+        case .outsideCylinder: (-0.3, 0.48)
+        case .cabinAlarm: (0.3, 0.27)
+        case .stoveExit: (0.34, 0.68)
+        case .fluePath: (0.21, 0.35)
+        case .stoveSurvey: (-0.24, 0.37)
+        case .stoveGap: (0.22, 0.59)
+        case .stoveStarters: (-0.23, 0.45)
+        case .fuelBasket: (0.26, 0.54)
+        case .stoveService: (0.44, 0.32)
+        case .ashLid: (-0.29, 0.43)
+        case .wildfireLeave: (-0.29, 0.69)
+        case .wildfireLights: (0.28, 0.45)
+        case .smokeRoom: (0.13, 0.63)
+        case .shelterBulletin: (-0.32, 0.81)
+        case .clearLot: (0.23, 0.97)
+        case .wildfireDrill: (-0.1, 0.9)
+        case .buriedHeat: (-0.24, 0.29)
+        case .wetRubble: (0.24, 0.35)
+        case .spillExit: (-0.31, 0.72)
+        case .spreadBlocks: (0.2, 0.62)
+        case .shardWrap: (0.27, 0.48)
+        case .beadLift: (-0.24, 0.46)
+        case .absorbentPatch: (0.27, 0.56)
+        case .wasteLayers: (-0.34, 0.42)
+        case .airAfterSpill: (-0.42, 0.55)
+        case .innerShelter: (0.36, 0.46)
+        case .coverThenMove: (0.93, 0.3)
+        case .dustyCoat: (-0.48, 0.23)
+        case .washAfterDust: (-0.4, 0.38)
+        case .shelterWait: (0.34, 0.35)
+        case .wipeSeals: (0.21, 0.51)
+        case .returnNotice: (-0.26, 0.58)
+        case .dryRefuge: (-0.37, 0.51)
+        case .leaveTrailer: (0.25, 0.39)
+        case .roadCover: (0.24, 0.56)
+        case .wheelGap: (-0.18, 0.36)
+        case .reportWire: (-0.26, 0.47)
+        case .stormKit: (0.22, 0.54)
+        case .wetEquipment: (-0.3, 0.51)
+        case .crashPerimeter: (0.34, 0.72)
+        case .crashIgnition: (0.32, 0.64)
+        case .crashReport: (0.14, 0.98)
+        case .crashCabin: (0.31, 0.32)
+        case .crashResponse: (0.25, 0.48)
+        case .crashDressing: (0.16, 0.37)
+        case .crashCover: (-0.26, 0.59)
+        case .fieldStop: (0.24, 0.48)
+        case .fieldVoice: (0.11, 0.22)
+        case .fieldSurvey: (0.25, 0.96)
+        case .fieldRetreat: (-0.23, 0.71)
+        case .fieldHelp: (0.24, 0.38)
+        case .fieldVerge: (0.28, 0.78)
+        case .fieldBoundaries: (-0.23, 0.71)
+        case .shelterLayers: (-0.19, 0.42)
+        case .shelterDoor: (0.14, 0.35)
+        case .shelterRock: (-0.15, 0.34)
+        case .tarpRunoff: (-0.38, 0.34)
+        case .snowTrench: (-0.18, 0.36)
+        case .shelterMarker: (-0.24, 0.82)
+        case .shelterWatch: (0.15, 0.25)
+        case .secondSlab: (0.32, 0.53)
+        case .snowSearchTeam: (-0.33, 0.52)
+        case .shovelRamp: (0.63, 0.44)
+        case .breathingAccess: (-0.31, 0.39)
+        case .snowInsulation: (0.29, 0.71)
+        case .snowRunout: (-0.42, 0.32)
+        case .partnerSnowKit: (0.29, 0.29)
+        case .slideDeparture: (-0.34, 0.5)
+        case .debrisAscent: (0.37, 0.42)
+        case .debrisBridge: (0.47, 0.59)
+        case .bankWarning: (-0.36, 0.38)
+        case .slideCall: (-0.32, 0.5)
+        case .slideWitness: (0.31, 0.55)
+        case .slideDamage: (-0.47, 0.4)
+        case .thunderShelter: (0.34, 0.36)
+        case .thunderRidge: (-0.22, 0.41)
+        case .thunderSeparation: (-0.18, 0.71)
+        case .thunderBoat: (-0.35, 0.31)
+        case .thunderRoom: (0.34, 0.46)
+        case .urgentDrop: (0.23, 0.26)
+        case .highArrival: (-0.25, 0.37)
+        case .contourRest: (0.26, 0.38)
+        case .descentTiming: (0.23, 0.27)
+        case .overnightProfile: (-0.23, 0.29)
+        case .coldGasp: (-0.35, 0.18)
+        case .coldRecline: (0.28, 0.68)
+        case .coldSupport: (-0.48, 0.39)
+        case .coldLanding: (0.3, 0.44)
+        case .coldHuddle: (-0.55, 0.29)
+        case .coldShelter: (0.31, 0.49)
+        case .coldVest: (-0.38, 0.32)
+        case .iceBeacon: (-0.21, 0.4)
+        case .iceVoice: (0.22, 0.63)
+        case .iceReach: (0.13, 0.33)
+        case .iceCast: (-0.26, 0.95)
+        case .iceWait: (-0.25, 0.38)
+        case .iceCollar: (-0.39, 0.25)
+        case .iceLip: (0.16, 0.53)
+        case .iceRoll: (-0.27, 0.7)
+        case .iceScull: (0.19, 0.75)
+        case .iceAftercare: (0.23, 0.44)
+        case .bankBeacon: (-0.21, 0.4)
+        case .bankVoice: (0.22, 0.63)
+        case .bankReach: (0.13, 0.33)
+        case .bankCast: (-0.26, 0.95)
+        case .bankWait: (-0.25, 0.38)
+        case .bankLayers: (0.21, 0.42)
+        case .riverStop: (0.24, 0.63)
+        case .riverPace: (-0.27, 0.8)
+        case .riverBuckles: (-0.36, 0.21)
+        case .riverRehearsal: (-0.21, 0.3)
+        case .riverPole: (-0.68, 0.32)
+        case .riverShuffle: (0.59, 0.49)
+        case .riverDrift: (0.25, 0.85)
+        case .riverDryLayers: (-0.36, 0.34)
+        case .ripSurface: (0.24, 0.82)
+        case .ripFooting: (1.1, 0.29)
+        case .ripSignal: (0.18, 0.38)
+        case .ripWitness: (-0.3, 0.65)
+        case .ripBreakers: (0.26, 0.9)
+        case .coastWarning: (0.24, 0.71)
+        case .coastShaking: (-0.61, 0.29)
+        case .coastAscent: (-0.29, 0.47)
+        case .coastDamage: (-0.14, 0.84)
+        case .coastTimber: (-0.41, 0.54)
+        case .coastVessel: (0.22, 0.6)
+        case .coastDebris: (-0.35, 0.54)
+        case .trailDistance: (-0.11, 0.71)
+        case .trailContact: (-0.14, 1.02)
+        case .trailBearing: (0.13, 1.02)
+        case .trailDrop: (0.73, 0.54)
+        case .trailWarmth: (0.16, 0.34)
+        case .trailReply: (0.21, 0.64)
+        case .trailReturn: (-0.13, 1)
+        case .signalReport: (-0.12, 1.12)
+        case .signalDraft: (0.15, 1.09)
+        case .signalCadence: (0.19, 0.94)
+        case .signalDirection: (-0.18, 0.62)
+        case .signalClearing: (0, 1.24)
+        case .signalPosition: (0.12, 0.79)
+        case .beaconSky: (0.36, 0.54)
+        case .noseTransport: (-0.28, 0.62)
+        case .noseContact: (-0.32, 0.04)
+        case .noseInterval: (-0.07, 1.06)
+        case .noseReview: (-0.08, 1.04)
+        case .snakeDistance: (-0.14, 0.47)
+        case .snakeUrgency: (-0.08, 0.85)
+        case .snakeSupport: (-0.15, 0.74)
+        case .snakeClasp: (0.54, 0.47)
+        case .snakeRecall: (-0.1, 0.8)
+        case .tickAllergy: (-0.08, 0.98)
+        case .tickTips: (-0.3, 0.31)
+        case .tickClean: (-0.38, 0.63)
+        case .tickHistory: (-0.21, 0.91)
+        case .tickInspection: (0.08, 0.31)
+        case .tickCuff: (-0.22, 0.41)
+        case .searchPriority: (-0.18, 0.83)
+        case .searchNoWait: (-0.08, 0.78)
+        case .searchTimes: (-0.09, 0.99)
+        case .searchAlert: (0.09, 0.85)
+        case .searchThreshold: (-0.38, 0.63)
+        case .searchCompanion: (-0.14, 0.84)
+        case .searchFolder: (-0.14, 1.02)
+        case .refugeExit: (-0.23, 0.77)
+        case .refugeSight: (-0.37, 0.58)
+        case .refugeBarrier: (0.23, 0.48)
+        case .refugeListen: (-0.14, 0.96)
+        case .refugeReport: (0.13, 0.92)
+        case .refugeVisitors: (-0.21, 0.66)
+        case .refugeHands: (0.11, 0.13)
+        case .refugeAid: (0.18, 0.68)
+        case .refugeOutside: (-0.15, 0.62)
+        case .refugePassage: (0.2, 0.86)
+        case .refugeWait: (-0.13, 0.44)
+        case .refugeLocation: (-0.07, 0.86)
+        case .refugeInspection: (0.21, 0.69)
+        case .refugeNoChase: (-0.14, 0.82)
+        case .refugeAfter: (0.2, 0.74)
+        case .refugeInjury: (-0.11, 0.84)
+        case .refugeRecall: (-0.12, 0.98)
+        case .refugeIssuers: (0.09, 0.79)
+        case .refugeShop: (-0.26, 0.6)
+        case .refugeShout: (0.1, 0.45)
+        case .refugeWitnesses: (-0.22, 0.72)
+        case .refugeFollowup: (0.11, 0.91)
+        case .quietRequest: (-0.18, 0.33)
+        case .dailyRhythm: (-0.23, 0.82)
+        case .privateRecall: (0.13, 0.75)
+        case .visibleHands: (0.18, 0.59)
+        case .publicDestination: (-0.17, 0.54)
+        case .effectsCase: (-0.29, 0.82)
+        case .secondLine: (0.08, 1.08)
+        case .policeLine: (-0.18, 1.04)
+        case .callNotes: (0.18, 0.93)
+        case .recordingNotice: (0.14, 0.97)
+        case .limitedCircle: (-0.2, 0.79)
+        case .litStore: (-0.12, 0.76)
+        case .streetVoice: (-0.18, 0.52)
+        case .onFootAlarm: (-0.21, 0.58)
+        case .securedCar: (-0.57, 0.39)
+        case .sharedTraces: (-0.19, 0.46)
+        case .rememberedContacts: (0.13, 0.69)
+        case .outsideKit: (-0.22, 0.74)
+        case .privateDetails: (0.16, 0.5)
+        case .publicSquare: (0.15, 0.64)
+        case .twoMeetingTimes: (-0.13, 0.73)
+        case .ownReturn: (0.12, 0.74)
+        case .pourInView: (-0.13, 0.33)
+        case .unblockedExit: (-0.16, 0.65)
+        case .leaveGlass: (0.12, 0.59)
+        case .callBeside: (-0.18, 0.18)
+        case .escortedReturn: (0.12, 0.61)
+        case .vesselCover: (-0.24, 0.34)
+        case .leaveTogether: (-0.14, 0.69)
+        case .roomOpenings: (-0.3, 0.38)
+        case .childDestinations: (0.12, 0.76)
+        case .restrictedLink: (-0.21, 0.83)
+        case .supportChoices: (0.18, 0.66)
+        case .lateSymptoms: (0.09, 1.02)
+        case .listeningPause: (-0.17, 0.26)
+        case .offerChoices: (0.1, 0.59)
+        case .supportRemains: (-0.23, 0.59)
+        case .imageFingerprint: (0.16, 0.9)
+        case .otherDevice: (-0.24, 0.68)
+        #endif
+        }
+        return Self(yaw: angles.0, elevation: angles.1)
+    }
+
+    var direction: V3 {
+        [sin(yaw) * cos(elevation), sin(elevation), cos(yaw) * cos(elevation)]
+    }
+
+    func magnified(by factor: Float) -> Self {
+        var copy = self
+        copy.zoom = min(3, max(0.75, zoom * factor))
+        return copy
+    }
+}
+
+/// Fit the whole motion once. The composition must stay still while the model moves.
+struct SceneLayout {
+    private(set) var bounds = BoundingBox()
+    private(set) var moving = Set<Int>()
+    private(set) var movingJoints = Set<Int>()
+    private var travel: [BoundingBox] = []
+
+    init(_ scene: VisualScene) {
+        // Project both representations into one frame, even though they use different meshes.
+        include(scene, joints: false)
+        if scene.hasJointView { include(scene, joints: true) }
+        for box in travel { bounds.formUnion(box) }
+    }
+
+    private mutating func include(_ scene: VisualScene, joints: Bool) {
+        let start = scene.drawing(at: 0, showsJoints: joints).parts
+        var boxes = Array(repeating: BoundingBox(), count: start.count)
+        // Both paths must use the same framing, including parts visible only in the second path.
+        for alternate in scene.comparison != nil ? [false, true] : [false] {
+            for frame in 0 ... 16 {
+                let parts = frame == 0 && !alternate ? start :
+                    scene.drawing(at: Float(frame) / 16, alternate: alternate, showsJoints: joints).parts
+                for (index, part) in parts.enumerated() {
+                    let initial = start[index]
+                    if initial.center != part.center || initial.size != part.size ||
+                        initial.rotation.vector != part.rotation.vector || initial.visible != part.visible {
+                        if joints { movingJoints.insert(index) } else { moving.insert(index) }
+                    } else if frame != 0 || alternate {
+                        continue
+                    }
+                    guard part.visible else { continue }
+                    let m = simd_float3x3(part.rotation)
+                    let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
+                    boxes[index].formUnion(part.center - half)
+                    boxes[index].formUnion(part.center + half)
+                }
+            }
+        }
+        travel.append(contentsOf: boxes.filter { !$0.isEmpty })
+    }
+
+    /// Project the swept bounds of each part. Empty corners of a single large box
+    /// would shrink the whole scene when viewing a thin object at an angle.
+    func framing(_ view: SceneViewpoint, aspect: Float) -> (center: V3, halfSpan: Float) {
+        let right = V3(cos(view.yaw), 0, -sin(view.yaw))
+        let up = simd_cross(view.direction, right)
+        let origin = bounds.center
+        var low = SIMD2<Float>(repeating: .infinity)
+        var high = -low
+        for box in travel {
+            let offset = box.center - origin
+            let point = SIMD2(simd_dot(offset, right), simd_dot(offset, up))
+            let half = SIMD2(simd_dot(abs(right), box.extents), simd_dot(abs(up), box.extents)) * 0.5
+            low = simd_min(low, point - half)
+            high = simd_max(high, point + half)
+        }
+        let mid = (high + low) * 0.5
+        let size = high - low
+        let span = max(size.y, size.x / max(0.1, aspect))
+        return (origin + right * mid.x + up * mid.y, 0.54 * span / view.zoom)
+    }
+}
+
+/// Switch layers in one RealityView. Both layers share the camera, lights, meshes and contact planes.
+@MainActor private struct SceneLayer {
+    let root = Entity()
+    private(set) var nodes: [ModelEntity] = []
+    private(set) var baseSizes: [V3] = []
+
+    init(_ pose: SceneDrawing, meshes: inout SceneMeshes) throws {
+        for part in pose.parts {
+            let resource = try meshes.mesh(for: part)
+            let node = ModelEntity(mesh: resource.mesh, materials: [])
+            if part.tint == .glass { node.components.set(DynamicLightShadowComponent(castsShadow: false)) }
+            root.addChild(node)
+            nodes.append(node)
+            baseSizes.append(resource.size)
+        }
+    }
+}
+
+/// One renderer per visible example. The mesh library is needed only during construction.
+@MainActor final class SceneRenderer {
+    private let camera = Entity()
+    private let model = Entity()
+    private let scene: VisualScene
+    private let layout: SceneLayout
+    private let surface: SceneLayer
+    private let joints: SceneLayer?
+    private var shadows: [ModelEntity] = []
+    private var materials: [SceneTint: PhysicallyBasedMaterial] = [:]
+    private var colors: [SceneTint?] = []
+    private var darkMode: Bool?
+    private var view: SceneViewpoint?
+    private var ratio: Float = 0
+    private var pose: SceneDrawing
+    private var progress: Float?
+    private var alternate = false
+    private var highlight: Bool?
+
+    init(_ scene: VisualScene) throws {
+        self.scene = scene
+        layout = SceneLayout(scene)
+        pose = scene.drawing(at: 0)
+        var meshes = SceneMeshes()
+        surface = try SceneLayer(pose, meshes: &meshes)
+        if scene.hasJointView {
+            joints = try SceneLayer(scene.drawing(at: 0, showsJoints: true), meshes: &meshes)
+        } else {
+            joints = nil
+        }
+        model.addChild(surface.root)
+        if let joints {
+            joints.root.isEnabled = false
+            model.addChild(joints.root)
+        }
+        colors = Array(repeating: nil, count: max(surface.nodes.count, joints?.nodes.count ?? 0))
+        if !pose.contacts.isEmpty, let material = SceneDrawing.Contact.material() {
+            let plane = MeshResource.generatePlane(width: 1, depth: 1)
+            for _ in pose.contacts {
+                let node = ModelEntity(mesh: plane, materials: [material])
+                node.components.set(DynamicLightShadowComponent(castsShadow: false))
+                model.addChild(node)
+                shadows.append(node)
+            }
+        }
+    }
+
+    func install(in content: inout RealityViewCameraContent) {
+        content.camera = .virtual
+        let target = layout.bounds.center
+        let key = DirectionalLight()
+        key.light.intensity = 2050
+        key.light.color = UIColor(red: 1, green: 0.96, blue: 0.91, alpha: 1)
+        key.look(at: target, from: target + [-3.4, 6.2, 3.2], relativeTo: nil)
+        // One shadow map covers the whole motion, even when the camera moves.
+        key.shadow = .init(shadowProjection: .fixed(zNear: 0.1, zFar: 14, orthographicScale: simd_length(layout.bounds.extents)),
+                           depthBias: 1.5)
+        content.add(key)
+        let rim = PointLight()
+        rim.position = target + [2.4, 2.1, -2.7]
+        rim.light.color = UIColor(red: 0.76, green: 0.88, blue: 1, alpha: 1)
+        rim.light.intensity = 1500
+        rim.light.attenuationRadius = 9
+        content.add(rim)
+        content.add(camera)
+        content.add(model)
+    }
+
+    func render(at time: Float, view: SceneViewpoint, aspect: Float, dark: Bool, highlight: Bool,
+                alternate: Bool, showsJoints: Bool) {
+        let diagram = showsJoints && joints != nil
+        let switched = pose.showsJoints != diagram
+        let changed = darkMode != dark
+        let moved = switched || progress != time || self.alternate != alternate
+        let repaint = changed || self.highlight != highlight
+        if changed {
+            darkMode = dark
+            materials.removeAll(keepingCapacity: true)
+        }
+        if moved || repaint {
+            if moved {
+                if switched || progress != nil || time != 0 || alternate {
+                    pose = scene.drawing(at: time, alternate: alternate, showsJoints: diagram)
+                }
+                self.alternate = alternate
+                updateContacts()
+            }
+            let layer = diagram ? (joints ?? surface) : surface
+            let motion = diagram ? layout.movingJoints : layout.moving
+            for (index, part) in pose.parts.enumerated() {
+                let node = layer.nodes[index]
+                if moved && node.isEnabled != part.visible { node.isEnabled = part.visible }
+                let moving = motion.contains(index)
+                if switched || progress == nil || (moved && moving) {
+                    node.transform = Transform(scale: part.size / layer.baseSizes[index], rotation: part.rotation, translation: part.center)
+                }
+                let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
+                if switched || changed || colors[index] != tint {
+                    let surface = materials[tint] ?? tint.material(dark: dark)
+                    materials[tint] = surface
+                    node.model?.materials = [surface]
+                    colors[index] = tint
+                }
+            }
+            if switched {
+                surface.root.isEnabled = !diagram
+                joints?.root.isEnabled = diagram
+            }
+            self.highlight = highlight
+            progress = time
+        }
+        if self.view != view || ratio != aspect {
+            self.view = view
+            ratio = aspect
+            frame(view, aspect: aspect)
+        }
+    }
+
+    private func updateContacts() {
+        for (node, contact) in zip(shadows, pose.contacts) {
+            let transform = Transform(scale: [contact.width, 1, contact.depth],
+                                      rotation: simd_quatf(angle: contact.yaw, axis: [0, 1, 0]),
+                                      translation: contact.center + [0, 0.0015, 0])
+            if node.transform != transform { node.transform = transform }
+            if node.components[OpacityComponent.self]?.opacity != contact.strength {
+                node.components.set(OpacityComponent(opacity: contact.strength))
+            }
+        }
+    }
+
+    private func frame(_ view: SceneViewpoint, aspect: Float) {
+        let (target, halfSpan) = layout.framing(view, aspect: aspect)
+        var lens = OrthographicCameraComponent()
+        lens.scaleDirection = .vertical
+        // RealityKit specifies the distance from the axis to the edge of the view.
+        lens.scale = halfSpan
+        camera.components.set(lens)
+        camera.look(at: target, from: target + view.direction * 8, relativeTo: nil)
+    }
+}

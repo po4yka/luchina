@@ -1,0 +1,136 @@
+{
+  "content": "05f18ae5758cfd14",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "a11cedbc548a767e",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The only action for a person inside is to lock themselves in a room. The card never says to leave if there is a safe way out, although step 6 tells the reader to practise ways out, so a person next to an exit can move deeper into the home.",
+          "resolution": "Corrected. The step to leave by a clear way out comes before the locked room. The practice of ways out in the source supports it."
+        },
+        {
+          "text": "Step 2, both, major: \"Take the other people to a room\" can send the reader through the home to collect others, past the intruder. The source only says to choose a safe room and teach everyone in advance where to go; it does not say to gather people during the break-in.",
+          "resolution": "Corrected. The instruction to collect the other people is removed."
+        },
+        {
+          "text": "Step 2, both, minor: \"If you are inside\" does not say that an intruder is or may be in the home. A person who came back, went in and then saw signs of a break-in can read it as an instruction to lock themselves in, while the source for that case says to go to another location.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The step gives no option for a home that has no room that locks from the inside. The source treats this room as something prepared in advance, so an unprepared reader has no usable action.",
+          "resolution": "Open point of the sources: they give no action for a home without such a room. The text adds none."
+        },
+        {
+          "text": "Step 2, ru, minor: \"Уведите остальных в комнату ... и заприте дверь\" does not say that the reader also goes in and stays there. It can be read as locking the others in. The English has a weaker form of the same gap.",
+          "resolution": "Corrected. The reader goes into the room and stays there."
+        },
+        {
+          "text": "Step 3, both, minor: The cited passage supports calling the emergency number and having a prepared script, but it does not say to give the address or to say that a stranger is in the home. These details are sensible but no given source states them.",
+          "resolution": "Partly corrected. The position is necessary for each emergency call, and the emergency operator asks for it."
+        },
+        {
+          "text": "Step 3, both, minor: English \"stranger\" means an unknown person, while Russian \"посторонний\" means a person who should not be there. An intruder can be a person the reader knows, so the English wording can be wrong or make the reader hesitate; the title uses \"intruder\".",
+          "resolution": "Corrected. Both languages now say intruder."
+        },
+        {
+          "text": "Step 3, both, minor: The step does not say to ask for the police, while steps 1, 4 and 5 depend on the police. In regions with separate numbers or one shared number, the reader may not know which service to call or request.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits the reason for the police search: a suspect may still be inside. Without it, the reader can treat the search as a formality and go in early.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, minor: \"Осмотрит дом\" means to look over or inspect, which is weaker than English \"search\" and suggests a scene inspection. It loses the sense of checking that nobody is hiding inside.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The card does not say why things must not be touched. The source explains that touching can destroy fingerprints and other evidence, and without this reason the reader may start to tidy up.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: \"What is not yours\" / \"что вам не принадлежит\" is unclear, because it can include things of family members or a landlord. The source means items that the burglar may have left behind, such as tools or clothing.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, en, minor: \"Prepare now\" is the last step of an immediate card, so a frightened person with an intruder at home can read it as an action for this moment and start to collect items. Russian \"заранее\" (in advance) is clear, so the two languages also differ in meaning.",
+          "resolution": "Corrected. The step starts with \"Before an emergency\"."
+        },
+        {
+          "text": "Step 6, both, minor: The preparation step omits teaching household members, including children, how to call the emergency number with a ready script. It also omits a visible emergency plan with contact numbers.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The card requires that the reader sees signs of a break-in. The source uses a lower threshold, a feeling that the home was burglarized, so a reader with a suspicion but no visible signs may go in.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked \"medical\": true, so the app probably shows \"Not reviewed by a medical professional\" although the card has no medical instruction. This can confuse a frightened reader or reduce trust in the safety steps.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9f795b901d2ee6bc",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: \"If you have a clear way out, leave\" is not in either cited passage. The German text only says not to stand in the way and to call the police, and Indiana only tells people to practise escape routes in advance.",
+          "resolution": "No change. The source tells people not to be in the way of the intruder and to know the ways out. To leave on a clear way follows from these."
+        },
+        {
+          "text": "Step 3, both, minor: The condition \"If you cannot leave safely\" makes the safe room a second choice after escape. No source gives this order; Indiana names the safe room as the place to go in a crisis and does not rank it against leaving.",
+          "resolution": "No change. The room is for the case when the reader cannot leave. No source tells the reader to stay when the way out is clear."
+        },
+        {
+          "text": "Step 4, both, minor: The call comes only after the step that tells the reader to lock the door and stay until the police arrive, so a frightened reader can wait in the room before anyone has called the police. The source says to call immediately if possible, and step 3 does not say to call from the room or to have a phone there.",
+          "resolution": "Corrected. The call is now also in the step about the room."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits what the cited source says to tell the police: a description of the intruder that is as exact as possible, and of any getaway vehicle.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: \"Say where you are and that an intruder is in your home\" is not in the cited passages. Indiana only advises a prepared script for the dispatcher and does not give its content, and the German source asks for a description of the offender.",
+          "resolution": "No change. The dispatcher must know the place and the event before the description."
+        },
+        {
+          "text": "Step 4, ru, minor: \"Позвоните в экстренную службу и вызовите полицию\" can be read as two separate actions or calls. The English is one call: call the emergency number and ask for the police.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Scope, ru, minor: The Russian says \"думаете, что в доме кто-то был\" (someone was in the home), but the English says \"think that someone broke in\". The Russian loses the break-in and suggests that the person has already left, which weakens the warning in steps 1 and 5 that the intruder can still be inside.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 5, ru, minor: The English says to report what the intruder possibly left behind, but the Russian says \"какие чужие вещи вы нашли\" (which things that are not yours you found) and drops the link to the intruder. The Russian is close to the source, but the two languages differ.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 5, ru, minor: \"Обыщет дом\" can suggest a formal police search (обыск) of the reader's home and can make a reader reluctant. The source means a check that no suspect is still inside; \"осмотрит\" or \"проверит\" is clearer.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, ru, minor: In Russian, \"потренируйтесь\" also governs \"звать на помощь по телефону\", so the reader is told to practise calling for help by phone. The English says \"learn how to call for help\"; the Russian can lead to test calls to the emergency service.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits the prepared script for the call, and the emergency plan with important phone numbers placed where children can see it. The source gives the script so that people can explain the emergency calmly.",
+          "resolution": "Corrected. The step now tells the reader to write down what to say in the call."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked \"medical\": true but has no medical instructions. If the app then shows \"Not reviewed by a medical professional\", the notice is irrelevant here and can confuse the reader or reduce trust in the police advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

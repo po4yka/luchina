@@ -44,6 +44,10 @@ struct ExchangeView: View {
                 } footer: {
                     Text(app.text("One person adds the other as a member of the plan and shows an invitation. The other person scans it and shows an answer. Do this only in person.", table: "Exchange"))
                 }
+                CarryingSection()
+                if plan.exchange != nil {
+                    Section { NavigationLink(app.text("Large files", table: "Sharing")) { FilesView() }.accessibilityIdentifier("exchange.files") }
+                }
             }
             .navigationTitle(app.text("Trusted iPhones", table: "Exchange"))
             .navigationBarTitleDisplayMode(.inline)
@@ -123,6 +127,7 @@ struct PeerView: View {
                         Text(app.text("Codes work without Bluetooth and Wi-Fi. They contain a receipt and everything that waits for this iPhone.", table: "Exchange"))
                     }
                     NearbySection()
+                    CarrierSection(id: id)
                 }
                 let waiting = exchange.pending(for: id).filter { $0.withdrawn != true }
                 if !waiting.isEmpty {
@@ -273,6 +278,7 @@ struct ThreadView: View {
                             : app.text("The message stays saved until the other iPhone is near and confirms it.", table: "Exchange"))
                     }
                     NearbySection()
+                    CarrierSection(id: id)
                 }
             }
             .scrollDismissesKeyboard(.interactively)

@@ -1,5 +1,247 @@
 {
-  "content": "52fceac484d8712c",
-  "checks": [],
+  "content": "b371d07e3d500ff9",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "52fceac484d8712c",
+      "findings": [
+        {
+          "text": "Step card, 1, ru, 1 high, 1 medium, 1 low: The Russian scope and step 1 changed the size limit and named only a frying pan.",
+          "resolution": "Corrected. The scope now says not very small and names both kinds of pan. Sources: Fire Kills, If you discover a fire; West Sussex, If a pan catches fire."
+        },
+        {
+          "text": "Card, both, medium: The scope includes any burning appliance, but step 6 only addresses electrical appliances. The passages do not provide equivalent instructions for other types of burning appliance.",
+          "resolution": "Corrected. The scope now says electrical appliance. Source: West Sussex, electrical fire in the kitchen."
+        },
+        {
+          "text": "Step 1, 7, both, 5 high, 3 medium: The order of leave, stay and call was confusing and the escape actions were missing.",
+          "resolution": "Corrected. Steps 1 to 3 say who stays, what to do if blocked, when to call and not to go back. Sources: Fire Kills, If you discover a fire, escaping through smoke, flat or maisonette, Never go back inside."
+        },
+        {
+          "text": "Step 1, both, high: The card permits readers to tackle a very small pan fire despite the Home Office instruction not to tackle a pan fire themselves. West Sussex, USFA and Fire Kills support intervention under different conditions, so the sources conflict on this point. Home Office, What to do if a pan catches fire, says not to tackle it. West Sussex, If a pan catches fire, and USFA permit covering it. The card keeps the covering, only for a very small fire with a clear way out and a cover at hand, and says that leaving is safest.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 4, both, 1 high, 2 medium: The cover step did not repeat the clear way out or the cover at hand, and the baking sheet was unclear.",
+          "resolution": "Corrected. Step 6 has the size and way-out conditions and says not to search for a cover; step 1 has the cover at hand. Sources: Fire Kills, If you discover a fire; USFA, Messages to share."
+        },
+        {
+          "text": "Step 2, both, high: The prohibition on water is limited to burning oil. The Home Office prohibits throwing water over any burning pan, including one whose contents are unknown.",
+          "resolution": "Corrected. Step 4 now forbids water on any burning pan. Source: Home Office, What to do if a pan catches fire."
+        },
+        {
+          "text": "Step 2, both, low: The card states categorically that water on burning oil produces a fireball. The passage explicitly describes that consequence for a chip-pan fire, while the card extends it to all burning oil.",
+          "resolution": "No change, left out on purpose. The fireball is named for a pan of hot oil, which a chip pan is. Source: West Sussex, chip pan fire."
+        },
+        {
+          "text": "Step 2, ru, 1 medium, 1 low: The Russian extinguisher warning forbade only aiming and was unclear.",
+          "resolution": "Corrected. Step 4 is rewritten. Source: West Sussex, If a pan catches fire."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: The heat of the pan and the Russian wording about the controls were missing.",
+          "resolution": "Corrected. Step 5 now has them. Source: West Sussex, If a pan catches fire."
+        },
+        {
+          "text": "Step 5, both, low: The passages say to let the pan cool completely and describe covering it to extinguish the fire. They do not explicitly require keeping it covered throughout cooling.",
+          "resolution": "No change, the source does not support this. The source says to let the pan cool completely; keeping the cover on until then adds no danger. Source: West Sussex, If a pan catches fire."
+        },
+        {
+          "text": "Step 5, ru, 1 medium, 1 low: The Russian text did not name every cover or the thing that cools.",
+          "resolution": "Corrected. Step 6 names each cover and step 8 says to wait until the pan is completely cold."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: The electrical step had no size or exit condition and limited the water warning.",
+          "resolution": "Corrected. Step 9 now has both. Sources: West Sussex, electrical fire; Fire Kills, If you discover a fire."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: A blanket or extinguisher for an electrical fire and the reason for cutting the power are not on the card.",
+          "resolution": "No change, left out on purpose. Leaving is safer and the Home Office says not to tackle fires. Source: West Sussex, electrical fire."
+        },
+        {
+          "text": "Step 7, both, medium: The card introduces an immediate-extinguishment deadline for all fires. The passages do not specify this general time limit, although West Sussex says disconnecting power may stop an electrical fire immediately.",
+          "resolution": "No change, the source does not support this. The passages give no time limit, but removing \"at once\" would make the rule for leaving weaker, so step 7 keeps it."
+        },
+        {
+          "text": "Step 7, both, high: The instruction to leave if an attempt fails appears after the cooling instruction and the separate electrical-fire instructions. Someone dealing with a pan fire could read unrelated steps before reaching the instruction to leave immediately.",
+          "resolution": "Corrected. The step to leave is now directly after the cover step, and the electrical step has its own."
+        },
+        {
+          "text": "Step 8, both, 2 high, 1 low: Smoke exposure, the actions for burning clothes and scalds were missing.",
+          "resolution": "Corrected. Step 10 now has them. Sources: Home Office, clothes catch fire; Fire Kills, After you have escaped."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Cooling and the burns that need emergency care are not on this card.",
+          "resolution": "No change, the card already covers this. The card \"Burns and scalds\", to which step 10 refers, has both."
+        },
+        {
+          "text": "Step 1, both, 2 medium: The smoke advice and the lift rule are not on this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Fire at home\" has them, and this card names it."
+        },
+        {
+          "text": "Step 7, both, low: The meeting place and keeping back from the building are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1d125200263cc40f",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium: \"Something at hand\" permitted any object and the Russian named only a frying pan.",
+          "resolution": "Corrected. Step 6 names the fire blanket, lid or baking sheet. Sources: West Sussex, If a pan catches fire; USFA, Messages to share."
+        },
+        {
+          "text": "Step 4, ru, high: The Russian prohibition on using an extinguisher mentions only a frying pan containing oil. It omits a saucepan or pot containing oil, which is covered by the English instruction and the source.",
+          "resolution": "Corrected. The Russian step 4 names the pan and the pot with oil. Source: West Sussex."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: After a fire the card could keep a person inside and did not cover doubt about the call.",
+          "resolution": "Corrected. Step 8: if you are not sure that someone has called, go outside and call. Sources: West Sussex; Fire Kills."
+        },
+        {
+          "text": "Step 9, both, high: There is no explicit instruction to leave and call the emergency number if disconnecting the power successfully stops the appliance fire. The only departure instruction in this step applies when the fire continues.",
+          "resolution": "Corrected. Step 9 says to go outside and call even if the fire stops. Source: West Sussex, Dealing with a fire in your kitchen."
+        },
+        {
+          "text": "Step 9, ru, medium: The English warning covers any electrical fire. The Russian wording names appliances and wiring only, which may leave readers uncertain about other electrical fires, such as a burning socket.",
+          "resolution": "Corrected. The Russian step 9 forbids water on any electrical fire. Source: West Sussex."
+        },
+        {
+          "text": "Step 10, both, medium: Covering the face with the hands is an additional action inserted between dropping and rolling. None of the supplied passages gives this instruction.",
+          "resolution": "Corrected. The claim is in Ready.gov, now a source of step 10. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 10, ru, 2 low: Two Russian phrases were unclear.",
+          "resolution": "Corrected. Step 10 names the rolling movement and each person who suffered from the smoke."
+        },
+        {
+          "text": "Step 1, 6, both, 2 high: Home Office forbids tackling a pan fire; West Sussex and USFA permit covering it. Same decision as before and of the owner (choice 4). The card keeps the narrow exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, high: The condition for staying can be read as allowing anyone who can safely cut the power to stay, regardless of the size of the fire or whether the escape route is clear. The wording also fails to associate each permitted action explicitly with the corresponding type of fire.",
+          "resolution": "No change, the source does not support this. The three conditions are joined by \"and\": very small, clear way out and one of the two actions."
+        },
+        {
+          "text": "Step 2, 10, both, 2 high, 4 medium, 1 low: The trapped case, smothering and burns are in the linked cards; the Russian word for burn includes scalds.",
+          "resolution": "No change, the card already covers this. Cards \"Trapped by a fire\", \"Fire at home\", \"Clothes on fire\", \"Burns and scalds\"."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 10 medium, 8 low: Small wording differences, stricter rules kept in the first check, or details of the card \"Fire at home\".",
+          "resolution": "No change, left out on purpose. None makes a person do something dangerous. The clear way out (23) is a condition of steps 1 and 6."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 low: The door check is not on this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Fire at home\" has it, and this card names it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "abfe8b5e9668b488",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The two conditions for staying are not tied to the type of fire. A reader could stay for an electrical fire because a pan cover is available, or for a pan fire because they can cut the power but have no cover.",
+          "resolution": "No change, the card already covers this. Step 1 ties the cover to the pan and power to the appliance by their words."
+        },
+        {
+          "text": "Step 1, 6, 8, ru, 3 medium: Russian steps 1, 6 and 8 say lid where English says cover.",
+          "resolution": "Corrected. Step 6 also allows a fire blanket or baking sheet, so the versions differ."
+        },
+        {
+          "text": "Step 1, ru, medium: «Пусть звонят» is less explicit than the English instruction to tell the others to call. A reader could expect someone else to make the call without asking them.",
+          "resolution": "No change, left out on purpose. The Russian tells the others to call clearly enough."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to close doors does not specify closing them behind you as you escape. A reader could spend time closing other doors before leaving.",
+          "resolution": "No change, left out on purpose. Close the doors when you leave is the same act."
+        },
+        {
+          "text": "Step 2, both, high: The card directs readers to the home fire card only after telling them to leave and close doors. They may open a warm door or walk upright through smoke before reaching the escape instructions.",
+          "resolution": "No change, the card already covers this. Step 2 names the card Fire at home for doors and smoke."
+        },
+        {
+          "text": "Step 3, both, medium: The card says to report anyone missing but omits the instruction to check that everyone is accounted for. A missing person could go unnoticed.",
+          "resolution": "No change, left out on purpose. Meeting point left out for length, as before."
+        },
+        {
+          "text": "Step 4, en, low: “Burning oil makes a fireball” suggests that burning oil alone causes the fireball. The source identifies adding water as the cause.",
+          "resolution": "No change, left out on purpose. The step heading sentence is about water, so the fireball is read with it."
+        },
+        {
+          "text": "Step 5, ru, low: «Она очень горячая» states that the pan is very hot with certainty. The source says it is likely to be extremely hot, and the English card says it can be extremely hot.",
+          "resolution": "No change, left out on purpose. Saying the pan is very hot errs on the safe side."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to cover a burning pan conflicts with the Home Office instruction not to tackle a pan fire yourself. West Sussex and the US Fire Administration support covering the pan, and Fire Kills permits tackling a very small fire with a clear escape route. Home Office against West Sussex and USFA; owner choice keeps the narrow exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, low: The card introduces an immediate deadline for a covered pan fire to go out. The passages do not specify how quickly covering a pan must extinguish the fire.",
+          "resolution": "No change, the source does not support this. Leaving if it does not go out at once is stricter and safe."
+        },
+        {
+          "text": "Step 8, both, high: After a pan fire appears to be out, leaving and calling are conditional on uncertainty about someone else’s call. A reader who believes someone has called may stay inside, contrary to the instruction to get everyone out and call from outside.",
+          "resolution": "No change, the card already covers this. Step 1 already has the others call, and step 8 covers doubt."
+        },
+        {
+          "text": "Step 8, both, low: The passages say to let the pan cool completely but do not explicitly say to keep the cover on until it is completely cold.",
+          "resolution": "No change, the source does not support this. Keeping the cover on adds no danger, as before."
+        },
+        {
+          "text": "Step 10, both, medium: Covering the face before rolling is an additional action unsupported by the supplied passages. The Home Office instructs the person to lie down and roll.",
+          "resolution": "No change, the source does not support this. Earlier decision ties face cover to Ready.gov, which is not among the passages of this card; same wording as Clothes on fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b371d07e3d500ff9",
+      "findings": [
+        {
+          "text": "Step 1, 6, both, 2 high: To fight a small pan fire or not Home Office against West Sussex and USFA; the owner choice keeps the narrow exception.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, high: The two alternatives for staying are not tied to the type of fire. A reader could stay beside a burning electrical appliance simply because a pan lid is available, or beside a burning pan simply because the power can be cut.",
+          "resolution": "No change, left out on purpose. Each case has its own step, and in doubt the step says to leave."
+        },
+        {
+          "text": "Step 8, both, high: Leaving and calling become conditional on uncertainty about whether someone else has called. This conflicts with step 3 and the source instruction to get out, stay out and call without assuming someone else has called.",
+          "resolution": "No change, the card already covers this. Step 3 says to call from outside without a condition."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 7, 8, 9, 10, both, 9 medium, 7 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b371d07e3d500ff9",
+      "findings": [
+        {
+          "text": "Step 1, both, low: Uncertain: 'either have a cover for the pan at hand or can safely cut the power' lets a reader with a burning pan and no cover stay just because the heat can be turned off, which does not put out burning oil. The Russian says 'прибор' (appliance) for the second option, but the English does not limit it to an electrical appliance.",
+          "resolution": "No change, left out on purpose. The step keeps the narrow exception that the owner accepted, and in doubt the reader leaves."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

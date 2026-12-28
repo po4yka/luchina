@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cross.vial.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "rcuk": {
       "title": "First Aid Guidelines 2025",
@@ -45,6 +45,30 @@
       "unit": "minute",
       "source": "rcuk",
       "quote": "still present and not improving after 15 min"
+    },
+    "glucagon": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "hypo",
+      "quote": "they have not recovered within 10 minutes"
+    },
+    "recheck": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "hypo",
+      "quote": "and check again after 10 minutes"
+    },
+    "drive": {
+      "amount": 45,
+      "unit": "minute",
+      "source": "hypo",
+      "quote": "do not drive for at least 45 minutes"
+    },
+    "tablets": {
+      "amount": 5,
+      "unit": "count",
+      "source": "hypo",
+      "quote": "5 glucose or dextrose tablets"
     }
   },
   "title": {
@@ -52,18 +76,18 @@
     "ru": "Низкий сахар при диабете"
   },
   "scope": {
-    "en": "For a person with diabetes who suddenly feels unwell, behaves strangely or does not respond normally.",
-    "ru": "Для человека с диабетом, которому внезапно стало плохо, который странно себя ведёт или не реагирует как обычно."
+    "en": "For a person with diabetes, or long-term malnutrition, who suddenly has signs of low blood sugar, behaves strangely, responds poorly or does not respond.",
+    "ru": "Для человека с диабетом или с длительным недоеданием, у которого внезапно появились признаки низкого сахара, странное поведение, плохая реакция или её отсутствие."
   },
   "terms": {
-    "en": "hypoglycaemia hypoglycemia hypo diabetes diabetic insulin low sugar glucose shaking sweating",
-    "ru": "гипогликемия гипа диабет диабетик инсулин низкий сахар глюкоза дрожь пот слабость голод"
+    "en": "hypoglycaemia hypoglycemia hypo diabetes diabetic insulin low sugar glucose shaking sweating glucagon gel undernourished",
+    "ru": "гипогликемия гипа диабет диабетик инсулин низкий сахар глюкоза дрожь пот слабость голод гель истощение"
   },
   "steps": [
     {
       "text": {
-        "en": "If the person does not respond or cannot swallow safely, put no food, drink or sugar in the mouth. Call the emergency number at once. If the person breathes normally, use the card “Unconscious but breathing”. If not, start CPR.",
-        "ru": "Если человек не реагирует или не может безопасно глотать, не давайте в рот еду, питьё или сахар. Сразу звоните в экстренную службу. Если человек дышит нормально, действуйте по карточке «Без сознания, но дышит». Если нет, начинайте СЛР."
+        "en": "If the person does not respond or cannot swallow safely, put nothing in the mouth, not even sugar, and call the emergency number. If they do not respond and do not breathe normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they do not respond but breathe normally: card “Unconscious but breathing”, then the next step.",
+        "ru": "Если человек не реагирует или не может безопасно глотать, ничего не давайте в рот, даже сахар, и звоните в экстренную службу. Нет реакции и нормального дыхания — начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Не реагирует, но дышит нормально: карточка «Без сознания, но дышит», затем следующий шаг."
       },
       "support": [
         {
@@ -77,29 +101,37 @@
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Key points: Expectations of a first aid provider"
         }
       ]
     },
     {
       "text": {
-        "en": "If a glucagon injection is available for this person and you know how to use it, use it when the person is unconscious. Stay until the person has fully recovered.",
-        "ru": "Если для этого человека есть укол глюкагона и вы умеете его делать, сделайте его, когда человек без сознания. Оставайтесь рядом, пока он полностью не придёт в себя."
+        "en": "If they are unconscious but breathe normally, and you know how to use their glucagon injection, give it at once. Give sugar when they are awake and can swallow safely. If they have not recovered within {glucagon} minutes after the injection, tell the operator.",
+        "ru": "Если он без сознания, но дышит нормально, и вы умеете колоть его глюкагон, сделайте укол сразу. Когда он придёт в себя и сможет безопасно глотать, дайте сладкое. Если он не пришёл в себя полностью за {glucagon} минут после укола, скажите оператору."
       },
       "support": [
         {
           "source": "hypo",
           "passage": "How to treat severe low blood sugar"
+        },
+        {
+          "source": "hypo",
+          "passage": "Call 999 if"
         }
       ]
     },
     {
       "text": {
-        "en": "Signs: hunger, dizziness, sweating, shaking, tingling lips, anxiety, irritability or confusion. If you can, measure the blood sugar. It is low below {low} mmol/L ({lowmg} mg/dL). If you cannot measure it, do not wait: go to the next step.",
-        "ru": "Признаки: голод, головокружение, пот, дрожь, покалывание губ, тревога, раздражительность или спутанность сознания. Если можете, измерьте сахар крови. Низкий — это меньше {low} ммоль/л ({lowmg} мг/дл). Если измерить нельзя, не ждите: переходите к следующему шагу."
+        "en": "Signs are hunger, sweating, shaking, dizziness, confusion and seizures. Measure the blood sugar if you can: low is below {low} mmol/L ({lowmg} mg/dL). If it is not low, give no sugar, and call if they are still unwell. If you cannot measure it, do not wait: go to the next step.",
+        "ru": "Признаки: голод, пот, дрожь, головокружение, спутанность, судороги. Если можете, измерьте сахар: низкий — меньше {low} ммоль/л ({lowmg} мг/дл). Если он не низкий, сладкое не давайте, а если всё ещё плохо, звоните. Если измерить нечем, не ждите: переходите к следующему шагу."
       },
       "speech": {
-        "en": "Signs: hunger, dizziness, sweating, shaking, tingling lips, anxiety, irritability or confusion. If you can, measure the blood sugar. It is low below {low} millimoles per litre, or {lowmg} milligrams per decilitre. If you cannot measure it, do not wait: go to the next step.",
-        "ru": "Признаки: голод, головокружение, пот, дрожь, покалывание губ, тревога, раздражительность или спутанность сознания. Если можете, измерьте сахар крови. Низкий — это меньше {low} миллимолей на литр или {lowmg} миллиграммов на децилитр. Если измерить нельзя, не ждите: переходите к следующему шагу."
+        "en": "Signs are hunger, sweating, shaking, dizziness, confusion and seizures. Measure the blood sugar if you can: low is below {low} millimoles per litre, or {lowmg} milligrams per decilitre. If it is not low, give no sugar, and call if they are still unwell. If you cannot measure it, do not wait: go to the next step.",
+        "ru": "Признаки: голод, пот, дрожь, головокружение, спутанность, судороги. Если можете, измерьте сахар: низкий — меньше {low} миллимолей на литр, или {lowmg} миллиграммов на децилитр. Если он не низкий, сладкое не давайте, а если всё ещё плохо, звоните. Если измерить нечем, не ждите: переходите к следующему шагу."
       },
       "support": [
         {
@@ -118,8 +150,8 @@
     },
     {
       "text": {
-        "en": "If the person is awake and can swallow, give something with sugar at once: a small glass of fruit juice, a sugary drink, a handful of sugary sweets or glucose tablets. The drink must contain sugar, not a sweetener.",
-        "ru": "Если человек в сознании и может глотать, сразу дайте сладкое: небольшой стакан фруктового сока, сладкий напиток, горсть сладких конфет или таблетки глюкозы. В напитке должен быть сахар, а не подсластитель."
+        "en": "If the person is awake and can swallow safely, and the sugar is low or not measured, give at once glucose tablets ({tablets} for a person with diabetes), or a handful of sugary sweets, a small glass of fruit juice, a sugary (not sugar-free) drink or glucose gel, part in the cheek.",
+        "ru": "Если человек в сознании, может безопасно глотать, а сахар низкий или не измерен, сразу дайте таблетки глюкозы (при диабете — {tablets} таблеток) либо горсть конфет с сахаром, небольшой стакан фруктового сока, напиток с сахаром (не «без сахара») или гель с глюкозой, часть за щеку."
       },
       "support": [
         {
@@ -134,21 +166,37 @@
     },
     {
       "text": {
-        "en": "Check again after {again} minutes. If it is no better, give sugar again. If the condition still does not improve, call the emergency number.",
-        "ru": "Проверьте состояние через {again} минут. Если лучше не стало, снова дайте сладкое. Если состояние всё равно не улучшается, звоните в экстренную службу."
+        "en": "If they do not respond as usual, call at once if they have been drinking alcohol or you cannot give glucagon.",
+        "ru": "Если человек реагирует не как обычно, сразу звоните, если он пил алкоголь или вы не можете уколоть глюкагон."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "Call 999 if"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After {again} minutes, measure again. If it is still below {low} mmol/L, or you cannot measure it and they are no better, give sugar again if they can swallow safely, and check after {recheck} minutes. If there is no improvement, call. If they stop responding or cannot swallow safely, go to step one.",
+        "ru": "Через {again} минут измерьте снова. Если сахар меньше {low} ммоль/л или измерить нечем и не лучше, дайте сладкое ещё раз, если человек может безопасно глотать, и проверьте через {recheck} минут. Если лучше не становится, звоните. Если он перестал реагировать или не может безопасно глотать, вернитесь к первому шагу."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Hypoglycaemia (low blood sugar value)"
+        },
+        {
+          "source": "hypo",
+          "passage": "How to treat low blood sugar yourself"
         }
       ],
       "timer": "again"
     },
     {
       "text": {
-        "en": "When the person feels better, give food that keeps the sugar up for longer, such as biscuits, a sandwich or the next meal.",
-        "ru": "Когда станет лучше, дайте еду, которая дольше поддержит сахар: печенье, бутерброд или обычный приём пищи."
+        "en": "When they are better and the sugar, if you can measure it, is above {low} mmol/L, give food, such as biscuits or a sandwich.",
+        "ru": "Когда станет лучше и сахар, если его можно измерить, будет выше {low} ммоль/л, дайте поесть, например печенье или бутерброд."
       },
       "support": [
         {
@@ -158,6 +206,22 @@
         {
           "source": "rcuk",
           "passage": "Hypoglycaemia (low blood sugar value)"
+        }
+      ]
+    },
+    {
+      "text": {
+        "ru": "За руль нельзя минимум {drive} минут после нормализации сахара. Без диабета — к врачу.",
+        "en": "No driving for at least {drive} minutes after the sugar is normal again. Without diabetes, see a doctor."
+      },
+      "support": [
+        {
+          "source": "hypo",
+          "passage": "How to reduce your risk of low blood sugar"
+        },
+        {
+          "source": "hypo",
+          "passage": "Non-urgent advice: See a GP if"
         }
       ]
     }

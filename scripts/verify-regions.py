@@ -13,6 +13,48 @@ GUIDES = {"en", "ru"}
 LANGUAGES = GUIDES | {"de", "fr", "es", "it", "pl", "uk", "ka"}
 EU = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
 OTHER = "AM AZ BY GE KZ KG MD RU TJ TM UA UZ".split()
+# Each number and audience needs a source review. `docs/COUNTRY_SUPPORT.md` records it.
+HELPLINES = {
+    "eu": {"116 000": ["missingChild"]},
+    "AT": {"0800 222 555": ["women"]},
+    "BE": {"0800 30 030": ["domesticViolence"], "1712": ["violence"]},
+    "BG": {"0800 18 676": ["violence"], "+359 2 981 76 86": ["violence", "trafficking"]},
+    "HR": {"0800 655 222": ["women"]},
+    "CY": {"1440": ["domesticViolence"]},
+    "CZ": {"116 016": ["women"]},
+    "DK": {"1888": ["domesticViolence"]},
+    "EE": {"116 006": ["violence"]},
+    "FI": {"116 016": ["domesticViolence", "women"]},
+    "FR": {"3919": ["women"]},
+    "DE": {"116 016": ["women"]},
+    "GR": {"15900": ["women"]},
+    "HU": {"06 80 20 55 20": ["domesticViolence"]},
+    "IE": {"1800 341 900": ["domesticViolence"]},
+    "IT": {"1522": ["women"]},
+    "LV": {"116 006": ["violence"]},
+    "LT": {"0 800 66366": ["women"]},
+    "LU": {"2060 1060": ["violence"]},
+    "MT": {"179": ["domesticViolence"]},
+    "NL": {"0800 2000": ["domesticViolence"]},
+    "PL": {"800 120 002": ["domesticViolence"]},
+    "PT": {"800 202 148": ["domesticViolence"]},
+    "RO": {"0800 500 333": ["domesticViolence", "trafficking"]},
+    "SK": {"0800 212 212": ["women"]},
+    "SI": {"080 11 55": ["women"]},
+    "ES": {"016": ["women"]},
+    "SE": {"116 016": ["women"]},
+    "GE": {"116 006": ["domesticViolence", "women"]},
+    "RU": {"8 800 7000 600": ["women"], "8 800 2000 122": ["children"]},
+    "AM": {"099 887808": ["shelter"]},
+    "AZ": {"152": ["trafficking"], "116 111": ["women"]},
+    "KZ": {"111": ["family"]},
+    "KG": {"5200": ["domesticViolence"]},
+    "UZ": {"1146": ["domesticViolence", "trafficking"]},
+    "UA": {"1547": ["domesticViolence", "trafficking"]},
+    "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
+}
+HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
+                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance"}
 
 
 def require(condition, message):
@@ -67,6 +109,22 @@ def check_regions(catalog):
         require(contacts and len(numbers) == len(contacts), f"{code} needs distinct contacts")
         for contact in contacts:
             require(re.fullmatch(r"[0-9]{2,6}", contact["number"]), f"{code} has unsafe digits")
+        helplines = profile.get("helplines", [])
+        # A line of the common EU profile can belong to one country.
+        reviewed = {}
+        for line in helplines:
+            for owner in line.get("countries", [code]):
+                require(owner == code or expected.get(owner) == code, f"{code} has a helpline of {owner}")
+                require(line["number"] not in reviewed.setdefault(owner, {}), f"{owner} lists a helpline two times")
+                reviewed[owner][line["number"]] = line["audience"]
+        owners = {code} | {country for country in expected if expected[country] == code}
+        require(reviewed == {owner: HELPLINES[owner] for owner in owners if owner in HELPLINES},
+                f"{code} has a helpline that needs review")
+        for line in helplines:
+            require(line["number"].replace(" ", "") not in numbers, f"{code} lists a helpline as an emergency number")
+            require(line["guides"] and set(line["guides"]) <= HELPLINE_GUIDES, f"{code} has a helpline for an unknown guide")
+            require(urlsplit(line["source"]).scheme == "https", f"{code} needs an HTTPS helpline source")
+            date.fromisoformat(line["checked"])
         for language, steps in profile["instructions"].items():
             require(steps and all(step.strip() for step in steps), f"{code}/{language} has an empty step")
             listed = set(re.findall(r"\b[0-9]+\b", " ".join(steps)))

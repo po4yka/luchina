@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "engine.combustion.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "devices": {
       "title": "FDA Offers Tips about Medical Devices and Natural Disasters",
@@ -52,6 +52,15 @@
       "published": "2026-08-26",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "co": {
+      "title": "Carbon monoxide poisoning",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/carbon-monoxide-poisoning/",
+      "region": "GB",
+      "published": "2025-12-16",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -73,18 +82,18 @@
     "ru": "Как безопасно пользоваться генератором"
   },
   "scope": {
-    "en": "For a portable generator that burns fuel. If an alarm sounds or someone feels ill, use the card “Carbon monoxide”.",
-    "ru": "Для переносного генератора на топливе. Если сработал датчик или кому-то плохо, действуйте по карточке «Угарный газ»."
+    "en": "For a portable generator that burns fuel. If a carbon monoxide alarm sounds or you think that someone has poisoning from this gas, get everyone into the fresh air at once, then use the card “Carbon monoxide”.",
+    "ru": "Для переносного генератора на топливе. Если сработал датчик угарного газа или вы думаете, что кто-то им отравился, сразу выведите всех на свежий воздух, затем действуйте по карточке «Угарный газ»."
   },
   "terms": {
-    "en": "generator petrol diesel fuel power backup exhaust",
-    "ru": "генератор бензин дизель топливо электростанция резервное питание выхлоп"
+    "en": "generator petrol diesel fuel power backup exhaust carbon monoxide",
+    "ru": "генератор бензин дизель топливо электростанция резервное питание выхлоп угарный газ"
   },
   "steps": [
     {
       "text": {
-        "en": "Use a generator only outdoors. Never use it in a home, a cellar, a garage or a shed, even with open doors and windows.",
-        "ru": "Включайте генератор только на улице. Никогда не включайте его в доме, подвале, гараже или сарае, даже с открытыми дверями и окнами."
+        "en": "Use a generator only outdoors. Never in a home, cellar, garage, shed, vehicle, camper or tent, even with doors and windows open. The carbon monoxide in its exhaust has no smell and can kill.",
+        "ru": "Генератор должен работать только на улице. Он не должен работать в доме, подвале, гараже, сарае, машине, кемпере или палатке, даже с открытыми дверями и окнами. Угарный газ из выхлопа не пахнет и может убить."
       },
       "support": [
         {
@@ -98,85 +107,17 @@
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Put it at least {away} metres ({away-feet} feet) from buildings. Point the exhaust away from windows and doors. Close the windows and doors that are nearest or downwind.",
-        "ru": "Ставьте его не ближе {away} метров ({away-feet} футов) от зданий. Направьте выхлоп в сторону от окон и дверей. Закройте ближайшие окна и двери и те, куда дует ветер от генератора."
-      },
-      "support": [
-        {
-          "source": "cohome",
-          "passage": "Generator safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Use a carbon monoxide alarm with a battery in the home.",
-        "ru": "Держите в доме датчик угарного газа на батарейке."
-      },
-      "support": [
+        },
         {
           "source": "cobasics",
-          "passage": "Portable generators"
+          "passage": "What it is"
         }
       ]
     },
     {
       "text": {
-        "en": "Keep the generator dry. Do not touch a wet generator or a device that is connected to it.",
-        "ru": "Держите генератор сухим. Не прикасайтесь к мокрому генератору и к приборам, которые к нему подключены."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Let the generator cool before you add fuel: fuel can catch fire on hot parts. Handle fuel only outdoors.",
-        "ru": "Дайте генератору остыть, прежде чем доливать топливо: на горячих деталях оно может вспыхнуть. Работайте с топливом только на улице."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Connect appliances to the generator with heavy-duty extension cords.",
-        "ru": "Подключайте приборы к генератору удлинителями, рассчитанными на большую нагрузку."
-      },
-      "support": [
-        {
-          "source": "outage",
-          "passage": "Generator Safety"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not connect a generator to the wiring of the home without an approved device that separates it from the grid. If not, it can start a fire or hurt the people who repair the lines.",
-        "ru": "Не подключайте генератор к домашней проводке без одобренного устройства, которое отделяет его от сети. Иначе он может вызвать пожар или травмировать ремонтников на линии."
-      },
-      "support": [
-        {
-          "source": "electric",
-          "passage": "Protect yourself from electrical hazards"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Keep people and animals away from it. Follow the instructions of the manufacturer.",
-        "ru": "Не подпускайте к нему людей и животных. Следуйте инструкции производителя."
+        "en": "Put it at least {away} metres ({away-feet} feet) from buildings, windows, doors, vents and garages, exhaust away from windows and doors. Close the windows and doors that are nearest or downwind. Keep people and pets away. Follow its instructions.",
+        "ru": "Ставьте его не ближе {away} метров ({away-feet} футов) от зданий, окон, дверей, отдушин и гаражей, выхлопом в сторону от окон и дверей. Закройте ближние окна и двери и те, куда ветер несёт выхлоп. Не подпускайте людей и животных. Соблюдайте инструкцию к генератору."
       },
       "support": [
         {
@@ -184,8 +125,100 @@
           "passage": "Generator safety"
         },
         {
+          "source": "cobasics",
+          "passage": "Portable generators"
+        },
+        {
           "source": "outage",
           "passage": "Generator Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Put battery or battery-backup carbon monoxide alarms near where people sleep, on every level and in each room with a fuel appliance. Test them.",
+        "ru": "Поставьте датчики угарного газа с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их."
+      },
+      "support": [
+        {
+          "source": "cobasics",
+          "passage": "Portable generators"
+        },
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        },
+        {
+          "source": "cohome",
+          "passage": "Carbon monoxide alarms"
+        },
+        {
+          "source": "cohome",
+          "passage": "Test carbon monoxide alarms regularly"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the generator dry, out of the rain. Do not touch a wet generator or the devices connected to it, do not plug in anything wet, and do not touch switches or appliances while standing in water: you can get a shock. Let wet equipment dry completely and have an electrician check it before use.",
+        "ru": "Держите генератор сухим, защищайте от дождя. Не трогайте мокрый генератор и подключённые приборы, не подключайте мокрые провода и приборы. Стоя в воде, не касайтесь выключателей и электроприборов: может ударить током. Намокшее полностью высушите и включайте только после проверки электриком."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        },
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
+        },
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Let the generator cool before you add fuel: spilled fuel can catch fire on hot parts. Handle and keep fuel only outdoors, at least {away} metres ({away-feet} feet) from windows, doors and attached garages.",
+        "ru": "Перед заправкой дайте генератору остыть: на горячих деталях топливо может вспыхнуть. Переливайте и храните топливо только на улице, не ближе {away} метров ({away-feet} футов) от окон, дверей и пристроенных гаражей."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Use heavy-duty extension cords. Check in the instructions or with the supplier that a medical device can run on a generator. If a life depends on it, use the card “Medical devices and medicines without power”.",
+        "ru": "Берите удлинители, рассчитанные на большую нагрузку. Можно ли питать от генератора медицинский прибор, узнайте в инструкции или у поставщика. Если от прибора зависит жизнь, действуйте по карточке «Медицинские приборы и лекарства без электричества»."
+      },
+      "support": [
+        {
+          "source": "outage",
+          "passage": "Generator Safety"
+        },
+        {
+          "source": "devices",
+          "passage": "Power Outage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not connect a generator to home wiring without an approved device that disconnects it from the grid automatically: when power returns, there can be a major fire, and line workers can be hurt.",
+        "ru": "Не подключайте генератор к проводке дома без одобренного устройства, которое само отсоединяет её от сети: когда вернётся ток, возможны сильный пожар и травмы ремонтников."
+      },
+      "support": [
+        {
+          "source": "electric",
+          "passage": "Protect yourself from electrical hazards"
         }
       ]
     }

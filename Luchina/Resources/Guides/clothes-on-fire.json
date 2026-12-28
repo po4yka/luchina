@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "tshirt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "homefire": {
       "title": "Fire safety in the home",
@@ -46,14 +46,14 @@
     "ru": "Когда одежда горит на вас или на другом человеке."
   },
   "terms": {
-    "en": "clothes fire burning person stop drop roll flames",
-    "ru": "горит одежда загорелась человек горит пламя рубашка остановиться лечь катиться"
+    "en": "clothes fire burning person stop drop roll flames blanket",
+    "ru": "горит одежда загорелась человек горит пламя рубашка остановиться лечь катиться одеяло противопожарное полотно"
   },
   "steps": [
     {
       "text": {
-        "en": "Stop. Do not run: running makes the flames worse. If another person is on fire, tell them to follow these steps.",
-        "ru": "Остановитесь. Не бегите: от бега пламя разгорается. Если горит другой человек, подсказывайте ему эти шаги."
+        "en": "Stop. Do not run: running makes the flames worse. If another person is on fire, shout: “Stop, drop and roll!”",
+        "ru": "Остановитесь. Не бегите: от бега пламя разгорается. Если горит другой человек, крикните ему: «Стой, ложись и катайся по земле!»"
       },
       "support": [
         {
@@ -68,20 +68,8 @@
     },
     {
       "text": {
-        "en": "Drop to the ground and cover your face with your hands.",
-        "ru": "Лягте на землю или на пол и закройте лицо руками."
-      },
-      "support": [
-        {
-          "source": "fires",
-          "passage": "During a Fire"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Roll over and over, or back and forth, until the fire is out.",
-        "ru": "Перекатывайтесь с боку на бок, пока огонь не погаснет."
+        "en": "Drop to the ground, cover your face with your hands and roll until the fire is out.",
+        "ru": "Лягте на землю или на пол, закройте лицо руками и перекатывайтесь, пока огонь не погаснет."
       },
       "support": [
         {
@@ -96,8 +84,8 @@
     },
     {
       "text": {
-        "en": "If you or another person cannot drop and roll, smother the flames with a heavy coat, a blanket or a towel.",
-        "ru": "Если вы или другой человек не можете лечь и перекатываться, накройте пламя плотным пальто, одеялом или полотенцем, чтобы сбить огонь."
+        "en": "If you or the other person cannot stop, drop and roll, or rolling does not help, cover the flames at once with a heavy coat, a blanket or a towel.",
+        "ru": "Если вы или другой человек не можете остановиться, лечь и перекатываться или это не помогает, сразу плотно накройте пламя тяжёлым пальто, одеялом или полотенцем."
       },
       "support": [
         {
@@ -112,24 +100,24 @@
     },
     {
       "text": {
-        "en": "When the flames are out, call the emergency number at once. If the building is on fire, first get out.",
-        "ru": "Как только пламя погасло, сразу звоните в экстренную службу. Если горит здание, сначала выйдите наружу."
+        "en": "If the building is on fire, get out with everyone near you, stay out and call the emergency number. If you cannot get out or cannot reach someone, use the card “Fire at home”.",
+        "ru": "Если горит здание, выходите вместе с теми, кто рядом, не возвращайтесь и звоните в экстренную службу. Если не можете выйти или добраться до человека, действуйте по карточке «Пожар дома»."
       },
       "support": [
-        {
-          "source": "fires",
-          "passage": "During a Fire"
-        },
         {
           "source": "homefire",
           "passage": "What to do if there is a fire"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
         }
       ]
     },
     {
       "text": {
-        "en": "Cool the burn with cool water at once. Then use the card “Burns and scalds”.",
-        "ru": "Сразу охлаждайте ожог прохладной водой. Дальше действуйте по карточке «Ожоги»."
+        "en": "When the flames are out, cool the burn with cool water at once and call the emergency number for medical help. Then use the card “Burns and scalds”.",
+        "ru": "Когда пламя погаснет, сразу охлаждайте ожог прохладной водой и вызывайте медицинскую помощь по экстренному номеру. Дальше действуйте по карточке «Ожоги»."
       },
       "support": [
         {

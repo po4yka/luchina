@@ -29,10 +29,10 @@ The search uses the words in the language of the interface, in the language of t
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
 
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
-- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
+- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes. In the text of a guide, two words of five letters that differ only in the last letter are not one word if one ends in a vowel and the other in a consonant. This rule is not for the title, the names and the terms. Thus "météo" does not find "meter".
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
-- Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious.
+- Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight, because they tell who needs help and not what occurred.
 - The guides for a child and for an infant have all the words of the guide for an adult. Thus a text about a child never gives the guide for an adult first. The word "son" can also be about an adult. The guide for a child is first then, and its title tells this.
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
@@ -66,7 +66,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 825 queries: 603 urgent texts, 95 other texts and 127 texts that have no guide. Each language has between 63 and 75 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1461 queries: 1014 urgent texts, 320 other texts and 127 texts that have no guide. Each language has between 102 and 125 urgent texts with spelling errors, other word forms and other writing systems.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 

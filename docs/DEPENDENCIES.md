@@ -37,7 +37,7 @@ Use the system before a library for this work.
 | Light, sound, compass and pressure | AVFoundation, Core Location and Core Motion |
 | Package downloads | Background `URLSession`. Check each hash and signature with CryptoKit. |
 | Short messages nearby | Core Bluetooth and the Network framework over local Wi-Fi. Keep the exchange in the foreground. |
-| Large files nearby | Wi-Fi Aware on iPhone 12 and later. Use the Network framework over local Wi-Fi on other phones. |
+| Large files nearby | The Network framework over local Wi-Fi, with a resume after an interruption. Wi-Fi Aware is off, because the signing team does not have the capability. The code stays for a later version. See [Wi-Fi Aware](SHARING.md#wi-fi-aware). |
 | Messages for an absent device | Sign with Ed25519 and encrypt for each device with HPKE (RFC 9180). CryptoKit provides both. |
 | Translation | Translation framework |
 | Speech recognition | Speech framework. Compare it with GigaAM before adding a separate speech model. |

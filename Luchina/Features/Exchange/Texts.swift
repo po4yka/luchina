@@ -54,10 +54,22 @@ extension Delivery {
 
 struct DeliveryLabel: View {
     @Environment(\.appLocale) private var app
+    @Environment(Session.self) private var session
     let item: Outgoing
     var prefix = ""
 
+    /// A carrier that confirmed the message. A failed direct search is then not the last known state.
+    private var carrier: (item: GivenEnvelope, person: String)? {
+        guard item.state == .saved || item.state == .failed, let exchange = session.household?.exchange, let given = exchange.envelope(with: item.id),
+              given.accepted != nil, given.expires > .now else { return nil }
+        return (given, exchange.peer(given.carrier)?.person ?? "")
+    }
+
     var body: some View {
+        if let carrier { CarrierLabel(item: carrier.item, person: carrier.person) } else { label }
+    }
+
+    private var label: some View {
         Label {
             Text((prefix.isEmpty ? "" : prefix + " — ") + item.state.title(app) + " · " + app.timestamp(item.changed))
         } icon: {

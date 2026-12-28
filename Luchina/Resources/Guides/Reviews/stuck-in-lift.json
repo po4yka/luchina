@@ -1,5 +1,113 @@
 {
-  "content": "e03bab799cb4328f",
-  "checks": [],
+  "content": "11bb2686ea7d67c5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e03bab799cb4328f",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The instruction to use the stairs could make someone already trapped in a lift attempt to escape during a fire, contradicting steps 4 and 5. The fire passage gives general evacuation advice and does not address people trapped in a lift.",
+          "resolution": "Corrected. The stairs advice is now the last step and says that it is for people who are not in a lift. New step 2 tells a trapped person to call, say that they are in the lift and stay inside. Sources: Fire Kills, flat or maisonette and mobility; Technical Safety BC, Do Not Try to Escape."
+        },
+        {
+          "text": "Step 1, ru, medium: The Russian version mentions only the dispatcher call button. It omits the alarm button offered as an alternative in English and the emergency bell mentioned in the source.",
+          "resolution": "Corrected. The Russian step 1 now names the alarm button too."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to wait for an answer could encourage an indefinite wait, particularly the Russian «дождитесь ответа», which implies waiting until an answer comes. The source provides a fallback when nobody answers.",
+          "resolution": "No change, the card already covers this. Step 1 keeps the wait for an answer and step 3 says what to do if nobody answers. Source: Technical Safety BC, Press the Call Button."
+        },
+        {
+          "text": "Step 2, 3, both, 1 medium, 1 low: The call and the shouting had no conditions.",
+          "resolution": "Corrected. Steps 3 and 4 now have them. Source: Technical Safety BC, Press the Call Button."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Kicking was missing.",
+          "resolution": "Corrected. Step 4 now names banging and kicking."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the explanation that damaging the lift by banging or kicking the doors can make rescue harder.",
+          "resolution": "No change, left out on purpose. The reason does not change the action."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The severity and the general ban on leaving were missing and the English was awkward.",
+          "resolution": "Corrected. Step 5 is rewritten. Source: Technical Safety BC, Do Not Try to Escape."
+        },
+        {
+          "text": "Step 5, both, low: The source puts calming down and taking deep breaths before pressing the call button. The card moves breathing to step 5 and omits the explicit instruction not to panic or act rashly.",
+          "resolution": "No change, the card already covers this. Slow, deep breaths are in step 6 and the call button is the first action."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the source’s reassurance that in most cases the door opens within a few minutes. This removes context intended to help a trapped person remain calm.",
+          "resolution": "No change, left out on purpose. \"A few minutes\" could make the reader delay the call and does not change an action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "11bb2686ea7d67c5",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to wait for an answer comes before the instruction to call the emergency number immediately in a fire. A reader who already knows there is a fire may delay the emergency call.",
+          "resolution": "No change, left out on purpose. Step 2 follows at once and says to call at once when there is a fire."
+        },
+        {
+          "text": "Step 2, both, high: Neither passage establishes that staying inside a stalled lift is always safe during a building fire. The card gives this instruction without qualification, even if smoke enters the lift.",
+          "resolution": "No change, left out on purpose. A trapped person cannot leave safely; Technical Safety BC says not to try to escape, and step 2 sends an immediate call."
+        },
+        {
+          "text": "Step 6, both, high: The unconditional advice to breathe deeply also applies to the fire scenario in step 2. A reader may follow it in smoke, although the fire passage warns that smoke and toxic gases can overcome a person in minutes and advises seeking clearer air.",
+          "resolution": "No change, left out on purpose. The calming advice comes from Technical Safety BC for a stalled lift; smoke in the cabin is a rare case that the emergency call covers."
+        },
+        {
+          "text": "Step 1, both, medium: The card treats the alarm and call buttons as interchangeable and tells the reader to wait for an answer after pressing either. The source distinguishes the emergency phone from the bell and does not establish that the bell provides a way to receive an answer.",
+          "resolution": "No change, left out on purpose. Waiting after either button does no harm, and step 3 covers no answer."
+        },
+        {
+          "text": "Step 3, both, medium: After the emergency call in step 2, “If nobody answers” can refer to that call instead of the lift call. The source explicitly makes an unanswered lift call the trigger for calling the emergency number.",
+          "resolution": "No change, left out on purpose. The order of the steps makes clear that step 3 is about the lift call."
+        },
+        {
+          "text": "Step 4, both, low: The source suggests shouting when there is no mobile phone or service and nobody comes to help. The card drops the second condition and directs the reader to shout whenever they cannot call.",
+          "resolution": "No change, left out on purpose. Shouting whenever a call is not possible is harmless."
+        },
+        {
+          "text": "Step 4, ru, low: “Если позвонить нельзя” can mean that calling is prohibited. “Если не можете позвонить” would express inability to call more clearly and match the English version.",
+          "resolution": "No change, the source does not support this. In this sentence the Russian words mean that calling is not possible."
+        },
+        {
+          "text": "Step 4, ru, low: “Не бейте по дверям руками и ногами” limits the warning to hands and feet. The English card and the source also prohibit banging on the doors with an object.",
+          "resolution": "No change, left out on purpose. A ban on hands and feet covers the usual way of beating the doors."
+        },
+        {
+          "text": "Step 6, both, low: The source puts calming breaths before pressing the call button. The card moves them after the calls, shouting and escape warnings, delaying the source’s initial measure to prevent panic.",
+          "resolution": "No change, left out on purpose. The order of the calming advice does not change safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "11bb2686ea7d67c5",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: Uncertain: no passage supports staying inside the lift when there is a fire in the building. The 'safest place' advice concerns an ordinary stuck lift, and the fire passage only says not to use lifts in a fire.",
+          "resolution": "No change, the source does not support this. The passage tells people in a stuck lift to stay inside, and no passage permits to climb out; the call stands first."
+        },
+        {
+          "text": "Step 6, both, low: Uncertain: after the fire step, 'it has ventilation. Breathe slowly and deeply' is unqualified. In a fire with smoke a reader may trust the air and breathe deeply; the passage gives deep breaths only to calm down in an ordinary stoppage.",
+          "resolution": "No change, left out on purpose. The step is for a lift that stopped; the step about a fire calls for help at once."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

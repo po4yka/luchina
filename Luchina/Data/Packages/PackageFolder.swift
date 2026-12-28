@@ -234,6 +234,21 @@ struct PackageFolder: Sendable {
         try? data.write(to: resumeFile(id, version, path), options: .atomic)
     }
 
+    /// The incomplete file from an iPhone nearby. It stays for the next connection.
+    func partialFile(_ id: String, _ version: Int, _ path: String) -> URL {
+        stagingRoot.appending(path: "\(id)/nearby-\(version)-" + path.replacing("/", with: ":"))
+    }
+
+    /// Incomplete packages from an iPhone nearby or a folder, with the bytes that are here.
+    func unfinished() -> [(manifest: PackageManifest, received: Int64)] {
+        stagedManifests().compactMap { manifest in
+            let partial = manifest.files.reduce(Int64(0)) { $0 + (size(partialFile(manifest.id, manifest.version, $1.path)) ?? 0) }
+            let missing = missing(manifest)
+            let received = manifest.size - missing.reduce(0) { $0 + $1.size } + partial
+            return received > 0 ? (manifest, received) : nil
+        }
+    }
+
     /// The data works only once.
     func takeResume(id: String, version: Int, path: String) -> Data? {
         let url = resumeFile(id, version, path)
@@ -263,6 +278,7 @@ struct PackageFolder: Sendable {
             try synchronize(url)
         }
         if damaged { throw PackageError.damaged }
+        try checkTiles(manifest)
         try synchronize(staged(id, manifest.version).appending(path: "package.json"))
         if manifest.type == .guides { try addWithdrawals(manifest) }
         try JSONEncoder().encode(package).write(to: versionsRoot.appending(path: id + ".json"), options: .atomic)
@@ -273,6 +289,18 @@ struct PackageFolder: Sendable {
             try? files.removeItem(at: folder.appending(path: "\(version)"))
         }
         try? discard(id)
+    }
+
+    /// A signed version with tiles that the map refuses must not replace a version that works.
+    private func checkTiles(_ manifest: PackageManifest) throws {
+        let (path, tiles): (String, TileHeader.Tiles)
+        switch manifest.type {
+        case .map: (path, tiles) = (TileCheck.mapPath, .vector)
+        case .images: (path, tiles) = (SavedImages.tilesPath, .webP)
+        default: return
+        }
+        guard manifest.files.contains(where: { $0.path == path }) else { throw PackageError.invalid }
+        _ = try TileCheck.open(stagedFile(manifest.id, manifest.version, path), tiles)
     }
 
     /// The rename must not reach the disk before the data.

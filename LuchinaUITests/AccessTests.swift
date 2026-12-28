@@ -74,7 +74,7 @@ final class AccessTests: XCTestCase {
             XCTAssertTrue(urgent.appears(timeout: 12))
             urgent.tap()
             // The adult CPR steps have the rhythm control. `open` only scrolls down, so keep the order of the list.
-            for (guide, steps) in [("cpr-adult", 8), ("asthma-attack", 6)] {
+            for (guide, steps) in [("cpr-adult", 12), ("asthma-attack", 7)] {
                 let card = app.buttons["guide.\(guide)"]
                 open(card, in: app)
                 let next = app.buttons["guide.next"]
@@ -121,10 +121,10 @@ final class AccessTests: XCTestCase {
         app.buttons["guide.next"].tap()
         attach(app, "Burns-chemical")
         for _ in 0 ..< 2 {
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 4))
+            XCTAssertTrue(app.secondStep.appears(timeout: 4))
             app.sendToBackground()
             app.activate()
-            XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
+            XCTAssertTrue(app.secondStep.appears(timeout: 8))
         }
         app.buttons["Previous step"].tap()
         // The text of the first step can fill the screen above the timer.
@@ -142,11 +142,9 @@ final class AccessTests: XCTestCase {
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
     private func open(_ button: XCUIElement, in app: XCUIApplication) {
         _ = button.appears(timeout: 4)
-        // A full swipe can move the first card above the screen. A short drag cannot.
-        let from = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-        let to = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4))
-        for _ in 0 ..< 20 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
-            from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+        // In landscape, the list of guides is longer than 20 drags.
+        for _ in 0 ..< 60 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
+            app.dragUp()
         }
         button.tap()
     }
@@ -185,7 +183,7 @@ final class AccessTests: XCTestCase {
             if start != "guides" {
                 app.navigationBars.buttons.firstMatch.tap()
                 XCTAssertTrue(app.buttons["public.close"].appears(), start)
-                XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
+                XCTAssertTrue(app.buttons["public.close"].stays(for: 2), start)
                 app.buttons["public.close"].tap()
                 XCTAssertTrue(app.buttons["editor.cancel"].disappears(timeout: 8))
             }
@@ -316,9 +314,9 @@ final class AccessTests: XCTestCase {
 
     @discardableResult
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
-        for _ in 0 ..< 8 {
+        for _ in 0 ..< 24 {
             if element.exists || element.appears(timeout: 1), element.isHittable { break }
-            app.swipeUp(velocity: .slow)
+            app.dragUp()
         }
         XCTAssertTrue(element.exists, element.description)
         return element
@@ -730,7 +728,7 @@ final class InventoryFlowTests: XCTestCase {
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: -0.8)).tap()
         field.typeText("2")
         swipeFormDown()
-        XCTAssertFalse(save.disappears(timeout: 2))
+        XCTAssertTrue(save.stays(for: 2))
         XCTAssertEqual(field.value as? String, "2")
         tap(app.buttons["editor.cancel"])
         XCTAssertTrue(discard.appears())
@@ -891,6 +889,11 @@ extension XCUIElement {
     }
 
     func disappears(timeout: TimeInterval = 8) -> Bool { !exists || waitForNonExistence(timeout: timeout) }
+    /// An animation can hide an element for a moment, so this reads it only at the end.
+    func stays(for seconds: TimeInterval) -> Bool {
+        Thread.sleep(forTimeInterval: seconds)
+        return exists
+    }
     /// The new value can come after the tap.
     func shows(_ value: String, timeout: TimeInterval = 8) -> Bool {
         let change = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: self)
@@ -899,6 +902,11 @@ extension XCUIElement {
 }
 
 extension XCUIApplication {
+    /// The second step of a guide with any number of steps.
+    var secondStep: XCUIElement {
+        navigationBars.matching(NSPredicate(format: "identifier BEGINSWITH 'Step 2 of '")).firstMatch
+    }
+
     /// Scrolls down until a tap can reach the element.
     func reach(_ element: XCUIElement) -> Bool {
         _ = element.appears(timeout: 4)
@@ -918,6 +926,14 @@ extension XCUIApplication {
         let tab = tabBars.buttons.element(boundBy: index)
         XCTAssertTrue(tab.appears() && tab.becomesHittable(timeout: 4), "\(tab)", file: file, line: line)
         tab.tap()
+    }
+
+    /// Moves a list by less than a third of the screen. A slow computer can take a full swipe as a tap on a row,
+    /// and a full swipe can move the first card above the screen.
+    func dragUp() {
+        coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7)).press(
+            forDuration: 0.05, thenDragTo: coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)),
+            withVelocity: .slow, thenHoldForDuration: 0.1)
     }
 
     /// On a small iPhone, a swipe starts on the keyboard and the list does not move. Then drag above the keyboard.

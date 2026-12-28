@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bolt.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "bhc": {
       "title": "Electric shock",
@@ -68,14 +68,14 @@
     "ru": "Для удара током от домашней электросети. К высоковольтным линиям не подходите."
   },
   "terms": {
-    "en": "electric shock electrocution socket wire cable power line mains current",
-    "ru": "удар током электричество розетка провод кабель линия электропередачи напряжение ударило"
+    "en": "electric shock electrocution socket wire cable power line mains current burn",
+    "ru": "удар током электричество розетка провод кабель линия электропередачи напряжение ударило ожог"
   },
   "steps": [
     {
       "text": {
-        "en": "Do not touch the person: the current can go through you too. First switch off the electricity at the fuse box or pull out the plug. Be very careful near water.",
-        "ru": "Не прикасайтесь к человеку: ток может ударить и вас. Сначала отключите электричество в щитке или выньте вилку из розетки. Будьте очень осторожны рядом с водой."
+        "en": "Make sure you and others are safe. Do not touch the person until you are sure the power is off: the current can go through you. Switch off at the fuse box, or pull the plug (not the cord), only if safe. Take great care near water.",
+        "ru": "Убедитесь, что вам и другим ничего не грозит. Не трогайте человека, пока не уверены, что ток отключён: ток ударит и вас. Отключите электричество в щитке или выньте вилку (не тяните за шнур), только если это безопасно. У воды будьте осторожны."
       },
       "support": [
         {
@@ -90,8 +90,8 @@
     },
     {
       "text": {
-        "en": "If you cannot switch off household electricity, use a dry object that does not conduct, such as a wooden broom handle, to separate the person from the source. Do not touch the person directly.",
-        "ru": "Если отключить домашнее электричество нельзя, отделите человека от источника тока сухим предметом, который не проводит ток, например деревянной ручкой метлы. Не касайтесь человека руками."
+        "en": "If you cannot switch off household electricity, call the emergency number. Only if you are not in danger, separate the person from the live part with a dry non-conducting object, such as a wooden broom. Do not touch them yourself. Never go near high voltage.",
+        "ru": "Если домашнюю сеть отключить нельзя, позвоните в экстренную службу. Только если вам ничего не угрожает, отделите человека от источника тока сухим предметом, не проводящим ток, например деревянной метлой. Сами его не касайтесь. К высокому напряжению не подходите."
       },
       "support": [
         {
@@ -101,13 +101,17 @@
         {
           "source": "bhc",
           "passage": "First aid for electric shock"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
         }
       ]
     },
     {
       "text": {
-        "en": "If a power line is down, stay more than {line} metres away, also from water, fences and vehicles that touch it. Tell the person not to move. Call the emergency number and wait until the electricity company makes the place safe.",
-        "ru": "Если упала линия электропередачи, держитесь дальше {line} метров от неё, а также от воды, заборов и машин, которых она касается. Скажите человеку не двигаться. Звоните в экстренную службу и ждите, пока электрики не обезопасят место."
+        "en": "A fallen power line is always live: never touch it with anything. Stay more than {line} metres from it and anything it touches. If you are nearer on foot, shuffle away with tiny steps. Keep others away until the electricity company says it is safe. Call the emergency number. Tell the person not to move. Then use the card “Fallen power line”.",
+        "ru": "Упавший уличный провод всегда под напряжением: не трогайте ничем. Держитесь дальше {line} метров от него и всего, чего он касается. Вы ближе и не в машине — уходите мелкими скользящими шагами. Не подпускайте других, пока электросетевая компания не разрешит. Звоните в экстренную службу. Скажите пострадавшему не двигаться. Карточка «Упала линия электропередачи»."
       },
       "support": [
         {
@@ -121,13 +125,17 @@
         {
           "source": "hd",
           "passage": "What should I do while waiting for an ambulance?"
+        },
+        {
+          "source": "bhc",
+          "passage": "Powerlines and vehicle accidents"
         }
       ]
     },
     {
       "text": {
-        "en": "When the electricity is off, check the response and the breathing. If the person does not respond but breathes normally, call the emergency number and use the card “Unconscious but breathing”. If the person does not breathe normally, call the emergency number and start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”.",
-        "ru": "Когда электричество отключено, проверьте реакцию и дыхание. Если человек не реагирует, но дышит нормально, звоните в экстренную службу и действуйте по карточке «Без сознания, но дышит». Если человек не дышит нормально, звоните в экстренную службу и начинайте СЛР. Действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу»."
+        "en": "When it is safe, talk to the person, touch their shoulder and check the breathing. If they do not respond and do not breathe normally, call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. For heavy bleeding, use the card “Severe bleeding” at once.",
+        "ru": "Когда станет безопасно, окликните человека, коснитесь его плеча и проверьте дыхание. Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». При сильном кровотечении сразу действуйте по карточке «Сильное кровотечение»."
       },
       "support": [
         {
@@ -140,8 +148,20 @@
         },
         {
           "source": "rcuk",
-          "passage": "Cardiac arrest"
+          "passage": "Structured first aid assessment of a person appearing ill, injured or in shock (ABCDE)"
         },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If someone does not respond but breathes normally, call the emergency number. If they may be injured, for example after a fall, do not turn them while the airway stays open. Use the card “Unconscious but breathing”.",
+        "ru": "Если человек не реагирует, но дышит нормально, звоните в экстренную службу. Если возможна травма, например после падения, не поворачивайте его, пока дыхательные пути открыты. Действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
         {
           "source": "rcuk",
           "passage": "Recovery position"
@@ -150,8 +170,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number if the person lost consciousness, even for a second, has difficulty breathing, has a very fast, slow or irregular heartbeat, has a burn, or fell from a height.",
-        "ru": "Звоните в экстренную службу, если человек терял сознание хотя бы на секунду, ему трудно дышать, сердце бьётся очень быстро, медленно или неровно, есть ожог или он упал с высоты."
+        "en": "Call an ambulance if the person passed out even briefly, has trouble breathing, breathes very fast or slowly, has a fast, slow or irregular heartbeat, has a burn or fell from any height.",
+        "ru": "Вызывайте скорую, если человек хоть на миг терял сознание, ему трудно дышать, он дышит очень часто или редко, сердце бьётся быстро, медленно или неровно, есть ожог или он упал с любой высоты."
       },
       "support": [
         {
@@ -166,8 +186,24 @@
     },
     {
       "text": {
-        "en": "When the electricity is off, cool a burn under running water for {cooling} minutes. Then cover it with a clean material that does not stick, such as cling film. Do not wrap it tightly.",
-        "ru": "Когда электричество отключено, охлаждайте ожог под проточной водой {cooling} минут. Затем накройте его чистым материалом, который не прилипает, например пищевой плёнкой. Не заматывайте туго."
+        "en": "After a fall, ask the person not to move their head and neck. Move them only if there is more danger or you cannot otherwise keep the airway open.",
+        "ru": "После падения просите человека не двигать головой и шеей. Перемещайте его, только если грозит новая опасность или иначе не удержать дыхательные пути открытыми."
+      },
+      "support": [
+        {
+          "source": "bhc",
+          "passage": "Treating burns"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cool a burn only when the power is off and the person responds and breathes steadily. As soon as possible, hold the burn under cool running water for at least {cooling} minutes. Then use the card “Burns and scalds”.",
+        "ru": "Охлаждайте ожог, только когда ток отключён, а человек реагирует и ровно дышит. Как можно скорее держите ожог под прохладной проточной водой не меньше {cooling} минут. Затем действуйте по карточке «Ожоги»."
       },
       "support": [
         {
@@ -177,14 +213,18 @@
         {
           "source": "bhc",
           "passage": "Treating burns"
+        },
+        {
+          "source": "burns",
+          "passage": "What to do if you have a burn or scald"
         }
       ],
       "timer": "cooling"
     },
     {
       "text": {
-        "en": "Everybody who had an electric shock must see a doctor, even if they feel well. You cannot always see an injury to the heart or inside the body.",
-        "ru": "Любому, кого ударило током, нужно показаться врачу, даже если он чувствует себя хорошо. Повреждение сердца или внутренних органов не всегда видно снаружи."
+        "en": "After any shock, see a doctor or go to an emergency department as soon as possible, even if you feel well. The heart must be checked.",
+        "ru": "После удара током как можно скорее обратитесь к врачу или в приёмное отделение, даже при хорошем самочувствии. Надо проверить сердце."
       },
       "support": [
         {
@@ -194,6 +234,10 @@
         {
           "source": "bhc",
           "passage": "Symptoms of electric shock"
+        },
+        {
+          "source": "hd",
+          "passage": "What are the complications of electric shocks or burns?"
         }
       ]
     }

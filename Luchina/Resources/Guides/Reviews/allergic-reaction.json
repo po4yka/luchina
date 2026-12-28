@@ -1,5 +1,5 @@
 {
-  "content": "03c42317f70dd2a3",
+  "content": "5956a9e9207910b1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -28,6 +28,366 @@
       "version": 1,
       "date": "2026-12-26",
       "content": "03c42317f70dd2a3",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "03c42317f70dd2a3",
+      "findings": [
+        {
+          "text": "Card, both, medium: The scope does not explicitly say that anaphylaxis is life-threatening. Describing it as severe and sudden may understate the danger.",
+          "resolution": "Corrected. Scope now says life-threatening (NHS, opening paragraph)."
+        },
+        {
+          "text": "Card, both, high: The scope makes breathing difficulty or faintness sound necessary for anaphylaxis. The passages identify other warning signs that can warrant immediate action without either symptom.",
+          "resolution": "Corrected. Scope no longer makes breathing difficulty or faintness necessary; steps 1 and 2-2 list the signs (NHS, Symptoms)."
+        },
+        {
+          "text": "Card, both, medium: The scope presents food, medicine and stings as an exhaustive list of causes. The NHS also lists latex and anaesthetics and says the cause can be unknown.",
+          "resolution": "Corrected. Scope now says \"for example\", adds latex and unknown cause (NHS, Causes)."
+        },
+        {
+          "text": "Card, ru, low: «Для анафилаксии» is unnatural Russian for the situation in which the card applies. «При анафилаксии» would be clearer.",
+          "resolution": "Corrected. Russian scope now starts with \"При анафилаксии\"."
+        },
+        {
+          "text": "Card, ru, low: «Укус насекомого» can include an insect bite, whereas the English scope and the passages specifically refer to stings.",
+          "resolution": "Corrected. Russian says \"ужаливание насекомого\" (NHS, Causes)."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe.",
+          "resolution": "No change, left out on purpose. Short urgent card; a scene hazard is not specific to anaphylaxis and the check would not change the injection (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium: Warning signs that were missing or vague",
+          "resolution": "Corrected. Steps 1 and 2 list swelling of the mouth and throat, tight throat, choking feeling, hoarse voice, wheeze, cough, dizziness, fainting, drowsiness and palms on dark skin (NHS, Symptoms and Call 999; RCUK, Anaphylaxis). Gasping, lip and tongue colour, soles and clammy skin are left out for length."
+        },
+        {
+          "text": "Step 1, both, low: Flushing and clammy skin are missing. Cold skin is included, but the card does not specify that it feels cold to the touch.",
+          "resolution": "No change, left out on purpose. Left out for length: flushing does not change the action."
+        },
+        {
+          "text": "Step 1, both, 3 low: Very fast breathing, tiredness and the kinds of rash",
+          "resolution": "No change, left out on purpose. Left out for length: the step says fast breathing and a rash; \"very\", tiredness and the kinds of rash do not change the action."
+        },
+        {
+          "text": "Step 1, ru, 2 low: Russian wording of the sign list",
+          "resolution": "Corrected. \"предобморочное состояние\" without added weakness; \"затруднённое глотание\" keeps the noun list."
+        },
+        {
+          "text": "Step 1, both, low: The card omits examples of abnormal responsiveness in a child, such as the head falling to one side or difficulty lifting the head or focusing on a face.",
+          "resolution": "No change, left out on purpose. \"limp or does not respond as usual\" already gives the sign; head posture examples are detail (NHS, Call 999)."
+        },
+        {
+          "text": "Step 1, both, low: The card does not identify recent exposure to a known food allergen or an insect sting as a clue when assessing the symptoms.",
+          "resolution": "No change, left out on purpose. The scope already names food, medicine and sting as typical triggers (RCUK, Anaphylaxis)."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to proceed if anaphylaxis is suspected does not explicitly say to use the person's own injector even when symptoms are mild. The severe title and narrow scope could make readers wait for deterioration.",
+          "resolution": "Corrected. Step 3 says to go on even if the reaction is mild (NHS, prevention, Do)."
+        },
+        {
+          "text": "Step 2, both, high: The instruction directs an untrained reader to administer adrenaline without distinguishing self-administration, administration by a trained person and use under emergency-service direction. The RCUK guidance makes these distinctions.",
+          "resolution": "Corrected. Step 4: the person or a helper injects; who does not know how calls first and follows the call handler (RCUK, Expectations: only use what you are trained to use, emergency service may direct)."
+        },
+        {
+          "text": "Step 2, both, high: The card puts injection before the emergency call, positioning and trigger removal. This follows the NHS sequence, but RCUK lists the call, positioning and trigger removal before injection, which matters particularly for an untrained helper who may need instructions. NHS \"What to do\": injector first, then 999, then lie down. RCUK \"Anaphylaxis\": lists call 999, lying down, trigger removal, then adrenaline as soon as possible. Kept the NHS order (inject first); the no-stand warning moved to step 3.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, low: The card omits the explicit intramuscular route and the warning that different injector types are used differently. It does retain the outer thigh and the instruction to follow the device instructions.",
+          "resolution": "No change, left out on purpose. Left out for length: the step says to follow the instructions on the injector."
+        },
+        {
+          "text": "Step 2, 6, ru, 1 medium, 1 low: Russian wording of the injection steps",
+          "resolution": "Corrected. \"сразу сделайте укол в наружную часть бедра\"; \"Второй укол лучше сделать в другое бедро\"."
+        },
+        {
+          "text": "Step 3, both, medium: The card says to call the emergency number and report suspected anaphylaxis but omits the explicit request for an ambulance.",
+          "resolution": "Corrected. Step 5 asks for an ambulance (NHS, What to do)."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the recommendation to use a speakerphone if possible, especially when alone.",
+          "resolution": "Corrected. Step 5: speaker if possible (RCUK, Key points)."
+        },
+        {
+          "text": "Step 3, en, low: «Also if you have no injector» is awkward and less clear than the Russian «даже если автоинъектора нет». «Even if there is no injector» would make the unconditional call clearer.",
+          "resolution": "Corrected. \"even if there is no injector\"."
+        },
+        {
+          "text": "Step 4, both, low: The card omits raising the shoulders as an alternative to sitting up slowly when breathing is difficult.",
+          "resolution": "Corrected. Step 6 adds raising the shoulders (NHS, What to do)."
+        },
+        {
+          "text": "Step 4, both, 2 low: Stand or walk warning was late and vague in Russian",
+          "resolution": "Corrected. Step 3 already forbids it; step 6 says at any time, \"вставать или ходить\" (NHS, What to do)."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Cause removal condition and wording",
+          "resolution": "Corrected. \"If you know the cause and it is possible\" (RCUK: known and possible; NHS: try to remove the sting)."
+        },
+        {
+          "text": "Step 6, both, high: The card requires no improvement before a second dose. This matches the NHS wording, but RCUK says to give a second dose if symptoms persist, which also covers symptoms that have improved only partly. NHS: second injector if symptoms \"have not improved\" after 5 minutes. RCUK: second dose if symptoms \"persist\". Kept RCUK wording (\"signs do not go away\").",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, medium: The timer appears several steps after the first injection. Starting a full five-minute timer at this point could delay the second dose because the interval runs from the first injection.",
+          "resolution": "Corrected. Step 4 says note the time; second dose is counted from the first injection. The app timer still starts when pressed (RCUK, Anaphylaxis)."
+        },
+        {
+          "text": "Step 7, both, high: The card places assessment of responsiveness and breathing after the five-minute second-dose step. A reader may wait for the timer before acting on loss of responsiveness or abnormal breathing, although RCUK calls for immediate assessment.",
+          "resolution": "Corrected. Response and breathing check moved before the timed second-dose step and says \"at any time\"."
+        },
+        {
+          "text": "Step 7, both, high: The CPR instruction requires abnormal breathing alone and does not explicitly require unresponsiveness. A reader could start CPR on a responsive person with the difficult or noisy breathing described in step 1. The supplied RCUK passages give both conditions together for CPR in other emergencies.",
+          "resolution": "Corrected. CPR now needs no response and no normal breathing (RCUK, Drowning, Opioid)."
+        },
+        {
+          "text": "Step 7, both, medium: The card directs readers to another card only when the person does not respond. RCUK recommends a side-lying recovery position for decreased responsiveness when CPR criteria are not met, which can include a person who still responds partly.",
+          "resolution": "No change, left out on purpose. The card \"Unconscious but breathing\" is for no response; partial response is handled by the lying position and the ambulance call (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 7, both, 2 medium: Recovery position details and CPR duration",
+          "resolution": "No change, the card already covers this. Cards \"Unconscious but breathing\" (recovery position, trauma, gasping) and the CPR cards (call handler, when to stop) hold them."
+        },
+        {
+          "text": "Step 7, both, low: CPR and «СЛР» are not expanded. An untrained reader may not recognize what action the abbreviations describe.",
+          "resolution": "Corrected. CPR expanded in both languages."
+        },
+        {
+          "text": "Step 7, both, medium: The card says hospital treatment is necessary but omits that it is needed immediately. Placing this statement after the timer may suggest that hospital care can wait.",
+          "resolution": "Corrected. New last step: hospital treatment immediately (NHS, Treatment)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "d04f945fd3332106",
+      "findings": [
+        {
+          "text": "Card, both, medium: The card omits the initial check that the scene is safe before giving first aid.",
+          "resolution": "No change, left out on purpose. A scene check would not change the injection, as before."
+        },
+        {
+          "text": "Card, ru, low: «При анафилаксии: это внезапная аллергическая реакция» is syntactically awkward. «Анафилаксия — это внезапная аллергическая реакция» gives a complete definition.",
+          "resolution": "Corrected. Russian scope is now a full definition."
+        },
+        {
+          "text": "Step 1, both, medium: The card lists choking as a sign without distinguishing the sensation of choking from an actual airway obstruction. The NHS describes feeling like you are choking, and RCUK gives separate instructions for choking.",
+          "resolution": "Corrected. Step 1 says a choking feeling (NHS, Call 999)."
+        },
+        {
+          "text": "Step 2, both, high: The card combines general symptoms and emergency warning signs without identifying which individual signs require an immediate emergency call. A reader may wait for more signs or for greater certainty that the reaction is anaphylaxis.",
+          "resolution": "Corrected. Step 3 says that one serious sign is enough (NHS, Call 999)."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Fainting and strong confusion",
+          "resolution": "No change, the card already covers this. Step 3 names them as enough on their own."
+        },
+        {
+          "text": "Step 2, both, 3 low: Child examples, recent exposure and a Russian term",
+          "resolution": "No change, left out on purpose. Detail that does not change the action, as before."
+        },
+        {
+          "text": "Step 2, both, medium: “Even a mild one” and «даже лёгкая» describe the reaction itself as potentially mild. The NHS says to use the injector when anaphylaxis is suspected even if the symptoms are mild, which is a more precise condition.",
+          "resolution": "Corrected. Mild signs, not a mild reaction (NHS, Do)."
+        },
+        {
+          "text": "Step 2, ru, low: «Синие, серые или бледные кожа, губы или язык» is difficult to parse because the plural adjectives precede a singular noun and a series of alternatives. A construction such as «кожа, губы или язык становятся синими, серыми или бледными» is clearer.",
+          "resolution": "Corrected. Russian colour sentence."
+        },
+        {
+          "text": "Step 3, both, high: The instruction directly tells the reader to administer adrenaline without first establishing that they are trained or acting under emergency-service direction. RCUK specifies self-administration or administration by a trained person, with a general exception for emergency-service guidance.",
+          "resolution": "No change, left out on purpose. A prescribed injector is used by the person or a helper; the card sends a person who does not know it to the emergency service first, as before."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to inject immediately comes before the instructions to check the device directions or call for help if unfamiliar with it. An untrained reader following the sentences in order could attempt the injection before reaching those safeguards.",
+          "resolution": "Corrected. The sentence about not knowing the injector is now before the injection place."
+        },
+        {
+          "text": "Step 3, both, medium: The card follows the NHS sequence of injection before calling, positioning and removing the sting. RCUK lists the emergency call, positioning and trigger removal before adrenaline, so the passages differ on the order of these actions. NHS: injector first. RCUK: lists the call and lying down before adrenaline. Kept NHS, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 2 low: Intramuscular and place of instructions",
+          "resolution": "No change, left out on purpose. Not needed by the reader."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 4 low: Wording of the injection step",
+          "resolution": "Corrected. Step 4: use the injector, instructions on this device, note the time, follow the instructions of the service (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 4, both, low: A reader who has already called because they do not know how to use the injector may understand this step as requiring a second call. The card does not say to request the ambulance and report suspected anaphylaxis during the existing call.",
+          "resolution": "Corrected. Step 5: if you have not called yet."
+        },
+        {
+          "text": "Step 4, 5, both, 2 low: Speaker and the prohibition to stand",
+          "resolution": "No change, left out on purpose. Understandable."
+        },
+        {
+          "text": "Step 7, both, high: The first explicit instruction to assess responsiveness and normal breathing appears after injection, calling, positioning and trigger removal. Although the step says it applies at any time, a reader working sequentially may miss the need for immediate assessment and CPR.",
+          "resolution": "Corrected. Step 1 and 2 sends an unresponsive person who does not breathe normally to the CPR step."
+        },
+        {
+          "text": "Step 7, both, 1 high, 2 medium: Call and operator for CPR, abbreviation, gasping",
+          "resolution": "Corrected. Step 8 and 9 (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 7, both, 3 medium: CPR end and recovery position details",
+          "resolution": "No change, the card already covers this. The linked CPR cards and Unconscious but breathing hold them; step 6 lays the person down."
+        },
+        {
+          "text": "Step 8, both, medium: The second-dose condition follows RCUK's persistent-symptoms wording but differs from the NHS condition that symptoms have not improved. A person whose symptoms have improved but have not disappeared would meet the card's condition and might not meet the NHS condition. NHS: second injector if not improved. RCUK: if signs persist. Kept RCUK, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, high: The timer control appears at the second-dose step rather than at the first injection. A reader who starts a five-minute timer upon reaching step 8 could delay the second dose beyond five minutes after the first injection.",
+          "resolution": "Corrected. The timer moved to the injection step, so it counts from the first injection."
+        },
+        {
+          "text": "Step 8, en, low: “Ideally in the other leg” does not explicitly repeat the outer-thigh injection site. The Russian specifies the other thigh, making the intended location clearer.",
+          "resolution": "Corrected. Other thigh in English."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "cc9aa93e14753514",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium: The one-sign rule of step 1 takes in cough and hoarse voice alone and drops the NHS qualifiers.",
+          "resolution": "Corrected. Cough and hoarse voice are not in the NHS Call 999 list and confusion, drowsiness and fast breathing are qualified there."
+        },
+        {
+          "text": "Step 1, both, 4 high: Throat tightness, lip colour, sudden dizziness and a child not responding as usual are missing before the injection.",
+          "resolution": "Corrected. All four are NHS Call 999 signs and dizziness now comes only in step 3."
+        },
+        {
+          "text": "Step 1, ru, 2 low: Russian step 1 has a strong word for choking feeling and no or between swallow and breathe.",
+          "resolution": "Corrected. The step 1 replacement settles both (NHS, Call 999)."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Feeling faint, tiredness and recent exposure are not named.",
+          "resolution": "No change, left out on purpose. Fainting and drowsiness are named and the scope names the usual causes."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe for the helper, including before approaching the person or removing a trigger.",
+          "resolution": "No change, left out on purpose. A scene check does not change the injection, as before."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to go to the CPR step does not specify its number. Both steps 6 and 7 mention CPR, so a reader could jump directly to step 7 and miss the emergency call in step 6.",
+          "resolution": "No change, left out on purpose. Step 6 applies at any time and holds the call, and step 7 names the CPR cards."
+        },
+        {
+          "text": "Step 1, ru, low: «Спутанность» is incomplete and potentially unclear without «сознания». The intended sign is confusion.",
+          "resolution": "No change, left out on purpose. Russian confusion word is understood in this list."
+        },
+        {
+          "text": "Step 2, both, high: The card allows a helper to inject based on knowing how, without stating the training requirement. RCUK specifies self-administration or administration by trained individuals and allows emergency services to direct an untrained helper.",
+          "resolution": "No change, left out on purpose. A helper who does not know the injector calls first, as before (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 2, both, high: The initial instruction allows sitting without breathing difficulty and does not require sitting up slowly with legs extended. This conflicts with the positioning restrictions in step 4 and both sources.",
+          "resolution": "Corrected. Step 2 allows sitting without a breathing problem, unlike step 4 and both sources."
+        },
+        {
+          "text": "Step 2, both, medium: Starting the timer and positioning the person come before the emergency call in step 3. The NHS places the call immediately after the injection, while RCUK lists the call before positioning, trigger removal and injection. NHS puts the injection first and RCUK lists the call first, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Who does not know the injector and whom to follow.",
+          "resolution": "No change, left out on purpose. Step 2 offers the person or the helper and the Russian names the instructions."
+        },
+        {
+          "text": "Step 2, both, low: The timer instruction does not state the five-minute interval or explain its purpose until step 8. Unless the timer control displays the interval, a reader may not know what to set or when to reassess.",
+          "resolution": "No change, the card already covers this. Step 8 gives the 5 minutes and the second dose."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Ambulance and suspected anaphylaxis wording.",
+          "resolution": "No change, left out on purpose. Step 3 names the emergency number and anaphylaxis, and the operator asks the rest."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Flushing, clammy skin, rash kinds and soles.",
+          "resolution": "No change, left out on purpose. Length; cold skin, rash and palms are named."
+        },
+        {
+          "text": "Step 3, ru, low: The Russian symptom list ends with «рвота и понос», where the English card and RCUK use «or». The Russian wording may suggest that both symptoms must occur together.",
+          "resolution": "No change, left out on purpose. The Russian and is a plain list of possible signs."
+        },
+        {
+          "text": "Step 6, both, medium: A reader directed straight here from step 1 misses the instructions in step 3 to report suspected anaphylaxis and use the speakerphone. The emergency call in step 6 does not repeat or refer to those instructions.",
+          "resolution": "No change, left out on purpose. Step 3 is next for a reader and the operator leads the call."
+        },
+        {
+          "text": "Step 6, both, medium: «Gasping is not breathing» is broader than the passages support. RCUK distinguishes agonal breathing, while the NHS also describes gasping for air as a symptom of breathing difficulty in anaphylaxis.",
+          "resolution": "No change, the source does not support this. RCUK treats agonal breathing as not normal breathing."
+        },
+        {
+          "text": "Step 7, both, high: The recovery-position referral is limited to people who do not respond at all. RCUK also includes people with reduced responsiveness who do not meet CPR criteria, so a very drowsy person who still responds could miss this instruction.",
+          "resolution": "No change, left out on purpose. Step 4 lays the person down and keeps the breathing position."
+        },
+        {
+          "text": "Step 7, both, medium: The referral for an unresponsive person who breathes normally appears only after the general positioning and trigger-removal steps. A reader may leave the person in the general position while completing those steps before reaching the recovery-position guidance.",
+          "resolution": "No change, the card already covers this. Steps 6 and 7 apply at any time and name the card."
+        },
+        {
+          "text": "Step 8, both, medium: The sources differ on when to give the second dose. The card follows RCUK's persistent-symptoms criterion, while the NHS specifies no improvement, so the card also directs a second dose when symptoms have improved but remain present. NHS says not improved and RCUK says persist, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: The second injector wording reads as giving or inserting the device, mostly in Russian.",
+          "resolution": "Corrected. Both sources speak of a second dose or use of a second injector."
+        },
+        {
+          "text": "Step 9, ru, low: «Человеку срочно нужна больница» conveys urgency but omits the explicit need for hospital treatment stated in English and in the NHS passage.",
+          "resolution": "No change, the card already covers this. Step 9 asks for hospital treatment in English and for a hospital in Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5956a9e9207910b1",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card permits the reader to inject if they believe they know how, without requiring training or direction from emergency services. RCUK specifies self-administration or administration by a trained person and allows emergency services to direct an untrained helper.",
+          "resolution": "No change, the card already covers this. The step tells a person who does not know how to call first and to follow the operator, as RCUK allows."
+        },
+        {
+          "text": "Step 2, ru, medium: «Есть автоинъектор с адреналином» omits the English condition that the person has the injector. It could be read as permission to use any available injector, including one belonging to someone else.",
+          "resolution": "No change, left out on purpose. The next sentence speaks of the person and the source allows the injector of that person; no other injector is named."
+        },
+        {
+          "text": "Step 2, both, medium: The card generally puts injection before the emergency call and trigger removal. This follows the NHS injection-first sequence, but RCUK lists calling, positioning and removing the trigger before injection. The card also puts starting the timer and initial positioning before the call, which can delay it beyond the NHS sequence. NHS puts the injection first and RCUK lists the call first, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, low: The second-dose condition matches RCUK's instruction for persistent symptoms but differs from the NHS condition of no improvement. If symptoms have improved but remain present, the card directs a second dose while the NHS wording does not. NHS says not improved and RCUK says persist, as decided before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 6, 7, both, 12 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5956a9e9207910b1",
       "findings": []
     }
   ],

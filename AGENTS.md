@@ -16,6 +16,9 @@ Reply in Russian unless the user requests another language. See [README.md](READ
 - Ask before adding a production dependency that [Dependencies](docs/DEPENDENCIES.md) does not select, or changing the requested outcome.
 - For an implementation request, you have standing authorization to commit, push,
   publish branches, open pull requests, and merge them after the checks pass.
+  Open pull requests as ready for review. Use a draft only if the user asks for it or
+  if it is clearly necessary, and tell the user the reason. Checks that still run or a base
+  branch that is not merged are conditions for the merge, so write them in the description.
   Force-push only task branches, with `--force-with-lease`. Never force-push `main`.
   When you commit, stage only the intended changes and inspect the staged diff.
   Keep `codex` out of Git metadata and pull request titles and descriptions.
@@ -51,6 +54,16 @@ in effect when an upstream example uses different settings.
 | Check offline behavior, manual probes and supply estimates | `offline-first`, `readiness-domain` |
 | Review urgent navigation and verify card content | `emergency-ux`, `safety-critical-content` |
 | Turn an architecture rule into a regression test | `fitness-functions` |
+
+### 3D scenes
+
+| Task | Skills |
+| --- | --- |
+| Build a scene and match the app's materials, light and camera | `luchina-scene-authoring`, `luchina-visual-style` |
+| Animate a hand, a person or contact between two people | `luchina-human-animation` |
+| Model equipment, moving parts, buildings or terrain | `luchina-mechanisms`, `luchina-environments` |
+| Control playback, seek or show a sequence with Reduce Motion | `luchina-motion` |
+| Review a scene against its instruction or measure its cost | `luchina-visual-review`, `luchina-asset-optimization` |
 
 ### Rust skills
 
