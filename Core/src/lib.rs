@@ -11,6 +11,7 @@ mod pressure;
 mod relay;
 mod search;
 mod sky;
+mod speech;
 mod storm;
 mod units;
 

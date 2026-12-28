@@ -70,7 +70,7 @@ The compass and the sky tool use the location only while their screens are open.
 
 The [map](MAPS.md) reads the location once after a tap and keeps it in memory. The app refuses each network request of the map library.
 
-The app does not use the microphone and does not request access to it. The whistle and Morse code use an audio category that can only play sound.
+The app uses the microphone only after a tap on "Speak" and stops after one minute at most. The sound is only in memory. The app deletes it after it writes the text, and when the user leaves the screen or the app. See [Speech input](SPEECH.md#recording). The whistle and Morse code use an audio category that can only play sound.
 
 ## Another person picks up the phone
 

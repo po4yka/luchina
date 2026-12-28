@@ -127,6 +127,8 @@ struct TranslationView: View {
     @AppStorage("translationSource") private var savedSource = ""
     @AppStorage("translationTarget") private var savedTarget = ""
     @State private var translator = Translator()
+    @State private var speech = SpeechInput()
+    @State private var speaker = PhraseSpeaker()
     @State private var languages: [String] = []
     @State private var text = ""
     @State private var work: Task<Void, Never>?
@@ -173,6 +175,7 @@ struct TranslationView: View {
             let system = await Translator.systemLanguages()
             languages = Set(system + Phrasebook.bundled.available + AppLanguage.allCases.map(\.rawValue)).sorted { name($0).localizedStandardCompare(name($1)) == .orderedAscending }
         }
+        .speechInput(speech, language: source)
         .task(id: source + " " + target) { await translator.check(source, target) }
         .onChange(of: text) { translator.clear() }
         .onDisappear {
@@ -196,6 +199,8 @@ struct TranslationView: View {
         Section {
             TextField(app.text("Text", table: "Translation"), text: $text, axis: .vertical)
                 .lineLimit(2 ... 8).focused($isEditing).accessibilityIdentifier("translation.text")
+            // The microphone must not record the spoken translation.
+            SpeechRows(input: speech, language: source, starts: { isEditing = false; speaker.stop() }) { text = $0 }
             Button(app.text("Translate", table: "Translation"), systemImage: "translate") {
                 isEditing = false
                 work?.cancel()
@@ -249,7 +254,7 @@ struct TranslationView: View {
                     .accessibilityIdentifier("translation.urgent")
                 EmergencyCall()
             }
-        case let .done(result): TranslatedText(text: result, language: target)
+        case let .done(result): TranslatedText(speaker: speaker, isRecording: speech.state != .idle, text: result, language: target)
         case .failed:
             Text(app.text("The translation did not work. Try a shorter text or use the phrasebook.", table: "Translation")).accessibilityIdentifier("translation.failed")
         }
@@ -269,8 +274,9 @@ struct TranslationView: View {
 private struct TranslatedText: View {
     @Environment(\.appLocale) private var app
     @ScaledMetric(relativeTo: .largeTitle) private var size = 40.0
-    @State private var speaker = PhraseSpeaker()
     @State private var voice: AVSpeechSynthesisVoice?
+    let speaker: PhraseSpeaker
+    let isRecording: Bool
     let text: String
     let language: String
 
@@ -295,6 +301,7 @@ private struct TranslatedText: View {
                 Button(speaker.isSpeaking ? app.text("Stop", table: "Phrasebook") : app.text("Read aloud"), systemImage: speaker.isSpeaking ? "stop.fill" : "speaker.wave.2.fill") {
                     if speaker.isSpeaking { speaker.stop() } else { speaker.speak(text, voice: voice) }
                 }
+                .disabled(isRecording)
                 .accessibilityIdentifier("translation.speak")
             } else {
                 Label(app.text("This iPhone has no voice for this language. Show the text to the other person.", table: "Phrasebook"), systemImage: "speaker.slash")

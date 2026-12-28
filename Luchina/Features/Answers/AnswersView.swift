@@ -25,6 +25,7 @@ struct AnswersView: View {
     @State var question = ""
     @State private var finder = AnswerFinder()
     @State private var host = AnswerModelHost()
+    @State private var speech = SpeechInput()
     @State private var writing: Writing?
     @State private var asking: Task<Void, Never>?
     /// The question of the result on the screen.
@@ -65,6 +66,8 @@ struct AnswersView: View {
                         if let asked, asked != question.trimmed { clear() }
                     }
                     .accessibilityIdentifier("answers.question")
+                // The user checks the text and starts the search.
+                SpeechRows(store: store, input: speech, language: app.language.rawValue, starts: { isEditing = false }) { question = $0 }
                 Button(app.text("Find an answer", table: "Answers"), systemImage: "text.magnifyingglass", action: ask)
                     .disabled(question.trimmed.isEmpty)
                     .accessibilityIdentifier("answers.ask")
@@ -85,6 +88,8 @@ struct AnswersView: View {
         .navigationTitle(app.text("Answers", table: "Answers"))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+        .speechInput(speech, language: app.language.rawValue)
+        .onChange(of: showsUrgent) { if $1 { speech.cancel() } }
         .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
