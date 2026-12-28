@@ -1,0 +1,333 @@
+# Human movement studies
+
+The [coverage register](../../ROADMAP.md#phase-4-guide-coverage) includes 188 movement storyboards in 78 guides. The first 145 have Debug models in the five groups below. The 43 additions include one Debug model in [Safety examples](../README.md), eight models in [Home, camp and roadside](../README.md#home-camp-and-roadside), 25 models in [Snow, water and natural hazards](../README.md#snow-water-and-natural-hazards), eight models in [Care, search and personal safety](../README.md#care-search-and-personal-safety) and one step that keeps the text first. No study has approval for use in a guide.
+
+| Storyboards | First steps | Movement studies | First aid studies | Working together | Body movements | Hand studies |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Hands and objects](hand.json) | 37 | [4](../../../Luchina/Features/Visualizations/HandStudies.swift) | 4 | 0 | 0 | [29](#hands-and-objects) |
+| [Body position and movement](body.json) | 62 | [4](../../../Luchina/Features/Visualizations/BodyStudies.swift) | 3 | 0 | [55](#body-movements) | 0 |
+| [People together](pair.json) | 46 | [4](../../../Luchina/Features/Visualizations/PairStudies.swift) | 11 | 31 | 0 | 0 |
+| Total | 145 | 12 | 18 | 31 | 55 | 29 |
+
+### Additional storyboards
+
+| Family | New steps | All steps | All Debug models |
+| --- | ---: | ---: | ---: |
+| Hands and objects | 6 | 43 | 43 |
+| Body position and movement | 23 | 85 | 85 |
+| People together | 14 | 60 | 59 |
+| Total | 43 | 188 | 187 |
+
+The first additional hand models show the gap above ash, paper around broken glass and separate pads around an object. The three body models show a change of posture after a wave, the path of a coat and a warning with both feet fixed. For the two models with a helper, check the knee supports, the response before the breathing check and the release of the cover.
+
+The outdoor group adds one hand study, 15 body studies and nine interactions. Check the fingers on the floating log and both hands on the river pole. At the ice edge, look for support at the forearms before the trunk clears the water. In the shore view, check the helper’s feet against the raised bank as the other person moves. When a companion drops the cup, check the open hand and the landing beside the boot. Each example isolates part of the step. Read the full step below it.
+
+The last eight motion models include two hand actions, four body positions and two interactions. Stop at the soft part of the nose and at the open bracelet. Inspect the support under the limb and the position of the clothing at the ankle. Check which parts of the body stay still while the inspection marks move. In the conversation, check the chair spacing and the pause after the first nod. Switch to silence. Neither person moves closer.
+
+In `nosebleed/2`, compare the side view with the front view. Check the direction of the head and the support under both feet. In `after-sexual-assault/9`, keep the choice with the person. The storyboard describes the limits of any future visual aid. It does not activate a model.
+
+## Read a storyboard
+
+From the repository root, run `python3 scripts/verify-guide-scenes.py earthquake`. Use any guide ID in place of `earthquake`. Compare the guide text and the viewer test with the proposed motion. Each key gives the guide ID and the step number, starting at 1.
+
+- **view** specifies the camera position and the landmarks that must stay visible.
+- **start** identifies the person, initial position, contact surfaces and conditions.
+- **motion** gives the sequence of changes. Separate alternatives must stay separate.
+- **check** says what to inspect and which result the model must leave open.
+- **content** identifies the source. Review the whole sequence when it changes.
+- **scene** identifies the Debug model for that step. A null value means that the step has no model.
+
+## Inspect a model
+
+Launch a Debug build with `-showHiddenGuides`. Open **Now → Tools → 3D examples**. Select **Care, search and personal safety**, **Snow, water and natural hazards**, **Home, camp and roadside**, **Safety examples**, **Hands and objects**, **Body movements**, **Working together**, **Movement studies** or **First aid studies**. This review mode also exposes unapproved guide text. Keep it off during normal use. Each study shows part of one step. Playback time has no relation to the duration of an emergency action.
+
+### Movement studies
+
+| Guide and step | Study | What to inspect |
+| --- | --- | --- |
+| stuck-in-lift/1 | Alarm button | The finger meets the cap before it moves. The cap returns. There is no reply. |
+| trapped-under-rubble/5 | Tap on a pipe | The bands start at the knuckle after contact. They show the signal path only. |
+| food-supply/3 | Manual can opener | The fingers turn the crank around a fixed pin. The tray moves to the cans after release. The model does not cut a lid. |
+| go-bag/4 | Waterproof pouch | Both items clear the opening before the slider joins the two edges. The model cannot test the seal. |
+| earthquake/6 | On a chair | Rotate behind the shoulders. Check both hands at the neck, the seat and both feet. |
+| earthquake/4 | In bed | Follow the turn and the two hands at the pillow seams. Check the head and neck from above. |
+| stuck-in-lift/5 | Inside the lift | Compare the jacket seam with the wall through one breath. The vents stay open. The model gives no air reading. |
+| older-fall/6 | Within reach | The hand reaches the alarm from the floor. There is no reply. Other branches need separate examples. |
+| assisted-evacuation/1 | Exit rehearsal | Check each foot at the threshold and count the people on the far side. |
+| assisted-evacuation/8 | Quiet corner | The two people keep pace. Follow the blanket on the forearms from the opening to the mat. |
+| pets/1 | Leaving with pets | Follow the lead from hand to collar. Locate both animals after the crossing. |
+| no-running-water/11 | A neighbour’s offer | The question comes first. The speaker then gestures towards the container. The water stays in place. |
+
+### First aid studies
+
+These models are for design review only. They do not show a complete procedure. Do not infer force, depth, frequency or success from the motion. The numbers below refer to guide steps. Consecutive rows can have different starting conditions.
+
+| Guide and step | Model | What to inspect |
+| --- | --- | --- |
+| cpr-adult/1 | [Adult](../../../Luchina/Features/Visualizations/AdultAidStudies.swift) | The helper looks around before leaning towards the adult. The model gives no reply. |
+| cpr-adult/4 | Two hands | The hands meet over the marker on the training torso. Check the fingers from above. |
+| cpr-adult/5 | Chest return | Follow the hands and the chest insert through one movement. Compare the final height with the fixed line. |
+| recovery-position/5 | [Two adults](../../../Luchina/Features/Visualizations/RecoveryStudies.swift) | The near elbow bends. Check the direction of the palm. The helper stays on both knees. |
+| recovery-position/6 | Cheek and knee | Follow the far hand across the body. Check the contact at the cheek while the far knee rises. |
+| recovery-position/7 | Turn | Both people start in the last pose of step 6. Check the hand at the cheek, the bent leg and the clearance between the two bodies. |
+| cpr-child/1 | [School-age child](../../../Luchina/Features/Visualizations/ChildStudies.swift) | The helper speaks before the hand reaches the shoulder. Check that the body stays still. |
+| cpr-child/3 | Forehead and chin | The back of the head stays on the support. Check both hand contacts through the change in head angle. This pose is specific to the child. |
+| cpr-child/7 | One hand | This is one option. Check the heel of the hand on the training torso. The chest does not move. |
+| cpr-child/11 | Front and back | Compare the two sides of the same model. The marks apply only to the lower weight group in the guide. They do not show how to use a device. |
+| choking-infant/2 | [Infant](../../../Luchina/Features/Visualizations/InfantStudies.swift) | Follow the support from the head to the hand and from the forearm to the thigh. |
+| choking-infant/3 | Back contact | Check the location of the hand before and after contact. There is no impact or count. |
+| choking-infant/4 | Change of support | Check the head and trunk through the turn, then both thumbs. The model shows no thrust. This branch assumes the infant is still conscious and the earlier action did not help. |
+| recovery-position/4 | In the arms | This is a separate example. The infant has no response and breathes normally. Compare the direction of the adult's gaze with the movement of the chest. |
+| severe-bleeding/1 | [Forearm](../../../Luchina/Features/Visualizations/LimbAidStudies.swift) | The hand covers the marker. The example gives no result. |
+| broken-bone/3 | Dressing | The dressing reaches the marker before the palm meets the dressing. The arm stays on the support. |
+| broken-bone/4 | Watch and ring | Check the open strap and the clearance at the finger. The model assumes both items come off freely. |
+| broken-bone/6 | Leg supports | The rolls move in from each side. The knee and ankle stay fixed. |
+
+The three stages of the adult turn form one sequence for an adult with no response, normal breathing and no injury. The infant model has a larger head in relation to its trunk and shorter limbs than the child. Its head and trunk turn together. The child model uses head and shoulder ratios from [FC 4-740-14N, table B-1, age six](https://s3.amazonaws.com/elib-prod/files/pubs/UFC%20CDC%202014.pdf#page=94). These models cannot establish age, weight or the correct technique for a person.
+
+### Source checks for medical review
+
+Comparison on 2026-12-27 for the UK only. These checks do not give medical approval for any region.
+
+- Compare the adult models with the Resuscitation Council UK (RCUK) guidance for [adult life support](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines) and [first aid](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). See also the St John Ambulance examples for [an adult](https://www.sja.org.uk/first-aid-advice/recovery-position/) and [a baby](https://www.sja.org.uk/first-aid-advice/baby-recovery-position/). Check limb supports and loose items against NHS guidance for [a leg](https://www.nhs.uk/conditions/broken-leg/) and [an arm or wrist](https://www.nhs.uk/conditions/broken-arm-or-wrist/).
+- The child and infant contacts follow the bundled guides and [RCUK paediatric guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/paediatric-basic-life-support-guidelines). Two details need a decision before release. For `cpr-child/7`, RCUK uses the lower half of the sternum. The [NHS child CPR page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/) uses the lower third. For `choking-infant/4`, RCUK shows two thumbs with the hands around the chest. The [NHS choking page](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/) shows two fingers. Keep both studies out of guides until a medical reviewer checks the source, audience, region and model together.
+
+### Working together
+
+Each of the 31 models below shows one part of the step. Together with the 15 earlier studies, these cover the 46 entries in [pair.json](pair.json). Select **Working together** in the review gallery. For eight models, a switch changes the situation and pauses the current pose. Drag the slider back to compare what came before. With Reduce Motion, select a still position before changing the switch. A turn or a hand movement shows a change of support. The models do not calculate forces, detect symptoms or show that a person has recovered.
+
+| Guide and step | Support and movement to inspect | Scope or comparison |
+| --- | --- | --- |
+| choking/1 | Both adults keep their feet in place. The helper turns as the speaker bends. | The adult can cough. The helper does not touch them. |
+| choking/3 | The front hand reaches the chest before the torso tilts. The second hand approaches the back and leaves. | Ineffective cough. One contact on a trainer. No impact. |
+| choking/4 | Follow the grip from the sides to the abdomen, then inward and up. The hands stay together. | Back blows did not help. Excludes pregnancy and obesity. |
+| choking/5 | The fist moves back from a higher point. Check the height against the chest. | Separate pregnancy or obesity example after unsuccessful back blows. |
+| cpr-child/5 | Each model has a separate head support and seal outline. Check the chest movement after contact. | Child and infant in profile. The outlines represent the contact areas. No air volume or count. |
+| recovery-position/3 | One pair of hands follows the head while the other supports the trunk. Check the alignment marks through the roll. | Serious injury, only if the airway cannot stay open. This is a training torso. |
+| seizure/1 | The helper moves the hazard before the pad reaches the head. Check the fingers along the near seam and the collar opening. | Floor support, no transfer to a different location. |
+| seizure/3 | The helper stays on the knee pads. Check the clearance from the moving arms and mouth. | Limited movement for a clearance check only. |
+| seizure/6 | The helper stays in position during speech. The cup and food remain on the tray. | Full alertness is unknown. |
+| head-injury/8 | The cloth on the underside of the pack stays against the forehead until withdrawal. | Minor injury. No interval is shown. |
+| older-fall/3 | Follow the fingertips to the fold, then check release after the fabric settles. The floor still supports the person. | No lifting or decision about standing. |
+| asthma-attack/1 | The pelvis stays on the seat. The shoulders move above the hips. Both palms rest on the thighs. | The helper does not pull on the arms. |
+| heart-attack/5 | Watch the helper look from face to chest and back. Compare the moving chest with the fixed chair. | Switch to no response and no visible chest movement. No diagnosis. |
+| poisoning/2 | Compare the pauses in speech and the independent chest movement. The container stays aside. | Switch to no response with continued chest movement. |
+| sudden-confusion/5 | Watch the hand indicate the speaker and then the place. The other hand stays on the thigh. | Two short phrases. The house represents the location. |
+| heatstroke/8 | The fingers surround the handle as the fan turns. Keep the seated person in view. | Cooling and observation only. No time limit or outcome. |
+| eye-injury/2 | The wrists rest at the basin. The water continues while the helper raises a phone. | Switch to a phone on the counter with no helper. No call is made. |
+| hygiene-without-water/6 | Trace the adult's gaze to the child's sliding palms. Check both feet on the raised support. | Bottle away from the mouth. No quantity or duration. |
+| extreme-cold/4 | The forearms carry the infant towards the adult. The head and trunk move together. | Last resort in severe cold. The adult remains awake. |
+| infant-feeding/1 | Check the head and trunk on the forearms during a pause. The chair supports the adult. | Between feeds only. No feeding technique. |
+| hypothermia/6 | Inspect the two figures under the cover. A cutaway keeps an inner layer in place. | Delayed help. The separate diagram marks the areas of interest. |
+| hypothermia/9 | The helper turns to speak, pauses and stays near the covered person. | Both seats and all four feet stay fixed. No automatic reply. |
+| car-in-snow/8 | The wraps rise over the passengers. Both lean towards the centre with pelvis and feet fixed. | Compare the clearance of the shins at the seat edge. |
+| gas-smell/6 | Follow the feet through the doorway. The signal appears only after both people cross the threshold. | Both can walk. No call or delivery. |
+| hypothermia/4 | Track both walkers and the shelter relative to the wind marks. | Switch from an indoor route to a barrier when the room is unavailable. |
+| after-earthquake/5 | The person checks their own body with both feet planted before reaching towards the neighbour. | Switch to a person who cannot help. |
+| evacuation/6 | The person slows and turns towards the neighbour at the door. | Switch to departure with no time to stop. |
+| contact-plan/7 | Each line joins a relative and a contact as the portraits turn on their bases. | A plan, with no call or message. |
+| evacuation-plan/8 | Follow the helpers to the child, the older person and the person with a walking aid. | The model shows assigned positions. No lifting. |
+| cook-without-power/4 | The child stays beyond the boundary while the adult watches the pan on the grate. | Switch to a pan fire. The model stops before any response. |
+| pets/3 | The helper turns towards the dog. Check the lead at the hand and the collar. | Compare care in place and departure. |
+
+The [airway](../../../Luchina/Features/Visualizations/AirwayPairStudies.swift), [floor and infant](../../../Luchina/Features/Visualizations/SupportPairStudies.swift), [observer](../../../Luchina/Features/Visualizations/ObserverPairStudies.swift), [supervision](../../../Luchina/Features/Visualizations/SupervisionStudies.swift) and [route](../../../Luchina/Features/Visualizations/RoutePairStudies.swift) models use the conditions in the matching bundled steps. For each step, see the source and passage in its `support` entries. The review compares geometry with those conditions. It does not add a new instruction or change any approval.
+
+For the UK, compare the trunk position with [NHS guidance on asthma](https://www.nhs.uk/conditions/asthma/). Check the pauses in the two conversations against the separate conditions for [poisoning](https://www.nhs.uk/conditions/poisoning/) and [sudden confusion](https://www.nhs.uk/symptoms/confusion/). Check the fan motion against the [heatstroke guidance](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/). For the US, compare the position of the adult and the child with the [CDC guidance on hand sanitizer](https://www.cdc.gov/clean-hands/about/hand-sanitizer.html). These checks do not apply to all regions.
+
+### Body movements
+
+Select **Body movements** for the 55 studies below. The other seven entries in [body.json](body.json) are in **Movement studies** and **First aid studies**. The sections and the titles below follow the English gallery. A model can show only part of a step. Check its conditions and limits against the complete guide and its `support` entries.
+
+Inspect the support before, during and after each change. Look from the side to check clearance. Look from above to check which hand or foot carries the body. An outline or a moving mark can show a location while the person stays still. The model cannot measure force, balance, temperature, breathing rate or pain. It cannot diagnose an illness or decide whether a person can stand.
+
+In **Rest with support** and **A separate tray**, change the switch at a fixed point on the timeline. The first switch compares two positions. The second changes whether the tray moves. Neither switch adds a step. With Reduce Motion, use the three position controls.
+
+#### Taking cover
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| earthquake/1 | Hands and knees | From standing, follow the transfer to the knees and palms. The person stays in place. |
+| earthquake/3 | Moving with the table | Check the hand against the table leg as the trunk shifts over the knees. |
+| after-earthquake/4 | A second tremor | Follow the grip through both shifts. The other arm covers the neck. |
+| earthquake-prepare/3 | Rehearsal in pairs | Compare the timing of two adults. Each holds a separate table leg. |
+| home-fire/2 | Below the smoke | Compare head height with the smoke boundary. The model cannot identify safe air. |
+| clothes-on-fire/1 | The last step | Follow the last foot to the ground and check the bend at the knee. |
+| clothes-on-fire/2 | Hands over the face | Follow the load from the feet to the pelvis and then to the back. The hands cover the face. |
+| clothes-on-fire/3 | Rolling from side to side | Track contact from the back to each side. The mark stays on the clothing. There is no count. |
+| trapped-under-rubble/1 | A cloth in a small space | Check the cloth against the palm, mouth and nose under the slab. This view omits eye protection. |
+| trapped-under-rubble/3 | Within sight | Follow the marks over the visible arm and trunk. The model gives no result for hidden limbs. |
+| trapped-under-rubble/8 | Space above the head | Check elbow clearance under the slab. Both hands stay over the head during the last tremor. |
+
+#### Footing and balance
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| power-line-down/2 | Sliding feet | Check each short slide against the ground. The model shows only part of the distance. |
+| power-line-down/8 | Clear of the car | Only when exit is necessary. The door is open. Check that the body clears the car before both feet land together. |
+| power-line-down/9 | After landing | Follow the slides after landing. Both soles stay down. Only part of the route is shown. |
+| older-fall/2 | A pause after a fall | Only the mark moves. The model does not test for injury or show a decision to stand. |
+| older-fall/4 | From the floor to a support | Only for a person without injury who can get up. Follow the roll, then the transfer to palms, knees and fixed furniture. |
+| older-fall/5 | From one knee to the seat | Under the same conditions, check hand support, the planted foot and the final contact with the seat. |
+| broken-bone/2 | Hip and groin | Check the hip and groin separately. The person does not stand or put weight on the injured leg. |
+| heart-attack/2 | Rest with support | Compare the back and foot supports on the floor and on the chair. No transfer is shown. |
+| car-in-snow/9 | Movement in the seat | Check knee clearance and the bend at the elbows. The feet rise in turn. The hips stay on the seat. |
+| dehydration/6 | A separate tray | Compare the tray position when the person is ready to eat and when they are not. No swallowing is shown. |
+
+#### Face, breathing and posture
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| allergic-reaction/1 | Lip contour | Compare the lips with their fixed outline. The face stays still. |
+| chemical-release/12 | Eyes, nose and throat | Follow the marks from the eyes to the nose and throat. No exposure test. |
+| stroke/1 | Holding both arms up | Compare both wrists with the same level. The trunk does not lean to compensate. |
+| stroke/5 | One side of the body | Follow the marks down one side of a seated figure. No walking test. |
+| sudden-confusion/3 | Corners of the mouth | Compare both mouth corners with the fixed line. The eyes stay level. |
+| unsafe-cans/1 | Drooping eyelids | Compare the eyelids with the brows and the two images in a separate panel. |
+| heart-attack/1 | From chest to jaw | Compare the chest outline with the paths towards the arms and jaw. The torso stays at rest. |
+| wildfire-smoke/3 | From chest to back | Follow the path around the ribs to the back. The body does not twist. |
+| head-injury/1 | Head and shoulder | Compare the ear and shoulder with the fixed marks. Nobody adjusts the neck. |
+| head-injury/4 | Eyes closing | Compare both eyelids with the fixed brow. No attempt to stand or walk. |
+| head-injury/5 | Around the ear | Follow the locations on one stationary head. The marks do not represent wounds. |
+| animal-bite/6 | Four sites on the body | Follow the marker to the hand, foot, face and head. The map cannot show the cause of a bite. |
+
+#### Children and infants
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| cpr-child/8 | Two chest profiles | Compare the two chest sections. The backs stay on the base. The fronts return to their own reference lines. No scale or tempo. |
+| head-injury/6 | Infant scalp | For an infant under one year, compare the swelling with the scalp outline. No one touches the head. |
+| hypothermia/3 | Infant posture | Follow the forearms towards the support. The head and back stay in place. |
+| child-dehydration/2 | A child’s eye sockets | Compare both eye contours on the child model. No contact with the face. |
+| child-fever/2 | A child’s breathing | Compare the chest with the fixed back. The movement gives no breathing rate. |
+| child-fever/7 | Clothes stay on | Check the head support and the gap between the clothed child and the supplies on the shelf. |
+| tap-water-notice/5 | Sponge on the hand | For a boil water notice only. Check head support and sponge contact on the infant’s hand, away from the mouth. |
+
+#### Water and skin
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| chemical-release/11 | Glasses beside the basin | Glasses stay on a separate tray. Follow the wrists under the tap. Only the handwashing phase is shown. |
+| poisoning/7 | First water contact | The stream reaches the eye before the guide symbol appears. The symbol has no effect on the water. |
+| eye-injury/1 | The open eye | Follow the stream between the lids. No pressure, duration or result is shown. |
+| eye-injury/5 | No rubbing | For dust only. Check that the hand stays clear of the eye. The example excludes chemicals. |
+| clothes-on-fire/6 | Water on the forearm | After the fire is out, check where water first reaches the forearm. The mark stays visible. |
+| burns/1 | The loose cuff | Compare the loose cuff with the fixed patch. The forearm stays in the stream. No interval is shown. |
+| heatstroke/1 | Dry and damp skin | Compare the same area on both foreheads. Droplets appear in only one example. |
+| hot-weather/4 | A damp sleeve | Check the gap at the sleeve end. The water follows the cloth as the forearm turns. |
+
+#### Clothing and warmth
+
+| Guide and step | Study | Contact or change to inspect |
+| --- | --- | --- |
+| evacuation/4 | Sleeves and shoes | Follow the sleeve as the elbow bends. Check the hat, trousers and both feet. |
+| extreme-cold/7 | Winter layers | Compare the scarf with the mouth and check the space between layers. Both boots stay on the ground. |
+| extreme-cold/8 | Across the threshold | Track the supporting leg through the doorway. Shoulder motion continues on both sides of the threshold. |
+| hypothermia/1 | Shivering while seated | Compare the small shoulder movements with the fixed seat, pelvis and feet. |
+| frostbite/6 | Hands under the arms | Follow each hand to the opposite underarm. The pelvis and feet stay in place. |
+| frostbite/8 | The raised hand | The towel lifts without sliding. Check that the dressing stays on as the forearm turns about the supported elbow. |
+| frostbite/10 | Both feet at rest | Compare both soles with their floor marks as the trunk settles back. The model shows no walking. |
+
+#### Sources and limits for the body studies
+
+Checks on 27 December 2026 apply to the regions below. They do not give medical approval. The [earlier source differences](#source-checks-for-medical-review) are still open.
+
+- **US and Canada.** Compare the support under the table with the [US CDC earthquake guidance](https://www.cdc.gov/earthquakes/safety/stay-safe-during-an-earthquake.html). For the separate case in which a person must leave a vehicle, check the order of contacts against [BC Hydro guidance for British Columbia](https://www.bchydro.com/safety-outages/electrical-safety/motor-vehicle-accidents.html).
+- **UK.** Compare the conditions for getting up with [NHS guidance on falls](https://www.nhs.uk/conditions/falls/). Check the stationary neck against [RCUK first aid guidance](https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines). Compare visible changes with NHS examples for [head injury](https://www.nhs.uk/conditions/head-injury-and-concussion/), [stroke](https://www.nhs.uk/conditions/stroke/symptoms/), [dehydration](https://www.nhs.uk/conditions/dehydration/) and [fever in children](https://www.nhs.uk/symptoms/fever-in-children/). Check the water contact and the fixed fabric against NHS guidance on [eye injuries](https://www.nhs.uk/conditions/eye-injuries/) and [burns](https://www.nhs.uk/conditions/burns-and-scalds/).
+- **US.** The [National Weather Service](https://www.weather.gov/safety/heat-illness) includes both dry and damp skin. The [UK NHS example](https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/) describes hot skin without sweating. The model cannot establish the presence or absence of heatstroke. For `chemical-release/12`, the [bundled Ready.gov reference](https://www.ready.gov/chemical) was unavailable during this check. [CDC guidance for chlorine](https://wwwn.cdc.gov/TSp/MMG/MMGDetails.aspx?mmgid=198&toxid=36) supports the three locations for that example only. Check the original reference before release.
+
+### Hands and objects
+
+Select **Hands and objects** for these 29 studies. The other eight [hand steps](hand.json) are in **Movement studies** and **First aid studies**. Pause before contact and move the timeline past the first change in the object. Use the side view to check a gap and the top view to check the two sides of a grip. For the 16 rows with a switch, change the condition at the same position. With Reduce Motion, use the three still positions.
+
+The [hand model](../../../Luchina/Features/Visualizations/WorkingHand.swift) uses three segments for each finger. The thumb has a metacarpal and two phalanges. Each nail follows its last segment. A pinch uses two opposite surfaces. A handle sets the radius around which the fingers close. A change in the thickness of the cloth, the position of a cover or the angle of a handle shows how the load moves. The examples use fixed dimensions and prescribed motion. They do not calculate force, injury, temperature or time.
+
+#### Grips and objects
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| assisted-evacuation/2 | A key in the palm | — | The key settles on the trusted helper’s palm before release. The owner points to supplies and an inactive device. |
+| home-fire/3 | Back of the hand | No heat or smoke | Check the back of the hand at contact. The latch remains fixed in the warning example. |
+| toilet-without-water/7 | Changing the liner | Partly full at day’s end | The tie closes before the inner bag clears the rim. A new liner seats inside the same support in both cases. |
+| food-after-flood/4 | Record before peeling | — | For an intact all-metal factory can, both entries precede label removal. Cleaning alone does not complete the guide. |
+| cook-without-power/5 | Before heating | — | Separate label removal, washing, disinfection and opening. The heat control stays off. |
+| water-containers/10 | Taking water | Clean ladle if needed | Compare the stream from the rim with the clean ladle. Keep the fingers above the water in both examples. |
+| infant-feeding/6 | Drops on the wrist | Reported too hot | Keep the nipple above the wrist. Both examples use the same drops. A reported hot result sets the bottle aside. |
+
+#### Skin and dressings
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| allergic-reaction/5 | Sting at the surface | Cause out of reach | Compare the tip and the skin as the finger moves sideways. The other case has no removal path. No change in the reaction is shown. |
+| animal-bite/1 | Cloth under the palm | — | Heavy bleeding only. Check the layer of clean cloth between the palm and the bite. The model does not show the bleeding stop. |
+| animal-bite/2 | Bite or scratch | Small scratch | Without heavy bleeding, compare water and soap over the bite and a small scratch. The guide sets the wash time. |
+| animal-bite/5 | Two separate pads | — | After washing, watch the drying pad lift before a separate clean dressing settles. No rubbing or final assessment is shown. |
+| burns/4 | Free edges of the film | No film available | After a thermal burn has cooled, follow both free edges of the loose film. No loop forms below the arm. The other example has no film. |
+| hygiene-without-water/10 | Wash and cover | — | Check that the wash with soap and clean water precedes the waterproof plaster. There is no exposure test or claim of healing. |
+| poisoning/6 | Dry particles | — | The gloved hand clears the loose garment and the dry particles before the stream starts. Only the skin is shown. |
+| burns/2 | Chemical burn | Eye exposure | The call symbol appears first. Only the skin example shows dry particles. In the eye example water reaches the open eye directly. |
+
+#### Contact and clearance
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| cpr-child/6 | Visible at the lip | No object in reach | School-age child only. When the chest does not rise, compare the outward pinch with no search. Check the later chin support. |
+| eye-injury/3 | Clear of the eye | — | Check the gap to the eye and the fixed object at the closest position. The phone is a symbol only. |
+| frostbite/5 | A loose ring | Remove a mitten | In a warm setting compare a loose ring with a mitten. Check that the supported hand stays still as each item clears the fingertips. |
+| frostbite/7 | Two hands in turn | Water too hot | Check the first contact with the water. The hand with the amber cuff waits and stays out on the hot branch. Distant help and no risk of refreezing. |
+
+#### Washing and drying
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| hygiene-without-water/1 | Before and after care | Before a meal | Scrub before and after care. In the food example the hands wash before the meal. The drinking supply stays sealed. |
+| hygiene-without-water/2 | Between the fingers | — | Watch the back of each hand, finger gaps and nail edges before water runs. The guide timer is independent. |
+| hygiene-without-water/4 | Gel on both hands | — | With no water, track the gel from one palm to the backs and tips. Watch the wet highlights fade on both hands. |
+| hygiene-without-water/5 | Past the dispenser | Chemical contact | The hands pass the unused dispenser. Visible dirt and reported chemical contact both lead to soap and water. |
+| tap-water-notice/8 | Permission to use the tap | All use prohibited | The tap stays closed until there is specific permission to wash. The prohibition keeps hands away for the entire sequence. |
+| toilet-without-water/8 | After using the toilet | Without water | Compare the soap rinse with the waterless sequence. The wipe moves away before gel reaches the palm. |
+
+#### Cleaning and laundry
+
+| Guide and step | Study | Switch | Contact or change to inspect |
+| --- | --- | --- | --- |
+| flood-at-home/9 | After contact with floodwater | — | Follow the soap from the exposed wrist to both hands. The floodwater stays behind a partition. |
+| after-flood/12 | After cleanup | Swelling near a wound | Check the gap between the used tools and the wash. The separate skin example stays marked. |
+| child-dehydration/8 | Clothes and bedding | — | Track the stained sheet and shirt to their own wash. The clean stack does not move. |
+| sewage-spill/10 | Work clothes | — | Follow the marked work shirt into the hot wash. The heat marks belong only to the laundry tub. |
+
+#### Source checks for the hand studies
+
+Check the complete step, its sources and the applicable region before approval. The models show parts of actions. The video has a common playback time for comparison.
+
+- **Objects.** Check the door contact against [Fire Kills](https://firekills.campaign.gov.uk/escape/). Check the closed can and the label against [FDA guidance for floods](https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods). Compare the drops with the [CDC example for infant formula](https://www.cdc.gov/infant-toddler-nutrition/formula-feeding/preparation-and-storage.html). The model cannot tell if a bottle is safe.
+- **Skin and dressings.** Compare the examples with NHS guidance on [stings](https://www.nhs.uk/conditions/insect-bites-and-stings/), [bites](https://www.nhs.uk/conditions/animal-and-human-bites/), [burns](https://www.nhs.uk/conditions/burns-and-scalds/) and [chemical exposure](https://www.nhs.uk/conditions/acid-and-chemical-burns/). Review the complete response to a bite against [WHO guidance on rabies](https://www.who.int/news-room/fact-sheets/detail/rabies).
+- **Clearance.** Compare the exposed object and the absence of a search with the [NHS child example](https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/). Check the fixed object against [NHS eye injury guidance](https://www.nhs.uk/conditions/eye-injuries/). Review the loose ring and the water check with the [NHS](https://www.nhs.uk/conditions/frostbite/) and [CDC](https://www.cdc.gov/winter-weather/prevention/preventing-frostbite.html) guidance on frostbite.
+- **Washing.** Check the surfaces against CDC guidance on [soap](https://www.cdc.gov/clean-hands/about/index.html) and [gel](https://www.cdc.gov/clean-hands/about/hand-sanitizer.html). Check [water restrictions](https://www.cdc.gov/water-emergency/about/drinking-water-advisories-an-overview.html), [floodwater](https://www.cdc.gov/floods/safety/floodwater-after-a-disaster-or-emergency-safety.html) and [toilet use without water](https://doh.wa.gov/community-and-environment/wastewater-management/toilet-use-during-emergencies) separately.
+
+### Verification
+
+[StudySources.json](../../../Luchina/Resources/StudySources.json) ties each model to one bundled version, content code and step. A replacement from a package cannot activate a model. A withdrawal, missing source or content change hides it. The public gallery and the guide player use a separate list of active examples.
+
+The geometry tests cover [adult and limb contacts](../../../LuchinaTests/AdultAidStudyTests.swift), [pose continuity during the turn](../../../LuchinaTests/RecoveryStudyTests.swift), [child supports](../../../LuchinaTests/ChildStudyTests.swift) and [infant supports and finger motion](../../../LuchinaTests/InfantStudyTests.swift). They check model geometry only.
+
+For two people, check [hand contact before the tilt](../../../LuchinaTests/AirwayPairStudyTests.swift), [the support under the head and the release of the cover](../../../LuchinaTests/SupportPairStudyTests.swift), [the seats, breathing and hand positions](../../../LuchinaTests/ObserverPairStudyTests.swift) and [foot contact during each step](../../../LuchinaTests/RoutePairStudyTests.swift). The [player test](../../../LuchinaUITests/VisualizationFlowTests.swift) checks that the comparison keeps the same position on the timeline.
+
+For the 55 body studies, use these checks with the corresponding models.
+
+| Models | Geometry tests |
+| --- | --- |
+| [Floor, shelter and movement](../../../Luchina/Features/Visualizations/GroundBodyStudies.swift) | [Limb lengths, support changes and clearance](../../../LuchinaTests/GroundBodyStudyTests.swift) |
+| [Rest, chest sections and limited space](../../../Luchina/Features/Visualizations/RestBodyStudies.swift) | [Position of the pelvis, supports, rails and tray](../../../LuchinaTests/RestBodyStudyTests.swift) |
+| [Observation](../../../Luchina/Features/Visualizations/ObservationBodyStudies.swift), [child](../../../Luchina/Features/Visualizations/ChildStudies.swift) and [infant](../../../Luchina/Features/Visualizations/InfantStudies.swift) | [Fixed head, arm heights and contact with the mat](../../../LuchinaTests/ObservationBodyStudyTests.swift) |
+| [Clothing and care](../../../Luchina/Features/Visualizations/CareBodyStudies.swift) and [water contact](../../../Luchina/Features/Visualizations/RinseBodyStudies.swift) | [Feet, wrists, clothing and flow](../../../LuchinaTests/CareBodyStudyTests.swift) |
+
+For the 29 hand studies, start with the [bone lengths, nail orientation, pinch gap and handle radius](../../../LuchinaTests/WorkingHandTests.swift). Then check each group.
+
+| Models | Geometry tests |
+| --- | --- |
+| [Grips and objects](../../../Luchina/Features/Visualizations/ObjectHandStudies.swift) | [Transfer, release, rotation and liquid clearance](../../../LuchinaTests/ObjectHandStudyTests.swift) |
+| [Skin and dressings](../../../Luchina/Features/Visualizations/WoundHandStudies.swift) | [Pressure, water contact, film and dressing edges](../../../LuchinaTests/WoundHandStudyTests.swift) |
+| [Contact and clearance](../../../Luchina/Features/Visualizations/ProtectionHandStudies.swift) | [Lip, eye, ring and the second hand](../../../LuchinaTests/WorkingHandTests.swift) |
+| [Washing, drying and laundry](../../../Luchina/Features/Visualizations/WashHandStudies.swift) | [Opposite palms, wrist, water, gel and separate loads](../../../LuchinaTests/WashHandStudyTests.swift) |
+
+Run `python3 scripts/verify-guide-scenes.py` to check coverage and source links. [StudyTests](../../../LuchinaTests/StudyTests.swift) checks geometry at contact and between poses. Inspect each contact from two angles, including still positions with Reduce Motion. Check the age group, support, direction, timing and alternatives against the source. Record the [guide decision](../../GUIDES.md#approval-gate) and a separate decision for the model. Apply the [medical review](../../SPECIFICATION.md#medical-content-review) where required.

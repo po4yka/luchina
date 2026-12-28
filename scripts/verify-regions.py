@@ -54,7 +54,7 @@ HELPLINES = {
     "MD": {"0 8008 8008": ["domesticViolence", "women"], "116 111": ["children"], "0 800 77777": ["trafficking"]},
 }
 HELPLINE_GUIDES = {"missing-child", "danger-at-home", "violence-at-home-now", "abuse-warning-signs", "help-someone-abused",
-                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "being-tracked"}
+                   "after-sexual-assault", "intimate-image-threats", "forced-marriage", "forced-labour", "hidden-tracker", "phone-surveillance"}
 
 
 def require(condition, message):

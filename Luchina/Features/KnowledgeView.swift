@@ -378,7 +378,7 @@ struct GuideView: View {
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
                 }
-                if let scene = VisualScene.guideScene(id: guide.id, version: guide.version, content: guide.bundledContent, step: step) {
+                if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
                 }
             } footer: {
