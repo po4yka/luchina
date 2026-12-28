@@ -59,8 +59,8 @@
     },
     {
       "text": {
-        "en": "If you can touch the bottom, stand up and walk out. Do not swim.",
-        "ru": "Если достаёте до дна, встаньте и идите к берегу. Не плывите."
+        "en": "If you can stand, wade to a safe place. Do not swim.",
+        "ru": "Если можете встать на дно, идите вброд в безопасное место. Не плывите."
       },
       "support": [
         {
@@ -71,8 +71,8 @@
     },
     {
       "text": {
-        "en": "If you cannot stand, swim along the shore until the current does not pull you any more. Then swim to the shore at an angle away from the current.",
-        "ru": "Если до дна не достать, плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения."
+        "en": "If you cannot stand, swim along the shore if you can, until the current does not pull you any more. Then swim to the shore at an angle away from the current.",
+        "ru": "Если встать не получается, по возможности плывите вдоль берега, пока течение не перестанет тянуть. Потом плывите к берегу наискосок, в сторону от течения."
       },
       "support": [
         {
@@ -82,13 +82,17 @@
         {
           "source": "coastbeach",
           "passage": "If possible, swim parallel to the shore"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Stand up if you can, wade to safety - do not swim"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot reach the shore, relax and float with your head back and your ears in the water. Turn your face to the shore, raise a hand and shout for help.",
-        "ru": "Если доплыть до берега не можете, расслабьтесь и держитесь на воде, откинув голову так, чтобы уши были в воде. Повернитесь лицом к берегу, поднимите руку и зовите на помощь."
+        "en": "If you cannot reach the shore, relax and float with your head back and your ears in the water. Stretch out your arms and legs. Turn your face to the shore, raise a hand and shout for help.",
+        "ru": "Если доплыть до берега не можете, расслабьтесь и держитесь на воде, откинув голову так, чтобы уши были в воде. Раскиньте руки и ноги. Повернитесь лицом к берегу, поднимите руку и зовите на помощь."
       },
       "support": [
         {
@@ -102,6 +106,10 @@
         {
           "source": "coastbeach",
           "passage": "Raise your hand and shout for help."
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Extend your arms and legs, gently move them if needed"
         }
       ]
     },
@@ -119,8 +127,8 @@
     },
     {
       "text": {
-        "en": "Before you swim, look for a strip of flat, darker water between waves. That can be a rip current. Stay away from piers, breakwaters and rocks. Obey the signs and flags on the beach. Swim where there are lifeguards, and never swim alone.",
-        "ru": "Прежде чем зайти в воду, посмотрите, нет ли между волнами полосы ровной воды, которая темнее остальной. Это может быть отбойное течение. Держитесь подальше от пирсов, волнорезов и скал. Соблюдайте знаки и флаги на пляже. Купайтесь там, где есть спасатели, и никогда не купайтесь в одиночку."
+        "en": "Before you swim, look for a strip of flat, darker water with rough water around it. That can be a rip current. Where waves break, do not go out of your depth. Stay away from piers, breakwaters and rocks. Obey the signs and flags on the beach. Swim where there are lifeguards, and never swim alone.",
+        "ru": "Прежде чем зайти в воду, посмотрите, нет ли среди бурлящей воды ровной тёмной полосы. Это может быть отбойное течение. Где разбиваются волны, не заходите глубже, чем можете стоять. Держитесь подальше от пирсов, волнорезов и скал. Соблюдайте знаки и флаги на пляже. Купайтесь там, где есть спасатели, и никогда в одиночку."
       },
       "support": [
         {
@@ -134,6 +142,14 @@
         {
           "source": "nwsripmain",
           "passage": "If at all possible, only swim at beaches with lifeguards."
+        },
+        {
+          "source": "coastbeach",
+          "passage": "they can look like a channel of flat darker water surrounded by choppy, churning water"
+        },
+        {
+          "source": "coastbeach",
+          "passage": "Stay within your depth where waves are breaking"
         }
       ]
     }

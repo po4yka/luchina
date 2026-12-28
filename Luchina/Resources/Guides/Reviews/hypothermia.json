@@ -1,5 +1,43 @@
 {
   "content": "d4b78cfeea710722",
-  "checks": [],
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d4b78cfeea710722",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The sources list shivering as a sign without qualification; the card counts only 'shivering that does not stop', so a reader may delay calling for a shivering person (only the frostbite page says 'constantly').",
+          "resolution": "No change. A person in the cold can shiver for a short time without danger. The step names seven more signs, and one sign is sufficient."
+        },
+        {
+          "text": "Step 1, both, medium: The adult warning signs 'fumbling hands' and 'memory loss' are missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The measurable limit (body temperature below 35 °C / 95 °F is an emergency) is not given.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, ru, low: 'Синие или серые кожа или губы' is awkward agreement; 'кожа или губы посинели или посерели' reads better.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: After step 3 brings babies into the card, the drink and sweet food step does not say that it is not meant for a baby.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: Fire, radiator, stove and heating pad are not named among heat sources to avoid (the sources name them for frostbite).",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: Frostbite, which often occurs together with hypothermia, is not mentioned or linked.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

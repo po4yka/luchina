@@ -1,5 +1,525 @@
 {
-  "content": "e7b56486b88c3f8f",
-  "checks": [],
+  "content": "5d2bcf40a0973820",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4f665d985d7d43dd",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 2 low: Title word, smoke redirect and speed of spread.",
+          "resolution": "No change. The Russian scope names field and steppe fires, and step 1 gives the evacuation order rule first."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: 'Leave immediately' when the fire is close has no condition that leaving is still safe.",
+          "resolution": "Corrected. NFCC: people may shelter because they do not have time to evacuate safely. Step 1 now sends them to the shelter step."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: Early evacuation, items to take and pets.",
+          "resolution": "No change. The two triggers and 'only if this does not delay you' give the action."
+        },
+        {
+          "text": "Step 2, both, 3 high, 9 medium, 1 low: More shelter preparation and actions before and after the fire front.",
+          "resolution": "No change. Step 2 is at the word limit; these are preparation or detail, and the call instruction is present."
+        },
+        {
+          "text": "Step 2, both, 2 high: The middle of the building is wrong when fire comes from one side, and staying low is missing.",
+          "resolution": "Corrected. NFCC: a room on the side away from the fire, and the centre only if the fire takes in the whole building. UC ANR: stay low. The step now has both cases."
+        },
+        {
+          "text": "Step 2, both, 2 medium: 'The building burns' and the Russian word for house differ from 'building catches fire'.",
+          "resolution": "Corrected. NFCC: if the building catches fire, leave. Both texts now name the building catching fire."
+        },
+        {
+          "text": "Step 2, both, 1 high: The exit destination does not prefer burnt or bare ground.",
+          "resolution": "Corrected. NFCC: go to ground already burnt or with little vegetation."
+        },
+        {
+          "text": "Step 2, both, 3 high: No vehicle option without a building, and no fallback if no place is free of fuel.",
+          "resolution": "Corrected. A new step gives shelter in a car from the NFCC passage. UC ANR leaves the engine on, NFCC turns it off: the card follows NFCC and the owner has the question. Without a car, the reader goes where there is least to burn."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium: Hot vehicle parts, covering skin and lying in a ditch.",
+          "resolution": "No change. No room within the limit; the vehicle and least-fuel actions are the main ones."
+        },
+        {
+          "text": "Step 3, both, 4 medium: More smoke protection measures.",
+          "resolution": "No change. Content of the wildfire smoke card."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 2 low: Order and detail of messages, shelters and phone charging.",
+          "resolution": "No change. Step 1 already makes orders the first trigger; the rest is detail."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 5 low: Zone distances and more FireSmart preparation measures.",
+          "resolution": "No change. Advice for preparation; the card value comes from FireSmart."
+        },
+        {
+          "text": "Step 5, ru, 1 medium, 1 low: The Russian text can be read as moving items 10 metres, and as a single clean-up.",
+          "resolution": "Corrected. Ready.gov and FireSmart describe a zone that is kept free. Only the Russian text changes."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 4 low: Contents of the bag, a mask in advance, plans for work and school, documents and routes are missing.",
+          "resolution": "No change. This is preparation. The cards about the emergency bag and evacuation have it."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The warning about products that burn in the bag is missing.",
+          "resolution": "No change. A detail of the bag that does not change the action in this card."
+        },
+        {
+          "text": "Step 7, both, 1 high: The warning about electrical wires on the ground is missing.",
+          "resolution": "Corrected. FireSmart: stay clear of electrical wires on the ground. The step now says so."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Weakened brush and rocks and the description of heat pockets are missing.",
+          "resolution": "No change. The step already keeps the reader away from burnt trees and hot ground."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The Russian text says that the fire will start again, not that it can.",
+          "resolution": "Corrected. The Russian text now says that it can start again."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Sturdy shoes, lung diseases, photographs for the insurance and messages in place of calls are missing.",
+          "resolution": "No change. The step has thick soles. The card about wildfire smoke has the people at risk. The rest does not change the safety of the reader."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "def1daaaa8cdee9a",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 1 low: Title word for the fire and the redirect for smoke.",
+          "resolution": "No change. The Russian scope names field and steppe fires, and step 1 gives the evacuation order first."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium, 2 low: Earlier evacuation, items, pets and clothing.",
+          "resolution": "No change. The two triggers and 'only if this does not delay you' give the action."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 2 low: Choice and preparation of the shelter and Russian wording.",
+          "resolution": "No change. Step 1 sends a reader who cannot leave safely to shelter; the rest is detail."
+        },
+        {
+          "text": "Step 2, both, 1 high: Centre of the building only when fire is on all sides.",
+          "resolution": "No change. This follows the NFCC passage, as the first check decided."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: The call for help is only in the building step.",
+          "resolution": "No change. Step 2 is the step for a reader who is cut off and it orders the call; the reader of the car step has read it."
+        },
+        {
+          "text": "Step 2, both, 1 high: The card does not say to stay inside while the fire passes.",
+          "resolution": "Corrected. NFCC: it can be four or five times hotter outside. Step 3 now starts with this rule."
+        },
+        {
+          "text": "Step 2, both, 4 medium: Staying inside during the front and more shelter preparation.",
+          "resolution": "No change. Step 3 lets the reader leave only after the fire has passed or if the building burns; the rest is detail at the word limit."
+        },
+        {
+          "text": "Step 3, both, 2 high, 4 medium: Trapped in a burning building, door test, destination and actions after the front.",
+          "resolution": "No change. Leaving a burning building and going to burnt ground is correct; the rest is detail."
+        },
+        {
+          "text": "Step 4, both, 2 high, 7 medium, 1 low: Parking priority and details of shelter in a car.",
+          "resolution": "No change. Both parking places are protective and the other items are comfort or secondary detail."
+        },
+        {
+          "text": "Step 4, both, 1 high: Engine off or on.",
+          "resolution": "No change. Already with the owner since the first check (NFCC against UC ANR)."
+        },
+        {
+          "text": "Step 4, both, 2 high: How to judge when and where to leave the car.",
+          "resolution": "No change. The step says to wait until the fire has passed, and step 3 gives the place to go."
+        },
+        {
+          "text": "Step 4, both, 2 high: Skin cover and lying down when caught in the open.",
+          "resolution": "No change. The main action, to go where there is least to burn, is present; for a reader at home this case is remote and the step is at 50 words."
+        },
+        {
+          "text": "Step 4, ru, 1 medium, 1 low: Russian words for fuel and for the car.",
+          "resolution": "No change. The reader still moves away from things that burn, and the car is the only vehicle in the step."
+        },
+        {
+          "text": "Step 5, both, 4 medium: More smoke protection.",
+          "resolution": "No change. The card about wildfire smoke has this content."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 2 low: Order and detail of messages and shelters.",
+          "resolution": "No change. Step 1 makes orders the first trigger."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 4 low: Distance of the clear zone and more preparation measures.",
+          "resolution": "No change. 10 metres is FireSmart's zone and is not less than 30 feet; the rest is preparation."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 4 low: Contents of the bag and the plan.",
+          "resolution": "No change. Preparation that the emergency bag and evacuation cards hold."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Fallen wires and weakened trees appear at the return step.",
+          "resolution": "No change. The warning about wires and hot ground is on the card; the rest is detail."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 3 low: Sturdy shoes, lung diseases, insurance and messages.",
+          "resolution": "No change. Thick soles give the protection; the wildfire smoke card has the people at risk and the rest does not change safety."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "def1daaaa8cdee9a",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: The warning to stay inside while the fire front passes and not to run out, although it is very hot and loud (outside can be four or five times hotter), is missing.",
+          "resolution": "Corrected. NFCC: it can be four or five times hotter outside. Step 3 starts with this rule."
+        },
+        {
+          "text": "Step 4, both, 1 medium: 'Under a blanket' does not say wool or cotton and no synthetic fabric, which the sources give because synthetic fabrics burn more easily.",
+          "resolution": "No change. The step has the protective action. The material is a detail."
+        },
+        {
+          "text": "Step 4, both, 1 medium: For a person caught outside the card says only to go where there is least to burn. It leaves out covering the skin, getting behind a solid object away from glass, or lying face down in a clear area or ditch.",
+          "resolution": "Corrected. NFCC: lie face down, cover the skin, hide behind something solid. The new step 5 says this."
+        },
+        {
+          "text": "Step 2, both, 1 low: Preparing the shelter is left out: wet towels at doors and windows, baths and buckets filled with water, furniture moved away from windows, and watching for embers and putting out small fires.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: 'If the fire is on all sides' changes the condition 'if the whole of the building is in the path of the wildfire'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Nothing is said for a person who cannot get out of a burning building.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The advice to point the front of the car towards the fire, if its location is known, is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card says to wait until the fire has passed but not until the outside temperature drops, or that the car may be hot and the person should then move to burnt or bare ground; cloth over the mouth and nose is also left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Firewood, outdoor furniture and gas cylinders near the house are not named among the things to move away.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f07b7971197f13e3",
+      "findings": [
+        {
+          "text": "Step 4, ru, 1 medium: 'идите туда, где меньше горючего' is easily read as 'where there is less fuel (petrol)'; say 'где меньше того, что может гореть'.",
+          "resolution": "Corrected. The Russian word could mean petrol. The sentence now speaks of what can burn."
+        },
+        {
+          "text": "Step 4, both, 1 medium: For a person caught in the open without a car the card only says to go where there is least to burn; it omits lying face down, covering exposed skin (natural fabrics), and getting behind a solid object or into a ditch or clear area.",
+          "resolution": "Corrected. NFCC: lie face down, cover the skin, hide behind something solid. The new step 5 says this."
+        },
+        {
+          "text": "Step 4, both, 1 medium: After the fire passes the card only says not to drive; it does not say to get out of the hot vehicle carefully and move to burnt or low-vegetation ground, or how to judge that the fire has passed (sound gone, outside temperature falls).",
+          "resolution": "No change. Step 4 says to wait until the fire passes and not to drive the car after that."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The warning to watch for embers or spot fires inside the building and put them out is missing.",
+          "resolution": "No change. The main action is to stay inside and to leave if the building burns."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card omits choosing a room with clear access to an exit and sealing window and door edges with wet towels.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: 'If the fire is on all sides' changes the source condition 'if the whole of the building is in the path of the wildfire'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Blanket' drops the natural-fibre condition; synthetic fabric can melt or burn more easily.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Behind a solid structure, or away from trees and grass' presents as equal choices what the source gives as preference and fallback; facing the front of the car to the fire is omitted. The sources also disagree on the engine (UC ANR: keep it on with recirculation; NFCC: off), and the card follows NFCC.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Following emergency messages comes after the trapped-by-fire steps, although it is needed before the decision in step 1.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Step 5 repeats the smoke-only case that the scope sends to another card, and no alternative such as cloth over mouth and nose is given without an N95.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, ru, 1 low: 'Когда огонь пройдёт или загорится здание' is awkward; 'Когда огонь пройдёт или если загорится здание' keeps the two conditions apart.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "559222e6556f8113",
+      "findings": [
+        {
+          "text": "Step 5, ru, 1 high: EN says to cover bare skin 'best with cotton or wool', but RU says 'закройте кожу хлопком или шерстью' and drops 'best'. A Russian reader who has only synthetic clothes may leave skin bare, although the source says synthetics may offer some protection; 'хлопком' can also be read as raw cotton.",
+          "resolution": "Corrected. The Russian step says again that cotton or wool is only the better choice."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The card does not say to get out of the car once the fire has passed, taking care with hot parts, and to move to burnt ground or ground with little vegetation. It only says not to drive, so a reader can stay in a damaged car.",
+          "resolution": "No change. Step 4 says to wait until the fire passes and not to drive the car after that."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The instruction to call the emergency number and give the location appears only for shelter in a building (step 2). A person trapped in a car or in the open (steps 4 and 5) is not told to call.",
+          "resolution": "No change. Step 2 has the call and comes before the steps for a car and for the open."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The card does not say to watch for embers that land inside the building and put out small fires, which is how the shelter can catch fire unnoticed.",
+          "resolution": "No change. The main action is to stay inside and to leave if the building burns."
+        },
+        {
+          "text": "Step 2, both, 1 low: Preparation for the approaching fire is missing: wet towels at door and window edges, fill baths and buckets, move furniture from windows and flammables and gas cylinders from the house if safe, do not go on the roof.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card omits choosing a room with clear access to an exit, although step 3 tells the reader to get out if the building catches fire.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: There is no advice for a reader who cannot leave a burning building, and no advice to check a door with the back of the hand before opening it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: A reader who goes out after the fire passes is not warned about fallen wires or weakened trees and is not told to put out spot fires around the building. The wire warning appears only for returning home (step 10).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, ru, 1 low: 'Когда огонь пройдёт или загорится здание' joins a time and a condition under 'Когда' and follows 'не выходите', so the fire exception is easy to miss. 'Если здание загорится' as a separate clause would be clearer.",
+          "resolution": "Corrected. The Russian sentence now has a separate condition for a fire in the building."
+        },
+        {
+          "text": "Step 4, both, 1 low: The advice to face the front of the car towards the fire, if its location is known, is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The blanket is not said to be of natural fibre, a coat or jacket is not offered as an alternative, and covering mouth and nose with cloth is missing. A synthetic blanket can melt.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Behind a solid structure, or away from trees and grass' presents two equal options; the source gives the clear area only as the fallback when there is no solid structure.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card says to turn off the engine, while one source says the car should remain on with air recirculation. The card follows NFCC; the source conflict should be a deliberate decision.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, ru, 1 low: 'Ждите, пока огонь пройдёт, потом на ней не ездите' is awkward and unclear; for example, 'После этого не пытайтесь ехать на этой машине'.",
+          "resolution": "Corrected. The Russian sentence is clearer now."
+        },
+        {
+          "text": "Step 5, both, 1 low: The condition that the ditch or clear area should be on level ground if possible is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Step 5 does not name already burnt ground or other non-burning places such as a parking lot, irrigated field or large pond.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Following emergency messages, finding open shelters and charging the phone come after the trapped-by-fire steps, although they are needed before the fire arrives.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, ru, 1 low: RU says to prepare an outdoor tap or other water source, while EN says to find one; the source says find and does not mention a tap.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 10, en, 1 low: 'The ground can be hot inside' is unclear and can be read as ground indoors; 'can hide hot spots under the surface' would be clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 11, both, 1 low: The warning that people with asthma, COPD or other lung disease should take precautions is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Title and scope differ: RU title says forest fire although its scope includes field and steppe, and EN scope names only forest or grass.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5d2bcf40a0973820",
+      "findings": [
+        {
+          "text": "Step 4, both, 1 medium: The car step stops at 'do not drive'. It does not say to get out carefully once the fire has passed and the outside temperature drops (the car may be hot) and go to burnt or bare ground, so a reader can stay in a heat-damaged or burning car.",
+          "resolution": "No change. Step 4 says to wait until the fire passes and not to drive the car after that."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Calling the emergency number with your location is given only for the building case. A person trapped in a car or in the open (steps 4 and 5) is not told to call.",
+          "resolution": "No change. Step 2 has the call and comes before the steps for a car and for the open."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The blanket is not required to be of natural fibre (wool, cotton); a synthetic blanket can melt or burn. Step 5 gives this condition for skin cover but the car step does not.",
+          "resolution": "No change. NFCC names blankets or coats without a condition for the car."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The card does not tell people sheltering in a building to watch for embers landing inside and put out small fires while the fire front passes.",
+          "resolution": "No change. The main action is to stay inside and to leave if the building burns."
+        },
+        {
+          "text": "Step 4, both, 1 low: The sources conflict on the engine: the card says turn it off (NFCC), while UC ANR says the car should remain on with AC recirculation. The owner should confirm the choice.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The advice to put wet towels along window and door edges, move furniture away from windows and pick a room with a clear way to an exit is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The advice does not say that emergency help can be delayed or impossible, so a reader may wait for rescue.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: 'If the fire is on all sides' narrows the source condition 'if the whole of the building is in the path of the wildfire'; a reader facing a wide front from one side may not move to the middle.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: 'Take shelter as in the next step' points only to the building step, although the car and open-ground options follow in steps 4 and 5.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: There is no instruction to test a door with the back of the hand before opening it, or what to do if you cannot get out of a burning building (call the emergency number).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Away from trees and grass' omits scrub (bushes), and the advice to face the front of the car toward the fire when its direction is known is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The step omits examples of safe areas (water such as a large pond, a parking lot, an irrigated field), the preference for level ground for a ditch, and covering mouth and nose with cloth.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, ru, 1 low: 'Damp plants' is rendered as 'влажной травой' (grass), which is narrower; 'влажными растениями' matches the English. The elliptical 'а тело — землёй' is also easy to misread.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Following emergency messages and charging the phone come after all the trapped-by-fire steps, although they are needed before and at the start of the event.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Preparation omits moving firewood, gas cylinders and other combustibles away from the house and keeping the first 1.5 m free of anything that burns.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 11, both, 1 low: The warning that people with asthma, COPD or other lung disease should take precautions during clean-up is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The title says 'Лесной пожар' while the scope also covers field and steppe fires, so a reader with a grass fire may skip the card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5d2bcf40a0973820",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 high: Leaving early is not named as the safest choice.",
+          "resolution": "No change. The step says to leave at once also when the fire is only close."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 3 high: The middle of the building, and the call when a car or no shelter is used.",
+          "resolution": "No change. An earlier check decided this: the step gives the side away from the fire, the middle and the call with the location."
+        },
+        {
+          "text": "Step 2, both, 7 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 high: A blocked exit and the check of a door.",
+          "resolution": "No change. An earlier check decided this: the main action is to stay inside and to leave if the building burns."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 high: The sources disagree about the engine of a car that is a shelter.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 3 high: Signs that the fire has passed and the way out of the car.",
+          "resolution": "No change. An earlier check decided this: the step says to wait until the fire has passed and not to drive after that."
+        },
+        {
+          "text": "Step 4, both, 5 medium, 5 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 4 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 10, both, 2 high: Dangers directly after the fire.",
+          "resolution": "No change. Step 3 sends the reader to burnt or bare ground without flames, and step 10 has the dangers."
+        },
+        {
+          "text": "Step 10, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 11, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

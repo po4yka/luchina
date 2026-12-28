@@ -25,6 +25,15 @@
       "published": "2008-01-01",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "cdcls": {
+      "title": "Landslides and Mudslides and Your Safety",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/landslides-and-mudslides/about/index.html",
+      "region": "US",
+      "published": "2026-08-25",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -34,7 +43,7 @@
   },
   "scope": {
     "en": "For danger from a slope, a stream or a river during or after heavy rain, an earthquake or a wildfire.",
-    "ru": "Для опасности со стороны склона, ручья или реки во время или после сильного дождя, после землетрясения или лесного пожара."
+    "ru": "Для опасности со стороны склона, ручья или реки во время или после сильного дождя, землетрясения или лесного пожара."
   },
   "terms": {
     "en": "landslide mudflow debris flow mudslide slope rocks mud rain collapse",
@@ -43,8 +52,8 @@
   "steps": [
     {
       "text": {
-        "en": "If you see or hear a slide or mudflow near you, or officials tell you to go, leave at once. Save yourself, not your things. Do not wait until you are sure that a mudflow is coming: then it will be too late to get away safely.",
-        "ru": "Если рядом виден или слышен оползень или сель либо власти объявили эвакуацию, уходите сразу. Спасайте себя, а не вещи. Не ждите, пока убедитесь, что сель идёт на вас: тогда безопасно уйти уже не получится."
+        "en": "If you see or hear a slide or mudflow near you, officials tell you to go, or you feel that it is unsafe to stay at home, leave at once. Save yourself, not your things. Do not wait until you are sure that a mudflow is coming: then it will be too late to get away safely.",
+        "ru": "Если рядом виден или слышен оползень или сель, власти объявили эвакуацию или вам кажется, что дома оставаться опасно, уходите сразу. Спасайте себя, а не вещи. Не ждите, пока убедитесь, что сель идёт на вас: тогда безопасно уйти уже не получится."
       },
       "support": [
         {
@@ -63,32 +72,44 @@
     },
     {
       "text": {
-        "en": "If you are in its path, move uphill as fast as you can.",
-        "ru": "Если вы оказались на его пути, как можно быстрее поднимайтесь вверх по склону."
+        "en": "If you are in its path, move out of the path as fast as you can, to the nearest high ground away from it. If rocks and mud are already close, run to the nearest shelter and take cover, if possible under a strong table or other strong furniture.",
+        "ru": "Если вы на его пути, как можно быстрее уходите с этого пути в сторону, на ближайшее высокое место. Если камни и грязь уже близко, бегите в ближайшее укрытие и, если можно, спрячьтесь под прочным столом или другой прочной мебелью."
       },
       "support": [
         {
-          "source": "readyland",
-          "passage": "During a Landslide"
+          "source": "cdcls",
+          "passage": "Move to the nearest high ground in a direction away from the path."
+        },
+        {
+          "source": "cdcls",
+          "passage": "If rocks and debris are approaching, run for the nearest shelter"
+        },
+        {
+          "source": "cdcls",
+          "passage": "run for the nearest shelter and take cover (if possible, under a desk, table, or other piece of sturdy furniture)"
         }
       ]
     },
     {
       "text": {
-        "en": "Never cross a road with flowing water or mud. Never cross a bridge if you see a flow that comes near. Stay out of river valleys and low places.",
-        "ru": "Никогда не переходите и не переезжайте дорогу, по которой течёт вода или грязь. Никогда не идите и не езжайте по мосту, если видите, что приближается поток. Держитесь подальше от речных долин и низин."
+        "en": "Never cross a road with flowing water or mud. Never cross a bridge if you see a flow that comes near. Stay out of river valleys and low places. When you drive, watch for broken pavement, fallen rocks and mud.",
+        "ru": "Никогда не переходите и не переезжайте дорогу, по которой течёт вода или грязь. Никогда не идите и не езжайте по мосту, если видите, что приближается поток. Держитесь подальше от речных долин и низин. За рулём следите, нет ли на дороге разрушенного асфальта, упавших камней и грязи."
       },
       "support": [
         {
           "source": "readyland",
           "passage": "During a Landslide"
+        },
+        {
+          "source": "usgsD",
+          "passage": "Watch the road for\ncollapsed pavement, mud, fallen rocks"
         }
       ]
     },
     {
       "text": {
-        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. If you notice such signs, leave the dangerous place at once.",
-        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. Если заметили такие признаки, сразу уходите из опасного места."
+        "en": "Signs of danger: a rumble that gets louder, cracking trees, stones that knock together. A stream suddenly rises, falls or changes from clear to muddy. New cracks appear in walls or in the ground, doors jam, trees or poles lean. A small flow of mud or debris can come before a much larger one. If you notice such signs, leave the dangerous place at once.",
+        "ru": "Признаки опасности: нарастающий гул, треск деревьев, стук камней. Вода в ручье резко прибывает, убывает или становится мутной. Появляются новые трещины в стенах или земле, заедают двери, наклоняются деревья или столбы. За небольшим потоком грязи или обломков может прийти большой. Если заметили такие признаки, сразу уходите из опасного места."
       },
       "support": [
         {
@@ -98,25 +119,33 @@
         {
           "source": "readyland",
           "passage": "During a Landslide"
+        },
+        {
+          "source": "cdcls",
+          "passage": "A trickle of flowing mud may precede a larger flow"
         }
       ]
     },
     {
       "text": {
-        "en": "As soon as you are out of danger, call the emergency number and warn your neighbours.",
-        "ru": "Как только выйдете из опасного места, позвоните в экстренную службу и предупредите соседей."
+        "en": "As soon as you are out of danger, or if you cannot leave, call the emergency number and warn your neighbours.",
+        "ru": "Как только выйдете из опасного места или если не можете уйти, позвоните в экстренную службу и предупредите соседей."
       },
       "support": [
         {
           "source": "usgsD",
           "passage": "What to do if you suspect imminent landslide danger:"
+        },
+        {
+          "source": "usgsD",
+          "passage": "Evacuate, if possible"
         }
       ]
     },
     {
       "text": {
-        "en": "In heavy rain near slopes, do not go to sleep. Many people die in landslides while they sleep. Listen to the warnings. Think about leaving early if the road is safe: travel in a storm is also dangerous.",
-        "ru": "Во время сильного дождя рядом со склонами не ложитесь спать. Многие гибнут при оползнях во сне. Следите за предупреждениями. Подумайте, не уехать ли заранее, если дорога безопасна: в ливень ехать тоже опасно."
+        "en": "In heavy rain near slopes, do not go to sleep. Many people die in landslides while they sleep. Listen to the warnings. Think about leaving early if it is safe to do so: travel in a storm is also dangerous.",
+        "ru": "Во время сильного дождя рядом со склонами не ложитесь спать. Многие гибнут при оползнях во сне. Следите за предупреждениями. Подумайте, не уйти ли заранее, если это безопасно: в ливень передвигаться тоже опасно."
       },
       "support": [
         {
@@ -126,30 +155,46 @@
         {
           "source": "usgsD",
           "passage": "During Intense Storms:"
+        },
+        {
+          "source": "usgsD",
+          "passage": "consider leaving if it is safe to do so. Remember that travel"
         }
       ]
     },
     {
       "text": {
-        "en": "Afterwards, stay away from the slide: another slide or a flood can follow. Look for injured or trapped people near it, but do not go into the slide area. Show the rescuers where they are.",
-        "ru": "После схода держитесь подальше от этого места: может сойти ещё один оползень или начаться наводнение. Осмотритесь, нет ли рядом раненых или заваленных людей, но не заходите в зону оползня. Покажите спасателям, где люди."
+        "en": "Afterwards, stay away from the slide: another slide or a flood can follow. Look for injured or trapped people near it, but do not go into the slide area. Call for help and show the rescuers where they are. Give first aid if you are trained.",
+        "ru": "После схода держитесь подальше от этого места: может сойти ещё один оползень или начаться наводнение. Осмотритесь, нет ли рядом раненых или застрявших людей, но не заходите в зону оползня. Вызовите помощь и покажите спасателям, где люди. Если умеете, окажите первую помощь."
       },
       "support": [
         {
           "source": "readyland",
           "passage": "After a Landslide"
+        },
+        {
+          "source": "readyland",
+          "passage": "Check for injured and trapped persons near the slide"
+        },
+        {
+          "source": "usgsD",
+          "passage": "Give first aid if trained, and call for help"
         }
       ]
     },
     {
       "text": {
-        "en": "Report broken pipes, wires and damaged roads. Do not go back into the building until specialists have checked it and the ground around it.",
-        "ru": "Сообщите о повреждённых трубах, проводах и дорогах. Не возвращайтесь в здание, пока специалисты не проверят его и землю вокруг."
+        "en": "Report damaged pipes, wires, roads and railways to the authorities or utility companies. Do not go back into the building until specialists have checked it and the ground around it.",
+        "ru": "Сообщите властям или коммунальным службам о повреждённых трубах, проводах, дорогах и железнодорожных путях. Не возвращайтесь в здание, пока специалисты не проверят его и землю вокруг."
       },
       "support": [
         {
           "source": "readyland",
           "passage": "After a Landslide"
+        },
+        {
+          "source": "readyland",
+          "passage": "Report broken utility lines and damaged roadways and railways to appropriate authorities"
         }
       ]
     }

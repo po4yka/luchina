@@ -1,5 +1,55 @@
 {
   "content": "ec04042e2ef6b986",
-  "checks": [],
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ec04042e2ef6b986",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: No water quantity is given; the sources give one gallon per person per day, or 3-4 litres per person in winter and 5-6 in summer. A reader can pack far too little water for 3 days.",
+          "resolution": "No change. The quantity of water is in the guide \"Emergency water supply\", and a bag that a person carries has a limit of weight."
+        },
+        {
+          "text": "Step 2, both, low: 'Needs no cooking' / 'не нужно готовить' is not stated in the passages; they say non-perishable, canned and high-calorie food.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: Personal medical needs are missing: hearing aids and batteries, contact lens solution, medical devices and backup oxygen, cooling for refrigerated medicines, medical and insurance information.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: Some basic kit items are missing: dust mask, local maps, wrench or pliers, plastic sheeting and tape, matches in a waterproof container.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The source says a sleeping bag or warm blanket for each person; the card says 'a warm blanket' / 'тёплое одеяло', which can be read as one for the family.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, low: EN says 'For a child, add a book or a game', but RU says 'для ребёнка постарше', which limits the advice to an older child.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, en, low: 'The phone can go flat' is a British idiom that a stressed or non-native reader may not understand; 'the phone battery can run out' is clearer. The source also mentions loss of network and power.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: Addresses of reception points for affected people (and the out-of-town contact as such) are not asked for on the paper list.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: 'Near the exit' / 'у выхода' is not in the passages, which say a designated place ready for a quick departure. The source also says to decide who is responsible for the bag.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The source says to replace expired items as needed and to rethink needs every year; the card ties replacement to a yearly check, so medicines or food can stay expired for months.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

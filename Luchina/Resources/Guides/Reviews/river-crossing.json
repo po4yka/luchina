@@ -1,5 +1,287 @@
 {
-  "content": "dc5abf0c424c8280",
-  "checks": [],
+  "content": "9dcd8ccae54c2c0c",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f4f74536b96303c2",
+      "findings": [
+        {
+          "text": "Card, both, 2 high, 5 medium: The scope omits training routes, weather checks and trip planning.",
+          "resolution": "No change. This is preparation advice. The scope already limits the card to people who can cross, and step 1 rejects floods and danger signs."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 3 low: Danger-sign wording and the group discussion are shortened.",
+          "resolution": "No change. The signs match DOC and MSC, and 'if you are not sure, do not cross' covers doubt."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Waiting, shelter and contact details are shortened.",
+          "resolution": "No change. Step 1 applies again after waiting, and the rest is detail."
+        },
+        {
+          "text": "Step 3, both, 4 medium, 5 low: More details on choosing the crossing place are missing.",
+          "resolution": "No change. The main hazards, depth, pace and exit are on the card. The rest is detail for trained people."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The stick test is circular: the reader can speed up to keep level with the stick.",
+          "resolution": "Corrected. MSC says the current must be no faster than walking pace. The text now says to walk at normal pace and not to cross if the stick gets ahead, at the fastest place."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Nothing tells the reader to seal the things in the pack, although step 8 relies on the pack floating.",
+          "resolution": "Corrected. MSC says a sealed pack liner makes the pack help you float. One sentence is added; the belt is already in step 4."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 3 low: Dry bags for spares, duplicates and wording about clothes and devices.",
+          "resolution": "No change. These are preparation details, and 'loose' is close enough to 'baggy'."
+        },
+        {
+          "text": "Step 5, both, 5 high, 4 medium: Formation, leader, signal and child preparation details are missing.",
+          "resolution": "No change. The card is for people who have learned to cross. It gives the formation, the strongest person upstream, land practice and a return signal."
+        },
+        {
+          "text": "Step 5, both, 2 high: With children the card gives no number of adults.",
+          "resolution": "Corrected. MSC gives three adults per two children. 'Children go between adults' alone allows two adults with several children."
+        },
+        {
+          "text": "Step 6, both, 1 high, 4 medium, 1 low: Pole angle, stepping and trekking pole details are missing.",
+          "resolution": "No change. These are technique details. The card gives upstream placement, firm footing and the fallback."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium: Looking ahead and the solo retreat grip are missing.",
+          "resolution": "No change. These are technique details."
+        },
+        {
+          "text": "Step 7, both, 2 high: 'Go back' can make a group turn round in a current that is too strong.",
+          "resolution": "Corrected. MSC says that the group must then back out of the water. One sentence is added."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium, 1 low: Loss-of-footing wording omits calm, facing downstream and the exit point.",
+          "resolution": "No change. The card gives feet downstream and moving to the bank; the exit was checked in step 3."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 2 low: Shelter, food, warm drink and wording after the crossing.",
+          "resolution": "No change. Step 9 gives the action that matters: warm up and get dry."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "374f7375814ce7c3",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: The scope asks for learning but not experience.",
+          "resolution": "No change. The first check decided this; the scope limits the card to people who can cross."
+        },
+        {
+          "text": "Card, both, 1 high, 4 medium: Weather checks, planning and equipment are left out.",
+          "resolution": "No change. The first check decided this; preparation advice."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 2 low: The wording of the danger signs is narrower or heavy.",
+          "resolution": "No change. The signs match DOC and MSC, and 'if you are not sure, do not cross' covers doubt."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Waiting, shelter and contact details are shortened.",
+          "resolution": "No change. The first check decided this; step 1 applies again after waiting."
+        },
+        {
+          "text": "Step 3, both, 2 high, 4 medium, 4 low: More detail on choosing the crossing place is missing.",
+          "resolution": "No change. The card gives the main hazards, depth, pace and exit; in Russian 'бедро' is the thigh, and the pace rule is unconditional."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 3 low: Clothing and pack details are shortened.",
+          "resolution": "No change. Preparation detail; the step gives the chest strap, waist belt, device and sealed bag."
+        },
+        {
+          "text": "Step 5, both, 4 high, 2 low: Formation, leader and practice details are missing.",
+          "resolution": "No change. The first check decided this; the card is for people who have learned to cross and gives the formation, the strongest place, practice and a return signal."
+        },
+        {
+          "text": "Step 5, both, 1 high: The limit of five people for a line with children is missing.",
+          "resolution": "Corrected. Mountain Safety Council: at most five people. The step now has the limit."
+        },
+        {
+          "text": "Step 5, both, 2 high, 2 medium: Rules for groups with children are shortened.",
+          "resolution": "No change. The card gives the ratio and puts children between adults, so adults are at both ends; the maximum of five and the skill checks are detail for trained people."
+        },
+        {
+          "text": "Step 5, both, 1 high: There is no ban when somebody feels uncomfortable.",
+          "resolution": "No change. The scope and step 2 say not to cross if there is doubt or danger."
+        },
+        {
+          "text": "Step 6, both, 1 high, 5 medium, 1 low: Pole angle, stepping and trekking pole details are missing.",
+          "resolution": "No change. The first check decided this; technique detail, and the card gives the placement and the fallback."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium: Looking ahead and the retreat techniques are missing or general.",
+          "resolution": "No change. The first check decided this; step 7 says to go back and to back out if a turn is not possible."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 1 low: Loss-of-footing detail is left out.",
+          "resolution": "No change. The card gives feet downstream, moving to the bank and release of the pack; the exit was checked in step 3."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Warming after the crossing is shortened.",
+          "resolution": "No change. Step 9 gives the action that matters: get warm and dry."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "374f7375814ce7c3",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The card gives the ratio of three adults to two children but drops the limit of at most five people with children in the line, and that larger groups need several crossings. A reader can form one long line with many children.",
+          "resolution": "Corrected. Mountain Safety Council: at most five people. The step has the limit."
+        },
+        {
+          "text": "Step 5, both, 1 low: The card does not say to put strong people next to the upstream leader and at the downstream end, nor that the upstream person leads slowly, stops for anyone who slips and calls the retreat.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card does not say that crossing alone is more dangerous than in a group and is strongly discouraged for crossings with children.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card leaves out that a trekking pole at maximum length can be used if it is strong enough, and that the pole goes in at about 45 degrees upstream.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Some hazards to avoid at the crossing point are left out: side-streams, undercut banks, wrecked fences and, in glacial or pumice rivers, muddy or sandy areas.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The retreat advice does not say how a group turns round (one person at a time while the far end holds still).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not tell the reader to consider recent or forecast rain and snowmelt upstream, which can make the river rise within minutes.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9dcd8ccae54c2c0c",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The group line omits the requirement to place another strong person (adult, with children) at the downstream end.",
+          "resolution": "No change. Three adults for two children put an adult at each end of the line."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The card does not say that crossing alone is potentially dangerous and strongly discouraged, or that the group method is the safest; it presents solo crossing with a pole as an ordinary option.",
+          "resolution": "No change. The step tells the reader to cross together if there are other people."
+        },
+        {
+          "text": "Step 5, both, 1 low: How the line moves and retreats is missing: the upstream person leads slowly, stops when someone loses footing, decides to retreat, and the group turns one person at a time around an anchor.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: 'An even bottom without ... steep banks' mixes the bottom and the banks, and submerged branches, fences, undercut banks and side streams are left out from the obstacles.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Take off loose clothing' does not say to stow it in the pack, so a reader may discard clothes needed to warm up after the crossing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: No warning that rivers can rise quickly after rain or snowmelt, including rain upstream, so weather in the catchment should be checked.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, ru, 1 low: 'Не выше бедра' can be read as 'up to the hip', which is a higher limit than a stressed reader should take; the wording of the thigh limit is ambiguous.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The advice to stay as calm as possible and to move towards a chosen safe exit point is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9dcd8ccae54c2c0c",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: Experience is not named in the scope.",
+          "resolution": "No change. The scope is for people who have learned to cross, and says not to cross in doubt."
+        },
+        {
+          "text": "Card, both, 5 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 5 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 4 high: Details of the grip, the order in the line, the leader and the practice.",
+          "resolution": "No change. An earlier check decided this: the step gives the formation, the strongest place, practice and a signal to turn back."
+        },
+        {
+          "text": "Step 5, both, 3 high: The rules for groups with children are short.",
+          "resolution": "No change. An earlier check decided this: three adults for two children put an adult at each end, and the limit is five people."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 2 high: Children alone and the angle of the pole are not named.",
+          "resolution": "No change. Step 5 puts children between adults; step 6 says where to put the pole and to lean on it."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 2 high: The turn of a group and of a single person is not described.",
+          "resolution": "No change. The main action is to go back, or to back out if the current is too strong to turn."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 high: The step does not say to float to the chosen exit.",
+          "resolution": "No change. The step gives the safe position and says to move to the bank."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,205 @@
 {
-  "content": "387e10b8c66b0fb1",
-  "checks": [],
+  "content": "49353eb7e2224b9b",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c5a5dd2cb580d063",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 1 medium: The scope does not forbid indoor barbecues and several steps say only 'stove' though fireplaces are included.",
+          "resolution": "No change. The referral card is for flames without a chimney, and the scope names both stove and fireplace; 'stove' reads as covering the fire in either."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 1 low: Step 1 misses emergency symptoms, 'people' suggests several persons, and the Russian sentence is uneven.",
+          "resolution": "Corrected. NHS lists hard to breathe, confusion, loss of consciousness, weakness and chest or muscle pain as emergency signs. Step 1 lists them for any one person."
+        },
+        {
+          "text": "Step 1, both, 3 medium: Some milder symptoms are omitted and the call criteria are wider than NHS.",
+          "resolution": "No change. The card 'Carbon monoxide' has the full list; calling for any listed sign is the safe side."
+        },
+        {
+          "text": "Step 1, both, 2 high, 3 medium, 1 low: Not searching for the source, return conditions, stopping the appliance, medical advice, not driving and calling from outside are not said.",
+          "resolution": "No change. 'Go outside at once' and 'Do not go back in' cover the action; the rest is in the card 'Carbon monoxide', which also says not to drive yourself."
+        },
+        {
+          "text": "Step 1, both, 1 high: The step does not say that the gas cannot be smelled.",
+          "resolution": "No change. The triggers are the alarm and symptoms, so the action does not depend on smell; the sentence is an explanation."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 2 low: The step does not say 'shut down' or to check the venting, and uses 'flue' and 'заслонка'.",
+          "resolution": "No change. 'Put no more wood in' is how a reader stops a wood stove; venting is checked by the professional; the terms are understandable."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 1 low: Smoke alarms, battery backup, alarm testing and installation details are omitted.",
+          "resolution": "No change. These are preparation details or content of fire and carbon monoxide prevention cards."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The alarm places omit the hallway outside sleeping areas.",
+          "resolution": "Corrected. Health Canada calls it the most important place; it adds to the rooms with appliances and does not replace them."
+        },
+        {
+          "text": "Step 3, ru, 3 low: Russian 'жидком топливе' is wider than oil and two Russian phrases are slightly loose.",
+          "resolution": "No change. The wider word is safe and the sentences are read correctly."
+        },
+        {
+          "text": "Step 3, both, 2 high, 3 medium: Ventilation, sweeping before first use, venting inspection, snow at vents and installation are not said.",
+          "resolution": "No change. Yearly professional cleaning and inspection and the alarm cover the main risk; the rest is preparation detail."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: Clearance value and coverage, floor protection and emollients.",
+          "resolution": "No change. The clearance is on the conservative side and the other items are details."
+        },
+        {
+          "text": "Step 4, both, 1 high: No warning about children near the stove.",
+          "resolution": "Corrected. Massachusetts says never to leave children unattended near the stove."
+        },
+        {
+          "text": "Step 4, both, 1 high: No screen for an open fireplace, which the scope includes.",
+          "resolution": "Corrected. Massachusetts says to use a fireplace screen against sparks and embers."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Only three liquids are prohibited.",
+          "resolution": "Corrected. Massachusetts says not to use flammable liquids to start a fire; charcoal starter is then covered."
+        },
+        {
+          "text": "Step 5, both, 1 low: Smoke from an early closed damper is not mentioned.",
+          "resolution": "No change. The carbon monoxide reason is enough."
+        },
+        {
+          "text": "Step 5, ru, 1 low: Russian 'угли остыли' allows warm embers.",
+          "resolution": "Corrected. Massachusetts requires the embers to be cold, as the English says."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 4 low: Seasoning time, moisture meter, storage, hardwood, artificial logs, air forecast and local wood are omitted.",
+          "resolution": "No change. These are fuel preparation details."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 1 low: The list of prohibited fuel is not complete and 'ДСП' is an abbreviation.",
+          "resolution": "No change. 'Rubbish', painted or treated wood and the board materials cover the usual cases; 'ДСП' is a common Russian word."
+        },
+        {
+          "text": "Step 6, ru, 1 low: Russian 'пропитанную' is narrower than 'treated'.",
+          "resolution": "Corrected. EPA prohibits treated wood in general."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 3 low: Hot-fire advice, other chemicals and Russian wording of the door sentences.",
+          "resolution": "No change. 'Do not let the fire smoulder' and 'keep the doors closed' give the right action."
+        },
+        {
+          "text": "Step 8, both, 1 medium: The lid is not said to be metal.",
+          "resolution": "Corrected. Massachusetts requires a metal bucket with a metal lid."
+        },
+        {
+          "text": "Step 8, both, 1 high: The ash container is not said to be away from the house.",
+          "resolution": "Corrected. Massachusetts Department of Fire Services: outside on the ground away from the building. The step now says so."
+        },
+        {
+          "text": "Step 8, both, 2 low: Keeping the container covered and shovelling directly into it are not explicit.",
+          "resolution": "No change. 'A container with a lid' and 'put them in' are read that way."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49353eb7e2224b9b",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 1 low: Indoor barbecues and other fuels in the scope.",
+          "resolution": "No change. The scope sends flames without a chimney to another card."
+        },
+        {
+          "text": "Step 1, both, 1 high, 4 medium, 1 low: No smell of the gas, more symptoms, wider call rule and stopping the appliance.",
+          "resolution": "No change. The triggers are the alarm and symptoms, leaving at once is safe, and the card 'Carbon monoxide' has the full list."
+        },
+        {
+          "text": "Step 1, both, 1 high, 4 medium: Not searching for the source, return, medical advice and driving.",
+          "resolution": "No change. 'Go outside at once' and 'Do not go back in' cover the action; the card 'Carbon monoxide' has the rest."
+        },
+        {
+          "text": "Step 1, ru, 1 low: Russian list may read as several symptoms together.",
+          "resolution": "No change. The list ends with 'or' and reads as alternatives."
+        },
+        {
+          "text": "Step 2, both, 2 high, 2 medium, 1 low: Shutting down, checking the venting and the terms for the flue.",
+          "resolution": "No change. Putting no more wood in is how a reader stops a wood stove, and the professional checks the venting."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 5 low: Smoke alarms, alarm care and Russian wording.",
+          "resolution": "No change. Preparation details that do not change what the reader does in danger."
+        },
+        {
+          "text": "Step 3, both, 1 high, 5 medium, 4 low: Ventilation, sweeping, installation, vents under snow and crack wording.",
+          "resolution": "No change. Yearly professional cleaning and inspection and the alarm cover the main risk; the rest is preparation detail."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 3 low: Clearance wording, value and emollients.",
+          "resolution": "No change. The clearance is on the safe side and the rest is detail."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 3 low: Damper check, smoke and other fire starters.",
+          "resolution": "No change. The step says to open the damper and forbids liquids that burn."
+        },
+        {
+          "text": "Step 6, both, 1 high, 5 medium, 5 low: Seasoning of wood, storage and the full list of banned fuel.",
+          "resolution": "No change. Fuel preparation details; the step bans wet and fresh wood and the usual rubbish."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 4 low: Hot fire, door wording and air forecast.",
+          "resolution": "No change. 'Keep the doors closed' and 'do not let the fire smoulder' give the right action."
+        },
+        {
+          "text": "Step 8, both, 2 low: Lid on the container and shovelling.",
+          "resolution": "No change. A container with a lid is read as covered."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49353eb7e2224b9b",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: The source says to shut down the wood-burning appliance when there is a smell of smoke; 'put no more wood in the stove' is weaker and lets the fire continue to burn as before.",
+          "resolution": "No change. The step stops new wood, opens the flue and a window and calls a professional."
+        },
+        {
+          "text": "Step 3, both, 1 medium: No smoke alarm is mentioned, although the sources say to fit smoke alarms (on every level) as well as carbon monoxide alarms; a carbon monoxide alarm does not warn of fire.",
+          "resolution": "No change. The card is about the stove and carbon monoxide. The cards for a fire at home have the smoke alarm."
+        },
+        {
+          "text": "Step 1, both, 1 low: 'Do not go back in' has no end condition and no advice to get a medical check: the sources say to return only after medical advice and after a professional has fixed the problem.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: Tiredness, flushing of the face and loss of vision are left out of the poisoning signs.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card does not say to check the chimney system, or not to use the stove again until a professional has checked it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Testing the alarm and changing its batteries are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Coloured magazine pages, manure, asbestos and animal remains are not in the list of things not to burn, and no warning is given about wax or manufactured logs in a closed stove.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, ru, 1 low: 'натуральной растопкой' is unclear; 'натуральными средствами для розжига' is easier to understand.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

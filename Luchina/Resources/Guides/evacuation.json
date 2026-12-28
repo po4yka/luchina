@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.walk.departure",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -97,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "If officials tell you to leave or you see danger, leave at once. If the danger is close, do not collect your things.",
-        "ru": "Если власти велят уходить или вы видите опасность, уходите сразу. Если опасность близко, не собирайте вещи."
+        "en": "If officials tell you to leave or you see danger, leave at once. If the danger is close, do not collect your things. If officials tell you to stay inside, stay inside.",
+        "ru": "Если власти велят уходить или вы видите опасность, уходите сразу. Если опасность близко, не собирайте вещи. Если власти велят оставаться в помещении, оставайтесь."
       },
       "support": [
         {
@@ -116,6 +116,10 @@
         {
           "source": "tsunamiready",
           "passage": "Survive DURING"
+        },
+        {
+          "source": "chemready",
+          "passage": "During an Incident"
         }
       ]
     },
@@ -222,7 +226,7 @@
     {
       "text": {
         "en": "Tell a contact in another city where you are going. Send a text message.",
-        "ru": "Сообщите близкому человеку в другом городе, куда вы едете. Отправьте сообщение."
+        "ru": "Сообщите близкому человеку в другом городе, куда вы едете. Отправьте текстовое сообщение."
       },
       "support": [
         {

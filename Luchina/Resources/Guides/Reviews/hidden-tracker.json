@@ -1,0 +1,85 @@
+{
+  "content": "0b193b3f8f3ec5af",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "33010055aec4d5cd",
+      "findings": [
+        {
+          "text": "Step 6, both: evidence must come before the tracker is disabled.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both: the reader must not confront the person, and it is not clear who the person is.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Steps 4 to 8, both: the changed identifier, the sound near the person, another safe phone for the scan, a tracker that was not found, Significant Locations and the link to the card on the phone.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "70a9def71e2d970e",
+      "findings": [
+        {
+          "text": "Step 10, ru, low: the text can mean that the reader must not find out who tracks them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, en, low: the sentence about access is not clear.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Steps 4, 6 and 7, both, medium: a caution before the sound and the settings, and a screenshot of the owner information.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0b193b3f8f3ec5af",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: the condition for the changed identifier, precise search and a caution for a monitored phone or a person nearby are missing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, medium: the screenshot of the owner information before the tracker is disabled is not repeated.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, ru, medium: a pronoun can mean the owner and not the tracker.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, medium: only Bluetooth is named as not hiding the tracker.",
+          "resolution": null
+        },
+        {
+          "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
+          "resolution": "Recorded, not changed. The text is frozen at the request of the owner."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}
