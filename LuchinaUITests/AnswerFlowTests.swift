@@ -84,12 +84,14 @@ final class AnswerFlowTests: XCTestCase {
         tap(any("answers.source"))
         XCTAssertTrue(app.webViews.staticTexts["Ferry"].firstMatch.appears(timeout: 10))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        // An urgent question shows the call first and never offers a generated text.
+        // An urgent question shows the call and its guide before the passages, and never offers a generated text.
         ask("he is not breathing")
         XCTAssertTrue(any("answers.urgent").appears())
         XCTAssertFalse(any("answers.write").exists)
-        XCTAssertTrue(any("answers.none").appears())
-        XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.none").frame.minY)
+        XCTAssertTrue(any("answers.urgent.guide").appears())
+        XCTAssertTrue(any("answers.review").appears())
+        XCTAssertLessThan(any("answers.urgent").frame.minY, any("answers.urgent.guide").frame.minY)
+        XCTAssertLessThan(any("answers.urgent.guide").frame.minY, any("answers.review").frame.minY)
         capture("urgent")
         // After a signed withdrawal, the app asks the same question again and the guide is not a source.
         ask("Choose a meeting point for the family")
