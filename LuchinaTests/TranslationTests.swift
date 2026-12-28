@@ -9,8 +9,9 @@ private let app = AppLocale(language: .english, region: "US")
 private struct EchoModel: AnswerModel {
     func write(_ prompt: any ModelPrompt) async throws -> String {
         let names = ["English", "Georgian"].filter(prompt.instructions.contains)
-        return (names + [prompt.text]).joined(separator: " ")
+        return (names + [(prompt as? TranslationPrompt)?.original ?? ""]).joined(separator: " ")
     }
+    func close() {}
 }
 
 @MainActor @Suite struct TranslationTests {
