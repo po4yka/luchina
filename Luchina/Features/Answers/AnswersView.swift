@@ -48,6 +48,13 @@ struct AnswersView: View {
     private var model: InstalledPackage? { AnswerModels.installed(store.installed.values) }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            // With large text, the question and its note fill the screen. The user must see the call without a scroll.
+            list.onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { proxy.scrollTo(app.resources.contacts.first?.id ?? EmergencyCall.noNumber, anchor: .bottom) } }
+        }
+    }
+
+    private var list: some View {
         List {
             Section {
                 TextField(app.text("Your question", table: "Answers"), text: $question, axis: .vertical)

@@ -100,6 +100,18 @@ final class AnswerFlowTests: XCTestCase {
         XCTAssertTrue(any("answers.none").appears())
     }
 
+    func testAnUrgentAnswerIsVisibleWithTheLargestText() {
+        launch("ru-GE", ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
+        app.openTab(4)
+        tap(any("answers.open"))
+        ask("Папа упал и не дышит")
+        // No scroll: the user does not know that there is more below.
+        XCTAssertTrue(any("answers.urgent").becomesHittable(timeout: 10))
+        Thread.sleep(forTimeInterval: 1)
+        XCTAssertLessThanOrEqual(any("answers.urgent").frame.maxY, app.tabBars.firstMatch.frame.minY + 1)
+        capture("urgent large text")
+    }
+
     func testTranslationExplainsWhatIsNotPossible() {
         // The simulator supports no pair at all, so this checks only the screen and its message, not the support for Georgian.
         launch("en-001", ["-translationSource", "en", "-translationTarget", "ka"])
