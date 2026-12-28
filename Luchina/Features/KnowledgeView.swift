@@ -175,11 +175,13 @@ struct KnowledgeView: View {
 }
 
 struct EmergencyCall: View {
+    /// The identity of the row without a number, for a scroll. The other rows have the number.
+    static let noNumber = "call.none"
     @Environment(\.appLocale) private var app
     var body: some View {
         let contacts = app.resources.contacts
         if contacts.isEmpty {
-            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary)
+            DetailLabel(title: app.regionName(app.region), detail: app.text("No verified emergency number for this region. Only general guides are available."), symbol: "info.circle", color: .secondary).id(Self.noNumber)
         }
         ForEach(contacts) { contact in
             if let url = URL(string: "tel:\(contact.number)") {

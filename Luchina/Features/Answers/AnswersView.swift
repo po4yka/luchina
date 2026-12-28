@@ -48,6 +48,16 @@ struct AnswersView: View {
     private var model: InstalledPackage? { AnswerModels.installed(store.installed.values) }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            // With large text, the question and its note fill the screen. The user must see the help without a scroll.
+            list.onChange(of: finder.result?.isUrgent == true ? number : 0) {
+                // An optional identity compiles, but it is not equal to the identity of a row.
+                if $1 > 0, let result = finder.result { proxy.scrollTo(result.help(app.resources.contacts), anchor: .bottom) }
+            }
+        }
+    }
+
+    private var list: some View {
         List {
             Section {
                 TextField(app.text("Your question", table: "Answers"), text: $question, axis: .vertical)
@@ -146,6 +156,8 @@ struct AnswersView: View {
                 NavigationLink(value: SearchTarget.guide(guide)) {
                     DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: .red)
                 }
+                .id(AnswerFinder.Result.firstGuide)
+                .accessibilityIdentifier("answers.urgent.guide")
             }
         }
     }

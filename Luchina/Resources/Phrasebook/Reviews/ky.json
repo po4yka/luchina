@@ -1,5 +1,5 @@
 {
-  "content": "264e9dd38089ebf7",
+  "content": "a35c3170d1177e02",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -53,7 +53,93 @@
           "resolution": "Changed to: Сураныч, мага аял киши жардам берсинчи."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "264e9dd38089ebf7",
+      "findings": [
+        {
+          "phrase": "exit",
+          "text": "(minor) asks for an exit door, slightly wordy. Alternative: 'Чыгуу жолу кайда?'",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(minor) the third-person imperative can sound like a demand even with '-чи'. Alternative: 'Мага аял киши жардам бере алабы?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here'. Better: 'Бул жерде жарадар киши бар.'",
+          "resolution": "Changed to: Бул жерде жарадар киши бар."
+        },
+        {
+          "phrase": "water",
+          "text": "(minor) the object is unmarked; 'Сууну кайдан алса болот?' or 'Кайдан суу алса болот?' is more natural word order.",
+          "resolution": "Changed to: Сууну кайдан алса болот?"
+        },
+        {
+          "phrase": "write",
+          "text": "(minor) no object, so it is unclear what to write. Better: 'Муну жазып бериңизчи.'",
+          "resolution": "Changed to: Муну жазып бериңизчи."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "264e9dd38089ebf7",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(minor) «Жашынса» specifically suggests hiding, which could lead someone to suggest a hiding place instead of a safe shelter. For shelter, use «Коркунучтан кайда баш калкаласам болот?»",
+          "resolution": "Changed to: Коркунучтан кайда баш калкаласам болот?"
+        },
+        {
+          "phrase": "water-safe",
+          "text": "(major) This can ask permission to drink the water. A positive answer might concern permission alone. To ask explicitly about safety, use «Бул сууну ичүү коопсузбу?»",
+          "resolution": "Changed to: Бул сууну ичүү коопсузбу?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "a35c3170d1177e02",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "a35c3170d1177e02",
+      "findings": [
+        {
+          "phrase": "exit",
+          "text": "(minor) This specifically asks for a door and may exclude an open exit or passage. For a general exit, use «Чыгыш кайда?»",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        },
+        {
+          "phrase": "in-danger",
+          "text": "(minor) The past-tense construction can describe a situation that has already occurred. To make the present danger explicit, use «Мен коркунучтамын.»",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        },
+        {
+          "phrase": "thanks",
+          "text": "(minor) «Рахмат» is common in everyday speech. The standard literary spelling is «Ыракмат.»",
+          "resolution": "Not changed: the usual form. A person of any gender is understood."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "a35c3170d1177e02"
+  }
 }

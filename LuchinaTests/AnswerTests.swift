@@ -425,6 +425,19 @@ func independentQuestions(_ language: String) async throws {
     }
 }
 
+@MainActor @Test func anUrgentAnswerScrollsToTheFirstHelp() throws {
+    let guide = try #require(Guide.catalog(english, library: everyGuide).first)
+    let numbers = AppLocale(language: .russian, region: "KZ").resources.contacts
+    #expect(numbers.count > 1 && AppLocale(language: .english, region: "001").resources.contacts.isEmpty)
+    var result = AnswerFinder.Result(question: "", isUrgent: true)
+    #expect(result.help([]) == EmergencyCall.noNumber)
+    result.danger = [guide]
+    #expect(result.help([]) == guide.id)
+    result.urgent = guide
+    #expect(result.help([]) == AnswerFinder.Result.firstGuide)
+    #expect(result.help(numbers) == numbers.first?.id)
+}
+
 @Suite struct GeneratedAnswerTests {
     private let evidence = [
         AnswerPassage(target: .record(.points), title: "Ferry", section: "Tickets", text: "A ferry ticket costs 4 coins. Children travel free of charge.", date: nil, isForModel: true),

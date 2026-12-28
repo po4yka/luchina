@@ -1,5 +1,5 @@
 {
-  "content": "7ab879210a5aaa02",
+  "content": "97a76d5d2e9f4cbd",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -28,7 +28,69 @@
           "resolution": "Replaced by one phrase for a son and one for a daughter."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "7ab879210a5aaa02",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here'. Better: 'Está aqui uma pessoa ferida.'",
+          "resolution": "Changed to: Está aqui uma pessoa ferida."
+        },
+        {
+          "phrase": "thanks",
+          "text": "(minor) wrong for a female speaker, who says 'Obrigada.' Give both or choose by speaker.",
+          "resolution": "Not changed: the usual form. A person of any gender is understood."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "7ab879210a5aaa02",
+      "findings": [
+        {
+          "phrase": "thanks",
+          "text": "(minor) Traditionally, a female speaker says «Obrigada». A gender-neutral alternative is «Agradeço.»",
+          "resolution": "Not changed: the usual form. A person of any gender is understood."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "97a76d5d2e9f4cbd",
+      "findings": [
+        {
+          "phrase": "thanks",
+          "text": "(minor) wrong for a female speaker, who says 'Obrigada'; give both ('Obrigado/Obrigada') or follow the speaker's gender.",
+          "resolution": "Not changed: the usual form. A person of any gender is understood."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "97a76d5d2e9f4cbd",
+      "findings": [
+        {
+          "phrase": "thanks",
+          "text": "(minor) Traditionally, a female speaker says « Obrigada. » For a single gender-neutral recording, use « Agradeço. »",
+          "resolution": "Not changed: the usual form. A person of any gender is understood."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "97a76d5d2e9f4cbd"
+  }
 }
