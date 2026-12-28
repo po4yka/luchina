@@ -1,0 +1,171 @@
+"""Keep every visual design tied to the source that the reviewer saw."""
+
+import contextlib
+import io
+import json
+from pathlib import Path
+import runpy
+import unittest
+from unittest import mock
+import warnings
+
+verifier = runpy.run_path(str(Path(__file__).resolve().parents[1] / "verify-guide-scenes.py"))
+
+
+class GuideSceneTests(unittest.TestCase):
+    def setUp(self):
+        self.groups, self.active = verifier["read"]()
+
+    def check(self):
+        return verifier["check"](self.groups, self.active)
+
+    def test_all_bundled_steps(self):
+        counts, families, waiting = self.check()
+        if waiting:
+            warnings.warn(f"{len(waiting)} guides need a new scene design: {', '.join(sorted(waiting))}")
+        files = (verifier["RESOURCES"] / "Guides").glob("*.json")
+        steps = sum(len(verifier["load"](file)["steps"]) for file in files if file.stem not in waiting)
+        self.assertEqual(sum(families.values()), steps)
+        self.assertEqual(sum(counts[group, "active"] for group in self.groups),
+                         sum(len(guide["steps"]) for guide in self.active.values()))
+
+    def test_discreet_designs_include_the_second_interface(self):
+        data = (verifier["RESOURCES"] / "Guides" / "after-assault.json").read_bytes()
+        shared = verifier["GUIDES"]
+        ordinary = shared["digest"](data, shared["interface"]())
+        self.assertNotEqual(ordinary, shared["content"](data))
+        source = json.loads(data)
+        guide = next(g["after-assault"] for g in self.groups.values() if "after-assault" in g)
+        # The bundled design can wait for a review after a text change. Only the code is under test here.
+        guide.update(version=source["version"], content=shared["content"](data), steps=guide["steps"][:1] * len(source["steps"]))
+        self.assertNotIn("after-assault", self.check()[2])
+        guide["content"] = ordinary
+        self.assertRegex(self.check()[2]["after-assault"], "stale design")
+
+    def test_a_changed_or_new_guide_waits_for_a_design(self):
+        self.groups["plan"]["go-bag"]["content"] = "stale"
+        self.groups["plan"]["go-bag"]["steps"].pop()
+        del self.groups["immediate"]["earthquake"]
+        waiting = self.check()[2]
+        self.assertRegex(waiting["go-bag"], "stale design for version")
+        self.assertEqual(waiting["earthquake"], "missing design")
+
+    def test_the_script_names_the_waiting_guides(self):
+        self.groups["plan"]["go-bag"]["content"] = "stale"
+        output = io.StringIO()
+        with (mock.patch.dict(verifier["main"].__globals__, read=lambda: (self.groups, self.active),
+                              check_people=lambda *_: (0, 0)),
+              mock.patch("sys.argv", ["verify-guide-scenes.py", "go-bag"]), contextlib.redirect_stdout(output)):
+            verifier["main"]()
+        self.assertRegex(output.getvalue(), "Warning: go-bag: stale design")
+
+    def test_missing_design_of_an_active_guide(self):
+        del self.groups["plan"]["meeting-point"]
+        with self.assertRaisesRegex(ValueError, "Missing designs"):
+            self.check()
+
+    def test_movement_storyboards(self):
+        boards, studies = verifier["read_people"]()
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 187))
+        for group, count in (("pair", 59), ("body", 85), ("hand", 43)):
+            self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
+        self.assertEqual(len(studies), 412)
+        self.assertEqual(len(boards["objects"]), 225)
+
+    def test_home_and_camp_studies_cover_each_visual_step_once(self):
+        guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
+                  "wildfire-near-home", "mercury-spill", "radiation-emergency", "strong-wind",
+                  "road-crash", "unexploded-device"}
+        self.assert_visual_coverage(guides, 85)
+
+    def test_outdoor_studies_cover_each_visual_step_once(self):
+        guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
+                  "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
+                  "tsunami", "lost-outdoors", "distress-signals"}
+        self.assert_visual_coverage(guides, 92)
+
+    def test_care_and_search_studies_cover_each_visual_step_once(self):
+        guides = {"armed-attack", "intruder-at-home", "kidnapped", "missing-child", "nosebleed",
+                  "ransom-demand", "robbery", "snake-bite", "tick-bite", "under-attack"}
+        self.assert_visual_coverage(guides, 59)
+
+    def test_personal_safety_studies_cover_each_visual_step_once(self):
+        guides = {"abuse-warning-signs", "after-assault", "after-sexual-assault", "after-strangulation",
+                  "being-followed", "danger-at-home", "help-someone-abused", "intimate-image-threats",
+                  "safer-meeting", "spiked-drink", "violence-at-home-now"}
+        self.assert_visual_coverage(guides, 31)
+
+    def assert_visual_coverage(self, guides, count):
+        _, studies = verifier["read_people"]()
+        expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
+                    for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
+        actual = [(row["guide"], row["step"]) for row in studies.values() if row["guide"] in guides]
+        self.assertEqual(len(expected), count)
+        self.assertCountEqual(actual, expected)
+
+    def test_a_study_needs_an_exact_visual_step(self):
+        for change, error in [
+            (lambda b, s: b["objects"].pop("tick-bite/3"), "without a storyboard"),
+            (lambda b, s: b["objects"].update({"nosebleed/2": "forwardSeat"}), "expected a nonhuman"),
+            (lambda b, s: s["roomSurvey"].update(step=4), "stale study"),
+            (lambda b, s: s["insideLatch"].update(content="old"), "stale study"),
+            (lambda b, s: b["objects"].update({"missing-child/5": "tickLift"}), "invalid study|stale study"),
+        ]:
+            with self.subTest(error=error):
+                boards, studies = verifier["read_people"]()
+                change(boards, studies)
+                with self.assertRaisesRegex(ValueError, error):
+                    verifier["check_people"](self.groups, boards, studies)
+
+    def test_text_first_cannot_enable_a_study(self):
+        boards, studies = verifier["read_people"]()
+        guide = next(g["tick-bite"] for g in self.groups.values() if "tick-bite" in g)
+        guide["steps"][2][2] = "Text first. Check the exact instruction."
+        with self.assertRaisesRegex(ValueError, "text steps cannot have a Debug study"):
+            verifier["check_people"](self.groups, boards, studies)
+
+    def test_each_movement_stays_with_its_source(self):
+        for change, error in [
+            (lambda b, s: b["body"].pop("earthquake/6"), "check storyboards"),
+            (lambda b, s: b["hand"]["go-bag/4"].update(view=" "), "incomplete storyboard"),
+            (lambda b, s: b["body"]["earthquake/6"].update(b["body"]["earthquake/4"]), "duplicate storyboard"),
+            (lambda b, s: b["pair"]["pets/1"].update(content="stale"), "stale storyboard"),
+            (lambda b, s: s["pillowCover"].update(step=6), "stale study"),
+            (lambda b, s: s["alarmPress"].update(step=True), "stale study"),
+            (lambda b, s: b["hand"]["go-bag/4"].update(scene=None), "without a storyboard"),
+        ]:
+            with self.subTest(error=error):
+                boards, studies = verifier["read_people"]()
+                change(boards, studies)
+                with self.assertRaisesRegex(ValueError, error):
+                    verifier["check_people"](self.groups, boards, studies)
+
+    def test_extra_step(self):
+        steps = self.groups["plan"]["share-status"]["steps"]
+        steps.append(steps[-1])
+        with self.assertRaisesRegex(ValueError, "incomplete design"):
+            self.check()
+
+    def test_missing_viewer_test(self):
+        self.groups["plan"]["meeting-point"]["steps"][1].pop()
+        with self.assertRaisesRegex(ValueError, "meeting-point/2: missing design or viewer test"):
+            self.check()
+
+    def test_stale_content_in_either_record(self):
+        for label in ("active", "design"):
+            with self.subTest(label=label):
+                groups, active = verifier["read"]()
+                record = active if label == "active" else groups["plan"]
+                record["share-status"]["content"] = record["meeting-point"]["content"]
+                with self.assertRaisesRegex(ValueError, f"stale {label}"):
+                    verifier["check"](groups, active)
+
+    def test_a_plan_cannot_enable_a_hidden_guide(self):
+        self.active["go-bag"] = self.groups["plan"]["go-bag"]
+        with self.assertRaisesRegex(ValueError, "Only bundled app guides"):
+            self.check()
+
+    def test_a_text_decision_never_enables_a_model(self):
+        self.groups["plan"]["share-status"]["steps"][2][2] = "Text first. Delivery is unknown."
+        with self.assertRaisesRegex(ValueError, "share-status/3: a text decision"):
+            self.check()
