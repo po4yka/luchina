@@ -34,6 +34,6 @@ Use Review and reminders to enable local alerts. A balance at or below your thre
 
 ## Prototype limits
 
-This version has no shared family account, automatic check-in, confirmation of SMS delivery or emergency dispatch integration. It does not include medical advice, a drug database or AI models. No map or book is available for download until a production key and a server exist. Recovery needs a trusted family iPhone and the code on paper, or a backup file and its key. The exchange between two physical iPhones is not verified. The app cannot replace a separate copy of the plan.
+This version has no shared family account, automatic check-in, confirmation of SMS delivery or emergency dispatch integration. It does not include medical advice or a drug database. A release does not show the answers to questions, because the [measured quality](ANSWERS.md#evaluation) does not reach the targets. The [packages](PACKAGES.md) for download have a map only for Georgia, and no book. Recovery needs a trusted family iPhone and the code on paper, or a backup file and its key. The exchange between two physical iPhones is not verified. The app cannot replace a separate copy of the plan.
 
 See [Architecture](ARCHITECTURE.md) for the implementation and [Verification](TESTING.md) for acceptance checks.
