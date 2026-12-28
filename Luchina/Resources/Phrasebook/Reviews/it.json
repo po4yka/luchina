@@ -1,5 +1,5 @@
 {
-  "content": "e9253af1fdf59081",
+  "content": "ceac7cdcacdf7c43",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -63,7 +63,57 @@
           "resolution": "Not changed: the sentence is polite, clear and short enough."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "e9253af1fdf59081",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "e9253af1fdf59081",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(minor) Slightly cumbersome and redundant. More natural: Dove posso mettermi al sicuro?",
+          "resolution": "Changed to: Dove posso mettermi al sicuro?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "ceac7cdcacdf7c43",
+      "findings": [
+        {
+          "phrase": "son",
+          "text": "(minor) can sound like having briefly lost sight of him; 'Mio figlio è scomparso' conveys that he is missing and urgent.",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        },
+        {
+          "phrase": "daughter",
+          "text": "(minor) can sound like having briefly lost sight of her; 'Mia figlia è scomparsa' conveys that she is missing and urgent.",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "ceac7cdcacdf7c43",
+      "findings": []
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "ceac7cdcacdf7c43"
+  }
 }

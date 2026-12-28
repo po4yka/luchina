@@ -1,5 +1,5 @@
 {
-  "content": "1e60474309ee5003",
+  "content": "55f0e9464225a39e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -48,7 +48,73 @@
           "resolution": "Changed to: თუ შეიძლება, ქალი დამეხმაროს. This text has no further check."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "1e60474309ee5003",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(minor) the verbal-noun construction is a little stiff. More natural: 'სად შემიძლია საფრთხისგან თავი შევაფარო?'",
+          "resolution": "Not changed: the meaning is clear."
+        },
+        {
+          "phrase": "understand",
+          "text": "(minor) 'არ მესმის' can also mean 'I can't hear', so the listener may just speak louder. Alternative: 'ვერ ვიგებ.'",
+          "resolution": "Changed to: ვერ ვიგებ, რას ამბობთ."
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here'. Better: 'აქ ადამიანია დაშავებული.'",
+          "resolution": "Changed to: აქ დაშავებული ადამიანია."
+        },
+        {
+          "phrase": "place",
+          "text": "(minor) 'ადგილას' is a locative ('at this place') form and 'მივიდე' suggests going on foot. Better: 'როგორ მივიდე ამ ადგილამდე?'",
+          "resolution": "Changed to: როგორ მივიდე ამ ადგილამდე?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "1e60474309ee5003",
+      "findings": [
+        {
+          "phrase": "understand",
+          "text": "(minor) Can also mean that the speaker cannot hear, prompting the listener to speak louder. For lack of comprehension, use „ვერ ვიგებ, რას ამბობთ.“",
+          "resolution": "Changed to: ვერ ვიგებ, რას ამბობთ."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "55f0e9464225a39e",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) 'უკან მომყვება' can sound like someone merely coming along behind me; 'ვიღაც მითვალთვალებს' or 'ვიღაც ამედევნა' shows unwanted pursuit.",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "55f0e9464225a39e",
+      "findings": []
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "55f0e9464225a39e"
+  }
 }

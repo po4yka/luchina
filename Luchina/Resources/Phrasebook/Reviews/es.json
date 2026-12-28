@@ -1,5 +1,5 @@
 {
-  "content": "23cebb65a3425ea3",
+  "content": "4c52346a5851af7b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -23,7 +23,52 @@
           "resolution": "Changed to: Por favor, indíquemelo en el mapa."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "23cebb65a3425ea3",
+      "findings": [
+        {
+          "phrase": "map",
+          "text": "(minor) 'lo' (it) has no referent if nothing was mentioned before; very small. Alternative: 'Por favor, muéstremelo en el mapa' or 'indíqueme en el mapa dónde está'.",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "23cebb65a3425ea3",
+      "findings": [
+        {
+          "phrase": "water-safe",
+          "text": "(minor) Could also ask whether drinking it is permitted. To specify safety, use «¿Es seguro beber esta agua?»",
+          "resolution": "Changed to: ¿Es seguro beber esta agua?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "4c52346a5851af7b",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "4c52346a5851af7b",
+      "findings": []
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "4c52346a5851af7b"
+  }
 }
