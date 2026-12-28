@@ -1,5 +1,5 @@
 {
-  "content": "bcb73ca46915d56d",
+  "content": "078560274f04547c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -237,7 +237,7 @@
       "findings": [
         {
           "text": "No step tells the captive that the kidnappers can notice the use of the phone.",
-          "resolution": "No official source for a captive says this. On 2026-12-28 the owner decided to leave the card without this advice. This is not an approval of the card."
+          "resolution": "On 2026-12-28 the owner first decided to leave the card without this advice, then decided to add an open call to the emergency number from Stanford University. See the later rounds. This is not an approval of the card."
         },
         {
           "text": "The interface warns only about the call history, and the title stays in the list. The line about a specialist in support for victims of violence fits this card only in part.",
@@ -262,6 +262,111 @@
         {
           "text": "Small details of the sources are missing, and some Russian words are narrower or wider than the English words.",
           "resolution": "Left as is. The meaning and the actions do not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "140eb682dcc55e10",
+      "findings": [
+        {
+          "text": "“With the sound of the phone off” in step seven can mean the silent switch, the volume of the call or the microphone.",
+          "resolution": "Changed to the volume of the call. See the tenth round."
+        },
+        {
+          "text": "The advice comes from one university page about 911, but the card gives it for each country.",
+          "resolution": "See the thirteenth round."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, the shared text and limits of the discreet mode, small details and Russian words.",
+          "resolution": "See the earlier rounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4ec6bf8feead7d45",
+      "findings": [
+        {
+          "text": "The volume of the call is not what the source says, and the reader lowers it only after the call starts.",
+          "resolution": "Correct. The words on the volume were removed."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, the shared text and limits of the discreet mode, small details and Russian words.",
+          "resolution": "See the earlier rounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a13ffcb70ce3c205",
+      "findings": [
+        {
+          "text": "The step omits the condition of the source that the phone is muted.",
+          "resolution": "Added again as “mute the microphone”, the usual meaning in a call."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, the shared text and limits of the discreet mode, small details and Russian words.",
+          "resolution": "See the earlier rounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c909bfe6a697e62a",
+      "findings": [
+        {
+          "text": "“Muted” in the source can also mean that the phone makes no sound.",
+          "resolution": "See the thirteenth round."
+        },
+        {
+          "text": "The Russian words for “without danger” and “leave the line open” are not natural.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, the shared text and limits of the discreet mode, small details and Russian words.",
+          "resolution": "See the earlier rounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "078560274f04547c",
+      "findings": [
+        {
+          "text": "“With the phone muted” is ambiguous. A muted microphone hides the voices from the operator, and the voice of the operator stays audible. The reader can think that a silent call is enough to bring help.",
+          "resolution": null
+        },
+        {
+          "text": "The advice comes from one university page about 911. In the United Kingdom a silent mobile call ends unless the caller presses 55 (Independent Office for Police Conduct). Step four of the guide violence-at-home-now says not to rely on a silent call (GOV.UK).",
+          "resolution": null
+        },
+        {
+          "text": "The call comes last in step seven, and the guide closes after a call.",
+          "resolution": "Left as is. The condition of BKA, page 33, comes directly before it. The second point is a known limit of the discreet mode."
+        },
+        {
+          "text": "Stanford advises to state clearly that the demands are the demands of the captors.",
+          "resolution": "Left as is. Step five follows BKA, page 30, for a call that the kidnappers permit."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, the shared text and limits of the discreet mode, small details and Russian words.",
+          "resolution": "See the earlier rounds."
         }
       ]
     }
