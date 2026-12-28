@@ -1,5 +1,5 @@
 {
-  "content": "978d5764a7507362",
+  "content": "dea0d6b0d60e7ab1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -160,6 +160,306 @@
       "date": "2026-12-26",
       "content": "a4c874922edd5393",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "978d5764a7507362",
+      "findings": [
+        {
+          "text": "Card, both, low: The title and instructions use CPR or СЛР without explaining the abbreviation. An untrained reader may not know what action it refers to.",
+          "resolution": "Corrected. The scope now explains CPR. Source: Adult basic life support, Rescue breaths."
+        },
+        {
+          "text": "Step 1, both, medium: The safety check covers only the rescuer. The source also requires ensuring the safety of the person in cardiac arrest and any bystanders.",
+          "resolution": "Corrected. Step 1 now names the person and people nearby. Source: Adult basic life support, Safety."
+        },
+        {
+          "text": "Step 2, both, low: The card puts calling before activating the speaker. The detailed source puts speaker activation first, although both require calling without delay.",
+          "resolution": "No change, the card already covers this. Both actions are in the same step, and the source asks for both without delay. Source: Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, 7, both, 1 medium, 1 low: The card did not say early that the operator helps to check the breathing and guides CPR.",
+          "resolution": "Corrected. Step 2 now says it. The operator can also send a helper to the nearest AED, and step 13 and 14 says to follow the operator. Source: Role of ambulance service call handlers."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to leave and call if nobody will come is a separate sentence without an explicit link to the no-phone or no-connection situation. A reader could apply it even when already connected to emergency services.",
+          "resolution": "No change, the card already covers this. The sentence follows directly after the condition \"alone and no phone or signal\". Source: Alerting the ambulance service."
+        },
+        {
+          "text": "Step 2, ru, low: «Зовите на помощь» is less explicit than the English instruction to shout for help. «Сходите вызвать помощь» is also awkward and less precise than saying to leave the person briefly to call the emergency service.",
+          "resolution": "No change, the card already covers this. Both Russian expressions lead to the same action: shout, then go and call as quickly as possible."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium: The CPR instruction and the side position did not repeat that the person does not respond, and \"immediately\" was missing.",
+          "resolution": "Corrected. Step 4 now has both conditions and \"immediately\". Sources: Three steps to save a life; First Aid, Recovery position."
+        },
+        {
+          "text": "Step 3, ru, medium: «Очень частое дыхание» means very rapid breathing and does not preserve the English description of panting. It introduces a speed criterion that the passage does not specify and may cause readers to miss panting that they do not consider very rapid.",
+          "resolution": "Corrected. The Russian text now describes panting and gives no speed. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, low: The card lists slow breathing and laboured breathing as separate signs. The source describes slow, laboured breathing together, so the card may broaden this example.",
+          "resolution": "No change, the card already covers this. For a person who does not respond, each kind of abnormal breathing leads to CPR, so two separate words are safe. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 3, both, low: The recovery-position instruction does not explicitly warn against turning a person with agonal breathing onto their side. The preceding description of abnormal breathing partly covers this warning.",
+          "resolution": "No change, the card already covers this. Step 4 names gasping as not normal, and the side position now needs clearly normal breathing. Source: First Aid, Recovery position."
+        },
+        {
+          "text": "Step 3, both, medium: The seizure instruction appears after the instructions to start CPR or turn the person onto their side. A reader following the steps in order may miss that breathing must be assessed once the seizure stops.",
+          "resolution": "No change, the card already covers this. Step 2 already asks for a breathing check before step 4. A seizure at the start of step 4 would delay the main action. Source: Recognising cardiac arrest."
+        },
+        {
+          "text": "Step card, 3, both, 2 low: The reassurance about harm to the person and the low risks for the helper is missing.",
+          "resolution": "No change, left out on purpose. Step 4 gives the action that follows from it: start CPR if in doubt. Source: Safety."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to move clothing comes after the instruction to place the hand. A reader who cannot see the breastbone needs to identify the landmark before positioning the hand, and the source also permits removing obstructing clothing.",
+          "resolution": "Corrected. The clothing sentence is now first in step 6. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, low: The card tells readers to interlock their fingers but omits the explicit warning to avoid applying pressure over the ribs.",
+          "resolution": "No change, the card already covers this. Interlocked fingers are the method that the source gives to keep pressure off the ribs. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The rule about a bed did not cover other soft surfaces, and \"press deeper\" had no condition and no clear target.",
+          "resolution": "Corrected. Step 7 now names other soft surfaces and says to press deeper only if the surface sinks. Source: High-quality chest compressions."
+        },
+        {
+          "text": "Step 5, both, 2 low: The rate of the rhythm is not in the source, and \"plays\" can mean that the rhythm already runs.",
+          "resolution": "No change, the card already covers this. The value 110 is inside the range of 100 to 120 from the source. A unit test measures the rate, and the button next to the text starts it."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to give just enough air for the chest to start rising preserves the volume guidance but omits the explicit warning against excessive ventilation.",
+          "resolution": "No change, the card already covers this. \"Just enough air to make the chest start to rise\" is the limit. Source: Rescue breaths."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the instruction to suspect a foreign body obstructing the airway if two attempts fail to ventilate the chest. It gives no guidance for this failure and no warning against blind finger sweeps.",
+          "resolution": "Corrected. Step 10 now says what to do after two failed attempts and forbids a blind search with a finger. Sources: Rescue breaths; First Aid, Choking in an adult."
+        },
+        {
+          "text": "Step 6, ru, medium: «Делайте 2 вдоха» can be understood as telling the rescuer to inhale twice. The English text specifies rescue breaths, and the Russian instruction should make clear that the rescuer gives two breaths to the person.",
+          "resolution": "Corrected. The Russian text now says \"искусственных вдоха\"."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to get and use an AED appears only after the full compression and rescue-breath instructions. Although it says to use the AED as soon as available, the sequence may suggest waiting to finish a CPR cycle before using an AED already at the scene.",
+          "resolution": "No change, the card already covers this. Step 11 and 12 says to use the AED as soon as it is available. The source also puts it after the start of CPR. Source: Three steps to save a life."
+        },
+        {
+          "text": "Step 7, both, low: The card uses the generic term 'defibrillator' or «дефибриллятор» without explaining that AED or АНД refers to an automated external defibrillator. An untrained reader may not understand which device the no-training instruction covers.",
+          "resolution": "No change, the card already covers this. Step 11 and 12 gives the usual name and the abbreviation and says that no training is needed. Source: Using an AED."
+        },
+        {
+          "text": "Step 7, both, low: The instruction to open the device is unconditional. The source says to open its case if present and to identify the power button if the device does not start automatically.",
+          "resolution": "No change, the card already covers this. Step 11 and 12 says to open the device and to turn it on if it does not start by itself. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 7, both, low: The card refers to pictures without saying that the pad-placement pictures are on the AED or its pads. A reader may look for illustrations in the app instead.",
+          "resolution": "Corrected. Step 11 and 12 now says that the pictures are on the device or the pads. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 7, both, medium: The card allows moving a bra when it interferes without explicitly requiring removal if it obstructs correct pad positioning. The source prioritises correct placement and bare-skin contact and permits leaving the bra in place only if both can be achieved quickly.",
+          "resolution": "No change, the card already covers this. Step 11 and 12 says to move or remove a bra if it prevents the correct position. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 7, both, low: With a helper present, the card says to continue compressions during pad attachment. The source says to continue CPR, which also includes rescue breaths for trained rescuers.",
+          "resolution": "Corrected. Step 11 and 12 now says CPR and not only compressions. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium: The card did not say to check that nobody touches the person before the shock, and that some AEDs give the shock by themselves.",
+          "resolution": "Corrected. Step 13 and 14 now says both. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 8, ru, medium: «Если разряд не нужен» does not explicitly say that the AED determines whether a shock is needed. The English version correctly ties restarting compressions to the AED advising no shock.",
+          "resolution": "Corrected. The Russian text now says that the device decides. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 8, both, medium: The final instruction not to stop CPR does not distinguish ending CPR from temporarily pausing it when the AED requests rhythm analysis. This can conflict with the earlier no-touch instruction and the continuous-compression instruction in step 6.",
+          "resolution": "No change, the card already covers this. The sentence before it says to follow the AED, which asks for each pause. Source: When and how to use an AED."
+        },
+        {
+          "text": "Step 8, both, low: The stopping conditions are combined in one long sentence with several alternatives. A stressed reader may have difficulty distinguishing the independent reasons to stop CPR from the individual signs of responsiveness.",
+          "resolution": "No change, the card already covers this. All conditions agree with the source. A list in one step keeps them together. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 8, ru, low: In «пока вас не сменят специалисты или не скажут остановиться», the subject of «не скажут» can be read as unspecified. The source requires the instruction to stop to come from professional help.",
+          "resolution": "Corrected. The Russian sentence now has one clear subject. Source: First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Card, both, low: The card omits the recommendation to consider the wellbeing of rescuers and bystanders and offer them support after the event.",
+          "resolution": "No change, left out on purpose. Support after the event does not change what a person must do now. Source: Safety."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7f6d01e67a13af5c",
+      "findings": [
+        {
+          "text": "Step card, 3, 5, 6, 7, both, 5 low: Points that the card already has: training condition, no side position for gasping, rhythm inside the range, amount of air, meaning of AED.",
+          "resolution": "No change, the card already covers this. Steps 4, 8, 9 and 11 and 12 say this. Sources: RCUK Adult, Rescue breaths, High-quality compressions, Using an AED."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 3 low: Order of speaker and call, satellite signal, condition for leaving, start after return.",
+          "resolution": "No change, the card already covers this. Step 2 asks for the call at once with the speaker; \"signal\" includes satellite; the leaving sentence follows the \"alone\" condition; step 4 says immediately. Source: RCUK Adult, Alerting the ambulance service."
+        },
+        {
+          "text": "Step 3, both, high: The CPR condition could cover a person who responds but breathes abnormally.",
+          "resolution": "Corrected. Step 4 now says: does not respond and does not breathe normally. Source: RCUK Adult, Three steps to save a life."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Abnormal breathing patterns and the check after a seizure.",
+          "resolution": "No change, the card already covers this. Same as the first check: each abnormal pattern leads to CPR, and step 2 already asks for a breathing check. Source: RCUK Adult, Recognising cardiac arrest."
+        },
+        {
+          "text": "Step 2, 3, 4, 6, 7, both, 9 low: Operator wording, reduced responsiveness, reassurance about harm, removal of clothing, firm surface, airway finger sweep, later medical check, nearest AED, exposing the chest.",
+          "resolution": "No change, left out on purpose. None changes what the helper must do during CPR; the recovery card covers reduced responsiveness."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to interlock the fingers omits the reason for doing so: avoiding pressure on the ribs. A reader may interlock the fingers while still pressing on the ribs.",
+          "resolution": "No change, the card already covers this. Interlocked fingers are the method of the source to keep pressure off the ribs. Source: RCUK Adult, High-quality chest compressions."
+        },
+        {
+          "text": "Step 6, both, medium: After two unsuccessful breaths, the instruction to continue compressions could be understood as switching permanently to compression-only CPR. The source directs trained rescuers to alternate 30 compressions with two breaths and does not specify a permanent switch after two failed attempts.",
+          "resolution": "Corrected. Step 10 now says to continue CPR, not only compressions, after two failed breaths. Source: RCUK Adult, Rescue breaths."
+        },
+        {
+          "text": "Step 7, both, high: AED retrieval and use first appear after the full compression and rescue-breath instructions. A reader following the numbered sequence could delay using an AED already available or sending a helper to retrieve one once CPR begins.",
+          "resolution": "No change, the card already covers this. Same as the first check: the source attaches the AED after the start of CPR. Source: RCUK Adult, Three steps to save a life."
+        },
+        {
+          "text": "Step 7, 8, both, 2 medium, 2 low: AED case, bra, analysis pauses, list of stop conditions.",
+          "resolution": "No change, the card already covers this. Steps 11 and 12 and 13 and 14 say to follow the AED, to move or remove a bra if it prevents pad placement, and list each stop condition. Source: RCUK Adult, When and how to use an AED; First Aid, Cardiac arrest."
+        },
+        {
+          "text": "Step 8, ru, low: «Сразу после разряда или если прибор сообщает, что разряд не нужен, снова начинайте нажатия» combines a time phrase and a conditional clause awkwardly. The placement of «сразу» makes the requirement to restart immediately less explicit when no shock is advised.",
+          "resolution": "Corrected. The Russian sentence now puts \"сразу\" with the restart of compressions. Source: RCUK Adult, restarting compressions."
+        },
+        {
+          "text": "Card, both, low: The interface labels for a check date and the absence of medical review could be confusing when displayed together. Neither language specifies what was checked, so readers may mistake the date for a medical review date.",
+          "resolution": "No change, left out on purpose. Interface text, not part of the card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "dea0d6b0d60e7ab1",
+      "findings": [
+        {
+          "text": "Step card, 6, both, 1 medium, 1 low: The condition \"trained\" does not say trained in rescue breaths.",
+          "resolution": "No change, the card already covers this. Scope and step 6 place the condition next to the breaths, so it reads as training for breaths."
+        },
+        {
+          "text": "Step 2, en, low: The card puts calling before activating the speaker. The source puts activating the speaker first.",
+          "resolution": "No change, the card already covers this. Step 2 asks for the call at once and the speaker in one action."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to leave and call if nobody will come is not explicitly limited to the situation where the rescuer cannot call from the scene. A reader could leave the person even after successfully calling.",
+          "resolution": "No change, the card already covers this. The sentence follows the condition of no phone or signal in step 2."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly tell rescuers to reassess responsiveness and breathing when they return from calling for help. Step 3 gives the general CPR condition, but readers could rely on their earlier assessment.",
+          "resolution": "No change, the card already covers this. Step 3 gives the condition that applies on return."
+        },
+        {
+          "text": "Step 2, ru, low: In «сходите вызвать её», the pronoun «её» has an unclear antecedent because both «помощь» and «экстренная служба» precede it. The English instruction explicitly says to make a call.",
+          "resolution": "No change, the card already covers this. Either antecedent in step 2 leads to the same action, which is to go and call."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: The words for abnormal breathing are said to be broader or less clear.",
+          "resolution": "No change, the source does not support this. Step 3 names each pattern of the source as not normal for a person who does not respond."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to put the person on their back is not explicitly stated in the supplied passages.",
+          "resolution": "No change, the source does not support this. The hand position of the source on the breastbone needs the person on the back."
+        },
+        {
+          "text": "Step 4, en, 2 low: English style of step 4 is said to be less clear.",
+          "resolution": "No change, the source does not support this. The meaning of back and shoulders above the chest is clear."
+        },
+        {
+          "text": "Step 4, both, medium: The prohibition on moving the person to the floor is limited to beds. The source applies it to any soft surface and gives a bed as an example.",
+          "resolution": "No change, the card already covers this. Step 4 also names a soft surface in general."
+        },
+        {
+          "text": "Step 4, both, high: The card instructs rescuers to press deeper on a soft surface without the source's condition «if needed». Readers could increase compression depth even when the chest already moves the required distance or interpret this as an exception to the 6 cm maximum.",
+          "resolution": "No change, the card already covers this. Step 4 gives the aim that the chest goes down far enough, which is the condition, and step 5 keeps the 6 cm limit."
+        },
+        {
+          "text": "Step 4, ru, medium: «Чтобы опускалась сама грудь» omits the English qualification «far enough». It does not make clear that the chest itself must move the required distance despite movement of the soft surface.",
+          "resolution": "No change, the card already covers this. Step 4 says that the chest itself must go down and step 5 gives the distance."
+        },
+        {
+          "text": "Step 4, ru, low: «Если одежда мешает» does not specify that clothing must interfere with identifying the compression site. «Откройте середину груди» may suggest that exposing bare skin is necessary for compressions.",
+          "resolution": "No change, the card already covers this. Step 4 moves clothing only when it is in the way."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Second hand and interlocked fingers.",
+          "resolution": "No change, the card already covers this. Step 4 puts the other hand on top and interlocks the fingers, which is the source method against rib pressure."
+        },
+        {
+          "text": "Step 5, both, 2 low: Screen rhythm of 110.",
+          "resolution": "No change, the card already covers this. The value is inside the range of step 5 and the screen has its own start button."
+        },
+        {
+          "text": "Step 6, ru, low: «Вдувайте столько воздуха, чтобы грудь начала подниматься» conveys the target but gives less emphasis to the upper limit than «just enough». The source explicitly warns against excessive ventilation.",
+          "resolution": "No change, the card already covers this. Step 6 sets the limit with just enough air."
+        },
+        {
+          "text": "Step 7, ru, low: «После 2 попыток вдоха» could refer to the person's own attempts to inhale. The source means two unsuccessful attempts by the rescuer to deliver rescue breaths.",
+          "resolution": "No change, the card already covers this. Step 7 follows the rescue breaths of step 6."
+        },
+        {
+          "text": "Step 7, both, medium: The prohibition describes blindly searching the mouth with a finger. The source also prohibits blind sweeping attempts to remove an object from the airway, which a reader might distinguish from searching the mouth.",
+          "resolution": "No change, the card already covers this. Step 7 forbids a blind search with a finger and says to continue CPR."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: AED already present and the meaning of AED.",
+          "resolution": "No change, the card already covers this. Step 8 names the defibrillator and says to use it as soon as it is there."
+        },
+        {
+          "text": "Step 8, both, low: The card omits opening the AED case and the fact that some devices turn on automatically when opened. A reader may waste time looking for a power button on a device that is already on.",
+          "resolution": "No change, left out on purpose. Step 8 says to turn it on and follow it, and the case detail is left out."
+        },
+        {
+          "text": "Step 8, both, low: «Do what it says» and «делайте то, что он говорит» may suggest spoken instructions only. The source explicitly includes visual prompts.",
+          "resolution": "No change, the card already covers this. Step 8 says to do what the device says and step 12 to follow it."
+        },
+        {
+          "text": "Step 9, both, low: The card does not specify that the placement pictures are on the AED or its pads. Readers may look for an illustration in the emergency app instead.",
+          "resolution": "No change, the card already covers this. The pads that carry the pictures are in the hand at step 9."
+        },
+        {
+          "text": "Step 9, 10, both, 1 medium, 1 low: Bra rule and shock button.",
+          "resolution": "No change, the card already covers this. Step 9 moves the bra only if it is in the way and step 10 lets the device name the button."
+        },
+        {
+          "text": "Step 12, both, low: The unconditional wording «Do not stop CPR until» may appear to conflict with the AED's instructions to pause CPR for repeated rhythm analysis. Step 10 covers the no-touch rule, but the source also explicitly describes these recurring pauses.",
+          "resolution": "No change, the card already covers this. Step 10 gives the pauses and step 12 says to follow the AED."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dea0d6b0d60e7ab1",
+      "findings": [
+        {
+          "text": "Step 12, both, low: The step says when CPR may stop (the person speaks, opens the eyes, moves or breathes normally) but not what to do next, so a person who breathes normally but stays unresponsive may be left on the back. The pointer to the card 'Unconscious but breathing' appears only in step 3. Uncertain.",
+          "resolution": "No change, left out on purpose. Step 3 names the card for a person who breathes, and the operator stays on the line."
+        }
+      ]
     }
   ],
   "decision": null

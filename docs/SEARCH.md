@@ -29,7 +29,7 @@ The search uses the words in the language of the interface, in the language of t
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
 
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
-- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
+- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes. In the text of a guide, two words of five letters that differ only in the last letter are not one word if one ends in a vowel and the other in a consonant. This rule is not for the title, the names and the terms. Thus "météo" does not find "meter".
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
 - It splits a French or Italian article from its word, so "l'eau" finds "eau".
 - Some words have one meaning in all languages: baby, child, pain, smell and "does not breathe". A baby is also a child. The word "child" has a small weight and does not make a guide urgent, because it does not tell the subject. "Not breathing" or "no pulse" is a meaning of its own, so an unconscious person who does not breathe gets the guide for resuscitation and not the recovery position. "Cannot breathe" does not have this meaning, because the person can be conscious. The words for a husband, a wife or a partner have no weight, because they tell who needs help and not what occurred.
@@ -66,7 +66,7 @@ The guides are about 80 short texts. The books have their own index, and the pla
 
 ## Control set
 
-[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1225 queries: 879 urgent texts, 219 other texts and 127 texts that have no guide. Each language has between 90 and 108 urgent texts with spelling errors, other word forms and other writing systems.
+[search-queries.json](../LuchinaTests/Fixtures/search-queries.json) has 1379 queries: 1014 urgent texts, 238 other texts and 127 texts that have no guide. Each language has between 102 and 125 urgent texts with spelling errors, other word forms and other writing systems.
 
 A reviewer who did not write the search made two sets of new queries in all nine languages, before the words of the search were read. All 80 guides were visible.
 

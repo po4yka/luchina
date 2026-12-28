@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "lungs.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "aid": {
       "title": "First Aid Guidelines 2025",
@@ -72,12 +72,6 @@
       "unit": "count",
       "source": "choke",
       "quote": "5 abdominal thrusts"
-    },
-    "first-breaths": {
-      "amount": 5,
-      "unit": "count",
-      "source": "pls",
-      "quote": "CPR instructions with 5 initial rescue breaths"
     }
   },
   "title": {
@@ -95,8 +89,8 @@
   "steps": [
     {
       "text": {
-        "en": "Suspect choking if the person suddenly cannot speak or cough, particularly during a meal, or if a child cannot speak, particularly while eating or playing. Ask: “Are you choking?” If the person can cough, encourage the person to keep coughing. Stay with the person and check if the cough gets weaker.",
-        "ru": "Возможно, человек подавился, если он внезапно не может говорить или кашлять, особенно во время еды, или если ребёнок не может говорить, особенно когда ест или играет. Спросите: «Вы подавились?» Если человек может кашлять, скажите ему, чтобы он продолжал кашлять. Не оставляйте его одного и следите, не слабеет ли кашель."
+        "en": "Suspect choking if the person suddenly cannot speak or cough, or a child cannot speak or cry aloud, particularly while eating or playing. Ask: “Are you choking?” If the cough is strong, do not give blows: let the person cough, stay and check if the cough gets weaker. For a child, have the emergency number called at once.",
+        "ru": "Заподозрите, что человек подавился, если он внезапно не может говорить или кашлять, а ребёнок — говорить или громко плакать, особенно за едой или игрой. Спросите: «Вы подавились?» Если кашель сильный, не бейте по спине: пусть кашляет, будьте рядом и следите, не слабеет ли кашель. К ребёнку сразу вызывайте экстренную службу."
       },
       "support": [
         {
@@ -115,8 +109,8 @@
     },
     {
       "text": {
-        "en": "If the person cannot breathe or cough, or the cough is silent or does not help, have somebody call the emergency number. If you are alone, call with the speaker on while you help.",
-        "ru": "Если человек не может дышать или кашлять либо кашель беззвучный или не помогает, попросите кого-нибудь позвонить в экстренную службу. Если вы одни, звоните по громкой связи и одновременно помогайте."
+        "en": "If the person cannot speak, cough or breathe in properly, or the cough is silent or does not help, shout for help and have somebody call the emergency number. Alone, call with the speaker on and keep helping. If the person does not respond, do not give blows: go to the CPR step for an adult or for a child.",
+        "ru": "Если человек не может говорить, кашлять или нормально вдохнуть либо кашель беззвучный или не помогает, зовите на помощь, пусть кто-то вызовет экстренную службу. Вы одни — звоните по громкой связи и помогайте. Нет реакции — не бейте, переходите к шагу о СЛР взрослому или ребёнку."
       },
       "support": [
         {
@@ -135,8 +129,8 @@
     },
     {
       "text": {
-        "en": "If the person cannot cough or coughing does not help, support the person’s chest with one arm and lean the person forward. For a child, you may have to kneel. Give up to {blows} blows between the shoulder blades with the heel of your other hand. Stop at once if the obstruction clears: the person coughs effectively, breathes loudly or cries.",
-        "ru": "Если человек не может кашлять или кашель не помогает, одной рукой поддерживайте грудь человека и наклоните его вперёд. Чтобы помочь ребёнку, вам, возможно, придётся встать на колени. Основанием ладони другой руки сделайте до {blows} ударов между лопатками. Сразу остановитесь, если дыхательные пути освободились: человек хорошо откашливается, шумно дышит или плачет."
+        "en": "If the person is conscious but cannot cough well, give back blows. Stand behind (kneel for a child), support the chest with one arm and lean the person far forward. Strike firmly between the shoulder blades with the heel of your hand, up to {blows} times. Check after each blow. Stop if the object is out or the person coughs well, breathes loudly or cries.",
+        "ru": "Если человек в сознании, но кашляет слабо или не может кашлять, бейте по спине. Встаньте сзади, за ребёнком — на колени. Поддержите грудь рукой, сильно наклоните вперёд. Сильно бейте основанием ладони между лопатками, до {blows} раз, проверяя после каждого. Стоп, если предмет вышел или человек хорошо кашляет, громко дышит, плачет."
       },
       "support": [
         {
@@ -150,13 +144,17 @@
         {
           "source": "nlm",
           "passage": "To perform back blows"
+        },
+        {
+          "source": "nhs",
+          "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person is pregnant or has obesity, go to the next step. For all others, if the blows do not help, give up to {thrusts} abdominal thrusts. Stand behind the person and put your arms around the upper abdomen. Lean the person forward. Put your fist between the navel and the lower end of the breastbone, not on the ribs. Hold it with your other hand and pull sharply inwards and upwards. Stop at once if the obstruction clears.",
-        "ru": "Если помогаете беременной или человеку с ожирением, перейдите к следующему шагу. Всем остальным, если удары не помогли, сделайте до {thrusts} толчков в живот. Встаньте сзади и обхватите человека руками за верхнюю часть живота. Наклоните его вперёд. Поставьте кулак между пупком и нижним краем грудины, не на рёбра. Обхватите кулак другой рукой и резко тяните на себя и вверх. Сразу остановитесь, если дыхательные пути освободились."
+        "en": "If the blows do not help and the person is conscious, give abdominal thrusts; for a pregnant or obese person, go to the next step. Stand or kneel behind and lean the person forward. Put your fist between the navel and the breastbone, not on the ribs. Grasp it with your other hand and pull sharply in and up, up to {thrusts} times. Stop if the object is out or the person coughs well, breathes loudly or cries.",
+        "ru": "Не помогло, человек в сознании — толкайте в живот; беременным, при ожирении — следующий шаг. Встаньте сзади (за ребёнком — на колени), наклоните вперёд. Кулак между пупком и грудиной, не на рёбра, обхватите другой рукой. До {thrusts} раз резко тяните внутрь и вверх. Стоп, если предмет вышел, человек хорошо кашляет, громко дышит, плачет."
       },
       "support": [
         {
@@ -179,8 +177,8 @@
     },
     {
       "text": {
-        "en": "Only for a person who is pregnant or has obesity: if the blows do not help, give up to {thrusts} chest thrusts instead of abdominal thrusts. Stand behind the person and put your arms around the chest. Put your fist on the middle of the breastbone. Hold it with your other hand and pull firmly backwards. Stop at once if the obstruction clears.",
-        "ru": "Только для беременных и людей с ожирением: если удары не помогли, вместо толчков в живот сделайте до {thrusts} толчков в грудь. Встаньте сзади и обхватите человека руками за грудь. Поставьте кулак на середину грудины. Обхватите кулак другой рукой и с силой тяните на себя. Сразу остановитесь, если дыхательные пути освободились."
+        "en": "If a pregnant or obese person is conscious and the blows do not help, give up to {thrusts} chest thrusts instead. Stand behind, put your fist on the middle of the breastbone, grasp it with your other hand and pull firmly back. Stop if the object is out or the person coughs well, breathes loudly or cries.",
+        "ru": "Беременной или человеку с ожирением, если удары не помогли и человек в сознании, делайте до {thrusts} толчков в грудь. Встаньте сзади и поставьте кулак на середину грудины. Обхватите его другой рукой и сильно тяните на себя. Остановитесь, если предмет вышел или человек хорошо кашляет, громко дышит или плачет."
       },
       "support": [
         {
@@ -195,8 +193,8 @@
     },
     {
       "text": {
-        "en": "Alternate up to {blows} back blows and up to {thrusts} abdominal thrusts, or chest thrusts for a person who is pregnant or has obesity, until the obstruction clears or the person becomes unresponsive. Do not search the mouth blindly with a finger. If you clearly see an object in a child’s mouth, remove it with one movement.",
-        "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков в живот (беременным и людям с ожирением — в грудь), пока дыхательные пути не освободятся или человек не перестанет реагировать. Не ищите предмет во рту пальцем вслепую. Если во рту у ребёнка хорошо виден предмет, уберите его одним движением."
+        "en": "Alternate up to {blows} back blows and up to {thrusts} thrusts until the obstruction clears or the person becomes unresponsive. Check after each one. Stop if the object is out or the person coughs well, breathes loudly or cries. For the blows, a small child can lie face down on your lap, head supported.",
+        "ru": "Чередуйте до {blows} ударов по спине и до {thrusts} толчков, пока дыхательные пути не освободятся или человек не перестанет реагировать. Проверяйте после каждого. Остановитесь, если предмет вышел или человек хорошо кашляет, громко дышит или плачет. Для ударов маленького ребёнка можно положить лицом вниз себе на колени, поддерживая голову."
       },
       "support": [
         {
@@ -210,13 +208,21 @@
         {
           "source": "nlm",
           "passage": "First aid: cycles of back blows and thrusts"
+        },
+        {
+          "source": "nlm",
+          "passage": "To perform back blows"
+        },
+        {
+          "source": "nhs",
+          "passage": "How to give back blows, chest thrusts and abdominal thrusts"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person becomes unresponsive, start CPR and make sure that somebody has called the emergency number. For an adult, use the card “CPR for an adult”. For a child, start with {first-breaths} rescue breaths and use the card “CPR for a child or an infant”.",
-        "ru": "Если человек перестал реагировать, начинайте сердечно-лёгочную реанимацию (СЛР) и убедитесь, что экстренную службу вызвали. Взрослому помогайте по карточке «СЛР взрослому». Ребёнку сначала сделайте {first-breaths} искусственных вдохов и откройте карточку «СЛР ребёнку или младенцу»."
+        "en": "If an adult becomes unresponsive, start CPR at once. Make sure that somebody calls the emergency number. Use the card “CPR for an adult”. A child gets rescue breaths first: see the next step.",
+        "ru": "Если перестал реагировать взрослый, сразу начинайте сердечно-лёгочную реанимацию (СЛР). Убедитесь, что экстренную службу вызывают. Помогайте по карточке «СЛР взрослому». Ребёнку сначала нужны искусственные вдохи: смотрите следующий шаг."
       },
       "support": [
         {
@@ -226,13 +232,65 @@
         {
           "source": "pls",
           "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "Unconscious child with choking"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Airway and assessment of breathing"
         }
       ]
     },
     {
       "text": {
-        "en": "After abdominal thrusts, chest thrusts or chest compressions, a healthcare professional must examine the person, even if the person feels well. Injuries are possible. Get medical help for a child in every case, even if the object has come out. A part of the object can remain in the airway.",
-        "ru": "Если человеку делали толчки в живот или грудь либо нажатия на грудь, его должен осмотреть медицинский работник, даже при хорошем самочувствии. Возможны травмы. Ребёнку медицинская помощь нужна в любом случае, даже если предмет вышел. Часть предмета может остаться в дыхательных путях."
+        "en": "If a child becomes unresponsive, shout for help, make sure somebody calls the emergency number, and lay the child on a firm, flat surface. Remove an object from the mouth only if you clearly see it and can grasp it easily. Tilt the head back and lift the chin. Then open the card “CPR for a child or an infant” and start there with the rescue breaths.",
+        "ru": "Если перестал реагировать ребёнок, зовите на помощь, проследите, чтобы вызвали экстренную службу, положите его на ровную твёрдую поверхность. Уберите изо рта только хорошо видимый предмет, который легко захватить. Запрокиньте голову, приподнимите подбородок. Затем откройте карточку «СЛР ребёнку или младенцу» и начните там с искусственных вдохов."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "Unconscious child with choking"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Airway and assessment of breathing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not search the mouth blindly with a finger: this can push the object deeper. Remove an object from a child’s mouth only if you clearly see it and can grasp it easily. Make one attempt.",
+        "ru": "Не ищите предмет во рту пальцем вслепую: так можно протолкнуть его глубже. Доставайте предмет изо рта ребёнка, только если хорошо видите его и легко можете захватить. Делайте одну попытку."
+      },
+      "support": [
+        {
+          "source": "aid",
+          "passage": "Choking in an adult"
+        },
+        {
+          "source": "pls",
+          "passage": "Foreign body airway obstruction"
+        },
+        {
+          "source": "nhs",
+          "passage": "Tips on helping a choking child"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After thrusts or chest compressions, a healthcare professional must examine the person, even if the person feels well: injuries are possible. Get medical help for a child in every case, even if the object has come out: part of the object can remain in the airway.",
+        "ru": "После толчков или нажатий на грудь человека должен осмотреть медик, даже при хорошем самочувствии: возможны травмы. Ребёнку медицинская помощь нужна в любом случае, даже если предмет вышел: часть предмета может остаться в дыхательных путях."
       },
       "support": [
         {

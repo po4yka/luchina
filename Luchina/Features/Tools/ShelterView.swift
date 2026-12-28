@@ -77,7 +77,7 @@ struct ShelterView: View {
                 .accessibilityIdentifier("shelter.start")
             timeEntry
         } footer: {
-            Text(app.text("Go into shelter first. Then start the timer. It works without a network and after a restart.", table: "Shelter"))
+            Text(app.text("Follow the steps below first. Start the timer when you are in shelter. It works without a network and after a restart.", table: "Shelter"))
         }
     }
 

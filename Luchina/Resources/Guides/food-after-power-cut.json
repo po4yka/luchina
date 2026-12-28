@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "fork.knife",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "foodafter": {
       "title": "Keep Food Safe After a Disaster or Emergency",
@@ -52,6 +52,15 @@
       "published": "2026-03-04",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -84,6 +93,24 @@
       "unit": "fahrenheit",
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "veg": {
+      "amount": 6,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "Discard after held above 40°F (4°C) for 6 hours"
+    },
+    "hot-f": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
     }
   },
   "title": {
@@ -95,14 +122,14 @@
     "ru": "Как решить, какую еду выбросить, когда снова есть электричество."
   },
   "terms": {
-    "en": "food fridge freezer power cut spoiled throw away thawed refreeze",
-    "ru": "еда продукты холодильник морозильник испортились выбросить разморозилось заморозить снова отключение"
+    "en": "food fridge freezer power cut spoiled throw away thawed refreeze thermometer freezer infant formula",
+    "ru": "еда продукты холодильник морозильник испортились выбросить разморозилось заморозить снова отключение термометр морозильник детская смесь"
   },
   "steps": [
     {
       "text": {
-        "en": "Never taste food to check it. Food can make you ill even if it looks and smells normal. If it looks or smells unusual, or if you are not sure, throw it away.",
-        "ru": "Никогда не пробуйте еду, чтобы проверить её. Отравиться можно и едой, которая нормально выглядит и пахнет. Если вид или запах необычный или вы сомневаетесь, выбросьте."
+        "en": "Never taste food to check it: unsafe food can look and smell normal. Throw away food that looks, smells or feels unusual, is past its use-by date or is in a bulging or damaged can or jar. If you are not sure, throw it away.",
+        "ru": "Никогда не пробуйте еду для проверки: опасная еда может выглядеть и пахнуть нормально. Выбросьте еду с необычным видом, запахом или консистенцией, с вышедшим сроком «употребить до», из вздутой или повреждённой банки. Если не уверены, выбросьте."
       },
       "support": [
         {
@@ -116,13 +143,17 @@
         {
           "source": "foodchart",
           "passage": "Refrigerated Food and Power Outages"
+        },
+        {
+          "source": "botsigns",
+          "passage": "Do not eat food from tins that are bulging or damaged, or past its use-by date"
         }
       ]
     },
     {
       "text": {
-        "en": "From the fridge: if it had no power and no ice for {fridge} hours or more, throw away meat, sausage, fish, seafood, eggs, milk, yoghurt, soft cheese, cooked food, and cut fruit and vegetables.",
-        "ru": "Из холодильника: если он был без электричества и льда {fridge} часа или дольше, выбросьте мясо, колбасу, рыбу, морепродукты, яйца, молоко, йогурт, мягкий сыр, готовую еду, нарезанные овощи и фрукты."
+        "en": "If the fridge had no power for {fridge} hours or more and ice or gel packs did not keep it cold, throw away meat, poultry, sausage, fish, seafood, eggs, milk, cream, sour cream, yoghurt, soy products, soft, shredded or low-fat cheese, cooked food and leftovers, cut fruit, vegetables and greens, raw dough, fresh pasta, cream cakes, opened sauces, dressings and infant formula, vegetable juice and garlic in oil.",
+        "ru": "Если холодильник не работал {fridge} часа или дольше и лёд или гелевые пакеты не держали в нём холод, выбросьте мясо, птицу, колбасы, рыбу, морепродукты, яйца, молоко, сливки, сметану, йогурт, соевые продукты, мягкий, тёртый и нежирный сыр, готовую еду и остатки, нарезанные фрукты, овощи и зелень, сырое тесто, свежую пасту, кремовые торты, открытые соусы, заправки и детскую смесь, овощной сок, чеснок в масле."
       },
       "support": [
         {
@@ -137,10 +168,18 @@
     },
     {
       "text": {
-        "en": "Also throw away this food, from the fridge, the freezer or a cool box, if it was warmer than {cold} °C ({cold-f} °F) for {warm} hours or more, and in great heat after {heat} hour. Cooking does not make it safe.",
-        "ru": "Выбросьте такую еду из холодильника, морозильника или сумки-холодильника и тогда, когда она {warm} часа или дольше была теплее {cold} °C ({cold-f} °F), а в сильную жару уже через {heat} час. Варка и жарка не сделают её безопасной."
+        "en": "When the power is back, check temperatures with a thermometer. Throw away perishable food, wherever it was kept (for frozen fruit and vegetables, see the next step), if it was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more, or for {heat} hour in heat above {hot} °C ({hot-f} °F). From a cool box, also throw away thawed food without ice crystals, except frozen fruit and vegetables. If you do not know how long food was warm, throw it away. Cooking does not make it safe.",
+        "ru": "Когда дадут свет, проверьте температуру термометром. Скоропортящееся, где бы оно ни лежало (о замороженных фруктах и овощах — следующий шаг), выбросьте, если оно {warm} часа или дольше было при {cold} °C ({cold-f} °F) или теплее; в жару выше {hot} °C ({hot-f} °F) — {heat} час. Из сумки-холодильника выбросьте и оттаявшее без кристаллов льда, кроме замороженных фруктов и овощей. Время в тепле неизвестно — выбросьте. Тепловая обработка не спасёт."
       },
       "support": [
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        },
         {
           "source": "foodchart",
           "passage": "Refrigerated Food and Power Outages"
@@ -154,27 +193,15 @@
           "passage": "When the Power Goes Out"
         },
         {
-          "source": "foodpower",
-          "passage": "Once Power is Restored"
+          "source": "foodhot",
+          "passage": "Check Time and Temperatures"
         }
       ]
     },
     {
       "text": {
-        "en": "You can keep hard cheese, butter, bread, whole fruit and vegetables, jam and mustard.",
-        "ru": "Можно оставить твёрдый сыр, сливочное масло, хлеб, целые овощи и фрукты, варенье и горчицу."
-      },
-      "support": [
-        {
-          "source": "foodchart",
-          "passage": "Refrigerated Food and Power Outages"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "From the freezer: you can freeze or cook food again if it still has ice crystals or is at {cold} °C ({cold-f} °F) or below. Throw away ice cream and frozen yoghurt.",
-        "ru": "Из морозильника: продукты можно снова заморозить или приготовить, если в них ещё есть кристаллы льда или они не теплее {cold} °C ({cold-f} °F). Мороженое и замороженный йогурт выбросьте."
+        "en": "From the freezer, always throw away ice cream and frozen yoghurt, and vegetables warmer than {cold} °C ({cold-f} °F) for {veg} hours or more. Unless the steps above say to throw it away, refreeze or cook food with ice crystals or at {cold} °C ({cold-f} °F) or below. Refreeze fruit only without mould, slime or yeast smell. Cook kept meat, poultry, fish and eggs completely.",
+        "ru": "Из морозильника мороженое и замороженный йогурт выбрасывайте всегда, овощи — если они {veg} часов или дольше были теплее {cold} °C ({cold-f} °F). Если по шагам выше выбрасывать не нужно, продукты с кристаллами льда или не теплее {cold} °C ({cold-f} °F) можно заморозить снова или приготовить. Фрукты с плесенью, слизью или дрожжевым запахом не замораживайте. Мясо, птицу, рыбу и яйца доводите до полной готовности."
       },
       "support": [
         {
@@ -184,13 +211,17 @@
         {
           "source": "foodchart",
           "passage": "Frozen Food and Power Outages"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
         }
       ]
     },
     {
       "text": {
-        "en": "Throw away an open package of infant formula from the fridge.",
-        "ru": "Выбросьте открытую детскую смесь, которая стояла в холодильнике."
+        "en": "You can keep hard cheese in a block (not low-fat), butter, bread, whole fresh fruit and vegetables, jam and mustard, if they look and smell normal.",
+        "ru": "Твёрдый сыр куском (кроме нежирного), сливочное масло, хлеб, целые фрукты и овощи, джем и горчицу можно оставить, если вид и запах обычные."
       },
       "support": [
         {
@@ -201,8 +232,8 @@
     },
     {
       "text": {
-        "en": "If someone gets vomiting or diarrhoea after the food, use the card “Diarrhoea, vomiting and dehydration”. If someone sees double or blurred, has drooping eyelids or weak muscles, or finds it hard to speak, swallow or breathe, call the emergency number at once.",
-        "ru": "Если после еды началась рвота или понос, действуйте по карточке «Понос, рвота и обезвоживание». Если у человека двоится или расплывается в глазах, опускаются веки, слабеют мышцы или ему трудно говорить, глотать или дышать, сразу звоните в экстренную службу."
+        "en": "Call the emergency number at once for double or blurred vision, drooping eyelids, weak muscles, a part of the body that cannot move, trouble speaking, swallowing or breathing, or suspected botulism. Also call for a baby or child who is floppy, cries weakly, feeds badly or is unusually quiet or sleepy. Do not drive yourself. Use the card “Unsafe canned food and botulism”.",
+        "ru": "Сразу вызывайте экстренную службу, если двоится или расплывается в глазах, опущены веки, слабы мышцы, не двигается часть тела, трудно говорить, глотать или дышать или вы подозреваете ботулизм. Звоните и тогда, когда младенец или ребёнок обмяк, плачет слабо, плохо ест, необычно тих или сонлив. Не садитесь за руль сами. Действуйте по карточке «Опасные консервы и ботулизм»."
       },
       "support": [
         {
@@ -216,6 +247,26 @@
         {
           "source": "botsigns",
           "passage": "Immediate action required"
+        },
+        {
+          "source": "botsigns",
+          "passage": "In babies and young children, symptoms may also include:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If food may have caused vomiting, diarrhoea, stomach pain, fever, headache or body aches, get medical advice at once, even days or weeks after the meal. For vomiting or diarrhoea, use the card “Diarrhoea, vomiting and dehydration”.",
+        "ru": "Если еда могла вызвать рвоту, понос, боль в животе, жар, головную боль или ломоту, сразу обратитесь к врачу, даже если прошли дни или недели. При рвоте или поносе действуйте по карточке «Понос, рвота и обезвоживание»."
+      },
+      "support": [
+        {
+          "source": "foodpower",
+          "passage": "About Foodborne Illness"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Take Action"
         }
       ]
     }

@@ -69,14 +69,14 @@ final class ExperienceFlowTests: XCTestCase {
         // Here the request arrives before the app is active. The guides replace the step that returns after a call.
         tap(app.buttons["guide.burns"].firstMatch)
         app.buttons["guide.next"].tap()
-        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears())
+        XCTAssertTrue(app.secondStep.appears())
         app.sendToBackground()
         request("urgent")
         app.activate()
         XCTAssertTrue(app.navigationBars["Urgent"].appears(timeout: 12))
-        XCTAssertFalse(app.alerts.firstMatch.exists || app.navigationBars["Step 2 of 6"].exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists || app.secondStep.exists)
         app.buttons["public.close"].tap()
-        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears(timeout: 8))
+        XCTAssertTrue(app.secondStep.appears(timeout: 8))
     }
 
     /// The search shows a record of the plan above the tabs, and its field can contain a name.
@@ -193,7 +193,7 @@ final class ExperienceFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["Stop the rhythm"].appears(timeout: 4))
         back()
         XCTAssertTrue(app.buttons["public.close"].appears())
-        XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 3))
+        XCTAssertTrue(app.buttons["public.close"].stays(for: 3))
         capture("Urgent-after-rhythm")
         app.buttons["public.close"].tap()
         XCTAssertTrue(app.buttons["private.unlock"].appears())

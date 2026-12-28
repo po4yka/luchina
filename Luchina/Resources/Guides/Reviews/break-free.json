@@ -1,5 +1,5 @@
 {
-  "content": "289ffa4fb76b3ea9",
+  "content": "fcf97395ec920b42",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -244,6 +244,91 @@
         {
           "text": "Interface: The notices say that no medical professional and no victim-support specialist reviewed the card. No notice says that no self-defence instructor checked the techniques, although these are the main content.",
           "resolution": "Not changed here. The format has no such notice. The pull request says that no instructor checked the techniques."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "289ffa4fb76b3ea9",
+      "findings": [
+        {
+          "text": "Step 9, both, major: \"If you cannot get out now, wait for a better moment\" and \"A weak attempt can be worse than no attempt\" apply to every hold on the card, including the two neck holds in steps 4 and 5. A person who is being strangled cannot wait; the step needs an exception that says to keep trying while the neck is squeezed.",
+          "resolution": "Corrected. The step now tells the reader to continue while the neck is squeezed."
+        },
+        {
+          "text": "Step 8, both, minor: The card says nothing about the other leg. The source positions the opposite-side knee before the hip thrust, to avoid a leg hook by the attacker; without a bent second leg the push and roll are weaker and can fail.",
+          "resolution": "Corrected. The step now says to bend both knees."
+        },
+        {
+          "text": "Step 8, both, minor: The card does not say that the roll ends with the reader on top, on the knees. It goes from \"roll\" to \"The attacker's legs can still hold you\", so a reader may not understand the position or how to get up from it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: The card does not say to use both hands on the one arm (one on the wrist, the other behind the elbow). A frightened reader can try to do this with one hand.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: The source uses this move when the attacker puts the hands or arms into a choke, with knees and feet on the ground near the ribs. The card gives no such condition, so the reader does not know that the move needs an arm within reach.",
+          "resolution": "Corrected. The step now says to take an arm that comes near."
+        },
+        {
+          "text": "Step 2, both, minor: The card cites the asu wrist hold but uses only its \"do not pull back\" part. It omits the strong low stance, the lean forward and the elbow bend toward the attacker; a turn of the hand alone may not break a strong grip.",
+          "resolution": "Corrected. The step now starts with a firm stance."
+        },
+        {
+          "text": "Step 3, both, minor: \"Take hold of the hand that is held\" does not say clearly that this is the reader's own hand. The step describes a held wrist or forearm, so a frightened reader can take the attacker's hand instead; \"your own hand\" is clearer.",
+          "resolution": "Corrected. The step now says that it is the hand of the reader."
+        },
+        {
+          "text": "Step 3, both, minor: Step 2 says not to pull straight back, and step 3 says to pull sharply back and up. The difference (up, against the thumbs) is easy to miss under stress, and the two steps can look contradictory.",
+          "resolution": "Corrected. The step now names the upward direction first."
+        },
+        {
+          "text": "Step 4, both, minor: The step does not say what to do when the hold breaks. The source says that the release gives time to run, and this moment is short.",
+          "resolution": "Corrected. The step now says to run when the hold opens."
+        },
+        {
+          "text": "Step 4, both, minor: The only fallback for a hand choke is to bend the little fingers. The source calls this an \"annoying\" technique that is less dependable, and for a failed release it also names other targets such as the eyes, throat and knees.",
+          "resolution": "Corrected. The step now says that this is less reliable. The guide leaves out blows to the throat on purpose."
+        },
+        {
+          "text": "Step 5, ru, minor: English says \"push your chin down into the bend\", but Russian says only \"опустите подбородок\" (lower the chin). The Russian loses the force of the action that the card calls the most important.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, both, minor: The step joins two separate techniques: drop the weight (asu) and a rear kick to the knee (portland). No source gives this sequence, and a kick on one leg directly after a sharp sink with bent knees can make the reader fall.",
+          "resolution": "Corrected. The step now gives the two techniques as alternatives."
+        },
+        {
+          "text": "Step 6, both, minor: The step does not separate pinned arms from free arms, as the source does. With pinned arms the reader may not be able to hold the attacker's arm or reach the fingers.",
+          "resolution": "No change. The first technique, the stamp and the fingers do not need free arms in the sources."
+        },
+        {
+          "text": "Step 6, both, minor: The card covers a body hold only from behind. The source also gives a response to a body hold from the front, and a reader who is held that way finds nothing on the card.",
+          "resolution": "No change. The guide on blows covers a hold from the front."
+        },
+        {
+          "text": "Step 1, both, minor: The safety limits for practice (no pressure on the neck, no hits or kicks, no finger bending, a slow roll) are sensible, but neither cited passage contains them. The portland passage only tells the reader to practise often and with friends.",
+          "resolution": "No change. No source gives these limits. They only make practice safer, and the pull request names them."
+        },
+        {
+          "text": "Step 1, both, minor: \"When you use a move, shout loudly\" has no exception for the neck holds in steps 4 and 5, where the reader may be unable to shout and must first get air.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The card omits a danger sign that the source calls serious: the person wet or soiled themselves during the strangulation. A victim may hide this from embarrassment and not know that it shows a lack of oxygen.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, both, minor: In \"If the attacker has a weapon, only you can decide if you use them\", the word \"them\" (\"их\") is far from \"ways\" (\"способы\") and follows \"weapon\" (\"оружие\"). A reader can misread it as use of the weapon; \"these moves\" / \"эти приёмы\" is clearer.",
+          "resolution": "Corrected in the scope."
+        },
+        {
+          "text": "Scope, both, minor: The weapon sentence leaves the decision to the reader but gives none of the factors that the source lists, and does not say that survival without a fight is a correct result. The reader gets no help for the most dangerous case.",
+          "resolution": "Corrected in the scope."
         }
       ]
     }

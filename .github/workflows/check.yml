@@ -35,7 +35,7 @@ jobs:
             grep -qvE '\.md$|^(LICENSE|skills-lock\.json)$|^(docs|\.agents|\.claude)/' <<< "$files" || app=false
           fi
           parts='["fast"]'
-          [ "$FULL" = false ] || parts='["access", "plan", "flows"]'
+          [ "$FULL" = false ] || parts='["access", "maps", "plan", "flows"]'
           { echo "app=$app"; echo "parts=$parts"; } >> "$GITHUB_OUTPUT"
       - run: python3 scripts/verify-regions.py
       - run: ./scripts/verify-skills.py
@@ -49,8 +49,8 @@ jobs:
     needs: core
     if: needs.core.outputs.app == 'true' && !github.event.pull_request.draft
     runs-on: xcode-27
-    # The limit frees the runner if the job hangs. A part of the full tests needs about 45 minutes.
-    timeout-minutes: 60
+    # The limit frees the runner if the job hangs. A part of the full tests needs about 50 minutes.
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:

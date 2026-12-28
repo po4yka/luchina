@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "sensor.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "cobasics": {
       "title": "Carbon Monoxide Poisoning Basics",
@@ -61,16 +61,38 @@
       "published": "2026-12-26",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "outageko": {
+      "title": "정전 (Power Outages, Korean edition)",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/ko/power-outages",
+      "region": "US",
+      "published": "2025-10-28",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
-  "values": {},
+  "values": {
+    "away": {
+      "amount": 6,
+      "unit": "metre",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    },
+    "away-feet": {
+      "amount": 20,
+      "unit": "foot",
+      "source": "outageko",
+      "quote": "창문에서 최소 20피트(6미터)"
+    }
+  },
   "title": {
     "en": "Prevent carbon monoxide poisoning",
     "ru": "Как не отравиться угарным газом"
   },
   "scope": {
-    "en": "For a home with a stove, a fireplace, a boiler or another appliance that burns fuel. If an alarm sounds or someone feels ill, use the card “Carbon monoxide”.",
-    "ru": "Для дома с печью, камином, котлом или другим прибором, который сжигает топливо. Если сработал датчик или кому-то плохо, действуйте по карточке «Угарный газ»."
+    "en": "For a home with a stove, a fireplace, a boiler or another appliance that burns fuel. If a carbon monoxide alarm sounds or you think that someone has poisoning from this gas, get everyone into the fresh air at once, then use the card “Carbon monoxide”.",
+    "ru": "Для дома с печью, камином, котлом или другим прибором, который сжигает топливо. Если сработал датчик угарного газа или вы думаете, что кто-то им отравился, сразу выведите всех на свежий воздух, затем действуйте по карточке «Угарный газ»."
   },
   "terms": {
     "en": "carbon monoxide alarm detector stove chimney boiler fireplace service prevention damper embers",
@@ -79,8 +101,8 @@
   "steps": [
     {
       "text": {
-        "en": "Install a carbon monoxide alarm near each place where people sleep and in each room with an appliance that burns fuel. A smoke alarm does not find this gas.",
-        "ru": "Поставьте датчик угарного газа возле всех мест, где спят, и в каждой комнате с прибором, который сжигает топливо. Датчик дыма этот газ не обнаруживает."
+        "en": "Carbon monoxide has no smell and can kill. Put battery or battery-backup alarms for it near where people sleep, on every level and in each room with a fuel appliance. Test them and replace them on time. A smoke alarm does not detect it.",
+        "ru": "Угарный газ не пахнет и может убить. Поставьте его датчики с батарейкой у мест сна, на каждом этаже и в каждой комнате с топливным прибором. Проверяйте их и вовремя меняйте. Датчик дыма этот газ не обнаружит."
       },
       "support": [
         {
@@ -94,15 +116,15 @@
         {
           "source": "cohome",
           "passage": "Carbon monoxide alarms"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Test the alarm regularly. Change the batteries and the alarm when the manufacturer says so.",
-        "ru": "Регулярно проверяйте датчик. Меняйте батарейки и сам датчик в сроки, которые указал производитель."
-      },
-      "support": [
+        },
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
+        },
         {
           "source": "cohome",
           "passage": "Test carbon monoxide alarms regularly"
@@ -111,8 +133,8 @@
     },
     {
       "text": {
-        "en": "Each year, have a qualified specialist check the boiler, the stove and the heaters, and have the chimney cleaned.",
-        "ru": "Каждый год приглашайте специалиста проверить котёл, печь и обогреватели и прочистить дымоход."
+        "en": "A qualified specialist must install fuel appliances, service them each year, and check and clean chimneys.",
+        "ru": "Топливные приборы должен ставить и каждый год обслуживать квалифицированный мастер. Он же проверяет и чистит дымоходы."
       },
       "support": [
         {
@@ -122,13 +144,17 @@
         {
           "source": "cohome",
           "passage": "Regular appliance maintenance and inspections"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
         }
       ]
     },
     {
       "text": {
-        "en": "Before you light a stove or a fireplace, open the damper of the chimney. Close it only when the fire is out and the embers are cold. If you close it too early, carbon monoxide comes into the room.",
-        "ru": "Прежде чем топить печь или камин, откройте заслонку (вьюшку) дымохода. Закрывайте её, только когда огонь погас и угли остыли. Если закрыть раньше, угарный газ пойдёт в комнату."
+        "en": "Before you light a stove or fireplace, open the damper. Close it only when the embers are cold: a closed damper keeps the gas indoors.",
+        "ru": "Перед топкой печи или камина откройте заслонку. Закрывайте, только когда угли остыли, иначе газ скопится в доме."
       },
       "support": [
         {
@@ -139,8 +165,8 @@
     },
     {
       "text": {
-        "en": "Never use a grill, a camping stove or a generator in a home, a garage, a vehicle or a tent, even with open windows. For a generator, use the card “Use a generator safely”.",
-        "ru": "Никогда не пользуйтесь мангалом, туристической горелкой или генератором в доме, гараже, машине или палатке, даже с открытыми окнами. О генераторе читайте в карточке «Как безопасно пользоваться генератором»."
+        "en": "Never use a grill, camping stove or generator in a home, garage, shed, vehicle, camper or tent, even with open windows. Outdoors, keep them at least {away} metres ({away-feet} feet) from windows and doors, a generator also from vents, buildings and garages. Never burn charcoal indoors. See the card “Use a generator safely”.",
+        "ru": "Не пользуйтесь мангалом, грилем, туристической горелкой и генератором в доме, гараже, сарае, машине, кемпере и палатке, даже с открытыми окнами. На улице — не ближе {away} метров ({away-feet} футов) от окон и дверей, а генератор — и от отдушин, зданий и гаражей. Не жгите древесный уголь в помещении. О генераторе читайте в карточке «Как безопасно пользоваться генератором»."
       },
       "support": [
         {
@@ -152,15 +178,27 @@
           "passage": "Portable generators"
         },
         {
+          "source": "cobasics",
+          "passage": "Chimneys, charcoal, and portable appliances"
+        },
+        {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "outage",
+          "passage": "Using Appliances During Power Outages"
+        },
+        {
+          "source": "outageko",
+          "passage": "정전 시 가전제품 사용"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not heat the home with a gas oven or a gas cooker.",
-        "ru": "Не обогревайте дом газовой плитой или духовкой."
+        "en": "Do not heat with a gas cooker or oven, or use a stove or fireplace without a chimney or vent. Indoors, do not use flameless chemical heaters. Do not use kerosene, propane or oil heaters or lamps that are not made for indoor use.",
+        "ru": "Не грейтесь газовой плитой или духовкой и не топите печь или камин без дымохода. В помещении не используйте химические обогреватели без пламени. Обогреватели и лампы на керосине, пропане и жидком топливе берите только комнатные."
       },
       "support": [
         {
@@ -168,17 +206,13 @@
           "passage": "Oil and gas furnaces and other household appliances"
         },
         {
+          "source": "cobasics",
+          "passage": "Chimneys, charcoal, and portable appliances"
+        },
+        {
           "source": "outage",
           "passage": "Power Outage Tips"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not leave an engine running in a garage, even with the door open.",
-        "ru": "Не оставляйте двигатель включённым в гараже, даже с открытыми воротами."
-      },
-      "support": [
+        },
         {
           "source": "cohome",
           "passage": "Keep carbon monoxide out"
@@ -191,8 +225,28 @@
     },
     {
       "text": {
-        "en": "Stop using a gas appliance if its flame is yellow or orange and not blue, if there is soot or a brown stain near it, if the pilot light often goes out, or if the windows become wet inside more than usual. Call a specialist.",
-        "ru": "Не пользуйтесь газовым прибором, если пламя жёлтое или оранжевое, а не голубое, рядом есть копоть или коричневые пятна, часто гаснет запальник или окна изнутри запотевают сильнее обычного. Вызовите специалиста."
+        "en": "Do not run a vehicle or fuel engine in a garage or other closed space, even with the door open.",
+        "ru": "Не заводите двигатель машины или техники на топливе в гараже и другом закрытом помещении, даже с открытыми дверями."
+      },
+      "support": [
+        {
+          "source": "cohome",
+          "passage": "Keep carbon monoxide out"
+        },
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "cobasics",
+          "passage": "Automobile"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stop using a gas appliance that seems unsafe: yellow or orange flame (normal for some decorative and flueless ones), soot or stains, a pilot light that goes out, wetter windows. Turn it off if safe. Call a registered gas engineer; do not touch it until it is checked.",
+        "ru": "Не пользуйтесь газовым прибором, если пламя жёлтое или оранжевое (у некоторых декоративных и бездымоходных это норма), есть копоть или пятна, гаснет запальник, окна запотевают сильнее обычного или он кажется опасным. Если безопасно, выключите. Вызовите зарегистрированного газового мастера и до проверки не трогайте."
       },
       "support": [
         {
@@ -207,8 +261,24 @@
     },
     {
       "text": {
-        "en": "Keep vents, flues and chimneys clear. After heavy snow, check that snow or ice does not block them.",
-        "ru": "Следите, чтобы вентиляция и дымоходы не были забиты. После сильного снегопада проверьте, не закрыл ли их снег или лёд."
+        "en": "If you think that a gas appliance leaks carbon monoxide, get everyone outside into the fresh air at once, use the card “Carbon monoxide” and call the gas emergency service.",
+        "ru": "Если вы думаете, что из газового прибора идёт угарный газ, сразу выведите всех на свежий воздух, действуйте по карточке «Угарный газ» и звоните в аварийную газовую службу."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "How to prevent carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Air the rooms. Keep vents, chimneys and appliance outlets, also the dryer’s, clear of dirt, snow and ice.",
+        "ru": "Проветривайте. Следите, чтобы вентиляция, дымоходы и выхлопные отверстия приборов и сушилки не забивались мусором, снегом и льдом."
       },
       "support": [
         {

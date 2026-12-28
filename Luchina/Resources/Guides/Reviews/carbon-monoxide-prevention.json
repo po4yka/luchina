@@ -1,5 +1,283 @@
 {
-  "content": "c3c57608c4804087",
-  "checks": [],
+  "content": "1ab080e255b3cff0",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c3c57608c4804087",
+      "findings": [
+        {
+          "text": "Card, both, high: The scope directs readers to another card if an alarm sounds but omits the immediate instruction to leave the home and move to fresh air. Looking for another card could delay evacuation.",
+          "resolution": "Corrected. The scope says everyone into fresh air at once, then the card \"Carbon monoxide\". Source: Health Canada."
+        },
+        {
+          "text": "Step card, 1, both, 1 high, 2 medium: The alarm step missed the nature of the gas, backup power, sound, every level, certification and installation.",
+          "resolution": "Corrected. Step 1 gives the nature of the gas, backup power and every level. Source: CDC; NHS; Health Canada; Ready.gov."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: The alarm step missed the nature of the gas, backup power, sound, every level, certification and installation.",
+          "resolution": "No change, left out on purpose. Left out for length: loudness, hallways, certification and installation of alarms do not change the action in the home today."
+        },
+        {
+          "text": "Step 1, 2, both, 2 low: Smoke alarms were not requested and the expiry date was missing.",
+          "resolution": "No change, left out on purpose. Left out for length: installing smoke alarms is in the fire cards; \"replace them on time\" covers the expiry date."
+        },
+        {
+          "text": "Step 2, both, low: The card gives no specific reminder to check batteries in spring and fall or to record installation and replacement dates.",
+          "resolution": "No change, left out on purpose. A reminder method does not change what a person must do."
+        },
+        {
+          "text": "Step 3, both, 3 medium: Servicing was narrow, installation was missing and the Russian text lost \"qualified\".",
+          "resolution": "Corrected. Step 2. Source: CDC; NHS; HSE."
+        },
+        {
+          "text": "Step 3, both, low: The card requires annual cleaning of every chimney. The CDC allows an annual check or cleaning, while Health Canada specifically requires annual cleaning for wood-burning fireplaces.",
+          "resolution": "Corrected. Step 2 says that a specialist checks and cleans chimneys, which meets CDC and Health Canada."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits regular checks for leaks, cracks, damaged connections, blocked vents and corroded or disconnected vent pipes on gas appliances and outdoor fuel-burning equipment.",
+          "resolution": "No change, left out on purpose. Left out for length: checks of pipes for leaks are maintenance; step 2 has the yearly service."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not explicitly prohibit cooking or burning anything on a stove or fireplace that lacks ventilation. Opening a damper does not cover the separate requirement for proper venting.",
+          "resolution": "Corrected. Step 5 forbids burning without a chimney or vent. Source: CDC."
+        },
+        {
+          "text": "Step 4, both, low: The source instructs readers to check that the damper is open before lighting the fire. The card tells them to open it without explicitly checking that it is open.",
+          "resolution": "Corrected. Step 3 says to open the damper before lighting. Source: Massachusetts Department of Fire Services, Proper use."
+        },
+        {
+          "text": "Step 4, both, low: The warning mentions carbon monoxide entering the room but omits the accumulation of smoke as another consequence of a closed damper.",
+          "resolution": "No change, left out on purpose. Left out for length: that smoke also collects is seen at once; the gas is the danger."
+        },
+        {
+          "text": "Step 5, both, 2 high, 2 medium, 1 low: The outdoor distance, sheds, campers, charcoal and wider Russian words were missing.",
+          "resolution": "Corrected. Step 4. Source: Ready.gov; CDC; Health Canada. The metre value is that of Health Canada for the same 20 feet."
+        },
+        {
+          "text": "Step 5, 6, both, 1 medium, 1 low: Indoor heaters and lamps, the gas oven wording and the large pot were missing or unclear.",
+          "resolution": "Corrected. Step 5. Source: CDC; Health Canada; NHS."
+        },
+        {
+          "text": "Card, both, medium: The card omits the warning against using oversized cooking pots that cover more than one gas ring.",
+          "resolution": "No change, left out on purpose. Left out for length: the large pot is a rare case."
+        },
+        {
+          "text": "Step 7, both, high: The instruction is limited to garages and omits other enclosed spaces, including sheds. It also fails to explicitly prohibit starting fuel-powered equipment there, which readers may distinguish from leaving an engine running.",
+          "resolution": "Corrected. Step 6. Source: Health Canada; NHS; CDC, Automobile."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Closed spaces, the garage door and the exhaust check were missing.",
+          "resolution": "No change, left out on purpose. Left out for length: the garage door and the yearly exhaust check are preparation; step 6 forbids running the engine."
+        },
+        {
+          "text": "Step 8, both, 1 high, 4 medium: The flame exception, stains, the Russian list, switching off and the general suspicion were missing or unclear.",
+          "resolution": "Corrected. Step 7. Source: HSE, Carbon monoxide awareness and unsafe appliance."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to call a specialist omits the need to contact the gas emergency service immediately if a gas appliance is suspected of leaking carbon monoxide. Readers may arrange routine maintenance instead.",
+          "resolution": "Corrected. Step 8: fresh air and the gas emergency service at once. Source: NHS."
+        },
+        {
+          "text": "Step 9, both, 3 medium, 1 low: Snow timing and debris, ventilation, appliance outlets and cleaning were missing.",
+          "resolution": "Corrected. Step 9. Source: Health Canada; NHS."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "18b8322e748fbcd8",
+      "findings": [
+        {
+          "text": "Card, both, 4 high: Call from outside, do not look for the source, medical help, signs that need an ambulance.",
+          "resolution": "No change, the card already covers this. The scope sends everyone into fresh air and then to the card \"Carbon monoxide\", which has these actions."
+        },
+        {
+          "text": "Card, both, 2 medium: Stop appliances before leaving; homes without such appliances.",
+          "resolution": "No change, left out on purpose. Leaving at once is first; the scope names the homes this card is for."
+        },
+        {
+          "text": "Step 1, ru, low: «Угарный газ не видно» sounds awkward in this negative impersonal construction. «Угарного газа не видно» is clearer and more natural.",
+          "resolution": "Corrected. The Russian step 1 now has a correct negative construction."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, both, 5 medium, 8 low: Alarm placement and type, testing and replacement details, further appliances, venting, certification, the word stove.",
+          "resolution": "No change, left out on purpose. The card has the places, tests, replacement and yearly service; the rest changes no urgent action."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The yearly service did not need a specialist in English; the Russian told the reader to inspect chimneys.",
+          "resolution": "Corrected. Step 2 says who does the work in both languages. Source: CDC; NHS."
+        },
+        {
+          "text": "Step 5, both, high: The generator clearance is measured only from windows. The sources also require separation from doors, vents, attached garages and buildings, so the card could permit a generator immediately beside another opening or wall.",
+          "resolution": "Corrected. Step 4 keeps a generator away from doors, vents and buildings too. Source: Health Canada, Generator safety; CDC."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium, 1 low: Exactly the distance, exhaust direction, people and pets, other equipment, charcoal grills.",
+          "resolution": "No change, left out on purpose. Step 4 refers to the generator card for its rules."
+        },
+        {
+          "text": "Step 5, ru, low: «Уголь» can mean coal as well as charcoal. The English text and the specific CDC prohibition refer to charcoal, which is more precisely «древесный уголь».",
+          "resolution": "Corrected. The Russian step 4 says charcoal, so that it does not forbid a coal stove."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium, 3 low: Cooking, portable heaters, the word for oil, closed spaces outside the home, detached garage.",
+          "resolution": "No change, left out on purpose. The wording is the safe side."
+        },
+        {
+          "text": "Step 6, ru, 2 medium: The Russian named warming packs, and the exception for indoor models could apply to chemical heaters.",
+          "resolution": "Corrected. Step 5 has separate sentences for chemical heaters and for fuel heaters in both languages. Source: CDC."
+        },
+        {
+          "text": "Step 7, ru, 1 medium, 1 low: The Russian could mean only leaving an engine unattended, or that the reader inspects the exhaust.",
+          "resolution": "Corrected. Step 6 says not to run a vehicle or engine. Source: Health Canada; CDC, Automobile."
+        },
+        {
+          "text": "Step 7, both, medium: The annual exhaust inspection instruction omits trucks and does not explicitly require a mechanic. The Russian wording «проверяйте» particularly suggests that the reader can perform the inspection.",
+          "resolution": "No change, left out on purpose. Left out for length: the yearly exhaust check is preparation."
+        },
+        {
+          "text": "Step 7, 8, both, 2 medium: Driving with an open tailgate; smell from a gas refrigerator.",
+          "resolution": "No change, left out on purpose. Rare cases; the card is about the home, and step 7 gives the general signs."
+        },
+        {
+          "text": "Step 8, both, low: “Decorative gas fires” and «декоративных газовых каминов» are less precise than the source's exception for fuel-effect fires. Readers may have difficulty determining whether their appliance qualifies for the exception.",
+          "resolution": "No change, left out on purpose. The exception names the kind of appliance closely enough."
+        },
+        {
+          "text": "Step 8, ru, low: «Газового мастера с регистрацией» is awkward and does not clearly convey professional registration for gas work. It could be mistaken for ordinary personal or business registration.",
+          "resolution": "Corrected. Step 7 says registered gas engineer in clear words."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to turn off the appliance is unconditional and precedes the separate suspected-leak advice. A reader who also suspects poisoning may attempt to shut it down even when unable to do so safely, whereas the NHS qualifies this action with “if you can.”",
+          "resolution": "Corrected. Step 7 turns the appliance off only if this is safe. Source: NHS, What to do if you think you have carbon monoxide poisoning."
+        },
+        {
+          "text": "Step 9, both, 1 high, 1 medium: A suspected leak did not send everyone outside.",
+          "resolution": "Corrected. Step 8 gets everyone outside. Source: Health Canada; NHS."
+        },
+        {
+          "text": "Step 9, 10, both, 3 medium, 4 low: Fuel gas leak, gas service by country, airing, more equipment and faults, Russian word for vents, snow examples, smoking outdoors.",
+          "resolution": "No change, left out on purpose. The gas smell card covers a fuel leak; the rest changes no action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "74237697e3ba9720",
+      "findings": [
+        {
+          "text": "Card, both, medium: For suspected poisoning without an alarm, the card omits stopping the suspected appliance if possible before going outside. The NHS gives this step before evacuation, while Health Canada recommends immediate evacuation when an alarm sounds.",
+          "resolution": "No change, left out on purpose. Leaving at once is first; the sources differ only in the order for a suspected appliance."
+        },
+        {
+          "text": "Step card, 8, both, 2 medium: Calls after going outside",
+          "resolution": "No change, the card already covers this. The scope leads to the card Carbon monoxide and step 8 names the gas emergency call."
+        },
+        {
+          "text": "Step 1, 2, both, 1 medium, 3 low: Alarm loudness and schedule, registration and person for the service",
+          "resolution": "No change, left out on purpose. The card has test, replace, yearly service and step 7 names a registered engineer."
+        },
+        {
+          "text": "Step 1, ru, low: «С батарейкой» does not explicitly distinguish battery-powered alarms from alarms with battery backup, as the English version does.",
+          "resolution": "No change, the source does not support this. An alarm with a backup battery is also an alarm with a battery."
+        },
+        {
+          "text": "Step 2, both, low: Annual servicing is explicit for appliances, but the annual interval for chimney inspection or cleaning is unclear in English and absent in Russian. The sources specify annual chimney checks or cleaning and annual cleaning for wood-burning fireplaces.",
+          "resolution": "No change, left out on purpose. Yearly chimney checks are maintenance detail; step 2 asks for the check."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Damper wording",
+          "resolution": "No change, the source does not support this. Cold embers mean the fire is out and the word for otherwise is clear."
+        },
+        {
+          "text": "Step 4, both, medium: The card permits a generator exactly 20 feet from vents, windows and doors. CDC requires more than 20 feet from all three, although Ready.gov permits exactly 20 feet from windows and doors and Health Canada gives a minimum of 6 metres from buildings.",
+          "resolution": "No change, the card already covers this. Step 4 gives at least the distance of Ready.gov and Health Canada."
+        },
+        {
+          "text": "Step 4, 5, both, 1 medium, 3 low: Distance and bans are wider or narrower than one passage on other equipment",
+          "resolution": "No change, left out on purpose. The wider rule is safe and the listed equipment covers the usual cases."
+        },
+        {
+          "text": "Step 4, ru, medium: «Горелкой» means a burner generally and does not clearly identify a camping stove. A reader could miss the prohibition on using a portable camping cooker indoors or interpret it as a ban on ordinary indoor gas burners.",
+          "resolution": "Corrected. The Russian word for camping stove also means a ring of an ordinary gas cooker."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: Wording about indoor heaters, chimney and liquid fuel",
+          "resolution": "No change, the source does not support this. Each sentence is understandable and errs to the safe side."
+        },
+        {
+          "text": "Step 5, 6, both, 2 medium: Large pots and the garage door",
+          "resolution": "No change, left out on purpose. Left out for length (earlier decision)."
+        },
+        {
+          "text": "Step 6, ru, 1 high, 1 low: Russian step 6 forbids only starting an engine and uses an unclear term",
+          "resolution": "Corrected. English and the sources forbid running it in a closed place."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: Details of the warning signs of a gas appliance",
+          "resolution": "No change, left out on purpose. The signs in step 7 lead to the same action."
+        },
+        {
+          "text": "Step 9, both, 2 medium: Constant ventilation and check after snow storms",
+          "resolution": "No change, left out on purpose. Step 9 says to air and keep openings clear."
+        },
+        {
+          "text": "Step 9, both, low: «Appliance outlets» and «выхлопные отверстия» do not clearly identify exhaust vents that discharge outdoors. The English word «outlets» can also mean electrical sockets.",
+          "resolution": "No change, left out on purpose. The snow and ice in the same sentence show that outlets are openings."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "571400b090631525",
+      "findings": [
+        {
+          "text": "Step 3, en, medium: The phrase «or the gas collects indoors» after the instruction to close the damper can suggest that leaving it open causes gas to accumulate. The source identifies a closed damper as the danger.",
+          "resolution": "Corrected. The English sentence now says that a closed damper keeps the gas indoors."
+        },
+        {
+          "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, although Ready.gov allows at least 20 feet from windows and doors and Health Canada allows at least 6 metres from buildings. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, ru, medium: «Не держите включённым» can be understood as prohibiting prolonged running only. The NHS identifies starting engines in enclosed spaces as a risk, and Health Canada explicitly prohibits even turning on gas-powered equipment in a garage or shed.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now forbids to start the engine."
+        },
+        {
+          "text": "Step 9, both, high: The unconditional airing instruction can lead someone using an outdoor generator to open nearby or downwind windows and doors. Health Canada specifically says to close these openings and direct generator exhaust away from open windows and doors.",
+          "resolution": "No change, the card already covers this. The step about generators holds the distance from windows, doors and vents."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 16 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1ab080e255b3cff0",
+      "findings": [
+        {
+          "text": "Step 9, both, low: \"Air the rooms\" has no condition and comes right after the step for a suspected leak, so a reader could take it as part of that response and stay in or go back inside to ventilate; the passage means routine ventilation as prevention (uncertain).",
+          "resolution": "No change, left out on purpose. The step before says to leave and to use the card for an alarm."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

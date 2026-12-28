@@ -1,5 +1,5 @@
 {
-  "content": "633413495a1a6912",
+  "content": "c3b42dfe431fb871",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -20,6 +20,259 @@
       "version": 1,
       "date": "2026-12-26",
       "content": "633413495a1a6912",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "633413495a1a6912",
+      "findings": [
+        {
+          "text": "Card, both, medium: The scope appears to require a temperature of at least 38 °C. This may exclude infants with suspected fever for whom the source recommends urgent help even without a confirmed reading.",
+          "resolution": "Corrected. The scope includes a temperature that the reader thinks is high. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Card, both, 2 medium, 1 low: No way to recognise or measure fever.",
+          "resolution": "No change, left out on purpose. Left out for length: measuring is preparation; the scope and step 5 cover a temperature that the reader thinks is high."
+        },
+        {
+          "text": "Step 1, both, 3 high, 1 medium: Light, stiff neck and feeding wording was stronger or wrong.",
+          "resolution": "Corrected. Step 1. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 1, both, low: The card lists difficulty waking alone, while the source describes a child who is drowsy and hard to wake. This changes the stated combination of signs.",
+          "resolution": "No change, left out on purpose. \"Hard to wake\" alone is broader than \"drowsy and hard to wake\" and cannot delay a call. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 4 medium, 2 low: Tongue, brown skin, paler than usual, breathing examples, agitation and hands and feet were missing or inexact.",
+          "resolution": "Corrected. Step 2. Source: NHS fever, Immediate action."
+        },
+        {
+          "text": "Step 3, both, 6 high, 1 medium: Seizure call conditions, signs and timing were missing and the call came after a card link.",
+          "resolution": "Corrected. Step 3. Source: NHS febrile seizures, Immediate action and What to do."
+        },
+        {
+          "text": "Step 3, both, 3 high, 1 medium, 1 low: Protection and things not to do were missing.",
+          "resolution": "Corrected. Step 4. Care after the seizure and the hospital check are left to the card \"Seizure\" and the call for length. Source: NHS febrile seizures, What to do and Treatment."
+        },
+        {
+          "text": "Step 4, both, medium: The card limits action on suspected fever to situations without a thermometer. The source does not impose that restriction, so a caregiver who has a thermometer but doubts the reading may delay seeking help.",
+          "resolution": "Corrected. Step 5 applies with or without a thermometer. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 1 low: Other signs, not usual self, nappy wording, tears and priority of emergency signs.",
+          "resolution": "Corrected. Step 6. Source: NHS fever, Urgent advice."
+        },
+        {
+          "text": "Step 6, both, 3 low: Fluids, breastfeeding and checks; keeping the child at home is left out for length.",
+          "resolution": "Corrected. Step 7. Source: NHS fever, Do."
+        },
+        {
+          "text": "Step 7, ru, low: “Не укутывайте его слишком тепло” is less specific than the English instruction and may be understood as referring only to wrapping the child in blankets. The source explicitly covers both excessive clothing and bedclothes.",
+          "resolution": "Corrected. Step 8 names clothes and covers in Russian. Source: NHS fever, Don't."
+        },
+        {
+          "text": "Step 8, both, 4 medium, 3 low: Medicine conditions were inexact.",
+          "resolution": "Corrected. Steps 7 and 10. Sources: NHS fever, Do and Don't; febrile seizures, Preventing."
+        },
+        {
+          "text": "Step 9, both, 3 high: Weight limit, either condition and asthma were weaker than the source.",
+          "resolution": "Corrected. Step 9, placed before the permission. Source: NHS fever, Don't."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f242e212f37799d5",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The emergency criterion is reduced from being drowsy and hard to wake to being hard to wake alone. This removes one part of the source condition.",
+          "resolution": "No change, left out on purpose. As in the first check: hard to wake alone is broader and cannot delay a call."
+        },
+        {
+          "text": "Step 1, 2, both, 1 medium, 1 low: Stiff neck wording and skin colour examples.",
+          "resolution": "No change, left out on purpose. The card lists the colours of the source; no action changes."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Breathing examples looked joint and two Russian sentences had no main clause.",
+          "resolution": "Corrected. Step 2 (NHS fever, Immediate action)."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 1 low: A later seizure without a listed sign had no advice; more than one seizure and the list of cases were unclear.",
+          "resolution": "Corrected. Step 3 is a list of cases and ends with medical advice for any other seizure (NHS febrile seizures)."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: Fuller seizure description.",
+          "resolution": "No change, left out on purpose. No response covers loss of consciousness; the one-sided rule of the card is wider and safer."
+        },
+        {
+          "text": "Step 3, ru, medium: The comma before «ребёнок не реагирует» can make lack of response sound like a required accompanying symptom. The English version explicitly presents it as an alternative.",
+          "resolution": "Corrected. Russian step 3 says or before no response."
+        },
+        {
+          "text": "Step 4, both, medium: «Do not hold» and «не удерживайте» can be understood as prohibiting all physical support, including the instructed protection of the head. The source specifically prohibits trying to hold the child in place.",
+          "resolution": "Corrected. Step 4 says not to hold the child in place, and to protect the head (NHS febrile seizures)."
+        },
+        {
+          "text": "Step 4, both, medium: The mouth and throat check is narrowed to things that block or interfere with breathing. The source also requires checking for anything that might affect breathing, even before an obstruction is apparent.",
+          "resolution": "No change, the card already covers this. The card \"Seizure\", which step 3 names, checks response and breathing after the seizure."
+        },
+        {
+          "text": "Step 4, both, 2 low: Name of the recovery position and the linked card.",
+          "resolution": "No change, the card already covers this. The card \"Seizure\" sends a person who responds poorly to the card \"Unconscious but breathing\"."
+        },
+        {
+          "text": "Step 5, both, low: The suspected-fever condition is separated from both age groups and refers back to «such an infant» or «такого младенца». Readers may mistakenly apply it only to the second age group, whereas the source repeats it for each group.",
+          "resolution": "Corrected. Step 5 names both age groups (NHS fever, Urgent advice)."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 1 low: The list was unclear, omitted the seizure step, and Russian narrowed the nappy sign.",
+          "resolution": "Corrected. Step 6 (NHS fever, Urgent advice)."
+        },
+        {
+          "text": "Step 7, both, 3 low: Small measurement details.",
+          "resolution": "No change, left out on purpose. The leaflet of the thermometer covers them."
+        },
+        {
+          "text": "Step 7, ru, 3 low: Russian placement, repeat measurement and grammar.",
+          "resolution": "No change, left out on purpose. Left out for length: the measuring step was removed."
+        },
+        {
+          "text": "Step 8, 9, 11, both, 7 low: Course of the fever and wording of warnings.",
+          "resolution": "No change, left out on purpose. No change of action."
+        },
+        {
+          "text": "Step 11, ru, medium: «Принимайте, как сказано в инструкции» tells the person reading the card to take the medicine. The instruction should address giving it to the child, for example «Давайте ребёнку лекарство согласно инструкции».",
+          "resolution": "Corrected. Russian step 10 tells the reader to give the medicine."
+        },
+        {
+          "text": "Step 11, both, medium: «They do not prevent seizures» and «Они не предотвращают судороги» generalize the claim to all seizures. The source specifically says that paracetamol and ibuprofen do not prevent febrile seizures.",
+          "resolution": "Corrected. Step 10 limits the claim to seizures caused by fever (NHS febrile seizures, Preventing)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "356ebe94fc286426",
+      "findings": [
+        {
+          "text": "Step 1, 3, both, 1 medium, 1 low: Criteria that are wider than the source",
+          "resolution": "No change, left out on purpose. Hard to wake alone and any one-sided seizure cannot delay a call."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency criterion of no interest in food overlaps with the urgent advice for a child who will not eat in step 6. The source uses the broader term 'feeding' in the emergency criterion, and the card makes it particularly difficult to distinguish the two levels of urgency.",
+          "resolution": "Corrected. Step 1 lists no interest in food as an emergency while step 6 makes refusal to eat urgent only; NHS says feeding."
+        },
+        {
+          "text": "Step 2, both, medium: Breathlessness is missing as a separate emergency sign. A reader may not recognise it as difficulty breathing if the child does not grunt, show retractions or breathe very fast.",
+          "resolution": "No change, the card already covers this. Step 2 names difficulty breathing."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 2 low: Skin colour details",
+          "resolution": "No change, left out on purpose. The colours of the source are named (earlier decision)."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Fuller seizure description",
+          "resolution": "No change, left out on purpose. No response and the card Seizure cover an unsure reader."
+        },
+        {
+          "text": "Step 3, en, low: 'Affects one side' does not explicitly say 'only one side', as the Russian version and the source do.",
+          "resolution": "No change, the source does not support this. The English phrase affects one side means one side."
+        },
+        {
+          "text": "Step 3, both, high: 'Otherwise get medical advice' could lead a caregiver to disregard emergency signs in steps 1 and 2 during or after a recurrent seizure. In particular, the one-hour sleepiness threshold could be mistaken for permission to wait when the child is hard to wake or unresponsive.",
+          "resolution": "No change, the card already covers this. Steps 1 and 2 give the emergency signs for any time, before step 3."
+        },
+        {
+          "text": "Step 3, 4, both, 2 high, 2 medium: Timing, not moving, dangerous things and breathing after a seizure",
+          "resolution": "No change, the card already covers this. The card Seizure, named in step 3, has each of these actions."
+        },
+        {
+          "text": "Step 4, en, medium: 'Do not hold the child' can be understood to prohibit supporting the child's head with the hands. The source prohibits holding the child in place and explicitly permits using the hands to protect the head. The Russian wording more clearly refers to restraint.",
+          "resolution": "Corrected. English step 4 says not to hold the child, which can stop support of the head; Russian says not to restrain."
+        },
+        {
+          "text": "Step 5, ru, low: «От 3 до 6 месяцев» can be understood to exclude children who have reached 6 months. The source's '3 to 6 months old' includes that age.",
+          "resolution": "Corrected. The Russian age range can be read as excluding 6 months, as the same word means under in step 5 before it."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 3 low: Step 6 joins separate reasons and words the dehydration signs wrongly",
+          "resolution": "Corrected. NHS lists them apart, speaks of nappies that are not very wet and of no tears when crying."
+        },
+        {
+          "text": "Step 8, 9, both, 2 low: Wording on covering and weight",
+          "resolution": "No change, the source does not support this. Both sentences give the source rule."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: Step 10 drops discomfort and the Russian says only that the child feels bad",
+          "resolution": "Corrected. NHS gives distressed or uncomfortable as the reason for medicine."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: Pharmacist advice and other health professionals",
+          "resolution": "No change, left out on purpose. The leaflet and the age rule are in step 10."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b5081c5046ba0eb1",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card limits loss of interest in feeding to breast or bottle feeding. The source does not restrict the type of feeding, so a reader could seek only urgent help under step 6 for a child who has lost interest in other feeding.",
+          "resolution": "No change, left out on purpose. The emergency sign is about an infant who feeds; the urgent step holds a child who does not want to eat."
+        },
+        {
+          "text": "Step 3, both, high: The card gives a five-minute emergency threshold without telling readers to check when the seizure starts and ends. A reader who waits to consult the linked card may lose track of the start time and delay the call.",
+          "resolution": "No change, the card already covers this. The card for a seizure starts with the time, and the step names it."
+        },
+        {
+          "text": "Step 4, both, high: The card does not say to check that breathing has returned to normal immediately after the seizure, turn the child onto their side and check for anything obstructing breathing. These are immediate safety actions that a reader could miss before continuing with the fever instructions.",
+          "resolution": "No change, the card already covers this. The step names the card for a seizure, which holds the turn and the airway."
+        },
+        {
+          "text": "Step 10, both, medium: The card describes suitability in terms of age and says to follow the leaflet. The source requires checking that the medicine is suitable for the individual child and advises consulting a pharmacist or GP if unsure. A reader could assume that age alone establishes suitability.",
+          "resolution": "Corrected. A limit for a medicine was unclear in English: the step now says under this age or under this weight."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 7, 8, 9, 10, both, 1 high, 9 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "46ba232aeb5c0916",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: 'No response' is given as a seizure sign on its own, and then only the listed cases call the emergency number, otherwise 'get medical advice'. A reader with an unresponsive child may follow this instead of calling, against step 1.",
+          "resolution": "Corrected. Danger: a child who does not respond needs the call of step 1. This sign is no longer in the list for a seizure."
+        },
+        {
+          "text": "Step 5, ru, low: Russian says 'от 3 до 6 месяцев включительно'; English says '3 to 6 months' without 'inclusive', and the source does not say it either.",
+          "resolution": "No change, left out on purpose. The Russian word shows that the upper limit belongs to the range, which is the safe side."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c3b42dfe431fb871",
       "findings": []
     }
   ],

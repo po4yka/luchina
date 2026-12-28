@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "frying.pan.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "kitchen": {
       "title": "Kitchen safety",
@@ -52,6 +52,15 @@
       "published": "2026-03-31",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -60,8 +69,8 @@
     "ru": "Пожар на кухне"
   },
   "scope": {
-    "en": "For burning oil, a burning pan or a burning appliance. If the fire is not very small or you are not sure, leave at once.",
-    "ru": "Когда горит масло, сковорода или прибор. Если огонь уже разгорелся или вы сомневаетесь, сразу уходите."
+    "en": "For burning oil, a burning pan or a burning electrical appliance. If the fire is not very small or you are not sure, leave at once.",
+    "ru": "Когда горит масло, сковорода, кастрюля или электроприбор. Если огонь не совсем маленький или вы сомневаетесь, сразу уходите."
   },
   "terms": {
     "en": "kitchen fire oil fat pan stove cooker frying appliance grease toaster microwave",
@@ -70,17 +79,17 @@
   "steps": [
     {
       "text": {
-        "en": "Get everyone out of the home and call the emergency number. This is the safest action. Stay to cover a burning pan only if the fire is still very small, your way out is clear and you have a lid or a fire blanket at hand. If you are not sure, close the door, leave and use the card “Fire at home”.",
-        "ru": "Выводите всех на улицу и звоните в экстренную службу: так безопаснее всего. Оставайтесь, чтобы накрыть горящую сковороду, только если огонь ещё совсем маленький, путь к выходу свободен, а крышка или противопожарное полотно под рукой. Если сомневаетесь, закройте дверь, уходите и действуйте по карточке «Пожар дома»."
+        "en": "Never put water on the fire. Get everyone else out and tell them to call the emergency number: leaving is safest. Stay only if the fire is very small and your way out is clear, and you either have a cover for the pan at hand or can safely cut the power. If you are not sure, leave too.",
+        "ru": "Не лейте на огонь воду. Выведите остальных, пусть звонят в экстренную службу: уйти безопаснее. Оставайтесь, только если огонь совсем маленький, выход свободен, а накрыть посуду есть чем или прибор можно безопасно отключить. Если сомневаетесь, уходите."
       },
       "support": [
         {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        },
-        {
           "source": "escape",
           "passage": "If you discover a fire:"
+        },
+        {
+          "source": "kitchen",
+          "passage": "Dealing with a fire in your kitchen"
         },
         {
           "source": "homefire",
@@ -90,72 +99,24 @@
     },
     {
       "text": {
-        "en": "Never put water on burning oil: it makes a fireball. Do not use a fire extinguisher on a pan of oil: it can spread the fire.",
-        "ru": "Никогда не лейте воду на горящее масло: вспыхнет огненный шар. Не направляйте огнетушитель на сковороду или кастрюлю с маслом: огонь может разлететься."
+        "en": "When you leave, close the doors and do not collect things. Then use the card “Fire at home”. If you cannot get out, use the card “Trapped by a fire”.",
+        "ru": "Уходя, закрывайте двери и не берите вещи. Затем действуйте по карточке «Пожар дома». Если выйти нельзя, действуйте по карточке «Пожар отрезал выход»."
       },
       "support": [
         {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Do not move the pan. Turn off the heat only if this is safe. Do not lean over the pan.",
-        "ru": "Не двигайте сковороду или кастрюлю. Выключайте плиту, только если это безопасно. Не наклоняйтесь над огнём."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the fire is still very small, cover the pan with a fire blanket, a lid or a baking sheet.",
-        "ru": "Если огонь ещё совсем маленький, накройте сковороду или кастрюлю противопожарным полотном, крышкой или противнем."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
+          "source": "escape",
+          "passage": "If you discover a fire:"
         },
         {
-          "source": "pan",
-          "passage": "Messages to share"
+          "source": "escape",
+          "passage": "If you can’t escape:"
         }
       ]
     },
     {
       "text": {
-        "en": "When the fire is out, leave the pan covered until it is completely cold.",
-        "ru": "Когда огонь погас, не снимайте крышку или полотно, пока всё полностью не остынет."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If an electrical appliance burns, pull out the plug or switch off the power at the fuse box, but only if this is safe. Never use water on it.",
-        "ru": "Если горит электроприбор, выньте вилку из розетки или отключите электричество в щитке, но только если это безопасно. Никогда не тушите его водой."
-      },
-      "support": [
-        {
-          "source": "kitchen",
-          "passage": "Dealing with a fire in your kitchen"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If the fire does not go out at once, leave, close the door and call the emergency number from outside. Do not go back in.",
-        "ru": "Если огонь не погас сразу, уходите, закройте дверь и звоните в экстренную службу уже с улицы. Не возвращайтесь."
+        "en": "Once outside, call the emergency number yourself. Keep away from the building and do not go back for anything. Tell the firefighters at once if someone is missing.",
+        "ru": "На улице сами звоните в экстренную службу. Отойдите от здания и не возвращайтесь. Если кого-то не хватает, сразу скажите пожарным."
       },
       "support": [
         {
@@ -167,15 +128,115 @@
           "passage": "Never go back inside"
         },
         {
-          "source": "homefire",
-          "passage": "What to do if there is a fire"
+          "source": "escape",
+          "passage": "After you’ve escaped"
         }
       ]
     },
     {
       "text": {
-        "en": "If your clothes catch fire, use the card “Clothes on fire”. For a burn, use the card “Burns and scalds”.",
-        "ru": "Если загорелась одежда, действуйте по карточке «Горит одежда». При ожоге действуйте по карточке «Ожоги»."
+        "en": "Never put water on a burning pan: burning oil makes a fireball. Do not use a fire extinguisher on a pan of oil: it can spread the fire.",
+        "ru": "Никогда не лейте воду на горящую сковороду или кастрюлю: на горящем масле вспыхнет огненный шар. Не тушите масло огнетушителем: струя может разнести огонь."
+      },
+      "support": [
+        {
+          "source": "homefire",
+          "passage": "What to do if a pan catches fire"
+        },
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire:"
+        },
+        {
+          "source": "kitchen",
+          "passage": "If you have a chip pan fire:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not move the pan: it can be extremely hot. Turn off the heat only if this is safe. Never lean over the pan.",
+        "ru": "Не двигайте посуду: она очень горячая. Выключайте нагрев, только если это безопасно. Не наклоняйтесь над ней."
+      },
+      "support": [
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Cover the pan with a fire blanket, lid or baking sheet only if the fire is very small and your way out is clear. Do not go to search for a cover.",
+        "ru": "Накрывайте посуду противопожарным полотном, крышкой или противнем, только если огонь совсем маленький, а выход свободен. Не уходите искать, чем накрыть."
+      },
+      "support": [
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire:"
+        },
+        {
+          "source": "pan",
+          "passage": "Messages to share"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the fire grows or does not go out at once, leave now, close the door and call the emergency number from outside.",
+        "ru": "Если огонь растёт или не гаснет сразу, уходите, закройте дверь и звоните в экстренную службу с улицы."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        },
+        {
+          "source": "escape",
+          "passage": "Never go back inside"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "When the fire is out, leave the cover on and do not move the pan until it is completely cold. If you are not sure that someone has called the emergency number, go outside and call.",
+        "ru": "Когда огонь погас, не снимайте то, чем накрыли, и не двигайте посуду, пока всё полностью не остынет. Если вы не уверены, что пожарных вызвали, выйдите и позвоните."
+      },
+      "support": [
+        {
+          "source": "kitchen",
+          "passage": "If a pan catches fire:"
+        },
+        {
+          "source": "kitchen",
+          "passage": "Dealing with a fire in your kitchen"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never put water on an electrical fire. Unplug the appliance or switch off at the fuse box only if the fire is very small, your way out is clear and it is safe. If the fire does not stop at once, leave. Even if it stops, go outside and call the emergency number.",
+        "ru": "Не тушите электроприбор водой. Выньте вилку или отключите электричество в щитке, только если огонь совсем маленький, выход свободен и это безопасно. Если огонь не погас сразу, уходите. Даже если он погас, выйдите и позвоните в экстренную службу."
+      },
+      "support": [
+        {
+          "source": "kitchen",
+          "passage": "If you have an electrical fire in the kitchen:"
+        },
+        {
+          "source": "escape",
+          "passage": "If you discover a fire:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If your clothes catch fire, do not run: drop, cover your face and roll. Then use the card “Clothes on fire”. For a burn or scald, use the card “Burns and scalds”. Anyone affected by smoke needs medical help.",
+        "ru": "Если загорелась одежда, не бегите: лягте, закройте лицо и перекатывайтесь. Затем действуйте по карточке «Горит одежда». При ожоге действуйте по карточке «Ожоги». Всем, кто пострадал от дыма, нужна медицинская помощь."
       },
       "support": [
         {
@@ -185,6 +246,14 @@
         {
           "source": "burns",
           "passage": "What to do if you have a burn or scald"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
         }
       ]
     }

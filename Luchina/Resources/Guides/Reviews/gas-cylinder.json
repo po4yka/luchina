@@ -1,5 +1,274 @@
 {
-  "content": "f75662f42e763c26",
-  "checks": [],
+  "content": "d56eeed1f22c3edc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f75662f42e763c26",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 high, 1 medium: The emergency conditions missed explosion, a leak that cannot be stopped, fire on the cylinder and the fire service.",
+          "resolution": "Corrected. Step 2 lists them and says to ask for the fire service. Source: Queensland; NSW, In an emergency."
+        },
+        {
+          "text": "Step 1, both, medium: A hissing cylinder is treated as an independent emergency trigger. The passages identify an uncontrolled leak as an emergency but do not establish hissing as a criterion.",
+          "resolution": "No change, left out on purpose. A hissing cylinder is a sign of a leak that the reader cannot control; the card keeps it as a reason to leave."
+        },
+        {
+          "text": "Step 1, both, medium: The card puts evacuation before the emergency call and requires calling from a distance. Queensland specifies an immediate call followed by evacuation, and the passages do not specify a calling distance.",
+          "resolution": "Corrected. Step 2 says to move away and to call immediately, away from the gas. Source: Queensland; Connecticut PURA, a phone not near the smell."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the conditional instructions to shut off the appliance and gas supply if safe, use a fire blanket or extinguisher if safe, and ventilate once the fire is extinguished. It gives no further fire-specific instructions after evacuation and the call.",
+          "resolution": "No change, left out on purpose. Queensland permits a fire blanket or extinguisher only if it is safe; a lay reader cannot judge this at a gas cylinder, so the card says to leave and call. Told to the owner."
+        },
+        {
+          "text": "Step 1, both, low: The sources describe a distinctive gas smell similar to rotten eggs. The card gives no description to help an inexperienced reader recognise it.",
+          "resolution": "Corrected. The scope says rotten eggs. Source: Queensland, Properties of fuel gases."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to remain calm is omitted from both emergency branches.",
+          "resolution": "No change, left out on purpose. \"Do not panic\" does not change an action."
+        },
+        {
+          "text": "Step 1, ru, low: «Если пахнет сильно» and «рядом горит» leave the substance and the location implicit. «Если сильно пахнет газом» and an explicit reference to a fire at or near the cylinder would be clearer.",
+          "resolution": "Corrected. Step 2 names the smell of gas and fire explicitly."
+        },
+        {
+          "text": "Step 2, both, 2 medium: The ignition and electrical warnings came late and prohibited any touch.",
+          "resolution": "Corrected. Step 1 comes first and says not to switch devices on or off; no phone near gas. Source: Queensland; Connecticut PURA."
+        },
+        {
+          "text": "Step 3, both, 2 high: A reader who was not sure or could not act quickly met no step.",
+          "resolution": "Corrected. Steps 2 and 3 add \"not sure\" and require certainty for the weak-smell branch. Source: Connecticut PURA, strong or unsure."
+        },
+        {
+          "text": "Step 3, both, medium: The card closes the cylinder valve before ventilation. This follows the Scottish power-cut guidance, but Queensland first ventilates and then shuts off the supply if the smell persists. The card applies the Scottish sequence to all circumstances. Card keeps Scottish Fire and Rescue: \"turn off all appliances and the main cylinder valve, open all doors and windows\". Queensland: ventilate first and turn off the supply only \"if you can still smell gas\". Kept the early valve closure; it stops the gas sooner.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Ventilation read as unconditional and not all appliances and openings were named.",
+          "resolution": "Corrected. Step 3 is one conditional sentence with all gas appliances and all doors and windows. Source: Scottish Fire and Rescue."
+        },
+        {
+          "text": "Step 3, both, medium: There is no warning about a valve that resists opening or closing. NSW says to contact the supplier if there is resistance.",
+          "resolution": "Corrected. Step 3: if the valve does not turn smoothly, leave and contact the supplier. Source: NSW, Using LPG safely."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits contacting the gas supplier or a gasfitter for advice when the smell persists after ventilation. Queensland gives this instruction when shutting off the supply and separately requires an emergency call if the smell persists after shutoff.",
+          "resolution": "No change, the card already covers this. Step 4 gives the emergency call after shutoff and step 6 requires the supplier or a gas fitter."
+        },
+        {
+          "text": "Step 4, both, low: Leaving before calling for a persistent smell is an additional instruction. Queensland explicitly requires evacuation for a fire, explosion or uncontrolled leak but does not specify it in the persistent-smell branch.",
+          "resolution": "No change, left out on purpose. Leaving before a call for a persistent smell is the safer order and is kept."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Step 5 gave no reason, stated pooling as certain and used a narrow Russian word for drains.",
+          "resolution": "Corrected. Step 5 says can collect, names fire, explosion and suffocation. Source: HSE, About LPG."
+        },
+        {
+          "text": "Step 5, both, low: Keeping people out of low places is a reasonable inference from the stated hazards, but the passages do not explicitly give this instruction or define the affected area.",
+          "resolution": "No change, left out on purpose. Keeping people out of low places follows from the stated hazard and stays."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium: Reuse did not require a repaired leak, a licensed person or a check of the hose and appliance, and the Russian specialist was vague.",
+          "resolution": "Corrected. Step 6 requires all of this. Source: Queensland; NSW, Maintenance."
+        },
+        {
+          "text": "Step 6, both, low: The card imposes a professional or supplier inspection before every reuse after an incident. The passages recommend professional assistance when unsure or concerned and require repair of a detected leak, but do not state this blanket inspection requirement.",
+          "resolution": "No change, left out on purpose. A check after a leak or a fire is a deliberate cautious rule; step 6 now says \"after a leak or a fire\"."
+        },
+        {
+          "text": "Step 7, both, low: The instruction not to light the appliance during the test is an additional precaution. The passages explicitly prohibit using a flame to detect a leak but do not separately describe the appliance's ignition state during testing.",
+          "resolution": "No change, left out on purpose. \"Do not light the appliance\" is a precaution that prevents a flame during the test; it stays."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the preparation and application instructions for the test solution. Queensland specifies mixing a good amount of detergent with water in a spray bottle and spraying lightly.",
+          "resolution": "No change, left out on purpose. \"Soapy water\" is enough to do the test."
+        },
+        {
+          "text": "Step 7, both, 2 high, 4 medium, 4 low: The leak test with soapy water is not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: it is a routine check, not an emergency action."
+        },
+        {
+          "text": "Step 7, 8, both, 1 high, 6 medium, 4 low: The rules for storage, fittings and changing a cylinder are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation."
+        },
+        {
+          "text": "Step 5, ru, low: Drains are not named.",
+          "resolution": "No change, left out on purpose. Left out for length: step 5 names cellars and pits and says to keep people out of low places."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "fbec7f1403734aee",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 high, 3 low: The list of conditions could be read together and the Russian was unclear.",
+          "resolution": "Corrected. Step 2 is rewritten: each condition alone, then call away from the gas and ask for the fire service. Source: Queensland; NSW."
+        },
+        {
+          "text": "Step 2, both, high: There is no instruction to stay out of the building until the gas company confirms that it is safe. Connecticut gives this warning when escaping gas can be heard, although its guidance is primarily about natural gas.",
+          "resolution": "Corrected. Step 6 says not to go back until the fire service or the gas supplier says it is safe. Source: Connecticut PURA."
+        },
+        {
+          "text": "Step 3, both, medium: “Nothing burns” can include a normally lit gas burner or heater. A reader who notices a weak gas smell while cooking may find that neither the emergency conditions nor the instructions for turning off the appliance clearly apply.",
+          "resolution": "Corrected. Step 3 says \"there is no fire\", so a lit burner does not block the step."
+        },
+        {
+          "text": "Step 3, both, high: If the valve resists and gas continues to escape, this step says to leave and contact the supplier. It does not make clear that an uncontrolled leak requires an immediate emergency call under step 2.",
+          "resolution": "Corrected. Step 3: with a valve that does not turn smoothly, leave, call the emergency number and contact the supplier. Sources: NSW; Queensland."
+        },
+        {
+          "text": "Step 3, ru, low: «Поворачивается туго» describes a stiff valve and can exclude a valve that catches or moves unevenly. The English text and NSW guidance cover any failure to turn smoothly.",
+          "resolution": "Corrected. The Russian step 3 says stiff or sticking. Source: NSW, Using LPG safely."
+        },
+        {
+          "text": "Step 6, both, high: The card does not say who may repair the leak and presents the supplier as interchangeable with a licensed gas fitter for checking the equipment. Queensland reserves gas work, including repairs and testing, for licensed gas fitters, while separately describing distributor checks of connected cylinders.",
+          "resolution": "Corrected. Step 6 says that a licensed gas fitter repairs the leak. Source: Queensland, gas work."
+        },
+        {
+          "text": "Step 3, both, medium: The card closes the cylinder valve before ventilation in every qualifying case. This follows the Scottish power-cut guidance, but Queensland says to ventilate first and shut off the supply if the smell persists. Same decision as before: Scottish Fire and Rescue closes the valve and ventilates; Queensland ventilates first.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, 4, 5, 6, 7, 8, both, 1 high, 5 medium: The fire case, the safe call place, the area and the reuse rules are in steps 1, 2 and 6; indoor use of barbecues is in the carbon monoxide prevention card.",
+          "resolution": "No change, the card already covers this. Steps 1, 2 and 6."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 14 medium, 11 low: Cautious rules kept in the first check, rare or local rules and explanations.",
+          "resolution": "No change, left out on purpose. None changes what a person must do in a dangerous way. The card is about a leak or a fire."
+        },
+        {
+          "text": "Step 3, both, high: The card treats a weak smell, absence of hissing or fire, and personal certainty as sufficient conditions for approaching and operating the equipment. The passages do not establish this combination as a safety test, and the card does not explicitly require that the actions be safe to perform.",
+          "resolution": "No change, left out on purpose. The Queensland page tells the reader to turn off the appliance and the supply for a smell of gas. The card permits this only for a weak smell without a hiss, a fire or doubt, which is stricter."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to turn off gas appliances does not explain how to reconcile this with the prohibition on operating electrical switches. Connecticut also warns against adjusting appliance controls in the affected area, although its guidance concerns natural gas.",
+          "resolution": "No change, left out on purpose. Queensland names both rules together: turn off the gas appliance and do not use electrical switches. The gas control of an appliance is not a light switch."
+        },
+        {
+          "text": "Step 7, 8, 9, both, 2 medium, 2 low: The rules for the leak test, storage and fittings are not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation and routine checks."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "cd65f58943aff5c3",
+      "findings": [
+        {
+          "text": "Step 1, both, high: For a fire, explosion or uncontrolled leak, the card puts the emergency call after taking everyone far away. Queensland calls for an immediate emergency call and then evacuation, so waiting until everyone is far away could delay help.",
+          "resolution": "No change, the card already covers this. Step 1 gives the call right after moving away, because no phone may be used near gas."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Wider triggers and the request for the fire service.",
+          "resolution": "No change, the source does not support this. Step 1 errs to the safe side for a cylinder emergency."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency trigger mentions only a hissing cylinder. A reader who hears gas escaping elsewhere, such as at a hose or connection, may find that neither step 1 nor step 2 applies.",
+          "resolution": "No change, the card already covers this. An uncontrolled leak or any doubt in step 1 covers a sound at the hose."
+        },
+        {
+          "text": "Step 1, both, medium: The card prohibits switching electrical devices on or off but omits the warning against operating vehicles or powered equipment where gas may be present. This matters for outdoor cylinder leaks, although the explicit warning comes from natural gas guidance.",
+          "resolution": "No change, left out on purpose. Vehicles and powered equipment are left out of step 1."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits Queensland's conditional instructions for a fire to shut off the appliance and supply if safe, use a fire blanket or extinguisher if safe, and ventilate after the fire is out. Its unconditional evacuation instruction removes these options even when they can be carried out safely. Queensland allows a blanket or extinguisher and the card evacuates, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, high: The weak-smell procedure does not explicitly exclude an explosion or an uncontrolled leak. A reader could satisfy the listed conditions in step 2 while also facing an emergency covered by step 1 and stay to operate the valve.",
+          "resolution": "No change, the card already covers this. Step 1 comes first for explosion and uncontrolled leak and step 2 needs no doubt."
+        },
+        {
+          "text": "Step 2, both, medium: The passages do not establish a weak smell, absence of hissing and personal certainty as a test for whether it is safe to approach the cylinder. The card also leaves no clear procedure for a smell that a reader considers neither weak nor strong.",
+          "resolution": "No change, the card already covers this. Step 1 sends every doubtful or strong case to evacuation."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to turn off gas appliances may lead a reader to operate an electrical appliance control despite the prohibition in step 1. The card does not explain how to proceed when these instructions conflict.",
+          "resolution": "No change, the card already covers this. Step 2 turns off the gas appliances as Queensland asks for a suspected leak."
+        },
+        {
+          "text": "Step 2, both, medium: The card closes the cylinder valve before ventilation in every weak-smell case. Queensland ventilates first and shuts off the supply only if the smell persists, although the Scottish power-cut passage supports the card's order. Queensland ventilates first and the Scottish source closes the valve first, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to go outside assumes an indoor leak, although the scope includes barbecues and heaters used outdoors. A reader already outside gets no clear instruction to move away from a weak outdoor leak or report it immediately.",
+          "resolution": "No change, left out on purpose. The case of a weak leak that is already outdoors is not separate in step 2."
+        },
+        {
+          "text": "Step 2, both, medium: The card adds an emergency call for any resistance when turning the valve. NSW specifies contacting the supplier for resistance, and the passages do not establish resistance alone as an emergency-call trigger.",
+          "resolution": "No change, the source does not support this. A call for a stuck valve errs to the safe side."
+        },
+        {
+          "text": "Step 2, ru, low: «Если вентиль заедает» can suggest that the valve must stick or jam. The English text and NSW cover any resistance or failure to turn smoothly.",
+          "resolution": "No change, the card already covers this. The Russian words for a sticking valve in step 2 match resistance."
+        },
+        {
+          "text": "Step 3, both, high: If the smell disappears before the reader leaves and the valve turns smoothly, the card gives no instruction to contact the supplier or a licensed gas fitter about a detected leak. Queensland requires that contact for any noticed leak, and step 5 may leave the reader waiting for clearance from someone who has never been contacted.",
+          "resolution": "No change, left out on purpose. A call to the supplier when the smell has gone is not stated, and step 5 requires supplier or fitter before reuse."
+        },
+        {
+          "text": "Step 3, both, medium: The card tests whether the smell persisted at the point of leaving. Queensland calls for an emergency call if gas can still be smelled after shutting off the supply, so a reader who moves away from the smell while leaving could miss the trigger.",
+          "resolution": "No change, the card already covers this. Step 3 gives the call when gas was still smelled on the way out."
+        },
+        {
+          "text": "Step 4, both, low: The examples omit drains, which both LPG sources specifically identify as places where gas can collect. Readers may not recognize a drain as a low place when deciding where to stand.",
+          "resolution": "No change, left out on purpose. Drains are left out of step 4 to keep it short."
+        },
+        {
+          "text": "Step 4, en, low: “It can burn, explode or suffocate” can read as if the gas itself suffocates. The intended warning is that people can suffocate where gas accumulates.",
+          "resolution": "No change, the source does not support this. Step 4 says that the gas can collect and cause these harms in low places."
+        },
+        {
+          "text": "Step 5, both, medium: The card extends the re-entry clearance rule to all cylinder incidents and names the fire service as an alternative authority. The only explicit re-entry rule in the passages concerns hearing escaping natural gas and requires clearance from the local gas company.",
+          "resolution": "No change, the source does not support this. Waiting for the fire service or supplier errs to the safe side."
+        },
+        {
+          "text": "Step 5, both, medium: The passive wording leaves unclear who must check the cylinder, hose and appliance. Queensland reserves gas-system testing for a licensed gas fitter and assigns maintenance and testing of connected cylinders to the LPG distributor.",
+          "resolution": "No change, the card already covers this. Step 5 names the licensed gas fitter for the repair before the check."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly warn readers against turning the gas back on themselves after a safety shutdown. Connecticut gives that warning and directs readers to the gas company for assistance, although its passage concerns natural gas.",
+          "resolution": "No change, the card already covers this. Step 5 forbids use until the repair and the check are done."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cd65f58943aff5c3",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: In the weak-smell path where the valve is closed and the smell was gone on leaving, no step tells the reader to contact the gas supplier or a gas fitter. Step 5 then says to wait until the fire service or supplier says it is safe, but nobody has been called, and step 3 implies that only a remaining smell needs a call.",
+          "resolution": "Corrected. A missing call: the step now sends the reader to the supplier when the smell was gone."
+        },
+        {
+          "text": "Step 2, both, medium: The card says not to light a flame but never says to put out flames that already burn. In the weak-smell path only gas appliances are turned off, so a candle or other open flame can stay lit while heavier-than-air gas collects. The only direct passage is for natural gas, so the application to cylinders is somewhat uncertain.",
+          "resolution": "No change, left out on purpose. The passage is for natural gas, and the step is only for a weak smell without a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d56eeed1f22c3edc",
+      "findings": []
+    }
+  ],
   "decision": null
 }
