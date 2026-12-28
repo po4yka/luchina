@@ -142,6 +142,7 @@ final class AccessTests: XCTestCase {
     /// The search field, the tab bar and the step buttons cover the bottom of a list.
     private func open(_ button: XCUIElement, in app: XCUIApplication) {
         _ = button.appears(timeout: 4)
+        // In landscape, the list of guides is longer than 20 drags.
         for _ in 0 ..< 60 where !(button.exists && button.frame.midY < app.frame.height * 0.75) {
             app.dragUp()
         }

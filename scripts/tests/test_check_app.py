@@ -13,8 +13,8 @@ class CheckAppTests(unittest.TestCase):
             for name, body in re.findall(r"class (\w+): \w+ \{(.*?)(?=^(?:final )?class |\Z)", path.read_text(), re.S | re.M):
                 known |= {name} | {f"{name}/{test}" for test in re.findall(r"func (test\w+)\(", body)}
         script = (root / "scripts/check-app.sh").read_text()
-        lists = dict(re.findall(r"^    (smoke|access|plan)=\((.*?)\)", script, re.S | re.M))
-        self.assertEqual(lists.keys(), {"smoke", "access", "plan"})
+        lists = dict(re.findall(r"^    (smoke|access|maps|plan)=\((.*?)\)", script, re.S | re.M))
+        self.assertEqual(lists.keys(), {"smoke", "access", "maps", "plan"})
         for part, names in lists.items():
             self.assertEqual(set(names.split()) - known, set(), part)
 
