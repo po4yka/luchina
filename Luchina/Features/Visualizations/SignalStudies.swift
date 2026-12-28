@@ -84,6 +84,18 @@ extension SceneDrawing {
         for i in -4 ..< 4 { rod(point(i), point(i + 1), radius: 0.029, tint) }
     }
 
+    /// A spare sheet unfolds along its long edge. Clothing that keeps a person warm stays on.
+    mutating func brightCloth(_ p: V3, spread: Float) {
+        box(p + up * 0.017, [0.48, 0.034, 0.86], .clay, radius: 0.012)
+        let hinge = p + V3(0.24, 0.037, 0)
+        let q = simd_quatf(angle: 3.05 * (1 - spread), axis: across)
+        box(hinge + q.act([0.24, 0, 0]), [0.48, 0.03, 0.86], .clay, radius: 0.012, rotation: q)
+        for z: Float in [-0.39, 0.39] {
+            box(p + V3(0, 0.036, z), [0.47, 0.008, 0.05], .gold)
+            box(hinge + q.act([0.24, 0.016, z]), [0.47, 0.008, 0.05], .gold, rotation: q)
+        }
+    }
+
     mutating func brightCoat(_ p: V3, spread: Float) {
         box(p + up * 0.038, [0.475, 0.076, 0.721], .clay, radius: 0.036)
         box(p + up * 0.082, [0.034, 0.021, 0.719], .gold)
@@ -207,7 +219,7 @@ extension SceneDrawing {
             d.box([-1.416, 0.969, -0.241], [0.143, 0.046, 0.063], .brass, radius: 0.019)
             d.cylinder([-1.347, 0.963, -0.227], radius: 0.058, height: 0.074, .gold)
         }
-        brightCoat([-0.799, 0, 0.92], spread: phase(t, 0.02, 0.51))
+        brightCloth([-0.799, 0, 0.92], spread: phase(t, 0.02, 0.51))
         trailSound([1.64, 0.811, -0.257], radius: 0.09 + 2.87 * phase(t, 0.01, 0.435), side: -1, tint: .blue)
         group(visible: t >= 0.445) { d in
             let radius = 0.19 + (alternate ? 1.13 : 2.713) * phase(t, 0.445, 0.971)
@@ -328,7 +340,7 @@ extension SceneDrawing {
 
     mutating func signalClearing(_ t: Float, alternate: Bool) {
         campPlot()
-        brightCoat([-1.143, 0, -0.843], spread: phase(t, 0, 0.44))
+        brightCloth([-1.143, 0, -0.843], spread: phase(t, 0, 0.44))
         let q = simd_quatf(angle: phase(t, 0.161, 0.822) * 0.575, axis: along)
         let mirror = V3(1.166, 0.053, -0.441) + q.act([0, 0, -0.406])
         box(mirror, [0.668, 0.084, 0.814], .slate, radius: 0.033, rotation: q)

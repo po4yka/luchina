@@ -623,7 +623,10 @@ extension SceneDrawing {
             }
         }
         alpineCabin(shift + [0.782, 0, -0.68], s: 1.086)
-        hiker([-1.18, 0, -0.343], facing: 1.26, coat: .teal, phone: phase(t, 0.501, 0.97))
+        // The section has no room for 10 metres between a person and the torn wires.
+        let phone = V3(-1.18, 0.38 + 0.19 * phase(t, 0.501, 0.97), -0.89)
+        box(phone, [0.36, 0.66, 0.084], .ink, radius: 0.038)
+        box(phone + [0, 0, 0.047], [0.31, 0.57, 0.016], .sky)
     }
 }
 
@@ -714,7 +717,7 @@ extension SceneDrawing {
         for y: Float in [0.167, 0.397] {
             rod([-1.876, y, -0.61], [1.826, y, -0.61], radius: 0.022, .silver)
         }
-        rod([-2.011, 0, -0.212], [-2.011, 1.346, -0.212], radius: 0.051, .graphite)
+        rod([0, 0, -0.66], [0, 1.346, -0.66], radius: 0.051, .graphite)
         let p = phase(t, 0, 0.958)
         for side: Float in [-1, 0, 1] {
             let x = side * (0.345 + 1.299 * p)
@@ -750,15 +753,16 @@ extension SceneDrawing {
             let angle = simd_quatf(angle: side * 0.743, axis: alpineUp)
             box(deck + [1.657, 0.117, side * 0.251], [0.728, 0.369, 0.096], .silver, radius: 0.04, rotation: angle)
         }
+        // The anchor drops with or without a cabin.
+        let bow = deck + [1.882, 0.261, 0]
+        let depth = phase(t, 0.023, 0.581)
+        let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
+        rod(bow, hook, radius: 0.021, .wood)
+        rod(hook + [0, 0.199, 0], hook - [0, 0.116, 0], radius: 0.031, .graphite)
+        for sign: Float in [-1, 1] {
+            rod(hook - [0, 0.115, 0], hook + [sign * 0.146, 0.005, 0], radius: 0.027, .graphite)
+        }
         group(visible: !alternate) { d in
-            let bow = deck + [1.882, 0.261, 0]
-            let depth = phase(t, 0.023, 0.581)
-            let hook = V3(1.921, 0.115 - 0.986 * depth + lift * (1 - depth), 0)
-            d.rod(bow, hook, radius: 0.021, .wood)
-            d.rod(hook + [0, 0.199, 0], hook - [0, 0.116, 0], radius: 0.031, .graphite)
-            for sign: Float in [-1, 1] {
-                d.rod(hook - [0, 0.115, 0], hook + [sign * 0.146, 0.005, 0], radius: 0.027, .graphite)
-            }
             d.hiker(deck + [0.13, 0, 0], size: 1.137, facing: .pi / 2, squat: phase(t, 0.21, 0.927))
         }
         group(visible: alternate) { d in
