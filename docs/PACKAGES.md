@@ -160,12 +160,12 @@ If a private key is lost, do the same steps. If someone else got the key, remove
 These points are open. The owner must complete them before a release can accept a package:
 
 - Create the production key and add the public key to `PackageTrust.keys`.
-- Select the hosting and set `PackageTrust.server` to its HTTPS address.
+- Set `PackageTrust.server` to the HTTPS address of the hosting. The [models](MODELS.md#server) use Hugging Face.
 - Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
 ### Recommended hosting
 
-Use Cloudflare R2 with a custom domain. The figures are from the [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) pages on 26 December 2026.
+The [models](MODELS.md#server) use Hugging Face. For maps and other large packages, use Cloudflare R2 with a custom domain. The figures are from the [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) pages on 26 December 2026.
 
 | Point | Value |
 | --- | --- |

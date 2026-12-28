@@ -106,7 +106,7 @@ The comparison uses published data from 27 December 2026. No candidate ran on an
 | Gemma 4 E2B, llama.cpp | 2.84 GB | Apache-2.0, library MIT | The same as Gemma 4 | None found |
 | Apple Foundation Models | None | Part of iOS | English, German, French, Spanish and Italian of our nine | Needs Apple Intelligence |
 
-The selection is Gemma 4 E2B with LiteRT-LM:
+The selection is Gemma 4 E2B with LiteRT-LM. [Models](MODELS.md) describes its package:
 
 - It has an open license, no account for the download, and published speed and memory for an iPhone.
 - LiteRT-LM is the library that [Dependencies](DEPENDENCIES.md) selects. It has a Swift interface for iOS, but the developer calls this interface an early preview.

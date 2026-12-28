@@ -43,28 +43,7 @@ Both files are necessary. `languages` is also necessary and has the codes of the
 
 The license of the models is GPL-3.0-or-later. Name TinyASR, Silero VAD (MIT) and the training data [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (CC BY 3.0) in `attribution`. The builder does this. The license text of Silero VAD is in the [licenses of the app](../scripts/licenses/silero-vad.txt).
 
-## Build and publish
-
-Only the owner signs and publishes. The app accepts no package before the [open points](PACKAGES.md#open-the-downloads) are complete.
-
-1. Build the files and the manifests. The script downloads 169 MB from Hugging Face. It uses one revision and checks the hash of each file and the languages of each model.
-
-    ```sh
-    ./scripts/build-speech.py .build/speech-packages
-    ```
-
-2. Check that `minimumApp` in the script is the first released version with the type `speech`. An earlier app without this type shows the package as not valid.
-3. Sign the packages into the output folder with the catalog of all packages.
-
-    ```sh
-    for package in .build/speech-packages/*/; do ./scripts/package.sh sign /Volumes/Keys/luchina-1.key "$package/manifest.json" "$package/files" output/; done
-    ```
-
-4. [Verify the output](PACKAGES.md#create-a-key-and-sign) with the public key.
-5. Upload the folders `speech.*/1/` to the server first and `catalog.json` last. If the catalog is first, the app offers files that the server does not have.
-6. Install each package on an iPhone and speak one sentence in each language.
-
-For a new revision of the models, change `REVISION`, the hashes and `published` in [the script](../scripts/build-speech.py), and use `--version` with a higher number.
+To build and publish the packages, see [Models](MODELS.md).
 
 ## Accuracy
 
