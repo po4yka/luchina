@@ -1,5 +1,5 @@
 {
-  "content": "daa52b8e817f3aeb",
+  "content": "7959a22dee9a919b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -25,6 +25,436 @@
       "date": "2026-12-26",
       "content": "daa52b8e817f3aeb",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "daa52b8e817f3aeb",
+      "findings": [
+        {
+          "text": "Step 5, both, 3 high: The recovery position came before the CPR decision, CPR did not require unresponsiveness and no call was named.",
+          "resolution": "Corrected. Step 7 checks response and breathing first; CPR only if both fail, with a call (RCUK, Cardiac arrest, Recovery position). The operator advice is left out for length."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the explicit warning against moving a person with trauma or agonal breathing into the recovery position. Injury is already a possibility identified in step 4.",
+          "resolution": "Corrected. Step 8 says not to move a person who can be injured (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 4, both, high: Several reasons to call immediately appear after the five-minute timing instruction. A reader may wait for the timer before discovering that a first seizure, pregnancy, injury, a seizure in water or loss of consciousness with diabetes already warrants a call.",
+          "resolution": "Corrected. The reasons to call at once are step 3, before timing (CDC, When to call; NHS)."
+        },
+        {
+          "text": "Step 1, both, high: The wheelchair instructions are missing. The NHS says to apply the brakes, leave the seatbelt or harness fastened, support the person gently, cushion their head and avoid trying to move them.",
+          "resolution": "Corrected. New step 5 gives the wheelchair actions (NHS)."
+        },
+        {
+          "text": "Step 4, both, high: The card includes seizures in water but omits the warning that an untrained rescuer must not enter the water. The general instructions to stay with and move the person could be misunderstood in this setting.",
+          "resolution": "Corrected. New step 6 says not to enter the water if not trained (RCUK, Drowning)."
+        },
+        {
+          "text": "Step 5, both, high: The card gives no separate instructions or referral for a seizure involving drowning. For an unresponsive person who is not breathing after retrieval, the drowning passage specifies five immediate rescue breaths before standard CPR.",
+          "resolution": "Corrected. Step 6 gives rescue breaths first, then CPR, for a person taken out of the water (RCUK, Drowning)."
+        },
+        {
+          "text": "Card, both, medium: The scope omits seizures that present as confusion or staring into space. A reader may overlook these presentations when there is no obvious shaking, stiffening or loss of awareness.",
+          "resolution": "Corrected. The scope names confusion and staring (CDC, Recognizing)."
+        },
+        {
+          "text": "Card, ru, medium: The title suggests that every seizure has convulsions.",
+          "resolution": "No change, left out on purpose. The title is kept: it is the search word and card child-fever refers to it. The scope names seizures without shaking and the text says приступ."
+        },
+        {
+          "text": "Card, ru, low: The scope mixes present and past tense in «тело дёргается или напряглось» and switches constructions in «либо который перестал воспринимать окружающее». This makes the alternatives harder to follow and may suggest that a past episode is still occurring.",
+          "resolution": "Corrected. The Russian scope is rewritten."
+        },
+        {
+          "text": "Step 1, both, medium: There is no explicit initial check that the scene is safe for the helper. Moving dangerous objects and deciding whether to move the person do not fully convey this precaution.",
+          "resolution": "Corrected. Step 1 says to move dangerous things and to move the person only from danger, such as traffic; step 6 covers water (RCUK, Expectations)."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 1 low: Easing down, soft support, glasses and tight collar were missing.",
+          "resolution": "Corrected. Step 1 gives them (CDC, Extra steps; NHS)."
+        },
+        {
+          "text": "Step 1, both, low: The initial advice to keep yourself and other people calm is missing. Speaking calmly to the person appears only at the end of the card.",
+          "resolution": "No change, left out on purpose. Left out for length: advice to keep calm does not change an action."
+        },
+        {
+          "text": "Step 1, both, medium: No check for a medical bracelet.",
+          "resolution": "No change, left out on purpose. It changes no action of the card; step 3 already calls when the history is unknown (CDC)."
+        },
+        {
+          "text": "Step 2, both, medium: The card asks the reader to note the start time but omits recording the finish time. The NHS explicitly asks for both.",
+          "resolution": "No change, left out on purpose. Left out for length: step 4 keeps the start time and the two time limits; the finish time does not change an action now."
+        },
+        {
+          "text": "Step 2, both, medium: The timer control does not explain that the five minutes run from seizure onset. A reader who opens the card after the seizure starts may start a fresh five-minute countdown and call late.",
+          "resolution": "Corrected. Step 4 says to count from the start of the seizure, not from the timer (CDC, NHS)."
+        },
+        {
+          "text": "Step 2, both, low: The fixed time limit does not keep the NHS qualification. NHS: more than 5 minutes \"if you do not know how long their seizures usually last\", or longer than usual. CDC: longer than 5 minutes. The card keeps the CDC limit and adds the NHS earlier call.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, medium: The care-plan instruction changes the NHS permission to follow a plan into a direction to follow it. It omits the separate requirement that the helper know what to do and does not explain how the plan relates to the emergency-call instructions.",
+          "resolution": "Corrected. Step 4 says: if you are trained to use the care plan of this person, follow it."
+        },
+        {
+          "text": "Step 2, ru, medium: «Время начала судорог» and «если они длятся» refer specifically to convulsions. The English card and the sources ask the reader to time the seizure, which may include altered awareness without shaking.",
+          "resolution": "Corrected. The Russian text now says приступ."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Stopping movements was not named and the breath ban was too wide.",
+          "resolution": "Corrected. Step 2 says not to stop movements and names mouth-to-mouth breaths (CDC, What to avoid)."
+        },
+        {
+          "text": "Step 4, both, medium: Unknown history is not a source criterion.",
+          "resolution": "No change, left out on purpose. Kept on purpose: a helper who does not know the person cannot exclude a first seizure."
+        },
+        {
+          "text": "Step 4, both, low: «Or you do not know» and «или вы этого не знаете» leave the missing information implicit. A stressed reader may confuse uncertainty about previous seizures with uncertainty about usual seizure duration.",
+          "resolution": "Corrected. Step 3 says whether there were seizures before."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 2 low: Repeat seizure, injury, water and the Russian grammar of the call criteria.",
+          "resolution": "Corrected. Step 3: soon or several without coming round, injured during it, happens in water, separate sentences (CDC, NHS)."
+        },
+        {
+          "text": "Step 5, both, medium: The sources differ on turning during the seizure. NHS: \"turn them on to their side after their convulsions stop\". CDC: if lying down, turn gently on the side during the seizure. The card keeps NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The instructions omit turning the person gently and positioning the mouth toward the ground to keep the airway clear.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Unconscious but breathing\" has the position, and step 7 names it."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction starts only when shaking stops. The scope includes episodes without shaking, but the card gives no clear point at which to assess breathing and responsiveness in those cases.",
+          "resolution": "Corrected. Step 7 starts when the seizure ends, with or without shaking."
+        },
+        {
+          "text": "Step 5, both, medium: The recovery-position instruction is not limited to people with reduced responsiveness. It also directs an alert person to the unconscious-person card, whereas the CDC advises helping the person sit somewhere safe once the seizure is over.",
+          "resolution": "Corrected. Step 8: only a person who responds poorly or not at all goes to the recovery card (RCUK). The seat for an alert person is left out for length."
+        },
+        {
+          "text": "Step 5, both, medium: CPR and «СЛР» are unexplained abbreviations for an untrained audience. The card provides neither CPR instructions nor an explicit link to CPR guidance, and it omits the source's instruction to follow the call handler.",
+          "resolution": "Corrected. Step 7 names both CPR cards. The expansion of the abbreviation is left out for length."
+        },
+        {
+          "text": "Step 6, both, 3 low: Timing of the breathing criterion, recovery end and food limit.",
+          "resolution": "Corrected. Step 9 says until fully recovered (NHS)."
+        },
+        {
+          "text": "Step 6, both, 2 low: No explanation, help home or observations.",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "c95c7c4a393b5a6f",
+      "findings": [
+        {
+          "text": "Card, ru, medium: The title foregrounds convulsions («Судороги»), which may make readers overlook seizures that cause only confusion or staring. The English title covers these more clearly.",
+          "resolution": "No change, left out on purpose. The title is kept (first check): it is the search word and card child-fever refers to it. The scope names staring and confusion."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 8, both, 2 medium, 12 low: Wording, explanations and secondary details.",
+          "resolution": "No change, left out on purpose. Step 1 covers the dangers, step 6 the water; none of these changes what the reader does in a dangerous way."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to check for a medical bracelet is missing. It may provide information about medical conditions, medicines and emergency contacts, and the NHS also mentions an epilepsy identification card.",
+          "resolution": "No change, left out on purpose. As in the first check: a bracelet changes no action of the card; step 3 already calls when the history is unknown."
+        },
+        {
+          "text": "Step 1, both, high: The card postpones turning the person onto their side until after the seizure. The CDC instructs rescuers to do this during the seizure if the person is lying down, and immediately after easing a falling person to the ground in its generalized-seizure instructions. The NHS instead says to wait until convulsions stop. As in the first check: NHS turns after the convulsions stop, CDC during the seizure. The card keeps NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, ru, low: «На пол» means onto the floor and is less applicable outdoors than the English instruction to help the person down or the CDC instruction to ease them to the ground.",
+          "resolution": "No change, left out on purpose. The meaning is clear outdoors; the action is the same."
+        },
+        {
+          "text": "Step 1, ru, medium: «Расстегните» means to unfasten and does not work naturally with «галстук». The source and English card say to loosen anything tight around the neck, which also covers items without fasteners.",
+          "resolution": "Corrected. The Russian step 1 says ослабьте, which fits a tie (NHS, loosen tight clothing)."
+        },
+        {
+          "text": "Step 3, both, medium: The card adds an immediate emergency call when the person's seizure history is unknown. Both seizure passages specify a first seizure, and neither explicitly makes an unknown history a separate reason to call.",
+          "resolution": "No change, left out on purpose. As in the first check: kept on purpose, a helper who does not know the person cannot exclude a first seizure."
+        },
+        {
+          "text": "Step 3, both, low: The card says to call for any injury, which follows the CDC. The NHS limits this particular reason for calling to serious injury.",
+          "resolution": "No change, left out on purpose. Kept: CDC names any injury during the seizure; the card does not narrow it."
+        },
+        {
+          "text": "Step 3, ru, low: «Человек ... беременен» is an unusual and potentially distracting formulation in Russian. A separate condition such as «если это беременная женщина» would make pregnancy easier to identify in the list.",
+          "resolution": "Corrected. The Russian list in step 3 names a pregnant woman naturally (CDC, When to call)."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to note the start time and the timer appear only after three steps, including a long list of reasons to call. A reader following the card in order may miss the start time needed to apply the five-minute limit.",
+          "resolution": "No change, left out on purpose. As in the first check: the call reasons come before timing on purpose; step 4 says to count from the start of the seizure."
+        },
+        {
+          "text": "Step 4, both, medium: The five-minute limit is unconditional, as in the CDC passage. The NHS applies that limit when the usual duration is unknown and otherwise uses a duration longer than usual for that person. As in the first check: the CDC limit is kept and step 4 adds the NHS earlier call.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, medium: The wheelchair instructions come after the general instructions to help a falling person down and put something under their head. A reader may attempt to move a wheelchair user before reaching the instruction to leave them in the chair.",
+          "resolution": "No change, left out on purpose. Step 1 moves the person only if there is danger; step 5 gives the wheelchair actions."
+        },
+        {
+          "text": "Step 5, ru, low: «Подложите что-нибудь под голову» omits the cushioning quality of the support and may suggest placing any object under the head. The English text and NHS specifically say to cushion the head.",
+          "resolution": "No change, left out on purpose. Left out for length: step 5 says to support the head; step 1 says to put something soft under the head."
+        },
+        {
+          "text": "Step 6, both, high: The card limits the warning against entering the water to places where the rescuer thinks drowning is possible. The source tells anyone without water-rescue training not to enter the water and gives drowning as the reason, not a condition to assess.",
+          "resolution": "No change, left out on purpose. Kept on purpose: an unconditional ban would stop a helper at a bath. RCUK gives the drowning risk as the reason."
+        },
+        {
+          "text": "Step 6, both, high: The warning against entering the water appears several steps after the general instructions to approach, support and protect the person. An untrained rescuer could enter the water before reading the warning.",
+          "resolution": "No change, left out on purpose. Water is a rare case; step 3 already names it and step 6 starts with it."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the action available to an untrained rescuer when the person is awake and responsive. The source says to stay on land and reach out using a flotation device, lifebuoy or other rescue equipment.",
+          "resolution": "Corrected. Step 6 says to stay on land and reach out with a floating thing to a person who is awake and responds (RCUK, Drowning)."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives no instructions for trained water rescuers beyond the general call instruction in step 3. The source specifies calling before entry, providing flotation, keeping the head above water, giving five breaths in the water if feasible and safe with effective flotation, and retrieving the person promptly.",
+          "resolution": "No change, left out on purpose. Instructions for trained rescuers are not for this card."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly tell the reader to check responsiveness and breathing once the person is on land or a rescue boat. It states the condition for rescue breaths without giving the assessment step, and the general assessment in step 7 is delayed until the seizure ends.",
+          "resolution": "No change, the card already covers this. Step 6 gives the condition: does not respond and does not breathe."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 low: A second call stood before the rescue breaths and the Russian did not name whom to call.",
+          "resolution": "Corrected. Step 6 calls the emergency number before the rescue breaths (RCUK, Drowning)."
+        },
+        {
+          "text": "Step 6, both, high: The card does not resolve the apparent conflict between the prohibition on mouth-to-mouth breaths during a seizure in step 2 and the instruction to give five immediate rescue breaths after drowning. A reader may wait for the seizure to end before providing the drowning care.",
+          "resolution": "No change, left out on purpose. No source covers a seizure that continues after removal; step 6 applies only to a person who does not respond and does not breathe."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium: AED use and the end of CPR.",
+          "resolution": "No change, the card already covers this. The CPR cards that steps 6 and 7 name give them."
+        },
+        {
+          "text": "Step 7, both, high: «Responds poorly» and «реагирует плохо» can imply that the person must show some response. This leaves no clear instruction for a completely unresponsive person who is breathing normally and has no trauma, although the recovery-position guidance covers decreased responsiveness without CPR criteria.",
+          "resolution": "Corrected. Step 8 now includes a person who does not respond but breathes normally (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 7, both, medium: The requirement that an injury be impossible is broader and more restrictive than the source's exclusion of trauma. A rescuer who cannot rule out every injury may withhold the recovery position even when there is no indication of trauma.",
+          "resolution": "Corrected. Step 8 says you do not suspect an injury, not that an injury is impossible (RCUK, trauma)."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not explicitly warn against the recovery position in cases of agonal breathing or explain how this relates to abnormal breathing. An untrained reader may mistake gasping for normal breathing.",
+          "resolution": "Corrected. Step 7 says gasping is not normal breathing (RCUK, agonal breathing), with the wording of other cards."
+        },
+        {
+          "text": "Step 7, both, medium: The card waits for the seizure to end before checking responsiveness and breathing. The general first-aid guidance calls for immediate attention to responsiveness and prompt recognition of abnormal breathing, while the NHS uses the end of convulsions as the point for turning the person.",
+          "resolution": "No change, left out on purpose. On purpose: the check follows the end of the convulsions, as NHS does for turning."
+        },
+        {
+          "text": "Step 7, both, low: The card requires alertness before helping the person sit. The CDC says to help them sit when the seizure is over and separately specifies alertness before comforting them and explaining what happened.",
+          "resolution": "No change, left out on purpose. As in the first check: only an alert person is helped to sit."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian CPR instruction says only «звоните», whereas the English version explicitly says to call the emergency number. The intended recipient is less clear if the reader opens or scans this step directly.",
+          "resolution": "No change, left out on purpose. Left out for length: the step says to call, and steps 3 and 4 name the emergency number."
+        },
+        {
+          "text": "Step 8, both, medium: The emergency call for breathing difficulty or incomplete recovery appears after the instructions to position the person or help them sit. A reader may delay calling while completing those actions, particularly if the person is responsive but struggling to breathe.",
+          "resolution": "No change, left out on purpose. Step 7 calls at once for abnormal breathing; step 8 follows directly."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "13569ba242699dfa",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card omits turning a person who is lying down gently onto their side with their mouth pointing down during the seizure. The CDC recommends this to keep the airway clear, while the NHS advises turning them after convulsions stop. Step 6 covers only people who respond poorly after the seizure. NHS turns the person after the convulsions stop, CDC during the seizure.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The general instruction to start CPR precedes the special instruction in step 9 to give five rescue breaths first after a water rescue. A reader following the steps in order could miss those initial breaths.",
+          "resolution": "No change, the card already covers this. Step 4 sends a water seizure to the water steps, and step 9 gives the breaths."
+        },
+        {
+          "text": "Step 8, both, high: The prohibition on entering water is limited to water where the reader thinks they could drown. The source tells anyone without water-rescue training to stay out of the water. The qualification also conflicts with the unconditional warning in step 4.",
+          "resolution": "No change, left out on purpose. The wider case was kept on purpose so that a helper can act at a bath."
+        },
+        {
+          "text": "Step 9, both, high: The instruction to take the person out of the water has no safety or training condition. An untrained reader who cannot reach the person from land could interpret this as an instruction to enter the water once the seizure ends.",
+          "resolution": "No change, the card already covers this. Step 8 forbids entry into water where the helper can drown."
+        },
+        {
+          "text": "Step 10, both, high: The instruction to call for breathing difficulty or failure to regain full consciousness comes after the referral to another card and three steps about special situations. A reader could leave this card at step 6 without seeing the need to call.",
+          "resolution": "No change, the card already covers this. Step 6 sends a person who responds poorly to a card that calls, and step 10 follows."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Scene check and medical bracelet.",
+          "resolution": "No change, left out on purpose. As in the earlier checks."
+        },
+        {
+          "text": "Step 1, ru, medium: «Пока человек не придёт в себя» can mean until the person regains consciousness. The English version and the NHS say to stay until the person recovers, which can take longer.",
+          "resolution": "No change, the card already covers this. The Russian phrase also means recovery."
+        },
+        {
+          "text": "Step 2, ru, 1 medium, 1 low: Russian step 2 does not say whom to call and has an awkward care plan phrase.",
+          "resolution": "Corrected. English names the emergency number."
+        },
+        {
+          "text": "Step 2, both, medium: The care-plan instruction requires training but drops the separate condition that the reader knows what to do. It also changes permission to follow the plan into a direct instruction, which could matter if the plan includes emergency medicine.",
+          "resolution": "No change, the card already covers this. Step 2 requires training to use the plan."
+        },
+        {
+          "text": "Step 4, en, medium: The wording “injured, pregnant, or has diabetes and loses consciousness” could make a hurried reader apply loss of consciousness to all three conditions. Injury during the seizure and pregnancy are independent reasons to call. The Russian text separates them more clearly.",
+          "resolution": "Corrected. English step 4 lets loss of consciousness read as a condition for injury and pregnancy."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to call whenever seizures repeat omits the CDC condition that the next seizure occurs soon after the first. The NHS specifies several seizures without regaining consciousness. The card could be read as covering any recurrence, however far apart.",
+          "resolution": "No change, left out on purpose. A call for any repeat is the safer rule."
+        },
+        {
+          "text": "Step 5, ru, medium: «Редкие судорожные вдохи — не дыхание» limits the warning to infrequent gasps and describes them as no breathing. The English text says gasping is abnormal breathing without a frequency condition. A reader could mistake more frequent gasps for normal breathing.",
+          "resolution": "No change, the card already covers this. Russian step 5 uses the standard words for agonal breathing."
+        },
+        {
+          "text": "Step 7, both, medium: The wheelchair instructions appear after two steps that explicitly apply after the seizure. A reader following the sequence could delay applying the brakes and supporting the person until the seizure is over.",
+          "resolution": "No change, left out on purpose. Step 1 keeps the person in the wheelchair during the seizure; moving step 7 earlier would be a clarity gain only."
+        },
+        {
+          "text": "Step 7, 8, both, 4 medium: Support in the wheelchair and finer water actions.",
+          "resolution": "No change, left out on purpose. The main action is in steps 7 and 8."
+        },
+        {
+          "text": "Step 8, ru, medium: «Если не обучены спасать» does not specify training in water rescue. A reader with other rescue training could think the exception applies to them.",
+          "resolution": "Corrected. Russian step 8 does not say training in water rescue."
+        },
+        {
+          "text": "Step 9, both, medium: Waiting for the seizure to end before removal follows Epilepsy Action, but the drowning guidance tells trained rescuers to retrieve the person as soon as possible. The card gives no indication that the timing differs if the person is drowning. Epilepsy guidance waits for the seizure to end, RCUK drowning says to retrieve as soon as possible.",
+          "resolution": null
+        },
+        {
+          "text": "Step 9, both, medium: The card applies the five initial rescue breaths to an unresponsive person who is not breathing normally. The supplied drowning passage specifies an unresponsive person who is not breathing. It does not explicitly extend the five-breath instruction to every form of abnormal breathing.",
+          "resolution": "No change, the source does not support this. Step 5 and the sources treat gasping as not normal breathing."
+        },
+        {
+          "text": "Step 9, ru, medium: «Когда судороги закончатся» refers to the end of convulsions, while the English text and the water-specific source refer to the end of the seizure. The passages describe seizures that have no convulsions, so the Russian timing instruction may be unusable in those cases.",
+          "resolution": "Corrected. Russian step 9 says convulsions, English says seizure, and the scope has seizures without convulsions."
+        },
+        {
+          "text": "Step 10, ru, medium: «Пока не пришёл в себя» can allow food or drink as soon as consciousness returns. The English text and the sources require full recovery or full alertness because of the risk of choking.",
+          "resolution": "Corrected. Russian step 10 allows food at first waking, English says until fully recovered."
+        },
+        {
+          "text": "Card, ru, low: The title leads with «Судороги», which suggests convulsions and may make a reader overlook the card for a seizure involving only confusion or staring. The scope does include these signs.",
+          "resolution": "No change, left out on purpose. The title is kept as the search word, as in the earlier checks."
+        },
+        {
+          "text": "Step 1, 2, 3, both, 4 low: Flat support, easing down, finish time and fingers.",
+          "resolution": "No change, left out on purpose. None changes the action in a dangerous way."
+        },
+        {
+          "text": "Step 2, both, low: The unconditional five-minute threshold follows the CDC. The NHS applies that threshold only when the usual duration is unknown, so the card gives a different call rule for someone whose seizures normally last longer than five minutes. NHS uses 5 minutes only if the usual time is unknown, CDC always.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 2 low: Unknown history and any injury as call reasons.",
+          "resolution": "No change, left out on purpose. Kept on purpose as the safer rule."
+        },
+        {
+          "text": "Step 8, both, low: The card does not explicitly say that a trained rescuer must call the emergency number before entering the water. The source makes that order explicit.",
+          "resolution": "No change, the card already covers this. Step 8 calls before the rescue actions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "792c6bb1f7eb3555",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card omits turning a person who is lying down gently onto their side with their mouth pointing down to keep the airway clear. The CDC recommends this during the seizure, whereas the NHS recommends turning them after convulsions stop. Step 6 covers only reduced responsiveness after the seizure. NHS turns the person after the convulsions stop, CDC during the seizure.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The general instruction to start CPR appears before the water-specific instruction to give five rescue breaths first. A reader dealing with a seizure in water could follow step 5 and miss the initial breaths.",
+          "resolution": "No change, the card already covers this. The water step asks for the rescue breaths before resuscitation."
+        },
+        {
+          "text": "Step 8, both, high: The warning limits the ban on untrained water entry to water where the rescuer thinks they could drown. RCUK prohibits untrained entry without that qualification, and step 4 also gives an unconditional warning. The later instruction to reach the person safely could be read as permission to enter.",
+          "resolution": "No change, left out on purpose. The step forbids entry without training into water where the reader can drown, as decided before."
+        },
+        {
+          "text": "Step 9, both, high: The instruction to take the person out of the water does not specify that an untrained rescuer must remain on land. It could prompt entry despite the earlier warning.",
+          "resolution": "No change, the card already covers this. The step before forbids entry without training."
+        },
+        {
+          "text": "Step 10, both, high: The instruction to call for difficulty breathing or failure to regain full consciousness appears after the recovery-position referral and the wheelchair and water instructions. A reader could leave the card at step 6 and miss the need to call.",
+          "resolution": "No change, left out on purpose. The step is the last one of the card and stands after the special cases on purpose."
+        },
+        {
+          "text": "Step 9, both, medium: The card says to wait until the seizure ends before removing the person from the water, as Epilepsy Action advises. It does not distinguish the drowning situation in which RCUK tells trained rescuers to retrieve the person as soon as possible and assess breathing in the water. Epilepsy guidance waits for the seizure to end, RCUK drowning says to retrieve as soon as possible.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, low: The unconditional five-minute threshold follows the CDC. The NHS applies that threshold only when the person's usual seizure duration is unknown, so the two sources differ for someone whose usual seizures last longer than five minutes. NHS uses 5 minutes only if the usual time is unknown, CDC always.",
+          "resolution": null
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 7, 8, 9, 10, both, 12 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "792c6bb1f7eb3555",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: Step 4 says without condition 'do not go in' for a seizure in water, but step 8 forbids entry only into water where the reader can drown and allows support of the head if safe. In a bath or shallow water a reader may obey step 4 and not hold the face out of the water.",
+          "resolution": "Corrected. The step now sends the reader to the step about water before going in, and no longer forbids each entry."
+        },
+        {
+          "text": "Step 9, both, medium: Step 9 says to take the person out of the water with no safety condition. An untrained reader may go into deep water to do it, against step 8.",
+          "resolution": "Corrected. Danger: the step now asks to take the person out only if it is safe."
+        },
+        {
+          "text": "Step 10, both, low: The general rule to call for difficulty breathing or not fully waking stands after the water steps, and step 6 (responds poorly or not at all) does not itself say to call. A reader may take step 10 as part of the water case or reach it late (uncertain).",
+          "resolution": "No change, left out on purpose. The step is the last one and stands after the special cases on purpose."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7959a22dee9a919b",
+      "findings": [
+        {
+          "text": "Step 8, both, low: The in-water step omits moving the person to shallow water if possible, so a rescuer may hold the head where the water is deeper than necessary.",
+          "resolution": "No change, left out on purpose. The step asks for help only if it is safe to reach the person."
+        },
+        {
+          "text": "Step 5, both, low: Step 5 says to call and start CPR with no exception for a seizure in water; a reader who follows the order may skip the 5 rescue breaths that step 9 requires. Uncertain, as step 4 points to the water steps.",
+          "resolution": "No change, the card already covers this. The step about water stands in the list of the emergency call and holds the rescue breaths."
+        }
+      ]
     }
   ],
   "decision": null

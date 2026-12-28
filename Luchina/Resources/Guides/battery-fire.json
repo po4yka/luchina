@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "minus.plus.batteryblock.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "lithium": {
       "title": "Lithium-ion batteries",
@@ -34,6 +34,24 @@
       "published": "2025-10-27",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "fires": {
+      "title": "Home Fires",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/home-fires",
+      "region": "US",
+      "published": "2026-12-15",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "signs": {
+      "title": "Lithium-Ion Battery Fire Warning Signs",
+      "publisher": "New York State Division of Homeland Security and Emergency Services",
+      "url": "https://www.dhses.ny.gov/lithium-ion-battery-fire-warning-signs",
+      "region": "US",
+      "published": "2026-12-26",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {},
@@ -42,18 +60,18 @@
     "ru": "Горит литиевый аккумулятор"
   },
   "scope": {
-    "en": "For the battery of a phone, a laptop, a vape, an e-bike or an e-scooter that smokes, burns or is damaged.",
-    "ru": "Когда дымит, горит или повреждён аккумулятор телефона, ноутбука, вейпа, электровелосипеда или электросамоката."
+    "en": "For a lithium-ion battery that smokes, burns or is damaged, for example in a phone, a laptop, a vape, an e-bike, an e-scooter or a hoverboard.",
+    "ru": "Когда дымит, горит или повреждён литий-ионный аккумулятор, например в телефоне, ноутбуке, вейпе, электровелосипеде, электросамокате или гироскутере."
   },
   "terms": {
-    "en": "lithium battery fire smoke swollen e-bike scooter phone laptop charger vape",
-    "ru": "литиевый аккумулятор батарея горит дымит вздулась электросамокат электровелосипед телефон ноутбук зарядка вейп"
+    "en": "lithium battery fire smoke swollen e-bike scooter phone laptop charger vape hoverboard damaged recycle",
+    "ru": "литиевый аккумулятор батарея горит дымит вздулась электросамокат электровелосипед телефон ноутбук зарядка вейп гироскутер повреждён сдать утилизация"
   },
   "steps": [
     {
       "text": {
-        "en": "If you see smoke or flames, the fire has already started. Get everyone out at once and close the doors behind you.",
-        "ru": "Если видите дым или пламя, пожар уже начался. Сразу выводите всех на улицу и закрывайте за собой двери."
+        "en": "If you see smoke or flames from the battery or device, a fire has started. Get everyone out at once. Do not try to put it out or collect things. Close the doors behind you.",
+        "ru": "Если аккумулятор или устройство дымит или горит, это пожар. Сразу выводите всех. Не тушите огонь и не берите вещи. Закрывайте за собой двери."
       },
       "support": [
         {
@@ -68,20 +86,28 @@
     },
     {
       "text": {
-        "en": "Do not try to put out the fire yourself.",
-        "ru": "Не пытайтесь потушить огонь сами."
+        "en": "In smoke, crawl low, below it. Touch a door and its handle with the back of your hand. Do not open it if it is warm or smoke comes around it. Use the stairs, never the lift.",
+        "ru": "В дыму ползите ниже дыма. Коснитесь двери и ручки тыльной стороной ладони. Не открывайте, если дверь или ручка тёплые или из-за двери идёт дым. Идите по лестнице, а не на лифте."
       },
       "support": [
         {
-          "source": "lithium",
-          "passage": "What to do if a battery or device catches fire"
+          "source": "escape",
+          "passage": "If you’re escaping through smoke:"
+        },
+        {
+          "source": "escape",
+          "passage": "If you live in a flat or maisonette"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
         }
       ]
     },
     {
       "text": {
-        "en": "If you cannot get out, use the card “Trapped by a fire”. When you are outside, call the emergency number.",
-        "ru": "Если выйти нельзя, действуйте по карточке «Пожар отрезал выход». Как только вышли, звоните в экстренную службу."
+        "en": "As soon as you are outside, call the emergency number yourself. Keep away from the building and do not go back for anything. If someone is missing, tell the firefighters at once. Anyone affected by smoke needs medical help.",
+        "ru": "Выйдя, сами позвоните в экстренную службу. Отойдите от здания и не возвращайтесь. Если кого-то не хватает, сразу скажите пожарным. Всем, кто пострадал от дыма, нужна медицинская помощь."
       },
       "support": [
         {
@@ -90,16 +116,8 @@
         },
         {
           "source": "escape",
-          "passage": "If you can’t escape:"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stay out and keep away from the building. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not breathe normally, start CPR. Use the card “CPR for an adult” or the card “CPR for a child or an infant”. Get medical help for each person who breathed smoke.",
-        "ru": "Не возвращайтесь и держитесь подальше от здания. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР: действуйте по карточке «СЛР взрослому» или по карточке «СЛР ребёнку или младенцу». Всем, кто надышался дымом, нужна медицинская помощь."
-      },
-      "support": [
+          "passage": "If you discover a fire:"
+        },
         {
           "source": "escape",
           "passage": "Never go back inside"
@@ -120,8 +138,44 @@
     },
     {
       "text": {
-        "en": "If there is no smoke or fire, but the battery is very hot, swollen or leaking, hisses or crackles, or has an unusual smell, it can start a fire. Do not use the device and do not charge it. Do not put it in the household waste. Ask your local recycling centre how to hand it in.",
-        "ru": "Если дыма и огня нет, но аккумулятор очень горячий, вздулся, течёт, шипит, трещит или необычно пахнет, он может загореться. Не пользуйтесь устройством и не заряжайте его. Не выбрасывайте аккумулятор с бытовым мусором. Узнайте в местном пункте приёма, как его сдать."
+        "en": "If you cannot get out, get into a room with a window, close the door and block the gap below. Call the emergency number, say where you are, open the window and call for help. Do not jump. Then use the card “Trapped by a fire”.",
+        "ru": "Если выйти нельзя, закройтесь в комнате с окном и заткните щель под дверью. Позвоните в экстренную службу, скажите, где вы, откройте окно и зовите на помощь. Не прыгайте. Дальше действуйте по карточке «Пожар отрезал выход»."
+      },
+      "support": [
+        {
+          "source": "escape",
+          "passage": "If you can’t escape:"
+        },
+        {
+          "source": "fires",
+          "passage": "During a Fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give first aid only in a safe place. If someone does not respond but breathes normally, use the card “Unconscious but breathing”. If they do not respond and do not breathe normally, call the emergency number and start CPR with the card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Оказывайте помощь только в безопасном месте. Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не реагирует и не дышит нормально, звоните в экстренную службу и начинайте СЛР по карточке «СЛР взрослому» или «СЛР ребёнку или младенцу»."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "escape",
+          "passage": "After you’ve escaped"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If there is no smoke or fire but the battery is hot, swollen, hissing, crackling, popping or smells odd, stop using it at once, switch the device off, unplug it and go away from it. Do not use or charge a battery that leaks, charges badly, fell or was in a crash. It can burn or explode without warning.",
+        "ru": "Если дыма и огня нет, но аккумулятор горячий, вздулся, шипит, трещит, хлопает или странно пахнет, сразу перестаньте им пользоваться, выключите устройство, отключите от сети и отойдите подальше. Не используйте и не заряжайте аккумулятор, который течёт, плохо заряжается, падал или был в аварии. Он может загореться или взорваться без предупреждения."
       },
       "support": [
         {
@@ -130,14 +184,30 @@
         },
         {
           "source": "lithium",
+          "passage": "How can you tell when a lithium-ion battery is damaged?"
+        },
+        {
+          "source": "signs",
+          "passage": "If you notice any of these warning signs"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not take a battery with these danger signs to a recycling centre: first ask the centre or the local authority what to do. Never put any lithium-ion battery in the household waste.",
+        "ru": "Не везите в пункт приёма аккумулятор с такими опасными признаками: сначала спросите там или у местных властей, что делать. Никакой литий-ионный аккумулятор не выбрасывайте с мусором."
+      },
+      "support": [
+        {
+          "source": "lithium",
           "passage": "How and where to recycle batteries"
         }
       ]
     },
     {
       "text": {
-        "en": "To prevent a fire, do not charge a battery while you are asleep or away from home, and never where a fire would block the way out. Use the charger that the manufacturer approves. Do not cover the battery or the charger.",
-        "ru": "Чтобы не случился пожар, не заряжайте аккумулятор, пока спите или когда вас нет дома, и никогда не заряжайте его на пути к выходу. Берите зарядное устройство, одобренное производителем. Не накрывайте ни аккумулятор, ни зарядное устройство."
+        "en": "Do not charge while you sleep or are away, on a way out or near things that can burn. Do not cover anything that is charging. Use only an undamaged charger approved by the maker.",
+        "ru": "Не заряжайте аккумулятор, пока спите или вас нет дома, на пути к выходу и рядом с горючими вещами. Не накрывайте то, что заряжается. Берите только исправное зарядное устройство, одобренное производителем."
       },
       "support": [
         {

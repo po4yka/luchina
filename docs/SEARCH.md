@@ -31,7 +31,7 @@ The search uses the words in the language of the interface, in the language of t
 [search.rs](../Core/src/search.rs) makes an index in memory. It does these steps:
 
 - It changes each word to one form in Latin letters. Thus "pozhar" finds "пожар", and a Georgian word in Latin letters finds the Georgian word.
-- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes.
+- It accepts another ending of a word, the last part of a compound word and the start of a word that the user still writes. In the text of a guide, two words of five letters that differ only in the last letter are not one word if one ends in a vowel and the other in a consonant. This rule is not for the title, the names and the terms. Thus "météo" does not find "meter".
 - It accepts one spelling error in a word of four to eight letters and two errors in a longer word. A four-letter word accepts only a missing or an additional letter. A number must be correct.
 - It joins two or three words that together are a word of a title or a name. Thus "heat stroke" finds "heatstroke" and not a stroke, and "to die" has a meaning although "die" is an article in German.
 - A word for a person, a child or a blow, and the German word for a fall, is the subject only if no other word of the text finds an entry. Thus "mom phone" finds the contact "Mom" in the plan, and "mom has a stroke" finds the guide for a stroke.

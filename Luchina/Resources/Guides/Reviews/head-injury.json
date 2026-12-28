@@ -1,5 +1,5 @@
 {
-  "content": "1317c30fb3871414",
+  "content": "0953e79f526fc3c3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -8,6 +8,436 @@
       "date": "2026-12-26",
       "content": "1317c30fb3871414",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1317c30fb3871414",
+      "findings": [
+        {
+          "text": "Step card, 4, ru, 2 low: Russian \"blow to the head\" wording",
+          "resolution": "Corrected. \"удар головой или по голове\"."
+        },
+        {
+          "text": "Step 1, both, 2 high: Scene safety, responsiveness and bleeding first",
+          "resolution": "Corrected. Step 1 starts with them (RCUK, Structured assessment)."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 2 low: Neck injury mechanisms and conditions",
+          "resolution": "Corrected. Step 1 names falls, diving, accidents, sport and crush, and the person who is awake (RCUK, Cervical spinal motion restriction)."
+        },
+        {
+          "text": "Step 1, both, low: The prohibition on forcing a position is absolute on the card. The source specifically addresses an uncooperative person and explains that forcing a position may worsen the injury.",
+          "resolution": "No change, left out on purpose. \"Never force\" is the safe reading of the source for any person (RCUK, Cervical spine)."
+        },
+        {
+          "text": "Step 1, both, low: The card places the call after the positioning instructions and omits the suggestion to use speakerphone, especially when alone. The source advises calling for help early.",
+          "resolution": "No change, left out on purpose. Left out for length: the speakerphone is advice that the operator gives."
+        },
+        {
+          "text": "Step 2, both, low: Steps 1 and 2 both direct the reader to call the emergency number without saying whether a second call is needed if help has already been requested.",
+          "resolution": "No change, left out on purpose. Left out for length: step 2 says to call."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly say that absent breathing requires CPR. An untrained reader may interpret abnormal breathing as requiring some breathing to be present.",
+          "resolution": "Corrected. Step 2 says to start CPR if there is no normal breathing and names the CPR cards (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 2, both, medium: The card uses CPR and СЛР without explaining the abbreviations or telling an untrained reader to follow the emergency call handler's resuscitation instructions.",
+          "resolution": "No change, left out on purpose. Left out for length: the expansion of the abbreviation and the call handler advice; step 2 names the CPR cards."
+        },
+        {
+          "text": "Step 2, 3, both, 1 high, 1 medium, 1 low: CPR duration and spinal recovery turn",
+          "resolution": "No change, the card already covers this. CPR cards and \"Unconscious but breathing\" (keep in line, helper) hold them."
+        },
+        {
+          "text": "Step 2, both, 2 high: Position of the unresponsive person",
+          "resolution": "Corrected. Step 4 covers a person who lies face down; step 3 holds the head and neck in line (RCUK, Cervical spine)."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the head or trapezius squeeze techniques and the requirement for neutral alignment. «In line with the body» could be read as an instruction to reposition the head rather than maintain neutral alignment.",
+          "resolution": "No change, left out on purpose. Squeeze techniques need training; the card says to hold head and neck in line with the body."
+        },
+        {
+          "text": "Step 3, both, 2 high: Jaw thrust and roll as one unit",
+          "resolution": "Corrected. Step 3 names the jaw thrust and step 4 the roll as one unit (RCUK, Cervical spine)."
+        },
+        {
+          "text": "Step 3, both, high: The cross-reference does not explicitly limit this instruction to an unresponsive person who is breathing normally. A reader could follow it during abnormal or agonal breathing instead of continuing CPR.",
+          "resolution": "Corrected. Step 3 refers to the recovery card only if breathing is normal."
+        },
+        {
+          "text": "Step 3, both, high: The sources differ on recovery positioning after trauma. Resuscitation Council UK says not to use it in trauma, while St John Ambulance advises it for suspected spinal injury when the airway cannot be maintained. The card does not explain which approach the linked instructions follow, and those instructions are unavailable for verification. RCUK Recovery position: not in trauma. St John, Spinal recovery position: use it when the airway cannot be kept open. Kept: do not turn; turn only if the airway cannot stay open (St John), because airway has priority (RCUK, Cervical spine).",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, medium: The card does not tell readers to monitor the person's responsiveness while waiting for emergency help.",
+          "resolution": "Corrected. Step 3: watch the breathing and start CPR if it stops being normal."
+        },
+        {
+          "text": "Step 4, both, 3 high, 2 medium, 2 low: Emergency signs after a blow",
+          "resolution": "Corrected. Step 5 from NHS, Call 999."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: High speed head impact and fall as separate reasons",
+          "resolution": "Corrected. Step 6."
+        },
+        {
+          "text": "Step 5, both, low: «More than 1 metre or 5 stairs» and «более 1 метра или 5 ступеней» leave it unclear whether exactly five stairs qualify or whether more than five are required. The same ambiguity is present in the supplied NHS wording.",
+          "resolution": "No change, left out on purpose. The source has the same wording \"more than 1 metre or 5 stairs\"; we do not reinterpret it."
+        },
+        {
+          "text": "Step 6, ru, low: «Большая рана» means a large wound and is broader than the English «large cut» and the NHS criterion.",
+          "resolution": "Corrected. \"большой порез\"."
+        },
+        {
+          "text": "Step 7, both, 1 high, 3 medium, 1 low: Urgent advice step",
+          "resolution": "Corrected. Step 8: blood-thinning condition, other worrying symptoms, alcohol or drugs, no self-driving (NHS, Urgent advice)."
+        },
+        {
+          "text": "Step 7, both, low: The source recommends telephone advice specifically for children under 5. The card omits this age-specific distinction, although the UK service number itself would require localisation.",
+          "resolution": "No change, left out on purpose. The under 5 line is about which telephone service to use in Great Britain (NHS, Urgent advice)."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium: Concussion signs and stopping activity",
+          "resolution": "Corrected. Step 9 (RCUK, Concussion)."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 2 low: Cold pack wording and sleep",
+          "resolution": "Corrected. Step 10: cold through cloth, sleep is allowed (NHS, How to care)."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 2 low: Home care condition, how often to use cold, stress",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the source's headache relief advice, including the distinction between paracetamol and paracetamol for children.",
+          "resolution": "No change, left out on purpose. Headache medicine is comfort advice; the card names no medicines here and the omission removes no danger."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium, 2 low: Contact sport, sleeping pills, alcohol, driving and the subject",
+          "resolution": "Corrected. Step 11 (NHS, Don't)."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Work and school, illegal drugs, duration of symptoms and safety questions",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "77f986119c7ca412",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Crush and a narrow Russian word in the scope",
+          "resolution": "No change, left out on purpose. The scope says accident that can injure the neck."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to consult the severe bleeding card precedes the emergency call. For life-threatening bleeding, the source explicitly puts the call first, followed by firm direct pressure, which this card does not mention.",
+          "resolution": "No change, the card already covers this. The severe bleeding card calls first and then presses."
+        },
+        {
+          "text": "Step 1, both, 3 medium: When to call, alertness and least movement of the neck",
+          "resolution": "Corrected. Step 1 (RCUK, Cervical spinal motion restriction)."
+        },
+        {
+          "text": "Step 1, both, 2 low: Speakerphone and never force",
+          "resolution": "No change, left out on purpose. Simple safe wording, as before."
+        },
+        {
+          "text": "Step 1, 2, ru, 1 medium, 1 low: Russian wording of accidents and gasping",
+          "resolution": "Corrected. Steps 1 and 2; gasping as in the CPR cards."
+        },
+        {
+          "text": "Step 2, both, medium: The supplied passages do not explicitly define gasping as abnormal breathing. They mention agonal breathing and prohibit the recovery position in that situation, but do not provide the card's recognition rule.",
+          "resolution": "No change, the card already covers this. RCUK Recovery position names agonal breathing; the CPR cards give the same rule."
+        },
+        {
+          "text": "Step 2, en, medium: “CPR (chest compressions)” presents chest compressions as the definition of CPR. The supplied cardiac arrest passage does not make that equivalence, and the Russian version gives the full name of CPR without restricting it to compressions.",
+          "resolution": "Corrected. The card no longer defines CPR as chest compressions; step 2 names the CPR cards."
+        },
+        {
+          "text": "Step 2, both, low: The source explicitly instructs rescuers to follow the emergency operator's instructions. The card predicts that the operator will explain CPR but does not explicitly tell the reader to follow those instructions.",
+          "resolution": "No change, left out on purpose. Left out for length: advice that the operator gives."
+        },
+        {
+          "text": "Step 2, both, high: The card says to start CPR but omits when to continue or stop. The source specifies professional takeover or instruction to stop, return of responsiveness or normal breathing, or rescuer exhaustion; the contents of the linked CPR cards are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The CPR cards say when to stop."
+        },
+        {
+          "text": "Step 3, both, high: The card makes checking and managing the airway of a face-down, unresponsive person conditional on already establishing normal breathing. The source instructs rescuers to check the airway of an unresponsive face-down person without that prerequisite, and places airway assessment before breathing.",
+          "resolution": "Corrected. Step 4 covers a face-down person who needs CPR or an open airway (RCUK, Cervical spine)."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium: Squeeze technique",
+          "resolution": "No change, left out on purpose. It needs training; the card says to hold head and neck in line, as before."
+        },
+        {
+          "text": "Step 3, both, high: The instruction to keep checking until help arrives comes before the airway-opening instructions in step 4. A reader may stop at step 3 even after discovering that the airway is obstructed.",
+          "resolution": "No change, left out on purpose. Left out for length: the step about keeping check is now short and in step 3."
+        },
+        {
+          "text": "Step 3, both, medium: The monitoring instruction does not explicitly say to start CPR if breathing becomes abnormal or stops while waiting. The reader must infer that they should return to step 2.",
+          "resolution": "Corrected. Step 3 says to start CPR if breathing changes (RCUK, Cardiac arrest)."
+        },
+        {
+          "text": "Step 4, ru, 2 medium: Russian wording of open airway and the turn as one unit",
+          "resolution": "Corrected. Step 4."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to ask helpers to roll the person gives no alternative for a lone rescuer who cannot maintain an open airway. St John Ambulance explicitly provides a technique for a rescuer working alone.",
+          "resolution": "No change, left out on purpose. Left out for length: step 2 says to turn with helpers if possible."
+        },
+        {
+          "text": "Step 4, both, medium: The card asks helpers to roll the person without clearly assigning the rescuer a role in stabilising the head and neck. The source says to ask others to help the rescuer and to keep the neck as stable as possible throughout the roll.",
+          "resolution": "No change, the card already covers this. Step 2 keeps the head in line; the card Unconscious but breathing gives the roles."
+        },
+        {
+          "text": "Step 4, both, medium: The source says to consider whether a jaw thrust is needed. The card makes it a direct instruction for anyone trained, without repeating the condition that the airway needs opening, and adds a training restriction that the cervical injury passage does not explicitly state.",
+          "resolution": "No change, left out on purpose. The jaw thrust stays limited to trained people."
+        },
+        {
+          "text": "Step 4, both, high: The passages disagree about the recovery position after trauma. RCUK explicitly prohibits it in trauma, while St John Ambulance requires it when a suspected spinal injury prevents airway maintenance; the generic card referral does not explain this conflict or make the exception clear. RCUK: no recovery position in trauma. St John: use it if the airway cannot stay open. Kept as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Spinal precautions in the linked card",
+          "resolution": "No change, the card already covers this. Unconscious but breathing, steps 5 and 6."
+        },
+        {
+          "text": "Step 4, both, low: The card does not mention changing sides after 30 minutes in the recovery position. The passage gives this instruction for the general recovery position but does not explicitly confirm whether it also applies to suspected spinal injury.",
+          "resolution": "No change, left out on purpose. A late detail of the recovery position; the linked card holds it."
+        },
+        {
+          "text": "Step 5, ru, 1 high, 1 low: Double negative and a seizure that has ended",
+          "resolution": "Corrected. Step 5 (NHS, Call 999)."
+        },
+        {
+          "text": "Step 6, both, 2 low: Fall threshold wording and head condition",
+          "resolution": "No change, left out on purpose. The source has the same words; the call is the safe side."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the source's specific instruction to obtain advice by telephone for a child under five. A country-neutral version could retain the age threshold and telephone requirement without naming the UK service.",
+          "resolution": "No change, left out on purpose. The telephone service for a child under 5 is for Great Britain, as before."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: Any symptoms and a recent injury",
+          "resolution": "No change, left out on purpose. Steps 4 to 8 cover worrying symptoms and the card is about an injury now."
+        },
+        {
+          "text": "Step 8, 9, both, 4 low: Russian and English wording in steps 8 and 9",
+          "resolution": "Corrected. Steps 8 and 9."
+        },
+        {
+          "text": "Step 9, both, 2 medium: Sleepiness and other concussion signs",
+          "resolution": "No change, left out on purpose. Those signs are reasons for a call or urgent advice in steps 4 and 7."
+        },
+        {
+          "text": "Step 9, both, high: Confusion, emotional changes and reduced activity can overlap with the behaviour or understanding changes that require an emergency call in step 5. Step 9 offers only medical advice without making clear that the emergency instructions take precedence when those signs are present.",
+          "resolution": "Corrected. Step 5 says that changed behaviour or understanding needs an emergency call (NHS, Call 999)."
+        },
+        {
+          "text": "Step 9, en, low: “Get medical advice” does not explicitly require assessment by a healthcare professional. The source specifies both assessment and further advice, and the Russian version more directly instructs the reader to see a doctor.",
+          "resolution": "Corrected. English now says see a doctor."
+        },
+        {
+          "text": "Step 10, both, 1 medium, 1 low: Duration of concussion and pain relief",
+          "resolution": "No change, left out on purpose. Not needed to prevent harm; the card names no medicines here."
+        },
+        {
+          "text": "Step 10, both, 2 medium: Cold pack and grammar",
+          "resolution": "Corrected. Step 10: cold through cloth."
+        },
+        {
+          "text": "Step 10, ru, 2 low: Rest wording and condition of home care",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event; the step applies to a minor injury."
+        },
+        {
+          "text": "Step 11, both, 3 medium: Recovery restrictions",
+          "resolution": "Corrected. Step 11: short separate limits, sleeping pills until recovered (NHS, Don't)."
+        },
+        {
+          "text": "Step 11, both, 1 medium, 1 low: Rough play and illegal drugs",
+          "resolution": "No change, left out on purpose. Left out for length: care after the event."
+        },
+        {
+          "text": "Step 11, both, low: The driving restriction changes “until you feel you have fully recovered” to “until fully recovered”. This removes the source's explicit reference to the injured person's own assessment.",
+          "resolution": "No change, left out on purpose. Step 10 says until recovered, which is not weaker than the source."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "bccb664d468fc489",
+      "findings": [
+        {
+          "text": "Step 1, both, 2 low: Wider list of events for a neck injury.",
+          "resolution": "No change, the source does not support this. The shorter words in step 1 err to the safe side."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to keep the neck still omits the conditions that the person is awake and alert and should maintain a comfortable, stable position themselves. A reader could interpret it as requiring the person to remain in an uncomfortable or unstable position.",
+          "resolution": "No change, the card already covers this. Step 1 says never to force a position."
+        },
+        {
+          "text": "Step 2, both, medium: The card directs the reader to check breathing and start CPR before giving the airway and face-down positioning instructions in step 3. The source puts airway assessment before breathing assessment and specifically requires checking the airway of a face-down person.",
+          "resolution": "No change, the card already covers this. Step 3 puts the airway before the neck and the CPR cards that step 2 names open the airway."
+        },
+        {
+          "text": "Step 2, both, low: The passages mention agonal breathing but do not explicitly identify gasping as abnormal breathing. The explanation in parentheses is therefore not directly supported by the supplied text.",
+          "resolution": "No change, the source does not support this. Gasping as not normal follows the agonal breathing of the source."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to roll a face-down person does not explicitly require that the person be unresponsive. The source limits this manoeuvre to an unresponsive person.",
+          "resolution": "No change, the card already covers this. Step 3 rolls only a person who needs CPR or an open airway."
+        },
+        {
+          "text": "Step 3, 4, both, 2 medium: Holding the neck while the person is still face down.",
+          "resolution": "No change, left out on purpose. Step 3 keeps the head in line during the roll and step 4 holds head and neck in line."
+        },
+        {
+          "text": "Step 3, both, medium: The sources differ on recovery positioning after trauma. St John Ambulance supports the card's exception when the airway cannot remain open, while the Resuscitation Council says not to use the recovery position in trauma without stating that exception in its recovery-position guidance. RCUK and St John differ on turning after trauma, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, ru, low: «Свободное дыхание» means unobstructed breathing, whereas the English text and source give priority specifically to opening the airway. The distinction matters when the person is not breathing.",
+          "resolution": "No change, the card already covers this. Russian step 3 puts breathing before a still neck, which leads to the same action."
+        },
+        {
+          "text": "Step 3, 4, 5, ru, 3 low: Russian wording of roll, jaw thrust and seizure.",
+          "resolution": "No change, the source does not support this. The words are usual and lead to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The jaw-thrust instruction is unconditional for trained readers, even though this step describes an airway that remains open. The source says to consider whether opening the airway is necessary.",
+          "resolution": "No change, the card already covers this. Step 4 opens the airway only for a trained reader who keeps it open."
+        },
+        {
+          "text": "Step 5, both, high: The card omits looking very drowsy as an independent danger sign. Someone can look very drowsy without repeatedly falling asleep or being unable to keep their eyes open, and step 10 could encourage the reader to let them sleep.",
+          "resolution": "No change, the card already covers this. Step 5 gives the NHS signs of falling asleep and eyes that do not stay open."
+        },
+        {
+          "text": "Step 5, ru, medium: Russian step 5 can leave out a blow received on the head.",
+          "resolution": "Corrected. The English and the scope say a blow to the head."
+        },
+        {
+          "text": "Step 5, both, medium: The broad wording about changed behaviour may leave readers unaware that increased sleepiness, confusion, distraction or losing interest in normal activities count as warning signs. Some of these changes could be mistaken for ordinary tiredness after the injury.",
+          "resolution": "No change, the card already covers this. Step 5 says to call when the person behaves differently."
+        },
+        {
+          "text": "Step 6, both, low: “A high-speed blow” and «удар на большой скорости» do not explicitly say that the head was struck. The source specifies hitting the head at high speed.",
+          "resolution": "No change, the source does not support this. Step 5 is about blows to the head, so the high speed blow is read that way."
+        },
+        {
+          "text": "Step 6, 7, ru, 2 low: Russian words for the bruises and the infant wound.",
+          "resolution": "No change, the source does not support this. Each sign in steps 6 and 7 stays clear enough to call."
+        },
+        {
+          "text": "Step 8, both, high: Step 8 offers travel to an emergency department also for a person who is still unconscious.",
+          "resolution": "Corrected. Steps 2 and 5 and the NHS passage ask for a call for a person who has not woken up."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 2 low: Wording of alcohol, drugs and blood thinners in step 8.",
+          "resolution": "No change, the source does not support this. A wider reading only leads to a medical check."
+        },
+        {
+          "text": "Step 9, both, medium: The concussion instructions omit vision changes, dizziness, vomiting and seizures from the symptoms that trigger removal from physical activity. Although earlier steps direct readers to seek help for these symptoms, they do not tell them to stop physical activity immediately.",
+          "resolution": "No change, the card already covers this. Step 8 sends those symptoms to urgent help, which ends activity."
+        },
+        {
+          "text": "Step 9, 10, 11, both, 4 low: Style of steps 9, 10 and 11.",
+          "resolution": "No change, the source does not support this. The sentences are understandable to the helper."
+        },
+        {
+          "text": "Step 10, both, medium: The card makes home care conditional only on the injury being minor, without explaining that the person should have been discharged or should not need hospital care. An untrained reader could classify an injury as minor before considering the need for medical assessment.",
+          "resolution": "No change, the card already covers this. Steps 5 to 9 sort out the serious cases before home care in step 10."
+        },
+        {
+          "text": "Step 11, both, 2 medium: Drugs and rough play during recovery.",
+          "resolution": "No change, left out on purpose. Step 11 keeps the main limits."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "25b7324111bcb915",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The card directs the reader to check breathing and start CPR before explaining how to check and open the airway or turn a face-down person. A reader who follows the steps in order may miss the necessary airway and positioning instructions before starting CPR.",
+          "resolution": "No change, the card already covers this. The next step holds the airway and a person who lies face down."
+        },
+        {
+          "text": "Step 3, both, high: For an unresponsive person lying face down, the card omits the explicit instruction to check whether the airway is open and hold the neck stable before deciding whether to roll them. An untrained reader may not know how to decide whether the turn is necessary.",
+          "resolution": "No change, left out on purpose. The step names the cases for the turn and keeps the head in line, as decided before."
+        },
+        {
+          "text": "Step 3, both, medium: The referral to the unconscious-but-breathing card does not identify the spinal injury precautions for turning the person. St John Ambulance permits a recovery position when the airway cannot be maintained, with specific precautions, while RCUK generally advises against the recovery position in trauma. The referral could be unsafe if the linked card gives only the standard technique. RCUK and St John differ on turning after trauma, listed in the owner notes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, high: The emergency criteria omit someone who looks very drowsy but has not yet repeatedly fallen asleep or become unable to keep their eyes open. The CDC identifies very marked drowsiness itself as a danger sign requiring immediate emergency help.",
+          "resolution": "No change, left out on purpose. The step names a person who keeps falling asleep or cannot keep the eyes open."
+        },
+        {
+          "text": "Step 8, both, high: The option to go directly to an emergency department after regaining consciousness does not exclude people who also have an emergency sign from steps 5–7 or a suspected neck injury. Readers could choose private transport despite an earlier instruction to call the emergency number.",
+          "resolution": "No change, left out on purpose. The earlier steps call the emergency number for these signs before the reader comes to this step."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 15 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "25b7324111bcb915",
+      "findings": [
+        {
+          "text": "Step 8, ru, low: 'Есть болезнь или лекарство, разжижающие кровь, был алкоголь или наркотики' is faulty Russian: 'есть лекарство' can be read as having the medicine, not taking it, and it is unclear who used alcohol or drugs. It should say that the person takes such medicine or had drunk alcohol or used drugs.",
+          "resolution": "Corrected. Faulty Russian: the step now says that the person takes such a medicine or drank alcohol."
+        },
+        {
+          "text": "Step 1, ru, low: In the neck-risk list 'авария, спорт, сдавление' loses 'road' and 'accident': bare 'спорт' is not a sports accident, so the trigger is unclear.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now names a road accident and a sports injury."
+        },
+        {
+          "text": "Step 3, both, low: Uncertain: a person lying face down who breathes normally but whose airway is not open fits both 'roll onto the back' (needs an open airway) and 'use the card Unconscious but breathing'. The reader may not know which to do.",
+          "resolution": "No change, left out on purpose. The turn applies only when the airway is not open; otherwise the reader follows the named card."
+        },
+        {
+          "text": "Step 10, both, low: Uncertain: 'may sleep' is given with no reminder that the adult must act if the person cannot be woken or a danger sign from steps 5 and 6 appears later.",
+          "resolution": "No change, left out on purpose. The earlier steps name the danger signs and the call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0953e79f526fc3c3",
+      "findings": [
+        {
+          "text": "Step 3, both, low: Uncertain: for a person who breathes normally but whose airway does not stay open, the card sends the reader to 'Unconscious but breathing' without saying to keep head, neck and spine in line, with a helper steadying the head, during the turn. Unless that card says it, a neck injury can be worsened.",
+          "resolution": "No change, the card already covers this. The named card holds the turn with a helper who holds the head and neck in line."
+        },
+        {
+          "text": "Step 1, ru, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

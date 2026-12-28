@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "refrigerator.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "foodpower": {
       "title": "Food and Water Safety During Power Outages and Floods",
@@ -52,6 +52,15 @@
       "published": "2026-06-04",
       "checked": "2026-12-26",
       "license": "US public domain"
+    },
+    "foodhot": {
+      "title": "Ready-to-Eat Foods (Food Safety for Moms-to-Be)",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/people-risk-foodborne-illness/ready-eat-foods-food-safety-moms-be",
+      "region": "US",
+      "published": "2018-09-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -84,6 +93,30 @@
       "unit": "fahrenheit",
       "source": "foodchart",
       "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "warm": {
+      "amount": 2,
+      "unit": "hour",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "heat": {
+      "amount": 1,
+      "unit": "hour",
+      "source": "foodpower",
+      "quote": "1 hour if outdoor temperatures are above 90"
+    },
+    "hot-f": {
+      "amount": 90,
+      "unit": "fahrenheit",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
+    },
+    "hot": {
+      "amount": 32,
+      "unit": "celsius",
+      "source": "foodhot",
+      "quote": "When temperatures are above 90° F (32° C), discard food after one hour."
     }
   },
   "title": {
@@ -95,14 +128,14 @@
     "ru": "Как сохранить еду холодной, пока нет электричества. Когда его включат, действуйте по карточке «Еда после отключения электричества»."
   },
   "terms": {
-    "en": "fridge freezer refrigerator food cold power cut ice cooler",
-    "ru": "холодильник морозильник морозилка еда продукты лёд нет света размораживается сумка холодильник"
+    "en": "fridge freezer refrigerator food cold power cut ice cooler dry ice snow thaw",
+    "ru": "холодильник морозильник морозилка еда продукты лёд нет света размораживается сумка холодильник сухой лёд снег разморозка"
   },
   "steps": [
     {
       "text": {
-        "en": "Keep the doors of the fridge and the freezer closed. Write down when the power went off.",
-        "ru": "Не открывайте холодильник и морозильник. Запишите, когда отключили электричество."
+        "en": "Open the fridge and freezer as little as possible. Write down when the power went off.",
+        "ru": "Холодильник и морозильник открывайте как можно реже. Запишите время отключения."
       },
       "support": [
         {
@@ -113,8 +146,8 @@
     },
     {
       "text": {
-        "en": "A closed fridge keeps food cold for about {fridge} hours. A closed freezer keeps it cold for about {full} hours if it is full, and for about {half} hours if it is half full.",
-        "ru": "Закрытый холодильник держит холод около {fridge} часов. Закрытый морозильник держит холод около {full} часов, если он полный. Если он заполнен наполовину, то около {half} часов."
+        "en": "A closed fridge keeps food cold for up to {fridge} hours. A closed freezer keeps it cold for about {full} hours if full and {half} hours if half full.",
+        "ru": "Закрытый холодильник держит холод не больше {fridge} часов. Закрытый морозильник — около {full} часов, если он полон, и {half} часов, если заполнен наполовину."
       },
       "support": [
         {
@@ -124,13 +157,17 @@
         {
           "source": "foodafter",
           "passage": "Steps to take during a power outage"
+        },
+        {
+          "source": "foodfsis",
+          "passage": "During a Power Outage"
         }
       ]
     },
     {
       "text": {
-        "en": "If the power can stay off for more than {fridge} hours, do not wait: before that time ends, move meat, fish, milk, eggs and cooked food to a cool box with ice or frozen gel packs.",
-        "ru": "Если света может не быть дольше {fridge} часов, не ждите: до конца этого срока переложите мясо, рыбу, молоко, яйца и готовую еду в сумку-холодильник со льдом или замороженными аккумуляторами холода."
+        "en": "If the power can stay off for more than {fridge} hours, move perishable food from the fridge (such as meat, fish, milk, eggs, leftovers, cut fruit and vegetables, soft cheese, yoghurt, opened infant formula) to a cool box with ice or frozen gel packs before that time ends. Add ice as it melts.",
+        "ru": "Если света может не быть дольше {fridge} часов, до конца этого срока переложите скоропортящееся из холодильника (например, мясо, рыбу, молоко, мягкий сыр, йогурт, яйца, остатки блюд, нарезанные фрукты и овощи, открытую детскую смесь) в сумку-холодильник со льдом или замороженными гелевыми пакетами. Добавляйте лёд, когда он тает."
       },
       "support": [
         {
@@ -140,13 +177,25 @@
         {
           "source": "foodpower",
           "passage": "Prepare Yourself Before Power Emergencies"
+        },
+        {
+          "source": "foodfsis",
+          "passage": "During a Power Outage"
+        },
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
         }
       ]
     },
     {
       "text": {
-        "en": "Check the temperature with a thermometer. Food must stay at {cold} °C ({cold-f} °F) or below.",
-        "ru": "Проверяйте температуру термометром. Еда должна оставаться не теплее {cold} °C ({cold-f} °F)."
+        "en": "Check the temperature with a thermometer. Keep food at {cold} °C ({cold-f} °F) or below.",
+        "ru": "Держите еду не теплее {cold} °C ({cold-f} °F), проверяйте термометром."
       },
       "support": [
         {
@@ -161,8 +210,60 @@
     },
     {
       "text": {
-        "en": "Do not put food outside in the snow: the temperature changes and animals can reach it. If it freezes outside, make ice there in containers and put the ice in the fridge.",
-        "ru": "Не кладите еду на улицу в снег: температура там меняется, и до еды могут добраться животные. Если на улице мороз, заморозьте там воду в ёмкостях и положите этот лёд в холодильник."
+        "en": "Throw away perishable food that was at {cold} °C ({cold-f} °F) or warmer for {warm} hours or more, or for {heat} hour in heat above {hot} °C ({hot-f} °F). Without ice or gel packs, after {fridge} hours without power throw away all perishable food in the fridge. Cooking does not make it safe.",
+        "ru": "Выбросьте скоропортящееся, если оно {warm} часа или дольше было при {cold} °C ({cold-f} °F) или теплее; в жару выше {hot} °C ({hot-f} °F) — {heat} час. Если льда и гелевых пакетов нет, после {fridge} часов без света выбросьте всё скоропортящееся из холодильника. Тепловая обработка такую еду не спасёт."
+      },
+      "support": [
+        {
+          "source": "foodchart",
+          "passage": "Refrigerated Food and Power Outages"
+        },
+        {
+          "source": "outage",
+          "passage": "Returning After A Power Outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        },
+        {
+          "source": "foodpower",
+          "passage": "Once Power is Restored"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodhot",
+          "passage": "Check Time and Temperatures"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Also throw away food that juice of raw meat, poultry or fish dripped onto, food with an unusual look or smell, and food that you are not sure about. Never taste it to check.",
+        "ru": "Выбросьте еду, на которую капал сок сырого мяса, птицы или рыбы, еду с необычным видом или запахом и сомнительную. Не пробуйте её."
+      },
+      "support": [
+        {
+          "source": "foodfsis",
+          "passage": "After a Power Outage: Refrigerated Foods, Unsafe Foods"
+        },
+        {
+          "source": "foodafter",
+          "passage": "Steps to take after a power outage"
+        },
+        {
+          "source": "foodpower",
+          "passage": "When the Power Goes Out"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not put food out in the snow. In frost, freeze water outside in containers and use this ice.",
+        "ru": "Не кладите еду в снег. В мороз замораживайте на улице воду в ёмкостях и используйте этот лёд."
       },
       "support": [
         {
@@ -174,7 +275,7 @@
     {
       "text": {
         "en": "For medicines from the fridge, use the card “Medical devices and medicines without power”.",
-        "ru": "О лекарствах из холодильника читайте в карточке «Медицинские приборы и лекарства без электричества»."
+        "ru": "О лекарствах из холодильника — карточка «Медицинские приборы и лекарства без электричества»."
       },
       "support": [
         {

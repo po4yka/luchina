@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.and.child.holdinghands",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "pls": {
       "title": "Paediatric Life Support Guidelines 2025",
@@ -130,6 +130,18 @@
         100,
         120
       ]
+    },
+    "infant-depth": {
+      "amount": 4,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "Push down 4cm (for a baby or infant)"
+    },
+    "child-depth": {
+      "amount": 5,
+      "unit": "cm",
+      "source": "nhs",
+      "quote": "or 5cm (a child)"
     }
   },
   "title": {
@@ -137,8 +149,8 @@
     "ru": "СЛР ребёнку или младенцу"
   },
   "scope": {
-    "en": "For children and for infants under {infant} year.",
-    "ru": "Для детей, в том числе младенцев до {infant} года."
+    "en": "For infants under {infant} year, children and adolescents. CPR is chest compressions and rescue breaths.",
+    "ru": "Для младенцев до {infant} года, детей и подростков. СЛР (сердечно-лёгочная реанимация) — это нажатия на грудь и искусственное дыхание."
   },
   "terms": {
     "en": "cpr resuscitation child baby infant not breathing unconscious rescue breaths compressions aed",
@@ -147,8 +159,8 @@
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe. Speak to the child and touch the child to check for a response. Do not cause pain.",
-        "ru": "Убедитесь, что вокруг безопасно. Проверьте, реагирует ли ребёнок: позовите его и прикоснитесь к нему. Не причиняйте боль."
+        "en": "Make sure that the place is safe for you and the child. Speak to the child and touch the child to check for a response. Do not cause pain.",
+        "ru": "Убедитесь, что вам и ребёнку ничего не угрожает. Заговорите с ребёнком и прикоснитесь к нему, чтобы проверить, реагирует ли он. Не причиняйте боль."
       },
       "support": [
         {
@@ -159,8 +171,8 @@
     },
     {
       "text": {
-        "en": "If the child does not respond, call the emergency number at once or have somebody call. Turn on the speaker and follow the operator’s advice. If you are alone without a phone or signal, first follow the next steps and do CPR for {alone} minute. Then go for help.",
-        "ru": "Если ребёнок не реагирует, сразу звоните в экстренную службу или попросите кого-то позвонить. Включите громкую связь и следуйте советам оператора. Если вы одни и нет телефона или связи, сначала выполните следующие шаги и проведите СЛР в течение {alone} минуты. Потом идите за помощью."
+        "en": "If the child does not respond, call the emergency number at once or have somebody call. Turn on the speaker and follow the operator. If you are alone with no phone or signal, shout for help and follow the next steps. In that case, if the child needs CPR, do it for {alone} minute, and only then go for help. Come straight back and continue.",
+        "ru": "Если ребёнок не реагирует, сразу звоните в экстренную службу или попросите кого-нибудь позвонить. Включите громкую связь и слушайте оператора. Если вы одни без телефона или связи, зовите на помощь и выполняйте следующие шаги, а если нужна СЛР, делайте её {alone} минуту, только потом сходите за помощью, вернитесь и продолжайте."
       },
       "support": [
         {
@@ -175,8 +187,8 @@
     },
     {
       "text": {
-        "en": "Tilt the head back and lift the chin. For an infant, tilt the head only slightly, to the neutral position. Look, listen and feel for breathing for no longer than {check} seconds. If the child does not breathe, the breathing is not normal or you are in doubt, start CPR. Slow, laboured, gasping or panting breathing is not normal. If the chest moves but you feel no air, the airway is not open: correct the position of the head at once.",
-        "ru": "Запрокиньте голову ребёнка и приподнимите подбородок. Младенцу запрокидывайте голову совсем немного, до нейтрального положения. Не дольше {check} секунд смотрите, слушайте и ощущайте, есть ли дыхание. Если ребёнок не дышит, дышит ненормально или вы сомневаетесь, начинайте СЛР. Медленное, затруднённое или очень частое дыхание и судорожные вздохи — это ненормально. Если грудь движется, но воздуха вы не ощущаете, дыхательные пути не открыты: сразу поправьте положение головы."
+        "en": "Gently turn the child onto the back. Lift the chin with your fingertips on the bone, not on the soft part under it. Tilt the head: for an infant only slightly, in line with the neck; for an older child more; for an adolescent fully. Even if the neck may be injured, do this, but carefully and a little at a time.",
+        "ru": "Осторожно поверните ребёнка на спину. Поднимите подбородок пальцами за кость, не давите на мягкую часть под ним. Запрокиньте голову: младенцу совсем немного, на одной линии с шеей, ребёнку постарше сильнее, подростку полностью. Делайте это, даже если возможна травма шеи, но осторожно и понемногу."
       },
       "support": [
         {
@@ -188,27 +200,43 @@
           "passage": "PBLS: Airway and assessment of breathing"
         },
         {
-          "source": "abls",
-          "passage": "Recognising cardiac arrest"
+          "source": "nhs",
+          "passage": "If your child does not respond"
         }
       ]
     },
     {
       "text": {
-        "en": "If the child clearly breathes normally, do not start CPR. Keep the head tilted and the chin lifted, or turn the child onto the side. Do not use the side position after an injury. Check the breathing at least every minute. If you are not sure about the position or the breathing, turn the child onto the back and open the airway again. Make sure that somebody calls the emergency number.",
-        "ru": "Если ребёнок явно дышит нормально, СЛР не нужна. Удерживайте голову запрокинутой, а подбородок приподнятым или поверните ребёнка на бок. После травмы на бок не поворачивайте. Проверяйте дыхание не реже чем раз в минуту. Если сомневаетесь в положении ребёнка или в его дыхании, поверните ребёнка на спину и снова откройте дыхательные пути. Убедитесь, что экстренную службу вызвали."
+        "en": "For no more than {check} seconds, look at the chest, listen and feel for breathing on your cheek. If the chest moves but you feel no air, correct the head position. Slow, laboured, irregular, gasping or panting breathing is not normal. If the child does not breathe normally or you are in doubt, start CPR. If the breathing is clearly normal, use the card “Unconscious but breathing”.",
+        "ru": "Не дольше {check} секунд смотрите на грудь, слушайте и ловите дыхание щекой. Если грудь движется, а воздуха нет, поправьте голову. Медленное, трудное, неровное, слишком частое дыхание и судорожные вздохи ненормальны. Если ребёнок не дышит нормально или вы сомневаетесь, начинайте СЛР. Если дыхание явно нормальное, откройте карточку «Без сознания, но дышит»."
       },
       "support": [
         {
           "source": "pls",
+          "passage": "PBLS: Airway and assessment of breathing"
+        },
+        {
+          "source": "nhs",
+          "passage": "Check their breathing"
+        },
+        {
+          "source": "abls",
+          "passage": "Recognising cardiac arrest"
+        },
+        {
+          "source": "pls",
           "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "nhs",
+          "passage": "If your child is breathing normally"
         }
       ]
     },
     {
       "text": {
-        "en": "For CPR, give {first-breaths} rescue breaths first. Keep the airway open, as you did for the breathing check. For a child over {infant} year, close the soft part of the nose with your finger and thumb and seal your lips around the mouth. Blow steadily into the mouth for about {breath} second, until you see the chest rise. For an infant, cover the mouth and the nose with your mouth. Let the chest fall before the next breath.",
-        "ru": "СЛР начните с {first-breaths} искусственных вдохов. Удерживайте дыхательные пути открытыми, как при проверке дыхания. Ребёнку старше {infant} года зажмите мягкую часть носа большим и указательным пальцами и плотно обхватите губами рот. Плавно вдувайте воздух в рот около {breath} секунды, пока грудь заметно не поднимется. Если это младенец, охватите своим ртом его рот и нос. Перед следующим вдохом дайте груди опуститься."
+        "en": "Give {first-breaths} rescue breaths with the airway open; if you cannot or will not, start compressions at once. For a child over {infant} year, pinch the soft part of the nose and seal your mouth over the mouth. For an infant, cover the mouth and nose; if you cannot cover both, cover only the mouth or only the nose and close the other.",
+        "ru": "Сделайте {first-breaths} искусственных вдохов, держа дыхательные пути открытыми. Если не можете или не хотите, сразу начинайте нажатия. Ребёнку старше {infant} года зажмите мягкую часть носа и обхватите губами рот. Младенцу обхватите губами рот и нос. Если не получается, охватите только рот или нос, а второе закройте."
       },
       "support": [
         {
@@ -222,25 +250,57 @@
         {
           "source": "nhs",
           "passage": "Rescue breaths for a child over 1 year"
+        },
+        {
+          "source": "nhs",
+          "passage": "Rescue breaths for a baby under 1 year"
+        },
+        {
+          "source": "pls",
+          "passage": "Role of ambulance service call handlers: compression-only CPR"
         }
       ]
     },
     {
       "text": {
-        "en": "If the chest does not rise, remove an object from the mouth only if you see it and can take it out easily. Do not search blindly with a finger. Then adjust the tilt of the head or lift the chin further.",
-        "ru": "Если грудь не поднимается, уберите предмет изо рта, только если видите его и можете легко достать. Не ищите пальцем вслепую. Затем поправьте положение головы или выше приподнимите подбородок."
+        "en": "For each rescue breath, blow for about {breath} second until the chest rises. Then let the chest fall. If the chest does not rise, remove an object from the mouth only if you see it and can take it out easily. Do not search blindly and do not push it deeper. Then tilt the head or lift the chin more, without bending the neck too far.",
+        "ru": "Каждый раз вдувайте воздух около {breath} секунды, пока грудь не поднимется. Потом дайте ей опуститься. Если грудь не поднимается, уберите предмет изо рта, только если видите его и легко достанете. Не ищите пальцем вслепую и не проталкивайте предмет глубже. Затем сильнее запрокиньте голову или поднимите подбородок, но не перегибайте шею."
       },
       "support": [
         {
           "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Rescue breaths without equipment"
+        },
+        {
+          "source": "nhs",
+          "passage": "Rescue breaths for a child over 1 year"
+        },
+        {
+          "source": "nhs",
+          "passage": "Rescue breaths for a baby under 1 year"
+        },
+        {
+          "source": "pls",
+          "passage": "Role of ambulance service call handlers: compression-only CPR"
+        },
+        {
+          "source": "pls",
           "passage": "PBLS: Rescue breaths, If the chest does not rise"
+        },
+        {
+          "source": "nhs",
+          "passage": "Obstructed airway"
         }
       ]
     },
     {
       "text": {
-        "en": "After the {first-breaths} breaths, start compressions immediately. Use a firm surface if there is one nearby. Press on the lower half of the breastbone. For an infant, put your hands around the infant’s chest and press with both thumbs. For a child over {infant} year, or if your thumbs are not strong enough, use one hand or two hands.",
-        "ru": "После {first-breaths} вдохов сразу начинайте нажатия. Если рядом есть твёрдая поверхность, используйте её. Нажимайте на нижнюю половину грудины. Младенцу обхватите грудную клетку руками и нажимайте двумя большими пальцами. Ребёнку старше {infant} года, а также если не хватает силы больших пальцев, нажимайте одной или двумя руками."
+        "en": "After {first-breaths} attempts at rescue breaths, start compressions at once, even if the chest did not rise. If a firm surface is right there, use it. Press on the lower half of the breastbone. For an infant, put your hands around the chest and press with both thumbs. For a child over {infant} year, or if your thumbs are too weak, use the heel of one or both hands, fingers off the ribs, arms straight.",
+        "ru": "После {first-breaths} попыток вдохов сразу начинайте нажатия, даже если грудь не поднялась. Рядом твёрдая поверхность — используйте её. Нажимайте на нижнюю половину грудины. Младенцу обхватите грудь и давите двумя большими пальцами. Ребёнку старше {infant} года или если пальцы слабы, давите основанием одной или двух ладоней, пальцы не на рёбрах, руки прямые."
       },
       "support": [
         {
@@ -250,26 +310,54 @@
         {
           "source": "pls",
           "passage": "PBLS: Chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compression in children over 1 year"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Chest compressions, high-quality chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions: general guidance"
         }
       ]
     },
     {
       "text": {
-        "en": "Press the chest down by at least one third of its depth, but never more than {depth-max} cm. For an adolescent, press {depth-min} to {depth-max} cm. Let the chest rise completely each time. Press {rate-min} to {rate-max} times per minute, with as few pauses as possible. The rhythm on this screen plays {rhythm} beats per minute.",
-        "ru": "Продавливайте грудь не менее чем на треть её толщины, но никогда не глубже {depth-max} см. Подростку нажимайте на {depth-min}–{depth-max} см. Каждый раз дайте груди полностью подняться. Делайте {rate-min}–{rate-max} нажатий в минуту и как можно меньше пауз. Ритм на этом экране — {rhythm} ударов в минуту."
+        "en": "Press down at least one third of the depth of the chest: about {infant-depth} cm in an infant, {child-depth} cm in a child, {depth-min} to {depth-max} cm in an adolescent, never deeper than {depth-max} cm. Let the chest rise fully and do not lean on it. Press {rate-min} to {rate-max} times per minute with as few pauses as possible. The rhythm on this screen plays {rhythm} beats per minute.",
+        "ru": "Надавливайте не меньше чем на треть глубины груди: младенцу примерно на {infant-depth} см, ребёнку на {child-depth} см, подростку на {depth-min}–{depth-max} см, но не глубже {depth-max} см. Давайте груди полностью подняться, не опирайтесь. Делайте {rate-min}–{rate-max} нажатий в минуту почти без пауз. Ритм на этом экране — {rhythm} ударов в минуту."
       },
       "support": [
         {
           "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compression in children over 1 year"
+        },
+        {
+          "source": "pls",
           "passage": "PBLS: Chest compressions, high-quality chest compressions"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions: general guidance"
         }
       ],
       "rhythm": "rhythm"
     },
     {
       "text": {
-        "en": "If you are not trained in CPR for children, give {breaths} breaths after every {compressions} compressions. If you are trained, give {breaths} breaths after every {trained-compressions} compressions. If you cannot or do not want to give breaths, continue compressions without them.",
-        "ru": "Если вы не обучены детской СЛР, делайте {breaths} вдоха после каждых {compressions} нажатий. Если обучены, делайте {breaths} вдоха после каждых {trained-compressions} нажатий. Если не можете или не хотите делать вдохи, продолжайте только нажатия."
+        "en": "If you are not trained in CPR for children, give {breaths} breaths after every {compressions} compressions. If you are trained, give them after every {trained-compressions} compressions. Before the rescue breaths, tilt the head and lift the chin again. If you cannot or will not give breaths, continue compressions only.",
+        "ru": "Если вы не обучены СЛР для детей, после каждых {compressions} нажатий делайте {breaths} вдоха. Если обучены, делайте их после каждых {trained-compressions} нажатий. Перед вдохами снова запрокиньте ребёнку голову и поднимите подбородок. Если не можете или не хотите делать вдохи, продолжайте только нажатия."
       },
       "support": [
         {
@@ -279,14 +367,18 @@
         {
           "source": "pls",
           "passage": "Role of ambulance service call handlers: compression-only CPR"
+        },
+        {
+          "source": "nhs",
+          "passage": "Chest compressions: general guidance"
         }
       ],
       "rhythm": "rhythm"
     },
     {
       "text": {
-        "en": "If you have a helper, the helper must bring a defibrillator (AED) as soon as possible. If you are alone, continue CPR and do not go to look for one. Follow the instructions of the AED and press the shock button if it tells you to. For a child under {weight} kg (up to about {age} years), use the child mode. If the AED has no child mode, use the standard mode.",
-        "ru": "Если есть помощник, пусть как можно скорее принесёт дефибриллятор (АНД). Если вы одни, продолжайте СЛР и не уходите искать прибор. Следуйте указаниям прибора и нажмите кнопку разряда, если он просит. Для ребёнка легче {weight} кг (примерно до {age} лет) включите детский режим. Если его нет, используйте обычный."
+        "en": "If you have a helper, the helper makes sure that help is called and then brings a defibrillator (AED). If you are alone, do not leave the child to look for one.",
+        "ru": "Если есть помощник, пусть он проверит, что помощь вызвана, и принесёт дефибриллятор (АНД). Если вы одни, не уходите от ребёнка за прибором."
       },
       "support": [
         {
@@ -296,14 +388,51 @@
         {
           "source": "pls",
           "passage": "PBLS: Using an Automated External Defibrillator"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Using an Automated External Defibrillator"
         }
       ],
       "rhythm": "rhythm"
     },
     {
       "text": {
-        "en": "Continue compressions while the helper attaches the pads. For a child under {weight} kg, put one pad on the middle of the chest, immediately next to the breastbone on the child’s left side. Put the other pad on the back, between the shoulder blades. For a larger child, follow the pictures on the pads.",
-        "ru": "Продолжайте нажатия, пока помощник клеит электроды. Ребёнку легче {weight} кг наклейте один электрод на середину груди, вплотную к грудине с левой стороны ребёнка. Другой наклейте на спину, между лопатками. Более крупному ребёнку наклейте электроды, как показано на самих электродах."
+        "en": "Use the AED at once; you need no training. Turn it on and follow it. For a child under {weight} kg (about {age} years), use child mode. For a heavier child, or if there is no child mode, use standard mode. Stick the pads on bare skin and remove clothing that is in the way. If you have a helper, the helper continues CPR while you attach the pads.",
+        "ru": "Дефибриллятор используйте сразу, обучение не нужно. Включите его и следуйте указаниям. Ребёнку до {weight} кг (около {age} лет) включите детский режим. Если ребёнок тяжелее или такого режима нет, используйте обычный. Наклейте электроды на голую кожу, а мешающую одежду уберите. Если есть помощник, пусть он продолжает СЛР, пока вы клеите электроды."
+      },
+      "support": [
+        {
+          "source": "pls",
+          "passage": "Recommendations for PBLS in paediatric OHCA"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Using an Automated External Defibrillator"
+        },
+        {
+          "source": "abls",
+          "passage": "When and how to use an AED"
+        },
+        {
+          "source": "abls",
+          "passage": "Using an Automated External Defibrillator"
+        },
+        {
+          "source": "pls",
+          "passage": "PBLS: Using an Automated External Defibrillator, pad position"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "For a child under {weight} kg with adult-size pads, put one mid-chest, just left of the child’s breastbone. Put the other on the back between the shoulder blades. For other pads or a larger child, follow the pictures.",
+        "ru": "Ребёнку до {weight} кг взрослые электроды наклейте так. Один — посередине груди, вплотную к грудине с левой стороны ребёнка. Другой — на спину между лопатками. Если электроды другие или ребёнок крупнее, клейте, как на рисунках."
       },
       "support": [
         {
@@ -319,8 +448,8 @@
     },
     {
       "text": {
-        "en": "Do not let anybody touch the child while the AED checks the heart rhythm or gives a shock. Restart compressions immediately after a shock, or if the AED advises no shock. Pause CPR only when the AED tells you to. End CPR only if the child shows clear signs of life. The one exception: if you are alone without a phone or signal, go for help after {alone} minute of CPR, then return and continue.",
-        "ru": "Никто не должен касаться ребёнка, пока прибор проверяет ритм сердца или наносит разряд. Сразу после разряда или если разряд не нужен, снова начинайте нажатия. Делайте паузу в СЛР, только когда об этом говорит прибор. Прекращайте СЛР, только если появились явные признаки жизни. Единственное исключение: если вы одни и нет телефона или связи, после {alone} минуты СЛР сходите за помощью, затем вернитесь и продолжайте."
+        "en": "Do not let anybody touch the child while the AED checks the rhythm or gives a shock. If a shock is needed, make sure nobody touches the child and press the button if told. Some AEDs shock by themselves. After a shock, or if none is needed, start compressions again at once. Pause only for breaths or when the AED says.",
+        "ru": "Пока прибор проверяет ритм или даёт разряд, никто не должен касаться ребёнка. Если нужен разряд, ещё раз убедитесь, что никто не касается, и нажмите кнопку, если прибор просит. Некоторые приборы дают разряд сами. Разряд дан или не нужен — сразу снова начинайте нажатия. Прерывайте только для вдохов или по команде прибора."
       },
       "support": [
         {
@@ -334,6 +463,56 @@
         {
           "source": "abls",
           "passage": "When and how to use an AED"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "Continue CPR until professionals take over or the child moves, coughs or breathes normally. Gasping or irregular breathing does not count as normal. If the child then breathes normally, use the card “Unconscious but breathing”.",
+        "ru": "Продолжайте СЛР, пока вас не сменят специалисты или пока ребёнок не начнёт двигаться, кашлять или нормально дышать. Судорожные или неровные вдохи не считаются нормальным дыханием. Если ребёнок потом дышит нормально, действуйте по карточке «Без сознания, но дышит»."
+      },
+      "support": [
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation (signs of life)"
+        },
+        {
+          "source": "nhs",
+          "passage": "Continue resuscitation until"
+        },
+        {
+          "source": "pls",
+          "passage": "Additional considerations for PBLS and IHCA: single rescuer without a mobile phone"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
+        }
+      ],
+      "rhythm": "rhythm"
+    },
+    {
+      "text": {
+        "en": "If there are signs of life but no normal breathing, continue rescue breaths. If these signs stop, start compressions again. If you are alone with no phone or signal, go for help after {alone} minute of CPR. When you return, check the child again. If the child still does not respond and does not breathe normally, continue CPR.",
+        "ru": "Если у ребёнка есть признаки жизни, но нет нормального дыхания, продолжайте искусственные вдохи. Если признаки пропали, снова делайте нажатия. Если вы одни и нет телефона или связи, после {alone} минуты СЛР идите за помощью. Вернувшись, снова проверьте ребёнка. Если он всё ещё не реагирует и не дышит нормально, продолжайте СЛР."
+      },
+      "support": [
+        {
+          "source": "nhs",
+          "passage": "Assess the circulation (signs of life)"
+        },
+        {
+          "source": "nhs",
+          "passage": "Continue resuscitation until"
+        },
+        {
+          "source": "pls",
+          "passage": "Additional considerations for PBLS and IHCA: single rescuer without a mobile phone"
+        },
+        {
+          "source": "abls",
+          "passage": "Alerting the ambulance service"
         }
       ],
       "rhythm": "rhythm"

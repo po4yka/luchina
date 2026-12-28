@@ -1,5 +1,270 @@
 {
-  "content": "5957921451be822b",
-  "checks": [],
+  "content": "07938ffc19aa0e49",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5957921451be822b",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope explicitly includes peat fires. The passages describe wildfires in forests, grasslands and prairies but do not specifically address peat fires.",
+          "resolution": "No change, left out on purpose. Smoke advice is the same for a peat fire, and people search for it."
+        },
+        {
+          "text": "Card, ru, 2 low: The Russian title and scope named a forest or steppe fire only.",
+          "resolution": "Corrected. Title is now about a natural fire; the scope says forest, grass or peat."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium, 2 low: Evacuation near a fire was stronger than the source, alerts were missing and the Russian text was unclear.",
+          "resolution": "Corrected. Step 1: follow alerts and authorities; leave at once if told; near fire it can be best to leave. Source: Ready.gov; EPA."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: The delay of rescue and the use of the lights were missing.",
+          "resolution": "No change, left out on purpose. Left out for length: the delay of rescue and the purpose of the lights are reasons; the action is in step 2."
+        },
+        {
+          "text": "Step 1, both, low: There is no advice to know evacuation routes or identify a safe destination, including checking with local authorities for available shelters.",
+          "resolution": "No change, left out on purpose. Routes and shelters are preparation, not an action in smoke."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction not to return home until authorities say it is safe is missing. The later advice to open windows when the air improves could be mistaken for permission to return.",
+          "resolution": "Corrected. Step 11 says not to return until the authorities say it is safe. Source: Ready.gov, Returning Home."
+        },
+        {
+          "text": "Step 2, both, 1 high, 3 medium, 4 low: Adult emergency signs missed choking and severe difficulty, had weak Russian wording, no \"at once\", no driving rule and no clear asthma priority.",
+          "resolution": "Corrected. Step 3. Source: NHS, Immediate action required."
+        },
+        {
+          "text": "Step 2, both, low: The card changes the NHS wording about pain spreading to the arms, back, neck «and» jaw to «or». This makes any one destination sufficient in the card, although the passage does not clarify whether its conjunction is intended literally.",
+          "resolution": "No change, left out on purpose. One place of spreading pain is enough to call; \"or\" is the safer reading."
+        },
+        {
+          "text": "Step 2, both, 1 high, 3 medium: Child signs were incomplete.",
+          "resolution": "Corrected. New step 4. Source: NHS, Immediate action required if your child."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 3 low: Urgent signs and common smoke signs were missing, and the risk groups were vague.",
+          "resolution": "Corrected. Step 5. Source: NHS, Urgent advice; CDC, Protect yourself from smoke."
+        },
+        {
+          "text": "Step 3, both, low: The card does not identify common smoke symptoms such as irritated eyes, nose or throat, coughing and wheezing. Readers may be unsure what symptoms they are being asked to monitor.",
+          "resolution": "No change, left out on purpose. Left out for length: common smoke signs do not change an action."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the NHS criteria for routine medical assessment, including breathlessness that worsens during normal activities or when lying down, breathlessness with swollen ankles, and a cough lasting at least 3 weeks. These can apply even when symptoms are no longer new or worsening.",
+          "resolution": "No change, left out on purpose. Routine visit criteria do not change an action during smoke."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Staying inside had no condition and smoke leakage was not said.",
+          "resolution": "Corrected. Step 6 has the condition. Source: Ready.gov; EPA."
+        },
+        {
+          "text": "Step 4, 8, both, 2 medium: Cooling came late, without fans, and a community building was missing.",
+          "resolution": "Corrected. Step 6 has another safe place. Source: EPA, stay indoors; Ready.gov."
+        },
+        {
+          "text": "Step 8, both, medium: The EPA places cooling advice immediately after closing windows and doors and recommends fans or suitable air conditioning to stay cool. The card delays the heat warning until after several other steps and omits fans as a cooling option.",
+          "resolution": "No change, left out on purpose. Left out for length: fans; step 6 says to leave if it is too hot."
+        },
+        {
+          "text": "Step 4, both, low: The card does not distinguish substantial local smoke from reports of a very distant wildfire with little effect on local air quality. The EPA advises monitoring local air quality and managing indoor air normally in the latter situation.",
+          "resolution": "No change, left out on purpose. The card is for smoke outdoors; a far fire needs no other action here."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Cleaner size, ozone, time in the room, speed and the home-made filter were missing.",
+          "resolution": "Corrected. Step 7. Source: EPA; CDC."
+        },
+        {
+          "text": "Step 5, both, low: The alternative of using a suitable filter when a portable cleaner is unavailable is missing. The CDC also warns never to leave a homemade box-fan filtration unit unattended.",
+          "resolution": "No change, left out on purpose. Left out for length: a home-made filter is preparation; the warning not to leave it alone stays."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Filters, window units, portable units and evaporative coolers were missing or unclear.",
+          "resolution": "Corrected. Step 8 has the window unit, the single-hose unit and the evaporative cooler; high-efficiency filters are system care. Source: CDC; EPA."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Fan mode of a central system and filter checks were missing.",
+          "resolution": "No change, left out on purpose. Fan mode and filter changes are system care."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium: Several indoor sources and hard activity were missing.",
+          "resolution": "Corrected. Step 9. Source: EPA; CDC."
+        },
+        {
+          "text": "Step 6, both, low: The prohibition on vacuuming omits the EPA exception for a vacuum with a HEPA filter. The CDC gives the broader advice to avoid vacuuming, so the card follows the stricter of the two passages. Card keeps CDC: do not vacuum. EPA excepts \"a vacuum with a HEPA filter\". Kept the stricter rule, the reader may not know the filter class.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, low: The card presents all listed activities as absolute prohibitions. The CDC qualifies its advice about indoor burning with «as much as possible», and the EPA advises avoiding these activities.",
+          "resolution": "No change, left out on purpose. A short card gives the rule without \"as much as possible\"."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Approval, fit for children and a mask as second choice were missing.",
+          "resolution": "Corrected. Step 10. Source: CDC."
+        },
+        {
+          "text": "Step 7, both, low: The categorical statement about children under 2 is inferred from the CDC statement that children aged 2 and older can wear respirators and masks. The supplied passage does not explicitly state a prohibition for younger children.",
+          "resolution": "No change, left out on purpose. CDC says respirators are for children from the age of 2; the card keeps this limit for younger children."
+        },
+        {
+          "text": "Step 9, both, low: The card does not explicitly say to close the windows again if the improvement is temporary and smoke returns. Readers must infer this from step 4.",
+          "resolution": "Corrected. Step 11 says to close the home again when smoke returns. Source: EPA, When the air quality improves."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the option of opening the ventilation system's fresh-air intake when outdoor air improves and the instruction to run kitchen and bathroom exhaust fans while airing out the home.",
+          "resolution": "No change, left out on purpose. Left out for length: the air intake and exhaust fans are ways to air the home."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "deabab26be0e294a",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope explicitly includes peat fires. The passages describe wildfires in natural areas but do not specifically address peat fires.",
+          "resolution": "No change, left out on purpose. Peat fire smoke calls for the same actions."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not explicitly say to obey instructions to stay indoors. Readers could interpret the advice about leaving early as overriding such instructions.",
+          "resolution": "No change, the card already covers this. Step 6 says to stay inside when there is no order to leave."
+        },
+        {
+          "text": "Step 1, both, medium: Following alerts does not necessarily include checking local air quality. Readers need this information to judge exposure and decide when to ventilate their homes.",
+          "resolution": "No change, left out on purpose. Following alerts and seeing that the air is better covers the need."
+        },
+        {
+          "text": "Step 2, both, medium: The warning that emergency help may be delayed or impossible is missing. A trapped reader could assume that rescue is assured after calling.",
+          "resolution": "No change, left out on purpose. The call and the place come first; a note on delayed help changes no action."
+        },
+        {
+          "text": "Step 3, both, medium: The card makes severe difficulty speaking an independent emergency symptom. The NHS describes inability to get words out as a sign of severe breathing difficulty and also lists gasping and choking, which the card omits.",
+          "resolution": "No change, left out on purpose. Severe difficulty speaking is a sign of severe breathing difficulty, so the call is right."
+        },
+        {
+          "text": "Step 3, both, low: The card uses “or” between the destinations of spreading pain, while the NHS uses “and”. This may broaden the emergency threshold, although the source may intend a list of possible destinations.",
+          "resolution": "No change, the source does not support this. The NHS words list the places where pain can spread, and any one of them counts."
+        },
+        {
+          "text": "Step 3, both, medium: The asthma instruction can be read as requiring an emergency call simply because someone has asthma. The passages do not establish asthma alone as an emergency or specify this calling rule.",
+          "resolution": "No change, left out on purpose. The sentence follows the signs of the same step and names the asthma card."
+        },
+        {
+          "text": "Step 4, both, low: The breathing signs in parentheses are not explicitly identified as examples. A reader could think that grunting or inward movement under the ribs must be present before calling.",
+          "resolution": "No change, left out on purpose. The signs in brackets read as examples."
+        },
+        {
+          "text": "Step 4, both, low: The child-specific instruction omits the advice to check the palms on dark skin. This appears in step 3, but a reader going directly to the child instructions may miss it.",
+          "resolution": "No change, the card already covers this. Step 3 gives the palm check."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Details of the signs for urgent advice",
+          "resolution": "No change, left out on purpose. Harder breathing and a racing or irregular heart cover them."
+        },
+        {
+          "text": "Step 5, en, 2 low: English wording of the urgent signs and risk groups",
+          "resolution": "No change, left out on purpose. The meaning is understood and errs on the safe side."
+        },
+        {
+          "text": "Step 5, both, 2 low: Wider advice and wider risk group",
+          "resolution": "No change, left out on purpose. The wider rule is the safe side."
+        },
+        {
+          "text": "Step 5, ru, medium: “Идите к врачу” can be understood as an instruction to leave shelter and visit a doctor in person. Ready.gov advises contacting a healthcare provider and sheltering in place if possible.",
+          "resolution": "Corrected. The Russian says go to the doctor, which can send a person out into smoke."
+        },
+        {
+          "text": "Step 6, both, medium: When indoor smoke becomes excessive, the destination is described only as another safe place. The source specifies a building with lower smoke levels, an important distinction when outdoor air is also smoky.",
+          "resolution": "No change, left out on purpose. A safe place in this step is understood as one with less smoke."
+        },
+        {
+          "text": "Step 7, 8, 11, both, 4 medium, 1 low: Fine detail of air cleaners, filters, sealing and airing",
+          "resolution": "No change, left out on purpose. Not needed to prevent harm in a short card."
+        },
+        {
+          "text": "Step 7, 9, both, 3 low: Warnings a little wider than the source",
+          "resolution": "No change, left out on purpose. The wider warning is the safe side."
+        },
+        {
+          "text": "Step 8, both, low: The sources differ on whether to recirculate air and close the outdoor intake or to do either one. The card follows the EPA and CDC wording, while Ready.gov specifies both actions.",
+          "resolution": "No change, the source does not support this. The card follows the EPA and CDC wording, and the passages support it."
+        },
+        {
+          "text": "Step 8, both, low: The card advises limited use of evaporative coolers without mentioning that the EPA makes this advice conditional on being unable to cover safely accessible outdoor intakes with the specified high-efficiency filters.",
+          "resolution": "No change, left out on purpose. Limiting the evaporative cooler is the safe side."
+        },
+        {
+          "text": "Step 8, ru, medium: In “если у оконного кондиционера он не закрывается, не пользуйтесь им”, both pronouns can refer to the air intake. A reader may miss that the entire window air conditioner must remain off if its outdoor air damper cannot close.",
+          "resolution": "Corrected. The pronouns in the window unit sentence can mean the intake or the whole unit."
+        },
+        {
+          "text": "Step 9, both, 2 medium, 2 low: Words for stoves, grilling, vaping and hard activity",
+          "resolution": "No change, left out on purpose. The general bans cover them."
+        },
+        {
+          "text": "Step 10, both, medium: The card does not explicitly limit outdoor trips to those that are necessary. The CDC says staying inside is best and frames respirator use as protection when going outside is unavoidable.",
+          "resolution": "No change, left out on purpose. Step 6 already tells people to stay inside."
+        },
+        {
+          "text": "Step 10, both, medium: “Approved” and “сертифицированный” do not identify the approval standard. The CDC specifically recommends a NIOSH Approved respirator, and the passages do not establish which other certifications provide equivalent protection.",
+          "resolution": "No change, left out on purpose. The example of the respirator class shows the standard that is meant."
+        },
+        {
+          "text": "Step 10, ru, 1 medium, 1 low: The fit words can mean thick material, and the child sentence is elided and reads as a fact, not a rule for choice.",
+          "resolution": "Corrected. CDC asks for a close fit and a size that the child can wear."
+        },
+        {
+          "text": "Step 10, both, 2 medium: More detail on respirators for children",
+          "resolution": "No change, left out on purpose. Step 10 gives the age limit and the fit."
+        },
+        {
+          "text": "Step 11, ru, medium: “Когда воздух станет чище” does not specify outdoor air, unlike the English version. A reader could open the windows because indoor filtration has improved the air while outdoor smoke remains heavy.",
+          "resolution": "Corrected. The Russian does not say outside air, unlike English and EPA."
+        },
+        {
+          "text": "Step 11, ru, low: “Если вы уехали” usually implies leaving by transport. The return restriction also applies to people who evacuated on foot, as the English version makes clearer.",
+          "resolution": "No change, left out on purpose. The Russian verb for having left is understood for any way of leaving."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dc5974a3ebe1469b",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The asthma instruction can be read as requiring an emergency call simply because someone has asthma. The passages support emergency calls for the listed emergency signs and medical help for new or worsening symptoms, without making asthma alone an emergency.",
+          "resolution": "No change, left out on purpose. The sentence stands after the emergency signs and says to call in the same way for them."
+        },
+        {
+          "text": "Step 5, en, medium: 'Or with nausea or vomiting' leaves it unclear whether the following symptoms require urgent advice on their own or only together with breathing difficulty. The NHS lists them independently, as does the Russian version.",
+          "resolution": "Corrected. The English list now gives each sign as its own reason, as the Russian text does."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 13 medium, 19 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "07938ffc19aa0e49",
+      "findings": [
+        {
+          "text": "Step 1, 5, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

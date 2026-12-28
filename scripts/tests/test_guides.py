@@ -3,6 +3,7 @@
 import copy
 import hashlib
 import io
+import re
 import runpy
 import tempfile
 import unittest
@@ -81,7 +82,7 @@ class GuideTests(unittest.TestCase):
             self.reject("true or false in discreet", lambda guide: guide.update(discreet=value))
 
     def test_a_card_can_only_name_a_visible_card(self):
-        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child")}
+        guides = {name: verifier["load"](GUIDES / f"{name}.json") for name in ("choking", "choking-infant", "cpr-adult", "cpr-child", "recovery-position", "severe-bleeding")}
         verifier["check_references"](guides, set(guides))
         with self.assertRaisesRegex(ValueError, "hidden card cpr-child"):
             verifier["check_references"](guides, set(guides) - {"cpr-child"})
@@ -100,6 +101,43 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "not in the quote"):
             verifier["check_value"](guide, "salt", salt | {"quote": "a teaspoon of salt"})
         verifier["check_value"](guide, "signals", {"amount": 6, "unit": "count", "source": "who", "quote": "six blasts in a minute"})
+
+    def test_a_number_has_its_unit(self):
+        """The app replaces a value with the number only, so "under {infant}" becomes "under 1"."""
+        units = {
+            "second": "second|секунд", "minute": "minute|минут", "hour": "hour|час(?!т)", "day": "day|ден|дн|сут", "week": "week|недел",
+            "month": "month|месяц", "year": "year|лет|год", "celsius": "°C", "fahrenheit": "°F", "metre": r"m\b|met|м\b|метр", "foot": "f[eo][eo]t|фут",
+            "cm": "cm|см", "litre": "litre|л\\b|литр", "kilogram": "kg|kilo|кг|кило", "percent": "%|percent|процент", "teaspoon": "teaspoon|чайн|of a",
+            "drop": "drop|кап", "per-minute": "per minute|в минуту", "mmol-per-litre": "mmol|millimol|ммоль|миллимол", "mg-per-decilitre": "mg/|milligr|мг/|миллигр",
+        }
+        for path in sorted(GUIDES.glob("*.json")):
+            guide = verifier["load"](path)
+            for text in [guide["title"], guide.get("scope")] + [step.get(kind) for step in guide["steps"] for kind in ("text", "speech")]:
+                for words in (text or {}).values():
+                    for match in re.finditer(r"\{([a-z0-9-]+)\}", words):
+                        unit = guide["values"][match[1]]["unit"]
+                        if unit != "count":
+                            self.assertRegex(re.split(r"[.,;:] ", words[match.end():])[0][:45], rf"(?<!\w)(?:{units[unit]})", f"{path.stem}: {words[max(0, match.start() - 30):match.end() + 20]}")
+
+    def test_a_russian_number_has_the_correct_form_of_its_word(self):
+        """The app replaces a value with the number only, so the text must have the form for this number."""
+        many = "секунд|минут|часов|дней|недель|месяцев|лет|метров|литров|капель|вдохов|ударов|толчков"
+        few = "секунды|минуты|часа|дня|недели|месяца|года|метра|литра|капли|вдоха|удара|толчка"
+        genitive = {"до", "от", "из", "с", "после", "около", "течение", "больше", "меньше", "более", "менее", "дольше", "старше", "младше",
+                    "ближе", "дальше", "дальше,", "и"}
+        for path in sorted(GUIDES.glob("*.json")):
+            guide = verifier["load"](path)
+            for step in guide["steps"]:
+                words = re.sub(r"\{([a-z0-9-]+)\}", lambda match: f"{guide['values'][match[1]]['amount']:g}", step["text"]["ru"])
+                for before, number, word in re.findall(rf"(\S+) \(?(?:\d+–)?(\d+) ({many}|{few})\b", words):
+                    number, before = int(number), before.lower().strip("(")
+                    one = number % 10 == 1 and number % 100 != 11
+                    some = number % 10 in (2, 3, 4) and number % 100 not in (12, 13, 14)
+                    place = f"{path.stem}: {before} {number} {word}"
+                    if word in few.split("|"):
+                        self.assertTrue(one or some, place)
+                    else:
+                        self.assertTrue(not one and (not some or before in genitive), place)
 
     def test_required_fields(self):
         self.reject("source passage", lambda guide: guide["steps"][0].pop("support"))
