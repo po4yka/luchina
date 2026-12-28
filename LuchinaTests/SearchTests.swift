@@ -3,12 +3,20 @@ import Foundation
 @testable import Luchina
 import SwiftData
 import Testing
+import UIKit
 
 private struct Queries: Decodable {
     /// A text and the guides that can be first, separated by a line.
     let urgent: [[String]]
     let other: [[String]]
     let none: [String]
+    /// The texts for each subject that has no guide.
+    let call: [String: [String]]
+    /// Who needs help, and life-threatening conditions.
+    let people: [String]
+    let conditions: [String]
+    /// Texts that need more than one word: falls, blows and a person who chokes.
+    let phrases: [[String]]
 
     static func load(_ language: AppLanguage) throws -> Self {
         let all = try JSONDecoder().decode([String: Self].self, from: sample("search-queries", "json"))
@@ -36,6 +44,39 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         for query in queries.other {
             let found = search.find(query[0]).prefix(3).map(\.id)
             #expect(query[1].split(separator: "|").contains { found.contains(String($0)) }, "\(query) -> \(found)")
+        }
+    }
+
+    /// "My mother fell and cannot get up" found the guide for thin ice first, and "heat stroke" found the stroke.
+    @Test(arguments: AppLanguage.allCases)
+    func theFullTextTellsTheSubject(_ language: AppLanguage) throws {
+        let phrases = try Queries.load(language).phrases, search = GuideSearch(app(language), library: complete)
+        #expect(phrases.count >= 16)
+        for query in phrases {
+            let first = try #require(search.find(query[0]).first, "\(query)").id
+            #expect(query[1].split(separator: "|").contains(Substring(first)), "\(query) -> \(first)")
+        }
+    }
+
+    /// "Mon mari s'étouffe" found "raz-de-marée" first.
+    @Test(arguments: AppLanguage.allCases)
+    func aWordForAPersonDoesNotChangeTheFirstGuide(_ language: AppLanguage) throws {
+        let queries = try Queries.load(language), search = GuideSearch(app(language), library: complete)
+        #expect(queries.people.count >= 8 && queries.conditions.count >= 8)
+        for condition in queries.conditions {
+            let first = try #require(search.find(condition).first, "\(condition)").id
+            for person in queries.people {
+                #expect(search.find("\(person) \(condition)").first?.id == first, "\(person) \(condition)")
+            }
+        }
+    }
+
+    /// A tracker and a monitored phone need different actions.
+    @Test(arguments: AppLanguage.allCases)
+    func aTrackerAndAPhoneFindTheirOwnGuide(_ language: AppLanguage) throws {
+        let search = GuideSearch(app(language), library: complete)
+        for query in try Queries.load(language).other where ["hidden-tracker", "phone-surveillance"].contains(query[1]) {
+            #expect(search.find(query[0]).first?.id == query[1], "\(query)")
         }
     }
 
@@ -68,16 +109,33 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         #expect(found.count * 3 <= queries.count, "\(found)")
     }
 
+    /// The call is first with all guides and with no approved guide. Without a number to call, no guide is better than a similar one.
+    @Test(arguments: AppLanguage.allCases, ["birth", "suicide"])
+    func aSubjectWithoutAGuideGivesTheCall(_ language: AppLanguage, _ subject: String) throws {
+        let queries = try #require(Queries.load(language).call[subject])
+        #expect(!queries.isEmpty)
+        for library in [complete, reviewed] {
+            let search = GuideSearch(app(language), library: library), noNumber = GuideSearch(app(language, "001"), library: library)
+            for query in queries {
+                #expect(search.find(query).first?.id == "emergency-call", "\(query)")
+                #expect(noNumber.find(query).isEmpty, "\(query)")
+            }
+        }
+    }
+
     @Test func eachGuideHasWordsInEachLanguage() throws {
         let url = try #require(Bundle.main.url(forResource: "SearchTerms", withExtension: "json"))
         let terms = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [String: [String: String]]])
         let languages = Set(AppLanguage.allCases.map(\.rawValue))
-        let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") })
+        // A subject without a guide has words, but it is not a guide.
+        let subjects: Set = ["call.birth", "call.suicide"]
+        let guides = Set(terms.keys.filter { !$0.hasPrefix("place.") }).subtracting(subjects)
         #expect(guides.symmetricDifference(GuideLibrary.bundledFiles.keys) == ["emergency-call"])
-        #expect(Set(terms.keys).subtracting(guides) == Set(PlaceKind.allCases.map { "place." + $0.rawValue }))
+        #expect(subjects.isSubset(of: terms.keys))
+        #expect(Set(terms.keys).subtracting(guides).subtracting(subjects) == Set(PlaceKind.allCases.map { "place." + $0.rawValue }))
         for (id, words) in terms {
             // The guide itself has terms in English and Russian. An urgent guide needs a name in each language.
-            let isUrgent = GuideLibrary.urgentOrder.contains(id)
+            let isUrgent = GuideLibrary.urgentOrder.contains(id) || subjects.contains(id)
             for language in languages {
                 let fields = words[language]
                 #expect(fields?["names"]?.trimmed.isEmpty == false || !isUrgent && (fields?["terms"]?.trimmed.isEmpty == false || ["en", "ru"].contains(language)), "\(id) \(language)")
@@ -159,6 +217,26 @@ private let reviewed = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawal
         #expect(find("neighbor").first?.target == .contacts)
         #expect(find("rex").first?.title == "Rex" && find("oak").first?.target == .points)
         #expect(find("zebra").isEmpty && find("").isEmpty)
+    }
+
+    /// In the guides, "mom" tells who needs help. In the plan, she is the subject.
+    @Test func aWordForAPersonFindsTheRecord() throws {
+        var plan = Household()
+        plan.contacts = ["Мама", "Mom", "Муж", "Husband", "Брат"].map {
+            var contact = TrustedContact()
+            contact.name = $0
+            return contact
+        }
+        let page = UIGraphicsPDFRenderer(bounds: CGRect(x: 0, y: 0, width: 200, height: 200)).pdfData { $0.beginPage() }
+        plan.documents = try ["Паспорт папы", "Паспорт мамы"].map {
+            var document = try FamilyDocument(DocumentPDF(page))
+            document.name = $0
+            return document
+        }
+        for (query, title) in [("телефон мамы", "Мама"), ("mom phone", "Mom"), ("call mom", "Mom"), ("call my husband", "Husband"), ("телефон мужа", "Муж"), ("номер брата", "Брат"),
+                               ("паспорт мамы", "Паспорт мамы")] {
+            #expect(PlanRecord.find(query, in: plan, app(.russian)).first?.title == title, "\(query)")
+        }
     }
 
     @Test func aHiddenOrLockedPlanIsNotSearched() async throws {

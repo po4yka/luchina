@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "car.rear.waves.up.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": {
     "cdcfloodwater": {
       "title": "Safety Guidelines: Floodwater",
@@ -51,8 +51,8 @@
     "ru": "Машина попала в наводнение"
   },
   "scope": {
-    "en": "For people in a car when water is on the road or around the car.",
-    "ru": "Для тех, кто в машине, когда вода на дороге или вокруг машины."
+    "en": "For people in a car when flood water is on the road or around the car.",
+    "ru": "Для тех, кто в машине, когда вода от наводнения на дороге или вокруг машины."
   },
   "terms": {
     "en": "car flood water road stuck vehicle driving",
@@ -61,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If water covers the road ahead, stop and turn around. Never drive into it.",
-        "ru": "Если дорога впереди под водой, остановитесь и развернитесь. Никогда не въезжайте в воду."
+        "en": "If water covers the road ahead, turn around and find another route. Never drive into it or around a barrier: even shallow fast water can carry a car away.",
+        "ru": "Если дорога впереди под водой, развернитесь и найдите другой путь. Никогда не въезжайте в воду и не объезжайте ограждения: даже неглубокий быстрый поток может унести машину."
       },
       "support": [
         {
@@ -76,6 +76,10 @@
         {
           "source": "lfbflood",
           "passage": "Driving in flood waters"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
         }
       ]
     },
@@ -93,20 +97,24 @@
     },
     {
       "text": {
-        "en": "If the water does not flow fast and you can reach dry ground safely, get everybody out at once and go to a safe place.",
-        "ru": "Если вода не течёт быстро и до сухого места можно безопасно дойти, сразу выведите всех и уходите в безопасное место."
+        "en": "If that water does not flow fast and you can reach dry ground safely, get everybody out at once. Never swim. Never walk through fast water.",
+        "ru": "Если эта вода не течёт быстро и до сухого места можно безопасно добраться, сразу выведите всех. Никогда не плывите. Никогда не идите через быстрый поток."
       },
       "support": [
         {
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "floodready",
+          "passage": "During a Flood"
         }
       ]
     },
     {
       "text": {
         "en": "If fast water surrounds the car, or you cannot get to dry ground safely, stay in the car. If water rises inside it, get onto the roof.",
-        "ru": "Если вокруг быстрый поток или до сухого места безопасно не дойти, оставайтесь в машине. Если вода внутри поднимается, выбирайтесь на крышу."
+        "ru": "Если вокруг быстрый поток или до сухого места безопасно не добраться, оставайтесь в машине. Если вода внутри поднимается, выбирайтесь на крышу."
       },
       "support": [
         {
@@ -121,8 +129,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number and do what the operator says.",
-        "ru": "Звоните в экстренную службу и делайте, что скажет оператор."
+        "en": "If you cannot leave the car, turn on all lights and hazard lights. Sound the horn and shout for help.",
+        "ru": "Если выйти из машины нельзя, включите все фары и аварийную сигнализацию. Подавайте сигналы гудком и зовите на помощь."
       },
       "support": [
         {
@@ -133,8 +141,8 @@
     },
     {
       "text": {
-        "en": "If you cannot leave the car, turn on all the lights and the hazard lights. Sound the horn and shout for help.",
-        "ru": "Если выйти из машины нельзя, включите весь свет и аварийную сигнализацию. Сигнальте и зовите на помощь."
+        "en": "Call the emergency number as soon as you are out, or from the car if you cannot get out. Do what the operator says.",
+        "ru": "Звоните в экстренную службу, как только выберетесь, или из машины, если выбраться нельзя. Делайте, что скажет оператор."
       },
       "support": [
         {

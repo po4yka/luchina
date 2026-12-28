@@ -1,5 +1,181 @@
 {
-  "content": "9ee2e01ee17126e2",
-  "checks": [],
+  "content": "10edc03497485302",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0a77eca6680360ee",
+      "findings": [
+        {
+          "text": "Card, both, 3 low: The scope lists three kinds of terrain, names a relative card and has a heavy Russian comma.",
+          "resolution": "No change. The scope is understandable and the linked title is that of an existing card; nobody acts wrongly."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Observing and planning from STOP are not named.",
+          "resolution": "No change. Step 1 says to stop and think and step 3 says to find the position."
+        },
+        {
+          "text": "Step 1, both, 1 medium: A lost group is not told to stay together.",
+          "resolution": "Corrected. AdventureSmart says to keep together and that a separated person is more likely to become lost; step 1 gets one short sentence."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Olympic limits backcountry calls to serious emergencies.",
+          "resolution": "No change. A lost person should call; delaying a call would be the greater risk."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 1 low: No fallback without signal, the location check comes after the call, a less precise last known place and awkward Russian.",
+          "resolution": "No change. Steps 3 and 6 cover finding the position and signalling; 'the last place you knew' is understandable in both languages."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: A caller alone can leave out their own injury, and the number of people is not asked.",
+          "resolution": "Corrected. Mountain Rescue asks for the number of people and the casualty's age and injuries; the sentence now asks for the number and includes the caller."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 3 low: Individual ages, equipment and colours, dispatch delay, repeated calls and movement after a call.",
+          "resolution": "No change. Details or explanations; the step already says to stay in the same place."
+        },
+        {
+          "text": "Step 2, both, 1 high: No first aid for an injured companion.",
+          "resolution": "No change. Content of the first aid cards."
+        },
+        {
+          "text": "Step 3, both, 1 high: Staying put depends on being unsure of the way.",
+          "resolution": "No change. Step 1 warns against walking on, and Yosemite itself says to stay put if the trail cannot be located."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: 'Things you can see' is weaker than landmarks, and darkness and fog are not named.",
+          "resolution": "No change. The action is the same; a reader who is not sure of the way is already told to stay."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The ban on going downhill or along water is general and the Russian purpose is narrower.",
+          "resolution": "No change. AdventureSmart states the downhill warning generally and Olympic the river warning; «выйти к людям» is the usual phrase for finding a way out."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium: No shelter details, hypothermia signs or clothing advice.",
+          "resolution": "No change. Step 5 names the shelter card, which has them."
+        },
+        {
+          "text": "Step 5, both, 1 medium: Only cold and wet are named, although the scope includes the steppe and the source names strong sun.",
+          "resolution": "Corrected. AdventureSmart says to protect yourself from excessive sun; step 5 gets one sentence."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium, 1 low: No signal pattern, no continuing after a reply, mirror or ground symbol.",
+          "resolution": "No change. Step 6 names the card 'Signal for help', which has these."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 low: Open places in a thunderstorm, the limit on bright items and answering only when called.",
+          "resolution": "No change. The reader lays things in the open and does not stay there; the limit protects warmth; the answer wording is clear."
+        },
+        {
+          "text": "Step 7, both, 2 low: Conditions on the duration and the battery advice.",
+          "resolution": "No change. Saving battery is safe and the passages ask for charged phones and spare power."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Drinking water and eating are omitted.",
+          "resolution": "No change. The source advice to drink plenty assumes treated water; this is content for water and food advice, not an action of this card."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: The trip plan omits recipients, places, changes, spare time and equipment.",
+          "resolution": "No change. Advice for preparation."
+        },
+        {
+          "text": "Step 8, both, 1 medium: No warning or action when nobody knows the reader is missing.",
+          "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "10edc03497485302",
+      "findings": [
+        {
+          "text": "Card, both, 3 low: The scope words are questioned.",
+          "resolution": "No change. The first check decided this; nobody acts wrongly."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Observing and planning from STOP are not named.",
+          "resolution": "No change. The first check decided this; steps 1 and 3 give these actions."
+        },
+        {
+          "text": "Step 2, both, 7 medium, 6 low: The call advice leaves out details or orders them differently.",
+          "resolution": "No change. The first check decided this; a lost person should call and the step gives the main facts."
+        },
+        {
+          "text": "Step 2, both, 1 high: No first aid and no sending for help for an injured person.",
+          "resolution": "No change. First aid belongs to other cards; what to do with no signal and nobody alerted is already listed in owner-28.md, item 20. NPS North Cascades and Yosemite do say to send for help for an injured person, which the owner can use there."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: Staying put depends on being unsure, and 'things' is vague.",
+          "resolution": "No change. The first check decided this; step 1 warns against walking on."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The warning about going downhill or along water is general.",
+          "resolution": "No change. The first check decided this; the sources support both warnings."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium, 1 low: Shelter, hypothermia, water and sun details are left out.",
+          "resolution": "No change. The first check decided this; the shelter card named in step 5 has the shelter actions."
+        },
+        {
+          "text": "Step 6, both, 1 high, 4 medium, 2 low: Signal patterns and signal methods are left out.",
+          "resolution": "No change. The first check decided this; the card 'Signal for help' named in step 6 has them."
+        },
+        {
+          "text": "Step 6, both, 1 high: Laying things in the open has no storm condition.",
+          "resolution": "No change. The reader lays things there and does not stay there."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: The duration and battery advice are general.",
+          "resolution": "No change. Saving battery and strength is safe advice."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 2 low: The trip plan and preparation are shortened.",
+          "resolution": "No change. The first check decided this; preparation advice."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "10edc03497485302",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium: Step 2 says to stay in the same place until the rescuers contact you, but step 3 then says to work out your position and to stay only if you are not sure of the way. A reader who has already called may walk away from the reported place.",
+          "resolution": "No change. Step 2 says to stay in place after a call until the rescuers make contact."
+        },
+        {
+          "text": "Step 2, both, 1 low: The list of details for the call leaves out gender.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card does not say that some countries need you to ask for police and then mountain rescue, or that text to the emergency number can work where it is registered.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The card does not say to insulate yourself from the cold ground, although the source calls this and staying dry most important.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The signal in groups of three (or six whistle blasts a minute) is left to the linked card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not warn against moving in the dark without a light.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Saving the phone battery is not stated in the passages; they only say to charge it before the trip and to carry spare batteries.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

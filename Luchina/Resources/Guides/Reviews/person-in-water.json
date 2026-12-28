@@ -1,5 +1,392 @@
 {
-  "content": "fd9677528a18346f",
-  "checks": [],
+  "content": "3e1e6496cba82c71",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "89d5d7fbe00d1dc3",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: The Russian title is narrower than the English one.",
+          "resolution": "No change. The title is the name by which other cards open this card, and a drowning person is the case the reader looks for."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Scope of boat rescue, scene hazards, the service to ask for, the no-signal case and the speaker are not detailed.",
+          "resolution": "No change. Step 1 covers the main danger and the call; these are details that do not change the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 3 low: The shouted advice does not repeat breathing control, the airway or thrashing, and its grammar and punctuation could be clearer.",
+          "resolution": "No change. It follows Cheshire, SHOUT, and tells the person to stay calm and float; the wording is correct."
+        },
+        {
+          "text": "Step 3, ru, 2 medium: \"Firm ground\" is rendered as a firm bank, which does not name a pier or a boat.",
+          "resolution": "No change. Both texts require a firm place; the Russian is not less safe."
+        },
+        {
+          "text": "Step 3, en, 1 low: The phrase \"that you can let go\" is awkward.",
+          "resolution": "No change. The meaning is clear."
+        },
+        {
+          "text": "Step 4, both, 1 high, 5 medium, 1 low: Throw-line details, grip, the seat belt comparison and the responsive condition are missing.",
+          "resolution": "No change. The action is complete for an untrained reader; step 5 covers an unresponsive person."
+        },
+        {
+          "text": "Step 4, ru, 2 low: Two Russian verbs could mean pressing the rope or bending only briefly.",
+          "resolution": "No change. In context the person holds the rope and the rescuer stays low while pulling."
+        },
+        {
+          "text": "Step 5, both, 2 high: The rule that decides between waiting and lifting by responsiveness and by how near help is has no single source.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 2 medium: Head support while waiting and the seizure exception are missing.",
+          "resolution": "No change. The person holds a floating object or rope from step 4; seizure in water is niche content of another source context."
+        },
+        {
+          "text": "Step 5, ru, 1 medium: The Russian says help is far, the English says help is not near.",
+          "resolution": "No change. A reader takes the same action in both."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say to dry the chest before an AED is used.",
+          "resolution": "Corrected. Resuscitation Council UK, Drowning, says to dry the chest quickly; the step has room. One sentence is added."
+        },
+        {
+          "text": "Step 6, both, 1 high: The card does not say what to do if the rescuer cannot give rescue breaths.",
+          "resolution": "No change. The step says to give them if you can, then start CPR; the CPR cards cover compressions without breaths."
+        },
+        {
+          "text": "Step 6, both, 2 medium: The card does not repeat the responsiveness check or explain abnormal breathing.",
+          "resolution": "No change. The condition already names responsiveness, and the CPR cards explain abnormal breathing."
+        },
+        {
+          "text": "Step 6, ru, 1 medium: The Russian text says \"if you know how\" for \"if you can\".",
+          "resolution": "No change. The CPR card makes rescue breaths depend on training, so the meaning does not lead to a different action."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Call handler instructions and the CPR stop rule are missing.",
+          "resolution": "No change. Step 1 calls the emergency number, and the linked CPR cards cover the operator and when to stop."
+        },
+        {
+          "text": "Step 7, both, 2 high: An unresponsive person who breathes abnormally matches both the CPR branch and the breathing branch.",
+          "resolution": "Corrected. Resuscitation Council UK says to start CPR if the person is unresponsive and not breathing normally. The branch becomes the exact opposite of the CPR condition; the recovery position is in the Hypothermia card and the card it names."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 1 low: Heat loss, wet clothes, rapid warming and circulation are not listed.",
+          "resolution": "No change. The step sends the reader to the Hypothermia card, which covers moving, wet clothes, wrapping and no hot bath."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The call condition for swallowed water is generalised and two Russian phrases are narrow.",
+          "resolution": "No change. Epilepsy Action supports the call, step 1 already calls, and the wording errs on the side of calling."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Possible neck injury is not addressed.",
+          "resolution": "No change. The step already says to move the person gently; spinal motion restriction is not content of this card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b8f192dd7f4c3ce7",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: The Russian title is narrower.",
+          "resolution": "No change. The first check decided this; it is the name under which readers look for the card."
+        },
+        {
+          "text": "Card, both, 1 medium: The boat case does not separate trained rescuers.",
+          "resolution": "No change. The card gives bystanders reach and throw actions from a safe place."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 1 low: Scene safety, the service and the no-signal case are not detailed.",
+          "resolution": "No change. The first check decided this; the reader stays out of the water and calls."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: The shout leaves out breathing control and heat saving.",
+          "resolution": "No change. The first check decided this; it follows Cheshire: stay calm and float."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Reach and throw do not say what to do for an unresponsive person, and wording is questioned.",
+          "resolution": "No change. The first check decided this; step 5 covers an unresponsive person."
+        },
+        {
+          "text": "Step 4, both, 4 medium, 3 low: Throwing details are left out or changed.",
+          "resolution": "No change. The first check decided this; the action is complete for an untrained reader."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: The rule for waiting or lifting has no single source.",
+          "resolution": "No change. The choice is already listed in owner-28.md, item 32."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: 'Help is far' and the boat case are questioned.",
+          "resolution": "No change. The first check decided this; the reader takes the same action."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: No seizure or neck injury exception.",
+          "resolution": "No change. The first check decided this; special cases for which the card adds no other safe action for a bystander."
+        },
+        {
+          "text": "Step 6, both, 2 high, 3 medium: The responsiveness check, the breathing criterion and 'if you can' are questioned.",
+          "resolution": "No change. The first check decided this; the condition names responsiveness and CPR follows in any case."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium: Operator advice, AED prompts and the stop rule are not repeated.",
+          "resolution": "No change. The first check decided this; the linked CPR cards cover them."
+        },
+        {
+          "text": "Step 7, both, 1 high: The recovery position for an unconscious person who breathes is missing.",
+          "resolution": "Corrected. RCUK: recovery position. The step now names the card “Unconscious but breathing” first."
+        },
+        {
+          "text": "Step 7, both, 2 high, 3 medium: Recovery position, monitoring and warming rules are not repeated.",
+          "resolution": "No change. The first check decided this; the Hypothermia card named in step 7 covers them and names the card for an unconscious person who breathes."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 2 low: The call after swallowed water and two Russian phrases are questioned.",
+          "resolution": "No change. The first check decided this; the wording errs on the side of a call."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b8f192dd7f4c3ce7",
+      "findings": [
+        {
+          "text": "Step 7, both, 1 high: The card has no step to put a person who does not respond but breathes normally into the recovery position. Step 7 only says to move them to a warm place and watch the breathing, so they can stay on their back and choke.",
+          "resolution": "Corrected. RCUK: recovery position. The step names the card “Unconscious but breathing” first."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The rule that splits on 'responds and help is near' against 'does not respond or help is not near' is not in any passage. Cheshire says to wait for assistance before lifting the casualty, and RCUK says to retrieve the person as soon as possible (in its part for trained rescuers).",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 1 low: The scope includes a rescue from a boat, but step 5 allows getting the person out only 'from firm ground' (step 3 also assumes firm ground). A reader on a boat has no instruction for an unresponsive person.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: If there is no signal, the card never tells the reader to try the emergency call again later or to send somebody to call.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not say which service to ask for (Fire and Rescue, or Coastguard at the coast).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not tell the reader to look for public rescue equipment such as a throw line.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Removing wet clothes, covering the person and insulating them from the cold ground are left to the Hypothermia card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: For rescue breaths the English says 'if you can' and the Russian says 'если умеете' (if you know how), which is a narrower condition.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian title 'Человек тонет' (a person is drowning) is stronger than 'Somebody is in trouble in water', so a reader may not open the card for somebody who is only struggling.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "45d2347f2ba7b909",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The rule for lifting the person out (lift at once if unresponsive or if help is not near; wait only if responsive and help is near) is a condition the passages do not give. Cheshire says without condition to wait for assistance before lifting; Resuscitation Council UK says to retrieve as soon as possible, in the context of trained rescuers. \"Near\" is also undefined.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, 1 medium: Step 1 lets a reader with no signal move on without calling, and no later step says to call or send for help as soon as possible; step 6 (not breathing) has no call instruction, and step 7 calls only for possibly swallowed or inhaled water.",
+          "resolution": "No change. Step 1 has the emergency call, and the CPR cards that step 6 names have it too."
+        },
+        {
+          "text": "Step 7, both, 1 low: The call after recovery is conditional on possibly swallowing or breathing in water, while NWS says to call for anyone submerged in cold water.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Removing wet clothing, drying, covering, and the warning not to warm quickly or put the person in warm water are left to the Hypothermia card; this step only says to move to a warm place.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: 'Responds or breathes normally' also covers the unresponsive breathing person, who is redirected only two sentences later, after the instruction to move and use the Hypothermia card; a stressed reader may follow the first branch. A responsive person with abnormal breathing is not addressed.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The card references lack verbs ('следите за дыханием: карточка «Переохлаждение»', 'сначала карточка...'), unlike the English 'use the card', so the action to open the card is unclear.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The let-go warning is given only for a held pole or branch; for the rope there is no instruction to let go if the rescuer is being pulled in or to keep a firm grip.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: With a throw bag the person must grab the line, not the bag, and should be shown what is about to be thrown; both are left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: In 'бросьте так, чтобы он упал за человеком' the pronoun 'он' can be read as referring to the person rather than the rope end.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The person is told to try to stand or swim without first controlling breathing and recovering from cold shock.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'if you can' became 'если умеете' (if you know how), which is narrower than the English.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: 'If there is no signal, shout for help' and the cap on the bottle (step 4) have no support in the passages.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "45d2347f2ba7b909",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 high: The shout to swim does not name the first shock.",
+          "resolution": "No change. The step tells the person first to stay calm and to float."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 4 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 high: The sources disagree about who gets the person out.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 high: The first breaths on land have the condition “if you can”.",
+          "resolution": "No change. A person who cannot give breaths must not delay CPR."
+        },
+        {
+          "text": "Step 6, both, 1 high: When to stop CPR is not named.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 6, both, 6 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 high: A person who breathes, but not normally, could get the recovery position and not CPR.",
+          "resolution": "Corrected. RCUK: the recovery position is not for agonal breathing. The step now says “breathes normally”."
+        },
+        {
+          "text": "Step 7, both, 1 high: The order and the speed of warming are left out.",
+          "resolution": "No change. The linked card holds this, and the step is at its word limit."
+        },
+        {
+          "text": "Step 7, both, 7 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3e1e6496cba82c71",
+      "findings": [
+        {
+          "text": "Step 7, both, 1 medium: The step first says to move a person who 'responds or breathes normally' to a warm place, and only later says that a person who breathes but does not respond needs the card 'Unconscious but breathing' first. A stressed reader can move the unresponsive person before the reader sees the exception.",
+          "resolution": "No change. The second sentence says that the card for an unresponsive person comes first."
+        },
+        {
+          "text": "Step 7, ru, 1 medium: 'Наглотаться' means to swallow a lot of water, but the English text and the source say 'swallowed or breathed in water'. The Russian text can raise the threshold for the call to the emergency service.",
+          "resolution": "No change. Step 1 already has the emergency call for everyone in the water."
+        },
+        {
+          "text": "Step 5, both, 1 low: Cheshire says to wait for assistance before lifting the casualty, without an exception. The rule to lift a responsive person at once when help is not near is an inference; only the general RCUK key point 'remove the person from the water' supports it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The card does not say what to do while the reader waits for help, for example to keep the person afloat with the head out of the water. The RCUK passage gives this for trained rescuers, and the Cheshire passage gives floating objects for this purpose.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The scope includes a rescue from a pier or a boat, but steps 3 and 5 speak only of firm ground (in Russian 'твёрдый берег', a firm bank). A reader on a boat or a pier can think that the step does not apply. The words 'firm ground' are also not in the passages.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card leaves out that the rescuer pulls only after he or she has a good grip on the rope.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: 'Прижал верёвку поперёк груди' (press the rope across the chest) does not clearly say to take hold of the rope. The source says to grab hold of the line and then put it across the chest.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not tell the reader to look for public rescue equipment, such as a throw line. It names only a life ring and a rope.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'Если умеете' (if you know how) is a narrower condition than the English 'if you can'. The passage gives five rescue breaths without either condition.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card tells the reader to dry the chest but does not say to follow the prompts of the defibrillator.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, ru, 1 low: 'Следите за дыханием: карточка «Переохлаждение»' has no verb for the card, and the colon can suggest that the card explains how to watch the breathing. The English text gives a separate instruction to use the card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The card itself does not say to remove wet clothing, dry the person and warm the person slowly. It leaves this to the card 'Hypothermia', which a reader may not open.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The advice to call after water was swallowed or breathed in comes from a passage about a seizure in the water. The card applies it to every rescue; this is the cautious direction, but the passage does not say it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The advice to shout for help and go on when there is no signal is reasonable but has no direct support in the passages for a rescuer on the bank.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The title 'Человек тонет' (a person is drowning) is narrower than 'Somebody is in trouble in water'. A reader who sees a person in difficulty who is not yet drowning may not choose the card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
