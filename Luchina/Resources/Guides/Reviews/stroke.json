@@ -191,6 +191,23 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a73950b631b135ac",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: Step 6 speaks only to a patient ('Do not drive yourself... do not let someone else drive you'), while steps 1-5 speak to a helper. A helper is never told not to drive the person to hospital and may understand that they can. NHS forbids only driving yourself, CDC also forbids being driven; the owner question is open.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, low: The card says to call for stopped signs only if they were there within the last 24 hours and gives no action for signs that stopped earlier; such a reader may seek no help (uncertain).",
+          "resolution": "No change, left out on purpose. The passages give the time window and no act for older signs."
+        }
+      ]
     }
   ],
   "decision": null

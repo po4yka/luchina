@@ -1,5 +1,5 @@
 {
-  "content": "617da83e6ae05999",
+  "content": "e09066d05d6069fc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -699,6 +699,27 @@
         {
           "text": "Step 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 14, 15, both, 16 medium, 20 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "617da83e6ae05999",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: A lone rescuer with no phone is told to do CPR for 1 minute and then go for help, but is not told to come back and continue CPR. The instruction to return appears only in step 15, inside the case of a child with signs of life.",
+          "resolution": "Corrected. Danger: a child could stay without CPR. The step now says to come straight back and continue."
+        },
+        {
+          "text": "Step 15, both, low: The step starts with signs of life and no normal breathing (rescue breaths only) and ends with 'continue CPR' if the child does not respond and does not breathe normally, which also describes that same child. A reader can be unsure whether to give compressions. Uncertain.",
+          "resolution": "No change, left out on purpose. The step names signs of life first and CPR when they are absent, as NHS does."
+        },
+        {
+          "text": "Step 7, ru, low: English says 'fingers off the ribs'; Russian says only 'не на рёбра' about the heel of the hand, so the warning to keep the fingers lifted off the ribs is lost.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now keeps the fingers off the ribs."
         }
       ]
     }

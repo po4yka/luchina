@@ -1,5 +1,5 @@
 {
-  "content": "cd65f58943aff5c3",
+  "content": "d56eeed1f22c3edc",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -241,6 +241,23 @@
         {
           "text": "Step 5, both, medium: The card does not explicitly warn readers against turning the gas back on themselves after a safety shutdown. Connecticut gives that warning and directs readers to the gas company for assistance, although its passage concerns natural gas.",
           "resolution": "No change, the card already covers this. Step 5 forbids use until the repair and the check are done."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cd65f58943aff5c3",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: In the weak-smell path where the valve is closed and the smell was gone on leaving, no step tells the reader to contact the gas supplier or a gas fitter. Step 5 then says to wait until the fire service or supplier says it is safe, but nobody has been called, and step 3 implies that only a remaining smell needs a call.",
+          "resolution": "Corrected. A missing call: the step now sends the reader to the supplier when the smell was gone."
+        },
+        {
+          "text": "Step 2, both, medium: The card says not to light a flame but never says to put out flames that already burn. In the weak-smell path only gas appliances are turned off, so a candle or other open flame can stay lit while heavier-than-air gas collects. The only direct passage is for natural gas, so the application to cylinders is somewhat uncertain.",
+          "resolution": "No change, left out on purpose. The passage is for natural gas, and the step is only for a weak smell without a fire."
         }
       ]
     }

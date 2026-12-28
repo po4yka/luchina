@@ -447,6 +447,19 @@
           "resolution": "No change, the card already covers this. Step 10 gives the pauses and step 12 says to follow the AED."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dea0d6b0d60e7ab1",
+      "findings": [
+        {
+          "text": "Step 12, both, low: The step says when CPR may stop (the person speaks, opens the eyes, moves or breathes normally) but not what to do next, so a person who breathes normally but stays unresponsive may be left on the back. The pointer to the card 'Unconscious but breathing' appears only in step 3. Uncertain.",
+          "resolution": "No change, left out on purpose. Step 3 names the card for a person who breathes, and the operator stays on the line."
+        }
+      ]
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "25b7324111bcb915",
+  "content": "0953e79f526fc3c3",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -394,6 +394,31 @@
         {
           "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 15 medium, 15 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "25b7324111bcb915",
+      "findings": [
+        {
+          "text": "Step 8, ru, low: 'Есть болезнь или лекарство, разжижающие кровь, был алкоголь или наркотики' is faulty Russian: 'есть лекарство' can be read as having the medicine, not taking it, and it is unclear who used alcohol or drugs. It should say that the person takes such medicine or had drunk alcohol or used drugs.",
+          "resolution": "Corrected. Faulty Russian: the step now says that the person takes such a medicine or drank alcohol."
+        },
+        {
+          "text": "Step 1, ru, low: In the neck-risk list 'авария, спорт, сдавление' loses 'road' and 'accident': bare 'спорт' is not a sports accident, so the trigger is unclear.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now names a road accident and a sports injury."
+        },
+        {
+          "text": "Step 3, both, low: Uncertain: a person lying face down who breathes normally but whose airway is not open fits both 'roll onto the back' (needs an open airway) and 'use the card Unconscious but breathing'. The reader may not know which to do.",
+          "resolution": "No change, left out on purpose. The turn applies only when the airway is not open; otherwise the reader follows the named card."
+        },
+        {
+          "text": "Step 10, both, low: Uncertain: 'may sleep' is given with no reminder that the adult must act if the person cannot be woken or a danger sign from steps 5 and 6 appears later.",
+          "resolution": "No change, left out on purpose. The earlier steps name the danger signs and the call."
         }
       ]
     }

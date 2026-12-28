@@ -313,6 +313,23 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "101afcf0362886aa",
+      "findings": [
+        {
+          "text": "Step 9, both, medium: For an injured person the card says to open the airway (step 8) and never to tilt the head (steps 3 and 9), but gives no other way to open it (the jaw thrust). If the airway stays blocked after the turn or roll, the reader has no permitted action, although the passages say that opening the airway has priority.",
+          "resolution": "No change, left out on purpose. The jaw thrust needs training, as decided before; the operator directs this rare case."
+        },
+        {
+          "text": "Step 1, both, low: The reader is sent to the 'Severe bleeding' card before the step about an abnormally breathing person and CPR. That card does not mention breathing, so CPR can be delayed or the airway left unwatched until the reader comes back. Uncertain.",
+          "resolution": "No change, left out on purpose. Severe bleeding comes first in the source, and the next steps hold the breathing."
+        }
+      ]
     }
   ],
   "decision": null

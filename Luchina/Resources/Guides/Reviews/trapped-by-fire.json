@@ -1,5 +1,5 @@
 {
-  "content": "073b87bc1df92c53",
+  "content": "0d2093d6ccd6f523",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -181,6 +181,19 @@
         {
           "text": "Step 1, 2, 3, 4, 6, 7, both, 10 medium, 5 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "073b87bc1df92c53",
+      "findings": [
+        {
+          "text": "Step 6, ru, low: 'Не прыгайте, а осторожно опуститесь' can be read as 'sink or crouch down carefully' and does not clearly say to lower yourself from the window; wording such as 'осторожно спуститесь, не прыгая' with the hold on the sill would be clearer (the hold itself is not in the passages).",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to climb down with care."
         }
       ]
     }

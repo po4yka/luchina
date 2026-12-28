@@ -90,6 +90,23 @@
           "resolution": "No change, left out on purpose. The order of the calming advice does not change safety."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "11bb2686ea7d67c5",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: Uncertain: no passage supports staying inside the lift when there is a fire in the building. The 'safest place' advice concerns an ordinary stuck lift, and the fire passage only says not to use lifts in a fire.",
+          "resolution": "No change, the source does not support this. The passage tells people in a stuck lift to stay inside, and no passage permits to climb out; the call stands first."
+        },
+        {
+          "text": "Step 6, both, low: Uncertain: after the fire step, 'it has ventilation. Breathe slowly and deeply' is unqualified. In a fire with smoke a reader may trust the air and breathe deeply; the passage gives deep breaths only to calm down in an ordinary stoppage.",
+          "resolution": "No change, left out on purpose. The step is for a lift that stopped; the step about a fire calls for help at once."
+        }
+      ]
     }
   ],
   "decision": null
