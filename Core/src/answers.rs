@@ -771,7 +771,13 @@ pub fn rank_passages(question: &str, passages: Vec<Passage>) -> Vec<RankedPassag
         })
         .collect();
     // "Can I take a bicycle on the ferry?" has no answer if no passage names a bicycle.
-    let is_missing = |i: usize| values.iter().all(|v| v.0[i].max(v.1[i]) == 0.);
+    // A passage that shares only this word with the question is about another subject, so it is no evidence. Without this, each new guide makes a refusal less probable.
+    let is_missing = |i: usize| {
+        values.iter().all(|v| {
+            let has = |i: usize| v.0[i].max(v.1[i]) > 0.;
+            !has(i) || asked.len() > 1 && (0..asked.len()).filter(|&i| has(i)).count() < 2
+        })
+    };
     let is_complete = !(0..asked.len()).any(is_missing);
     let total: f32 = weights.iter().sum();
     let mut found: Vec<(f32, RankedPassage)> = values
@@ -1319,6 +1325,13 @@ mod tests {
         assert!(!is_enough(
             "Does the ferry leave the north pier on Saturday morning in winter with a bicycle?"
         ));
+        // The bicycle in a text about another subject is no evidence.
+        let other = passage("Repair", "Turn the bicycle over.");
+        let ranked = rank_passages(
+            "Does the ferry leave the north pier on Saturday morning in winter with a bicycle?",
+            [passages.clone(), vec![other]].concat(),
+        );
+        assert!(ranked.iter().all(|p| !p.is_enough));
     }
 
     #[test]
