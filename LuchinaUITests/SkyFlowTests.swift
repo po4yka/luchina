@@ -43,7 +43,7 @@ final class SkyFlowTests: XCTestCase {
         for _ in 0 ..< 4 { app.swipeDown() }
         let manual = app.switches["sky.manual"].firstMatch
         find(manual)
-        manual.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        manual.flip()
         XCTAssertTrue(text("sky.invalid").waitForExistence(timeout: 4))
         for (field, value) in [("sky.latitude", "69.65"), ("sky.longitude", "-120")] {
             find(text(field))
@@ -64,7 +64,7 @@ final class SkyFlowTests: XCTestCase {
         for _ in 0 ..< 4 { app.swipeDown() }
         let now = app.switches["sky.now"].firstMatch
         find(now)
-        now.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)).tap()
+        now.flip()
         find(app.buttons["sky.stars"])
         app.buttons["sky.stars"].tap()
         XCTAssertTrue(text("stars.selectedTime").waitForExistence(timeout: 8))
