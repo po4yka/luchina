@@ -57,6 +57,14 @@ final class AnswerFinder {
         /// Books that needed more time than the limit.
         var slow: [InstalledPackage] = []
 
+        /// The identity of the row for `urgent`.
+        static let firstGuide = "answers.first"
+
+        /// The first row that gives help: a number, or a guide if the region has no number.
+        func help(_ contacts: [EmergencyContact]) -> String {
+            contacts.first?.id ?? (urgent == nil ? danger.first?.id ?? EmergencyCall.noNumber : Self.firstGuide)
+        }
+
         /// The first passage is a step of a guide about the subject of the question, with the example phrases as a second sign.
         var hasGuide = false
 
