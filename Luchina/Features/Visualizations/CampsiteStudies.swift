@@ -14,7 +14,7 @@ private extension SceneProfile {
 }
 
 // These terrain sections are diagrams. A dimension line identifies the points to compare in the guide.
-private extension SceneDrawing {
+extension SceneDrawing {
     mutating func campPlot(_ surface: SceneTint = .sage, width: Float = 4.4, depth: Float = 3.08) {
         box([0, -0.154, 0], [width, 0.256, depth], .wood, radius: 0.084)
         box([0, -0.047, 0], [width + 0.012, 0.094, depth + 0.012], surface, radius: 0.041)
@@ -83,7 +83,9 @@ private extension SceneDrawing {
             root = tip
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func campFood(_ p: V3, shut: Float) {
         cylinder(p + [0, 0.221, 0], radius: 0.211, height: 0.442, .blue)
         for y: Float in [0.04, 0.38] {

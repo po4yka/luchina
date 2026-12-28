@@ -62,21 +62,30 @@ class GuideSceneTests(unittest.TestCase):
 
     def test_movement_storyboards(self):
         boards, studies = verifier["read_people"]()
-        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 154))
-        for group, count in (("pair", 48), ("body", 66), ("hand", 40)):
+        self.assertEqual(verifier["check_people"](self.groups, boards, studies), (188, 179))
+        for group, count in (("pair", 57), ("body", 81), ("hand", 41)):
             self.assertEqual(sum(row["scene"] is not None for row in boards[group].values()), count)
-        self.assertEqual(len(studies), 241)
-        self.assertEqual(len(boards["objects"]), 87)
+        self.assertEqual(len(studies), 329)
+        self.assertEqual(len(boards["objects"]), 150)
 
     def test_home_and_camp_studies_cover_each_visual_step_once(self):
         guides = {"camp-site", "campfire", "campfire-out", "camping-carbon-monoxide", "wood-stove",
                   "wildfire-near-home", "mercury-spill", "radiation-emergency", "strong-wind",
                   "road-crash", "unexploded-device"}
+        self.assert_visual_coverage(guides, 85)
+
+    def test_outdoor_studies_cover_each_visual_step_once(self):
+        guides = {"emergency-shelter", "avalanche", "landslide", "lightning", "altitude-sickness",
+                  "cold-water", "fell-through-ice", "person-in-water", "river-crossing", "rip-current",
+                  "tsunami", "lost-outdoors", "distress-signals"}
+        self.assert_visual_coverage(guides, 92)
+
+    def assert_visual_coverage(self, guides, count):
         _, studies = verifier["read_people"]()
         expected = {(key, index) for rows in self.groups.values() for key, row in rows.items() if key in guides
                     for index, step in enumerate(row["steps"], 1) if not step[2].startswith("Text first.")}
         actual = [(row["guide"], row["step"]) for row in studies.values() if row["guide"] in guides]
-        self.assertEqual(len(expected), 85)
+        self.assertEqual(len(expected), count)
         self.assertCountEqual(actual, expected)
 
     def test_a_study_needs_an_exact_visual_step(self):

@@ -39,6 +39,8 @@ private struct VisualizationsView: View {
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
             #if DEBUG
+            studyGroups(VisualScene.outdoorGroups, in: studies, title: "Snow, water and natural hazards",
+                        symbol: "mountain.2", id: "scene.outdoorStudies", shortTitle: "Outdoor hazards")
             studyGroups(VisualScene.homeGroups, in: studies, title: "Home, camp and roadside",
                         symbol: "tent", id: "scene.homeStudies")
             studyGroups(VisualScene.hazardGroups, in: studies, title: "Safety examples",
@@ -99,7 +101,8 @@ private struct VisualizationsView: View {
     #if DEBUG
     @ViewBuilder private func studyGroups(
         _ groups: [(title: String.LocalizationValue, scenes: [VisualScene])],
-        in studies: [VisualScene], title: String.LocalizationValue, symbol: String, id: String
+        in studies: [VisualScene], title: String.LocalizationValue, symbol: String, id: String,
+        shortTitle: String.LocalizationValue? = nil
     ) -> some View {
         let available = groups.map { ($0.title, $0.scenes.filter(studies.contains)) }.filter { !$0.1.isEmpty }
         if !available.isEmpty {
@@ -115,7 +118,7 @@ private struct VisualizationsView: View {
                             }
                         }
                     }
-                    .navigationTitle(app.text(title, table: "Visualizations"))
+                    .navigationTitle(app.text(shortTitle ?? title, table: "Visualizations"))
                     .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
                 } label: {
                     Label(app.text(title, table: "Visualizations"), systemImage: symbol)
@@ -138,12 +141,12 @@ private struct VisualizationsView: View {
                         if scene.availableNow {
                             VisualizationPlayer(scene: scene, gallery: true)
                             #if DEBUG
-                            if let source = scene.homeSource(in: .bundled, language: app.guides.language) {
+                            if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
                                 Divider()
                                 Text(verbatim: source)
                                     .font(.body)
                                     .fixedSize(horizontal: false, vertical: true)
-                                    .accessibilityIdentifier("scene.homeSource")
+                                    .accessibilityIdentifier("scene.reviewSource")
                             }
                             #endif
                         } else {

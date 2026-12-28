@@ -158,8 +158,31 @@ import UIKit
                             .crashPerimeter, .crashIgnition, .crashReport, .crashCabin, .crashResponse,
                             .crashDressing, .crashCover,
                             .fieldStop, .fieldVoice, .fieldSurvey, .fieldRetreat, .fieldHelp,
-                            .fieldVerge, .fieldBoundaries]
-        #expect(all.filter(\.firstAidStudy).count == 110)
+                            .fieldVerge, .fieldBoundaries,
+                            .shelterLayers, .shelterDoor, .shelterRock, .tarpRunoff, .snowTrench,
+                            .shelterMarker, .shelterWatch,
+                            .secondSlab, .snowSearchTeam, .shovelRamp, .breathingAccess, .snowInsulation,
+                            .snowRunout, .partnerSnowKit,
+                            .slideDeparture, .debrisAscent, .debrisBridge, .bankWarning, .slideCall,
+                            .slideWitness, .slideDamage,
+                            .thunderShelter, .thunderRidge, .thunderSeparation, .thunderBoat,
+                            .thunderRoom,
+                            .urgentDrop, .highArrival, .contourRest, .descentTiming, .overnightProfile,
+                            .coldGasp, .coldRecline, .coldSupport, .coldLanding, .coldHuddle,
+                            .coldShelter, .coldVest,
+                            .iceBeacon, .iceVoice, .iceReach, .iceCast, .iceWait, .iceCollar, .iceLip,
+                            .iceRoll, .iceScull, .iceAftercare,
+                            .bankBeacon, .bankVoice, .bankReach, .bankCast, .bankWait, .bankLayers,
+                            .riverStop, .riverPace, .riverBuckles, .riverRehearsal, .riverPole,
+                            .riverShuffle, .riverDrift, .riverDryLayers,
+                            .ripSurface, .ripFooting, .ripSignal, .ripWitness, .ripBreakers,
+                            .coastWarning, .coastShaking, .coastAscent, .coastDamage, .coastTimber,
+                            .coastVessel, .coastDebris,
+                            .trailDistance, .trailContact, .trailBearing, .trailDrop, .trailWarmth,
+                            .trailReply, .trailReturn,
+                            .signalReport, .signalDraft, .signalCadence, .signalDirection,
+                            .signalClearing, .signalPosition, .beaconSky]
+        #expect(all.filter(\.firstAidStudy).count == 124)
         #expect(all.filter(\.interactionStudy).count == 31)
         let body = all.filter(\.bodyStudy)
         #expect(body.count == 55)
@@ -177,9 +200,13 @@ import UIKit
         #expect(home.count == 81)
         #expect(home == VisualScene.homeGroups.flatMap(\.scenes))
         #expect(home.filter { $0.comparison != nil }.count == 36)
+        let outdoor = all.filter(\.outdoorStudy)
+        #expect(outdoor.count == 88)
+        #expect(outdoor == VisualScene.outdoorGroups.flatMap(\.scenes))
+        #expect(outdoor.filter { $0.comparison != nil }.count == 52)
         let hidden = GuideLibrary(files: files, withdrawals: list)
-        for scene in home {
-            #expect(scene.homeSource(in: hidden, language: .english) == nil)
+        for scene in home + outdoor {
+            #expect(scene.reviewSource(in: hidden, language: .english) == nil)
         }
         struct Source: Decodable { let guide: String, step: Int, version: Int, content: String }
         let url = try #require(Bundle.main.url(forResource: "StudySources", withExtension: "json"))
@@ -188,13 +215,13 @@ import UIKit
         let codes = files.mapValues { GuideReview.content($0) }
         let current = all.filter { scene in sources[scene.id].map { codes[$0.guide] == $0.content } ?? false }
         #expect(studies == current)
-        for scene in current.filter(\.homeStudy) {
+        for scene in current.filter({ $0.homeStudy || $0.outdoorStudy }) {
             let id = try #require(sources[scene.id]?.guide)
             let guide = try #require(review.guides.first { $0.id == id })
             let step = try #require(sources[scene.id]?.step)
             let scope = try #require(guide.scope)
             for language in AppLanguage.guideLanguages {
-                let label = try #require(scene.homeSource(in: review, language: language))
+                let label = try #require(scene.reviewSource(in: review, language: language))
                 #expect(label.contains(guide.render(scope, language)))
                 #expect(label.hasSuffix(guide.render(guide.steps[step - 1].text, language)))
                 #expect(!label.contains("{"))
@@ -222,8 +249,8 @@ import UIKit
     }
 
     #if DEBUG
-    @Test(arguments: VisualScene.homeGroups.flatMap(\.scenes))
-    func homeModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
+    @Test(arguments: (VisualScene.homeGroups + VisualScene.outdoorGroups).flatMap(\.scenes))
+    func homeAndOutdoorModelsHaveAnIconAndShowTheirConditionsAtRest(_ scene: VisualScene) {
         #expect(UIImage(systemName: scene.symbol) != nil)
         guard scene.comparison != nil else { return }
         // The still positions must expose the comparison even with Reduce Motion.

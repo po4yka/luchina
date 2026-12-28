@@ -117,9 +117,26 @@ import XCTest
         capture("hand-contact-comparison")
     }
 
+    func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() {
+        checkSideView(group: "scene.outdoorStudies", scene: "scene.shelterLayers", image: "shelter-layers")
+        let slider = app.sliders["scene.progress"]
+        slider.adjust(toNormalizedSliderPosition: 0.72)
+        let position = slider.value as? String
+        let option = app.switches["scene.alternate"].firstMatch
+        XCTAssertTrue(app.reach(option))
+        option.tap()
+        XCTAssertEqual(option.value as? String, "1")
+        XCTAssertNotNil(position)
+        XCTAssertEqual(slider.value as? String, position)
+        let source = app.staticTexts["scene.reviewSource"].firstMatch
+        XCTAssertTrue(app.reach(source))
+        XCTAssertTrue(source.label.contains("Укрытие без палатки"))
+        XCTAssertTrue(source.label.contains("1/8"))
+    }
+
     func testHomeGalleryKeepsTheSelectedPoseAndShowsTheSource() {
         checkSideView(group: "scene.homeStudies", scene: "scene.campDaylight", image: "camp-daylight")
-        XCTAssertTrue(app.reach(app.staticTexts["scene.homeSource"].firstMatch))
+        XCTAssertTrue(app.reach(app.staticTexts["scene.reviewSource"].firstMatch))
     }
 
     func testSafetyGalleryKeepsTheSelectedWaterLevel() {

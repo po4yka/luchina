@@ -133,7 +133,7 @@ extension SceneDrawing {
     }
 }
 
-private extension SceneDrawing {
+extension SceneDrawing {
     /// The heel lifts around the front of the shoe. At the end, both knees carry the trunk.
     mutating func kneelUnderTable(x: Float, drop: Float, cover: Float, shift: Float, table: Bool = true) {
         let pitch = Float.pi / 2 * phase(drop, 0.19, 0.83)

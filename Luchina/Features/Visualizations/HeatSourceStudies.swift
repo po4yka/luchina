@@ -38,7 +38,9 @@ private extension SceneDrawing {
             ball(ring + [x, 0.032, 0.03], [0.062, 0.031, 0.094], .porcelain)
         }
     }
+}
 
+extension SceneDrawing {
     /// Horizontal tent ridge. The front panels fold outwards about vertical poles.
     mutating func heatTent(_ p: V3, scale s: Float, opening: Float) {
         func at(_ x: Float, _ y: Float, _ z: Float) -> V3 { p + V3(x, y, z) * s }
@@ -61,7 +63,9 @@ private extension SceneDrawing {
         }
         rod(at(0, 1.432, -0.726), at(0, 1.432, 0.725), radius: 0.041 * s, .graphite)
     }
+}
 
+private extension SceneDrawing {
     mutating func heatTrailer(_ p: V3, scale s: Float) {
         func pt(_ x: Float, _ y: Float, _ z: Float) -> V3 { p + V3(x, y, z) * s }
         box(pt(0, 0.125, 0), V3(1.84, 0.1, 1.23) * s, .graphite)
@@ -79,7 +83,9 @@ private extension SceneDrawing {
             box(pt(0, 0.042 + 0.081 * Float(i), 0.961 - 0.215 * Float(i)), V3(0.891, 0.084, 0.216) * s, .slate)
         }
     }
+}
 
+extension SceneDrawing {
     mutating func heatGrill(_ p: V3, scale s: Float, glow: Float) {
         func pt(_ x: Float, _ y: Float, _ z: Float) -> V3 { p + V3(x, y, z) * s }
         for x: Float in [-0.435, 0.435] {
@@ -97,14 +103,18 @@ private extension SceneDrawing {
         for i in 0 ..< 5 {
             let x = -0.371 + 0.185 * Float(i)
             box(pt(x, 0.688, 0), V3(0.162, 0.119, 0.466) * s, .ink, radius: 0.041 * s)
-            ball(pt(x, 0.732, 0), V3(0.119, 0.025 + 0.097 * glow, 0.337) * s, .amber)
+            group(visible: glow > 0) { d in
+                d.ball(pt(x, 0.732, 0), V3(0.119, 0.025 + 0.097 * glow, 0.337) * s, .amber)
+            }
         }
         for i in 0 ..< 6 {
             let z = -0.239 + Float(i) * 0.095
             rod(pt(-0.458, 0.824, z), pt(0.458, 0.824, z), radius: 0.014 * s, .aluminum)
         }
     }
+}
 
+private extension SceneDrawing {
     mutating func heatCylinder(_ p: V3, scale s: Float, closure: Float, tint: SceneTint) {
         func at(_ y: Float) -> V3 { p + heatUp * (y * s) }
         cylinder(at(0.047), radius: 0.315 * s, height: 0.094 * s, .slate)

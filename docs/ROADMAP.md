@@ -277,7 +277,7 @@ Phase 4 started with 80 [bundled guides](../Luchina/Resources/Guides) and 653 st
 
 ### Progress on 28 December 2026
 
-In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate Debug review mode has 241 studies. The first 145 include 29 [hand studies](guide-scenes/people/README.md#hands-and-objects), 55 [body movements](guide-scenes/people/README.md#body-movements), 31 interactions, 18 first aid studies and 12 other movement studies. [Safety examples](guide-scenes/README.md) adds 15 models for 15 more guides. [Home, camp and roadside](guide-scenes/README.md#home-camp-and-roadside) adds 81 models, including 36 comparisons.
+In phase 2, we tested the [player](../Luchina/Features/Visualizations/VisualizationPlayer.swift) and ten models in the iPhone 17e simulator. In phase 4, the gallery has three tool examples and six examples for the two bundled app guides. Debug also has six internal examples. A separate Debug review mode has 329 studies. The first 145 include 29 [hand studies](guide-scenes/people/README.md#hands-and-objects), 55 [body movements](guide-scenes/people/README.md#body-movements), 31 interactions, 18 first aid studies and 12 other movement studies. [Safety examples](guide-scenes/README.md) adds 15 models for 15 more guides. [Home, camp and roadside](guide-scenes/README.md#home-camp-and-roadside) adds 81 models, including 36 comparisons. [Snow, water and natural hazards](guide-scenes/README.md#snow-water-and-natural-hazards) adds 88 models, including 52 comparisons.
 
 LUC-083 now covers all ten examples. The [model library](../DESIGN.md#model-library) adds joint motion, a two-person grip, hollow parts, surface textures and contact shadows. The [motion tests](../LuchinaTests/VisualizationTests.swift) check the feet, fingers, arm lengths and grip during the handoff. The [model tests](../LuchinaTests/SceneModelTests.swift) check mesh faces, contact planes, compass alignment and spring travel. The [interface tests](../LuchinaUITests/VisualizationFlowTests.swift) capture the start, middle and end of each example.
 
@@ -293,7 +293,7 @@ Before release of a safety scene, apply the [guide checks](GUIDES.md#approval-ga
 
 The register covers **125 of 128 cards and 1,008 of 1,039 steps**. The table counts only the steps in the register. Three later guides still need a design review. They are `break-free` (10 steps), `fight-back` (10) and `self-defence-law` (11). They are outside the group of 45 below.
 
-Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 241 Debug studies. The other 668 proposals have no model. A design or study does not change the approval of a guide.
+Count each step once across all languages. Six steps have a model in a public guide. The 909 proposed interactions include 329 Debug studies. The other 580 proposals have no model. A design or study does not change the approval of a guide.
 
 | Register by urgency | Cards | Steps | In the app | Proposed interactions | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -304,19 +304,21 @@ Count each step once across all languages. Six steps have a model in a public gu
 
 #### The next 45 cards
 
-Each of the 353 new steps has a design and a viewer test. Of these, 96 have a [working model for review](guide-scenes/README.md), 171 have a proposed interaction only and 86 keep the text first. The four groups below give the order for implementation. They do not change the urgency of a card.
+Each of the 353 new steps has a design and a viewer test. Of these, 184 have a [working model for review](guide-scenes/README.md), 83 have a proposed interaction only and 86 keep the text first. The four groups below give the order for implementation. They do not change the urgency of a card.
 
 | Group | Cards | Steps | Debug models | Other visual proposals | Text first |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | At home and at camp | 11 | 89 | 85 | 0 | 4 |
-| Snow, water and other outdoor hazards | 13 | 99 | 4 | 88 | 7 |
+| Snow, water and other outdoor hazards | 13 | 99 | 92 | 0 | 7 |
 | Care, search and protection | 10 | 77 | 4 | 55 | 18 |
 | Personal safety | 11 | 88 | 3 | 28 | 57 |
-| Total | 45 | 353 | 96 | 171 | 86 |
+| Total | 45 | 353 | 184 | 83 | 86 |
 
 For the 11 home and camp guides, 85 steps now have a model for design review. Keep the symptom history (carbon monoxide, step 3), shelter timing (radiation emergency, step 3), burns referral (road crash, step 8) and reporting conditions (suspected explosive object, step 5) as text. Inspect the 36 new comparisons at the same time and camera angle. Check contact, the first event that permits movement and the condition that stops it. Read the scope and full step below each new model. A diagram can show only part of the step.
 
-Next, review the 88 other visual proposals for snow, water and outdoor hazards. Start with water levels and escape routes. Keep the warning, condition and stop point visible. For private situations, compare choices or objects without replaying an assault, collecting personal data or implying that help has arrived.
+The 13 outdoor guides have 92 models. Four stay in **Safety examples**. The new [outdoor group](guide-scenes/README.md#snow-water-and-natural-hazards) has 88 models, including 25 movement studies. Check the position of the body against the water, the grip before a pull, the support at the edge of the ice and the route relative to moving debris. Compare 52 pairs of conditions at the same position in the player. The other seven steps keep the text first.
+
+Next, review 55 proposals for care, search and protection, then 28 for personal safety. For private situations, compare choices or objects without replaying an assault, collecting personal data or implying that help has arrived.
 
 Each record gives the source version and content code. Each row in `steps` gives the model family, the action and a viewer test, in source order. Use the test to decide whether the model helps. For example, pause at contact, rotate to see an obstruction, compare two routes or trace the return of a reply. A moving icon by itself cannot explain a decision.
 

@@ -72,6 +72,29 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case crashDressing, crashCover
     case fieldStop, fieldVoice, fieldSurvey, fieldRetreat, fieldHelp
     case fieldVerge, fieldBoundaries
+    case shelterLayers, shelterDoor, shelterRock, tarpRunoff, snowTrench
+    case shelterMarker, shelterWatch
+    case secondSlab, snowSearchTeam, shovelRamp, breathingAccess, snowInsulation
+    case snowRunout, partnerSnowKit
+    case slideDeparture, debrisAscent, debrisBridge, bankWarning, slideCall
+    case slideWitness, slideDamage
+    case thunderShelter, thunderRidge, thunderSeparation, thunderBoat, thunderRoom
+    case urgentDrop, highArrival, contourRest, descentTiming, overnightProfile
+    case coldGasp, coldRecline, coldSupport, coldLanding, coldHuddle
+    case coldShelter, coldVest
+    case iceBeacon, iceVoice, iceReach, iceCast, iceWait
+    case iceCollar, iceLip, iceRoll, iceScull, iceAftercare
+    case bankBeacon, bankVoice, bankReach, bankCast, bankWait
+    case bankLayers
+    case riverStop, riverPace, riverBuckles, riverRehearsal, riverPole
+    case riverShuffle, riverDrift, riverDryLayers
+    case ripSurface, ripFooting, ripSignal, ripWitness, ripBreakers
+    case coastWarning, coastShaking, coastAscent, coastDamage, coastTimber
+    case coastVessel, coastDebris
+    case trailDistance, trailContact, trailBearing, trailDrop, trailWarmth
+    case trailReply, trailReturn
+    case signalReport, signalDraft, signalCadence, signalDirection, signalClearing
+    case signalPosition, beaconSky
     #endif
 
     var id: String { rawValue }
@@ -169,6 +192,56 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     }
 
     #if DEBUG
+    static let outdoorGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
+        ("Shelter without a tent", [
+            .shelterLayers, .shelterDoor, .shelterRock, .tarpRunoff, .snowTrench, .shelterMarker,
+            .shelterWatch,
+        ]),
+        ("Avalanche", [
+            .secondSlab, .snowSearchTeam, .shovelRamp, .breathingAccess, .snowInsulation, .snowRunout,
+            .partnerSnowKit,
+        ]),
+        ("Landslide", [
+            .slideDeparture, .debrisAscent, .debrisBridge, .bankWarning, .slideCall, .slideWitness,
+            .slideDamage,
+        ]),
+        ("Lightning", [
+            .thunderShelter, .thunderRidge, .thunderSeparation, .thunderBoat, .thunderRoom,
+        ]),
+        ("Altitude illness", [
+            .urgentDrop, .highArrival, .contourRest, .descentTiming, .overnightProfile,
+        ]),
+        ("Cold water", [
+            .coldGasp, .coldRecline, .coldSupport, .coldLanding, .coldHuddle, .coldShelter, .coldVest,
+        ]),
+        ("Through the ice", [
+            .iceBeacon, .iceVoice, .iceReach, .iceCast, .iceWait, .iceCollar, .iceLip, .iceRoll,
+            .iceScull, .iceAftercare,
+        ]),
+        ("Person in the water", [
+            .bankBeacon, .bankVoice, .bankReach, .bankCast, .bankWait, .bankLayers,
+        ]),
+        ("River crossing", [
+            .riverStop, .riverPace, .riverBuckles, .riverRehearsal, .riverPole, .riverShuffle,
+            .riverDrift, .riverDryLayers,
+        ]),
+        ("Rip current", [
+            .ripSurface, .ripFooting, .ripSignal, .ripWitness, .ripBreakers,
+        ]),
+        ("Tsunami", [
+            .coastWarning, .coastShaking, .coastAscent, .coastDamage, .coastTimber, .coastVessel,
+            .coastDebris,
+        ]),
+        ("Lost outdoors", [
+            .trailDistance, .trailContact, .trailBearing, .trailDrop, .trailWarmth, .trailReply,
+            .trailReturn,
+        ]),
+        ("Distress signals", [
+            .signalReport, .signalDraft, .signalCadence, .signalDirection, .signalClearing,
+            .signalPosition, .beaconSky,
+        ]),
+    ]
+
     static let homeGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("Campsite", [
             .campDaylight, .creekRise, .deadLimb, .fallPaths, .ridgeExposure, .tentAspect, .sparkGap,
@@ -215,8 +288,8 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     ]
 
     // A review model may isolate one condition. Keep the original scope and full step together.
-    func homeSource(in library: GuideLibrary, language: AppLanguage) -> String? {
-        guard homeStudy, let source = Self.studySources[id],
+    func reviewSource(in library: GuideLibrary, language: AppLanguage) -> String? {
+        guard homeStudy || outdoorStudy, let source = Self.studySources[id],
               let guide = library.guides.first(where: source.matches), let scope = guide.scope else { return nil }
         let step = guide.steps[source.step - 1]
         let heading = guide.render(guide.title, language) + " · \(source.step)/\(guide.steps.count)"
@@ -251,6 +324,14 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         ]),
     ]
     #endif
+
+    var outdoorStudy: Bool {
+        #if DEBUG
+        Self.outdoorGroups.contains { $0.scenes.contains(self) }
+        #else
+        false
+        #endif
+    }
 
     var homeStudy: Bool {
         #if DEBUG
@@ -365,6 +446,58 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .crashDressing: "No embedded object"
         case .fieldRetreat: "Uncertain ground"
         case .fieldVerge: "Warning on the road"
+        case .shelterLayers: "Shelter uncertain"
+        case .shelterRock: "Thunderstorm"
+        case .snowTrench: "Under the branch"
+        case .shelterMarker: "Without a marker"
+        case .shelterWatch: "Awkward grip"
+        case .secondSlab: "Approach possible"
+        case .snowSearchTeam: "Alone without service"
+        case .breathingAccess: "Infant in the snow"
+        case .partnerSnowKit: "Second probe missing"
+        case .slideDeparture: "Evacuation order only"
+        case .debrisBridge: "Mud across the road"
+        case .bankWarning: "Only the stream drops"
+        case .slideWitness: "Flood over the debris"
+        case .thunderShelter: "Metal roof and closed windows"
+        case .thunderBoat: "Inside the cabin away from metal"
+        case .urgentDrop: "Descent impossible"
+        case .descentTiming: "No improvement after a day"
+        case .coldSupport: "Call for help"
+        case .coldLanding: "Out of reach"
+        case .coldHuddle: "Together"
+        case .coldVest: "Cool air"
+        case .iceBeacon: "Pet in the water"
+        case .iceVoice: "Able to stand"
+        case .iceReach: "Pulled towards water"
+        case .iceCast: "Life ring instead"
+        case .iceLip: "Edge breaks"
+        case .iceAftercare: "No breathing · CPR guides"
+        case .bankVoice: "Able to stand"
+        case .bankReach: "Pulled towards water"
+        case .bankCast: "Life ring instead"
+        case .riverStop: "Blocked exit"
+        case .riverPace: "Stick moves ahead"
+        case .riverShuffle: "Turn back"
+        case .riverDrift: "Pack snagged"
+        case .ripFooting: "Bottom out of reach"
+        case .ripWitness: "No lifeguard"
+        case .ripBreakers: "No visible strip"
+        case .coastWarning: "Official warning"
+        case .coastShaking: "Aftershock"
+        case .coastVessel: "In port"
+        case .coastDebris: "Emergency call"
+        case .trailDistance: "If walking continued"
+        case .trailContact: "Call drops"
+        case .trailBearing: "Tree missing"
+        case .trailWarmth: "No tent"
+        case .trailReply: "Voice only"
+        case .trailReturn: "Overdue"
+        case .signalDraft: "Registration required"
+        case .signalCadence: "Torch instead"
+        case .signalClearing: "V in stones"
+        case .signalPosition: "Rescuers make contact"
+        case .beaconSky: "No danger to life"
         #endif
         default: nil
         }
@@ -403,6 +536,9 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .tickLift, .forwardSeat: true
         case .tentExit, .passengerHelp, .stoveExit, .airAfterSpill, .washAfterDust, .crashResponse,
              .crashDressing, .crashCover: true
+        case .shelterWatch, .breathingAccess, .snowInsulation, .urgentDrop, .highArrival, .contourRest,
+             .descentTiming, .overnightProfile, .coldGasp, .coldHuddle, .coldShelter, .iceCollar,
+             .iceAftercare, .bankLayers: true
         default: false
         }
         #else
@@ -667,6 +803,94 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: "person.wave.2"
         case .fieldVerge: "car.side"
         case .fieldBoundaries: "building.2"
+        case .shelterLayers: "wind"
+        case .shelterDoor: "tent"
+        case .shelterRock: "mountain.2"
+        case .tarpRunoff: "cloud.rain"
+        case .snowTrench: "snowflake"
+        case .shelterMarker: "flag.fill"
+        case .shelterWatch: "person.2"
+        case .secondSlab: "snowflake"
+        case .snowSearchTeam: "person.2"
+        case .shovelRamp: "snowflake"
+        case .breathingAccess: "wind"
+        case .snowInsulation: "thermometer.snowflake"
+        case .snowRunout: "mountain.2"
+        case .partnerSnowKit: "person.2"
+        case .slideDeparture: "figure.walk"
+        case .debrisAscent: "figure.walk"
+        case .debrisBridge: "car"
+        case .bankWarning: "exclamationmark.triangle"
+        case .slideCall: "phone"
+        case .slideWitness: "eye"
+        case .slideDamage: "house"
+        case .thunderShelter: "cloud.bolt"
+        case .thunderRidge: "cloud.bolt"
+        case .thunderSeparation: "person.2"
+        case .thunderBoat: "water.waves"
+        case .thunderRoom: "house"
+        case .urgentDrop: "arrow.down"
+        case .highArrival: "clock"
+        case .contourRest: "person.2"
+        case .descentTiming: "clock"
+        case .overnightProfile: "tent"
+        case .coldGasp: "lungs"
+        case .coldRecline: "water.waves"
+        case .coldSupport: "lifepreserver"
+        case .coldLanding: "water.waves"
+        case .coldHuddle: "person.2"
+        case .coldShelter: "house"
+        case .coldVest: "lifepreserver"
+        case .iceBeacon: "phone"
+        case .iceVoice: "speaker.wave.2"
+        case .iceReach: "figure.water.fitness"
+        case .iceCast: "lifepreserver"
+        case .iceWait: "person.2"
+        case .iceCollar: "lungs"
+        case .iceLip: "snowflake"
+        case .iceRoll: "snowflake"
+        case .iceScull: "water.waves"
+        case .iceAftercare: "cross.case"
+        case .bankBeacon: "phone"
+        case .bankVoice: "speaker.wave.2"
+        case .bankReach: "figure.water.fitness"
+        case .bankCast: "lifepreserver"
+        case .bankWait: "person.2"
+        case .bankLayers: "person.2"
+        case .riverStop: "water.waves"
+        case .riverPace: "figure.walk"
+        case .riverBuckles: "backpack"
+        case .riverRehearsal: "person.3"
+        case .riverPole: "figure.hiking"
+        case .riverShuffle: "figure.walk"
+        case .riverDrift: "water.waves"
+        case .riverDryLayers: "tshirt"
+        case .ripSurface: "water.waves"
+        case .ripFooting: "figure.walk"
+        case .ripSignal: "hand.raised"
+        case .ripWitness: "person.2"
+        case .ripBreakers: "flag"
+        case .coastWarning: "water.waves"
+        case .coastShaking: "figure.fall"
+        case .coastAscent: "figure.hiking"
+        case .coastDamage: "bolt.trianglebadge.exclamationmark"
+        case .coastTimber: "hand.raised"
+        case .coastVessel: "sailboat"
+        case .coastDebris: "bolt.trianglebadge.exclamationmark"
+        case .trailDistance: "figure.walk"
+        case .trailContact: "phone"
+        case .trailBearing: "map"
+        case .trailDrop: "water.waves"
+        case .trailWarmth: "tent"
+        case .trailReply: "speaker.wave.2"
+        case .trailReturn: "clock"
+        case .signalReport: "list.bullet"
+        case .signalDraft: "message"
+        case .signalCadence: "flashlight.on.fill"
+        case .signalDirection: "speaker.wave.3"
+        case .signalClearing: "eye"
+        case .signalPosition: "mappin"
+        case .beaconSky: "antenna.radiowaves.left.and.right"
         #endif
         }
     }
@@ -930,6 +1154,94 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("Calling out from a stop", table: "Visualizations")
         case .fieldVerge: app.text("Road and shoulder", table: "Visualizations")
         case .fieldBoundaries: app.text("Beyond the boundary", table: "Visualizations")
+        case .shelterLayers: app.text("Wind and layers", table: "Visualizations")
+        case .shelterDoor: app.text("Open entrance", table: "Visualizations")
+        case .shelterRock: app.text("Tracks at the rock", table: "Visualizations")
+        case .tarpRunoff: app.text("Rain on the fly", table: "Visualizations")
+        case .snowTrench: app.text("Two snow sections", table: "Visualizations")
+        case .shelterMarker: app.text("Outside the roof", table: "Visualizations")
+        case .shelterWatch: app.text("Cold and coordination", table: "Visualizations")
+        case .secondSlab: app.text("Above the debris", table: "Visualizations")
+        case .snowSearchTeam: app.text("Signal and search", table: "Visualizations")
+        case .shovelRamp: app.text("From downhill", table: "Visualizations")
+        case .breathingAccess: app.text("First access", table: "Visualizations")
+        case .snowInsulation: app.text("Insulation after rescue", table: "Visualizations")
+        case .snowRunout: app.text("Below the steep slope", table: "Visualizations")
+        case .partnerSnowKit: app.text("Each person’s kit", table: "Visualizations")
+        case .slideDeparture: app.text("Leave the bag", table: "Visualizations")
+        case .debrisAscent: app.text("Out of the flow path", table: "Visualizations")
+        case .debrisBridge: app.text("Flow before the bridge", table: "Visualizations")
+        case .bankWarning: app.text("Changes on the bank", table: "Visualizations")
+        case .slideCall: app.text("Call from outside", table: "Visualizations")
+        case .slideWitness: app.text("Point from outside", table: "Visualizations")
+        case .slideDamage: app.text("Damage above and below", table: "Visualizations")
+        case .thunderShelter: app.text("Shelter at thunder", table: "Visualizations")
+        case .thunderRidge: app.text("Off the ridge", table: "Visualizations")
+        case .thunderSeparation: app.text("Away from water and metal", table: "Visualizations")
+        case .thunderBoat: app.text("When shore is out of reach", table: "Visualizations")
+        case .thunderRoom: app.text("Inside during a storm", table: "Visualizations")
+        case .urgentDrop: app.text("Vertical descent", table: "Visualizations")
+        case .highArrival: app.text("Time since arrival", table: "Visualizations")
+        case .contourRest: app.text("Rest at the same height", table: "Visualizations")
+        case .descentTiming: app.text("When to descend", table: "Visualizations")
+        case .overnightProfile: app.text("Sleeping heights", table: "Visualizations")
+        case .coldGasp: app.text("Cold shock", table: "Visualizations")
+        case .coldRecline: app.text("Back float", table: "Visualizations")
+        case .coldSupport: app.text("After breathing settles", table: "Visualizations")
+        case .coldLanding: app.text("Reachable shore", table: "Visualizations")
+        case .coldHuddle: app.text("Waiting afloat", table: "Visualizations")
+        case .coldShelter: app.text("After getting out", table: "Visualizations")
+        case .coldVest: app.text("Before boarding", table: "Visualizations")
+        case .iceBeacon: app.text("At the ice hole", table: "Visualizations")
+        case .iceVoice: app.text("A voice from shore", table: "Visualizations")
+        case .iceReach: app.text("A loose pole", table: "Visualizations")
+        case .iceCast: app.text("Throw from shore", table: "Visualizations")
+        case .iceWait: app.text("Waiting at the edge", table: "Visualizations")
+        case .iceCollar: app.text("Air in the coat", table: "Visualizations")
+        case .iceLip: app.text("Towards the tracks", table: "Visualizations")
+        case .iceRoll: app.text("Low on the ice", table: "Visualizations")
+        case .iceScull: app.text("If the exit fails", table: "Visualizations")
+        case .iceAftercare: app.text("After rescue", table: "Visualizations")
+        case .bankBeacon: app.text("Call from shore", table: "Visualizations")
+        case .bankVoice: app.text("A voice from shore", table: "Visualizations")
+        case .bankReach: app.text("A loose pole", table: "Visualizations")
+        case .bankCast: app.text("Throw from shore", table: "Visualizations")
+        case .bankWait: app.text("Waiting at the edge", table: "Visualizations")
+        case .bankLayers: app.text("Covering the trunk", table: "Visualizations")
+        case .riverStop: app.text("At the bank", table: "Visualizations")
+        case .riverPace: app.text("Stick and walker", table: "Visualizations")
+        case .riverBuckles: app.text("Two straps", table: "Visualizations")
+        case .riverRehearsal: app.text("Practice on land", table: "Visualizations")
+        case .riverPole: app.text("Three supports", table: "Visualizations")
+        case .riverShuffle: app.text("Low steps", table: "Visualizations")
+        case .riverDrift: app.text("Feet downstream", table: "Visualizations")
+        case .riverDryLayers: app.text("Dry layers", table: "Visualizations")
+        case .ripSurface: app.text("Surface drift", table: "Visualizations")
+        case .ripFooting: app.text("Reach the bottom", table: "Visualizations")
+        case .ripSignal: app.text("Signal from the water", table: "Visualizations")
+        case .ripWitness: app.text("A witness on shore", table: "Visualizations")
+        case .ripBreakers: app.text("Gap in the breakers", table: "Visualizations")
+        case .coastWarning: app.text("One warning", table: "Visualizations")
+        case .coastShaking: app.text("During shaking", table: "Visualizations")
+        case .coastAscent: app.text("Uphill and inland", table: "Visualizations")
+        case .coastDamage: app.text("After damage", table: "Visualizations")
+        case .coastTimber: app.text("A floating trunk", table: "Visualizations")
+        case .coastVessel: app.text("Two starting points", table: "Visualizations")
+        case .coastDebris: app.text("Below floodwater", table: "Visualizations")
+        case .trailDistance: app.text("Gap to the trail", table: "Visualizations")
+        case .trailContact: app.text("First part of a call", table: "Visualizations")
+        case .trailBearing: app.text("Map and landmarks", table: "Visualizations")
+        case .trailDrop: app.text("Beyond the bend", table: "Visualizations")
+        case .trailWarmth: app.text("A dry layer", table: "Visualizations")
+        case .trailReply: app.text("Reply across a clearing", table: "Visualizations")
+        case .trailReturn: app.text("Return time", table: "Visualizations")
+        case .signalReport: app.text("Before the call", table: "Visualizations")
+        case .signalDraft: app.text("Emergency text draft", table: "Visualizations")
+        case .signalCadence: app.text("Signal and pause", table: "Visualizations")
+        case .signalDirection: app.text("After a reply", table: "Visualizations")
+        case .signalClearing: app.text("Seen from above", table: "Visualizations")
+        case .signalPosition: app.text("Reported position", table: "Visualizations")
+        case .beaconSky: app.text("Beacon under open sky", table: "Visualizations")
         #endif
         }
     }
@@ -1211,6 +1523,94 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: app.text("The call goes out. The observer stays clear of the uncertain area.", table: "Visualizations")
         case .fieldVerge: app.text("The car stops before a warning sign. It stays off the shoulder.", table: "Visualizations")
         case .fieldBoundaries: app.text("The building, vehicle, object and pit stay beyond the line.", table: "Visualizations")
+        case .shelterLayers: app.text("Compare the lee of a rock with extra layers at the same spot.", table: "Visualizations")
+        case .shelterDoor: app.text("The entrance opens. The unlit stove and grill stay outside.", table: "Visualizations")
+        case .shelterRock: app.text("Tracks lead to the cave. A storm rules out the cave and lone tree.", table: "Visualizations")
+        case .tarpRunoff: app.text("Drops run down the outer face and fall past the edge of the dry mat.", table: "Visualizations")
+        case .snowTrench: app.text("Compare the trench around the trunk with the hollow under a snow-covered branch.", table: "Visualizations")
+        case .shelterMarker: app.text("The roof hides the person from above. The bright marker stays visible.", table: "Visualizations")
+        case .shelterWatch: app.text("A companion notices shivering or a cup slipping from a hand.", table: "Visualizations")
+        case .secondSlab: app.text("A second slide blocks the approach.", table: "Visualizations")
+        case .snowSearchTeam: app.text("One calls while the others search.", table: "Visualizations")
+        case .shovelRamp: app.text("Snow moves to the sides first, then downhill.", table: "Visualizations")
+        case .breathingAccess: app.text("The breathing check starts as soon as the face is clear.", table: "Visualizations")
+        case .snowInsulation: app.text("Dry layers cover the body, neck and head, leaving the face clear.", table: "Visualizations")
+        case .snowRunout: app.text("The slab fractures and runs beyond the foot of the slope.", table: "Visualizations")
+        case .partnerSnowKit: app.text("Each set includes a transmitting beacon, a probe and a shovel.", table: "Visualizations")
+        case .slideDeparture: app.text("The person leaves at the first warning, without the bag.", table: "Visualizations")
+        case .debrisAscent: app.text("The person climbs the bank as debris flows downhill.", table: "Visualizations")
+        case .debrisBridge: app.text("The car stays back while the flow approaches the dry bridge.", table: "Visualizations")
+        case .bankWarning: app.text("The person leaves as the ground cracks and a tree tilts.", table: "Visualizations")
+        case .slideCall: app.text("The call and the warning to neighbours follow the exit.", table: "Visualizations")
+        case .slideWitness: app.text("The witness points out the site without entering the debris.", table: "Visualizations")
+        case .slideDamage: app.text("The section reveals a broken pipe, a torn wire and a split road.", table: "Visualizations")
+        case .thunderShelter: app.text("The route leads indoors, past the exposed tent.", table: "Visualizations")
+        case .thunderRidge: app.text("The route continues past the lower trees, still exposed.", table: "Visualizations")
+        case .thunderSeparation: app.text("The group spreads out away from the shore and the fence.", table: "Visualizations")
+        case .thunderBoat: app.text("In the open boat the anchor drops and the person crouches low.", table: "Visualizations")
+        case .thunderRoom: app.text("The person moves away from the window, wires and plumbing.", table: "Visualizations")
+        case .urgentDrop: app.text("The bracket shows the drop in altitude, not the distance walked.", table: "Visualizations")
+        case .highArrival: app.text("The clock starts on arrival at altitude.", table: "Visualizations")
+        case .contourRest: app.text("The companions stay together at camp below the higher trail.", table: "Visualizations")
+        case .descentTiming: app.text("Worsening symptoms trigger descent without waiting a day, if possible.", table: "Visualizations")
+        case .overnightProfile: app.text("Tents at the same height show a pause in the ascent.", table: "Visualizations")
+        case .coldGasp: app.text("The chest moves rapidly near the waterline.", table: "Visualizations")
+        case .coldRecline: app.text("The hips rise as the arms and legs spread.", table: "Visualizations")
+        case .coldSupport: app.text("The person takes hold of a float or calls for help.", table: "Visualizations")
+        case .coldLanding: app.text("With calm breathing, the person swims only if safety is within reach.", table: "Visualizations")
+        case .coldHuddle: app.text("Knees draw up together, arms close against the sides.", table: "Visualizations")
+        case .coldShelter: app.text("After the call, dry layers replace wet clothing under shelter.", table: "Visualizations")
+        case .coldVest: app.text("Even in warm air, clothing under the life jacket is for cold water.", table: "Visualizations")
+        case .iceBeacon: app.text("The caller stays on land and gives the location by the striped post.", table: "Visualizations")
+        case .iceVoice: app.text("The caller stays ashore as the person floats on their back or stands if able.", table: "Visualizations")
+        case .iceReach: app.text("The helper keeps low and releases the pole if pulled towards the water.", table: "Visualizations")
+        case .iceCast: app.text("One end stays on shore as the other lands beyond the person.", table: "Visualizations")
+        case .iceWait: app.text("The person stays afloat while the helper waits for assistance.", table: "Visualizations")
+        case .iceCollar: app.text("The coat stays on as breathing settles before the call for help.", table: "Visualizations")
+        case .iceLip: app.text("The arms rest on intact ice or push broken pieces aside.", table: "Visualizations")
+        case .iceRoll: app.text("The body rolls away from the hole without standing up.", table: "Visualizations")
+        case .iceScull: app.text("Hands and feet move gently with the face above the water.", table: "Visualizations")
+        case .iceAftercare: app.text("Both breathing cases show the need for immediate hospital care.", table: "Visualizations")
+        case .bankBeacon: app.text("The caller stays on land and gives the location by the striped post.", table: "Visualizations")
+        case .bankVoice: app.text("The caller stays ashore as the person floats on their back or stands if able.", table: "Visualizations")
+        case .bankReach: app.text("The helper keeps low and releases the pole if pulled towards the water.", table: "Visualizations")
+        case .bankCast: app.text("One end stays on shore as the other lands beyond the person.", table: "Visualizations")
+        case .bankWait: app.text("The person stays afloat while the helper waits for assistance.", table: "Visualizations")
+        case .bankLayers: app.text("The observer watches the breathing as the dry cover settles over the chest and abdomen.", table: "Visualizations")
+        case .riverStop: app.text("Branches rush past. The group stays on land.", table: "Visualizations")
+        case .riverPace: app.text("Compare the stick in the fastest current with the walker on land.", table: "Visualizations")
+        case .riverBuckles: app.text("The chest strap opens. The waist belt stays fastened.", table: "Visualizations")
+        case .riverRehearsal: app.text("The child stays between adults as they grip one another’s clothing.", table: "Visualizations")
+        case .riverPole: app.text("Both hands load the pole. It moves again only when both feet are steady.", table: "Visualizations")
+        case .riverShuffle: app.text("The feet skim the bed on a downstream diagonal.", table: "Visualizations")
+        case .riverDrift: app.text("The pack supports the back. A snag changes the sequence.", table: "Visualizations")
+        case .riverDryLayers: app.text("On the far bank a dry layer replaces the wet one.", table: "Visualizations")
+        case .ripSurface: app.text("The float moves away from the beach along the surface.", table: "Visualizations")
+        case .ripFooting: app.text("Walking starts only where the feet can take weight.", table: "Visualizations")
+        case .ripSignal: app.text("The ears rest in the water. One hand rises toward shore.", table: "Visualizations")
+        case .ripWitness: app.text("The witness calls for help from dry land.", table: "Visualizations")
+        case .ripBreakers: app.text("A darker, smoother strip can indicate a rip current.", table: "Visualizations")
+        case .coastWarning: app.text("One sign or an official warning starts the departure.", table: "Visualizations")
+        case .coastShaking: app.text("The head and neck stay covered until the shaking stops.", table: "Visualizations")
+        case .coastAscent: app.text("The signed path climbs away from the beach.", table: "Visualizations")
+        case .coastDamage: app.text("The route stays clear of structures, fallen wires and the river mouth.", table: "Visualizations")
+        case .coastTimber: app.text("The hands hold the trunk as it drifts with the person.", table: "Visualizations")
+        case .coastVessel: app.text("Offshore the boat moves farther out. In port it stays moored as the person climbs inland.", table: "Visualizations")
+        case .coastDebris: app.text("The cutaway reveals debris and a fallen cable. The person stays on dry ground.", table: "Visualizations")
+        case .trailDistance: app.text("The walker stops. Hypothetical tracks show the increasing gap to the trail and the searcher.", table: "Visualizations")
+        case .trailContact: app.text("Name and number come before the location, companions and injuries. The call can break off.", table: "Visualizations")
+        case .trailBearing: app.text("The map turns under a fixed bearing. A missing tree leaves one sight line unconfirmed.", table: "Visualizations")
+        case .trailDrop: app.text("The stream runs through brush to a drop. The walker stays back.", table: "Visualizations")
+        case .trailWarmth: app.text("The mat unfolds in place. Without a tent, the shelter card appears.", table: "Visualizations")
+        case .trailReply: app.text("The blue call comes first. The yellow reply shows the relative range of a whistle and a voice.", table: "Visualizations")
+        case .trailReturn: app.text("The contact has the route and return time. The phone symbol appears only after the deadline.", table: "Visualizations")
+        case .signalReport: app.text("The five items appear before the call symbol. The battery indicator is separate.", table: "Visualizations")
+        case .signalDraft: app.text("After a failed call the draft shows the event and place. The lock means prior registration may be required.", table: "Visualizations")
+        case .signalCadence: app.text("Two sets of long signals flank a quiet interval. Read the timing in the guide.", table: "Visualizations")
+        case .signalDirection: app.text("The signal continues after the reply. The blue search marker approaches its fixed source.", table: "Visualizations")
+        case .signalClearing: app.text("Bright cloth and a mirror sit beside the letters. The line spans one letter.", table: "Visualizations")
+        case .signalPosition: app.text("The same pin appears on the ground and in the report. The person stays there.", table: "Visualizations")
+        case .beaconSky: app.text("Only the example with danger to life shows an active beacon. The person stays beside it.", table: "Visualizations")
         #endif
         }
     }
@@ -1219,7 +1619,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         var drawing = SceneDrawing(showsJoints: hasJointView && showsJoints)
         let p = progress.isFinite ? min(max(0, progress), 1) : 0
         // These studies ease each reach, hold and release on its own interval.
-        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy ? p : p * p * (3 - 2 * p)
+        let t = interactionStudy || bodyStudy || handStudy || hazardStudy || homeStudy || outdoorStudy ? p : p * p * (3 - 2 * p)
         switch self {
         case .height: drawing.height(t)
         case .flashlight: drawing.flashlight(t)
@@ -1478,6 +1878,94 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .fieldHelp: drawing.fieldHelp(t)
         case .fieldVerge: drawing.fieldVerge(t, alternate: alternate)
         case .fieldBoundaries: drawing.fieldBoundaries(t)
+        case .shelterLayers: drawing.shelterLayers(t, alternate: alternate)
+        case .shelterDoor: drawing.shelterDoor(t)
+        case .shelterRock: drawing.shelterRock(t, alternate: alternate)
+        case .tarpRunoff: drawing.tarpRunoff(t)
+        case .snowTrench: drawing.snowTrench(t, alternate: alternate)
+        case .shelterMarker: drawing.shelterMarker(t, alternate: alternate)
+        case .shelterWatch: drawing.shelterWatch(t, alternate: alternate)
+        case .secondSlab: drawing.secondSlab(t, alternate: alternate)
+        case .snowSearchTeam: drawing.snowSearchTeam(t, alternate: alternate)
+        case .shovelRamp: drawing.shovelRamp(t)
+        case .breathingAccess: drawing.breathingAccess(t, alternate: alternate)
+        case .snowInsulation: drawing.snowInsulation(t)
+        case .snowRunout: drawing.snowRunout(t)
+        case .partnerSnowKit: drawing.partnerSnowKit(t, alternate: alternate)
+        case .slideDeparture: drawing.slideDeparture(t, alternate: alternate)
+        case .debrisAscent: drawing.debrisAscent(t)
+        case .debrisBridge: drawing.debrisBridge(t, alternate: alternate)
+        case .bankWarning: drawing.bankWarning(t, alternate: alternate)
+        case .slideCall: drawing.slideCall(t)
+        case .slideWitness: drawing.slideWitness(t, alternate: alternate)
+        case .slideDamage: drawing.slideDamage(t)
+        case .thunderShelter: drawing.thunderShelter(t, alternate: alternate)
+        case .thunderRidge: drawing.thunderRidge(t)
+        case .thunderSeparation: drawing.thunderSeparation(t)
+        case .thunderBoat: drawing.thunderBoat(t, alternate: alternate)
+        case .thunderRoom: drawing.thunderRoom(t)
+        case .urgentDrop: drawing.urgentDrop(t, alternate: alternate)
+        case .highArrival: drawing.highArrival(t)
+        case .contourRest: drawing.contourRest(t)
+        case .descentTiming: drawing.descentTiming(t, alternate: alternate)
+        case .overnightProfile: drawing.overnightProfile(t)
+        case .coldGasp: drawing.coldGasp(t)
+        case .coldRecline: drawing.coldRecline(t)
+        case .coldSupport: drawing.coldSupport(t, alternate: alternate)
+        case .coldLanding: drawing.coldLanding(t, alternate: alternate)
+        case .coldHuddle: drawing.coldHuddle(t, alternate: alternate)
+        case .coldShelter: drawing.coldShelter(t)
+        case .coldVest: drawing.coldVest(t, alternate: alternate)
+        case .iceBeacon: drawing.iceBeacon(t, alternate: alternate)
+        case .iceVoice: drawing.iceVoice(t, alternate: alternate)
+        case .iceReach: drawing.iceReach(t, alternate: alternate)
+        case .iceCast: drawing.iceCast(t, alternate: alternate)
+        case .iceWait: drawing.iceWait(t)
+        case .iceCollar: drawing.iceCollar(t)
+        case .iceLip: drawing.iceLip(t, alternate: alternate)
+        case .iceRoll: drawing.iceRoll(t)
+        case .iceScull: drawing.iceScull(t)
+        case .iceAftercare: drawing.iceAftercare(t, alternate: alternate)
+        case .bankBeacon: drawing.bankBeacon(t)
+        case .bankVoice: drawing.bankVoice(t, alternate: alternate)
+        case .bankReach: drawing.bankReach(t, alternate: alternate)
+        case .bankCast: drawing.bankCast(t, alternate: alternate)
+        case .bankWait: drawing.bankWait(t)
+        case .bankLayers: drawing.bankLayers(t)
+        case .riverStop: drawing.riverStop(t, alternate: alternate)
+        case .riverPace: drawing.riverPace(t, alternate: alternate)
+        case .riverBuckles: drawing.riverBuckles(t)
+        case .riverRehearsal: drawing.riverRehearsal(t)
+        case .riverPole: drawing.riverPole(t)
+        case .riverShuffle: drawing.riverShuffle(t, alternate: alternate)
+        case .riverDrift: drawing.riverDrift(t, alternate: alternate)
+        case .riverDryLayers: drawing.riverDryLayers(t)
+        case .ripSurface: drawing.ripSurface(t)
+        case .ripFooting: drawing.ripFooting(t, alternate: alternate)
+        case .ripSignal: drawing.ripSignal(t)
+        case .ripWitness: drawing.ripWitness(t, alternate: alternate)
+        case .ripBreakers: drawing.ripBreakers(t, alternate: alternate)
+        case .coastWarning: drawing.coastWarning(t, alternate: alternate)
+        case .coastShaking: drawing.coastShaking(t, alternate: alternate)
+        case .coastAscent: drawing.coastAscent(t)
+        case .coastDamage: drawing.coastDamage(t)
+        case .coastTimber: drawing.coastTimber(t)
+        case .coastVessel: drawing.coastVessel(t, alternate: alternate)
+        case .coastDebris: drawing.coastDebris(t, alternate: alternate)
+        case .trailDistance: drawing.trailDistance(t, alternate: alternate)
+        case .trailContact: drawing.trailContact(t, alternate: alternate)
+        case .trailBearing: drawing.trailBearing(t, alternate: alternate)
+        case .trailDrop: drawing.trailDrop(t)
+        case .trailWarmth: drawing.trailWarmth(t, alternate: alternate)
+        case .trailReply: drawing.trailReply(t, alternate: alternate)
+        case .trailReturn: drawing.trailReturn(t, alternate: alternate)
+        case .signalReport: drawing.signalReport(t)
+        case .signalDraft: drawing.signalDraft(t, alternate: alternate)
+        case .signalCadence: drawing.signalCadence(t, alternate: alternate)
+        case .signalDirection: drawing.signalDirection(t)
+        case .signalClearing: drawing.signalClearing(t, alternate: alternate)
+        case .signalPosition: drawing.signalPosition(t, alternate: alternate)
+        case .beaconSky: drawing.beaconSky(t, alternate: alternate)
         #endif
         }
         return drawing

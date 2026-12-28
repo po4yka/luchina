@@ -193,7 +193,8 @@ extension SceneDrawing {
             let outside = right * side
             let foot = side > 0 ? gait.left : gait.right
             let ankle = origin + forward * foot.x + upAxis * (0.11 + foot.y) + outside * 0.156
-            walkingLeg(hip: pelvis + outside * 0.146, ankle: ankle, forward: forward, facing: orientation)
+            walkingLeg(hip: pelvis + outside * 0.146, ankle: ankle, forward: forward, facing: orientation,
+                       ground: origin.y, lift: foot.y)
             let shoulder = chest + outside * 0.296
             let swing = -halfSpan * side
             var upper = swing - 0.064
@@ -268,7 +269,8 @@ extension SceneDrawing {
         return lead
     }
 
-    private mutating func walkingLeg(hip: V3, ankle: V3, forward: V3, facing: simd_quatf) {
+    private mutating func walkingLeg(hip: V3, ankle: V3, forward: V3, facing: simd_quatf,
+                                     ground: Float, lift: Float) {
         let length = simd_distance(hip, ankle)
         let axis = (ankle - hip) / length
         let distance = (0.57 * 0.57 - 0.553 * 0.553 + length * length) / (2 * length)
@@ -278,7 +280,7 @@ extension SceneDrawing {
         limb(knee, ankle, width: 0.207, overlap: 0.082, profile: .shin, tint: .slate)
         ball(knee, V3(repeating: 0.201), .graphite)
         let sole = ankle + forward * 0.085 - upAxis * 0.078
-        contact([sole.x, 0.005, sole.z], width: 0.558, depth: 0.268, strength: 0.56 - (ankle.y - 0.11) * 2.8)
+        contact([sole.x, ground + 0.005, sole.z], width: 0.558, depth: 0.268, strength: 0.56 - lift * 2.8)
         let shoe = facing * simd_quatf(angle: .pi / 2, axis: [1, 0, 0])
         turned(sole, [0.181, 0.398, 0.058], .outsole, .rubber, rotation: shoe)
         turned(sole + upAxis * 0.064, [0.185, 0.391, 0.129], .shoe, .fabric, rotation: shoe)
