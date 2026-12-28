@@ -829,6 +829,83 @@
           "resolution": "No change. Step 4 keeps children away until the cleaning is done."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "95ec4d64d7ee8f3a",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: The step says to wash hands with soap but does not say to use safe water. After a flood the reader may use tap water, which step 10 forbids for hands until officials clear it.",
+          "resolution": "No change. Step 10 forbids unsafe tap water also for hands, and the guide \"Hygiene with little water\" gives the wash with safe water."
+        },
+        {
+          "text": "Step 10, both, medium: The step lists what not to do with tap water but does not say what water is safe instead: bottled, boiled or treated. The reader is left with no usable option.",
+          "resolution": "No change. The guides \"Warning about tap water\" and \"Make water safer\" give bottled and boiled water."
+        },
+        {
+          "text": "Step 12, both, medium: The step omits first care for a wound: wash it with soap and clean water, keep it clean and cover it. It only says when to get medical help.",
+          "resolution": "No change. The step sends the reader with a dangerous wound to medical help. The guide \"Hygiene with little water\" gives the wash of a wound."
+        },
+        {
+          "text": "Step 12, both, low: The reason for medical help with a puncture or dirty wound, a check for a tetanus booster, is not given. A reader may ignore a small puncture that looks harmless.",
+          "resolution": "No change. The step sends each puncture wound to medical help at once, and the doctor decides about tetanus."
+        },
+        {
+          "text": "Step 12, both, low: The signs of infection omit increasing pain and fever, which the source lists for an old wound. An object stuck in the wound is also omitted.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, ru, low: The list 'колотая или грязная, покраснела, опухла или из неё выделяется жидкость' mixes adjectives and verbs and has no 'или' before 'покраснела', so it can be read as a dirty wound that has also reddened. The English separates the wound type from the later signs.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The step does not say to stay out until told that it is safe, or to report the leak. It relies on the reader opening the card 'Smell of gas', which was not supplied for this check.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, gives the call and says not to go back until the gas service allows it."
+        },
+        {
+          "text": "Step 5, both, low: The step does not say to go in only briefly to open the windows and doors. It also comes before the power step, so the reader enters while the power can still be on.",
+          "resolution": "No change. The step says to open the windows and doors and then wait outside. Step 2 keeps the reader out of water."
+        },
+        {
+          "text": "Step 6, both, low: The important rule never to turn power on or off while standing in water is only implied by the advice to call an electrician. The source gives it as a separate warning.",
+          "resolution": "No change. The step allows the switch only from a dry place and gives the electrician for the other case."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian condition is that the panel can be reached only through water ('дойти только по воде'), while the English condition is that you must stand in water to reach it. The Russian does not clearly cover a panel with water on the floor directly below it.",
+          "resolution": "No change. Both languages allow the switch only from a dry place. A panel with water below it is reached through water."
+        },
+        {
+          "text": "Step 1, ru, low: The Russian says 'специалисты' (specialists), which is less exact than the English 'an inspector'. The reader may not know who can give this confirmation.",
+          "resolution": "No change. In both languages the reader stays out until a person with the knowledge confirms that the building is safe."
+        },
+        {
+          "text": "Step 7, both, low: The respirator is given only for mould and without a type; the source names N95 or higher. Heavy work gloves against sharp debris are also not mentioned.",
+          "resolution": "No change. The package of a respirator gives the class, and the names of the classes differ between regions."
+        },
+        {
+          "text": "Step 4, both, low: The source also says to keep pets away until the cleaning is complete. The card names only children.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The step gives no minimum distance for the generator; the source says at least 20 feet from a door, window or vent. Vents, garages and porches are not named, and the distance may be only in the other card.",
+          "resolution": "No change. The card \"Use a generator safely\", which step 11 names, gives the distance of 6 metres, the vents and the garages."
+        },
+        {
+          "text": "Step 1, both, low: The card does not warn that shifting or unusual noises can mean that the building is about to fall and that the reader must leave.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until it is safe. A person who hears a building move goes out without an instruction."
+        },
+        {
+          "text": "Step 2, both, low: The card does not warn that snakes and other animals may be in the house.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The step explains washing hard surfaces but does not say to wash clothes worn in the cleaning separately in hot water with detergent.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null
