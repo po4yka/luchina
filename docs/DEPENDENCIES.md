@@ -78,7 +78,7 @@ The project uses GPL-3.0-or-later with an [additional permission for App Store d
 - **Earlier versions** — Published revisions remain available under MIT.
 - **Other authors** — Imported skills and libraries keep their own licenses. The additional permission covers only Luchina code.
 - **App Store risk** — The Free Software Foundation considers the App Store terms incompatible with the GPL. Kiwix and Nomad Pocket distribute apps with these libraries there. This is a precedent, not a guarantee. A rights holder can still object. Keep the reader behind one small Swift interface so that it can be removed.
-- **Before release** — Add a screen with the license, library notices and a link to the source code of the installed version. Ask a lawyer to check the wording of the additional permission.
+- **Before release** — Add a screen with the license, library notices and a link to the source code of the installed version. Compare the wording of the additional permission with the license text.
 - **Content** — Books and maps keep their own licenses. iFixit uses CC BY-NC-SA, which does not permit commercial use.
 
 ## Checks and gaps

@@ -24,7 +24,7 @@ All regions have the same planning tools and general guides. The current country
 - [Maps](docs/MAPS.md) describes the map packages, the places, the routes and their limits.
 - [Books](docs/BOOKS.md) describes the library of reference books.
 - [Recovery](docs/RECOVERY.md) describes the recovery with a family iPhone, the documents and the medical card.
-- [Phrasebook](docs/PHRASEBOOK.md) lists the languages and explains the phrase selection and the human review.
+- [Phrasebook](docs/PHRASEBOOK.md) lists the languages and explains the phrase selection and the checks.
 - [Verification](docs/TESTING.md) separates automated checks from simulator and device checks.
 
 ## Build on a Mac with Apple silicon

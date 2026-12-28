@@ -109,11 +109,11 @@ struct PhrasebookView: View {
                 .accessibilityIdentifier("phrases.language")
                 if let language {
                     if book.hidesUrgent(language) {
-                        Label(app.text("Urgent phrases in this language are hidden. No person who knows the language has checked them yet. For urgent help, use the Urgent button.", table: "Phrasebook"),
+                        Label(app.text("Urgent phrases in this language are hidden. Their check is not complete. For urgent help, use the Urgent button.", table: "Phrasebook"),
                               systemImage: "eye.slash")
                             .accessibilityIdentifier("phrases.hidden")
                     }
-                    if !book.isChecked(language, for: app.language) { UncheckedNote() }
+                    if book.isTranslation(language, for: app.language) { UncheckedNote() }
                 }
             }
             if let language {
@@ -124,7 +124,7 @@ struct PhrasebookView: View {
                             ForEach(phrases) { phrase in
                                 NavigationLink {
                                     PhraseCard(text: book.text(phrase, in: language) ?? "", meaning: book.meaning(phrase, for: app.language),
-                                               language: language, isChecked: book.isChecked(language, for: app.language))
+                                               language: language, isTranslation: book.isTranslation(language, for: app.language))
                                 } label: {
                                     Text(book.meaning(phrase, for: app.language)).frame(minHeight: 44)
                                 }.accessibilityIdentifier("phrase.\(phrase.id)")
@@ -183,7 +183,7 @@ struct PhraseCard: View {
     let text: String
     let meaning: String
     let language: String
-    let isChecked: Bool
+    let isTranslation: Bool
 
     static func direction(of language: String) -> LayoutDirection {
         Locale.Language(identifier: language).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
@@ -227,7 +227,7 @@ struct PhraseCard: View {
             }
             Section(app.text("Meaning", table: "Phrasebook")) {
                 Text(meaning)
-                if !isChecked { UncheckedNote() }
+                if isTranslation { UncheckedNote() }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
