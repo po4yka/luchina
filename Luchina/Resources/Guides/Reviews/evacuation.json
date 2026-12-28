@@ -1,5 +1,5 @@
 {
-  "content": "bf7d7992171e683e",
+  "content": "9fcb390d6f971f88",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -96,6 +96,239 @@
         {
           "text": "Step 9, both, low: Step 9 drops the source condition 'If time allows' for contacting the out-of-state contact.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "bf7d7992171e683e",
+      "findings": [
+        {
+          "text": "Step 1, both, high: Seeing danger is presented as a universal reason to leave immediately. Depending on the hazard, the sources advise staying put, moving to a higher floor or sheltering indoors, even without an explicit order to stay inside.",
+          "resolution": "No change. The step puts no hazard action against this rule: an order to leave or visible danger means leave. The guides for each hazard say when to stay or go up."
+        },
+        {
+          "text": "Step 1, both, high: The instructions to leave upon seeing danger and to stay inside when ordered can apply simultaneously. The card does not say which instruction takes priority.",
+          "resolution": "No change. An order to stay inside is about a danger outside. A reader who sees fire or other danger at home leaves, and the hazard guides say this."
+        },
+        {
+          "text": "Step 1, both, high: The immediate departure instruction omits the need to protect yourself during earthquake shaking and wait until it stops before leaving. The Kyrgyz passage also warns against using stairs or elevators during shaking.",
+          "resolution": "No change. The guide \"Earthquake\" says to take cover until the shaking stops. This guide is for the time to leave."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to check whether it is safe to leave. After an explosion, people should take cover if objects are falling, check for fire and other hazards, stay low in smoke and avoid elevators and visibly weakened floors or stairs.",
+          "resolution": "No change. The guide gives the common steps to leave. Checks for a damaged building after a blast belong to the guides for that danger."
+        },
+        {
+          "text": "Step 1, both, high: The card does not warn against leaving through a chemically contaminated area. If people cannot reach clean air without crossing that area, the source advises moving as far away from it as possible and sheltering in place.",
+          "resolution": "No change. The guide \"Chemical danger outside\" gives the route to clean air and the choice to shelter."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to monitor local emergency information, including on a battery-powered radio, and follow updated instructions. Visible danger alone is an unreliable cue because some toxic chemicals are odorless and some hazards require action upon a warning.",
+          "resolution": "No change. Step 1 follows official orders, and the guides for floods and chemical danger say to follow official messages. No wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The source says to leave early enough to avoid being trapped by severe weather. The card gives no early departure guidance for a developing threat before danger becomes visible or an evacuation order arrives.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The condition that danger must be close before people should abandon their belongings is unsupported and undefined. The explosion passage says not to stop for possessions or phone calls when evacuating, without a distance condition.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to stay inside does not tell readers to stop following the remaining evacuation steps. In a chemical incident, the source also warns against going outside to help others until authorities say it is safe.",
+          "resolution": "No change. An order to stay inside ends the departure. No reader continues with steps about routes and travel after this order."
+        },
+        {
+          "text": "Step 1, both, medium: For a chemical incident, simply staying inside omits important protective actions, including bringing pets inside, seeking an internal room, closing openings and stopping outside air from entering through ventilation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The unconditional instruction to take all people could be read as requiring a search or rescue before leaving. The explosion source permits helping others only when safe and explicitly warns against attempting to rescue people trapped under debris.",
+          "resolution": "No change. The step is about the people and pets of the household who leave together. It does not ask the reader to search or rescue."
+        },
+        {
+          "text": "Step 2, ru, medium: «Всех людей и животных» extends the English instruction about pets to all animals. The evacuation source refers specifically to pets.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: Finding an alternative destination for pets is placed after the instruction to leave immediately. The source calls for identifying a pet-friendly destination in advance, so the search does not delay departure.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The warning about shelters omits the distinction between pets and service animals. The source says most public shelters allow only service animals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The card gives no general instruction to identify a safe destination or check which shelters are open. It mentions finding somewhere to go only in connection with pets.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: «Куда ещё можно поехать» suggests travel by vehicle, whereas the English wording allows any means of travel. The source explicitly says evacuation may be on foot.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card makes taking the emergency kit conditional on having time. The general evacuation source says to take the kit and describes keeping it packed and ready for immediate departure.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 3, both, low: The card names an emergency bag without explaining that it should already be packed, easy to carry and accessible to everyone in the household. Readers could interpret the list as instructions to gather separate items while evacuating.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The short list omits water and non-perishable food, which both kit sources identify as basic supplies for several days. The card does not establish that the emergency bag contains them.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to take documents does not identify important documents or mention protected copies. The sources recommend copies and waterproof or electronic storage.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card mentions a charger but omits a backup battery and a paper copy of family phone numbers and shelter addresses for loss of power or communications.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: Changing clothes is unconditional even when step 1 requires immediate departure. The evacuation passage lists protective clothing among preparations after the time-available clause, and the explosion passage warns against stopping for belongings.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The source gives long trousers, a long-sleeved shirt and a hat as examples of protective clothing. The card turns all three into required items and omits the purpose of choosing protective clothing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, en, low: “Strong shoes” is less precise than the source's “sturdy shoes,” and “put on ... long sleeves” does not explicitly identify a long-sleeved garment. The Russian text makes the garment clear.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, high: The card tells readers to unplug appliances and potentially turn off electricity without warning them not to touch wet electrical equipment or electrical equipment while standing in water. The flood source also makes switching off electricity conditional on safety.",
+          "resolution": "No change. Step 5 applies only if there is time. The guides \"Flood warning\" and \"Flood water in the home\" give the warning about wet switches and standing water."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits freezers from the exception to unplugging appliances. The source says to leave both freezers and refrigerators plugged in unless flooding is a risk.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The source requires both damage to the home and an instruction to shut off utilities. The card removes the home-damage condition and applies the official instruction alone to gas, water and electricity.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 5, both, medium: The utility instruction does not acknowledge that the supplied earthquake guidance gives a different condition. It says to shut off water, gas and electricity before leaving without requiring an official instruction.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The time condition explicitly applies only to the first sentence. Readers may understand the refrigerator and utility instructions as mandatory even when there is no time to complete them before leaving.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: «Выньте приборы из розеток» literally tells readers to remove the appliances themselves from the sockets. «Выньте вилки электроприборов из розеток» describes the intended action more precisely.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: Having time is the only condition for checking on neighbours. The explosion source also requires that helping be safe, and the chemical source prohibits leaving shelter to help others until authorities say it is safe.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The general evacuation passage mentions neighbours who may need a ride. The priority given to older people and people with disabilities comes from earthquake-specific guidance, which also includes children and does not establish a priority order.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: The placement of «прежде всего пожилых и людей с инвалидностью» after «подвезти их» makes it unclear whether these neighbours should be asked first or only given priority for a ride. The English wording applies the priority to the whole request for help.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, high: Closing and locking every window and door and writing a note are unconditional. These tasks can delay an immediate evacuation, and the card does not tell readers to skip them when there is no time.",
+          "resolution": "Corrected. Step 7 now starts with the condition that there is time."
+        },
+        {
+          "text": "Step 7, both, low: The preparation sequence differs from the general evacuation passage. The source lists securing the home before unplugging equipment, leaving the note before dressing, and checking on neighbours after these tasks.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 7, ru, low: «Куда идёте» can suggest departure on foot, while step 9 uses «куда вы едете», which suggests travel by vehicle. The English wording consistently asks for the destination regardless of transport.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the warning to watch for washed-out or damaged roads and bridges and to stay off bridges over fast-moving water. Avoiding entry into water does not cover a bridge that may wash away.",
+          "resolution": "No change. Step 8 keeps the reader on official routes and out of water. The guide \"Flood warning\" says to stay off bridges over fast water."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the explicit prohibition against driving around barricades during a flood. Following an earlier recommended route does not address a barricade encountered along that route.",
+          "resolution": "No change. Step 8 keeps the reader on official routes and out of water. The guide \"Flood warning\" says not to drive around barriers."
+        },
+        {
+          "text": "Step 8, both, medium: The water warning applies to all water instead of floodwater and omits swimming and the instruction to turn around. The flood passage explicitly prohibits walking, swimming and driving through floodwater.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning that even six inches of moving water can knock a person down and one foot can sweep a vehicle away. Readers may underestimate shallow-looking floodwater.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, high: The card does not explain what to do if a car becomes trapped in rapidly moving water. The source says to stay inside the car and get onto the roof if water is rising inside.",
+          "resolution": "No change. Step 8 says not to drive into water. The guide \"Car in flood water\" says what to do in a trapped car."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to follow routes named by officials gives no direction for a tsunami when an official route or order is unavailable. The source says to move immediately as high and as far inland as possible after shaking stops when natural signs or warnings are present.",
+          "resolution": "No change. The guide \"Tsunami\" says to go at once as high and as far from the sea as possible, without an order."
+        },
+        {
+          "text": "Step 8, both, medium: The route guidance omits the need to move away from a chemical release toward clean air and upwind of the source when outdoors. The chemical passage also instructs people in vehicles to close windows and vents and shut off heating and air conditioning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the earthquake-specific warning to stay away from buildings, trees and power lines and to be ready for aftershocks. Its warning covers only fallen wires.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the warning that downed power lines may carry deadly voltage and can electrically charge water. It also omits the instruction to report downed lines immediately to the utility company.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The source specifies the designated out-of-state contact in the family communication plan. A contact in another city may be in the same state, and the card does not say to use a previously agreed contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: «Близкому человеку» narrows the English “a contact” to someone personally close to the reader. The source identifies the person by their role in the family communication plan.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The evacuation passage places contact before securing the home and makes it conditional on time. The card moves it after the travel instructions and makes it unconditional, without specifying whether to wait until safely evacuated as the explosion passage advises.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card asks readers to report their destination but omits telling their family emergency contact that they are safe once they reach safety.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: Texting is supported by the post-disaster communication passages, but the evacuation passage specifies calling or emailing the planned contact if time permits. The card does not distinguish these situations or explain that calls should be reserved for emergencies after a disaster.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The two separate commands to tell the contact and send a text can sound like two required communications. They do not explicitly say to send the destination in the text itself.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the family plan for separation, including an agreed meeting place that can be updated as circumstances change. This leaves no stated fallback if family members become separated and cannot exchange messages.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: For storm evacuations, the source says to check with officials both where you are staying and back home before travelling. The card mentions permission without identifying both locations.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the warning that returning before storm debris is cleared is dangerous and that damaged buildings, roads and bridges should be avoided.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The card omits notifying friends and family before starting the return trip and again upon arrival.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The return instruction omits preparation for disrupted services, including charging devices, arranging backup power and taking water, non-perishable food and sufficient fuel for the journey.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
     }

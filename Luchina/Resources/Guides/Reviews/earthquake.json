@@ -270,6 +270,255 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7fb6c7ab435773db",
+      "findings": [
+        {
+          "text": "Scope, both, medium: The instruction to follow different building-specific earthquake procedures taught by national or city officials is not stated in the passages. The NWS instruction to follow local officials concerns tsunami safety.",
+          "resolution": "No change. The line only tells the reader to follow a different official rule for the building. It adds no other action and is safe where national advice differs."
+        },
+        {
+          "text": "Scope, both, low: The scope says the card applies while the ground shakes, but step 10 contains actions to take immediately afterward. Readers may stop using the card before reaching those instructions.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: The unconditional command to drop immediately comes before the exceptions for people in bed, using mobility aids, seated in a stadium, outdoors or in a vehicle. Readers may start an inappropriate action before reaching their situation.",
+          "resolution": "No change. Both sources give 'drop' as the first action. Step 1 keeps a person in bed there, and steps 5 and 6 give the other cases in the next lines."
+        },
+        {
+          "text": "Step 1, both, medium: The card prohibits running outside but omits the explicit instruction to stay indoors. A reader could interpret walking outside during shaking as acceptable.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to drop where you are is missing. This matters because the following step directs readers to move toward shelter.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to stay on your knees and bend over to protect vital organs. It also omits covering the entire body if possible.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The card specifies one arm but does not explicitly include the hand when covering the head and neck.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: A sturdy desk is not explicitly identified as suitable shelter. The English word 'table' may exclude a desk for some readers.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The fallback depends on the absence of a table rather than the absence of any nearby shelter. The card also omits the option of getting beside low furniture that cannot fall on the reader.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The card says to crawl to an interior wall without making clear that the reader should get down beside it. The Russian 'ползите к' can be read as a direction of travel without a clear stopping point.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to hold the table is not explicitly conditional on being underneath it. People who cannot get under an available table may try to hold it instead of protecting their head and neck with both arms.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to continue until shaking stops is attached only to holding the table. The duration is not explicit for readers without shelter.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: Without shelter, the card says to keep the head and neck covered with both arms but omits holding them with both arms and hands.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The pillow instruction is separated from the instruction to stay in bed by two steps about crawling and holding a table. Readers in bed may delay protecting their head and neck or follow the intervening steps.",
+          "resolution": "No change. Step 1 tells a person in bed to stay there, and step 4 gives the pillow. The steps between are about a table, which this person does not use."
+        },
+        {
+          "text": "Step 4, both, low: The CDC instruction to hold on while staying in bed is missing. The card also omits the warning about broken glass on the floor if readers leave or roll out of bed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The opening condition covers only wheeled walkers, although Ready.gov also gives protective instructions for people using walkers without wheels. Those readers may skip the entire step.",
+          "resolution": "No change. The sentence 'With a walker, carefully get as low as you can' has no condition about wheels. A person who cannot get down also has step 6."
+        },
+        {
+          "text": "Step 5, both, low: The wheel-locking instruction omits the qualification 'if applicable.' A reader whose wheels cannot be locked may waste time trying to comply.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits removing items that are not securely attached to a wheelchair.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The final instruction to hold on after bending over and covering the head and neck is missing. The card only instructs readers to maintain cover.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction for people with limited mobility to seek shelter under a sturdy table or desk if able and to stay away from outer walls, windows, fireplaces and hanging objects.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card tells people who cannot get down to sit on a chair or bed without explicitly telling those already seated to remain seated. They may try to transfer unnecessarily.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: There is no specific instruction for cane users to keep their cane nearby for use after shaking stops. Their option to sit and cover their head and neck with both hands is also restricted by the card's condition that they cannot get down.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to use blankets and pillows against falling objects if a person cannot move from a bed or chair.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to cover the head and neck does not say what to use. The sources identify arms, hands, a large book or a pillow, depending on the situation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: 'Do the same' and 'сделайте то же самое' have an unclear reference because the preceding instruction includes moving to a chair or bed. Stadium and theatre readers need an unambiguous instruction to protect their head and neck while remaining seated.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the instruction to leave a stadium or theatre carefully after shaking stops and watch for objects that could fall during aftershocks. This is an immediate transition beyond the stated scope.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The indoor hazard warning comes after instructions to take cover and hold on until shaking stops. The CDC says to move away from hazards quickly, if possible, within the few seconds before shaking intensifies.",
+          "resolution": "No change. Step 1 protects the reader from a fall first, and step 2 moves the reader under a table or to an inside wall away from windows. A move before the drop raises the risk of a fall in strong shaking."
+        },
+        {
+          "text": "Step 7, both, medium: The prohibition on standing near windows, cupboards and shelves can be read as allowing readers to crouch or take shelter beside them. The sources instruct readers to move away from these hazards.",
+          "resolution": "No change. Step 2 tells the reader to go away from windows, so the ban does not invite a crouch beside them."
+        },
+        {
+          "text": "Step 7, both, medium: The hazard list omits other glass, hanging objects, large furniture that could fall, fireplace and chimney debris, light fixtures and cabinet doors that could swing open.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to grab a nearby object, if available, to shield the head and face from falling debris and broken glass.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The kitchen instruction is missing. The CDC says to turn off the stove quickly and take cover at the first sign of shaking.",
+          "resolution": "No change. The card puts protection from falls and objects first, as Ready.gov does. A walk to the stove in shaking can cause a fall or a burn. The card 'After an earthquake', step 6, covers the gas danger after the shaking."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the high-rise instruction to stay in the building and move away from outside walls and windows before dropping, covering and holding on.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The lift prohibition is presented as applying everywhere. The supplied CDC passage gives this instruction specifically for high-rise buildings.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, both, medium: There is no instruction for people in crowded places to avoid rushing toward doorways and move away from display shelves containing objects that could fall. Avoiding standing in a doorway does not fully convey this warning.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the CDC instruction for people trapped in a high-rise to stay calm and attract attention by tapping on hard or metal parts of the structure.",
+          "resolution": "No change. The card 'Trapped under rubble', step 5, tells a trapped person to tap on a hard part of the building."
+        },
+        {
+          "text": "Step 8, both, medium: The outdoor hazard list omits telephone or utility poles, streetlights, sinkholes, and fuel and gas lines.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the specific warning that the area immediately outside doorways and close to exterior walls is particularly dangerous because building parts can fall.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, medium: 'Опуститесь на землю' tells readers to get down onto the ground, which is more restrictive than the English 'get down low.' This may be difficult for readers with limited mobility.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, low: 'На улице' can be understood as being on a street, while the English 'outside' covers all outdoor locations. 'На открытом воздухе' would make the scope clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits utility poles and does not explicitly identify underpasses and overpasses as places to avoid. The broader word 'bridges' may not alert drivers to these hazards.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: Avoiding buildings is added to the car-specific instructions. The supplied passages give this warning for people outdoors but do not explicitly include it in the vehicle instructions.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 9, both, low: The instruction to pull over applies to anyone in a car, without specifying that the vehicle is moving or that the reader is the driver. A reader in an already parked car could think they should move it.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: 'У обочины' can mean stopping beside the shoulder rather than moving onto it. The CDC explicitly directs drivers to the shoulder or curb.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to turn on the radio for emergency broadcasts is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The fallen-line instruction refers to any wire and a 'specialist' rather than a power line and a person trained to remove it. The required qualification is less explicit.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not say to resume driving only when safe or to watch for damaged pavement, fallen poles and wires, rising water, and collapsed crossings. Readers may assume that driving is safe as soon as shaking stops.",
+          "resolution": "No change. The card stops at the end of the shaking. The card 'After an earthquake', step 7, warns about fallen wires, flood water and damaged buildings."
+        },
+        {
+          "text": "Step 10, both, medium: The term 'tsunami zone' is undefined and does not explicitly include evacuation zones or low-lying coastal areas. Readers may be unsure whether the instruction applies to them.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The card gives one evacuation rule for any earthquake near the sea or in a tsunami zone. Ready.gov supports immediate evacuation in tsunami-prone areas, but the NWS distinguishes any shaking on the beach or near water from strong or long shaking elsewhere in a hazard area, and the CDC specifies severe shaking lasting at least 20 seconds.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the NWS instruction for people outside a tsunami hazard or evacuation zone to stay where they are unless local officials direct otherwise. 'Near the sea' may include people already in a safe place.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the priority of moving quickly to a planned safe place outside the hazard or evacuation zone and following evacuation signs if that place is unavailable. It presents high ground or inland travel as the only instruction.",
+          "resolution": "No change. High ground or far inland is the safe direction in each case. The card 'Tsunami', step 3, gives the official instructions and evacuation signs; a plan and signs are not needed to start to move."
+        },
+        {
+          "text": "Step 10, both, medium: The instruction to go to high ground omits the NWS fallback to go as high as possible. A reader may stop at a small rise while still inside the hazard zone.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the CDC evacuation targets of 2 miles (3 kilometers) inland or at least 100 feet (30 meters) above sea level. The NWS and Ready.gov passages use less specific destinations, so the sources differ in detail.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the CDC instruction to walk quickly instead of driving to avoid traffic, debris and other hazards. This is especially relevant to readers following the preceding car instructions.",
+          "resolution": "No change. Step 10 sends everyone to the card 'After an earthquake'. Its step 1 says to walk quickly if the reader can, because a car can get stuck in traffic."
+        },
+        {
+          "text": "Step 10, both, medium: The card does not explain that a tsunami could arrive within minutes or explicitly tell readers to move quickly once evacuation begins.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the other natural tsunami warnings, including unusual ocean flooding or withdrawal and a loud roar from the ocean. It also omits the instruction to respond to whichever warning comes first.",
+          "resolution": "No change. The card is about an earthquake, so the shaking is the warning here. The card 'Tsunami', step 1, gives the other natural signs."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the instruction to expect aftershocks and drop, cover and hold on again each time the ground shakes, including during tsunami evacuation.",
+          "resolution": "No change. The card 'After an earthquake', step 4, which step 10 points to, says to protect yourself at each new shaking. The card 'Tsunami', step 2, says the same during evacuation."
+        },
+        {
+          "text": "Step 10, both, medium: The evacuation instruction omits avoiding fallen power lines and keeping away from damaged buildings, bridges and piers because objects may fall during aftershocks. It also omits avoiding floodwater.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the instruction to remain outside the tsunami hazard or evacuation zone until local officials say it is safe. It also omits the warning that later waves may be larger and danger may last for hours or days.",
+          "resolution": "No change. The card 'After an earthquake', step 2, says not to go back until officials say it is safe, and that later waves can be larger and the danger can last for days."
+        },
+        {
+          "text": "Step 10, both, medium: The card does not tell evacuees to obtain emergency updates once safe, follow local officials' instructions or limit non-emergency calls. The scope's reference to building-specific instructions does not cover these actions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The claim that everyone needs the separate 'After an earthquake' card is an app-specific instruction unsupported by the supplied passages. Its placement could distract readers from completing an urgent evacuation.",
+          "resolution": "No change. This is navigation to another card of the app, not a factual claim. It is the last sentence, after the evacuation instruction."
+        }
+      ]
     }
   ],
   "decision": null

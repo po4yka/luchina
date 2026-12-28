@@ -78,6 +78,183 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b3d6e786aab29c97",
+      "findings": [
+        {
+          "text": "Scope, ru, low: «Перегрев» means overheating and is broader than heat exhaustion. The NHS distinguishes overheating from heat exhaustion and heatstroke.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: Dizziness, nausea and headache appear only in the heat exhaustion branch, although the US sources also list dizziness, and NWS lists nausea and a throbbing headache, as heatstroke symptoms. A reader could give fluids to someone with heatstroke.",
+          "resolution": "No change. The NHS passage puts dizziness, nausea and headache under heat exhaustion. The signs that separate heatstroke are in step 1, and step 8 calls the emergency number if the person gets worse or does not get better."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the measurable heatstroke threshold of a body temperature above 103°F. «Very high temperature» leaves readers to decide how high is dangerous.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not specify that the very high temperature is the person's body temperature. A reader could mistake it for the surrounding air temperature.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: Restlessness is missing from the heatstroke symptoms.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card omits possible skin redness and the warning that redness can be harder to see on brown or black skin.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the strong pulse described in the US heatstroke passages. A fast heartbeat alone is supported by the NHS, but the distinction from a weak pulse in heat exhaustion is lost.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The categorical rule to call for any single listed sign is stronger than some source descriptions. For example, the NHS groups confusion with lack of coordination, and the US sources also list a fast pulse under heat exhaustion.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 1, en, low: «Unclear speech» is broader than the source's «slurred speech» and could include speech that is simply difficult to hear. The Russian «невнятная речь» is closer to the source.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The warning against driving yourself to the emergency department is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explicitly instruct the reader to check breathing and pulse. It also changes the stated CPR trigger from no sign of life to unconsciousness with abnormal breathing, a change the supplied passages do not establish.",
+          "resolution": "No change. The test \"does not breathe normally\" in an unconscious person is the CPR trigger that the app's CPR and recovery cards use. A pulse check is not reliable for an untrained reader."
+        },
+        {
+          "text": "Step 2, both, high: The recovery position is not named. The reader must open another card whose contents cannot be verified from the supplied passages.",
+          "resolution": "No change. The card \"Unconscious but breathing\" is in the app and works offline. It gives the full steps to turn the person onto the side and to check breathing."
+        },
+        {
+          "text": "Step 2, both, medium: The source explicitly addresses loss of consciousness while waiting for help. The card places this check before cooling and does not tell the reader to repeat it if the person later loses consciousness.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to tell the emergency service follows the CPR branch and could be read as applying only when CPR starts. The NHS says to report loss of consciousness, including when the person is still breathing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, low: CPR and «СЛР» are unexplained abbreviations that an untrained reader may not recognize. The linked card titles repeat the abbreviations.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The US passages prefer an air-conditioned location, and Ready.gov qualifies moving a person with heatstroke with «if possible». The card omits both qualifications and could suggest that any indoor location is suitable.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: For heat exhaustion, the NHS gives fluids after removing unnecessary clothing and before cooling the skin. The card moves fluids after skin cooling and the heatstroke instructions, which can delay drinking.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 5, both, high: The card directs readers to fan the person by hand without any temperature or humidity restriction. NWS warns that blowing air toward someone can make them hotter at high heat index values and does not exempt hand fanning.",
+          "resolution": "No change. The NHS passage says to fan the person while you wait, and the card fans wet skin by hand. The NWS warning about blown air is covered by the limit for an electric fan."
+        },
+        {
+          "text": "Step 5, both, medium: The card uses room temperature alone to decide when to avoid an electric fan. The NHS says electric fans can help below 35°C, while NWS uses the heat index, which the card does not mention. The NHS passage also does not explicitly prohibit use at or above 35°C.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: «Не включайте вентилятор» means do not switch the fan on. Unlike the English instruction not to use it, this could leave an already running fan in use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: «Пакеты со льдом» limits the instruction to ice packs, while the English and NHS wording allows cold packs more generally. Ready.gov mentions ice packs specifically for heatstroke.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: «Приложите … под мышки или к шее» combines awkward verb and preposition choices. «Положите … под мышки или приложите к шее» makes both placements clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card presents cold packs as a required additional step. The NHS describes them as another useful cooling option.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card omits several cooling alternatives, including a cool bath, cool wet cloths and soaking clothing with cool water. These alternatives could matter if the listed supplies are unavailable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: For heatstroke, the card omits the head and groin as cooling sites and the instruction to elevate the feet.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to continue cooling refers back to cool water for both conditions. The NHS specifically says to sponge a person with heatstroke with cold water, although the US passages also support cool-water methods.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: «До приезда помощи оберните» can mean to complete the wrapping before help arrives. It is less clear that cooling should continue throughout the wait.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The heat exhaustion list omits cool, pale, clammy skin and the warning that a change in skin colour can be harder to see on brown or black skin.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits a weak pulse as a sign of heat exhaustion. The US passages also associate a fast pulse with heat exhaustion, whereas the card assigns a fast heartbeat exclusively to the emergency branch.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: Tiredness, irritability and a high temperature are missing from the heat exhaustion list. Weakness does not fully convey tiredness, and the card mentions only a very high temperature under heatstroke.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card changes being very thirsty to being thirsty, broadening the symptom threshold.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the usual locations of cramps in the arms, legs and stomach. English «cramps» is also less specific than Russian «спазмы мышц».",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card groups cramps with possible heat exhaustion without distinguishing heat cramps. For heat cramps, NWS says to stop giving water if the person complains of nausea, while this step directs the reader to give water even when cramps and nausea occur together.",
+          "resolution": "No change. Step 7 gives water only in small sips, and step 8 stops this and calls the emergency number if the person vomits or gets worse."
+        },
+        {
+          "text": "Step 7, both, low: The card omits oral rehydration powder mixed with water and does not specify an isotonic sports drink as the NHS does. Ready.gov also supports sports drinks without that qualification.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, ru, low: «Сильный пот» is an awkward expression for heavy sweating. «Обильное потоотделение» or «человек сильно потеет» conveys the symptom more clearly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, high: Vomiting and worsening symptoms trigger immediate medical attention in the NWS heat exhaustion passage, but the card additionally classifies them as heatstroke and directs the reader to stop fluids. The sources do not establish that either symptom alone means heatstroke.",
+          "resolution": "No change. The NWS passage says to get medical attention at once if the person vomits or gets worse. To stop drinks and continue cooling for such a person is the careful choice."
+        },
+        {
+          "text": "Step 8, both, medium: Vomiting appears only after the drinking instructions. A reader caring for someone who is already vomiting could offer water before reaching the immediate escalation instruction.",
+          "resolution": "No change. Step 7 gives only small sips, and step 8 follows at once and covers vomiting."
+        },
+        {
+          "text": "Step 8, both, medium: The NHS 30-minute emergency criterion includes resting in a cool place, being cooled and drinking fluids. The card's timer condition mentions only rest and cooling, and the preceding steps never explicitly tell the person to rest or say when to start timing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The 30-minute emergency threshold follows the NHS, but both US passages give a duration of more than one hour for persistent heat exhaustion symptoms. The card adopts the earlier threshold without distinguishing these source recommendations.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the NHS advice to seek prompt medical advice when heat exhaustion is difficult to treat or the helper needs guidance. Readers may think they must wait for worsening symptoms or the timer.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The instruction to stay with the person omits the NHS endpoint of staying until they are better.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, low: «Если его рвёт» can suggest ongoing vomiting. The English and NWS wording also covers a single episode of vomiting.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

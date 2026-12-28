@@ -147,6 +147,155 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6e5b94a77a5e2908",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The fallback for an unidentified warning explicitly prohibits only drinking tap water. It does not clearly prohibit all contact while the warning could be a do-not-use advisory, under which even skin, eye or lung contact can be dangerous.",
+          "resolution": "No change. Step 2 does not only forbid drinking. It also says to use only bottled water or water from another safe source, and step 1 tells the reader to follow the full warning."
+        },
+        {
+          "text": "Step 2, both, medium: The passages do not explicitly prescribe this procedure for an unidentified advisory. In particular, allowing water from another safe source goes beyond the commercially bottled water specified for a do-not-use advisory.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The statement about boiling generalizes to all chemicals and omits fuel, toxins and radioactive materials. The sources specifically identify these hazards and warn that disinfection also cannot make water containing fuel, toxic chemicals or radioactive materials safe.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: «От химии» is colloquial and imprecise. A stressed reader may not understand that the warning concerns harmful chemical contamination.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, low: The source specifically directs people who suspect fuel or toxic chemicals to contact their health department for advice. Asking the water company or local officials to identify the advisory does not explicitly cover that action.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The suggestion to find another safe source omits the explicit warning never to use water from radiators or boilers in a home heating system for drinking, cooking or hygiene.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, high: The prohibition is narrowed to refrigerators. The source covers water from all appliances connected to the water line and explicitly includes freezer dispensers.",
+          "resolution": "No change. The step names the usual connected appliance, a refrigerator with its freezer. Steps 4, 6 and 7 also limit tap water for drinking and ice, from any appliance."
+        },
+        {
+          "text": "Step 3, ru, low: «Не берите» can be understood as a prohibition on dispensing water or ice. The English text and source explicitly prohibit using it, which also covers water or ice already dispensed.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card consistently says bottled water without specifying commercially bottled water. This loses a qualification repeated in the source for all three advisory types and could include bottles filled at home with unsafe tap water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, high: The card delegates boiling instructions to another card whose contents are unavailable for review. It omits the full rolling boil for 1 minute, increased to 3 minutes above 6,500 feet.",
+          "resolution": "No change. Step 4 names the guide “Make water safer”. That guide gives a rolling boil for the minimum time and the longer time for high altitude."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to filter cloudy water through a clean cloth, paper towel or coffee filter, or let it settle and draw off the clear water before boiling. The referenced card cannot be checked for this prerequisite.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, high: The card does not explicitly tell readers to let boiled water cool before use to prevent burns. The contents of the referenced card are unavailable.",
+          "resolution": "No change. Step 4 names the guide “Make water safer”, and that guide says to let the boiled water cool."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits storage of boiled water in clean, sanitized containers with tight covers. The referenced card cannot be checked for this instruction.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The source says to sanitize all baby bottles. The card changes this to sterilization, a stronger requirement that the passages neither specify nor explain.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits advice to use disposable dishes and utensils if possible. It also omits the dishwasher conditions of a sanitizing cycle or a final rinse of at least 150°F (66°C).",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The instructions for washing dishes by hand are missing. The source specifies washing and rinsing with hot water, soaking for at least one minute in a separate basin with 1 teaspoon of unscented household liquid bleach per gallon of warm water, and air-drying completely.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the requirement to clean washable toys and surfaces with commercially bottled, boiled or bleach-disinfected water during a boil advisory.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the clarification that ordinary laundry and watering plants, including edible plants, are permitted during a boil advisory. Readers may unnecessarily use their safe drinking water for these activities.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The warning against swallowing water mentions showers but omits baths. It also omits the warning to keep potentially unsafe water out of the eyes.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly tell readers to check local guidance before bathing or showering. Its wording could imply that showering is always permitted under a boil advisory.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The source suggests considering a sponge bath for babies and young children. The card makes it mandatory and describes preventing swallowing rather than reducing the chance of swallowing.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 6, both, medium: The list omits general food preparation as a separate use requiring commercially bottled water. Cooking and washing fruit and vegetables do not clearly cover preparing food that will be eaten without cooking.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, high: Mixing baby formula is missing from the list of activities requiring commercially bottled water under a do-not-drink advisory. The later reference to another card does not state this requirement, and that card cannot be verified.",
+          "resolution": "No change. Step 9 sends a reader with a formula-fed baby to the guide “Feed an infant without safe water”. That guide says to use bottled water or ready-to-feed formula if the water can contain chemicals."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not flag that a do-not-drink advisory can also restrict washing dishes, cleaning, bathing and flushing toilets. Readers may assume that activities outside the list are unrestricted.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the explicit prohibition on bathing in water that may contain sewage or toxic chemicals. This matters because harmful chemical contamination is a typical reason for a do-not-drink advisory.",
+          "resolution": "No change. Step 1 tells the reader to do exactly what the warning says, which includes its rules for bathing. If contact with the water is dangerous, the source uses a “do not use” warning, and step 7 covers it."
+        },
+        {
+          "text": "Step 6, en, medium: In “Boiling does not make this water safe,” the nearest explicit reference is bottled water. The Russian version clearly identifies tap water, while the English wording could make readers doubt the safety of bottled water.",
+          "resolution": "No change. The reader does not boil bottled water because of this sentence. In a warning about tap water, “this water” is understood as tap water."
+        },
+        {
+          "text": "Step 7, both, high: The source explicitly warns that contact with the lungs or eyes can be dangerous. The card mentions drinking, washing and touching but does not make these additional exposure routes clear.",
+          "resolution": "No change. Step 7 says not to drink, wash with or touch tap water and to use bottled water for everything. These actions prevent contact with the eyes and lungs."
+        },
+        {
+          "text": "Step 7, ru, low: The sequence «не мойтесь ею и ничего ею не мойте и не касайтесь её» is difficult to parse and lacks clear separation between the repeated coordinated prohibitions. The Russian version also explicitly prohibits washing objects, which is less explicit in English.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The source says tap water may be safe for handwashing under either a boil or a do-not-drink advisory. The card gives this reassurance only for the boil advisory and changes following local advice into an instruction to ask officials directly.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explain what water to use for handwashing while awaiting advice or when extra caution is recommended. The source advises soap and boiled or disinfected water when recommended by local authorities or a doctor, subject to the restrictions of the advisory.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The handwashing instruction omits the minimum duration of 20 seconds.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the fallback of hand sanitizer containing at least 60% alcohol when soap and water are unavailable. It also omits the limitations that sanitizer may leave harmful chemicals, does not eliminate all germs and is less effective on visibly dirty or greasy hands.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The infant-feeding advice omits the source's preference for breastfeeding and its recommendation to provide ready-to-use formula when possible. The referenced infant-feeding card is unavailable for verification.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The general statement about pets omits the explicit requirement to cool boiled water before giving it to them. It also leaves the commercially bottled water requirement under a do-not-drink advisory implicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: «Животным» extends the advice to animals generally. The English version and the source refer specifically to pets.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

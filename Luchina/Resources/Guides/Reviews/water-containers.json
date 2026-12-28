@@ -37,6 +37,119 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cd987d783f62d6c7",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card omits the requirement for durable, unbreakable material. A container can be fragile even if it is not glass.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the preference for approved food-grade water storage containers and the advice to contact the manufacturer if food-grade status is uncertain.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, ru, low: The relative clause «которая плотно закрывается» can grammatically refer to «воды» as well as «ёмкость». Put the closure requirement in a separate sentence.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: «Другие токсичные вещества» is broader than the English «other toxic chemicals». The source specifically refers to liquid or solid toxic chemicals.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not specify that the water used to wash and rinse the container must be safe. Readers could use suspect tap water during an emergency.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to read the label does not explicitly tell readers to follow the product's safety instructions.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The exclusion of bleach with added cleaners appears in the Ready.gov instructions for treating drinking water, not in the container sanitizing instructions. The card transfers this restriction without explaining the difference in application.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, low: The card does not explicitly exclude color-safe bleach, although it adopts the other bleach exclusions from the Ready.gov drinking-water instructions. The container-specific passages do not address color-safe bleach.",
+          "resolution": "No change. Step 4 requires bleach with 5–9% sodium hypochlorite, without added cleaners. This excludes color-safe bleach."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to use bottled water if the bleach is unsuitable does not say to stop the container sanitizing procedure. Readers could interpret it as permission to substitute bottled water for the water in the mixture and continue with unsuitable bleach.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The bottled-water fallback omits the qualification that the safest choice is unopened, commercially bottled water in its original sealed container.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: Opening one window is weaker than the instruction to open windows and doors indoors to let fresh air enter. The card also omits the warning to avoid breathing product fumes.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly name ammonia in the prohibition on mixing bleach with other cleaners. A reader who does not recognize ammonia as a cleaner could miss this warning.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card says to protect the eyes without specifying that readers must wear eye protection. The Russian «берегите глаза» can mean merely being careful.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the recommendation to wear rubber or other non-porous boots when using sanitizing products.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, ru, low: «С другими средствами» is broader and less specific than «with another cleaner». The Russian wording does not identify cleaning products as the prohibited category.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: Both container sanitizing passages specify one teaspoon of bleach per US quart (4 cups) of water. The card substitutes one litre, which changes the concentration. The CDC's interchangeable quart and litre measurements appear in its drinking-water treatment instructions.",
+          "resolution": "No change. A US quart is 0.95 litre, so one litre changes the strength of the solution by about 5%. The solution is only for the container."
+        },
+        {
+          "text": "Step 6, both, low: «This much bleach» and «столько отбеливателя» can refer to the absolute amount rather than the concentration. The drinking-water instructions specify different amounts according to the volume of water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The source says to shake the container well. Both versions omit the emphasis on thorough shaking, although they retain the requirement to wet all inside surfaces.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The card says to write the date without specifying the storage date. Readers could write a different date, such as the expected replacement date.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the instruction to replace water stored in self-filled containers every six months.",
+          "resolution": "No change. The guide “Emergency water supply” says to replace stored tap water every 6 months."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the instruction to store the filled container in a cool place at 50–70°F, away from direct sunlight and toxic substances such as gasoline or pesticides.",
+          "resolution": "No change. The guide “Emergency water supply” says to keep the water in a cool, dark place, away from toxic substances."
+        },
+        {
+          "text": "Step 9, ru, low: The Russian instruction «напишите „питьевая вода“ и дату» does not explicitly say to write on the container. The English version specifies the location.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the prohibition on touching the inside of the container with hands. This can contaminate the container even when hands do not enter the water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The instruction not to put hands into the water appears conditional on scooping. The source prohibits touching the water with hands during any method of removal and explicitly prohibits scooping with hands.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The source requires a clean scoop or other device each time water is removed. The card mentions only a ladle or cup and does not extend the cleanliness requirement to other devices.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The card presents tilting and pouring as the best way to remove water. The source recommends a narrow opening to permit pouring but does not explicitly rank removal methods.",
+          "resolution": "No change. To pour keeps hands and tools out of the water, so this advice is safe."
+        }
+      ]
     }
   ],
   "decision": null

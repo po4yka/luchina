@@ -80,8 +80,8 @@
   "steps": [
     {
       "text": {
-        "en": "Return only when officials say that it is safe. If the building is damaged, do not go in until it has been inspected.",
-        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Если дом повреждён, не заходите, пока его не осмотрят специалисты."
+        "en": "Return only when officials say that it is safe. If the building is damaged, do not go in until an inspector says that it is safe.",
+        "ru": "Возвращайтесь, только когда власти скажут, что это безопасно. Если дом повреждён, не заходите, пока специалисты не подтвердят, что это безопасно."
       },
       "support": [
         {
@@ -96,13 +96,17 @@
     },
     {
       "text": {
-        "en": "Go in daylight. Use a torch, not candles.",
-        "ru": "Приходите днём. Светите фонариком, а не свечами."
+        "en": "Go in daylight. Use a torch, not candles. Do not step into water in the home: it can carry electric current.",
+        "ru": "Приходите днём. Светите фонариком, а не свечами. Не заходите в воду в доме: она может быть под напряжением."
       },
       "support": [
         {
           "source": "cdcreenter",
           "passage": "Take these steps when you first reenter your flooded home."
+        },
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
         }
       ]
     },
@@ -124,8 +128,8 @@
     },
     {
       "text": {
-        "en": "Children must not help with the cleaning. People with asthma, another lung disease or weak immunity must stay out if there is mould or damp.",
-        "ru": "Дети не должны участвовать в уборке. Людям с астмой, другими болезнями лёгких или слабым иммунитетом нельзя заходить, если есть плесень или сырость."
+        "en": "Keep children away until the cleaning is done. People with asthma, another lung disease or weak immunity must stay out if there is mould or damp.",
+        "ru": "Не подпускайте детей, пока уборка не закончена. Людям с астмой, другими болезнями лёгких или слабым иммунитетом нельзя заходить, если есть плесень или сырость."
       },
       "support": [
         {
@@ -217,8 +221,8 @@
     },
     {
       "text": {
-        "en": "Until officials say that the tap water is safe, do not use it to drink, cook, prepare baby formula, make ice, wash food, dishes or hands, or brush your teeth. Do not use water from a flooded well before a laboratory has tested it.",
-        "ru": "Пока власти не скажут, что вода из-под крана безопасна, не пейте её, не готовьте на ней еду и детскую смесь, не делайте из неё лёд, не мойте ею продукты, посуду и руки и не чистите ею зубы. Воду из затопленного колодца не используйте, пока её не проверит лаборатория."
+        "en": "Until officials say that the tap water is safe, do not use it to drink, cook, prepare baby formula, make ice, wash food, dishes or hands, or brush your teeth. Do not use water from a well in a flooded area before a laboratory test shows that it is safe.",
+        "ru": "Пока власти не скажут, что вода из-под крана безопасна, не пейте её, не готовьте на ней еду и детскую смесь, не делайте из неё лёд, не мойте ею продукты, посуду и руки и не чистите ею зубы. Воду из колодца или скважины в зоне затопления не используйте, пока лаборатория не подтвердит, что она безопасна."
       },
       "support": [
         {
@@ -245,8 +249,8 @@
     },
     {
       "text": {
-        "en": "Wash your hands with soap after the work. If a wound becomes red or swollen, or fluid comes out of it, get medical help at once.",
-        "ru": "После работы вымойте руки с мылом. Если рана покраснела, опухла или из неё выделяется жидкость, сразу обратитесь к врачу."
+        "en": "Wash your hands with soap after the work. If a wound is deep or dirty, or becomes red or swollen, or fluid comes out of it, get medical help at once.",
+        "ru": "После работы вымойте руки с мылом. Если рана глубокая или грязная, покраснела, опухла или из неё выделяется жидкость, сразу обратитесь к врачу."
       },
       "support": [
         {
@@ -256,6 +260,10 @@
         {
           "source": "cdcfloodwater",
           "passage": "Protect yourself and your loved ones from diarrheal diseases."
+        },
+        {
+          "source": "cdcfloodwater",
+          "passage": "Prevent injuries."
         }
       ]
     }

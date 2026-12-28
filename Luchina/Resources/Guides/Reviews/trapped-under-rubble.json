@@ -62,6 +62,111 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eec0622a957988f3",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card specifies clothing or cloth, while the source permits anything available to cover the nose and mouth. A person without accessible fabric may think there is no alternative.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The card puts dust protection before signaling. The three US passages specifically addressing trapped people describe signaling first, although they do not explicitly require that sequence.",
+          "resolution": "No change. Dust can stop the breathing at once, so protection from dust comes first. The sources do not require signals before this."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to protect the eyes does not explicitly say to protect them from dust. The preceding explanation refers only to breathing in dust.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The card prohibits touching switches and appliances without qualification. The CDC prohibits using appliances and light switches until the person is sure there are no gas leaks.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 2, both, medium: The broad prohibition on touching switches or appliances can appear to conflict with the later instructions to use a phone or flashlight. The CDC specifically identifies light switches and appliances in its gas-leak warning.",
+          "resolution": "No change. Step 2 warns about flames, switches and appliances of the building, which can ignite gas. Steps 4 and 6 name the phone and the flashlight, which the sources tell a trapped person to use."
+        },
+        {
+          "text": "Step 2, both, low: The explanation omits the connection between electrical sparks and ignition of leaking gas. Saying only that gas can explode leaves the reason for avoiding switches unclear.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: The phrase «не зажигайте спички, зажигалку и любой другой огонь» combines objects and fire awkwardly. The source uses the clearer expressions «не пользуйтесь» for ignition devices and «зажигать огонь нельзя» for fire.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card directs the reader to another card only for heavy bleeding. It omits the instruction to give yourself first aid if possible for other injuries and the CDC advice to obtain first aid promptly even for small wounds.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The specific heavy-bleeding condition and the referral to the Severe bleeding card are absent from the passages. The contents and suitability of that card cannot be verified from the supplied evidence.",
+          "resolution": "No change. The card \"Severe bleeding\" is in the app. Heavy bleeding kills fast, so the referral is safe."
+        },
+        {
+          "text": "Step 3, ru, low: «Не ранены ли вы» can suggest checking primarily for wounds. The English instruction to check whether you are hurt and the source wording cover injuries more broadly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The card puts the injury check before attempts to attract attention. This follows the Zhambyl passage, but the US earthquake passages describe attracting attention before checking for injuries.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 4, both, medium: The card directs the reader to text family while still trapped. The explosion passage places family notification after evacuation to safety, while the trapped-person passages describe texting as a way to help rescuers find the person.",
+          "resolution": "No change. A text message with the location helps rescuers find the person. Step 4 puts the call to the emergency number first."
+        },
+        {
+          "text": "Step 4, both, medium: The card specifies family as the recipient of the location message without explaining that the message is intended to obtain rescue. A reader whose emergency call fails may send only a family update and miss the purpose of the trapped-person texting instruction.",
+          "resolution": "No change. Step 4 tells the reader to write where they are, so the family can send help to that place."
+        },
+        {
+          "text": "Step 4, both, low: The card places a phone call and family notification before tapping or using a whistle. The sources support emergency calls but do not establish this priority over other ways to attract rescuers' attention.",
+          "resolution": "No change. A call or a text message can bring rescuers to the place. Tapping and the whistle follow at once in steps 5 and 6."
+        },
+        {
+          "text": "Step 4, both, low: The card retains the possible reliability advantage of texting but omits the source's additional point that texting can conserve battery power.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, ru, low: «Близким» includes close people outside the family, while the English version specifically says family. The explosion source refers more specifically to a designated family emergency contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: The plural condition «если они есть» after «свистком или фонариком» can suggest that both items must be available. The English version and the source permit either item independently.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card states that shouting causes the reader to inhale dust as a certainty. The source presents dust inhalation as a risk to avoid.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: «Только если других способов нет» leaves the purpose of the other methods implicit. The English version explicitly says other ways to give a signal.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The warning against sudden movements appears only after instructions that may involve reaching for clothing, a phone or signaling equipment. The Kyrgyz passage gives this warning immediately upon describing a person trapped under rubble.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 8, both, low: The card delays the instruction to remain calm until the last step and omits the explicit instruction to calmly assess the situation before attempting self-care or contact.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 8, both, medium: The card reduces the aftershock response to covering the head and neck. The sources also instruct people to drop and hold on when possible, with alternatives for people who cannot get down.",
+          "resolution": "No change. A person under debris cannot do \"drop and hold on\" as a standing person does. To cover the head and neck is the part that the person can do."
+        },
+        {
+          "text": "Step 8, both, low: The card does not say how to protect the head and neck during renewed shaking. The sources specify using arms and hands or available protective objects and maintaining protection until the shaking stops.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The conditional wording about shaking starting again omits the explicit warning to expect aftershocks and be ready for them. The Zhambyl passage also warns that repeated shocks can be strong and identifies the first 2–3 hours as particularly dangerous.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

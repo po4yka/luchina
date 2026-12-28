@@ -147,6 +147,67 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ae1bffc0095c7d14",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card omits the warning to stay off bridges over fast-moving water. A driver looking for another route could choose a bridge that may be washed away without warning.",
+          "resolution": "No change. The guide \"flood-warning\" has the rule to stay off bridges over fast water. Step 1 here tells the driver to find another route and not to go around barriers."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the instruction to follow flooded-road warnings and travel restrictions, which can apply before the driver sees water or a barrier.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The general description of shallow, fast water loses the specific warning that one foot of moving water can sweep a vehicle away. The source does not require the water to be fast-moving for this warning.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to unfasten all seat belts could make one person think they must release every belt themselves. The source explicitly tells the driver and passengers to unbuckle their own belts.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: The prohibition on walking applies only to fast water. This implies that walking through slow or standing floodwater is acceptable, although the sources prohibit walking through floodwater during a flood regardless of its speed.",
+          "resolution": "No change. A person in a stopped car must go into the water to leave it, and the London Fire Brigade passage says to climb out where possible. Step 3 permits this only if the water does not flow fast and dry ground is safe to reach."
+        },
+        {
+          "text": "Step 3, both, medium: The card asks readers to decide whether they can reach dry ground safely without warning that floodwater can conceal broken drain covers, uneven surfaces, debris or electrical hazards. A reader could mistake apparently calm water for a safe exit route.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the warning that just six inches of moving water can knock a person down. This is relevant when occupants assess whether they can leave safely.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: «Сразу выведите всех» can be understood as an instruction to lead the other occupants out, without expressly telling the reader to get out too. The source explicitly includes the reader and passengers.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card changes the condition for staying inside from a car trapped in rapidly moving water to any car surrounded by fast water. It also expressly extends the stay-inside instruction to any situation where dry ground cannot be reached safely, a broader rule than the sources state explicitly.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to get onto the roof comes before the instructions to operate the lights and horn. A reader who has already climbed onto the roof may interpret the next step as requiring them to go back inside the car.",
+          "resolution": "No change. Step 5 is only for a person who cannot leave the car, and its signals do not tell a person on the roof to go back inside."
+        },
+        {
+          "text": "Step 5, ru, low: «Все фары» means all headlights, which is narrower than the English instruction to turn on all vehicle lights. The source specifies all lights, including the hazard warning lights.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, ru, low: «Зовите на помощь» does not explicitly convey the instruction to shout. The English version and the source specify shouting for help.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the condition that a trapped occupant should call if they can reach their phone. It also changes 'as soon as possible after leaving' to an unconditional instruction to call immediately upon getting out.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null
