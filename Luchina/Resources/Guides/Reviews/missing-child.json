@@ -1069,6 +1069,295 @@
           "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. "
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "739b5bfb4e933a87",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The scope does not explicitly include a child who is overdue. A reader may think they must first establish that the child has disappeared before reporting.",
+          "resolution": "No change. The scope says that the reader cannot find the child. Step 2 says that no waiting time is necessary."
+        },
+        {
+          "text": "Step 1, both, high: The card puts several searches and a phone call before reporting the disappearance. NCMEC and OJJDP require an immediate report, while MPDC puts a home search first. The card silently resolves this conflict in favor of searching first.",
+          "resolution": "No change. The owner decided this. Water and cars come first, because a child can die there in minutes. Step 2 forbids a long search before the call."
+        },
+        {
+          "text": "Step 1, both, high: For a missing child with autism, the source explicitly calls for an immediate emergency call as well as an immediate water search. The card postpones the emergency call until after several other actions.",
+          "resolution": "No change. The owner decided this. The quick check of water comes first for each child. Step 2 then asks for an immediate call."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to search nearby water first applies to every child on the card. The passage about all nearby water specifically concerns children with autism, while the general CPSC instruction concerns pools and spas.",
+          "resolution": "No change. The owner decided this. Water is dangerous for each small child, so the check is not limited to autism."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the explicit instruction to search all nearby water when a child with autism is missing. The examples could lead a reader to check only one nearby body of water.",
+          "resolution": "No change. The step says to check the water nearby. The pool and the pond are only examples."
+        },
+        {
+          "text": "Step 1, both, medium: The warning against going door to door before searching nearby water is missing from the guidance for children with autism.",
+          "resolution": "No change. The order of step 1 already puts water before other places and before people."
+        },
+        {
+          "text": "Step 1, both, medium: Spas are omitted from the examples, and pools and spas lose their explicit first priority among possible water locations.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The pool is the most frequent example. The words the water nearby also cover a spa."
+        },
+        {
+          "text": "Step 1, both, medium: NHTSA says to check the trunk right away. The card places this check after searching nearby water without acknowledging the competing instructions about what to check first.",
+          "resolution": "No change. The owner decided this. The two checks are in the first sentences and are quick. One of them must come first."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the warning that a trapped child can suffer heatstroke or asphyxiation and that a vehicle can become dangerously hot even in cool weather. Readers may underestimate the urgency of checking trunks in cooler conditions.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The words every second counts give the urgency in all weather."
+        },
+        {
+          "text": "Step 1, both, medium: The first check of refrigerators and other appliances does not explicitly say to look inside them. That instruction appears only in step 5, after the police call.",
+          "resolution": "No change. To check a refrigerator means to look inside it. Step 5 repeats this in more words."
+        },
+        {
+          "text": "Step 1, both, low: The reference to refrigerators does not draw attention to old refrigerators, which MPDC specifically identifies as hiding places.",
+          "resolution": "No change. The word refrigerators includes old ones."
+        },
+        {
+          "text": "Step 1, both, low: “Every second counts there” has an unclear reference and appears to extend the same specific time warning to all large appliances. The passages explicitly describe this urgency for water and vehicle trunks.",
+          "resolution": "No change. A child in a closed refrigerator also has little air, so the urgency is correct there."
+        },
+        {
+          "text": "Step 1, both, medium: The card applies the vehicle, appliance and general nearby search sequence regardless of where the child disappeared. The passages distinguish a home search from the immediate response in a store.",
+          "resolution": "No change. The step says nearby, so the reader checks only what is near. The step has a separate sentence for a shop."
+        },
+        {
+          "text": "Step 1, both, high: The store instruction comes after the general search sequence. A reader in a store may complete those searches before notifying staff, although MPDC says to notify staff immediately.",
+          "resolution": "No change. The sentence about a shop is in the same step and says to tell the staff and then call the police immediately."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not explicitly cover a shopping mall or tell the reader to ask staff for help finding the child. Merely telling someone may be understood as sufficient.",
+          "resolution": "No change. The manager and the security of a shop know what to do. A mall also has them."
+        },
+        {
+          "text": "Step 1, both, low: The card puts calling the child after several searches. Missing People lists calling the person at the start of the search, alongside searching likely locations and speaking to people.",
+          "resolution": "No change. The call to the child is in the first step, after the places where seconds count."
+        },
+        {
+          "text": "Step 1, both, medium: “Other places nearby” omits the specific home search locations outside the house, including the backyard and garage. These locations are also absent from step 5.",
+          "resolution": "No change. The words other places nearby cover a yard and a garage. Step 5 also names vehicles."
+        },
+        {
+          "text": "Step 2, both, medium: “If you do not find the child immediately” makes reporting conditional on an unsuccessful search. The warning against a long search leaves the duration and extent of the permitted initial search unclear.",
+          "resolution": "No change. The step says immediately and forbids a long search. An exact number of minutes has no source."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly tell the caller to report the child as missing to local law enforcement. It gives two call options without saying what to request from the emergency operator.",
+          "resolution": "No change. Step 3 tells the reader what to say to the police."
+        },
+        {
+          "text": "Step 2, both, low: The store instruction already requires a police call in step 1. Step 2 can be read as requiring another call.",
+          "resolution": "No change. Step 2 is for a reader who did not call yet. A second call does no harm."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits NCMEC's follow-up instruction to contact the missing-children center after reporting to police and its direction for readers outside the United States to use their country's hotline.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The hotlines differ between countries, and the card gives no telephone numbers of helplines."
+        },
+        {
+          "text": "Step 2, both, medium: The US-specific instruction to request immediate entry of the child's identifying information in the NCIC Missing Person File is absent. The passages do not establish an equivalent procedure for other countries.",
+          "resolution": "No change. This file exists only in the USA, and the card is for all countries."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not say that the caller can provide what they know and gather the remaining information with officers later. The long list may make readers think they must obtain every detail before calling.",
+          "resolution": "No change. Step 2 says to call immediately, and step 8 is for the preparation of more information."
+        },
+        {
+          "text": "Step 3, both, medium: “Clothes” does not specify what the child was last seen wearing. Clothing sizes and brands, when known, are also omitted.",
+          "resolution": "No change. The operator asks about the clothes at the time of the disappearance. Sizes and brands are not necessary for the first call."
+        },
+        {
+          "text": "Step 3, both, low: The examples of distinctive features omit birthmarks, tattoos and distinctive mannerisms, movements or speech patterns. Readers may understand the request as limited to physical appearance and accessories.",
+          "resolution": "No change. Glasses, dental braces and a scar are only examples."
+        },
+        {
+          "text": "Step 3, both, low: The card asks the reader to give the description verbally but omits the instruction to write down a detailed description of the child.",
+          "resolution": "No change. To give the description immediately is quicker than to write it down."
+        },
+        {
+          "text": "Step 3, both, low: The suggestion to have someone present to take notes during the first conversation with police is missing.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. Many readers are alone at this moment."
+        },
+        {
+          "text": "Step 4, both, medium: The card asks about medication needs but omits whether the child has the medication with them or can obtain it. This distinction helps police assess the child's immediate medical risk.",
+          "resolution": "No change. The need for medicines tells the police about the risk, and step 9 asks if medicines are missing."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the requests for the child's blood type, if known, and information about alcohol or illegal substance use.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The police ask for these facts if they are necessary."
+        },
+        {
+          "text": "Step 4, both, medium: The broad references to illness, disability and autism omit other special needs and cognitive challenges, including hearing or visual difficulties and attention disorders.",
+          "resolution": "No change. Illness and disability cover problems with hearing and sight."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits specific behaviors, movements and reactions to people, loud noises, bright lights and other environmental conditions. It also limits the examples of places that attract the child to water and woods.",
+          "resolution": "No change. Water and woods are the places with the greatest danger. The police ask for more details."
+        },
+        {
+          "text": "Step 4, both, low: The card moves medical and behavioral details into the immediate call. OJJDP lists them under information to provide when officers arrive, although it does not prohibit earlier disclosure.",
+          "resolution": "No change. These facts change the search immediately, so the early place is an advantage."
+        },
+        {
+          "text": "Step 4, ru, medium: “Кто-то увёл” is narrower than “someone took the child.” It can suggest that someone led the child away and may fail to convey other ways a child could have been taken.",
+          "resolution": "No change. In Russian this is the usual word for a person who takes a child away. The sentence also names removal from the country."
+        },
+        {
+          "text": "Step 4, both, medium: The source on suspected international removal concerns taking a child out of the United States. The card generalizes it to every country without identifying the geographic limit of the evidence.",
+          "resolution": "No change. A quick report of a possible removal from the country is useful in each country."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to seek help from police or NCMEC in contacting the relevant agencies for suspected international removal. The passage identifies specific US agencies, although it provides no international equivalents.",
+          "resolution": "No change. The step says to tell the police. They contact the other agencies, which differ between countries."
+        },
+        {
+          "text": "Step 5, both, high: “Touch as little as possible” weakens the explicit instruction not to touch anything in the child's room. The card permits some handling without explaining the conflict between searching hiding places and preserving evidence.",
+          "resolution": "No change. A child can hide in the room, so the reader must look there. The step permits only this and forbids all other handling."
+        },
+        {
+          "text": "Step 5, both, high: The preservation warning appears only after instructions to search closets, laundry, beds and appliances. Readers may already have disturbed items in the child's room before reaching the warning.",
+          "resolution": "No change. The warning is in the same step as the search, and the life of the child comes before evidence."
+        },
+        {
+          "text": "Step 5, both, medium: The detailed home search is deferred until after the police call. MPDC directs readers to search the house and immediate surroundings before calling if the child cannot be found, while NCMEC and OJJDP prioritize immediate reporting.",
+          "resolution": "No change. Step 1 contains the quick search. The detailed search comes after the call, as NCMEC and OJJDP advise."
+        },
+        {
+          "text": "Step 5, both, low: The search instruction refers only to places where a child can hide. Both home-search passages also include places where a child might crawl, even without deliberately hiding.",
+          "resolution": "No change. The listed places are the same for a child who crawled there."
+        },
+        {
+          "text": "Step 5, ru, low: “В кроватях” is a literal and potentially unclear search instruction in Russian. It does not make clear which parts of the bed or bedding the reader should check.",
+          "resolution": "No change. The words in and under beds cover the bedding and the space below. The sentence is usual Russian."
+        },
+        {
+          "text": "Step 6, both, medium: The restriction on access is tied to completion of the police search of the home. OJJDP covers the home and property and specifies a thorough search, so the card may suggest that access to the yard can resume too early.",
+          "resolution": "No change. The step limits access to the home and the yard until the police finish. The police decide when this is."
+        },
+        {
+          "text": "Step 6, ru, low: “Осмотр дома” can mean a visual inspection and is less specific than the English “search of your home” or the source's thorough search.",
+          "resolution": "No change. This is the usual Russian word for the examination of a place by the police."
+        },
+        {
+          "text": "Step 6, both, medium: The card refers to trash rather than trash cans and names only two grooming items. The source identifies the containers and grooming items generally as potential sources of evidence.",
+          "resolution": "No change. Trash means the contents that can help. The other items are examples of what must stay in place."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the explanation that these items can provide DNA evidence and scent for tracking dogs. The general statement that things can help police does not explain why these particular items need protection.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. Step 5 says that things can help the police."
+        },
+        {
+          "text": "Step 6, both, medium: Leaving devices in place does not explicitly require securing them until police can conduct a forensic search. “Leave them all in place and give them to the police” also gives two potentially conflicting physical instructions without specifying when to hand them over.",
+          "resolution": "No change. The devices stay in place until the police come and take them."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to be ready to provide police with known device details, website and application logins, passwords, codes, email addresses and screen names.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The police ask for passwords and accounts when they take the devices."
+        },
+        {
+          "text": "Step 6, both, low: The wording assumes that police will search the home. The UK passage says police may ask to search it with a relative's permission.",
+          "resolution": "No change. The step says only what to do before the examination ends. It gives the police no right to search."
+        },
+        {
+          "text": "Step 7, both, medium: The card postpones contacting friends and relatives until after the police call. GOV.UK puts contacting people first if concern persists, MPDC puts neighbors and friends before the call in a home search, and Missing People includes contacts in the initial search. The different reporting sequences are not acknowledged.",
+          "resolution": "No change. The sources disagree. The card puts the call to the police before a long round of contacts, so the police start early."
+        },
+        {
+          "text": "Step 7, both, medium: Neighbors are not explicitly mentioned, although MPDC identifies them as people to check with when a child disappears from home.",
+          "resolution": "No change. The words other people who may know include the neighbors."
+        },
+        {
+          "text": "Step 7, ru, low: “Всех, кто может знать” asks the reader to contact everyone who might know. The English wording does not explicitly require an exhaustive effort, and the Russian wording may encourage a prolonged round of calls.",
+          "resolution": "No change. Both texts name people who may know where the child is. The call to the police is already made."
+        },
+        {
+          "text": "Step 7, both, low: The source recommends asking family or friends and considering who is best placed to help or wait with the reader. The card simply says to ask someone for help.",
+          "resolution": "No change. The reader knows best whom to ask."
+        },
+        {
+          "text": "Step 7, both, low: The general instructions to stay calm and stay safe are omitted. The card retains only the specific precaution for darkness and unfamiliar places.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The specific precaution for darkness and unfamiliar places is more useful."
+        },
+        {
+          "text": "Step 7, both, medium: The record is limited to places searched and people asked. The source says to record all actions taken and everyone spoken to, which also covers other calls and search activities.",
+          "resolution": "No change. Step 9 says to tell the police what the reader did to find the child."
+        },
+        {
+          "text": "Step 8, both, medium: Preparing photographs and other identifying information comes after the additional search and outreach steps. OJJDP places this preparation before officers arrive and notes that officers can help if there is insufficient time.",
+          "resolution": "No change. The life of the child comes first. The step says to prepare the information before the police need it."
+        },
+        {
+          "text": "Step 8, both, low: The card requests one clear photograph and omits the preference for good-quality digital photographs. It also omits the warning against school or portrait photographs that misrepresent the child's usual or current appearance.",
+          "resolution": "No change. The step asks for a clear photo that shows the child on a normal day. This excludes a studio portrait."
+        },
+        {
+          "text": "Step 8, en, low: The Russian version explicitly asks for a recent photograph. The English version asks for a photograph showing the child's current appearance but does not explicitly specify recency.",
+          "resolution": "No change. How the child looks now has the same meaning as a recent photo."
+        },
+        {
+          "text": "Step 8, both, medium: A list of friends does not identify whom the child may be with or may recently have spoken to. The card also omits the details of relatives that UK police may request.",
+          "resolution": "No change. Step 7 says to ask friends and relatives, and step 9 asks for all that the reader knows."
+        },
+        {
+          "text": "Step 8, both, medium: Frequently visited places do not necessarily include the child's favorite hangouts or places where the child feels comfortable. Those search leads are not requested explicitly.",
+          "resolution": "No change. The places that the child often visits are the useful form of this question."
+        },
+        {
+          "text": "Step 8, both, low: The card does not prompt the reader to identify personal items carried at the time of disappearance by their brands or logos. It also omits examples such as a phone, backpack, jewelry and headphones that could help recall.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The list of things is sufficient, and the police ask for details."
+        },
+        {
+          "text": "Step 8, both, medium: The missing-vehicle instruction omits the condition that the child had access to the vehicle. It also omits the qualification to provide the details if known and the request for distinguishing marks such as dents or stickers.",
+          "resolution": "No change. A vehicle without a connection to the child is not missing for the reader. Special marks are a detail for the police."
+        },
+        {
+          "text": "Step 8, ru, low: “Автомобиль” is narrower than “vehicle” in the English card and the source. A reader may exclude another type of vehicle the child could have used.",
+          "resolution": "No change. The step asks for the license plate, make and model, so the car is the main case. Step 9 asks for other missing things."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits possible travel routes and modes of transport, which the source explicitly asks families to report.",
+          "resolution": "No change. Step 9 asks for all that the reader knows. The police ask about possible routes."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not ask about the child's normal routine, recent changes, unusual behavior or unusual circumstances. The general request to report problems does not clearly cover these observations.",
+          "resolution": "No change. Step 9 asks for all that the reader knows and names problems at home, at school and with friends."
+        },
+        {
+          "text": "Step 9, both, medium: The card asks only about custody disputes. It omits other custody issues, court-ordered visitation rules and the instruction to provide the other parent's contact information when applicable.",
+          "resolution": "No change. Disputes about custody name the problem, and the police ask for the other parent."
+        },
+        {
+          "text": "Step 9, both, medium: The reference to violence does not explicitly cover emotional, physical and sexual abuse. A reader may omit abuse that they do not describe as violence.",
+          "resolution": "No change. Violence and other problems at home cover abuse in plain words."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits prior involvement with child protection services, including when and why it occurred, and prior involvement with the juvenile justice system.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The agencies differ between countries, and the police ask for these facts."
+        },
+        {
+          "text": "Step 9, both, medium: The card asks about earlier disappearances without explicitly asking whether the child previously ran away or what happened on those occasions.",
+          "resolution": "No change. Earlier disappearances include the times when the child ran away."
+        },
+        {
+          "text": "Step 9, both, low: The general reference to arguments omits the more specific question about recent arguments between the child and the reader or another family member.",
+          "resolution": "No change. The step names arguments and problems at home."
+        },
+        {
+          "text": "Step 9, both, medium: The source asks the reader to check what is missing or unexpectedly still present in the child's room or home before officers arrive. The card only asks the reader to report missing items or that nothing is missing, which can overlook an important item left behind when other items are gone.",
+          "resolution": "No change. The step asks for missing things and says that nothing missing is also a fact."
+        },
+        {
+          "text": "Step 0, ru, low: The interface translates “Try the sound again” as “Включить звук снова,” which suggests that sound will be restored rather than that the app will attempt playback again. The distinction matters after a sound failure.",
+          "resolution": "No change. This text belongs to the app interface and not to the card. It is reported separately."
+        }
+      ]
     }
   ],
   "decision": null

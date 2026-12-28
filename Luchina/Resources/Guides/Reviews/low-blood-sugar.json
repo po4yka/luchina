@@ -1,5 +1,5 @@
 {
-  "content": "2838b85bea11f0ac",
+  "content": "5e7da3c5c265b0a2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -532,6 +532,614 @@
         {
           "text": "Step 2, both, low: The Russian text says to tell the operator if the person has not 'fully' recovered (полностью) within 10 minutes; the English says 'have not recovered'.",
           "resolution": "No change, left out on purpose. A person who recovered only in part still needs help; the Russian text is on the safer side."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "53d938c3937bd781",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The source makes no recovery within 10 minutes after glucagon a reason to call the emergency number; the card says only to tell the operator. A reader whose call from step 1 has already ended is not told to call again, and the word operator is not introduced before.",
+          "resolution": "No change, left out on purpose. The reader is on the call from step 1, and the operator decides the next act."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian condition is 'не пришёл в себя полностью за 10 минут' (not fully recovered), but the English text and the source say 'have not recovered'. The Russian threshold is stricter than the English one.",
+          "resolution": "No change, left out on purpose. Without this word the Russian verb means only to wake up; the reader tells the operator in the same case."
+        },
+        {
+          "text": "Step 2, both, low: The instruction not to leave the person alone is inside a step that starts with the condition that the reader can give glucagon. A reader without glucagon can skip the step and miss it, and no step says what to do with an unconscious person while waiting without glucagon.",
+          "resolution": "No change, the card already covers this. Step 1 sends the reader to the card on an unconscious person, which tells the helper to stay until help arrives."
+        },
+        {
+          "text": "Step 3, both, low: The ban 'If it is not low, give no sugar' is an inference. One source says to treat if low, but the NHS self-treatment text says to take sugar for symptoms of a hypo or for a reading below 4 mmol/L.",
+          "resolution": "No change, left out on purpose. The reader cannot separate the signs from other causes when the measured value is normal; the step then gives the call."
+        },
+        {
+          "text": "Step 3, both, low: The list of signs reads as complete, but it omits signs from the source such as irritability or anxiety, tingling lips, palpitations, weakness and blurred vision.",
+          "resolution": "No change, left out on purpose. The list has the signs that a helper can see or hear first."
+        },
+        {
+          "text": "Step 3, both, low: Steps 3, 5 and 6 say only 'call' ('звоните') without saying whom. The emergency number is named only in step 1, which a reader with an awake person can skip.",
+          "resolution": "No change, the card already covers this. Step 1 names the emergency service."
+        },
+        {
+          "text": "Step 4, both, low: The amount is given only for tablets and only for diabetes. The general amount of 15-20 g, 50-100 mL for a sugary drink and 2 tubes of gel are missing, so a reader who helps a malnourished person or has only a drink or gel gets no clear amount.",
+          "resolution": "No change, left out on purpose. The card gives household amounts, because a reader cannot measure grams or millilitres in an emergency."
+        },
+        {
+          "text": "Step 4, both, low: 'Part in the cheek' ('часть за щеку') does not say that the other part is swallowed, and at the end of a long list it is not clear that it applies only to the gel.",
+          "resolution": "No change, left out on purpose. The words follow the gel directly, and the step is for a person who can swallow safely."
+        },
+        {
+          "text": "Step 4, both, low: The option for a child who responds but does not cooperate with swallowing, half a teaspoon of table sugar (2.5 g) under the tongue, is missing, although the card also refers to children in step 1.",
+          "resolution": "No change, left out on purpose. A child who cannot swallow safely gets nothing by mouth in this card, which is the safer side."
+        },
+        {
+          "text": "Step 5, both, low: The sentence has two nested conditions ('If they do not respond as usual, call at once if ...'), which a stressed reader can misread. It also implies glucagon for a person who is awake but responds poorly, while step 2 allows it only for an unconscious person.",
+          "resolution": "No change, left out on purpose. Both conditions are in the NHS passage. The card for a person without response comes first."
+        },
+        {
+          "text": "Step 5, ru, low: 'Уколоть глюкагон' is wrong government of the verb: 'уколоть' takes the person as its object. 'Вколоть глюкагон' or 'ввести глюкагон' is correct.",
+          "resolution": "Corrected. The Russian text now uses the correct verb."
+        },
+        {
+          "text": "Step 6, both, low: The step says to call twice for the same condition ('no better'), first at once and then again after the second check, with the repeat sugar between them. A stressed reader can be unsure whether to call now or after the second dose.",
+          "resolution": "No change, left out on purpose. The first call is for no improvement after 15 minutes. The second one is for a person who was better at that time."
+        },
+        {
+          "text": "Step 6, both, low: If the person is no better after 15 minutes but the measured sugar is not below 4 mmol/L, the card gives no repeat sugar. The RCUK passage repeats oral glucose when symptoms are still present and not improving, without a condition on the reading.",
+          "resolution": "No change, left out on purpose. A person who is no better gets the call at once, and the operator decides on more sugar when the measured value is normal."
+        },
+        {
+          "text": "Step 6, both, low: 'Check after 10 minutes' does not say what to check, and there is no instruction if the person feels better but the sugar is still below 4 mmol/L at that second check.",
+          "resolution": "No change, left out on purpose. Step 7 gives the condition for food, and a value below the limit keeps the reader in this step."
+        },
+        {
+          "text": "Step 6, ru, low: 'Если сахар меньше 4 ммоль/л (70 мг/дл) или измерить не получается и не лучше' has no comma before 'или' and can be read as '(low or not measured) and no better', so a person who feels better but is still low would get no second sugar. The English comma separates the two cases.",
+          "resolution": "Corrected. The Russian text now has two sentences: one for a low value and one for a value that the reader cannot measure."
+        },
+        {
+          "text": "Step 8, both, low: The advice to see a doctor is only for people without diabetes. The source also gives it to people with diabetes who had a severe, frequent or night-time hypo, which applies after steps 1 and 2.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ae6e29b225e1fd0e",
+      "findings": [
+        {
+          "text": "Card, both, medium: The title mentions only diabetes, although the scope also includes chronic malnutrition. A reader may overlook the card when the person does not have diabetes.",
+          "resolution": "No change, left out on purpose. The title names the usual case, and the first line names the other group."
+        },
+        {
+          "text": "Card, both, medium: The scope extends suspicion in people with chronic malnutrition to any sudden sign of low blood sugar. RCUK requires sudden impaired responsiveness or behavioural change in this group.",
+          "resolution": "No change, left out on purpose. A helper cannot separate the signs, and a check of the blood sugar does no harm."
+        },
+        {
+          "text": "Card, both, medium: The scope requires sudden symptoms and excludes a person with diabetes who has a measured low reading without symptoms. NHS recommends treatment for symptoms or a reading below 4 mmol/L.",
+          "resolution": "No change, the card already covers this. The step on measurement applies to each low value."
+        },
+        {
+          "text": "Card, ru, low: The phrase «плохая реакция или её отсутствие» is vague. It does not clearly identify a reduced or absent response to other people.",
+          "resolution": "No change, left out on purpose. The words stand next to strange behaviour and mean the response to other people."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the initial check that the scene is safe.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. The card on an unconscious person starts with this check."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the recommendation to use a speakerphone when calling for help, especially when alone.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not tell the rescuer to follow the emergency operator's CPR instructions. The contents of the linked CPR cards are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The CPR cards have this instruction."
+        },
+        {
+          "text": "Step 1, both, high: The recovery position is left entirely to another card. A reader who continues directly to step 2 can miss the instruction to place the unconscious person on their side before giving glucagon.",
+          "resolution": "No change, the card already covers this. The step sends the reader to the card on an unconscious person first and only then to the next step."
+        },
+        {
+          "text": "Step 1, both, medium: The referral to the recovery-position card covers only people who do not respond. RCUK also recommends the recovery position for people with reduced responsiveness who do not meet CPR criteria.",
+          "resolution": "No change, left out on purpose. The step sends a person with a reduced response to the call; the operator gives the position."
+        },
+        {
+          "text": "Step 1, both, high: The card does not state the warning against moving a person with trauma into the recovery position. It also does not explain that agonal breathing excludes this position, and the linked card cannot be checked.",
+          "resolution": "No change, the card already covers this. The card on an unconscious person has both conditions."
+        },
+        {
+          "text": "Step 1, both, medium: The card requires an immediate emergency call for anyone who cannot swallow safely, even if responsive. The passages prohibit unsafe oral treatment but do not explicitly make swallowing difficulty alone an emergency-call criterion.",
+          "resolution": "No change, left out on purpose. A person who cannot swallow cannot get sugar at home, so the call is the safer side."
+        },
+        {
+          "text": "Step 1, both, low: The warning against putting sugar in the mouth omits the reason that an unresponsive person can aspirate it.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 2, both, high: The glucagon instruction applies to any unconscious, normally breathing person within the broad card scope. NHS specifies severe low blood sugar with unconsciousness, and the passages do not establish glucagon treatment for chronic malnutrition alone.",
+          "resolution": "No change, left out on purpose. The step is only for a person who has a glucagon injection, which a doctor gives for diabetes."
+        },
+        {
+          "text": "Step 2, both, low: The wording restricts treatment to the person's own glucagon injection. NHS says to give a glucagon injection if one is available and the rescuer knows how to use it.",
+          "resolution": "No change, left out on purpose. The injection that a home has is the one of this person."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to give sugar after waking omits the NHS condition that recovery starts within 10 minutes of the injection. It also gives no specific food or drink example at this point.",
+          "resolution": "No change, left out on purpose. The step gives sugar as soon as the person can swallow safely, and the next steps have the examples."
+        },
+        {
+          "text": "Step 2, both, high: After 10 minutes without recovery, the card says only to tell the operator. This assumes the initial call is still connected and gives no instruction to call again if the operator is no longer available.",
+          "resolution": "No change, left out on purpose. The first step makes the call, and the operator stays on the line for an unconscious person."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not clearly separate the unconscious-person pathway from steps 3 to 6. A reader may proceed to oral treatment checks while the person remains unconscious or give another initial dose immediately after giving sugar on recovery.",
+          "resolution": "No change, the card already covers this. Each step starts with its condition: unconscious in step 2, awake in step 4."
+        },
+        {
+          "text": "Step 2, ru, low: «Умеете колоть его глюкагон» is awkward and colloquial. It is less clear than saying that the rescuer knows how to give the glucagon injection.",
+          "resolution": "No change, left out on purpose. The words are short and usual in speech."
+        },
+        {
+          "text": "Step 2, ru, low: «Не пришёл в себя полностью» can be understood as failure to regain full consciousness. The English text and NHS refer more generally to failure to recover.",
+          "resolution": "No change, left out on purpose. The Russian text is on the safer side."
+        },
+        {
+          "text": "Step 3, both, medium: The symptom list omits anxiety or irritability, tingling lips, palpitations, tiredness or weakness, and changes in vision. A reader may fail to recognise low blood sugar when these are the presenting symptoms.",
+          "resolution": "No change, left out on purpose. The list has the signs that a helper can see or hear first."
+        },
+        {
+          "text": "Step 3, both, medium: Seizures appear alongside ordinary symptoms without identifying them, together with unconsciousness, as signs of severe low blood sugar.",
+          "resolution": "No change, left out on purpose. The order of the signs does not change the act; step 1 has the person without response."
+        },
+        {
+          "text": "Step 3, both, low: The card does not identify a blood glucose meter or explain that RCUK specifies a capillary blood sugar measurement. It also omits the general restriction on using equipment without training or emergency-service direction.",
+          "resolution": "No change, left out on purpose. A person with diabetes knows the meter."
+        },
+        {
+          "text": "Step 3, both, medium: The categorical instruction to give no sugar if the reading is not low is stronger than the passages. NHS also lists symptoms alone as a treatment criterion for people with diabetes, while RCUK says to treat a measured low value.",
+          "resolution": "No change, left out on purpose. A normal value has another cause, and the step then gives the call."
+        },
+        {
+          "text": "Step 3, both, low: The spoken threshold can sound as though 70 mg/dL itself qualifies as low because the comparison is stated only before the first unit. The same ambiguity occurs in the spoken instructions in steps 6 and 7.",
+          "resolution": "No change, left out on purpose. The second value is the same limit in the other unit."
+        },
+        {
+          "text": "Step 3, ru, low: «Спутанность» is incomplete and may be unclear to an untrained reader. «Спутанность сознания» identifies the symptom more clearly.",
+          "resolution": "No change, left out on purpose. The short word is usual, and strange behaviour is in the first line."
+        },
+        {
+          "text": "Step 3, ru, low: «Если он не низкий» has an ambiguous pronoun because both the person and «сахар» are masculine. Repeating «уровень сахара» would make the condition explicit.",
+          "resolution": "No change, left out on purpose. The sentence before it is about the sugar."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the RCUK dose of 15–20 g of glucose or dextrose. Five tablets is supported by NHS for diabetes, but the card gives no tablet dose for a person with chronic malnutrition without diabetes.",
+          "resolution": "No change, left out on purpose. The card gives the number of tablets of the NHS for diabetes. The other source gives grams, which a reader cannot count in tablets."
+        },
+        {
+          "text": "Step 4, both, low: Dextrose tablets are omitted as an explicitly named alternative to glucose tablets.",
+          "resolution": "No change, left out on purpose. Dextrose is glucose."
+        },
+        {
+          "text": "Step 4, both, medium: The card presents tablets, dietary sugars and gel as interchangeable first choices. RCUK prioritises tablets, recommends dietary sugars when tablets are unavailable and recommends gel when oral glucose is unavailable.",
+          "resolution": "No change, the card already covers this. The tablets are first, and the other products follow after the word or."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the RCUK quantity of 50–100 mL for juice or a sugar-containing drink. NHS supports a small glass for diabetes, but the card gives no quantity at all for the sugary drink.",
+          "resolution": "No change, left out on purpose. The card gives household amounts."
+        },
+        {
+          "text": "Step 4, both, medium: The card gives no glucose gel dose. NHS specifies two tubes for self-treatment in diabetes.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 4, both, high: The gel instruction says only that part goes in the cheek. It omits that part must be held there and part swallowed, leaving the reader unsure how to administer the rest.",
+          "resolution": "Corrected. The step now says to hold part of the gel in the cheek and to swallow part."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the option for a responsive child who will not cooperate with swallowing oral glucose. RCUK says to consider half a teaspoon of table sugar (2.5 g) under the tongue and explicitly excludes unresponsive children.",
+          "resolution": "No change, left out on purpose. A person who cannot swallow safely gets nothing by mouth in this card, which is the safer side."
+        },
+        {
+          "text": "Step 4, both, low: The list of alternatives can be read as requiring a combination of sweets and drinks because the quantities are separated mainly by commas. It should be clear that the reader selects one treatment option.",
+          "resolution": "No change, left out on purpose. The list has the word or."
+        },
+        {
+          "text": "Step 4, ru, low: «Гель с глюкозой, часть за щеку» is an incomplete instruction with no verb for the second action. It does not clearly tell the reader what to do with the gel.",
+          "resolution": "Corrected. The Russian text now has the verbs."
+        },
+        {
+          "text": "Step 5, both, high: The immediate-call instruction for abnormal responsiveness with alcohol use or unavailable glucagon comes after measurement and oral treatment. NHS calls for immediate action when these conditions are present, so the sequence can delay the call.",
+          "resolution": "No change, left out on purpose. The sugar takes seconds and comes first; the call follows in the next step."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the qualification that very low blood sugar is suspected. Its call criteria can therefore apply to any unusual response in the wider card scope.",
+          "resolution": "No change, left out on purpose. The first line of the card has this condition."
+        },
+        {
+          "text": "Step 5, both, medium: The phrase 'cannot give glucagon' does not explicitly distinguish an unavailable injection from not knowing how to use it. It may also imply that a rescuer should inject a responsive person, although the supplied injection instructions concern unconsciousness.",
+          "resolution": "No change, left out on purpose. The act is the same in both cases."
+        },
+        {
+          "text": "Step 5, ru, low: «Пил алкоголь» can refer to drinking at any time in the past. The English wording more clearly suggests drinking associated with the current episode.",
+          "resolution": "No change, left out on purpose. The step is about the present condition."
+        },
+        {
+          "text": "Step 6, both, medium: The card makes repeat treatment depend on a low reading whenever measurement is possible. RCUK also instructs the rescuer to repeat oral glucose after 15 minutes if symptoms persist without improvement, without stating that a low repeat reading is required.",
+          "resolution": "No change, left out on purpose. A person who is no better gets the call at once, and the operator decides on more sugar when the measured value is normal."
+        },
+        {
+          "text": "Step 6, both, medium: The repeat-dose instruction requires safe swallowing but does not repeat the requirement that the person be awake. The instruction to return to step 1 if they stop responding comes only after the repeat dose and another waiting period.",
+          "resolution": "No change, the card already covers this. The last sentence of the step has the person without response."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to return to step 1 if responsiveness or swallowing deteriorates appears at the end of the timed sequence. A reader may wait for the next check instead of acting immediately when the person becomes unresponsive.",
+          "resolution": "No change, left out on purpose. The sentence has no time, so it applies in the full step."
+        },
+        {
+          "text": "Step 6, both, medium: The second check is described only as 'check' without explicitly saying to measure blood sugar again if possible. The card also gives no clear next action if the second reading remains low despite some symptom improvement.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. Step 7 gives the limit for food, so a low value keeps the reader in this step."
+        },
+        {
+          "text": "Step 6, both, low: The single timer marker follows instructions containing both a 15-minute interval and a 10-minute interval. The supplied interface text does not establish which interval the timer starts or how to time the second check.",
+          "resolution": "No change, left out on purpose. The app shows the time on the button of the timer."
+        },
+        {
+          "text": "Step 6, both, low: The card does not explicitly say that the 15 minutes start after the first sugar treatment and the 10 minutes after the repeat treatment. An intervening emergency call can make the starting points unclear.",
+          "resolution": "No change, left out on purpose. The step follows the sugar."
+        },
+        {
+          "text": "Step 6, ru, low: «Так же — если измерить нельзя и не лучше» leaves the action implicit. A stressed reader may be unsure whether to repeat the sugar, repeat the call or do both.",
+          "resolution": "Corrected. The Russian text now says to give sugar."
+        },
+        {
+          "text": "Step 7, both, medium: A reading of exactly 4 mmol/L or 70 mg/dL falls between the card's repeat-treatment and food thresholds. The passages use strict comparisons too, but the card leaves the reader without a clear action at this boundary.",
+          "resolution": "No change, left out on purpose. The sources have the same strict limits."
+        },
+        {
+          "text": "Step 7, both, medium: The sequence places food after the 15-minute check and potentially another 10-minute check. RCUK recommends a light snack following symptom recovery, which it describes as 5–10 minutes after sugar intake.",
+          "resolution": "No change, left out on purpose. The condition for food is the improvement, not a time."
+        },
+        {
+          "text": "Step 7, both, low: The instruction says only to give food and omits the purpose of choosing something that keeps blood sugar up for longer. NHS also allows the next meal if it is due.",
+          "resolution": "No change, left out on purpose. The examples show the kind of food."
+        },
+        {
+          "text": "Step 8, both, medium: The driving warning omits the instruction to check blood sugar before each journey and every two hours while driving. The 45-minute waiting period alone does not convey these checks.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits medical follow-up for people with diabetes who have frequent, severe or night-time episodes, or who do not consistently recognise their symptoms. The wording may suggest that only people without diabetes need follow-up.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        },
+        {
+          "text": "Step 8, both, low: The advice for people without diabetes does not specify that it concerns symptoms of low blood sugar or that the consultation is non-urgent. The terse wording may leave the reader unsure when to seek care.",
+          "resolution": "No change, left out on purpose. The sentence before it is about recovery from low sugar."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5e7da3c5c265b0a2",
+      "findings": [
+        {
+          "text": "Card, both, low: The title mentions diabetes only. A reader helping someone with chronic malnutrition but no diabetes may overlook the card.",
+          "resolution": "No change, left out on purpose. The title names the usual case, and the first line names the other group."
+        },
+        {
+          "text": "Card, both, medium: The scope includes any sudden signs of low blood sugar in a person with chronic malnutrition. The RCUK suspicion criterion for that group specifically requires sudden impaired responsiveness or behavioural change.",
+          "resolution": "No change, left out on purpose. A helper cannot separate the signs, and a check of the blood sugar does no harm."
+        },
+        {
+          "text": "Card, ru, low: «Плохая реакция» is vague and could mean an adverse reaction to something. It does not clearly describe reduced responsiveness to other people.",
+          "resolution": "No change, left out on purpose. The words stand next to strange behaviour and mean the response to other people."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the initial check for scene safety.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. The card on an unconscious person starts with this check."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the recommendation to use a speakerphone when calling for help, especially if alone.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 1, both, medium: The card makes inability to swallow safely an independent reason to call immediately, even if the person responds normally. The supplied hypoglycaemia passages do not explicitly give this independent call criterion.",
+          "resolution": "No change, left out on purpose. A person who cannot swallow cannot get sugar at home, so the call is the safer side."
+        },
+        {
+          "text": "Step 1, both, medium: The card refers readers to another card without explicitly telling them to put the unconscious person who breathes normally into the recovery position before giving glucagon. The contents of the linked card are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The step sends the reader to the card on an unconscious person first and only then to the next step."
+        },
+        {
+          "text": "Step 1, both, medium: The recovery-position referral covers only people who do not respond. RCUK also recommends the position for people with decreased responsiveness who do not meet CPR criteria.",
+          "resolution": "No change, left out on purpose. The step sends a person with a reduced response to the call; the operator gives the position."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not state the exception against moving a person with trauma into the recovery position. It is unclear whether the linked card supplies this warning.",
+          "resolution": "No change, the card already covers this. The card on an unconscious person has both conditions."
+        },
+        {
+          "text": "Step 1, both, medium: The CPR instruction omits the direction to follow the emergency call handler's CPR instructions. The linked CPR cards cannot be checked from the supplied material.",
+          "resolution": "No change, the card already covers this. The CPR cards have this instruction."
+        },
+        {
+          "text": "Step 1, both, low: The prohibition on putting anything in the mouth is clear, but the card omits the reason that oral sugar can enter the airway in an unresponsive person.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 2, both, medium: The card specifies the person's own glucagon injection. The NHS passage says to give an available glucagon injection if the rescuer knows how to use it and does not specify ownership.",
+          "resolution": "No change, left out on purpose. The injection that a home has is the one of this person."
+        },
+        {
+          "text": "Step 2, ru, low: «Умеете колоть его глюкагон» is awkward and may suggest general injection skills. The English and NHS wording refer to knowing how to use the particular glucagon injection.",
+          "resolution": "No change, left out on purpose. The words are short and usual in speech."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to give sugar once the person is awake and can swallow omits the NHS condition that recovery starts within 10 minutes of the glucagon injection. It also does not clearly restrict this instruction to recovery after glucagon.",
+          "resolution": "No change, left out on purpose. The step gives sugar as soon as the person can swallow safely, and the next steps have the examples."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to tell the operator after 10 minutes assumes that the original call is still connected. The NHS requires an emergency call if the person has not recovered within 10 minutes, and the card gives no instruction to call again if disconnected.",
+          "resolution": "No change, left out on purpose. The first step makes the call, and the operator stays on the line for an unconscious person."
+        },
+        {
+          "text": "Step 2, ru, low: «Не пришёл в себя полностью» explicitly requires full recovery of consciousness at 10 minutes. The English says 'not recovered', and the NHS separately distinguishes starting to recover from being fully recovered.",
+          "resolution": "No change, left out on purpose. The Russian text is on the safer side."
+        },
+        {
+          "text": "Step 2, both, medium: There is no clear exit from the glucagon treatment sequence. A reader may continue to steps 3 and 4 and give another immediate dose of sugar after already giving sugar on recovery.",
+          "resolution": "No change, the card already covers this. Each step starts with its condition: unconscious in step 2, awake in step 4."
+        },
+        {
+          "text": "Step 3, both, low: The symptom list omits anxiety or irritability, tingling lips, palpitations, tiredness or weakness, and changes in vision. Its wording can make the abbreviated list sound exhaustive.",
+          "resolution": "No change, left out on purpose. The list has the signs that a helper can see or hear first."
+        },
+        {
+          "text": "Step 3, both, medium: Seizures are listed alongside ordinary symptoms without identifying them as a sign of severe low blood sugar. Loss of consciousness is also not identified in the symptom list as a severe sign.",
+          "resolution": "No change, left out on purpose. The order of the signs does not change the act; step 1 has the person without response."
+        },
+        {
+          "text": "Step 3, ru, low: «Спутанность» lacks the identifying word «сознания», which would make the meaning of confusion clearer to an untrained reader.",
+          "resolution": "No change, left out on purpose. The short word is usual, and strange behaviour is in the first line."
+        },
+        {
+          "text": "Step 3, both, low: The measurement instruction omits the RCUK specification to measure capillary blood sugar with a blood glucose meter when feasible.",
+          "resolution": "No change, left out on purpose. A person with diabetes knows the meter."
+        },
+        {
+          "text": "Step 3, both, medium: The absolute instruction to give no sugar if the reading is not low is stronger than the passages establish. RCUK directs treatment for a low reading, while the NHS self-treatment instructions allow symptoms or a low reading as the trigger.",
+          "resolution": "No change, left out on purpose. A normal value has another cause, and the step then gives the call."
+        },
+        {
+          "text": "Step 3, both, low: The spoken wording can make 70 mg/dL sound like an exact value instead of a second threshold governed by 'below'. The same ambiguity recurs in the spoken versions of steps 6 and 7, where the comparison direction also matters.",
+          "resolution": "No change, left out on purpose. The second value is the same limit in the other unit."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the RCUK oral glucose or dextrose dose of 15–20 g. Five tablets is supported by the NHS for diabetes, but the card gives no tablet dose at all for someone with chronic malnutrition without diabetes.",
+          "resolution": "No change, left out on purpose. The card gives the number of tablets of the NHS for diabetes. The other source gives grams, which a reader cannot count in tablets."
+        },
+        {
+          "text": "Step 4, both, low: The card omits dextrose tablets as an explicitly named alternative. A reader with tablets labelled dextrose may not recognise them as suitable.",
+          "resolution": "No change, left out on purpose. Dextrose is glucose."
+        },
+        {
+          "text": "Step 4, both, medium: The card presents tablets, dietary sugars and gel as equal choices for everyone. RCUK gives tablets first, dietary sugars if tablets are unavailable, and gel if oral glucose is unavailable, although the NHS lists alternatives for diabetes self-treatment.",
+          "resolution": "No change, the card already covers this. The tablets are first, and the other products follow after the word or."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the RCUK quantity of 50–100 mL for juice or a sugar-containing drink. The NHS supports a small glass for diabetes self-treatment, but the card gives no clear quantity for the sugary drink and extends the examples to chronic malnutrition.",
+          "resolution": "No change, left out on purpose. The card gives household amounts."
+        },
+        {
+          "text": "Step 4, both, medium: The card explains how to take glucose gel but gives no quantity. The NHS specifies two tubes for diabetes self-treatment.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 4, both, low: The gel instruction does not explicitly say that the person receiving treatment should hold and swallow the gel. The change from instructions for the rescuer to instructions for the patient can confuse a stressed reader.",
+          "resolution": "No change, left out on purpose. The words follow the gel, and only the person with low sugar takes it."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the NHS example of four large jelly babies, which provides a counted alternative to a handful of sweets.",
+          "resolution": "No change, left out on purpose. The card gives a household amount for any sweets with sugar."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the option for a child who is uncooperative with swallowing oral glucose but is still responsive. RCUK says to consider half a teaspoon of table sugar (2.5 g) under the tongue in this specific situation.",
+          "resolution": "No change, left out on purpose. A person who cannot swallow safely gets nothing by mouth in this card, which is the safer side."
+        },
+        {
+          "text": "Step 5, both, high: The immediate emergency call for abnormal responsiveness with alcohol use or unavailable glucagon comes after measurement and oral treatment. A reader may delay the call while completing steps 3 and 4.",
+          "resolution": "No change, left out on purpose. The sugar takes seconds and comes first; the call follows in the next step."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the NHS condition that very low blood sugar is suspected. As written, this call rule can apply even after a reading that is not low.",
+          "resolution": "No change, left out on purpose. The first line of the card has this condition."
+        },
+        {
+          "text": "Step 5, both, medium: 'Cannot give glucagon' does not explicitly identify the two NHS conditions of having no injection available and not knowing how to use it. It may also be read as a reason to try glucagon in someone who is responding abnormally but is still conscious.",
+          "resolution": "No change, left out on purpose. The act is the same in both cases."
+        },
+        {
+          "text": "Step 5, ru, low: «Пил алкоголь» has no clear time reference and can refer to drinking at some point in the past. The English 'have been drinking' more clearly suggests recent drinking.",
+          "resolution": "No change, left out on purpose. The step is about the present condition."
+        },
+        {
+          "text": "Step 6, both, low: The card fixes the first check at 15 minutes and omits the NHS option to check after 10–15 minutes. Fifteen minutes is within that range and matches the RCUK timing for repeating glucose.",
+          "resolution": "No change, left out on purpose. Fifteen minutes is in the range of both sources."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not clearly state that the first interval starts after sugar intake and the second starts after the repeat dose. The intervening call instruction and a single timer marker for two different intervals can make the timing unclear.",
+          "resolution": "No change, left out on purpose. The step follows the sugar."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to give sugar without a measurement if the person is no better does not repeat the requirement that they must be awake and able to swallow safely. The instruction to return to step 1 comes after the repeat dose and another 10-minute wait.",
+          "resolution": "No change, left out on purpose. The sentence before it has this condition, and the last sentence of the step sends a person who cannot swallow to step 1."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to return to step 1 if responsiveness or safe swallowing is lost appears only at the end of the timed sequence. It should be clear that loss of responsiveness requires immediate action at any time, without waiting for a timer.",
+          "resolution": "No change, left out on purpose. The sentence has no time, so it applies in the full step."
+        },
+        {
+          "text": "Step 6, both, medium: For a measured reading that is no longer low but symptoms that persist without improvement, the card directs a call without repeating glucose. RCUK specifies persistent symptoms without improvement after 15 minutes as the repeat-dose criterion, while the NHS uses a reading still below 4 mmol/L.",
+          "resolution": "No change, left out on purpose. A person who is no better gets the call at once, and the operator decides on more sugar when the measured value is normal."
+        },
+        {
+          "text": "Step 6, both, medium: The second check does not explicitly say to measure blood sugar again. A reader could check symptoms alone and miss a reading that remains low despite improvement.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. Step 7 gives the limit for food, so a low value keeps the reader in this step."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives no clear next action if the second check still shows low blood sugar but the person feels better. The call instruction depends on lack of improvement, and step 7 requires a reading above the threshold.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. Step 7 gives the limit for food, so a low value keeps the reader in this step."
+        },
+        {
+          "text": "Step 6, ru, low: «Не лучше — звоните» omits the explicit urgency of the English 'call at once' at the first check. This difference also appears in the spoken text.",
+          "resolution": "No change, left out on purpose. The Russian imperative has no delay; the word was removed to stay below the maximum length."
+        },
+        {
+          "text": "Step 6, ru, low: «Дайте и без измерения» omits the object of the verb. Repeating «сладкое» would make the instruction clearer, especially in speech.",
+          "resolution": "No change, left out on purpose. The sentence before it names the sugar."
+        },
+        {
+          "text": "Step 7, both, medium: A reading exactly equal to 4 mmol/L or 70 mg/dL falls outside both the repeat-treatment condition and the food condition. The NHS also uses strict comparisons, but the card leaves readers without a clear next action at equality.",
+          "resolution": "No change, left out on purpose. The sources have the same strict limits."
+        },
+        {
+          "text": "Step 7, both, medium: The placement of the food instruction after the timed checks may make readers wait 15 or even 25 minutes despite earlier recovery when measurement is unavailable. RCUK recommends a light snack following recovery from symptoms, described as 5–10 minutes after sugar intake.",
+          "resolution": "No change, left out on purpose. The condition for food is the improvement, not a time."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to give food does not explicitly require that the person is awake and can swallow safely. 'Better' can describe partial recovery while swallowing remains unsafe.",
+          "resolution": "No change, left out on purpose. The last sentence of step 6 sends a person who cannot swallow to step 1."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the purpose of choosing food that keeps blood sugar up for longer and the option of the person's next meal if it is due.",
+          "resolution": "No change, left out on purpose. The examples show the kind of food."
+        },
+        {
+          "text": "Step 7, both, low: The card applies the above-70 mg/dL threshold to the recovery food decision. RCUK gives that figure for identifying low blood sugar, while the NHS recovery instruction specifies only above 4 mmol/L.",
+          "resolution": "No change, left out on purpose. The second value is the same limit in the other unit, as in step 3."
+        },
+        {
+          "text": "Step 8, both, medium: The driving warning omits the NHS instructions to check blood sugar before each journey and every two hours while driving. A reader may interpret the 45-minute wait as the only requirement.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits medical follow-up for people with diabetes who have had severe, frequent or night-time episodes or who do not always recognise their symptoms. The wording may suggest that only people without diabetes need follow-up.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        },
+        {
+          "text": "Step 8, both, low: The instruction for someone without diabetes to see a doctor omits the condition that they have symptoms of low blood sugar and does not identify the advice as non-urgent.",
+          "resolution": "No change, left out on purpose. The sentence before it is about recovery from low sugar."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5e7da3c5c265b0a2",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: \"If it is not low, give no sugar\" is a prohibition that no passage gives. The NHS treats symptoms OR a reading below 4 mmol/L, so a person with clear symptoms and a borderline reading is refused sugar.",
+          "resolution": "No change, left out on purpose. A normal value has another cause, and the step then gives the call."
+        },
+        {
+          "text": "Step 6, both, low: If the second reading is not low but the person is no better, the card says to call but does not give sugar again. RCUK repeats glucose when symptoms persist after 15 minutes, with no condition on the reading.",
+          "resolution": "No change, left out on purpose. A person who is no better gets the call at once, and the operator decides on more sugar when the measured value is normal."
+        },
+        {
+          "text": "Step 4, both, low: The method for a child who will not swallow sugar but is responsive (half a teaspoon, 2.5 g, of table sugar under the tongue) is missing, although step 1 shows that the card also covers children.",
+          "resolution": "No change, left out on purpose. A person who cannot swallow safely gets nothing by mouth in this card, which is the safer side."
+        },
+        {
+          "text": "Step 4, both, low: The tablet number is given only \"for a person with diabetes\", so a reader who helps a malnourished person has no amount. RCUK gives 15-20 g for both groups.",
+          "resolution": "No change, left out on purpose. The card gives the number of tablets of the NHS for diabetes. The other source gives grams, which a reader cannot count in tablets."
+        },
+        {
+          "text": "Step 4, both, low: No amount is given for glucose gel; the NHS says 2 tubes.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card."
+        },
+        {
+          "text": "Step 4, both, low: \"Hold part in the cheek and swallow part\" comes after a colon at the end of the whole list, so a stressed reader can apply it to tablets, sweets or drinks. In the passage it applies only to the gel.",
+          "resolution": "No change, left out on purpose. Only a gel can stay in the cheek in this list, and the words follow it."
+        },
+        {
+          "text": "Step 4, both, low: The card shows all sugars as equal choices. RCUK gives an order: tablets first, then sweets, juice or a sugary drink, then gel.",
+          "resolution": "No change, the card already covers this. The tablets are first, and the other products follow after the word or."
+        },
+        {
+          "text": "Step 2, both, low: \"Tell the operator\" assumes that the call is still open. The passage says to call the emergency number if there is no recovery within 10 minutes, and the card does not say to call again if the call has ended.",
+          "resolution": "No change, left out on purpose. The first step makes the call, and the operator stays on the line for an unconscious person."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian text says \"не пришёл в себя полностью\" (not fully recovered) for the 10-minute limit, but the English text says only \"have not recovered\". The Russian condition is wider.",
+          "resolution": "No change, left out on purpose. The Russian text is on the safer side."
+        },
+        {
+          "text": "Step 5, both, low: The immediate call for a person who does not respond normally comes only after the sugar in step 4, although the text says \"at once\". A reader who works through the steps in order calls late.",
+          "resolution": "No change, left out on purpose. The sugar takes seconds and comes first; the call follows in the next step."
+        },
+        {
+          "text": "Step 5, both, low: The sentence has two \"if\" conditions around one command (\"If they do not respond as usual, call at once if ...\"; \"Если ..., сразу звоните, если ...\"). A stressed reader can miss that both conditions are necessary, or can read only the first.",
+          "resolution": "No change, left out on purpose. Both conditions are in the NHS passage."
+        },
+        {
+          "text": "Step 5, both, low: Step 5 names glucagon for a person who does not respond as usual, but step 2 allows the injection only for an unconscious person. The reader does not learn if glucagon is for a person who is awake but responds badly.",
+          "resolution": "No change, left out on purpose. The act is the same in both cases."
+        },
+        {
+          "text": "Step 6, ru, low: \"Не лучше — звоните\" loses \"at once\" from the English \"If they are no better, call at once\".",
+          "resolution": "No change, left out on purpose. The Russian imperative has no delay; the word was removed to stay below the maximum length."
+        },
+        {
+          "text": "Step 6, ru, low: \"Дайте и без измерения, если не лучше\" can mean \"give it without measuring\", also when a meter is available. The English text says \"if you cannot measure\".",
+          "resolution": "No change, left out on purpose. The step starts with the measurement, and the words permit the sugar only if the person is no better."
+        },
+        {
+          "text": "Step 6, both, low: \"Check after 10 minutes\" does not say what to check. The passage means the blood sugar, and the card also gives no action if the person feels better but the second repeat reading is still below 4 mmol/L.",
+          "resolution": "No change, left out on purpose. Left out for length in an urgent card. Step 7 gives the limit for food, so a low value keeps the reader in this step."
+        },
+        {
+          "text": "Step 6, both, low: The warning for a person who stops responding or cannot swallow is the last sentence of a long step that starts with \"After 15 minutes\". A reader can think that it applies only after the wait, not during it.",
+          "resolution": "No change, left out on purpose. The sentence has no time, so it applies in the full step."
+        },
+        {
+          "text": "Step 6, both, low: The card gives a fixed 15 minutes for the first check, but the NHS gives 10 to 15 minutes. The card uses the later limit.",
+          "resolution": "No change, left out on purpose. Fifteen minutes is in the range of both sources."
+        },
+        {
+          "text": "Step 3, both, low: Seizures are in the same list as hunger and sweating. The NHS separates them as a sign of severe low blood sugar, and the card does not say that they are more serious.",
+          "resolution": "No change, left out on purpose. The order of the signs does not change the act; step 1 has the person without response."
+        },
+        {
+          "text": "Step 3, both, low: The list omits several signs that a bystander can see or be told about: irritability or anxiety, tingling lips, palpitations, weakness and blurred vision. The card does not say that the list is incomplete.",
+          "resolution": "No change, left out on purpose. The list has the signs that a helper can see or hear first."
+        },
+        {
+          "text": "Step 1, both, low: The recovery position is not named in the card. It is only behind the link to the card \"Unconscious but breathing\", although both passages give it as a direct action.",
+          "resolution": "No change, the card already covers this. The step sends the reader to the card on an unconscious person first and only then to the next step."
+        },
+        {
+          "text": "Step 8, both, low: The advice to see a doctor is only for people without diabetes. The passage also sends people with diabetes to a doctor after severe, frequent or night-time episodes, or if they do not notice the symptoms.",
+          "resolution": "No change, left out on purpose. The card has the acts for the emergency, not the care after it."
+        },
+        {
+          "text": "Step 8, both, low: \"Without diabetes, see a doctor\" and \"Без диабета — к врачу\" are too short. The reader must guess that this means \"if the person does not have diabetes\".",
+          "resolution": "No change, left out on purpose. The scope names persons without diabetes, and the sentence is complete in speech."
+        },
+        {
+          "text": "Card, both, low: The title limits the card to diabetes, but the scope also includes long-term malnutrition. A reader who helps a malnourished person can skip the card.",
+          "resolution": "No change, left out on purpose. The title names the usual case, and the first line names the other group."
         }
       ]
     }

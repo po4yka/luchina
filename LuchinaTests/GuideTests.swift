@@ -260,7 +260,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("missing-relative", ["wait": 24]),
     ("carbon-monoxide-prevention", ["away": 6, "away-feet": 20]),
     ("light-and-heat-without-power", ["clear": 3, "clear-metre": 1, "away": 6, "away-feet": 20]),
-    ("medical-devices-without-power", ["away": 6, "pump": 48, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),
+    ("medical-devices-without-power", ["away": 6, "pump": 48, "hot": 37, "hot-f": 98.6, "weeks": 2, "away-feet": 20, "cold-low": 2, "cold-high": 8, "warm": 25, "days": 28]),
     ("power-cut", ["away-feet": 20, "away": 6]),
     ("sudden-confusion", ["window": 24]),
     ("altitude-sickness", ["high": 2500, "start": 6, "start-end": 10, "wait": 1, "down": 300, "down-end": 1000, "rest": 3, "rest-end": 4, "sleep": 500, "sleep-from": 3000]),

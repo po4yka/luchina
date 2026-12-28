@@ -609,7 +609,8 @@ extension SceneDrawing {
 
 private extension SceneDrawing {
     mutating func campEscape(_ t: Float, ember: Bool, wet: Bool) {
-        campPlot(.sand)
+        // The people walk near the rear edge, so the ground continues behind them.
+        campPlot(.sand, depth: 3.9)
         let p = V3(-0.268, 0, 0.031)
         campRing(p, radius: 0.721)
         campAsh(p)

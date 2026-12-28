@@ -619,6 +619,8 @@ extension SceneDrawing {
         }
         damagedHome([-0.744, 0, -0.499], fall: phase(t, 0.283, 0.591))
         downedLine([0.473, 0, -0.8])
+        // The marks show the route, because the person is small at this distance.
+        for n in 0 ... 9 { box([-0.919 + 0.2 * Float(n), 0.004, 1.66], [0.1, 0.012, 0.05], .teal) }
         // At this size, 10 metres from the wire is 1.58.
         currentWalker([-0.919, 0, 1.66], yaw: .pi / 2, travel: 1.8, t: t, size: 0.34)
     }
@@ -713,7 +715,7 @@ extension SceneDrawing {
         }
         // At this size, 10 metres from the wire is 2.32.
         currentWalker([-1.749, 0.568, -0.435], yaw: .pi / 2, travel: 0, t: 0, size: 0.5, signal: 0.28 * cut)
-        let phone = V3(-1.764, 0.949, 0.967)
+        let phone = V3(-1.45, 0.949, 1.15)
         box(phone, [0.717, 1.206, 0.085], .ink, radius: 0.041)
         box(phone + [0, 0, 0.045], [0.651, 1.076, 0.026], .porcelain, radius: 0.012)
         group(visible: !alternate) { d in
