@@ -874,6 +874,319 @@
           "resolution": "No change. The difference is small and does not change what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cc31f65eb19dcf95",
+      "findings": [
+        {
+          "text": "Title, both, minor: The title suggests that the attack has ended. Someone still under attack may overlook the immediate emergency instructions in step 1.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The scope describes harm that has already occurred. It may exclude someone facing an immediate threat who has not yet been physically hurt, although the sources also give emergency instructions for threats.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The examples may lead readers to overlook being restrained, drugged or otherwise incapacitated without obvious pain or injury. The general reference to other harm does not make these cases clear.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, major: The card has an urgency value of ‘soon’ even though it explicitly covers ongoing attacks and serious injuries. If the app uses this value to communicate priority or order results, it could suggest that immediate action can wait.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The presence of children alone becomes an emergency-call criterion for every attack in every region. The cited Swedish instruction gives this criterion specifically for violence or threats from someone close to the victim.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: ‘Can start again’ and ‘может повториться’ give no indication of how immediate or likely the danger must be. The sources describe an acute threat or a high risk that the attacker will return.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to call for a serious injury to the reader or another person is sensible but lacks direct support for that specific emergency threshold in the cited passages. The Toronto source recommends medical attention for any injury and an immediate emergency call for robbery.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, major: A person who has just been robbed and assaulted could conclude that an emergency call is unnecessary once the attacker leaves. The Toronto source calls for an immediate emergency call after robbery without the card's additional conditions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The first instruction orders an immediate call before the reader encounters the warning about unsafe calling. A frightened reader may act on the first sentence while the attacker can hear or see the call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: If calling is unsafe, the card directs the reader to leave without checking whether leaving is possible or safe. The Swedish operator asks whether the victim and children can reach safety. The card gives no alternative if they cannot.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: Taking the children is presented as unconditional. A reader could delay escape or move towards the attacker to collect a child. The source asks about the safety of both the victim and the children without ordering such a rescue.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, en, major: ‘With the children if there are any’ can include children elsewhere at the scene. The Russian instruction is narrower and refers to children who are with the reader.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: After telling someone to get away first, the card does not explicitly tell them to call as soon as they can do so safely. It also omits the option of seeking help from another person when the reader cannot make the call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The operator's example questions become a long list of information the caller must provide. The card does not say to give what is known, answer the operator's questions or avoid delaying the call to collect details.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The caller is not explicitly told to say whether they and the children are safe or whether they can reach safety. Reporting that children are present does not communicate their immediate danger.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The emergency-call list omits who attacked the victim, their relationship and the attacker's description. These details can help responders identify the attacker and assess the situation before arrival.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The general instruction to describe what happened does not draw attention to the type of violence, including pressure on the neck or sexual violence. The source specifically asks about these forms of violence.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The emergency-call list omits other people present, previous incidents and similar police calls, and any known intoxication or mental health problems of the attacker. The source identifies these as potentially useful assessment information.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The question about weapons loses the source's location qualifier. It is unclear whether the caller should report weapons at their current location, weapons carried by the attacker or weapons known to exist elsewhere.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The card requests a callback number without explaining that the operator may call back if disconnected. A callback could reveal the victim's location or activity to the attacker. The reader has no prompt to mention if a callback would be dangerous.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits the possibility of asking the operator to stay on the line until help arrives. The Swedish source offers this option, although availability cannot be assumed everywhere.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The card gives no prompt to tell the operator if a conspicuous police arrival could increase danger. The Swedish source describes possible discreet arrival arrangements subject to availability and circumstances.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: ‘Until help arrives’ assumes that someone is coming. The Swedish source says the operator decides whether to dispatch police. Someone could wait indefinitely instead of seeking further help.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to stay in a safe place until help arrives appears before the severe-bleeding and neck-pressure instructions. A reader could interpret it as an instruction to wait before taking urgent medical action.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: For an assault during a robbery, the card omits the source's instruction to give up demanded property and put personal safety first. This matters because the card expressly covers attacks that are still happening.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The Toronto source recommends attracting witnesses by making noise during a robbery. The card omits this robbery-specific option. Applying it to every attack, especially violence at home, would exceed the source.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, major: None of the supplied sources gives a severe-bleeding procedure or establishes when to use another card. The instruction to use that card first has no supporting passage, and its priority relative to the emergency call is unclear.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Step 2, both, major: The neck-pressure referral and its urgency are unsupported by the cited passages. Another passage mentions possible injuries after strangulation but gives no corresponding medical procedure. The contents of the linked card are unavailable for review.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Step 2, both, major: ‘Someone squeezed your neck’ and ‘вам сдавили шею’ can be understood narrowly. Someone subjected to neck pressure who would not describe it as squeezing may miss the referral.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The card gives no clear instruction for someone who has both severe bleeding and neck compression. It does not explain whether opening and completing one card should delay action on the other condition.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, ru, minor: The Russian text tells the reader to open each card and follow its instructions. The English ‘use the card’ is less explicit about taking the actions described there.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The instruction to obtain an examination even without visible injuries is a reasonable synthesis, but the cited passages do not state that condition explicitly. The supporting explanation that violence can leave no obvious traces appears elsewhere.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The card asks for injury documentation without explaining its value as evidence or mentioning that medical examination can also secure other evidence. The distinction can matter when injuries are not visible.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, major: The card omits the possibility of specialist or anonymous injury documentation in some locations. Together with the later instruction to report, this may discourage someone who fears reporting from seeking medical care or preserving evidence.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, major: The warning about unsafe photo storage comes after instructions to take photographs. A person whose device is monitored could create accessible evidence before reading the warning.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: ‘Can see your phone or computer’ and ‘может увидеть ваш телефон или компьютер’ describe seeing the device rather than accessing its contents. The wording can miss someone who checks the device when the victim is absent.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: ‘Do not leave the photos there’ can be read as an instruction to delete the only copies. The source offers storage by a trusted person and does not instruct the victim to delete evidence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The source offers alternative storage when the victim cannot or does not want to keep photographs at home or on a device. The card narrows this to inability to store them safely and omits the home as an explicit storage risk.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The source recommends taking follow-up photographs a few days later, including changes to existing injuries. The card can be read as requiring further photographs only if bruises or redness appear.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: Bruises and redness are examples of skin changes in the source. The card turns them into the complete list and may cause readers to overlook other changes.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: The opening safety condition may be understood as applying only to the first photograph. The separate instruction to photograph damage at home could encourage a reader to return to an unsafe home or remain there to collect evidence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, major: The safety condition applies explicitly to preserving the home but not to collecting, storing or handing over clothing. An attacker who shares the home could discover the bags or see the victim preparing evidence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, major: The home-preservation exception mentions danger only to the reader. It does not clearly allow action needed to protect children or other people from hazards at the scene.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, major: ‘Do not wash anything’ and ‘ничего не стирайте и не мойте’ can be misunderstood as prohibiting personal washing or necessary injury care. The cited instruction concerns preserving the home and clothing.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The instruction to ask police when cleaning is permitted is an added procedure. The cited passage gives no such instruction or end point, and the card leaves the reader without guidance if police do not attend.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The card generalizes a Swedish domestic-violence evidence procedure to all regions without establishing that local police accept clothing in the same way. The source qualifies the handover as being for possible examination.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: Readers who have already changed the scene or waited some time may think evidence collection is pointless. The source explicitly says that an examination can still be useful later.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The source recommends remembering the attacker's appearance when possible and making notes if necessary. The card places the entire instruction after medical care, photographs and clothing preservation, which may delay recording details that are easy to forget.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The description list omits a general prompt for distinctive features and the source's example of glasses. Readers may treat the detailed list as exhaustive.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, ru, minor: ‘В какую сторону скрылся’ suggests that the attacker fled or disappeared. The English wording and the source also cover an attacker who simply left or whose direction of travel was observed.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The cited passages do not explicitly instruct the victim to write down the attacker's name. The operator's question about identity appears in another passage.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: The card directs the reader to approach witnesses for personal details if possible. The source asks the victim to identify witnesses, preferably with contact details, without requiring direct contact. Approaching people at the scene could expose the victim to further danger.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The conditional wording may lead readers to omit witnesses entirely if they cannot obtain names, addresses and telephone numbers. The source asks them to identify witnesses even when full contact details are unavailable.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The direction to give witness contact details to police has direct support in a passage that is missing from this step's citations.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: The safe-storage instruction explicitly covers messages, videos and diary entries but may exclude the new written account, attacker details and witness addresses. These records could also expose the victim or witnesses if discovered.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: The card omits the option of asking a friend or support organization to help store evidence when keeping it at home is unsafe. Step 3 offers a trusted person only for photographs.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: For an assault involving robbery, the card omits the source's practical instruction to notify relevant financial institutions and government agencies about stolen documents.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: Reporting appears after several evidence tasks, including monitoring injuries over the following days. The clarification that these tasks need not be completed comes too late for someone following the steps in order.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The specific instruction to report as soon as possible has stronger support in an uncited passage explaining why a prompt investigation matters. The cited reporting passages mainly describe reporting methods.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, major: The reporting instruction has no explicit safety condition. A victim under surveillance may read it as an instruction to make a non-emergency call or leave for a police station even when that could expose them to further violence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: ‘Usual police number’ and ‘обычный номер полиции’ do not clearly identify a non-emergency reporting channel. The Swedish source distinguishes a specific reporting number from the emergency service.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card assumes that in-person reporting at a police station is available everywhere. The cited sources establish this for Sweden and Germany without establishing the procedure in all regions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card asks whom the victim told but omits whether anyone saw photographs of the injuries. The source identifies this as important information for police.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: ‘Earlier violence’ can exclude earlier threats, degrading treatment, phone monitoring and other relevant conduct that the victim may not consider violence. The source asks for the wider history of the relationship.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits the instruction to tell police if the victim believes prejudice motivated the attack. This is a reporting detail independent of the source's discussion of legal consequences.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: Fear and pressure appear only as details to include in the report. The source emphasizes notifying police about pressure so protective measures can begin quickly, including if pressure starts after the initial report.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card does not explicitly suggest asking police for protection when the attacker remains free and the victim is afraid. The source identifies possible police protection, although its availability depends on the region.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, major: The option of finding somewhere safe to stay appears only after the evidence and reporting steps. Someone who cannot safely return home may need this option before attempting to retrieve clothing or photograph damage.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, minor: The card omits police and support helplines as possible sources of information about nearby shelters and counselling. The German source names both, which matters if the reader has no trusted personal contact.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, minor: The cited passages support trusted contacts and specialist shelters, but they do not directly establish that all the listed people can help arrange safe accommodation. The Swedish source discusses temporary accommodation in the narrower context of a home examination.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The final sentence can sound like an instruction for every victim to obtain psychological treatment immediately. The source specifically discusses timely treatment of trauma and professional support for psychological effects.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, major: The call-history warning makes an unconditional claim about what the phone records. None of the supplied sources establishes this device behavior. The Swedish references to calls not appearing on a telephone bill concern a different record.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, major: ‘Quick close’ does not explain what it hides or what remains visible. A victim whose phone is checked could assume that closing the guide also conceals calls, photographs or other records.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The generic ‘Checked on’ label does not say whether the date refers to checking a source, checking the card or professional review. This can create false reassurance despite the separate review disclaimers.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The source metadata treats the Swedish review dates as publication dates. The supplied pages label them as review dates and do not establish when the pages were published.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
+        },
+        {
+          "text": "Interface, both, minor: The publication date of 27 December 2026 for Toronto and both German sources is unsupported. The Toronto text supplies a capture timestamp, and the supplied German pages give no publication date.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
+        }
+      ]
     }
   ],
   "decision": null

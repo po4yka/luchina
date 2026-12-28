@@ -1,5 +1,5 @@
 {
-  "content": "c6f9b8d5a50ca938",
+  "content": "4ee97fa66b41b5c1",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -830,6 +830,812 @@
         {
           "text": "Step 2, both, minor: The card gives nothing for a person who is pinned on the ground, although a cited source describes how to turn over from this position. All techniques in the card assume that the reader stands.",
           "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c6f9b8d5a50ca938",
+      "findings": [
+        {
+          "text": "Scope, both, minor: Не сказано, что приёмы нужно отрабатывать регулярно, пока они не станут автоматическими. Читатель может переоценить свою готовность после однократного ознакомления.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, both, minor: Рекомендация тренироваться без контакта разумна как мера предосторожности, но такого ограничения в предоставленных источниках нет.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, major: Карточка распространяет приёмы на защиту другого человека. Источники описывают освобождение самого пострадавшего, а единственный приведённый правовой источник о защите других касается преступления внутри собственного дома.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: Пропущена рекомендация говорить уверенно и твёрдо. Попытка уговорить нападающего не передаёт этого указания.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: Просьба о помощи и просьба вызвать полицию представлены как два обязательных действия. Источник предлагает их как альтернативы.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: Безусловное указание непрерывно кричать, если человек не прячется, может противоречить попытке договориться или безопасно пережить вооружённое нападение. Источник связывает крик с привлечением помощи и оставляет выбор действий при вооружённом нападении самому пострадавшему.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: Исключение для укрытия относится только к крику. Следующая рекомендация включить сирену может выдать местоположение спрятавшегося человека.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, ru, minor: «Попробуйте уговорить» звучит как прямое предписание и предполагает убеждение нападающего. Английское предложение оставляет выбор и допускает более широкий круг способов выйти из ситуации разговором.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: Возможность выждать поставлена после указания действовать с силой, а предупреждение о нерешительной попытке отделено от совета ждать. При невозможности убежать источник сначала предлагает выждать и искать другую возможность, поэтому карточка может подтолкнуть к преждевременному сопротивлению.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: Указание немедленно освобождать шею, даже если дыхание сохраняется, прямо не подтверждено приведёнными отрывками. Они описывают освобождение от захвата, но не устанавливают такой медицинский критерий срочности.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, major: При удушении рукой сзади читателя отправляют искать другой шаг, где нужное действие находится после нескольких предложений о колене. Это задерживает доступ к действию, которое источник называет самым важным для восстановления дыхания.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: Не предусмотрено, что освобождение поворотом может не получиться или для него может не хватать места. Источник отдельно рассматривает эти случаи, особенно при ограниченной подвижности.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: Условие «если вы стоите» сужает применимость описанного освобождения от захвата кистями. Источник не устанавливает такого ограничения и отдельно рассматривает возможность двигаться.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: Не вполне передано различие между коротким активным выкриком при сопротивлении и непрерывным криком из шага 1. Источник специально различает эти действия.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: Выбор цели привязан к тому, как нападающий стоит. Источник говорит о положении нападающего вообще и связывает с ним также выбор части собственного тела для действия.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: Пример, в котором не следует приближаться при наличии доступной цели, превращён в безусловный запрет приближаться ради удара. Такое обобщение прямо не установлено источником.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: Фраза о том, что удар немного выше или ниже сустава тоже действует, звучит как гарантия результата. Источник говорит о возможности причинить такое же повреждение, что не гарантирует освобождения или потери равновесия.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: Прямое указание переходить к удару, даже если дышать по-прежнему невозможно, меняет критически важное условие источника. Оно может отвлечь от восстановления дыхания и заставить человека потерять равновесие при продолжающемся удушении.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: Не указано, что источник рассматривает захват шеи сзади как одной, так и двумя руками. Человек при захвате двумя руками может не понять, относится ли к нему инструкция.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: Указание сохранять равновесие разумно, но в процитированных описаниях удара ладонью такого условия нет. Упоминание равновесия в источнике относится к другому приёму при захвате сзади.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: При захвате сзади указание ударить локтем назад не объясняет, что лицо нападающего может быть недоступно. Пропущено уточнение источника о направлении относительно лица, поэтому читатель может безуспешно пытаться выполнить движение.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, ru, minor: «Вам будет легче уйти» выражает большую уверенность в результате, чем английское «this can help you». Облегчение побега нельзя гарантировать.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, major: При захвате сзади сказано, что руки зажаты, но далее требуется движение предплечьем. Не уточнено, что для этого должна сохраняться достаточная свобода движения, поэтому при полном обездвиживании совет невыполним.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: Предупреждение о частой неэффективности приёма помещено после инструкций по его выполнению. Источник сначала объясняет, почему приём не считается приоритетным, что важно для выбора действия в опасности.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: Предупреждение об опасности слабого удара распространено на оба описанных варианта. В предоставленном тексте оно дано конкретно для приёма при захвате спереди.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: Рекомендация использовать песок или землю не предупреждает, что попытка достать их с земли может потребовать наклониться, потерять равновесие или упустить возможность убежать. Доступность в пределах досягаемости сама по себе не означает безопасность действия.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: Правовое предупреждение не указывает, что приведённый источник касается Великобритании и различает ношение в общественном месте, наличие законного основания и исключения. По нему нельзя установить правила для остальных регионов.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: Формулировка о возможной незаконности угрозы ослабляет категорический запрет из британского источника. Для международной карточки следует отделить конкретное британское правило от общего совета проверить местное законодательство.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: При продолжающейся опасности и невозможности уйти карточка предписывает попробовать другой удар. Пропущена повторная оценка возможности безопасно выждать, а также условие об отсутствии более безопасного способа защиты, указанное в начале карточки.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: Правило о необходимой силе может восприниматься как универсальный юридический критерий. Британский источник касается только преступления внутри собственного дома и подчёркивает зависимость оценки от обстоятельств.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: Утверждение о различиях правовых пределов между странами прямо не подтверждено предоставленными источниками. Они не содержат сравнительного анализа законодательства разных стран.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: Совет сообщить о нападении не включает рекомендацию рассказать полиции все известные обстоятельства, даже кажущиеся незначительными.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d424653521509e89",
+      "findings": [
+        {
+          "text": "Step 5, both, minor: The card says to kick back at the knee \"also if you still cannot breathe\". The source does not say this: it makes air the most important thing and puts the kick after it, so the reader may leave the chin and elbow release too early.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The release from an arm around the neck, the most time-critical technique of the card, is at the end of the long knee step. Step 2 only points to \"the step on the knee\" without a number, so a frightened person who is being choked can fail to find it.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives the little-finger technique as an equal fallback and does not say that it is less reliable. The source calls it an \"annoying\" technique and says that the other escapes are far more dependable.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The arm-throw release is limited to a standing person, but the card gives no escape for a person who is pinned on the ground. Such a reader has only the weak little-finger technique, although a source describes how to turn over from this position.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: The condition \"If you stand\" is not in the cited passage, which gives the release for front and rear choke holds without this limit.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The instruction to free the neck at once \"even if you can still breathe\" is not stated in any given source. It is sensible advice, but the cited passages do not support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The card says to wait for a better moment but omits the source's advice to pretend to be compliant when the attacker is close to complete control, so that the grip becomes looser. The card also does not say that resistance at that point can waste energy.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives no release for a grabbed wrist and does not refer the reader to another card. Two sources describe this release.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 6, both, minor: For a hold around the body, the card gives only blows (knee, nose, groin). It omits the simple options in the source: drop your weight, stomp on the feet, and pull the fingers back to force a release.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 1, both, minor: \"and do not stop\" / \"не прекращайте\" has no object after a list of several actions. A frightened reader may not see that it means to continue to shout, not to continue to run or to ask for the police.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The condition \"but keep your balance\" is not in the cited passages, which say to throw the whole body weight into the blow. It is a reasonable caution, but it is an addition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The statement that the blow can severely injure the eyes is not in the cited passages, which speak only of pain and temporary loss of vision. The warning is correct to have, but these sources do not support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The warning that this blow often does not work comes only after two detailed techniques, so a reader in a hurry can act before reading it. The step also does not say that the knee is the other available target when the arms are held from behind.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The card names only an alarm and sand or earth. It omits the general advice of the source to use any everyday object at hand, which can matter to a person who is attacked indoors.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: The rules to stop and to use no more force than needed are given for every attack, but both cited gb passages are only about intruders in the home in one country. The next sentence says that limits differ, but the general rule itself has no source for attacks in public.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: Step 1 says to call the police, but step 10 says to call \"the emergency number\" / \"экстренную службу\". In a region with separate numbers the reader may not know which service to call; the source names the police.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: \"practise without contact\" / \"тренируйтесь без контакта\" is not supported by any given source. The sources recommend much practice in class, alone, with friends or at a mirror, and do not state this limit.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, minor: English says \"if possible in a class\" (do it if you can), but Russian says \"лучше на занятиях\" (preferably in a class). The strength of the advice is a little different.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, ru, minor: If the rhythm control appears with this card, \"Следите за ударами на экране\" can be read as \"watch the blows on the screen\", because \"удар\" means a blow in all steps. English \"visible beat\" does not have this problem.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The notices say that no medical professional and no victim-support specialist reviewed the card. No notice says that a self-defence instructor did not review the techniques, which is the most relevant gap for this card.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "56459eb648487632",
+      "findings": [
+        {
+          "text": "Step 2, both, major: If the arm-throw release from a neck hold fails, the card gives only one fallback: to bend the little fingers. The source tells the reader to go to the eyes, throat or knees after a failed release, and it calls the finger technique only 'annoying' and much less dependable, so a person who is being strangled gets the weaker option without that warning.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives the little-finger technique only for hands around the neck. The sources also give it for body grasps and rear choke holds, so a reader in a bear hug, or in an arm choke where the chin method fails, gets no such fallback.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: For an arm around the neck from behind, the reader must go to 'the step on the knee', where the release comes only near the end of a long step. This hold is among the most urgent, and a frightened reader can lose time or not look for a neck release under 'Knee'.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The step does not say what to do immediately after the neck is free. The source says that the release gives time to run or, if necessary, to attack further; the card says to leave only in step 10.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The instruction to free the neck at once 'even if you can still breathe' is sensible, but no given source states it. The cited passages describe only the release techniques.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The card says only to wait for a better moment. The source adds a usable tactic for a sexual attack: when the attacker tries to exhaust the victim, resistance can backfire, so pretend to comply and escape when the grip loosens.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, minor: The card has no release from a wrist grab, although two sources describe one and it needs no blow. The reader does not learn to turn the hand quickly towards the attacker's thumb, which is the weakest part of the hold.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives almost no help to a person who is pinned on the ground: only the little-finger technique for 'a different position'. One source gives a specific way to turn over from under the attacker.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 4, both, minor: 'Do not step closer for a blow' is an absolute rule in the card. The source gives it for the case where another target is already in reach, such as the knee; the card shows this condition only in the example.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, en, minor: 'Weak part' is less clear than the Russian 'уязвимое место' (vulnerable place). A reader can think that it means a part where the attacker has little strength, not a part that is easily injured.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card adds that the reader must kick back at the knee 'also if you still cannot breathe'. The source does not say this: it puts air first and the kick after it, so the added condition can make the reader stop work on the airway too early.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: 'But keep your balance' is not in the cited passages, which say only to put the whole body weight into the blow. The addition is reasonable, but it has no source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The step does not say when this technique is usable, for example when the attacker is close in front and the reader's arms are free. The source connects attacks on the face with free arms, and steps 5, 6 and 8 do give the position.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The card says that the groin blow often does not work, but it omits that the source prefers the thigh blow when the reader is held from the front with pinned arms. A reader in that hold can reject the option that the source recommends, and the card names no other one for it.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The card tells the reader how to get out of a neck hold but does not say to get medical help afterwards. Injury from pressure on the neck can become dangerous later without visible signs; the given sources do not cover this, so a new source is necessary.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The general rules on force rest on a page that covers only intruders in a home in one country. No given source supports the sentence that the legal limits can be different in each country, although it is a sensible caution.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, minor: 'Practise without contact' is not in any given source. The source recommends practice alone, with friends or in front of a mirror and sets no such limit; the caution is sensible but unsupported.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, minor: 'Protect yourself or another person from an attack' can be read as a rule to wait until the attack starts. The source says that, at home, a person does not have to wait, and step 2 tells the reader to act early.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, ru, minor: The Russian 'лучше на занятиях' means 'preferably in a class', while the English says 'if possible in a class'. The difference is small, but the two texts do not give the same condition.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "56459eb648487632",
+      "findings": [
+        {
+          "text": "Scope, both, minor: The sources recommend instruction and repeated practice until the movements become automatic. They do not specify practice without contact, and the card omits the importance of developing an automatic response.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, major: The card extends its advice to physically defending another person in any location. The supplied legal source covers protection of others during a crime inside the home, and the physical techniques describe escaping an attack on oneself.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The absolute requirement that the reader cannot get away is a conservative safety rule added by the card. The sources do not establish it as a universal legal requirement, and it is unclear whose ability to escape matters when protecting another person.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to keep shouting whenever the reader is not hiding is unconditional. It can conflict with talking, gaining time or choosing a safer response to an armed attacker, and could escalate the encounter.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The card joins shouting for help and asking someone to call the police as mandatory actions. Avon gives them as alternatives, which matters when the reader has little time or breath.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The exception for hiding applies explicitly to shouting but does not clearly apply to activating the alarm. A reader who has hidden could reveal their location.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits the recommendation to speak assertively. Trying to talk one's way out or gain time does not necessarily communicate this.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, ru, minor: «Попробуйте уговорить нападающего» makes persuasion an instruction and narrows the English option of talking one's way out. The English wording leaves more room to decide whether speaking is safe.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The card gives forceful resistance priority and postpones the advice to wait until the end of the step. It omits ASU's specific warning that continued resistance during the exhaustion phase of a sexual assault can backfire, and its alternative of appearing compliant to seek an escape opportunity.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The instruction to free the neck immediately even when breathing remains possible is an added medical and tactical condition. The cited passages describe releases and the importance of getting air but do not establish this particular rule for every neck hold.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, major: The card makes standing a requirement for the raised-arm release and directs everyone in a different position to the little-finger technique. Portland bases that fallback on a failed release or restricted movement, and explicitly says the ordinary releases are more dependable.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The little-finger technique assumes the fingers are accessible and can be grasped. The source presents it as an option and identifies the potential to break fingers, while the card gives a direct instruction without either qualification.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The broad fallback for any different position appears before the separate instruction for an arm around the neck from behind. A reader could try to find the attacker's fingers before addressing the pressure on the neck and the ability to breathe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The most urgent instructions for a rear arm choke are several steps away under the heading for a knee strike. A reader who cannot breathe must find and read through unrelated material before reaching the release instructions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The final instruction says to wait for a better moment but omits the active direction to look for another opportunity. It also makes a free neck the condition for waiting, a distinction absent from Louisville's general advice.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: Being able to breathe at all is a weak condition for repeated loud shouting. A reader whose neck is still compressed could interpret this as an instruction to shout with each blow despite difficulty getting air.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The card prescribes a loud, sharp shout with every blow. The source recommends an aggressive vocal response and distinguishes a purposeful yell from screaming and struggling, but does not prescribe this exact rhythm.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The card reduces the attacker's position to how they stand. The source covers position more generally, which matters when either person is seated, lying down or held.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The card describes choosing a target but omits that position and distance also determine which part of the defender's body can be used. Reaching a target alone does not establish that the proposed movement is possible.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The absolute instruction never to step closer is broader than the cited example, which specifically advises against closing distance when another target is already reachable. It is a conservative addition rather than an explicit universal rule from the passage.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, major: The final instruction explicitly permits proceeding to the kick while the reader still cannot breathe. This reverses the source's priority of obtaining air before kicking and could divert attention from an immediately dangerous neck hold.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, major: The instruction to look down and back while the neck is still compressed may require changing the protective chin position. The card gives no warning that aiming the kick must not undo the effort to obtain air.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The source describes a particular modified kick and specifies a sharp rear kick for a rear choke. The card reduces these to generic kicks, leaving an inexperienced reader without the distinction that the workshop makes.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The statement that a kick slightly above or below the joint also works can sound like a promise that it will release the hold. The cited passage discusses injury at those locations, without guaranteeing escape or loss of balance.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits ASU's specific aiming instruction for both nose strikes. The instruction to hit under the nose alone does not convey the complete description.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: The rear elbow instruction assumes that free arms make the attacker's nose reachable behind the reader. ASU specifies the side or front of the nose, and Portland describes the face more generally and considers the rear knee kick more reliable. A blind backward elbow movement can miss.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, minor: The wording can suggest placing four fingers into both eyes simultaneously. The source describes the eye area collectively, and the card does not make the intended hand position clear enough for an untrained reader.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, ru, minor: «Вам будет легче уйти» makes easier escape sound certain if vision is affected. The English card says this can help, and ASU also qualifies the expected result.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, major: The rear-grasp instruction tells the reader to strike with a forearm while their arms are held. Although Portland describes this option, the card does not distinguish a hold that permits forearm movement from one that immobilizes it, or clearly identify the available alternative in that situation.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The front-grasp instruction says to hit between the legs but omits the source's requirement for direct, full contact with the specified anatomy. The broader wording can lead readers to expect the same result from incidental contact.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The warning that the attacker may anticipate this movement appears after the instructions for both holds. Portland explains this limitation before teaching the technique and expressly gives it less emphasis because it often fails.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: Being within reach of sand or earth does not mean it can be collected safely. The wording could encourage bending down or looking away during an attack, losing balance or missing an opportunity to escape.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: The warning about carrying a weapon omits the cited jurisdiction's distinction between public carrying with a good reason and prohibited possession. Readers could incorrectly assume that intending to defend themselves automatically supplies a good reason.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The conditional warning about threatening someone with a weapon is weaker than the supplied UK passage, which states a prohibition. The general wording accommodates regional variation but obscures the definite rule given for the cited jurisdiction.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, ru, minor: «Это может быть запрещено, как и угрожать ими» combines incompatible grammatical constructions. The warning about threatening someone with a weapon is harder to understand than the English version.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: The instruction to try another blow whenever danger continues and escape is impossible can be read as a requirement to keep fighting. It omits the alternatives of waiting for an opportunity or changing to a non-striking response when further resistance would increase danger.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: The reference to different blows or body parts narrows Portland's concept of multiple defensive options to repeated striking. The source includes releases and other escape options, which may conserve strength and permit escape.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: The instruction about necessary force appears alongside legal advice without explaining that the supplied law concerns intruders during a crime inside the home. It omits the source's circumstances-dependent test and the distinction between honest belief and a guarantee of legality.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The claim that legal limits differ between countries is plausible, but the supplied legal passages describe only the UK. They do not establish a comparison between countries.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, major: Waiting until the reader is safe to call can imply a later time than the first safe opportunity specified in step 1 and by Louisville. The reader may be able to call safely before reaching a fully safe place.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The reporting instruction assumes that the reader was attacked. This conflicts with the scope's inclusion of someone who intervened to protect another person and could cause an inaccurate report.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The card tells the reader to report that an attack occurred but omits the source's direction to provide the known facts, including details that may seem insignificant.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Interface, both, major: If the rhythm and timer controls appear alongside these steps, readers could mistake them for instructions about the timing or duration of blows. No supplied source prescribes a beat or timed period of resistance, and the controls could conflict with stopping immediately when escape becomes possible.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, ru, minor: «Следите за ударами на экране» uses the same word for beats and physical blows. On this card it can be understood as an instruction to follow displayed strikes, while the English specifically refers to a visible beat.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The unqualified checked date can be mistaken for confirmation that the techniques have undergone professional or practical safety review. The separate disclaimers identify two missing reviews but do not explain what the date verifies.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4ee97fa66b41b5c1",
+      "findings": [
+        {
+          "text": "Step 2, both, major: If hands squeeze the neck and the reader is not standing (for example, lies on the back), bending the little fingers is the first and only technique, and no next action follows if it fails. The source calls this an 'annoying' technique, less dependable than the escapes, and tells the reader to consider the eyes, throat or knees when a release fails.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: The step tells how to break a two-hand choke but not what to do in the next second. The source says that the release gives time to run or to attack further; the card should say to run at once.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The release from an arm choke from behind is not in the step about the neck. The reader is sent to the step labelled 'Knee', where the air instruction comes after several sentences about kicks, so a frightened person can miss the most urgent technique.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The instruction not to wait 'even if you can still breathe' and the condition 'if you stand' for the arms-up release are not in the cited passages. Both are cautious additions, but no given source supports them.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: The card gives no technique for a person pinned on the floor under the attacker, although the source describes one. Most techniques in the card assume that the reader stands.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits the release from a wrist hold, which two sources give. It is a simple way to get away without a blow, so its absence can push the reader to a more violent option.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 4, both, minor: The list of weak parts omits the throat and neck, which both technique sources name as main targets, and the card does not say that it left them out. The omission can be deliberate because of the risk of death, but it differs from the sources.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 4, en, minor: 'That you can reach from your place' is unnatural English and can be read as 'from your home'. 'From where you are' is clearer and agrees with the Russian text.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card tells the reader to kick 'also if you still cannot breathe'. The source gives the order as air first and then the kick, and does not say what to do if the chin tuck gives no air, so this is an unsupported addition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, en, minor: 'Also if you still cannot breathe' is less clear than the Russian 'даже если' (even if). An English reader under stress can miss that the kick must not wait for air.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: 'But keep your balance' is not in the cited nose passages; the source says to throw the whole body weight into the move. The addition is sensible, but it weakens the source instruction without support.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The cited eye passages do not directly say that the technique can severely injure the eyes; they mention pain and temporary interference with vision. The warning is reasonable but is an inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The warning that this blow is often expected and often fails comes only after two detailed techniques. A reader who stops early can choose the groin first, although the source does not emphasize this target.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: For a hold from behind with the arms held, the step gives only the groin blow. The source names the knee as the other available target, and the step does not point back to the kick in step 5.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: For a body hold, the card omits simple actions from the source: drop your weight, stomp on the feet, and pull the fingers back. These can help a person whose arms are held and who cannot do the thigh or forearm blow.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 1, both, minor: The step says to shout and not stop, and then to talk the attacker out of it or gain time, without saying that these are alternatives. The advice about a weapon comes only later, so a frightened reader can take continuous shouting as the rule for an armed attack too.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: 'Sand or earth within your reach' does not warn against bending down for it close to the attacker, which can cost balance and time. The source mentions only tossing it and gives no such limit.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The legal warning names 'a knife or a weapon' but gives no example of other items. A reader may not realize that an item carried for defence, such as a spray, can also count as a weapon in some countries.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The advice on the limits of force is general, but the cited source covers only intruders inside a home in the United Kingdom. The statement that the limits differ between countries is not in any given source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The instruction to open the neck card 'even if you feel well' implies a delayed medical danger, but no given source supports it. The advice is protective, but it needs its own source.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Scope, both, minor: 'Practise without contact' is not in any given source. Portland recommends regular practice, alone or with friends, and does not mention a no-contact limit.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, minor: English says 'if possible in a class', but Russian says 'лучше на занятиях' (preferably in a class). The English makes the class a condition of possibility, and the Russian makes it a preference.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The interface says that no medical professional or victim-support specialist reviewed the card, but it does not say whether a self-defence instructor checked the techniques. A reader can assume that the techniques themselves were verified.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4ee97fa66b41b5c1",
+      "findings": [
+        {
+          "text": "Scope, both, minor: The instruction to practise without contact has no explicit support in the supplied sources. Portland also stresses repeated practice until the response becomes automatic, which the card omits.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, major: The restriction on striking to protect another person depends on whether the reader can escape. The reader may be able to leave while the person under attack cannot. The sources do not establish this condition for defending others.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The absolute requirement that escape must be impossible is a conservative safety rule added by the card. The supplied sources do not establish it as a universal legal requirement, and the card does not explicitly distinguish the two.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits the instruction to speak assertively. Trying to persuade the attacker or gain time does not convey the same advice.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, major: The instruction to keep shouting whenever the reader is not hiding is too broad. It can apply before an attack, during an armed threat or while trying to talk the attacker down, even when shouting could escalate the situation.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The card requires shouting both for help and for someone to call the police. Avon presents these as alternatives.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, major: The exception for hiding applies only to shouting. The following instruction about using an alarm could lead a person in hiding to reveal their location.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, ru, minor: «Попробуйте уговорить нападающего» is a direct instruction to persuade the attacker. The English presents talking as an option and allows a broader range of verbal ways to escape.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The card does not explicitly say that there is no fixed rule for responding to an armed attack. This matters because the earlier instructions to keep shouting and the later instructions to fight can sound mandatory.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The option to wait and look for another opportunity appears only after the fighting and neck-release instructions. A reader who cannot escape may start fighting before considering whether waiting is safer.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The final instruction to wait whenever the neck is free and there is no apparent opportunity makes neck pressure the only explicit exception. Other immediate dangers can also make waiting unsafe.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The specific instruction never to wait during neck compression, even when breathing is still possible, is not explicitly established by the cited passages. The Portland breathing instruction concerns a particular rear arm hold.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, major: The card makes standing a condition for the first release and directs people in every other position to the finger technique. Portland makes the fallback depend on failed escape or restricted movement, not on whether the person is standing.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: The card omits Portland's warning that the finger technique is less dependable than the main escapes. It presents the fallback as a definite instruction despite the difficulty of locating and grasping individual fingers under pressure.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The source explicitly describes the possibility of breaking the attacker's fingers. The card gives no warning of that consequence, and the scope warning refers only to blows.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, major: A person under rear neck compression is directed to find a later step about the knee. Reading or scrolling through unrelated instructions can delay the action that the source identifies as the first priority.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, ru, minor: «Согнутой рукой» specifies a bent arm but does not explicitly say that the arm is around the neck. This makes the distinction between the two types of hold less clear than in English.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The source distinguishes a deliberate yell during resistance from screaming and struggling. The card omits that distinction, which is particularly confusing after the instruction in step 1 to shout continuously.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, major: Being able to breathe does not necessarily mean that a person under neck pressure can safely shout with every blow. The card does not make clear that getting air takes priority over using the voice.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: Both versions narrow the attacker's position to how the attacker stands. The source covers position more generally, including situations where the attacker is not standing.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The absolute instruction never to move closer for a blow is stronger than the cited example, which concerns a situation where another target is already within reach.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: Saying that a kick above or below the joint also works can imply reliable loss of balance or escape. Portland discusses the potential for injury at those locations, which is a different outcome.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, major: The rear choke instructions explicitly tell the reader to proceed with the kick even if they still cannot breathe. This reverses the source's priority and can divert effort from relieving neck pressure while the person remains unable to get air.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, major: Looking down and back while the neck remains compressed may interfere with the chin position the reader has just been told to maintain. The source places the glance after the attempt to establish room to breathe.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card describes a single arm around the neck and omits that the cited passage also covers a two-arm rear choke. A reader may not recognize that the passage is intended to cover their situation.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 5, both, major: The rear choke instruction gives no condition that the reader must be able to balance and move a leg. It can be read as applying even when the person is off balance or pinned, where attempting the kick could cause a fall.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The card omits the source's more precise description of the intended contact area. The wording about striking under the nose can be understood as directing contact to the upper lip instead.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, major: The rear elbow instruction assumes that a backward movement can reach the attacker's nose. The cited ASU passage describes contact from the side or front, and the card omits the importance of the relative head positions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, minor: The warning about severe eye injury is a reasonable precaution, but the cited eye passages explicitly describe pain and interference with vision without specifying the severity of lasting injury.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, ru, minor: «И вам будет легче уйти» promises that escape will become easier. The English says only that the effect can help, which better preserves uncertainty.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, major: The rear-hold instruction says to use the forearm when the arms are pinned, without checking whether the forearm can move. Although Portland describes this combination, a fully immobilized arm cannot perform the movement, and attempting it can waste time.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The front-hold description uses the broad area between the legs and omits the source's requirement for substantial contact with a specific anatomical area. The described movement may therefore fail to produce the effect the source discusses.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, major: The warning that this technique is often anticipated and ineffective comes after both sets of instructions. Portland explains this limitation before describing the movements and says the target receives less emphasis in training.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: Having sand or earth within reach does not mean that collecting it is safe. A reader may bend down, lose sight of the attacker or give up an opportunity to escape. The cited passage provides no assessment of these risks.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: The warning about threatening someone with a weapon changes an explicit prohibition in the cited jurisdiction into a possibility. Readers in that jurisdiction could incorrectly infer that some threatening uses are permitted under the cited rule.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, major: The wording about carrying a weapon for defence can suggest that this purpose is itself a valid legal reason. The cited source requires a good reason for public carrying in the cases it covers and does not establish self-defence as one.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 9, both, minor: The legal warning omits the distinctions between public carrying, prohibited possession, exceptions for certain pocketknives and separate firearm rules. The single national source cannot establish the applicable rules in every region.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 9, ru, minor: «Как и угрожать ими» is grammatically awkward and can obscure whether threatening someone is a separate prohibited act. The English separates carrying from threatening more clearly.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: The instruction to try another blow whenever danger continues and escape is impossible omits the condition that no safer option remains. It conflicts with the option to wait in step 2 and can encourage continued fighting when resistance is ineffective or increasingly dangerous.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: The card presents a general limit on force alongside legal advice, but the cited legal passage concerns an intruder committing a crime inside the home. It does not establish a universal legal test for public attacks or other jurisdictions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The statement that legal limits differ between countries is plausible, but none of the supplied passages compares national laws. The cited British guidance alone cannot substantiate that comparison.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The instruction to report only that an attack occurred omits the source's request to give the police all known facts. A frightened reader may understand the short instruction as sufficient for the entire report.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: Step 1 says to call at the first safe opportunity, while this step says to call when safe. The difference can cause delay or an unnecessary second call if the reader has already reported the attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, major: None of the supplied sources provides medical guidance after neck compression, including when the person feels well. The linked card is unavailable for review, so the adequacy and urgency of the medical response cannot be verified.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Step 10, both, major: The card tells the reader to report an attack but does not explicitly tell them to mention neck compression during that call. Opening another card afterward could delay disclosure of an important part of the attack.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Interface, both, minor: The generic checked date does not identify what was checked or by whom. Readers may interpret it as professional approval of the techniques or medical guidance despite the separate review disclaimers.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The statement that the call stays in the phone's call history is unconditional. The supplied material contains no evidence establishing this behaviour for every supported device configuration or calling method.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, ru, minor: «Следите за ударами на экране» can mean watching physical blows on the screen in the context of this card. The English explicitly refers to a visible rhythm.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, major: If the rhythm and timer controls are available on this card, readers could mistake them for instructions about how often or how long to strike. No supplied source specifies a rhythm or duration for fighting.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
     }
