@@ -1183,6 +1183,307 @@
           "resolution": "No change. The step uses only the advice that BKA, SSU or OSAC also give, or that does not depend on training. The pull request names the origin of this source."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "badbdb0e869ba34a",
+      "findings": [
+        {
+          "text": "Step 0, ru, low: The Russian title describes the event, while the English title describes the person being held. The Russian title could also attract someone looking for instructions after another person has been kidnapped.",
+          "resolution": "No change. The Russian title names the event with the usual words, and the scope says that the card is for the person who is held."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the warning that resistance or an unexpected change in the kidnappers' plan can cause an unpredictable and aggressive reaction. It also omits the specific warning that sudden movements or noise can provoke the use of weapons.",
+          "resolution": "No change. Step 1 says not to argue, make noise or move suddenly. These are the actions that prevent this reaction."
+        },
+        {
+          "text": "Step 1, both, medium: The unconditional instruction to make no noise hides an exception in the SSU passage. The SSU advises a person locked in a room to attract attention, including by calling for help or setting off a fire alarm.",
+          "resolution": "No change. This advice is for a person who is locked in alone. The other rules tell a hostage not to attract attention, and noise near the captors can be fatal."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to obey the kidnappers omits the advice to take a passive role and avoid provoking them. The card also leaves out the explicit priority of surviving the initial capture.",
+          "resolution": "No change. To do what they say, not to argue and not to fight is the passive role."
+        },
+        {
+          "text": "Step 1, both, low: The card does not prepare the reader for the possibility of assault or restraint during capture. Restraint is mentioned only in connection with rescue.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The warning changes no action of the reader."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the requirement that escape during the initial capture must be possible immediately as well as successfully. A reader could apply the later escape advice to an initial capture even when immediate escape is impossible.",
+          "resolution": "No change. The reader must be certain of success. A person who cannot escape at that moment does not meet this condition."
+        },
+        {
+          "text": "Step 2, both, high: The absolute prohibition on fighting hides conflicting guidance. Fairfax describes a progression from verbal to passive and then active resistance if life is in imminent danger, while the SSU advises against resistance.",
+          "resolution": "No change. The Fairfax exceptions are for trained staff. A civilian gets one clear rule from SSU and BKA."
+        },
+        {
+          "text": "Step 2, ru, medium: «Не сопротивляйтесь» prohibits all resistance. The English «Do not fight» more narrowly suggests physical fighting, which leaves the two versions with different limits.",
+          "resolution": "No change. The Russian text agrees with SSU, and both texts lead to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The escape threshold follows the BKA and Fairfax passages but hides differences between sources. Stanford requires a very good chance of survival, OSAC describes a personal risk decision, and the SSU warns against unnecessary attempts to escape.",
+          "resolution": "No change. The owner decided this. The card uses the strict condition of BKA and Fairfax. The softer conditions could cause a dangerous attempt."
+        },
+        {
+          "text": "Step 2, both, high: The card makes harm to other hostages conditional on a failed escape. OSAC warns that the decision to attempt escape can itself put fellow hostages in danger, and Fairfax also warns that resistance can endanger them.",
+          "resolution": "No change. The step names the danger for other hostages. The strict condition limits the attempt itself."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the instruction to think through the entire escape plan carefully. Knowing how to reach a safe place covers only part of that preparation.",
+          "resolution": "No change. To be certain of success and to know the way to a safe place, the reader must have a plan."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits OSAC's warning that most attempts to avoid capture or escape have failed. It also omits the factors that affect the decision, including physical and mental readiness, timing, training, knowledge of the area and language, and whether the person would stand out.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The strict condition already discourages an attempt."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly warn against trying to disarm the captors. A reader could interpret disarming someone as an escape tactic that the stated escape condition permits.",
+          "resolution": "No change. To disarm a captor is a fight, and step 2 forbids it."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to obtain permission applies only to movement. The SSU says to do nothing until permission is granted, which also affects later advice about exercise, activities and communication.",
+          "resolution": "No change. Movement is the action that can cause a violent reaction. Step 5 also asks for permission before contact with the family."
+        },
+        {
+          "text": "Step 3, both, high: The first action for children is missing. The SSU says to find a safe place for them and keep them close if that is impossible. The card only gives the fallback and changes the condition from a safe place to a safer place.",
+          "resolution": "No change. The sentence gives both parts: a safer place first, and near the reader if there is none."
+        },
+        {
+          "text": "Step 3, both, low: The card does not explicitly tell the reader to inform the captors of the need for treatment or to request any required special medicines.",
+          "resolution": "No change. Only the captors can hear the request in captivity. Medicines are a part of medical help."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the conditions for conversation. The sources advise being reserved, answering when spoken to, listening politely and avoiding attempts to control the conversation. The invitation to discuss family or hobbies could be read as advice to initiate conversation freely.",
+          "resolution": "No change. The step says to answer, so the captors lead the conversation. Family and hobbies are safe subjects and not an order to start one."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the warning against becoming too familiar with the captors when establishing a personal relationship.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The step limits the subjects and asks for a neutral tone."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the advice to consider what the captors can discover about the hostage from public sources, including social media. This gives practical meaning to the warning against statements that can be disproved.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The reader cannot examine public sources in captivity. The rule about statements that can be found false covers the danger."
+        },
+        {
+          "text": "Step 4, both, low: The card prohibits discussion of politics and religion but omits the broader warning against controversial subjects, judgmental comments, hostility and arrogance. It also turns the source's advice to avoid those subjects into an absolute prohibition.",
+          "resolution": "No change. Politics and religion are the clear examples. The step also forbids threats and accusations and asks for neutral answers."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the advice to avoid complaints, hostile looks and comments that attract attention.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. Calm and neutral answers cover this, and step 8 says not to attract attention."
+        },
+        {
+          "text": "Step 4, both, medium: The prohibition on statements that can be proved false can appear to contradict step 5, which tells the reader to repeat a lie. The card does not explicitly distinguish personal answers to captors from statements made under their instructions to someone else.",
+          "resolution": "No change. Step 4 is about the reader's own answers. Step 5 is about words that the kidnappers dictate in a call."
+        },
+        {
+          "text": "Step 5, both, high: The card omits what to do if forced to deliver the captors' demands. Stanford says to identify them clearly as the captors' demands and avoid pleading on one's own behalf. Fairfax also advises against adding suggestions or saying anything that will anger the captors.",
+          "resolution": "No change. Step 5 says to repeat what the kidnappers tell the reader. An added statement about whose demands they are could anger them."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to repeat whatever the captors dictate does not acknowledge the possible conflict with Stanford's instruction to identify whose demands they are. A dictated message may not include that clarification.",
+          "resolution": "No change. BKA and Fairfax say to repeat what the captors order. The card follows this safer rule."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the advice to encourage the captors to contact the hostage's family or organisation early and regularly. Asking to speak personally if permitted is a separate action.",
+          "resolution": "No change. The step already says to ask for contact with the family. A discussion about regular contact is a negotiation, and other people do it."
+        },
+        {
+          "text": "Step 5, both, low: The card limits the request for personal contact to family. The BKA also allows the hostage to ask to speak to other people.",
+          "resolution": "No change. The family is the clear main example. The permission of the captors decides who the reader can call."
+        },
+        {
+          "text": "Step 5, both, low: The blanket instruction to make no promises is stronger than the source, which warns that promises may be difficult for others to keep.",
+          "resolution": "No change. The reader cannot know which promises others can keep. A complete rule is the clear form of the warning."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to speak briefly is extended to any permitted call. The SSU specifies a call with relatives and also says to remain calm during it.",
+          "resolution": "No change. A short call is also safe with other people. Step 4 asks for a calm tone."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the advice that cooperation with personal questions, as well as photographs and video, may help negotiations progress.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The step says that the reader can cooperate. The reason changes no action."
+        },
+        {
+          "text": "Step 5, ru, low: «Если вас снимают на видео или фото, можно согласиться» is awkward and unclear about what the hostage can agree to after filming has started. The English version refers to cooperating with the captors.",
+          "resolution": "No change. The sentence is usual Russian, and it says that the hostage can agree to be filmed."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning that captors may lie to discourage the hostage, undermine morale or make the hostage easier to control.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. This warning changes no action of the reader."
+        },
+        {
+          "text": "Step 6, both, medium: The exercise instruction omits the limits imposed by the hostage's strength and available space. It also does not remind the reader of the permission requirement.",
+          "resolution": "No change. Step 3 asks for permission before each movement. The reader knows the limits of the place and of their own strength."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the explicit instruction to keep track of time during prolonged detention. A daily routine does not necessarily keep track of elapsed time.",
+          "resolution": "No change. A daily routine helps the reader to follow the days."
+        },
+        {
+          "text": "Step 6, both, low: The card omits practical ways to cope with prolonged inactivity, including relaxation, mental exercises without equipment and offering to help with daily chores. It also omits the advice to maintain hope and avoid giving up.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. Exercise, activity for the mind, a routine and patience cover the main methods."
+        },
+        {
+          "text": "Step 6, both, low: The card does not prepare the reader for possible isolation, deliberate disorientation or extensive questioning during captivity.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The warning changes no action of the reader."
+        },
+        {
+          "text": "Step 7, both, medium: The observation list omits several important details, including the number of captors, weapons, accomplices, distinguishing physical features, language, vehicle registration plates, route and journey duration. Generic references to vehicles and the place give little guidance about what to remember.",
+          "resolution": "No change. Voices, names, clothes, vehicles, sounds and details of the place are enough examples for a stressed reader."
+        },
+        {
+          "text": "Step 7, both, low: The card omits useful ways to identify a concealed location, including smells, stairs, the floor of the building, windows and sounds from outside.",
+          "resolution": "No change. Sounds and details of the place cover these examples."
+        },
+        {
+          "text": "Step 7, both, medium: The advice about safe communication mentions only the hostage's location. The BKA also permits information about the captors to be given when this creates no danger to the hostage.",
+          "resolution": "No change. The location is the most useful fact for a rescue. The same condition, no danger, applies to all contact."
+        },
+        {
+          "text": "Step 7, both, high: The card omits Stanford's instruction to mute the phone when leaving an emergency call open. The discreet interface's warnings about speech and call history do not tell the reader how to handle sound during the call.",
+          "resolution": "No change. The owner decided this. The card leaves out the muted phone, because the operator then hears no answer. The condition without danger covers the risk, and the pull request names it."
+        },
+        {
+          "text": "Step 7, both, high: The card combines Stanford's open, muted call with the UK procedure for responding to an operator without explaining that these are different procedures. A muted microphone can prevent the operator from hearing the coughing or tapping described in the UK passage.",
+          "resolution": "No change. The owner decided this. The card gives one method: keep the call open, listen and answer if possible. It does not tell the reader to mute the phone."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits coughing or tapping on the handset as possible ways to answer when speech is impossible. It leaves the reader entirely dependent on receiving an explicit instruction from the operator.",
+          "resolution": "No change. The operator says which answer is necessary. A fixed signal could be wrong in another country."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not explain that silent-call procedures and location information can depend on the country and type of phone. The UK passage distinguishes a prompted mobile response that does not enable location tracking from a landline procedure that normally supplies location information.",
+          "resolution": "No change. The card is for all countries and gives no national procedure. The caution about a silent call covers this difference."
+        },
+        {
+          "text": "Step 7, both, medium: «Do not rely on a silent call» is too vague to explain whether the reader should still call and leave the line open when no response is possible. The UK passage describes circumstances in which background noise alone can lead to a landline call being transferred to police.",
+          "resolution": "No change. The owner decided this. The sentences before the caution recommend the open call if it is not dangerous. The caution only says that a silent call can fail."
+        },
+        {
+          "text": "Step 7, ru, medium: «Если говорить нельзя» can mean that speaking is forbidden or unsafe. The English wording and the UK passage also cover a person who is physically unable to speak.",
+          "resolution": "No change. The Russian word covers speech that is forbidden, dangerous or not possible."
+        },
+        {
+          "text": "Step 7, ru, low: «Людьми снаружи» can suggest people immediately outside the room or building. The English wording can also refer to people elsewhere who can be contacted remotely.",
+          "resolution": "No change. In Russian these words mean people who are not in captivity, and the sentence speaks about a connection with them."
+        },
+        {
+          "text": "Step 7, both, high: The emergency call instructions appear after advice about weeks of captivity, exercise and routine. Stanford includes calling in its immediate hostage safety advice, so the card's order can make an urgent opportunity to call appear to be a later task.",
+          "resolution": "No change. The owner decided this. The first steps keep the reader alive at the start of the capture. The call has the condition that it is not dangerous."
+        },
+        {
+          "text": "Step 7, both, high: The card gives no separate instruction for a hostage locked in a room. The SSU specifically advises trying to attract attention by breaking a window, calling for help or activating a fire alarm, which conflicts with the general advice to avoid noise and attention.",
+          "resolution": "No change. This advice is for a person who is locked in alone. The conflict was examined before, and the rule not to attract attention is safer for most hostages."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the safety condition for communication between hostages. OSAC warns against communicating when doing so could endanger the person or affect the safety or treatment of others.",
+          "resolution": "No change. The step says not to attract attention, and this also limits talk between hostages."
+        },
+        {
+          "text": "Step 8, both, low: The card omits advice for hostages who are separated and cannot stay together. OSAC discusses finding ways to communicate when this is safe.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The advice applies to few hostages and needs a condition of its own."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the advice to explain to fellow hostages that calm, cooperative and unobtrusive conduct reduces danger for the entire group.",
+          "resolution": "No change. The step says that all can suffer if one person breaks the rules, and that hostages must help each other to stay calm."
+        },
+        {
+          "text": "Step 8, both, medium: «Only you» narrows the release instruction to a single hostage. The BKA advises against refusing when captors plan to release individual captives, which can include several selected people.",
+          "resolution": "No change. The advice addresses one reader. The same action is clear if the captors also release other people."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the reason that accepting early release can help other hostages. OSAC says the released person's observations can assist authorities with a rescue.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The reason changes no action, and step 12 asks the released person to tell the police all that they remember."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the SSU instruction to cover the head with the hands during rescue. It gives only Fairfax's instruction to keep the hands visible and leaves the difference between the two hand positions unexplained.",
+          "resolution": "No change. Visible hands show the officers that the person is not armed. Hands over the head can also stay visible."
+        },
+        {
+          "text": "Step 9, both, high: Advice to stay away from doors and windows comes after the instruction to drop to the floor and remain still. It is also conditional on being able to choose a place beforehand, while the SSU gives it as a rescue instruction and Stanford gives it during captivity.",
+          "resolution": "No change. The reader reads the step before a rescue. The words before this show that the choice of a place comes first."
+        },
+        {
+          "text": "Step 9, both, high: The card omits Stanford's general instruction to stay low or behind cover during captivity and Fairfax's instruction to position oneself against a solid wall or furniture during rescue.",
+          "resolution": "No change. The step gives one position that needs no search for cover: face down on the floor, away from doors and windows."
+        },
+        {
+          "text": "Step 9, both, medium: The card hides conflicting advice about visibility before rescue. Fairfax recommends remaining visible to outside forces when possible, including near a suitable window, while Stanford advises staying away from windows.",
+          "resolution": "No change. The sources disagree. The card keeps the safer rule for a civilian: stay away from windows."
+        },
+        {
+          "text": "Step 9, both, medium: The card says rescue is also dangerous but omits Fairfax's stronger warning that capture and rescue are the two periods of greatest danger.",
+          "resolution": "No change. Step 1 names the start as one of the most dangerous times, and step 9 says that a rescue is also dangerous."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the instruction to remain calm and avoid sudden movements during rescue. The earlier warning against sudden movements is framed around the initial capture.",
+          "resolution": "No change. The step says not to move until the officers permit it."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the possibility of diversionary devices and irritant munitions during rescue. Darkness, loud noise and gunfire do not cover all the effects Fairfax tells hostages to expect.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. Darkness, noise and shots prepare the reader, and the action is the same."
+        },
+        {
+          "text": "Step 9, ru, high: «Спецназ» narrows the rescue instructions to special forces. The English version refers to armed officers, and the sources also refer generally to security forces and rescue teams. A reader may not recognise that these instructions apply to other police rescuers.",
+          "resolution": "No change. In Russian this is the usual word for armed officers who free hostages. The step describes what the reader sees and hears."
+        },
+        {
+          "text": "Step 9, ru, medium: «Пока вам не прикажут» does not identify who must give the order or what the order must be. The English version specifies that the officers must tell the hostage to move.",
+          "resolution": "No change. The sentence is about the officers who free the hostages, so the order comes from them."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the explicit warning that running, sudden movements or attempts to help can cause rescuers to mistake the hostage for an attacker and injure or kill them. Mentioning possible misidentification and rough treatment does not convey the full consequence.",
+          "resolution": "No change. The step forbids these actions and says that the officers can take the reader for a kidnapper."
+        },
+        {
+          "text": "Step 10, ru, medium: The repeated reference to «спецназ» restricts the instructions against running or helping and the instruction to obey rescuers to a narrower group than the English «officers».",
+          "resolution": "No change. In Russian this is the usual word for armed officers who free hostages, and the reader has only one such group near them."
+        },
+        {
+          "text": "Step 10, both, low: The card specifically predicts that rescuers may tie the hostage's hands. Fairfax says that the tactical team may restrain the hostage but does not specify this method.",
+          "resolution": "No change. Tied hands are the usual form of restraint, and the example prevents resistance."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the possibility that the hostage will be instructed to leave with hands raised. This is a useful example of the precise instructions that may be given during release.",
+          "resolution": "No change. Raised hands are one of the instructions that the reader must follow exactly."
+        },
+        {
+          "text": "Step 11, both, low: The card mentions voluntary release but omits surrender by the captors as another situation in which tension is high and precise instructions must be followed.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The step tells the reader to follow the instructions of the kidnappers or the police. This also covers a surrender."
+        },
+        {
+          "text": "Step 11, both, medium: The card broadens the safe-place example from a large international hotel to any large hotel. The source does not establish that size alone is the relevant condition.",
+          "resolution": "No change. Many people and staff are the useful property of the place."
+        },
+        {
+          "text": "Step 11, both, low: The card omits the hostage's organisation or employer from the list of people or institutions to contact as soon as possible.",
+          "resolution": "No change, left out on purpose: the card keeps only the main actions. The police, the embassy and the family can inform an employer."
+        },
+        {
+          "text": "Step 11, ru, low: «Посольством» omits the English possessive «your». The source specifically refers to the released person's own embassy.",
+          "resolution": "No change. In Russian the embassy of the reader is clear without the word your."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning to limit public statements, including explanations or expressions of thanks. The BKA explains that such statements can damage the investigation or give criminals ideas for future kidnappings.",
+          "resolution": "No change. The step says to ask the police before the reader speaks to journalists."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the prosecutor's office from the instruction to coordinate media interviews. The BKA requires coordination with both the police and the prosecutor's office.",
+          "resolution": "No change. The police work with the prosecutor, and the role of a prosecutor differs between countries."
+        },
+        {
+          "text": "Step 12, en, medium: «Ask the police» is weaker and less specific than the source's instruction to coordinate interviews. The Russian «согласуйте» conveys the need to reach agreement more clearly.",
+          "resolution": "No change. Both texts tell the reader to speak to the police first and to wait for their answer."
+        },
+        {
+          "text": "Step 12, both, low: The card tells the hostage and family to ask for support but does not identify what support to seek or where to seek it. The passages mention later medical assistance and specialist organisations that provide practical and emotional support to families.",
+          "resolution": "No change. The services differ between countries. The card gives no telephone number of a helpline on purpose."
+        }
+      ]
     }
   ],
   "decision": null
