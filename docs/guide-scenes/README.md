@@ -89,7 +89,7 @@ The 11 guides are `abuse-warning-signs`, `after-assault`, `after-sexual-assault`
 | --- | --- | --- |
 | being-followed/3 | Compare the paths to a shop and to a passerby. Neither path ends in the confined booth. | [Toronto Police](https://www.tps.ca/crime-prevention/street-robbery-safety/) |
 | safer-meeting/8 | Compare the shapes on the booking and the car before entry. Switch to different details. The comparison cannot verify a licence. | [Avon and Somerset Police](https://www.avonandsomerset.police.uk/crime-prevention-advice/protect-yourself-and-others/stay-safe-in-public-places/) |
-| after-assault/4 | Watch a separate garment enter the paper bag from above. The section view shows the garment at rest. Other items stay in place. | [Swedish Police](https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/vald-i-nara-relationer/om-jag-anmaler-vald-i-nara-relation/) |
+| after-assault/4 | The garment is already off. Check the condition for changing clothes. Follow the garment through the rim to the bottom of the bag. The other items stay in place. | [Swedish Police](https://polisen.se/utsatt-for-brott/polisanmalan/hat-hot-och-vald/vald-i-nara-relationer/om-jag-anmaler-vald-i-nara-relation/) |
 
 ## Check a new model
 

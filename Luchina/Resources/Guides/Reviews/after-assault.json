@@ -1,5 +1,5 @@
 {
-  "content": "fc3ce82b91ae0e83",
+  "content": "78939b5a66d66ac4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -103,6 +103,111 @@
         {
           "text": "Interface, ru, minor: Russian uses the same word for the source check date («Проверено %@») and the missing expert review («Не проверено медицинским специалистом»). A reader can see a contradiction or think that an expert checked the card; English separates \"checked\" and \"reviewed\".",
           "resolution": "No change in this guide. The text belongs to the interface of all guides, and this guide does not show it."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "fc3ce82b91ae0e83",
+      "findings": [
+        {
+          "text": "Step 2, both, major: Severe bleeding is the only injury that the card treats as urgent. A person with a head injury, breathing trouble, injuries from strangulation or loss of consciousness is told only to get medical help or see a doctor, and step 1 gives danger and need for police as the only reasons to call the emergency number.",
+          "resolution": "Corrected. A severe injury is now a reason to call the emergency number, and the step has a link to the card about pressure on the neck."
+        },
+        {
+          "text": "Step 2, both, minor: No given source supports the sentence about severe bleeding. The two cited passages speak only of treatment, examination and documentation, so this sentence rests only on the other card.",
+          "resolution": "No change. This is a link in the app to the guide on this subject."
+        },
+        {
+          "text": "Step 2, both, minor: The step sends a person with severe bleeding to another card first and does not itself say to call the emergency number. If the reader does not open that card, the call is lost.",
+          "resolution": "Corrected. The first step now names a severe injury as a reason to call."
+        },
+        {
+          "text": "Step 2, both, minor: The card does not say that a doctor can record the injuries even if the person has not decided to report to the police. A person who is afraid of the police can avoid medical help for this reason; the source removes this fear, although its anonymous service is regional.",
+          "resolution": "No change. The rule in the source is for one country, and the anonymous service is regional."
+        },
+        {
+          "text": "Step 2, ru, minor: English says \"Get medical help for your injuries\", which includes a hospital or an ambulance. Russian says only \"Обратитесь к врачу\" (see a doctor), which sounds less urgent and drops \"for your injuries\".",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 1, both, minor: The source on violence by a close person gives a second condition for the emergency number: children are present. The card does not give this condition, although it uses this source for other steps.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The call comes before the move to a safe place, and the move has the weak condition \"if you can\". A person who is still near the attacker can stop to call before getting away; Toronto gives the same order but for a robbery that has ended.",
+          "resolution": "Corrected. The safe place now comes first if the reader can get there."
+        },
+        {
+          "text": "Step 3, both, minor: \"Damage in your home\" has no condition, but the card is for any attack, also in the street. The advice comes from a page on violence in close relationships; step 4 has the condition \"if it happened in your home\", and step 3 does not.",
+          "resolution": "Corrected. The condition is now in the step."
+        },
+        {
+          "text": "Step 3, ru, minor: \"Попросите об этом того, кому доверяете\" does not say directly what to ask for: \"об этом\" must be linked back to \"хранить снимки\". English says clearly \"to keep them\".",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 4, both, minor: The source says what to do with the clothes when you change them. The card drops this condition, so a frightened person can think that they must undress and pack the clothes at once, before medical help or before they leave.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: \"Change nothing there\" has no end and no reason. The reader does not learn that this is to keep evidence until the police have examined the home, and can also think that they must stay there to guard it.",
+          "resolution": "Corrected. The step now gives the reason and the end."
+        },
+        {
+          "text": "Step 5, both, minor: The description of the attacker is reduced to looks and direction. Both cited sources name clothing explicitly, and Toronto also names the time, weapons and vehicles; Russian \"приметы\" can also be read as body features only.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The source speaks of information that shows threats and violence over a longer time and also names diary notes. The card leaves out the notes about earlier events, which help a person with repeated violence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, ru, minor: Russian speaks of one male attacker (\"нападавшего\", \"он ушёл\"). English \"they\" leaves the sex open, and the source allows several attackers.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, both, minor: The report to the police comes only at step 6, after photos, clothes and notes. One source puts the police first and another says that a quick start of the investigation is important, but the card does not tell the reader to report soon.",
+          "resolution": "Corrected. The step now says to report as soon as possible."
+        },
+        {
+          "text": "Step 6, both, minor: For threats and pressure the source uses a strong word and links the report to quick protection. The card says only \"tell the police\" as the last sentence of the step, without the reason and without a link to the emergency call in step 1.",
+          "resolution": "Corrected. The advice is now stronger."
+        },
+        {
+          "text": "Step 6, both, minor: \"By telephone\" does not say if this is the emergency number or the usual police number. The Swedish source separates the two, so a reader can call the emergency number for a report that is not urgent.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, ru, minor: English gives an option (\"You can ask if\"), but Russian gives an instruction (\"Спросите, может ли\"). A Russian reader can think that this question is a necessary part of the report.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 6, both, minor: The cited page asks the victim to tell the police if the attack was because of skin colour, origin, religion or sexual orientation. The card does not give this advice.",
+          "resolution": "No change. This matters for the law of some countries, and the police ask about the reason."
+        },
+        {
+          "text": "Step 7, ru, minor: \"Вы не уверены\" means \"you are not certain\" and has no object, so the phrase sounds unfinished. The source means that the person feels insecure or unsafe.",
+          "resolution": "Corrected in the Russian text."
+        },
+        {
+          "text": "Step 7, both, minor: The card does not say that an attack can cause psychological harm or that early professional help can prevent lasting harm. The sources stress this, but the card mentions only fear, uncertainty and questions.",
+          "resolution": "Corrected. The step now names harm to mental health and early help."
+        },
+        {
+          "text": "Scope, ru, minor: English says \"hit you, kicked you\", but Russian says \"ударили, избили\" (hit, beat up). Kicking is lost and a more severe word replaces it.",
+          "resolution": "Corrected in the scope."
+        },
+        {
+          "text": "Scope, both, minor: \"Hurt you in another way\" can include sexual assault, but the card has no advice for it and does not send the reader to other help. Such a reader can think that these steps are complete for them.",
+          "resolution": "No change. The guide has no source on sexual assault. This is a subject for a separate guide."
+        },
+        {
+          "text": "Interface, ru, minor: \"Проверено %@\" (date) can stand near \"Не проверено медицинским специалистом\" with the same verb. A reader can think that the card content was approved on that date, or see a contradiction; English separates \"Checked\" and \"reviewed\".",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
     }

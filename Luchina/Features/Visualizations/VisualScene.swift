@@ -1441,7 +1441,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .insideLatch: app.text("A room prepared in advance. The door closes before the bolt slides into the frame. A phone, torch, first aid kit and water stay inside.", table: "Visualizations")
         case .shopOrPasserby: app.text("The marker leads into an open shop or to a passerby. Both paths avoid the narrow phone box.", table: "Visualizations")
         case .bookedTaxi: app.text("Shapes stand for the car details in the booking and on the taxi. Compare them before getting in. They cannot confirm a licence.", table: "Visualizations")
-        case .paperBag: app.text("An unwashed shirt goes into a paper bag. The cutaway shows it inside. The other objects stay in place.", table: "Visualizations")
+        case .paperBag: app.text("When the person changes clothes, the unwashed shirt goes into a paper bag. Other items stay in place.", table: "Visualizations")
         case .campDaylight: app.text("The tent rises after the ground check, while the sun is still up.", table: "Visualizations")
         case .creekRise: app.text("The island floods. Water can rise above the driftwood.", table: "Visualizations")
         case .deadLimb: app.text("The lines connect dead wood to the ground below.", table: "Visualizations")
