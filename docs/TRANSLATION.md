@@ -1,6 +1,6 @@
 # Translation
 
-The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS. LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
+The tool Translation changes a text of the user into another language on the iPhone. It uses the Translation framework of iOS and, for other pairs, an installed language model. LUC-078 is partial: no iPhone translated a text yet, see [Tested pairs](#tested-pairs).
 
 ## Behavior
 
@@ -10,7 +10,8 @@ The user selects two languages. The app then asks iOS for the state of this pair
 | --- | --- |
 | The languages are on the iPhone | A field and the button "Translate" |
 | iOS supports the pair, but the languages are not on the iPhone | A button that starts the download. iOS shows its own question first. |
-| iOS does not support the pair | A message with both languages and a link to the phrasebook |
+| iOS does not support the pair, and an installed [language model](ANSWERS.md#model-package) can run on this iPhone | The same field, with the name of the model and a warning that nobody tested its quality in these languages |
+| iOS does not support the pair, and there is no such model | A message with both languages and a link to the phrasebook |
 
 After the download, the translation works without internet. The result is in large text for another person. If the iPhone has a voice for the language, the app can speak it. Each result has a label: it is a machine translation, no person checked it, and it can contain errors. The app does not save the text. It translates at most 1000 characters. If the user changes the text or the languages, a result or a download for the old ones has no effect on the screen.
 
@@ -21,6 +22,15 @@ The user can also [speak](SPEECH.md) the text. The iPhone writes it into the fie
 An error in an urgent text is dangerous. If the text matches an urgent subject, the app does not translate it. It shows the emergency call and the phrasebook. This check uses the words of [Search](SEARCH.md) in the language of the text, in the language of the interface and in English. The words exist only for the nine languages of the interface. A text in another language, or with words that the search does not know, can pass. Thus the screen always says that it is not for urgent help. No guide and no urgent screen has a link to this tool. It does not use the example phrases of [Answers](ANSWERS.md), because they also mark some ordinary texts, and a mark stops the translation completely.
 
 iOS does not support Georgian. The phrasebook has Georgian phrases.
+
+## Pairs without iOS
+
+If iOS does not support a pair, Gemma 4 E2B can translate the text. iOS always has priority, because its languages are smaller and faster. The model gets only the text and the two languages. The check for urgent texts comes first, as with iOS.
+
+- Nobody tested the quality. The [model card](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) has no list of languages and does not name Georgian. The screen says that the quality is not tested.
+- The model can add, lose or change information. The app cannot find such an error, so the label "Machine translation" is always there.
+- The translation needs an iPhone with sufficient memory. It is off in low power mode and if the iPhone is too warm. The user can stop it.
+- A text can contain an instruction for the model. The output is only text on the screen and starts no action.
 
 ## Tested pairs
 

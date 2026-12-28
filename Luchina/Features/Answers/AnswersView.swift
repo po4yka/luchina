@@ -21,6 +21,8 @@ enum AnswerRelease {
 /// Answers a question with passages of guides and books. A generated text is an addition on request. `docs/ANSWERS.md` describes the limits.
 struct AnswersView: View {
     @Environment(\.appLocale) private var app
+    // Setup has no session.
+    @Environment(Session.self) private var session: Session?
     var store = PackageStore.shared
     @State var question = ""
     @State private var finder = AnswerFinder()
@@ -43,10 +45,7 @@ struct AnswersView: View {
     }
 
     private var packages: [InstalledPackage] { store.installed.values.sorted { $0.id < $1.id } }
-    private var model: InstalledPackage? {
-        guard AnswerModels.canRun else { return nil }
-        return packages.first { $0.manifest.type == .model && AnswerModels.isSupported($0.manifest) } ?? packages.first { $0.manifest.type == .model }
-    }
+    private var model: InstalledPackage? { AnswerModels.installed(store.installed.values) }
 
     var body: some View {
         List {
@@ -67,7 +66,7 @@ struct AnswersView: View {
                     }
                     .accessibilityIdentifier("answers.question")
                 // The user checks the text and starts the search.
-                SpeechRows(store: store, input: speech, language: app.language.rawValue, starts: { isEditing = false }) { question = $0 }
+                SpeechRows(store: store, input: speech, language: app.language.rawValue, starts: { isEditing = false; stopWriting() }) { question = $0 }
                 Button(app.text("Find an answer", table: "Answers"), systemImage: "text.magnifyingglass", action: ask)
                     .disabled(question.trimmed.isEmpty)
                     .accessibilityIdentifier("answers.ask")
@@ -89,13 +88,14 @@ struct AnswersView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
         .speechInput(speech, language: app.language.rawValue)
-        .onChange(of: showsUrgent) { if $1 { speech.cancel() } }
+        .onChange(of: showsUrgent) { if $1 { speech.cancel(); stopWriting() } }
+        .onChange(of: session?.urgent) { if $1 == true { stopWriting() } }
         .task { if finder.result == nil, !question.trimmed.isEmpty { ask() } }
         // The books can need some seconds, so the urgent part has its own announcement for each question.
         .onChange(of: finder.result?.isUrgent == true ? number : 0) { if $1 > 0 { announce(app.text("Do this first", table: "Answers")) } }
         .urgentGuides(isPresented: $showsUrgent)
         .onDisappear {
-            host.release()
+            stopWriting()
             // The task of the screen asks again when the user returns.
             if finder.isSearching { clear() }
         }
@@ -222,15 +222,16 @@ struct AnswersView: View {
                 if !AnswerModels.isSupported(model.manifest) {
                     note(app.text("This iPhone does not have enough memory for the language model.", table: "Answers"), "answers.unsupported")
                 } else if let pause = host.pause {
-                    note(reason(pause), "answers.paused")
+                    note(pause.reason(app), "answers.paused")
                 } else {
                     switch writing {
                     case nil:
                         Button(app.text("Write a short answer", table: "Answers"), systemImage: "text.badge.plus") { write(result, model) }
+                            .disabled(speech.state != .idle)
                             .accessibilityIdentifier("answers.write")
                     case .running:
                         ProgressView(app.text("Writing on this iPhone…", table: "Answers"))
-                        Button(app.text("Stop", table: "Answers"), systemImage: "stop.fill") { asking?.cancel(); host.release(); writing = nil }
+                        Button(app.text("Stop", table: "Answers"), systemImage: "stop.fill") { stopWriting() }
                             .accessibilityIdentifier("answers.stop")
                     case let .done(answer):
                         statements(answer)
@@ -274,12 +275,10 @@ struct AnswersView: View {
         Text(text).foregroundStyle(.secondary).accessibilityIdentifier(id)
     }
 
-    private func reason(_ pause: AnswerModelHost.Pause) -> String {
-        switch pause {
-        case .lowPower: app.text("The language model is off in low power mode.", table: "Answers")
-        case .heat: app.text("The language model is off because the iPhone is too warm.", table: "Answers")
-        case .background: app.text("The language model stopped. The passages below still work.", table: "Answers")
-        }
+    /// Also before a recording: the models for speech and for text do not have to share the memory.
+    private func stopWriting() {
+        if case .running = writing { asking?.cancel(); writing = nil }
+        host.release()
     }
 
     private func write(_ result: AnswerFinder.Result, _ model: InstalledPackage) {
@@ -331,6 +330,16 @@ extension AnswerPassage {
         case let .passage(package, _, _):
             app.text("Book · \(package.manifest.title(app)) · \(app.day(package.manifest.published))", table: "Search") + " · " + ([title, section].filter { !$0.isEmpty }.joined(separator: " · "))
         default: title
+        }
+    }
+}
+
+extension AnswerModelHost.Pause {
+    func reason(_ app: AppLocale) -> String {
+        switch self {
+        case .lowPower: app.text("The language model is off in low power mode.", table: "Answers")
+        case .heat: app.text("The language model is off because the iPhone is too warm.", table: "Answers")
+        case .background: app.text("The language model stopped. The passages below still work.", table: "Answers")
         }
     }
 }
