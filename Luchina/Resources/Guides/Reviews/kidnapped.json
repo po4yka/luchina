@@ -1,5 +1,5 @@
 {
-  "content": "51284c48a2073e34",
+  "content": "7f6fa10a5e0b52ea",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -379,11 +379,11 @@
       "findings": [
         {
           "text": "Step seven tells the reader to mute the microphone and keep the call open, and then not to rely on a silent call. A stressed reader can see two opposite messages.",
-          "resolution": null
+          "resolution": "On 2026-12-28 the owner decided to remove the words on the microphone. This is not an approval of the card."
         },
         {
           "text": "GOV.UK advises to listen to the operator and to cough or tap. With a muted microphone the operator cannot hear this, and the voice of the operator stays audible. The card does not say what to do if the reader cannot speak.",
-          "resolution": null
+          "resolution": "On 2026-12-28 the owner decided to remove the words on the microphone and to add the advice to listen to the operator and answer in the way that the operator asks, as in the guide violence-at-home-now."
         },
         {
           "text": "“Do not rely on a silent call” is an inference from the procedure in the United Kingdom.",
@@ -391,6 +391,35 @@
         },
         {
           "text": "An accidental tap can start a call at each step, and the interface warns only about the call history.",
+          "resolution": "Known limits and shared text of all discreet guides. See the fifth round."
+        },
+        {
+          "text": "Findings of the earlier rounds again: conflicts between the sources, small details and Russian words.",
+          "resolution": "See the earlier rounds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7f6fa10a5e0b52ea",
+      "findings": [
+        {
+          "text": "Step seven omits the condition of Stanford that the phone is muted. The kidnappers can hear the voice of the operator.",
+          "resolution": "On 2026-12-28 the owner decided to remove the words on the microphone, because a muted microphone contradicts GOV.UK and does not stop the voice of the operator. The step permits a call only without danger. The pull request names this remaining risk."
+        },
+        {
+          "text": "The card does not name a cough or a tap as an answer.",
+          "resolution": "Left as is. Each country has its own rules, so the operator says how to answer. The guide violence-at-home-now uses the same words."
+        },
+        {
+          "text": "“Do not rely on a silent call” is an inference and can seem to contradict the open line.",
+          "resolution": "See the fourteenth round. The step now says what to do if the reader cannot speak."
+        },
+        {
+          "text": "The guide closes after a call, a call needs no additional tap, and the interface does not state the limits of quick close.",
           "resolution": "Known limits and shared text of all discreet guides. See the fifth round."
         },
         {
