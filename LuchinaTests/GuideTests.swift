@@ -56,10 +56,12 @@ func `a guide without the decision of the owner stays hidden`(language: AppLangu
     for (id, data) in GuideLibrary.bundledFiles where !GuideLibrary.appGuides.contains(id) {
         let guide = try GuideDocument.load(data, id: id)
         #expect(guide.medical)
-        #expect(try shown.contains(id) == approved(id), "\(id)")
+        // Each call reads all guides and reviews.
+        let isApproved = try approved(id)
+        #expect(shown.contains(id) == isApproved, "\(id)")
         let hidden = Guide(guide, app.guides.language)
         for text in [hidden.title, hidden.keywords] + hidden.steps.map(\.text) {
-            #expect(try search.find(text).contains { $0.id == id } == approved(id), "\(id)")
+            #expect(search.find(text).contains { $0.id == id } == isApproved, "\(id)")
         }
     }
     #expect(GuideLibrary.appGuides.isSubset(of: shown))
