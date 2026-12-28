@@ -145,7 +145,8 @@ extension SceneDrawing {
         let direct = VenuePath([start, [0.88, 0.035, -0.307], finish])
         let across = VenuePath([start, [-1.36, 0.035, -0.307], [-1.36, 0.035, 1.191],
                                 [1.16, 0.035, 1.191], finish])
-        let p = venueTrail(alternate ? across : direct, t: phase(t, 0.02, 0.96), dots: 27)
+        // The walking pace is the same. The detour is twice as long, so it costs time.
+        let p = venueTrail(alternate ? across : direct, t: phase(t, 0.02, alternate ? 0.96 : 0.49), dots: 27)
         venuePawn(p, .amber)
     }
 
@@ -237,8 +238,14 @@ extension SceneDrawing {
         // Roof removed for inspection. The latch at the rear closes after the glass rises.
         box(p + [-1.459, 0.656, 0], [0.083, 0.256, 0.441], .ink, radius: 0.03)
         box(p + [-1.521, 0.828 - 0.159 * close, 0], [0.053, 0.238, 0.177], .amber, radius: 0.018)
-        venuePhone([0.023, 0, -1.003], scale: 0.509)
-        venueReceiver([0.023, 0.102, -1.003], scale: 0.574, tilt: 0.55)
+        // The phone stays in a holder on the dashboard. The driver only speaks.
+        venuePawn(p + [-0.06, 0.919, -0.25], .amber, 0.9)
+        voiceRays(p + [0.02, 1.31, -0.25], phase(t, 0.05, 0.9), scale: 0.8)
+        let phone = p + V3(0.72, 1.16, -0.25)
+        cylinder(phone + [0.05, -0.215, 0], radius: 0.09, height: 0.052, .graphite)
+        rod(phone + [0.05, -0.2, 0], phone + [0.05, 0, 0], radius: 0.027, .graphite)
+        box(phone, [0.052, 0.4, 0.22], .ink, radius: 0.02)
+        box(phone + [-0.029, 0, 0], [0.012, 0.35, 0.187], .sky)
     }
 }
 
@@ -311,6 +318,10 @@ extension SceneDrawing {
                 ball(chat + [Float(i) * 0.147, 0, 0.024], [0.074, 0.074, 0.031], .porcelain)
             }
         }
+        // One entry stays at the top, because the history cannot be cleared completely.
+        box(left + [0, 0.483, 0], [1.132, 0.16, 0.034], .porcelain, radius: 0.015)
+        box(left + [0, 0.52, 0.022], [1.111, 0.07, 0.019], .amber)
+        box(left + [-0.17, 0.444, 0.023], [0.725, 0.036, 0.016], .slate)
         for i in 0 ... 2 {
             let f = Float(i)
             let progress = phase(t, 0.07 + 0.151 * f, 0.54 + 0.149 * f)
