@@ -12,7 +12,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | --- | --- | --- |
 | `fast` | All unit tests and five interface tests: urgent guides before setup and with a locked plan, a saved purchase, the lock of an open plan and the manual network check | Each pull request that is not a draft |
 | `access` | `AccessTests` | A push to `main`, or a pull request with the label `full-ui` |
-| `maps` | `MapFlowTests` and `ConnectivityFlowTests` | The same |
+| `maps` | `MapFlowTests`, `ConnectivityFlowTests`, `PackageFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | The interface tests of supplies, family, exchange and recovery | The same |
 | `flows` | All other tests | The same |
 

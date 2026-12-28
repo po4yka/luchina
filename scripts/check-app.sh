@@ -22,7 +22,7 @@ if [[ "$phase" != build ]]; then
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
     access=(AccessTests)
-    maps=(MapFlowTests ConnectivityFlowTests)
+    maps=(MapFlowTests ConnectivityFlowTests PackageFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
