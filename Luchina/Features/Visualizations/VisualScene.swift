@@ -1831,7 +1831,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .leaveTrailer: app.text("The person reaches the solid building before the wind picks up.", table: "Visualizations")
         case .roadCover: app.text("With no solid building nearby, compare a car and cover away from trees and lines.", table: "Visualizations")
         case .wheelGap: app.text("Both hands hold the wheel as speed falls and the gap to the truck grows.", table: "Visualizations")
-        case .reportWire: app.text("The person does not go near the fallen wire. The distance is not to scale. The phone only illustrates a report.", table: "Visualizations")
+        case .reportWire: app.text("The person stays more than 10 metres from the fallen wire. Each mark is one metre. The phone only illustrates a report.", table: "Visualizations")
         case .stormKit: app.text("The outdoor chair moves inside while the phone charges and supplies come together.", table: "Visualizations")
         case .wetEquipment: app.text("Wet equipment or standing in water rules out touching the equipment.", table: "Visualizations")
         case .crashPerimeter: app.text("The marker stops short of the vehicles when there is a fire.", table: "Visualizations")

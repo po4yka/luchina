@@ -623,7 +623,10 @@ extension SceneDrawing {
             }
         }
         alpineCabin(shift + [0.782, 0, -0.68], s: 1.086)
-        hiker([-1.18, 0, -0.343], facing: 1.26, coat: .teal, phone: phase(t, 0.501, 0.97))
+        // The section has no room for 10 metres between a person and the torn wires.
+        let phone = V3(-1.18, 0.38 + 0.19 * phase(t, 0.501, 0.97), -0.89)
+        box(phone, [0.36, 0.66, 0.084], .ink, radius: 0.038)
+        box(phone + [0, 0, 0.047], [0.31, 0.57, 0.016], .sky)
     }
 }
 

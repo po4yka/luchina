@@ -794,15 +794,19 @@ extension SceneDrawing {
     }
 
     mutating func reportWire(_ t: Float) {
-        studyBase(4.237, 1.936, .sage)
+        // The figure is 0.43 high, so one metre is 0.253. The marks start under the nearest part of the wire.
+        studyBase(4.9, 1.936, .sage)
+        for i in 0 ... 10 {
+            box([0.487 - 0.253 * Float(i), 0.008, 0.787], [0.026, 0.016, i.isMultiple(of: 5) ? 0.23 : 0.12], .porcelain)
+        }
         utilityPole([1.63, 0, -0.456])
         let wire: [V3] = [[1.364, 1.607, -0.456], [1.17, 0.773, -0.436], [1.027, 0.243, -0.283],
                           [0.831, 0.032, -0.049], [0.556, 0.032, 0.13], [0.487, 0.032, 0.462],
                           [0.689, 0.032, 0.607], [1.04, 0.032, 0.589]]
         for i in 1 ..< wire.count { rod(wire[i - 1], wire[i], radius: 0.031, .ink) }
         let stop = phase(t, 0, 0.277)
-        resident([-1.832 + 0.307 * stop, 0, 0.392], .teal, scale: 1.173, stride: sin(.pi * stop))
-        exclusion([-0.252, 0.24, 0.421], scale: 0.213, shown: stop > 0.67)
+        resident([-2.34 + 0.09 * stop, 0, 0.392], .teal, scale: 0.6, stride: sin(.pi * stop))
+        exclusion([-1.93, 0.17, 0.392], scale: 0.13, shown: stop > 0.67)
         let alert = phase(t, 0.393, 0.703)
         let phone = V3(-0.764, 0.508 + 0.337 * alert, -0.118)
         box(phone, [0.601, 1.041, 0.115], .ink, radius: 0.056)

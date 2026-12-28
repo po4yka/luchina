@@ -136,5 +136,22 @@ import Testing
         #expect(water(false))
         #expect(!water(true))
     }
+
+    /// The card for a fallen power line asks for 10 metres. A person 1.7 metres high gives the scale.
+    @Test(arguments: [(VisualScene.reportWire, Float(0.062), Float(0.717 / 0.198)),
+                      (.coastDamage, 0.044, 0.79 / 0.133), (.coastDebris, 0.044, 0.79 / 0.133)])
+    func peopleStayTenMetresFromAFallenWire(_ scene: VisualScene, thickness: Float, heightPerHead: Float) throws {
+        for frame in 0 ... 20 {
+            let parts = scene.drawing(at: Float(frame) / 20).parts.filter(\.visible)
+            let head = try #require(parts.filter { $0.tint == .skin }.max { $0.center.y < $1.center.y })
+            let metre = head.size.x * heightPerHead / 1.7
+            let wire = parts.filter { $0.tint == .ink && abs(min($0.size.x, $0.size.z) - thickness) < 0.0001 }
+            #expect(wire.count >= 4)
+            for part in wire {
+                let gap = simd_distance(SIMD2(part.center.x, part.center.z), SIMD2(head.center.x, head.center.z))
+                #expect(gap - part.size.y / 2 >= 10 * metre)
+            }
+        }
+    }
 }
 #endif
