@@ -497,14 +497,14 @@
   },
   "being-followed": {
     "version": 1,
-    "content": "8ec0c9f9df9433a1",
+    "content": "a45f967f7db5f6b8",
     "steps": [
-      ["terrain", "Trace a street crossing toward the nearest busy, well-lit place. Offer a second crossing as an option on the way.", "At the first sign the direct route already exists. Neither certainty nor a fixed number of crossings is required. No pursuer appears."],
-      ["communication", "Keep the emergency call visible. Show the shout for help only in immediate danger with other people nearby.", "Remove the people from the immediate danger example. Only the shout cue disappears. No call or sound starts."],
-      ["terrain", "If the person has not reached a busy place and the following continues, compare an occupied shop or home with a request to a passerby.", "Trace both paths. Neither enters the telephone box. The person at the destination gives no automatic response."],
-      ["equipment", "For a pedestrian followed by a vehicle, show the immediate call and the path away. Keep the shout separate from the optional alarm.", "Switch off the alarm. The immediate call, movement away from the vehicle and shout remain. The diagram makes no sound."],
-      ["equipment", "Use a car cutaway to close every window, lock doors and boot and show slow forward travel. Pair it with the conditional police station route.", "Inspect the rear lock as well as side doors. Keep the call visible, exclude home and require an open station for the optional destination."],
-      ["communication", "Place a safety condition before the two recall prompts for appearance and vehicle registration, then show reporting to police.", "Text first. The prompts appear only after safety. No photo, number plate, note entry or contact with police is simulated."]
+      ["terrain", "On foot, trace the direct way to the nearest place with people, if possible a lit one. Offer two street crossings only as an option on the way.", "The direct route arrives first. The detour takes longer. Neither certainty nor a fixed number of crossings is required. No pursuer appears. The text sends people in a vehicle to step 5, and a driver does not read."],
+      ["communication", "Keep the emergency call and the request for police visible. Show the shout for help only in immediate danger with other people nearby.", "Remove the people from the immediate danger example. Only the shout cue disappears. No call or sound starts. The text allows a call on the way."],
+      ["terrain", "If the following continues, compare people in a shop, another business or an occupied home with a request to a passerby.", "Trace both paths. Neither enters the enclosed telephone box. The person at the destination gives no automatic response."],
+      ["equipment", "For a pedestrian followed by an unknown vehicle or threatened by a driver, show the immediate call and the path away. Keep the shout separate from the optional alarm.", "Switch off the alarm. The immediate call, movement away from the vehicle and shout remain. The diagram makes no sound."],
+      ["equipment", "Use a car cutaway to close every window, lock doors and boot and show slow forward travel. The driver speaks to a phone in a holder. Pair it with the conditional police station route.", "Inspect the rear lock as well as side doors. The phone never leaves the holder. The text gives the call to a passenger if there is one. Without a hands-free call, the driver first reaches a place with people. Exclude home and require an open station for the optional destination."],
+      ["communication", "Place a safety condition before the recall prompts for vehicle registration, vehicle and appearance, then show reporting to police, even with few details.", "Text first. The prompts appear only after safety. In danger, the emergency call comes first. No photo, number plate, note entry or contact with police is simulated."]
     ]
   },
   "cold-water": {
@@ -538,14 +538,14 @@
   },
   "intruder-at-home": {
     "version": 1,
-    "content": "05f18ae5758cfd14",
+    "content": "2373c6e3d0d40b07",
     "steps": [
-      ["terrain", "The returning resident stops outside a suspected break-in, moves to another place and only then sees the police call symbol.", "Trace the route from above. It never enters the house to confirm a suspicion. No police response is simulated."],
-      ["terrain", "A clear exit lets the resident leave without intersecting the other person’s path. The blocked example removes that route.", "Close the exit. No branch instructs the resident to block, capture or follow anyone."],
-      ["home", "Lock the room from inside before the emergency call from there. Show waiting for the police without an estimated arrival.", "Seek past silence. The lock stays closed. No confrontation or automatic arrival follows."],
-      ["communication", "Pair the request for police with the present location and intrusion. Keep a description of the person or vehicle conditional on observation.", "The location of the caller stays distinct from the house. No live call starts and no witness description is required."],
-      ["home", "Let police inspect the home first. Then mark the displaced item and a possible object left behind.", "The overlay changes. Leave objects in place. Keep the limit on touching and the instruction to tell police."],
-      ["home", "Locate the charged phone, flashlight, first aid kit and water. The inside bolt enters its keeper after the door closes.", "Inspect the bolt. Keep household exit practice and the written call plan separate from an active intrusion."]
+      ["terrain", "The returning resident stops outside a suspected break-in, moves to another place away from the home and only then sees the police call symbol.", "Trace the route from above. It never enters the house to confirm a suspicion. No police response is simulated."],
+      ["terrain", "A clear exit lets the resident leave at once without intersecting the other person’s path. The blocked example removes that route.", "Close the exit. No branch instructs the resident to look for, block, capture or follow anyone."],
+      ["home", "Lock or block the room from inside before the emergency call from there. Show waiting for the police without an estimated arrival.", "Seek past silence. The lock stays closed. No confrontation or automatic arrival follows. The text covers a second call and a room that the resident cannot reach."],
+      ["communication", "Pair the request for police with the house address first, then with the place of the caller and what the caller knows. Keep a description of the person or vehicle conditional on observation.", "The location of the caller stays distinct from the house. No live call starts and no witness description is required. Nobody goes closer to see more."],
+      ["home", "Let police inspect the home first and say when it is safe to go in. Then mark the displaced item and a possible object left behind.", "The overlay changes. Leave objects in place. Keep the limit on touching and the instruction to tell police."],
+      ["home", "Locate the charged phone, flashlight, first aid kit and water. The inside bolt enters its keeper after the door closes.", "Inspect the bolt. Keep household exit practice, the written plan, the closed door for strangers and the advice for children separate from an active intrusion."]
     ]
   },
   "kidnapped": {

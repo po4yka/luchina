@@ -1,0 +1,49 @@
+"""Check the builder of the model packages without a download."""
+
+import gzip
+import hashlib
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("build_models", Path(__file__).resolve().parents[1] / "build-models.py")
+tool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(tool)
+
+
+class ModelToolTests(unittest.TestCase):
+    def test_packages_have_all_languages_of_the_interface(self):
+        manifests = [tool.manifest(model, 1) for model in tool.PACKAGES]
+        languages = {language for item in manifests for language in item["languages"]}
+        self.assertLessEqual(set(manifests[0]["name"]), languages)
+        self.assertEqual(len(manifests[0]["name"]), 9)
+
+    def test_refuses_a_changed_file(self):
+        data = gzip.compress(b"model")
+        self.assertEqual(tool.unpack(data, hashlib.sha256(data).hexdigest()), b"model")
+        with self.assertRaises(ValueError):
+            tool.unpack(data + b"0", hashlib.sha256(data).hexdigest())
+
+    def test_refuses_a_model_with_other_languages(self):
+        data = b"lang.0\x02\x00ka\x06\x00lang.1\x02\x00hy"
+        tool.check_languages(data, "ka-hy")
+        with self.assertRaises(ValueError):
+            tool.check_languages(data, "hy-ka")
+
+    def test_an_incomplete_package_does_not_appear(self):
+        def fail(files):
+            (files / "model.litertlm").write_bytes(b"part")
+            raise ValueError
+
+        with tempfile.TemporaryDirectory() as folder:
+            output = Path(folder)
+            with self.assertRaises(ValueError):
+                tool.write(output, tool.gemma_manifest(1), fail)
+            self.assertFalse((output / tool.LANGUAGE_MODEL).exists())
+            tool.write(output, tool.gemma_manifest(1), lambda files: self.assertTrue((files / "model.litertlm").exists()))
+            self.assertTrue((output / tool.LANGUAGE_MODEL / "manifest.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

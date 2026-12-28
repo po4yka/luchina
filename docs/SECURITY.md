@@ -70,7 +70,7 @@ The compass and the sky tool use the location only while their screens are open.
 
 The [map](MAPS.md) reads the location once after a tap and keeps it in memory. The app refuses each network request of the map library.
 
-The app does not use the microphone and does not request access to it. The whistle and Morse code use an audio category that can only play sound.
+The app uses the microphone only after a tap on "Speak" and stops after one minute at most. The sound is only in memory. The app deletes it after it writes the text, and when the user leaves the screen or the app. See [Speech input](SPEECH.md#recording). The whistle and Morse code use an audio category that can only play sound.
 
 ## Another person picks up the phone
 
@@ -99,6 +99,7 @@ The local reminder preference is outside the plan. iOS can see the schedule and 
 - A user starts the [network check](CONNECTIVITY.md#requests). The sites can see the IP address, the time and the connection parameters, but no household value.
 - A user checks for [packages](PACKAGES.md) or starts a download. The server can observe the IP address, the selected package and the time. The app sends no household values and no cookies. The app installs only files that a trusted key signed. The key list is empty now, so the app cannot start a request.
 - A [book](BOOKS.md#untrusted-content) cannot use the network. The app shows its links as plain text and does not save the pages or the search text.
+- A [question](ANSWERS.md#rules-for-a-generated-text) and a [translation](TRANSLATION.md#limits) stay on the iPhone, and the app does not save them. A language model gets no record of the plan. Text in a book is data for the model, and the app removes each sentence that no passage supports. iOS downloads the languages for a translation after its own question.
 - The shopping list preview contains unpurchased item names and amounts. Share sends this plain text to the system share sheet. The recipient can keep a copy. Prices and storage places are omitted.
 - A source link opens an external site. A call link hands a number to iOS. The app does not dispatch help.
 - A status, a message or the plan goes to one trusted iPhone after the user sends it. The recipient keeps a copy. See [Family exchange](#family-exchange).

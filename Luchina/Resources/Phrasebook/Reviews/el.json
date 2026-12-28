@@ -1,36 +1,49 @@
 {
-  "content": "da22b8332e5d4b33",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "son",
-        "text": "(low) 'χάθηκε' is mostly 'got lost' but can also mean 'perished'; better: Έχασα το παιδί μου από τα μάτια μου. / Το παιδί μου αγνοείται.",
-        "resolution": "Replaced by one phrase for a son and one for a daughter."
-      },
-      {
-        "phrase": "daughter",
-        "text": "(low) 'χάθηκε' is mostly 'got lost' but can also mean 'perished'; better: Έχασα το παιδί μου από τα μάτια μου. / Το παιδί μου αγνοείται.",
-        "resolution": "Replaced by one phrase for a son and one for a daughter."
-      },
-      {
-        "phrase": "fire",
-        "text": "(low) colloquial and slightly odd with 'here' as if the place itself caught fire; better: Έχει φωτιά εδώ!",
-        "resolution": "Changed to: Έχει φωτιά εδώ!"
-      },
-      {
-        "phrase": "son",
-        "text": "(low) \"αγνοείται\" is official or news register (missing after a disaster or search case), stiff from a parent on the street; better: Χάθηκε ο γιος μου.",
-        "resolution": "Kept. The other wording can also mean that the child died."
-      },
-      {
-        "phrase": "daughter",
-        "text": "(low) \"αγνοείται\" is official or news register (missing after a disaster or search case), stiff from a parent on the street; better: Χάθηκε η κόρη μου.",
-        "resolution": "Kept. The other wording can also mean that the child died."
-      }
-    ]
-  },
-  "review": null
+  "content": "83247df9e6cc9978",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "son",
+          "text": "(low) 'χάθηκε' is mostly 'got lost' but can also mean 'perished'; better: Έχασα το παιδί μου από τα μάτια μου. / Το παιδί μου αγνοείται.",
+          "resolution": "Replaced by one phrase for a son and one for a daughter."
+        },
+        {
+          "phrase": "daughter",
+          "text": "(low) 'χάθηκε' is mostly 'got lost' but can also mean 'perished'; better: Έχασα το παιδί μου από τα μάτια μου. / Το παιδί μου αγνοείται.",
+          "resolution": "Replaced by one phrase for a son and one for a daughter."
+        },
+        {
+          "phrase": "fire",
+          "text": "(low) colloquial and slightly odd with 'here' as if the place itself caught fire; better: Έχει φωτιά εδώ!",
+          "resolution": "Changed to: Έχει φωτιά εδώ!"
+        },
+        {
+          "phrase": "son",
+          "text": "(low) \"αγνοείται\" is official or news register (missing after a disaster or search case), stiff from a parent on the street; better: Χάθηκε ο γιος μου.",
+          "resolution": "Kept. The other wording can also mean that the child died."
+        },
+        {
+          "phrase": "daughter",
+          "text": "(low) \"αγνοείται\" is official or news register (missing after a disaster or search case), stiff from a parent on the street; better: Χάθηκε η κόρη μου.",
+          "resolution": "Kept. The other wording can also mean that the child died."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) can mean that a person comes along; better: Κάποιος με παρακολουθεί και έρχεται πίσω μου.",
+          "resolution": "Not changed: the alternative has two statements."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(low) can mean company in general; better: Παρακαλώ, μείνετε κοντά μου.",
+          "resolution": "Not changed: the direct translation is clear in this context."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

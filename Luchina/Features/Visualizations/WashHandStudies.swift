@@ -17,14 +17,19 @@ struct WashHandPose {
     let rotation: simd_quatf
     var palm: V3
 
-    init(_ t: Float, side: Float) {
+    /// The part of the cycle that rubs the palms and the back of each hand.
+    /// Use it where the scene has too little time for the fingers and the nails.
+    static let backs: Float = 0.464
+
+    /// `rinse` turns both hands over together under the water, as the full cycle does at its end.
+    init(_ t: Float, side: Float, rinse: Float = 0) {
         self.side = side
         let right = side > 0
         func turn(_ start: Float) -> Float {
-            phase(t, start, start + 0.052) - phase(t, start + 0.128, start + 0.18)
+            phase(t, start, start + 0.075) - phase(t, start + 0.125, start + 0.2)
         }
-        let leftTurn = turn(0.096)
-        let rightTurn = turn(0.285)
+        let leftTurn = turn(0.066)
+        let rightTurn = turn(0.264)
         let back = right ? rightTurn : leftTurn
         let between = phase(t, 0.46, 0.523) - phase(t, 0.594, 0.648)
         let tipsAt: Float = right ? 0.64 : 0.756
@@ -35,7 +40,7 @@ struct WashHandPose {
         action = pose
         shape = hand
 
-        let flip = simd_quatf(angle: -.pi * phase(t, 0.88, 1), axis: washRight)
+        let flip = simd_quatf(angle: -.pi * (phase(t, 0.88, 1) + rinse), axis: washRight)
         let roll = simd_quatf(angle: .pi * ((right ? 0 : 1) - back), axis: washRight)
         let across = simd_quatf(angle: right ? 0 : .pi, axis: washUp)
         rotation = flip * roll * across
@@ -121,7 +126,7 @@ extension SceneDrawing {
             d.ball(sign + [0, -0.062, 0.013], [0.029, 0.029, 0.012], .ink)
         }
         for side: Float in [-1, 1] {
-            var hand = WashHandPose(0.875 * wash + 0.125 * rinse, side: side)
+            var hand = WashHandPose(WashHandPose.backs * wash, side: side, rinse: rinse)
             hand.palm += V3(-0.57 + 0.101 * side, 0.083 * side, 0.169) * (1 - approach)
             soapyHand(hand, lather: approach * (1 - rinse))
             // A reported chemical exposure does not require a visible stain.
@@ -164,7 +169,7 @@ extension SceneDrawing {
             }
         }
         for side: Float in [-1, 1] {
-            var hand = WashHandPose(wash * 0.875 + rinse * 0.125, side: side)
+            var hand = WashHandPose.rub(wash, side: side, rinse: rinse)
             let clear = (1 - approach) * (0.68 + (alternate ? 0.229 * phase(t, 0.11, 0.8) : 0))
             hand.palm += V3(side, 0, 0.54) * clear
             soapyHand(hand, lather: approach * (1 - rinse))
@@ -285,9 +290,10 @@ extension SceneDrawing {
 
 private extension WashHandPose {
     /// Keep the palms together as the forearms turn. A second pass starts in the same pose.
-    static func rub(_ t: Float, side: Float) -> Self {
+    /// `rinse` then turns both hands over together under the water.
+    static func rub(_ t: Float, side: Float, rinse: Float = 0) -> Self {
         let stroke = 0.205 + 0.091 * sin(6 * .pi * t)
-        let roll = -1.243 * sin(2 * .pi * t)
+        let roll = -1.243 * sin(2 * .pi * t) - .pi * rinse
         let turn = simd_quatf(angle: roll, axis: washRight)
         let resting = Self(0, side: side)
         let center = washCenter + turn.act([side * stroke, 0, 0])
@@ -499,7 +505,7 @@ private extension SceneDrawing {
             box(pack + [0, 0.165, 0], [0.233, 0.072, 0.089], .porcelain, radius: 0.033)
         }
         for side: Float in [-1, 1] {
-            var pose = WashHandPose(0.874 * rub, side: side)
+            var pose = WashHandPose((wipeFirst ? WashHandPose.backs : 0.874) * rub, side: side)
             pose.palm.y += 0.028 * side * (1 - part)
             if side > 0 {
                 let away = part * (1 - retreat)

@@ -253,6 +253,8 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Search](SEARCH.md) describes the search in guides, the plan, maps and books.
 
+[Answers](ANSWERS.md) describes the passages for a question and the optional language model. [Translation](TRANSLATION.md) describes the translation of a text with iOS. [Speech input](SPEECH.md) describes how the core writes speech as text.
+
 ## Reminders and recovery
 
 [Review](../Luchina/Features/ReviewView.swift) checks the last review time and the next seven local calendar days, including today. The warning starts at local midnight six days before the printed date. Schedule the alert at local noon on that first day. If that time has passed, use noon on the expiry date if it is still in the future. Refresh visible lists each minute. Device opt-in is independent of the plan. The app schedules a general review and the next expiry alert with generic text. Permission denial does not prevent local review. Recompute after plan and language changes and on unlock. No background scan is assumed.
@@ -300,7 +302,7 @@ The sky tool sends the limits of the local day to Rust. Swift calculates them in
 
 [engine.rs](../Core/src/sky/engine.rs) declares the C functions of the library by hand, so the build needs no binding generator and no separate compiler setting for the simulator. `cc` compiles the file in [Core/vendor/astronomy](../Core/vendor/astronomy) for each target. The library does not check coordinates, so [sky.rs](../Core/src/sky.rs) rejects invalid coordinates and dates before the first call. The core does not declare the functions that change global tables or can stop the process.
 
-[Phrasebook](../Luchina/Features/Tools/Phrasebook.swift) reads one file for each language and hides the urgent phrases without a human review. [PhraseSpeaker](../Luchina/Features/Tools/PhrasebookView.swift) uses the playback audio category while it speaks and then restores the default category. See [Phrasebook](PHRASEBOOK.md) for the files and the review.
+[Phrasebook](../Luchina/Features/Tools/Phrasebook.swift) reads one file for each language and hides the urgent phrases without two model checks and the approval of the owner. [PhraseSpeaker](../Luchina/Features/Tools/PhrasebookView.swift) uses the playback audio category while it speaks and then restores the default category. See [Phrasebook](PHRASEBOOK.md) for the files and the review.
 
 The CPR rhythm also turns off Auto-Lock. A lock at the start could close the card during CPR, because an editor below it closes. Therefore the app covers the private screens when the rhythm starts and locks the plan when the card closes. A call sends the app to the background, which locks the plan and rebuilds all screens. The app then opens the same step of the guide and keeps its timer. The user must start the rhythm again. Only `KeepAwake` changes Auto-Lock. It keeps Auto-Lock off until the light, the rhythm and all tools stop. Thus the rhythm in the Urgent sheet continues if a tool below it stops, and the tool continues if the rhythm stops.
 

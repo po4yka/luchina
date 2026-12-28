@@ -1,5 +1,5 @@
 {
-  "content": "1ab080e255b3cff0",
+  "content": "eff8a07e2c5b7b96",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -266,6 +266,52 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1ab080e255b3cff0",
+      "findings": [
+        {
+          "text": "Step 6, ru, high: «Не заводите» prohibits starting an engine but does not explicitly prohibit leaving an already running engine on. A driver could enter a garage with the engine running and leave it idling.",
+          "resolution": "Corrected. The Russian text prohibited only to start the engine; the English text prohibits to run it."
+        },
+        {
+          "text": "Step 7, both, high: The card gives the instructions to switch off the appliance and call an engineer before explaining what to do if carbon monoxide is suspected. Readers who recognise the listed signs as possible carbon monoxide production could remain indoors to arrange an inspection instead of immediately following step 8.",
+          "resolution": "No change, the card already covers this. The next step says to go outside at once when a leak is suspected."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 16 medium, 16 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eff8a07e2c5b7b96",
+      "findings": [
+        {
+          "text": "Card, both, medium: For suspected poisoning, the card goes straight to evacuation. The NHS first advises stopping suspected appliances if possible, while Health Canada calls for immediate evacuation without searching for the source when an alarm sounds. The step follows Health Canada: everyone goes out at once.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, medium: The card allows a generator exactly 20 feet from windows, doors and vents. The CDC requires more than 20 feet, while Ready.gov permits at least 20 feet from windows and doors and Health Canada permits at least 6 metres from buildings. The step follows Ready.gov and Health Canada.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, ru, medium: «Берите только комнатные» is vague about what makes a heater or lamp suitable. The source requires equipment specifically designed for indoor use.",
+          "resolution": "No change, left out on purpose. The words mean made for a room; the wording is in the list for the owner."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 17 medium, 21 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -275,6 +321,19 @@
         {
           "text": "Step 9, both, low: \"Air the rooms\" has no condition and comes right after the step for a suspected leak, so a reader could take it as part of that response and stay in or go back inside to ventilate; the passage means routine ventilation as prevention (uncertain).",
           "resolution": "No change, left out on purpose. The step before says to leave and to use the card for an alarm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eff8a07e2c5b7b96",
+      "findings": [
+        {
+          "text": "Step 5, ru, low: Uncertain: «Обогреватели и лампы на керосине, пропане и жидком топливе берите только комнатные» can be read as any room (space) heater. The English and the source require heaters and lamps made for indoor use (for example «предназначенные для помещений»).",
+          "resolution": "No change, left out on purpose. The word means made for a room; the wording is in the list for the owner."
         }
       ]
     }

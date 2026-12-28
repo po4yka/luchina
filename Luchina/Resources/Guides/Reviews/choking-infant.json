@@ -1,5 +1,5 @@
 {
-  "content": "b28deeaca8200b84",
+  "content": "0fb888a83985d4c9",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -330,6 +330,52 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b28deeaca8200b84",
+      "findings": [
+        {
+          "text": "Step 3, ru, high: The Russian condition «кашляет слабо или беззвучно» describes an infant who is coughing. It leaves out an infant who cannot cough at all and does not clearly include an infant who cannot breathe in properly despite an audible cough.",
+          "resolution": "Corrected. The Russian text left out an infant who cannot cough at all."
+        },
+        {
+          "text": "Step 6, both, high: RCUK starts with the breaths after loss of consciousness The CPR card gives the check of breathing.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, both, 9 medium, 7 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0fb888a83985d4c9",
+      "findings": [
+        {
+          "text": "Step 4, both, low: The card follows RCUK’s two-thumb technique and positioning on the knees. The NHS instead specifies two fingers below the nipple line and positioning along the thighs with the head farther away and lower than the feet; the sources differ on technique and positioning detail. The step follows RCUK.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, ru, low: «Младенцу нельзя толкать в живот» is grammatically awkward and can make the infant sound like the person doing the pushing. «Не делайте младенцу толчков в живот» states the prohibition clearly.",
+          "resolution": "No change, left out on purpose. A language error that does not change the action. It is in the list for the owner."
+        },
+        {
+          "text": "Step 6, both, high: The instruction to open another card and start with rescue breaths does not say to start CPR immediately or specify the five initial breaths. A reader may delay starting while navigating or be unable to start correctly if the other card cannot be opened promptly.",
+          "resolution": "No change, the card already covers this. The CPR card, which the step names, has the number of the first breaths."
+        },
+        {
+          "text": "Step 2, 3, 5, 6, both, 9 medium, 3 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -339,6 +385,23 @@
         {
           "text": "Step 4, both, low: For chest thrusts the step does not say to keep the infant's head lower than the body, so a reader may hold the baby level or head up.",
           "resolution": "No change, left out on purpose. The step before holds the infant with the head down, and the thrust follows on the thigh."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0fb888a83985d4c9",
+      "findings": [
+        {
+          "text": "Step 5, ru, low: 'Младенцу нельзя толкать в живот' is faulty Russian and can read as 'the infant must not push into the belly'; e.g. 'Не делайте младенцу толчки в живот'.",
+          "resolution": "No change, left out on purpose. A language error that does not change the action. It is in the list for the owner."
+        },
+        {
+          "text": "Step 4, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

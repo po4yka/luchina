@@ -1,5 +1,5 @@
 {
-  "content": "35d9f60163f17abb",
+  "content": "c59ae92580ecef9e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -351,6 +351,56 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "35d9f60163f17abb",
+      "findings": [
+        {
+          "text": "Step 3, both, high: Drowsiness, inability to sit up from weakness and inability to drink enough because of vomiting appear to be unconditional emergency triggers, since only the following sentence specifies possible cholera. This conflicts with the urgent-help instructions for drowsiness and inability to keep fluid down in steps 4 and 5.",
+          "resolution": "No change, the card already covers this. An emergency call for these signs is the safer reading and has a source for cholera."
+        },
+        {
+          "text": "Step 3, ru, medium: “В больницу” narrows the English “health centre” to a hospital. WHO also recommends other health facilities, which may be closer.",
+          "resolution": "Corrected. The Russian text named only a hospital; the English text and WHO name a health centre."
+        },
+        {
+          "text": "Step 8, both, high: WHO gives a home recipe; the NHS says to use the powder The recipe is in the card for all ages; for a child the step asks for the powder or for medical help fast.",
+          "resolution": null
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 17 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c59ae92580ecef9e",
+      "findings": [
+        {
+          "text": "Step 3, both, high: The instruction to give solution and travel to a health centre comes before the instruction to call for emergency signs. A caregiver may start travelling before reading that severe diarrhoea or inability to drink enough requires immediate help.",
+          "resolution": "No change, the card already covers this. Steps 1 and 2 have the emergency call first, and step 3 names the signs that need a call."
+        },
+        {
+          "text": "Step 4, both, high: Fast breathing and drowsiness appear in both the emergency and urgent-help instructions. The card does not clearly distinguish a child who is sleepier than normal or taking many quick breaths with dehydration from a child who needs only urgent medical advice, so readers may choose the lower level of care.",
+          "resolution": "No change, the card already covers this. Step 1 has the severe signs and the call; step 4 starts after them."
+        },
+        {
+          "text": "Step 8, both, high: When powder is unavailable, the card goes directly to feeds and water. For possible cholera, WHO gives a home solution of 6 teaspoons of sugar and half a teaspoon of salt in 1 litre of safe drinking water, which the caregiver could give immediately while seeking care.",
+          "resolution": "No change, left out on purpose. A home mixture is left out on purpose, because a wrong amount of salt is a danger for a child. The step sends the child to medical help."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 14 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
@@ -385,6 +435,19 @@
         {
           "text": "Step 3, ru, low: Russian says to take the child to a hospital ('в больницу'), English says to a health centre. A reader in a cholera area may pass over a nearer health centre, cholera treatment centre or rehydration point.",
           "resolution": "No change, left out on purpose. A hospital treats cholera too; the reader acts in the same way."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c59ae92580ecef9e",
+      "findings": [
+        {
+          "text": "Step 8, both, low: Uncertain: with possible cholera and no rehydration powder, the card gives only feeds and water, although step 8 itself says water does not replace salts. The WHO passage gives a home-made sugar and salt solution for this case; the omission may be deliberate for young children.",
+          "resolution": "No change, left out on purpose. A home mixture is left out on purpose, because a wrong amount of salt is a danger for a child. The step sends the child to medical help."
         }
       ]
     }

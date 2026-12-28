@@ -14,6 +14,9 @@ enum BookSet {
 
     static func isManual(_ id: String) -> Bool { topic(id).hasPrefix("manual-") }
 
+    /// A language model never gets the text of these books.
+    static func isMedical(_ id: String) -> Bool { ["wikimed", "medlineplus"].contains(topic(id)) }
+
     /// First takes the smallest edition of each topic, so that a large book does not displace the others. Then uses the rest for larger editions.
     /// The limit includes the books that the user already has. A topic that the user has in the same language is not suggested again.
     /// Software manuals do not help in an emergency. They are a part of the set only on request.

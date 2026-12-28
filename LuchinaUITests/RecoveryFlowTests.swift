@@ -58,7 +58,7 @@ final class RecoveryFlowTests: XCTestCase {
         tap(any("documents.share"))
         XCTAssertTrue(any("share.selected").appears())
         XCTAssertFalse(any("share.selected").isEnabled)
-        app.switches["share.item"].firstMatch.switches.firstMatch.tap()
+        app.switches["share.item"].firstMatch.switches.firstMatch.flip()
         capture("share")
         tap(any("share.selected"))
         XCTAssertTrue(any("share.confirm").appears())
