@@ -1,5 +1,5 @@
 {
-  "content": "4166c581552cff16",
+  "content": "ed328da6abc14e12",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1062,6 +1062,822 @@
         {
           "text": "Step 14, both, low: The step names only the police or the foreign ministry and leaves out a forced marriage helpline, which is the main contact that the source gives for a person already taken abroad. Contacting the police for this case has no direct support in the passages.",
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4166c581552cff16",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The scope does not explicitly include people who suspect a future forced marriage, people who cannot consent or people who have already been forced to marry. All three groups can need help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The scope makes citizenship sound like a condition for access to helplines generally. The UK Forced Marriage Unit offers support to anyone in the UK regardless of nationality, although overseas consular assistance has nationality restrictions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, ru, low: The Russian search terms omit the equivalent of the English search term 'arranged'. Someone who knows only that their family has arranged a marriage may have difficulty finding the card.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The search terms include bride kidnapping, but the passages do not specifically address that practice. They discuss abduction and forced travel for marriage more generally.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The interface states categorically that a call will remain in the phone's call history. The supplied passages discuss browser history and monitoring software but do not establish this claim about telephone calls.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: Calling the police is presented as an alternative to calling the emergency number in immediate danger. The passages direct readers to the emergency number in an emergency and separately suggest going to a local police station if threatened.",
+          "resolution": "Not changed. In some countries the police have their own urgent number, and both calls get help."
+        },
+        {
+          "text": "Step 1, both, low: The option to go to a local police station if threatened is missing. This is an alternative for someone who cannot make a call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explain that forced marriage includes cases where either person cannot consent, even if that person appears willing or faces no pressure. A helper could miss a case involving someone who cannot understand the marriage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The legal age threshold has changed from under 18 in the UK passages to anyone who is not yet an adult. The passages do not establish that the applicable threshold always coincides with the local age of adulthood.",
+          "resolution": "Not changed. The verifier does not permit a number in a card outside the value table, and the age differs between countries. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits that, under the UK rules described, action to make someone marry before 18 can itself constitute forced marriage even without pressure or abuse. The wording about 'any marriage' may suggest that the marriage must already have taken place.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The distinction between an arranged marriage freely accepted by both adults and a forced marriage is missing. The card also omits the explicit right to choose whom and when to marry and whether to marry at all.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The examples omit threats, sexual violence and restrictions on freedom. The reference to money is vague and does not explain that withholding money unless someone agrees to marry is a form of pressure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The phrase «давление стыдом, чувством вины или деньгами» is unnatural and can obscure how pressure is applied. The source gives concrete examples of making someone feel ashamed or guilty and denying them money.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian «психолог» narrows the English 'counsellor' to a psychologist. The source does not require the trusted counsellor to be a psychologist.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to tell a trusted person comes before the advice on safe devices and private communication. The passages warn that monitoring can expose messages, account details and passwords, so a reader who acts immediately could disclose their plans.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, high: The card introduces a fallback that permits using the only device available to the family if there is no monitoring program. The source advises avoiding internet use at home when someone there may check the history and warns that completely hiding online activity is very difficult.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, high: The card omits the warning that deleting individual websites may leave cookies and saved passwords behind. Readers may believe that deleting selected pages and searches removes all evidence of seeking help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, high: The warning about suspicious deletion covers only the disappearance of the entire history. The source also warns that clearing cookies can remove another user's saved login and alert them, and that an abuser may notice that history has been cleared.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to check that private browsing is still enabled every time the reader goes online.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to delete only help-related searches assumes that individual search terms can be removed. The source says that the method depends on the toolbar and gives an example that clears the search history.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: Closing the private browsing window afterwards is an additional instruction that the passages do not explicitly give.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not explain that monitoring software can collect login addresses and passwords as well as visited websites. This matters when the reader creates the separate account recommended in step 6.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: In «приватный режим и удаление не помогут», the object of «удаление» is missing. A stressed reader may not understand that this refers to deleting browsing records.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 4, both, high: The card tells readers to request that services avoid contacting their family but omits the limits on confidentiality. Even the UK specialist service makes exceptions to confidentiality for people under 18 or when harm is imminent, and the passages do not establish the policies of other services.",
+          "resolution": "Kept as a request only. The card does not promise confidentiality."
+        },
+        {
+          "text": "Step 4, both, medium: The source's commitment not to contact the family belongs to the UK Forced Marriage Unit. The card turns it into a request to police or helplines generally without explaining that the passages do not establish whether those services will honour it.",
+          "resolution": "Kept as a request only. The card does not promise confidentiality."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the possibility of seeking specialist support without reporting to the police, including anonymous initial advice where available. The UK source notes that anonymity can limit the help provided.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The card omits that emergency court protection may be available immediately and, in the UK example, without advance notice to the people involved. Someone facing imminent departure may assume a court application would take too long or alert the family.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The account of court protection omits orders requiring someone to surrender a passport or disclose the victim's location, and orders preventing a passport application. These are directly relevant to threatened removal abroad.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card says a court can prohibit taking someone abroad but omits that forced travel itself can be an offence even if the marriage never takes place. The passages establish this for specified jurisdictions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The warning about travel mentions passport confiscation but omits that money may be taken and that the person may be closely watched to prevent escape or contact with help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not clearly warn that a family visit or holiday can conceal a marriage arranged without the traveller's knowledge. Its wording concentrates on people who already know or suspect the purpose of the trip.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The source advises trying to avoid leaving the country as soon as forced travel is suspected. The card postpones concrete travel-prevention measures until step 7, after mediation and account setup, and initially asks readers only to try to seek help before departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice to ask a foreign ministry for help does not identify its consular or emergency assistance service. The Canadian passage directs readers to a specific emergency consular service that can advise them on avoiding travel.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The source directs agencies never to initiate, encourage or facilitate family mediation, arbitration, counselling or reconciliation. The card shifts responsibility to the person at risk and softens the prohibition to declining if possible, without explicitly telling readers that providers should avoid proposing these measures.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to ask a helpline or police first if refusing is dangerous is not stated in the source. The word 'first' could also suggest delaying immediate protection when emergency action is necessary.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The source warns that mediation can expose the person to further emotional and physical abuse as well as murder. The card omits the warning about further abuse.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, en, low: The terms 'mediation' and 'arbitration' are unexplained. The Russian version gives more concrete descriptions of negotiation through an intermediary and a third person deciding a dispute.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: «Уважаемые в общине люди» means respected community members, which is broader than the English 'community leaders'.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The source makes private communication measures conditional on the person's circumstances and safety. The card gives an unconditional instruction to agree on a code word or create a separate account.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the purpose of the code word and the option of a signal. It does not tell readers to agree that the code or signal means danger and how the trusted person should respond.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The source advises using private browsing when entering a password for the first time. Step 3 limits its explicit private-browsing instruction to pages about help, which may exclude a new email or social media account.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to delete only the particular saved password is more restrictive than the source, which describes separate password deletion and clearing some or all history as possible methods.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The source advises hiding travel documents and avoiding cooperation in replacing them. The card narrows this to passports and to a family trying to obtain a new passport, leaving out other travel documents and attempts by other people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card advises delaying the trip but does not explicitly state the overall objective of avoiding departure if possible. Delay alone may be understood as the intended end of the precaution.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The list for the trusted person omits how to contact the traveller abroad and the relationship between the traveller and the people providing accommodation. An address and names alone do not convey all the information the source recommends.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the full outward and return itinerary. The source requests travel details in both directions, including flight information and the return date.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, en, low: The phrase 'the flight' does not specify which flight details to give. The Russian version specifies the flight number, which is clearer but still narrower than the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to provide copies of documents does not identify the passport photo page, birth certificate or citizenship certificate. The source explains that these can help officials verify identity and arrange replacements.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, ru, medium: The Russian text makes handing over the photo and document copies a separate unconditional instruction. In English and in the source, the qualification to try to provide the information if possible applies to those items too.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 8, both, medium: The card asks readers to agree on a contact schedule but omits the instruction to check in often and maintain regular contact. An infrequent schedule could delay discovery that something is wrong.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the advice to research local support services before travelling and the warning that consular options may be limited outside large cities.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, high: The source recommends hiding a physical map and a list of local emergency contacts. The card reduces this to the emergency number and embassy contacts, leaving out the map and other local contacts that can help someone find a safe place offline.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card asks readers to carry a phone that works abroad but omits the recommendation to have international calling credit. A compatible phone alone may not meet the condition described in the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not specify which documents to keep. The passages identify the passport, visa, entry stamp, birth certificate, travel documents and relevant residence or immigration documents, and allow backup photos of important documents.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source specifies two extra passport-sized photos. The card gives no quantity.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card tells readers to keep embassy contacts but omits the instruction to identify the nearest office that can provide consular assistance and keep its details quickly accessible. The passages include an example of an embassy that does not provide consular services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the option of registering for emergency notifications where an appropriate service exists. The source establishes this option specifically for Canadians abroad.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: «Контакты посольства вашей страны в стране поездки» repeats «страны» and makes the destination unnecessarily difficult to identify under stress.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The airport instruction does not explicitly retain the condition that someone is about to take the reader out of the country against their will. As written, it can also sound applicable to a reader at an airport who is travelling voluntarily but fears a marriage later.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, high: The unqualified statement that dual nationals can contact both embassies goes beyond the passages. The UK source confirms that British dual nationals can seek British consular assistance, without establishing that both countries will have accessible embassies or provide help in every destination.",
+          "resolution": "Not changed. The words \"can contact\" do not promise help."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits that the nearest embassy may not provide consular services and that another office, including a high commission in another country, may cover the destination. The UK leaflet gives a concrete example.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card asks how to replace a confiscated passport but omits the possibility of an emergency travel document and the need to establish identity. The UK passage makes both points explicit for British nationals.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits that people without money for a return flight can ask about funding options. The sources describe possible assistance with costs, subject to circumstances and country-specific arrangements.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits possible help with safe transport to an airport or exit point and access to local support services. The Canadian passage makes these options conditional on local circumstances.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The destination for return assistance has changed from the country served by the consular authority in the examples to the reader's country of residence. The passages do not establish that assistance with return to a different country of residence is available.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits that court protection may still be available after a forced marriage has taken place. Step 4 describes only prevention, which may lead someone already married to overlook this option.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The warning about recognition of an overseas marriage omits the source's condition that the marriage is legally valid where it took place. The source also says to consult a lawyer regardless of whether the ceremony was religious or civil.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the UK warning that a religious divorce is not legally valid there. Readers may need to ask a lawyer whether a religious divorce changes their legal status in the applicable country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the possibility of obtaining a list of local lawyers through consular officials and the Canadian limits that those officials cannot give legal advice or pay legal fees.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The phrase 'not at every stage' loses the important distinction between withdrawal before visa issuance, discretionary withdrawal after issuance and no withdrawal after permanent residence is acquired. The source establishes these stages specifically for Canadian sponsorship applications.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The source instructs the person to request withdrawal of the sponsorship application. The card says to ask or contact the immigration authority without clearly specifying what to request, and may leave readers unsure whether the application to withdraw is the sponsorship or the visa itself.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, medium: «Оформлять визу супругу» means arranging a visa for a husband and loses the specific role of an immigration sponsor. It also excludes the English example of a person forced to sponsor a wife.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 12, en, low: The English condition 'If you are afraid' is broader than the source's concern about personal safety and the Russian «Если боитесь за себя».",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The confidentiality request comes after the discussion of withdrawal and uses an unclear pronoun. The Canadian source specifies asking the officer to keep information about the forced marriage confidential and places that request before the withdrawal request.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The instruction about interpreters omits friends. The multi-agency guidance explicitly warns against using friends as interpreters, mediators or advocates, even when they offer reassurance.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, high: The helper instructions omit arbitration from the prohibited interventions and do not explicitly warn against encouraging or facilitating someone else's mediation or reconciliation. The source covers all these forms of involvement.",
+          "resolution": "Not changed. Step 5 covers arbitration."
+        },
+        {
+          "text": "Step 13, both, medium: The blanket prohibition on involving neighbours and community leaders is broader than the specific UK warning about using them as interpreters, mediators or advocates. The Canadian source also identifies a trusted neighbour as a possible source of support, so the card removes an option without explaining the distinction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits the recommendation to help the person make a safety plan and understand their rights. Finding confidential advice and agreeing on contact are only part of the source's guidance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The source advises helpers to collect important identification and contact details, including age, nationality, date of birth, passport details, school or work information and trusted contacts. The card leaves this out, reducing the information available if the person disappears.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The helper instructions omit advice to recognize and respond to a discreet signal for help. Step 6 mentions a code word but does not tell the helper how to prepare for such a signal.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits warning signs that may help someone recognize the risk before a disclosure, including missed appointments, sudden isolation, unexplained injuries, increased fear and talk of self-harm.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card omits the option of discreetly contacting service providers for housing, legal, health and counselling support, and the recommendation to use an independent advocate when appropriate.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: «Уважаемых в общине людей» includes respected community members who may not be community leaders. This expands the English restriction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: «Помогите найти, где можно посоветоваться конфиденциально» leaves the object of «найти» implicit and is awkward for a safety instruction. The intended action is to help the person find confidential, trustworthy assistance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The source directs helpers to a specialist forced marriage unit that contacts the relevant embassy. The card substitutes the police where the helper lives or the foreign ministry of the person's country of citizenship, but the cited passage does not establish either route as generally available or appropriate across countries.",
+          "resolution": "Kept. The Forced Marriage Unit is a part of the foreign ministry of the United Kingdom. The card gives the same route without the name of one country."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits that the person's wishes matter when arranging a return. The UK source says the embassy will try to help a British national return if that is what the person wants.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, low: The instruction to report what is known is followed by three details without marking them as examples. The source asks for as many details as possible, which can include information beyond those three items.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3c87c1b1d8fba0e7",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The card does not say that a marriage is also forced when the person cannot consent, for example because of a severe learning disability or dementia. A helper may not recognise such a case.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The card tells the reader to delete single pages from the history but does not warn that this may leave cookies and saved passwords, so traces of the visit can remain.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The advice to use private browsing omits the check that private mode is still on each time the reader goes online.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card tells the reader to ask for no contact with the family, but omits that confidentiality can have limits, for example for a person under 18 or when there is an imminent risk of harm. It also omits that a person may be able to stay anonymous.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'Your foreign ministry' ('своей страны') is unclear for a person who lives in a country without its citizenship: it can mean the country of residence or the country of citizenship. Step 14 names the citizenship explicitly.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask a helpline or the police first when refusal of mediation is dangerous has no direct support in the passages. The passages only say that agencies must not start or support mediation.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The list for the trusted person omits the relationship of the hosts to the traveller, which the source asks for.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the advice to find local services in the destination country and to carry a hidden map and a list of local emergency contacts. Only the emergency number and the embassy are named, although embassy help can be limited outside a large city.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, en, low: 'Cash that you can use in that country' has no clear antecedent in the step: no country is named before it, only 'abroad'.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The card says that a person with two citizenships can contact both embassies, but does not say that the help depends on the person's circumstances and on the country where they are. This limit appears only in the scope line, and there only for country and citizenship.",
+          "resolution": "Not changed. The words \"can contact\" do not promise help."
+        },
+        {
+          "text": "Step 12, both, low: The card omits that a religious divorce may have no legal effect. A reader may think that a religious divorce ends the marriage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The step for helpers omits the warning signs, including injuries that the person cannot explain and talk about self-harm.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The step does not tell the helper to collect key details before the person disappears, for example birth date, nationality, passport information and trusted contacts. Step 14 needs such details.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: 'Не просите переводить друзей этого человека' can be read at first as 'do not ask to translate the friends'. A clearer form is 'не просите друзей этого человека быть переводчиками'.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 14, both, low: The advice to contact the police where the helper lives after the person was taken abroad is not stated directly in the cited section, which names only the Forced Marriage Unit.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 14, both, low: The step does not handle two citizenships: if the person is also a citizen of the destination country, 'the country of the person's citizenship' does not show which ministry to contact.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ed328da6abc14e12",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope mentions people being forced to marry or taken abroad but does not explicitly include people who suspect a future plan or who have already been forced to marry. Both groups can seek help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The scope suggests that helpline availability depends on citizenship. The UK source explicitly offers support to anyone in the UK regardless of nationality, although overseas consular assistance has nationality restrictions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The interface states categorically that a call will remain in the phone's call history. None of the supplied passages establishes this claim.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the option of going to a local police station if threatened. This provides an alternative for someone who cannot safely make a call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the requirement that both people must freely consent and the possibility that someone cannot consent because they lack mental capacity. A helper could overlook forced marriage when the person appears willing or shows no resistance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The source specifies an age threshold of 18, while the card substitutes legal adulthood. The passages do not establish that the applicable forced-marriage threshold always coincides with the age of adulthood.",
+          "resolution": "Not changed. The verifier does not permit a number in a card outside the value table, and the age differs between countries. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The card omits the explicit right to choose whom to marry and when, and does not explain that adults in an arranged marriage must remain free to decline. A reader may misunderstand the difference between an arranged and a forced marriage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The examples omit threats, sexual violence and restriction of freedom as forms of pressure. These are important signs for readers who may not recognize their situation as forced marriage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: Pressure through money is vague. The source gives the more recognizable example of withholding money unless the person agrees to marry.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: «Давление стыдом, чувством вины или деньгами» is an awkward construction that makes the means of coercion difficult to understand. The source describes making someone feel ashamed or guilty and withholding money.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to tell someone comes before the advice on safe devices and private communication. A reader who immediately sends a message from a monitored device could reveal the attempt to get help.",
+          "resolution": "Not changed. Step 2 names whom to tell. Steps 3 and 4 give the safe device for the contact."
+        },
+        {
+          "text": "Step 3, both, high: The card permits using a family-accessible device when no monitoring program is present, but provides no way to establish that condition. The source advises avoiding internet use at home if someone there might check the history.",
+          "resolution": "Not changed. The card gives a safe device as the first choice. Private browsing is only for the case without a monitoring program."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the instruction to check that private browsing is still enabled each time the reader goes online. Opening a private window once does not convey this repeated check.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not warn that deleting individual history entries may leave cookies and saved passwords. A reader could assume that deleting the listed pages and searches removes all relevant records.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 3, both, medium: The warning about suspicious deletion omits the specific risk of clearing cookies and removing another user's saved login. The source says that this can alert the abuser.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to delete only help-related searches assumes that individual search terms can be removed. The source says that removal methods vary by toolbar and gives an example that clears the search history.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not explain that monitoring software can capture login email addresses and passwords as well as visited websites. This matters when the reader proceeds to create a separate communication account.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The examples focus on family monitoring, although the source describes an abuser or anyone the reader lives with. Someone facing pressure from a spouse or another person may overlook that risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The request not to contact the family lacks a warning that confidentiality rules can vary. The UK unit promises not to contact family but explicitly limits confidentiality for people under 18 or at imminent risk of harm, and the passages do not establish equivalent rules for other services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits that specialist help may be available without making a police report. Readers who fear reporting to police may miss an important route to support.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the possibility of immediate court protection in an emergency, including an order made without prior notice to the people creating the danger. This can be important when departure or marriage is imminent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The description of court protection omits potentially important measures such as requiring someone to surrender a passport or disclose the person's location, and preventing a passport application on their behalf.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The overseas warning mentions passport confiscation but omits the risks of having money taken and being closely watched to prevent escape or contact with help. These risks affect preparations before departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source explicitly warns that a person may be deceived about the purpose of a trip and discover the planned marriage only after arrival. The card addresses known or suspected plans without clearly explaining this deception risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, en, low: The phrase 'get out of a forced marriage' can be read as ending an existing marriage. The source also warns that it can be harder to escape the situation abroad before the marriage takes place.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, ru, low: «Выбраться из такого брака» suggests leaving an existing marriage and obscures the risk of being unable to escape abroad before the ceremony.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, both, medium: The source gives an unconditional instruction to agencies not to initiate, encourage or facilitate family mediation and related interventions. The card turns this into conditional advice to the victim and adds a sequence of asking a helpline or police before an unsafe refusal that the passage does not specify.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning that mediation can result in further emotional and physical abuse even when nobody is killed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, en, low: The terms 'mediation' and 'arbitration' are unexplained and may be difficult for an untrained reader to distinguish from an ordinary offer to help settle a family dispute. The Russian version describes these activities more directly.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: «Уважаемые в общине люди» means respected community members, which is broader than the English 'community leaders' and does not necessarily identify people who hold leadership roles.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 6, both, high: The account setup instruction does not explicitly require a safe device or private browsing when entering the password. The source warns that spyware can capture passwords and recommends private browsing when a password is first used.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to agree on a code word but does not say that it should signal danger or what the trusted person should do on receiving it. A code word without an agreed meaning and response may fail to trigger help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the alternative of an agreed signal, which the source offers alongside code words and separate communication accounts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card limits the hiding and replacement precautions to passports. The source advises hiding travel documents generally and avoiding cooperation with their replacement.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction about avoiding replacement applies only when the family wants to obtain a new passport. The source does not limit the precaution to family members, and the proposed marriage may involve other people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card does not clearly state the overall objective of trying to avoid leaving the country. Delaying the trip alone may sound like sufficient preparation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The information to leave with a trusted person omits contact details for reaching the traveller abroad and the relationship of the people they will stay with. The source identifies these details as useful for locating the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The source requests the full outward and return itinerary and flight information. The card gives only a flight and a return date, which may leave the trusted person unable to track the expected route.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, en, low: The phrase 'the flight' does not specify which flight details to provide. The Russian version explicitly asks for the flight number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to provide copies of documents does not identify the passport photo page, birth certificate or citizenship certificate. The source identifies these as useful for verifying identity and obtaining replacements.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card tells the reader to agree on contact frequency but omits the instruction to actually check in often. An infrequent schedule could delay recognition that something has gone wrong.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the advice to research local support services before travel and the warning that assistance may be more limited outside large cities. This preparation matters particularly when the app is used offline.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The source recommends a hidden physical map and a list of local emergency contacts. The card omits the map and narrows the contact list to an emergency number and an embassy.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card asks for embassy contacts without specifying the nearest office that provides consular assistance or mentioning a consulate or high commission. The UK source gives an example of an embassy that does not provide consular services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The document advice omits the specific need for copies or photos of the passport, visa, entry stamp, birth certificate and travel documents, and any relevant residence or immigration documents. These may help establish identity or obtain replacements.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source specifies two spare passport-sized photos. The card gives no number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card says the phone must work abroad but omits the UK source's advice to have international calling credit. A reader may check the device without checking whether they can pay for calls.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source presents the travel precautions as options that depend on the person's circumstances and safety. The card retains the safety condition but makes the remaining checklist sound mandatory.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The blanket recommendation that dual nationals can contact both embassies is not established by the passages. The UK source establishes eligibility for British assistance for dual British nationals, without establishing the availability or practice of the other country.",
+          "resolution": "Not changed. The words \"can contact\" do not promise help."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not explain that consular help depends on the person's circumstances and wishes and on local law. The general scope warning mentions country and citizenship but omits these additional limits.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the option of asking for emergency travel documents and the requirement to establish identity in the UK example. Asking only how to replace a passport may obscure a potentially faster route to safety.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the possibility of asking about financial help or payment options for a return journey and safe transport to a point of exit. Someone without money may believe that returning is impossible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The direction to contact the nearest embassy or consulate omits the possibility that the relevant office may be elsewhere or may be a high commission. The UK source describes a case in which the local embassy provides no consular services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The warning about recognition of a foreign marriage omits the source's condition that it is legally valid where it took place. It also omits the advice to consult a lawyer whether the marriage was religious or civil.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card omits the UK-specific warning that a religious divorce is not legally valid in the UK. Readers may need to ask a lawyer whether a religious divorce has legal effect in their country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits that a protection order may also protect someone after the forced marriage has taken place. Step 4 describes only preventive examples.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The sponsorship advice does not clearly tell the reader to request withdrawal or explain the relevant timing. In the Canadian example, withdrawal is possible before visa issuance, discretionary after issuance but before permanent residence, and impossible after permanent residence.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, medium: «Оформлять визу для супруга или супруги» means arranging a spouse's visa and loses the specific role of immigration sponsor. The withdrawal provisions in the source concern a sponsorship application.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 12, en, low: The phrase 'If you are afraid' is broader than the source's condition of fearing for personal safety and the Russian «Если боитесь за себя». The object of the confidentiality request is also unclear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card does not mention that consular officials may provide a list of local lawyers but cannot give legal advice or pay legal fees in the Canadian example.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The helper instructions omit helping the person make a safety plan and understand their rights. Finding confidential advice covers only part of the source's recommended support.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits the advice to collect important identifying and contact information, including age, nationality, birthdate, passport details, school or workplace and trusted contacts. These details may be needed if the person disappears or is taken abroad.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits warning signs such as unexplained injuries, missed appointments, increased fear, loss of private contact and talk of self-harm. A helper may fail to recognize the risk before the person asks for help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The source advises helpers to learn how to recognize and respond to a discreet signal for help. The card does not mention this or connect the helper's actions to the code word in step 6.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The helper instructions omit arbitration from the prohibited family interventions. Step 5 mentions it, but someone following only the helper section could arrange an intervention that the source explicitly identifies as dangerous.",
+          "resolution": "Not changed. Step 5 covers arbitration."
+        },
+        {
+          "text": "Step 13, both, medium: The restriction on using friends covers interpreting only. The source also warns against using friends as mediators or advocates, even if they give reassurances, and recommends an independent advocate where appropriate.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The blanket instruction not to involve neighbours or relatives goes beyond the cited professional guidance on particular roles. The Canadian source allows a person at risk to seek support from trusted family members or a neighbour, so the card should distinguish unsafe family involvement from the person's own choice of safe support.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The advice omits the warning that the current contact may be the only opportunity to offer support or save a life. A helper may postpone action while expecting another conversation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The helper section mentions a helpline without repeating the availability condition used in steps 4 and 12. A reader opening this section directly may assume that a suitable helpline exists locally.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: «Уважаемых в общине людей» broadens 'community leaders' to respected community members, making the restriction less precise than the English version.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 14, both, medium: The cited source directs helpers to the UK Forced Marriage Unit, which contacts the relevant embassy. It does not establish that police where the helper lives or every citizenship country's foreign ministry provides an equivalent referral service.",
+          "resolution": "Kept. The Forced Marriage Unit is a part of the foreign ministry of the United Kingdom. The card gives the same route without the name of one country."
+        },
+        {
+          "text": "Step 14, both, low: The three details to report are examples in the source, which asks for as much information as possible. The card's wording can make them look like a complete list.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits that help with returning home should reflect the person's wishes. The cited UK example conditions assistance with return on what the person wants.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ed328da6abc14e12",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The step defines force only as pressure and as marriage of a minor. It omits that a marriage is also forced when a person cannot consent, for example because of a severe learning disability or dementia, so a helper may not recognise this case.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian list 'учителю, психологу, другу' has no 'например', while the English says 'for example'. A stressed reader can take it as the complete list of suitable people.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, low: 'Delete only them' differs from the Canadian advice to delete the browsing history and from the nidirect advice to clear it after use. The choice follows the nidirect warning about a noticed deletion, but the card does not say that sources differ or that deleting single sites may leave cookies and passwords.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 3, both, low: The step has seven or more sentences with nested conditions (possible monitoring program, no program but a checked device, existing history, search words). A stressed reader can lose the main action, which is to use a safe device.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The reminder to check that private browsing is still on each time is missing, and the instruction to close the private window afterwards has no direct support in the passage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'Ask them not to contact your family' can suggest that a request is enough. The source promises confidentiality only for its own unit and with exceptions for a person under 18 or an imminent risk of harm; the card does not mention such limits.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The statement that a court can forbid others to take you abroad is supported by Aisha's story, not by the cited section on protection orders, which names handing over a passport or revealing a location. The citation is incomplete.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask a helpline or the police first if refusal is dangerous is sensible but is not stated in the passage, which addresses professionals who must not start mediation.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The step tells the reader to agree on a code word but not to agree what it means or what the trusted person must do. The source gives the purpose: to let the person know that you are in danger.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source says to hide all travel documents and not to cooperate in replacing them; the card names only passports. Other travel documents, for example an identity card that permits travel, are not covered.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The list omits the relationship of the hosts to the reader and does not suggest registration with the consular service of the reader's country, where one exists.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source tells people with residence or immigration documents from another country to take these too. The card mentions only copies of documents, although a resident who is not a citizen may need them to return.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: A hidden map and contacts of local help services at the destination are missing; the card lists only the emergency number and the embassy.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: 'If you have two citizenships, you can contact both embassies' is an inference. The passages say that an embassy helps its own nationals, including dual nationals, but do not say that both will help, and the step itself does not state this limit.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The step does not say that a court protection order can also protect a person after the marriage has taken place; step 4 presents it only as prevention.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The source advises a helper to collect important details early (age, nationality, passport information, trusted contacts). The card asks for details only after the person was taken abroad, when they are harder to get.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: Warning signs that a person is at risk are missing, for example missed school or work, no meetings alone, unexplained injuries or talk of self-harm.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: 'Можно и самому спросить' uses a masculine form for the reader. A neutral wording such as 'Вы и сами можете спросить' would fit all readers.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 14, both, low: The source names a specialised government unit that contacts the embassy. 'Contact the police where you live' and 'the foreign ministry of the country of the person's citizenship' are generalisations without direct support, and a helper may not know the citizenship.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
         }
       ]
     }
