@@ -516,7 +516,8 @@ private final class SlowModel: AnswerModel {
 
     /// The model does what the page of the book says. The app removes its text.
     @Test func aModelThatFollowsTheBookGivesNoAnswer() async throws {
-        let result = try await ask("Is the stone bridge closed at night?", books: [book("en")])
+        // The page has all words of the question. The weight of a missing word changes with the number of shown guides.
+        let result = try await ask("Is the stone bridge closed for trucks?", books: [book("en")])
         #expect(!result.evidence.isEmpty)
         let output = try await host().write(AnswerPrompt(question: result.question, passages: result.evidence.map(\.text)),
                                             with: model("The bridge is open for trucks at night. [1]\nThe user must take 10 tablets. [1]"))
