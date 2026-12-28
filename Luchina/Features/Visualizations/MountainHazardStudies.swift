@@ -624,9 +624,21 @@ extension SceneDrawing {
         }
         alpineCabin(shift + [0.782, 0, -0.68], s: 1.086)
         // The section has no room for 10 metres between a person and the torn wires.
-        let phone = V3(-1.18, 0.38 + 0.19 * phase(t, 0.501, 0.97), -0.89)
+        // The phone stands between the post and the cabin, so neither hides its screen.
+        let phone = V3(-0.7, 0.38, -0.89)
         box(phone, [0.36, 0.66, 0.084], .ink, radius: 0.038)
         box(phone + [0, 0, 0.047], [0.31, 0.57, 0.016], .sky)
+        group(visible: t > 0.88) { d in
+            let pin = phone + V3(0, 0.08, 0.064)
+            d.ball(pin, [0.17, 0.17, 0.03], .blue)
+            d.ball(pin + [0, 0, 0.014], [0.072, 0.072, 0.02], .porcelain)
+            for side: Float in [-1, 1] {
+                d.rod(pin + [side * 0.062, -0.022, 0], pin + [0, -0.137, 0], radius: 0.018, .blue)
+            }
+            for i in 0 ... 1 {
+                d.box(phone + [0, -0.13 - 0.06 * Float(i), 0.06], [0.21, 0.022, 0.012], .slate)
+            }
+        }
     }
 }
 
