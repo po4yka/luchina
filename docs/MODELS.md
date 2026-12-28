@@ -42,7 +42,16 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     for package in .build/models/*/; do ./scripts/package.sh sign /Volumes/Keys/luchina-1.key "$package/manifest.json" "$package/files" output/; done
     ```
 
-4. Create a public model repository on Hugging Face. Add a `README.md` with the licenses, the authors and the source of each model.
+4. Create a public model repository on Hugging Face. Copy the [description](../scripts/hugging-face/README.md) and the license texts to the output folder. If you do not publish all packages, remove the others from the table.
+
+    ```sh
+    cp scripts/hugging-face/README.md output/
+    mkdir -p output/licenses
+    tail -n +7 scripts/licenses/litert-lm.txt > output/licenses/Apache-2.0.txt
+    tail -n +5 scripts/licenses/silero-vad.txt > output/licenses/MIT-silero-vad.txt
+    cp Core/vendor/tinyasr/LICENSE output/licenses/GPL-3.0.txt
+    ```
+
 5. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have.
 
     ```sh
@@ -55,4 +64,4 @@ Only the owner signs and publishes. The app accepts no package before the [open 
 
 6. Set `PackageTrust.server` and add the public key to `PackageTrust.keys`. Install each package on an iPhone and speak one sentence in each language.
 
-For a new revision of a model, change the revision, the hash and `published` in [the script](../scripts/build-models.py), and use `--version` with a higher number. Never change a file of a published version.
+For a new revision of a model, change the revision, the hash and `published` in [the script](../scripts/build-models.py) and the source in [the description](../scripts/hugging-face/README.md), and use `--version` with a higher number. Never change a file of a published version.
