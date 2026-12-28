@@ -17,23 +17,25 @@ if [[ "$phase" != test ]]; then
 fi
 if [[ "$phase" != build ]]; then
     # A pull request runs the "fast" part: all unit tests and a few interface tests of the most important flows.
-    # A push to main runs the other four parts at the same time. A new test class is in the "flows" part without a change here.
+    # A push to main runs the other five parts at the same time. A new test class is in the "flows" part without a change here.
     smoke=(AccessTests/testUrgentBeforeSetup AccessTests/testLockedSuppliesAndUrgentAccess
         InventoryFlowTests/testInventoryPurchaseAndReopen InventoryFlowTests/testLightLocksTheOpenPlan
         ConnectivityFlowTests/testNetworkCheckStartsWithATapAndKeepsTheReport)
     access=(AccessTests)
     maps=(MapFlowTests ConnectivityFlowTests PackageFlowTests DiscreetFlowTests)
     plan=(InventoryFlowTests FamilyFlowTests ExchangeFlowTests RecoveryFlowTests)
+    scenes=(VisualizationFlowTests ExperienceFlowTests)
     case "${TEST_PART:-all}" in
         all) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests) ;;
         fast) tests=(-only-testing:LuchinaTests "${smoke[@]/#/-only-testing:LuchinaUITests/}") ;;
         access) tests=("${access[@]/#/-only-testing:LuchinaUITests/}") ;;
         maps) tests=("${maps[@]/#/-only-testing:LuchinaUITests/}") ;;
         plan) tests=("${plan[@]/#/-only-testing:LuchinaUITests/}") ;;
+        scenes) tests=("${scenes[@]/#/-only-testing:LuchinaUITests/}") ;;
         flows) tests=(-only-testing:LuchinaTests -only-testing:LuchinaUITests
             "${access[@]/#/-skip-testing:LuchinaUITests/}" "${maps[@]/#/-skip-testing:LuchinaUITests/}"
-            "${plan[@]/#/-skip-testing:LuchinaUITests/}") ;;
-        *) echo "TEST_PART must be fast, access, maps, plan or flows" >&2; exit 64 ;;
+            "${plan[@]/#/-skip-testing:LuchinaUITests/}" "${scenes[@]/#/-skip-testing:LuchinaUITests/}") ;;
+        *) echo "TEST_PART must be fast, access, maps, plan, scenes or flows" >&2; exit 64 ;;
     esac
     run "${DESTINATION:-platform=iOS Simulator,name=iPhone 18 Pro Max,OS=27.3}" -parallel-testing-enabled NO \
         "${tests[@]}" test-without-building

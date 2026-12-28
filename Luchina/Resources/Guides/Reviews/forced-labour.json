@@ -1,5 +1,5 @@
 {
-  "content": "3303f055cdd96da9",
+  "content": "49cc25485ea2030e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -210,15 +210,15 @@
       "findings": [
         {
           "text": "Step 13, both, medium: the talk with the other person must be private.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 13 permits the talk only when nobody can watch or hear it."
         },
         {
           "text": "Step 10, both, medium: telling a trusted person when you plan to leave is missing.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 10 says to tell a trusted person about the plan if it is safe."
         },
         {
           "text": "Step 3, both, medium: child protection services are not named.",
-          "resolution": null
+          "resolution": "Not changed. Step 3 tells the reader to report the exploitation of a child to the police. The names and duties of child protection services depend on the country."
         },
         {
           "text": "Steps 0 to 4 and 7 to 13, one or both languages, low: details are missing or the wording can be better.",
@@ -235,7 +235,7 @@
       "findings": [
         {
           "text": "Step 4, both, medium: the reader cannot know if there is a monitoring program.",
-          "resolution": null
+          "resolution": "Not changed. The card gives a safe device as the first choice, also if there may be a monitoring program. A later version adds that it is very hard to hide everything online."
         },
         {
           "text": "Step 5, both, medium: the question about confidentiality is not in the passages.",
@@ -243,7 +243,7 @@
         },
         {
           "text": "Step 13, both, medium: the talk with the other person must be private.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 13 permits the talk only when nobody can watch or hear it."
         },
         {
           "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
@@ -1054,6 +1054,1136 @@
         {
           "text": "Step 13, ru, low: 'Не выясняйте с ними отношения' is an idiom about sorting out a personal quarrel and is weaker and less clear than 'do not confront'.",
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3303f055cdd96da9",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The scope can suggest that preventing someone from leaving is sufficient by itself to establish forced labour. The ILO identifies both involuntary work and a threat of penalty as defining elements.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: Much of the advice assumes that the employer is the person exercising control. The passages also describe controlling partners, recruitment agencies and other people, so readers may overlook risks from someone other than their employer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The interface states categorically that a call will remain in the phone's call history. The supplied passages do not establish this for every phone or calling method.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, ru, low: The interface phrase «Следите за ударами на экране» can suggest physical blows in a card about violence. The English refers to a visible rhythm.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency instruction applies when the reader is in danger now. The source also says to call first if the reader thinks they might be in immediate danger, which matters when they are uncertain.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not tell readers to learn how to reach emergency services locally or to memorize the local emergency number or keep it somewhere safe. This preparation is particularly important for an offline guide used abroad.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The card omits asking nearby people where you are when it is safe to speak to them. It also omits noting travel routes when you are moved frequently.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The final instruction to find out the address beforehand says only if you can. It does not clearly carry forward the safety condition on looking for the address, especially when going outside.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to avoid dangerous rooms is triggered only by violence from the employer. The sources apply it to violent or explosive situations generally, including situations involving another person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the risk from hard surfaces and gives no examples of safer places where a neighbour might see or hear an incident. Readers are told what to avoid without guidance on where to move.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: «Избегайте» is more categorical than the English «try to keep away» and the Canadian source's «try to avoid». A person under attack may have little choice about where they can move.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The qualification about proof refers only to one sign. The source says that the presence or absence of any of the indicators does not necessarily establish trafficking, so several signs should not be presented as conclusive either.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The signs omit several indicators specific to labour exploitation, including living at the workplace, rarely leaving it, excessive hours, lack of a contract and inadequate clothing for the work.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits isolation from friends or family, constant supervision and denial of access to money. These can help a reader recognize coercion even when they still have their documents or receive some pay.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The wording about documents being taken is narrower than the source indicators. A person may lack access to their documents without having seen anyone take them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card gives no child-specific warning signs, such as missing school, unexplained possessions, fear, unusual behaviour or lack of access to parents. It tells readers to report exploitation without helping them recognize less obvious cases.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, high: The child-reporting instruction names the police as the universal destination. The Northern Ireland passage specifically requires a child protection report and directs concerns to a child protection service, while the other passages do not establish a single worldwide reporting route for child exploitation.",
+          "resolution": "Not changed. In some countries the police have their own urgent number, and both calls get help."
+        },
+        {
+          "text": "Step 3, both, medium: The wording requires that a child is exploited before reporting. The source also directs readers to seek help when they are concerned about a child's safety or wellbeing, without waiting for confirmation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: «Насилия и угроз нет» refers to an absence of violence and threats, while the English and the source say force and threats. A reader could understand «насилие» as physical violence alone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The fallback advice for a checked device omits the warning that online activity is very difficult to hide completely. It can leave readers believing that private browsing and selective deletion are sufficient when they have ruled out a monitoring program.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, high: The card omits the warning that deleting individual pages may leave cookies and saved passwords behind. It also omits the risk that clearing cookies can remove another person's saved login and reveal the deletion.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to delete only help-related pages is more absolute than the passages support. The Canadian hotline recommends clearing history and cache after each use, while nidirect warns about the risk of detectable deletion on a shared computer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: There is no instruction to check that private browsing is still enabled each time the reader goes online. Opening a private window once may be mistaken for a lasting setting.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits other ways that help-seeking activity can be exposed, including address autocomplete, stored images and chat logs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The password instruction covers future saving but does not explain that previously saved passwords can let another person open accounts or that individual saved passwords can be removed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card tells readers to save the helpline number under another name. The source makes saving the number optional and suggests another name only if the reader decides to save it, which matters on a checked phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The instruction to delete help-related search terms assumes that individual terms can be removed. The passage describes different methods for different toolbars and gives an example that clears the search history.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step combines many separate actions and conditional instructions in one paragraph. A stressed reader could miss the instruction to switch devices if monitoring software may be present and continue to the instructions for a checked device.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The embassy or consulate option is presented without specifying that the reader is abroad. The cited passages discuss assistance abroad, and the UK leaflet specifically describes contacting an embassy or high commission to leave the job and return home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to ask about confidentiality and immigration consequences before giving a name introduces a procedure that the passages do not describe. They do not establish that an embassy or helpline can assess the effect of a conversation on immigration status.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card includes consulates as a contact option but leaves them out of the subsequent instruction about asking questions before giving a name.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The passage gives threats of deportation as an example of coercion. It does not establish the additional frequency claim that people who control others often make these threats.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The statement about temporary permission to stay omits the conditions in the cited UK example, including consent to a referral, an assessment and the required grounds for believing the person is a victim. The country qualification alone does not explain that eligibility can depend on an individual decision.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: «Yours» and «в вашей» are ambiguous after references to the reader's country of nationality and the country where they are staying. The reader may be unsure which country's protection and immigration rules to ask about.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card omits that some support organisations can help in a language the reader understands and can be independent of police or immigration authorities. The passages support these possibilities in specific countries, with no guarantee elsewhere.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The proposed order of asking a helpline or embassy first when afraid of the police is not stated in the passages. In particular, the sources do not establish that an embassy provides advice about reporting to the police.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The safekeeping exception omits the ILO requirement that employer storage be exceptional. A voluntary request and consent alone are insufficient under the cited guidance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits that document storage must impose no restriction on leaving the workplace and that access must be available for any reason. It also omits the warning that requiring a senior official to accompany the worker can undermine actual access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the ILO's explicit statement that migrant workers should be able to leave the country without their employer's permission.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The instruction to report a passport that was taken does not distinguish confiscation from voluntary safekeeping described immediately before it. The ILO also says that retention by itself does not establish forced labour.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not identify the important numbers to memorize, particularly a trusted contact, a helpline and the local emergency number. It also omits the advice to keep a means of communication, access to money and necessary medication available at all times.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The source recommends carrying a written copy of important numbers at all times and mentions both loss through confiscation and destruction of the phone. The card mentions confiscation alone and adds a requirement to hide the paper on the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, ru, low: «Выучите важные номера» omits the English specification that these are telephone numbers. In a step about identity documents, readers could understand this as document numbers.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, medium: The card gives only a danger word. The source also recommends a separate word to confirm that the person is alone and it is safe to talk, which can prevent unsafe conversations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to arrange a code word loses the source's «if possible» condition. The card also omits the option of a nonverbal signal when speaking is unsafe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The instruction gives no examples of the action to agree on, such as ending the call immediately, calling emergency services or picking up children. These examples clarify that a danger signal does not always mean the same response.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The warning describes violence increasing when the reader leaves. The passages also warn about attempts to leave and escalating violence when the controller senses a loss of control, which can occur during preparations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card says to notice when nobody watches but omits how long the person is left alone and the need to use those patterns to identify the safest time to leave.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card suggests sharing the plan but does not explicitly tell a trusted person when the reader plans to leave or ask that person for help when safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, high: The instructions for children omit practising the exit route with them. Both safety-planning sources include this step, which helps children know what to do during an actual departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card tells children how to call for help but does not explicitly ensure they know whom to call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The advice omits planning for pets when concern about them affects the decision to leave. The Canadian passage describes possible local shelter or temporary care options, whose availability must be qualified by location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The instruction to ask a helpline about accommodation assumes one is available. Step 5 qualifies availability, but the later instruction gives no alternative if there is no suitable helpline.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The bag must be hidden from the employer, but the card does not say to keep it close enough for immediate departure. This matters especially when it contains the original documents.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The packing list omits the bank card and does not identify the phone numbers as contacts for trusted people or services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The instruction to disable tracking and switch off devices comes before the emergency-call instruction. Someone leaving under immediate threat could switch off their only phone before reading that emergency services must be called first.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, both, high: The card gives no plan for maintaining access to an emergency phone while devices are switched off. The US source advises keeping a phone or emergency phone available at all times after leaving, while the Canadian source advises powering off potentially tracked devices.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The instruction to ask a helpline from another phone how to check devices assumes access to another phone and a helpline with that capability. The passages establish general safety-planning support but do not promise technical tracking checks.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, medium: «Отключите на телефоне геолокацию» means disabling geolocation on the phone. The English and source specifically refer to location tracking, and the passages do not establish that these actions are equivalent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The Canadian source says to power off devices as soon as possible. The card specifies the sequence but omits that urgency.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The card omits keeping doors locked and considering a lock change if the controller has a key or can access the residence. Both after-exit passages include this physical safety measure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: There is no safety plan for children after leaving, including what to do if the controller contacts them or if they must continue seeing that person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card limits evidence preservation to threatening messages and voice messages. The sources also recommend documenting unwanted contact, including calls and appearances at home or work, recording what was said and saving relevant screenshots.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits seeking advice when the controller has access to identity documents, bank accounts or credit cards. Changing passwords alone does not cover the risks identified in the passage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The password instruction is limited to passwords the controller may know. The source covers any account or profile the controller can access, and the US guidance also covers PINs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The instruction to stop contact omits the alternative of limiting contact when stopping it is impossible. It also omits practical options such as blocking phone numbers and social media accounts or considering a new phone number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning that social media posts, location tags, photographs and information shared with mutual contacts can reveal the reader's whereabouts to the controller.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits seeking local advice about protective orders, longer-term safety planning and renewed harassment. The US passage explicitly warns that legal options vary by location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card omits the option of asking trusted neighbours, friends or an employer to call the police if they see the controller nearby, when the reader feels comfortable doing so.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, low: «Голосовые записи» can mean audio recordings generally, whereas the English and sources refer to received voice messages or voicemails. The Russian wording is less precise about what to preserve.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, ru, low: «Если другого телефона нет, со своего» is an elliptical instruction that omits the verb and the noun in the final clause. Repeating the instruction to call from one's own phone would make this emergency exception easier to understand.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, high: The opening condition says that another person is forced to work. The reporting passages also cover suspected trafficking, so a witness could mistakenly wait for proof before seeking help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, high: The card treats every case without immediate danger alike and offers the police or a helpline without specifying urgency. The State Department directs witnesses to alert law enforcement immediately when the person is still being trafficked and distinguishes people who have escaped, while DHS also permits designated tip lines.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card does not distinguish a helpline that accepts reports from a service that provides support only. The cited US passages describe specific reporting and referral services, without establishing that any helpline in any country accepts reports.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The card does not explicitly require a private opportunity to speak without jeopardizing the person's safety if the controller is watching. Asking whether the person is alone does not cover the risk of approaching or starting a conversation under observation.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, medium: The card presents an in-person conversation and a telephone call as equal options and categorically excludes messages. The source prefers speaking in person when possible, then trying a telephone call first when that is impossible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The communication guidance is restricted to cases where the person explicitly asks for help. The source also covers other safe communication with someone in a potentially dangerous situation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The card omits the instruction to let the person end the call whenever necessary and to use yes-or-no questions until they indicate that it is safe to speak more freely. The reader is not told how to respond when the person is not alone or communication becomes unsafe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, medium: The helper is not told to agree on separate safe and unsafe words for future conversations or to agree on what to do if the unsafe word is used.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card tells the helper to listen and help contact the police or a helpline, but omits asking about the person's safety concerns and what help they want. The source includes shelter, counselling and legal services as possible needs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The unconditional instruction to report in all other cases can conflict with the later instruction to respect the person's decisions. The passages distinguish witness reporting from supporting a person's own choices, but the card does not explain that distinction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: «Не говорите об этом с работодателем» prohibits discussing the matter with the employer at all, while the English and DHS warning specifically prohibit directly confronting a suspected trafficker. The Russian instruction is broader, particularly if the employer is not the controller.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c1238b25f3fc8292",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: The reader must keep the phone and all other devices off until sure that nobody tracks them, but the step does not add that the phone may be switched on again to call the emergency number. A person who has just left and has only this phone can hesitate to call for help; the Russian 'не включайте, пока не убедитесь' is an explicit prohibition, and one source advises to keep a phone on you at all times after leaving.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the option to ask people nearby for the current location if it is safe to speak with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The card says which rooms to avoid but not which places are safer, for example a front room or a yard where a neighbour can see or hear the incident.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: For an exploited child the card names only the police. The source treats this as a child protection matter and names a child protection service.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card tells the reader to delete only the pages about help, while two sources for this subject advise clearing the browser history, and one also the cache, after every use. The card follows the other source but does not say that cookies and other traces can remain.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, low: The step is very long and puts about ten device instructions before the step that says whom to contact. A stressed reader can lose the main action, to ask for help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The claim that deportation threats are used 'often' ('часто') is stronger than the passage, which gives such threats only as an example of coercion.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The embassy is offered without a warning for a person who works for a diplomat of the own country, a case that the source leaflet covers. There the embassy can be connected with the employer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The passages do not support asking the embassy for advice about going to the police; they name confidential organisations and a helpline for this.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card omits that storage of documents by the employer is acceptable only in exceptional circumstances and must not limit the freedom to leave the workplace.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card gives only a code word for danger and omits a second word that means that the person is alone and can talk safely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card tells the reader to explain to children how to call for help and where to hide, but omits practising the exit with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The bag list omits the bank card and other means of access to the reader's own money.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, ru, low: After 'соберите сумку, чтобы можно было быстро уйти:' the list is in the nominative ('одежда'), so the verb and the list do not agree smoothly. 'Положите в неё деньги, лекарства, одежду...' is correct and clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 12, both, low: The card does not say to change the passwords from a device that the employer cannot monitor. On a device with a monitoring program the new passwords can be captured.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, both, low: The card omits other safety steps after leaving: keep doors locked, write down threats and unwanted contact, and ask about a protective order.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card gives talking in person and by phone as equal options. The source prefers a talk in person and uses the phone only if that is not possible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card does not say that yes-or-no questions are needed only until the person shows that it is safe to speak freely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The step says to report a suspicion to the police or a helpline, but ends with 'respect their decisions'. It does not say what to do if a person who asked for help does not want the police, so the two instructions can seem to conflict.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The English text only forbids confronting the employer; the Russian text also forbids speaking with the employer about it. The Russian warning is wider than the English one.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, ru, low: 'Он может прервать разговор в любой момент' states a possibility, while the English text instructs the helper to let the person stop. The instruction to the helper is lost.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "16b9d97924c169d6",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The scope omits physical force and abuse of vulnerability as ways to control someone. A person who experiences these forms of coercion may not recognize that the card applies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, en, low: The last condition, 'does not let you leave', refers only to the reader. The Russian wording can also cover another person who is not allowed to leave.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, ru, low: The phrase 'принуждают к работе ... долгом' is awkward and does not explain how a debt is used to compel work. 'Заставляют работать в счёт долга' is clearer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: Many safety instructions identify only the employer as the source of danger. The passages also describe control by partners, recruiters and other people, who may be the ones monitoring devices, holding documents or threatening the worker.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The interface states categorically that a call remains in the phone's call history. None of the supplied passages establishes this for all phones or calls.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 0, ru, low: The interface translates 'Try the sound again' as 'Включить звук снова', which means to turn the sound on again. It loses the meaning of retrying a sound test or failed playback.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 0, ru, low: In a card about violence, 'Следите за ударами на экране' can be read as an instruction to watch blows on the screen. 'Следите за ритмом на экране' conveys the intended visual rhythm more clearly.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency instruction requires present danger. The US safety guidance also says to call first if you think you might be in immediate danger or are experiencing another emergency.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The location advice omits noting the routes travelled when the person is moved frequently. This can help identify a location when there is no fixed address.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The card omits asking nearby people about the location if it is safe to speak to them. This is another option when signs and mail do not give an address.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to find the address in advance is separated from the safety condition by a full stop. 'If you can' and 'Если можете' do not expressly require that it be safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not explicitly tell readers abroad to learn how to access local emergency services and memorize or safely store the local emergency number if one exists. This matters when the offline card gives no actual number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: Avoiding dangerous rooms is conditional on the employer becoming violent. The sources apply this precaution to violent or explosive situations generally, including danger from another person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits hard surfaces and potentially dangerous tools as hazards. The source identifies bathrooms, basements, garages and kitchens as examples of dangerous places.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain where it may be safer to go. The source suggests places where a neighbour might see or hear the incident, such as a yard or apartment hallway.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian imperative 'избегайте' drops the qualification 'try to' in the English card and Canadian guidance. Avoidance may not be possible during an assault.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, medium: The signs omit restrictions on coming and going, isolation from friends or family, constant supervision and control of money. A person may experience these restrictions without being completely unable to leave.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits several signs specific to labour exploitation, including living at the workplace, rarely leaving it, excessive hours, no contract and inadequate clothing or training.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The signs omit denial of food, water, sleep or medical care, and visible signs of abuse or fear. These may be especially useful to a reader trying to recognize exploitation of another person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The card describes documents being taken, which is narrower than having no access to them or finding that someone else holds them. It also omits the possibility that a person believes they must work against their will.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: Threats or harm to others are narrowed to threats or harm to the reader's family. The source also includes threats against other people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The wording about having to work off a debt is narrower than the source indicators of debt to an employer, coercive recruitment or transport fees, and deposits that compel someone to stay.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: Saying that one sign is not always proof can suggest that several signs establish trafficking. The source says the presence or absence of indicators is not necessarily proof and leaves investigation to law enforcement.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The child instruction requires exploitation to be established before reporting. The source also directs people to seek child protection help when they are concerned about a child's safety or wellbeing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card specifies the police as the reporting route for child exploitation everywhere. The cited child guidance calls for a child protection report and identifies a local child protection service, so the card omits that route and generalizes the recipient.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: No child-specific warning signs are given. The sources mention missing school, losing access to parents or guardians, going missing, unusual behaviour, fear and unexplained injuries or possessions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The consent and absence-of-force statement is applied to all child exploitation. The corresponding offence statement in the passage specifically concerns children who have been trafficked and exploited, although the separate child protection guidance covers exploitation more generally.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The fallback for a checked device assumes that the reader can establish that no monitoring program is present. The passages give no way to establish this, and spyware can collect visited websites, login addresses and passwords despite attempts to hide browser history.",
+          "resolution": "Not changed. The card gives a safe device as the first choice. Private browsing is only for the case without a monitoring program."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to delete only help pages omits the warning that deleting individual entries may leave cookies and passwords. It also omits the Canadian instruction to clear the cache after every use of a monitored or accessible device, so traces may remain.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, medium: The card turns selective deletion into a rule. The sources differ in emphasis, with US and Canadian guidance calling for clearing history after each session and Northern Ireland guidance warning that a shared computer's cleared history may arouse suspicion.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, medium: The warning about detection mentions only the disappearance of the whole history. Clearing cookies can also remove the other person's saved login and alert them to the deletion.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, low: The card does not tell readers to check that private browsing is still enabled each time they go online. Closing a previous private window does not establish that the next session is private.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits other ways online activity can be exposed, including saved images, automatic completion of web addresses, chat logs and automatically saved email contacts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The instruction not to save passwords omits what to do if a password was already saved accidentally. The source says it can be removed separately in the browser.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to delete all emails about help has no exception for messages containing threats or other evidence. The source recommends retaining copies of threatening communications, as does step 12.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card tells everyone to save the helpline number under another name. The source says to consider a different name only if the person chooses to save the number, which leaves the option of storing nothing on a checked phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The requirement that nobody can hear the reader is absolute and does not address being watched. The communication guidance calls for privacy from the person creating the danger, and the sources also describe text and chat options where available.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, ru, low: In 'с телефона или компьютера, который работодатель не может проверить', the relative clause can be read as applying only to the computer. The safety condition must clearly apply to both devices.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, low: The long paragraph combines two different monitoring conditions with numerous deletion instructions. A stressed reader may miss that the private browsing fallback is conditional and apply it when spyware is suspected.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The instructions extend embassy or consulate contact to general forced-labour assistance. The UK passage describes embassy help for workers who want to go home, and the US travel passage describes emergencies abroad. Neither establishes that every reader's embassy provides broader support.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The sequence of asking about confidentiality and immigration consequences before giving a name is not in the passages. The sources describe confidentiality for particular UK organizations and the status of a US hotline, without establishing how an embassy or other national helpline handles these questions.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card mentions a consulate as a contact but leaves it out of the instruction to ask about confidentiality before giving a name.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The passages identify threats of deportation as a method of coercion but do not establish how often they occur. The word 'often' adds an unsupported frequency claim.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The country qualification is helpful, but the immigration example omits eligibility and assessment conditions. The UK example concerns a particular category of domestic worker, consent to referral, a reasonable-grounds decision and a later application for an extension.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The wording 'in yours' and 'в вашей' can mean the reader's home country or the country where they are currently staying. This distinction matters for immigration permission and local services.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: The English asks whether the conversation can affect immigration status, while 'может ли обращение повлиять' asks about the act of contacting the service. The Russian wording gives the possible consequence a broader scope.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the possibility of asking for medical care, legal assistance, counselling or support in a language the reader understands where these services exist.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to consult a helpline or embassy first whenever the reader fears the police is not a sequence given in the passages. In particular, the passages do not establish embassy advice about reporting to police as a generally available service.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, high: The exception for employer storage omits the requirement that circumstances be exceptional. A genuine request and consent for safekeeping alone do not satisfy all the ILO conditions.",
+          "resolution": "Corrected in the next text. The owner decided on 2026-12-28 to add the two conditions of the source."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the requirement that storage must not restrict the worker's ability to leave the workplace or country. It also omits access for any reason without practical barriers such as compulsory accompaniment by a company official.",
+          "resolution": "Corrected in the next text. The owner decided on 2026-12-28 to add the two conditions of the source."
+        },
+        {
+          "text": "Step 7, both, low: The card says the worker 'should' be able to obtain the documents at any time. The ILO passage states that access at all times is mandatory.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The reporting instruction applies only to a passport, although confiscation of other identity documents can also restrict movement. The source also identifies recruitment agencies and governments as possible confiscators.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The particular instruction to report passport confiscation to an embassy is not established by the cited passages. The UK passage specifically identifies the police for denied passport access.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits keeping a means of communication, access to one's own money or bank account and necessary medication available at all times. Packing some of these items later does not cover access before departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The card does not specify which important numbers to memorize and carry, including a trusted emergency contact and available hotlines. The travel guidance also identifies embassy or consulate contact details for people abroad.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The source recommends carrying written numbers at all times in case the phone is taken or destroyed. The card omits destruction and adds a requirement to hide the paper on the person, which the passage does not specify.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to arrange a code word drops 'if possible' and has no safety condition for making the arrangement. The source also advises telling a trusted person when danger or suspicious behaviour is already present.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, high: Only a danger word is described. The source also recommends a separate word to confirm that the person is alone and it is safe to talk, which can prevent unsafe conversations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card omits nonverbal signals and examples of agreed responses, such as ending contact immediately, calling emergency services or collecting children. These can help when speaking is unsafe or the trusted person is unsure what to do.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, high: The warning covers violence when leaving but omits attempted departure and the period when the controller senses a loss of control. Risk can therefore increase before the person actually leaves.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card says to notice when nobody watches but omits how long the person is left alone and patterns in the controller's routine. These details help determine whether there is enough time to leave safely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The plan focuses on departure and omits assessing current and future risks, deciding what to do if safety is threatened and adapting the plan as circumstances change.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: Sharing the plan omits explicitly telling a trusted person or service provider when departure is planned and asking for assistance if safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, high: The child instructions omit practising the departure route with the children and making sure they know whom to call. Both sources specifically tell the adult to practise the plan with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The instruction to memorize the entire plan is an added requirement. The passages specifically recommend memorizing important numbers and practising or mentally rehearsing the route.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card omits asking about local arrangements for pets when concern for them affects departure. The Canadian passage describes possible shelter or temporary foster options without guaranteeing availability.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The instruction to put original documents in the bag and hide it does not say to keep them nearby and accessible for immediate departure. A hiding place the employer cannot find may also be inaccessible to the worker when leaving.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The packing guidance omits the bank card and does not identify the phone numbers as contacts for trusted people or services. The source also specifically calls for a change of clothes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The instruction to use one's own phone only if no other phone is available can suggest looking for another phone before making an emergency call. The sources prioritize calling immediately and give no such phone-selection rule.",
+          "resolution": "Corrected in the next text. The card now says to call at once from any phone."
+        },
+        {
+          "text": "Step 12, both, high: The card adds an instruction to switch a potentially tracked phone back on for an emergency call. The sources prioritize emergency help but also say to keep devices off until tracking is ruled out. They do not explicitly resolve this trade-off, and the card omits the possible tracking risk when restarting.",
+          "resolution": "Kept. In danger the call to the emergency number is more important than the tracking. The sources do not resolve this. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The source says to power off devices as soon as possible when leaving. The card gives a sequence but omits that explicit urgency.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, medium: The Russian 'отключите на телефоне геолокацию' refers to disabling geolocation generally. The English and Canadian source specifically refer to location tracking, which is a different and more precise instruction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card assumes a helpline can explain how to verify that devices are not being tracked. The Canadian passage offers safety planning and refers to technology safety tips without promising this technical assistance from a helpline.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The instruction to keep devices off omits planning for continued access to an emergency phone after leaving. The US guidance specifically says to keep a cell phone or emergency phone on the person at all times.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: Both sources advise keeping doors locked and considering changing the locks if the controller has a key or access. The card omits these physical safety measures after departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The instruction to stop contact omits limiting it when stopping is impossible, blocking phone numbers and social media accounts, and considering a new phone number unknown to the controller.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The privacy advice omits checking social media settings, removing location tags and avoiding posts about daily routines. The source warns that information shared online can reach the controller through other people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The evidence instruction is limited to threatening messages and voicemails. The sources also say to document unwanted contact, harassment, calls and appearances at home or work, record what was said and save screenshots.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card puts stopping contact before preserving evidence. The online harassment guidance specifically says to save copies of everything first.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: Password changes are limited to passwords the controller may know. The Canadian guidance covers any account or profile the controller can access, and the US guidance also covers PINs and warns against sharing them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The card omits seeking advice about protecting identity documents, bank accounts and credit cards that the controller can still access after departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: There is no post-departure safety plan for children, including what to do if the controller contacts them and how to stay safe if contact continues.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits arranging a post-departure danger signal and, if comfortable, asking trusted people nearby to call police if they see the controller approaching.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits seeking longer-term safety advice after unwanted contact and asking about locally available protective orders or address confidentiality measures. The passages describe these as options whose availability varies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The card treats police and a helpline as interchangeable for all non-emergency cases. The State Department passage calls for immediate notification of law enforcement when the person is still being trafficked and distinguishes people who have escaped. Other passages allow reporting tips to a helpline, so the sources differ on this point.",
+          "resolution": "Not changed. The card gives the emergency number for danger now, and the police or a helpline for other cases. The sources name both routes."
+        },
+        {
+          "text": "Step 13, both, medium: The card gives no separate guidance for a person who has already escaped. The source recommends referral for shelter, medical care, legal assistance and other critical services in that situation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card makes the person's request for help a condition for private conversation. The State Department passage also permits carefully asking questions when a safe private opportunity arises, without requiring the person to ask first or disclosing suspicions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The communication advice removes the preference for speaking in person first and makes the restriction on messaging absolute. The source recommends trying the phone first if meeting is impossible and separately gives a coded text as a possible agreed danger signal.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The requirement that nobody can watch or hear 'you' can be read as referring only to the helper. On a phone call, the source specifically requires checking the safety and privacy of the person at risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: The phrase 'только когда вас никто не видит и не слышит' literally requires that nobody see or hear the participants. It is stronger than the English reference to watching and may sound impossible during an in-person conversation.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, both, medium: The yes-or-no restriction has no endpoint. The source says to use these questions until the person indicates that it is safe to communicate more freely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The helper is not told to agree on words for safe and unsafe communication when the person is alone, or to agree on an immediate response if the conversation becomes unsafe. Step 9 gives the person at risk only a general danger word.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The instruction to help contact police or a helpline comes before establishing the person's safety concerns, needs and wishes. The source calls for exploring those wishes, including whether to report and whether shelter, counselling or legal help is wanted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card omits explicitly keeping communication nonjudgmental and telling the person that they can reach out again at any time. The source also warns that fear may prevent them from accepting help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: The Russian instruction 'Не говорите об этом с работодателем' prohibits discussing the matter with the employer more broadly than the English prohibition on direct confrontation. The accompanying phrase 'не выясняйте с ними отношения' can also sound limited to an argument.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "16b9d97924c169d6",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The option to ask people nearby for the location, if it is safe to speak with them, is missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The step says which rooms to avoid but not which places are safer, such as a front room, a yard or a hallway where a neighbour may see or hear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: 'угрожают вам или ей' is awkward: the reader must connect 'ей' with 'семье' across a long clause. Repeat the noun, for example 'угрожают вам или вашим близким'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, low: English 'you cannot leave' also covers leaving that is impossible because of debt or fear; Russian 'вам не дают уйти' covers only active prevention by another person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The source sends concerns about a child to child protection services; the card names only the police. The change is reasonable for many countries but narrows the available help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'Delete only them' contradicts two cited sources that advise clearing the whole browser history after every session. It follows the nidirect warning about a noticed deletion, but the card does not show that the sources differ.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, low: The step combines about eleven instructions on place, monitoring, private browsing, history, searches, passwords, emails and contacts. A stressed reader can miss the main action, which is to ask for help from a safe device.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice to create a new email account with a neutral name is missing, although the step discusses emails about help that others may read.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'People who control others often threaten them with deportation': the passage gives such threats as an example of coercion but does not support 'often'.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The step sends the question about the right to stay also to the embassy. The passages support contact with the embassy for leaving the job and going home, not for confidential advice or residence rights in the host country.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source permits an employer to store a passport only in exceptional circumstances and with no limit on the worker's freedom to leave the workplace. The card omits these two conditions.",
+          "resolution": "Corrected in the next text. The owner decided on 2026-12-28 to add the two conditions of the source."
+        },
+        {
+          "text": "Step 8, both, low: The card says to keep one copy of the documents but not to hide it, although the employer may take it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source also proposes a separate word that means that it is safe to talk and that you are alone. The card has only the danger word.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: Both sources say to practise the exit route or departure plan with the children. The card tells the reader to explain calling and hiding but leaves out this practice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The bag list omits identity and bank cards, which the source names among the important items to find.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The phone must stay off until the reader is sure that nobody tracks it, and the only way given to check is a helpline. Unlike step 5, steps 10 and 12 do not say what to do if the country has no such helpline.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: Several safety measures after leaving are missing: block the numbers and accounts of the controller, lock doors or change locks, write down unwanted contact, and ask about a protective order.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, en, low: In 'the employer and with people connected with them', 'them' can be read as the trusted people of the previous sentence. The Russian 'с ним' is clear.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, both, low: 'Respect their decisions' has no exception for a child or immediate danger. It can conflict with step 3, which says to report exploitation of a child even if the child agreed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The source prefers a talk in person and uses the phone only if that is not possible. The card presents the two as equal.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: For a person still in the situation the source says to alert law enforcement immediately. The card gives the police or a helpline as equal choices and does not say to act at once.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cf83e21beb1ca8a0",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: 'Call the emergency number at once: if you have no other phone, use your own' implies that another phone must be looked for first, more strongly in Russian ('а если другого телефона нет, звоните со своего'). A stressed reader can delay the call; the passages give no such preference and call the emergency number the quickest way to get help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, low: The card says that documents held by the employer must be available 'at any time', but not that a condition such as being accompanied by a manager puts this access in doubt. A reader with only supervised access can wrongly think that the arrangement is acceptable.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: 'Must not prevent you from leaving the workplace' and 'мешать вам уйти с работы' are not equal: the English can mean only going out of the building, while the Russian also means quitting the job. The passage says 'leave the enterprise'; 'leave the job' in English would be clearer.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 7, both, low: The condition 'If it is safe' for keeping the passport with you is not in the passages, which state this without a condition. It is a reasonable caution, but the step does not say what to do when it is not safe, for example hide the documents.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The advice to ask people nearby for the location, if it is safe to speak with them, is missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: 'Even if you do not know the address' has no direct support in the passages; they only say how to find the location. The advice itself is safe.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The card does not name typical dangerous rooms (kitchen, garage, bathroom, basement) or safer places where a neighbour can see or hear the incident.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: English says 'try to keep away', as the passage does, but Russian gives the absolute 'избегайте'. The Russian loses 'try to', though the person may have no choice.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, low: For an exploited child the card names only the police. The passage requires a report as a child protection issue and names a child protection service, so 'the police or a child protection service' would be closer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The list omits some labour signs in the passages, such as very long hours, no contract, living at the workplace and insults or abuse.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: The phrase 'применяют насилие к вам или вашей семье либо угрожают вам или ей' is heavy, and 'ей' is hard to connect with 'семье' at first reading.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, low: The card tells the reader to delete single history entries but does not warn that this can leave cookies and passwords.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'Save the number of the helpline under another name' is a direct instruction to save it. The passage is conditional ('If you save ... consider'), and on a phone that the employer checks, not saving the number can be safer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card says not to let the browser save passwords, but not that a password already saved can be deleted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, en, low: 'Private browsing and deletion do not hide you' does not say what is deleted; Russian says 'очистка истории'. English should say 'deleting the history'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, low: The step has about eleven instructions and several conditions, so a stressed reader can miss which advice applies to a monitored device and which to a device that is only checked.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask whether contact can affect the right to stay is not in the passages. It is a careful question and not a false claim, but the cited sections do not support it directly.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Often threaten them with deportation' gives a frequency that the passage does not state; it gives deportation only as an example of coercion.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The embassy as a source of advice before going to the police is not supported: the passage names the embassy for leaving the job and going home.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: A second code word, which shows that the person is alone and can talk, is missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card does not say to practise the exit route with the children, although two passages do.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card says to notice when nobody watches, but not for how long.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The bank card and other papers such as the birth certificate are not in the bag list or in the list of important items.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card says to stop contact, but does not mention blocking numbers and social media accounts or writing down threats and unwanted contacts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: One step mixes the emergency call, the departure and the time after the departure. A reader in danger can lose the first action among later advice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: Speaking in person and by phone are given as equal options. The passage puts speaking in person first and the phone only if that is not possible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card does not say that yes or no questions are for the time until the person shows that it is safe to speak freely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The card tells the reader to report to the police or a helpline and then to respect the person's decisions, but does not say what to do if the person who asked for help does not want a report.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: Russian 'Не говорите об этом с работодателем ... и не выясняйте с ними отношения' adds a ban on any talk about it with the employer, while English only says 'do not confront'. The Russian is stricter; the texts should match.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49cc25485ea2030e",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The advice to call 'even if you do not know the address' is reasonable but no passage says it. The passages only say to call and to look for signs of the location.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The option to ask people nearby for the location, if it is safe, is left out.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The step says which rooms to avoid but not where to go: a front room, yard or hallway where a neighbour can see or hear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The step names only the police for a child. The passage says to report as a child protection issue and to contact a child protection service, which may be easier to approach.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step tells the reader to delete only the pages about help, but does not warn that this may leave cookies or saved passwords.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice to delete only selected history differs from two trafficking hotlines, which say to clear the history (one also the cache) after each use. The card follows the nidirect warning about suspicion; the conflict is a choice, not an error.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, low: 'Save the number of the helpline under another name' reads as an instruction to put the number in a phone that may be checked. The passage is conditional: if you save it, consider another name.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The step holds about twelve instructions with two opposite conditions on a monitoring program. A stressed reader can lose the main action, which is to use a safe device.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Ask what is possible in yours' / 'что возможно в вашей' can be read as the home country, because 'your country' in the same step means the country of the embassy. The country where the reader is now is meant.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: 'Often' for threats of deportation has no direct support: the passage gives such threats as an example of coercion, without a frequency.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: Only the code word for danger is given. The second word, which shows that the reader is alone and can talk safely, is left out.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The step tells the reader to teach children how to call and where to hide, but leaves out practising the way out with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The advice to ask a helpline from another phone how to check for tracking, and to switch the phone on again in danger, is a sensible inference but is not stated in the passages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The password change follows the words 'After you leave' only by position. A reader still at the workplace can change passwords now, which the employer may notice; the passage puts this after leaving.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The step keeps only threatening messages. The passages also say to write down what was said and to record calls and visits.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: Protection of the new home is left out: keep doors locked, change locks if the controller has a key, and block the controller's numbers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: 'In person or by phone' gives equal rank to both. The passage says to speak in person if possible and to use the phone only if not.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The step does not say that yes/no questions continue until the person shows that it is safe to speak freely, and it leaves out agreeing on safety words for later calls.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: 'Respect their decisions' has no exception for a child or for danger now, so it can seem to conflict with step 3, which says to report exploitation of a child even if the child agreed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: The Russian text adds 'Не говорите об этом с работодателем', which is broader than the English 'Do not confront'. The added warning is safe, but the meaning differs.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, ru, low: 'С работодателем или тем, кто контролирует... с ними' uses a plural pronoun after two singular nouns joined by 'или'; the agreement is slightly awkward.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
         }
       ]
     }

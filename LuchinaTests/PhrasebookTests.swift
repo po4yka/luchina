@@ -27,9 +27,17 @@ private func review(_ language: String, by: String = "owner", vendors: [String] 
     }
 }
 
-/// This test must change when the owner approves the first language.
-@Test func `urgent phrases stay hidden without an approval`() throws {
+/// The owner approved all languages on 2026-12-28. A change of a text hides its urgent phrases until the next approval.
+@Test func `urgent phrases of all languages are visible with the approval`() throws {
     let book = Phrasebook(files: files, reviews: reviews)
+    #expect(Set(book.reviewed) == Set(book.available))
+    for language in book.available {
+        for phrase in book.phrases { #expect(book.text(phrase, in: language) != nil, "\(language) \(phrase.id)") }
+    }
+}
+
+@Test func `urgent phrases stay hidden without an approval`() throws {
+    let book = Phrasebook(files: files, reviews: [:])
     #expect(book.reviewed.isEmpty)
     for language in book.available {
         for phrase in book.phrases { #expect((book.text(phrase, in: language) == nil) == phrase.urgent, "\(language) \(phrase.id)") }

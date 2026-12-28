@@ -1,5 +1,5 @@
 {
-  "content": "f9dabd5f96806c40",
+  "content": "8e474a162d8bf2bb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -53,7 +53,58 @@
           "resolution": "Changed to: Czy może mi pomóc jakaś kobieta? This text has no further check."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "f9dabd5f96806c40",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "f9dabd5f96806c40",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) This can describe someone coincidentally walking behind the speaker. For suspected deliberate following, use “Ktoś mnie śledzi.”",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "8e474a162d8bf2bb",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) less alarming than pursuit; 'Ktoś mnie śledzi' states clearly that someone is following me.",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "8e474a162d8bf2bb",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) This could describe someone coincidentally walking in the same direction. To convey deliberate following: Ktoś mnie śledzi.",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "8e474a162d8bf2bb"
+  }
 }

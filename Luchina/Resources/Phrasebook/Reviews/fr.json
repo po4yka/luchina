@@ -1,5 +1,5 @@
 {
-  "content": "78458b088d32fa74",
+  "content": "e3cfdeaeabc9b305",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -18,7 +18,78 @@
           "resolution": "Changed to: Je ne trouve plus ma fille."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "78458b088d32fa74",
+      "findings": [
+        {
+          "phrase": "daughter",
+          "text": "(minor) can sound less urgent than a disappearance. Stronger: 'Ma fille a disparu.'",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here'. Better: 'Il y a un blessé ici.'",
+          "resolution": "Changed to: Il y a un blessé ici."
+        },
+        {
+          "phrase": "son",
+          "text": "(minor) can sound less urgent than a disappearance. Stronger: 'Mon fils a disparu.'",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "78458b088d32fa74",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "e3cfdeaeabc9b305",
+      "findings": [
+        {
+          "phrase": "daughter",
+          "text": "(minor) can sound like having briefly lost sight of her; 'Ma fille a disparu' conveys that she is missing and urgent.",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        },
+        {
+          "phrase": "station",
+          "text": "(minor) 'la gare' normally means the railway station but does not say 'train'; 'Où est la gare ferroviaire ?' is explicit (very unlikely to mislead).",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        },
+        {
+          "phrase": "son",
+          "text": "(minor) can sound like having briefly lost sight of him; 'Mon fils a disparu' conveys that he is missing and urgent.",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "e3cfdeaeabc9b305",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) « Un blessé » can suggest an injured man. For a person of any gender, use « Il y a une personne blessée ici. »",
+          "resolution": "Not changed: the usual word for a person of any gender who is hurt, and the back translation is correct."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "e3cfdeaeabc9b305"
+  }
 }

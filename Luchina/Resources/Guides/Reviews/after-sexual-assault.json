@@ -1,5 +1,313 @@
 {
-  "content": "103a4eac63033ea6",
-  "checks": [],
+  "content": "9a0518c6c9fd3009",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "103a4eac63033ea6",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope names women and men but does not make clear that help is available regardless of gender or age. Some readers may think the card excludes them.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, both, high: The instruction to go to a safe place omits the condition that the person must be able to do so. The order can also suggest that the person must reach safety before calling for emergency help.",
+          "resolution": "Corrected. The call is now first, and the way to a safe place has the condition “if you can”."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency call instruction refers only to being in danger. A reader who has escaped the attacker may not understand that a medical emergency also requires an emergency call.",
+          "resolution": "No change. Another step of this card already gives this instruction."
+        },
+        {
+          "text": "Step 2, both, low: The card says only 'infections' and does not identify sexually transmitted infections or explain that there may be a risk of infection even before an infection is known.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, both, medium: The statement that some treatment works only in the first days is more absolute than the passages. They specify a required start time for HIV prevention and a recommended time for emergency contraception, without establishing a general rule about when treatment stops working.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian text narrows the English 'treatment' to medicines ('лекарства').",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, medium: The advice to avoid washing or changing clothes is conditional on possibly wanting an investigation. The sources give this advice immediately after an assault to preserve evidence in case the person later decides to report it.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, medium: There is no time limit on avoiding washing or changing clothes, and the next sentence refers to an examination even days later. A reader may think they must remain unwashed and in the same clothes for days.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The card does not explain that washing, changing clothes and the passage of time can cause the loss of forensic evidence. This leaves the purpose and urgency of the instructions unclear.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to keep the clothes does not specify the clothes worn during the assault.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The card omits the advice to try to avoid using the toilet immediately after the assault because this may destroy evidence.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the advice not to tidy up or move things at the place where the assault occurred.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, medium: The warning against using a self-swab kit is missing. The source says this could affect the collection of DNA evidence.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The phrase 'some days' does not make clear that it is still worth asking for advice about a forensic examination more than seven days after the assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The card does not explain what a forensic examination can involve, such as collecting samples and documenting injuries. The technical term alone may be unclear to an untrained reader.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, en, low: The phrase 'also if' is less clear than 'even if' for the exceptions concerning elapsed time and the decision about reporting. The Russian version expresses both exceptions explicitly.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: The construction 'Если вы, возможно, захотите расследования' combines two expressions of uncertainty and is awkward to read. It may obscure that the advice also applies when the person has not decided whether to report.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, high: The 72-hour deadline has no explicit starting point. The source measures it from possible HIV exposure, so readers must not count from the consultation or the time they obtain the medicine.",
+          "resolution": "Corrected. The step now counts the time from the assault."
+        },
+        {
+          "text": "Step 4, both, high: The instruction to complete the course omits both the daily schedule and the full duration of 28 days.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The card directs readers to a hospital only if a clinic is closed and does not specify the emergency department. The sources identify emergency departments as an immediate option and warn against waiting, including when a clinic cannot provide prompt treatment.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 4, ru, low: The Russian 'Если поликлиника закрыта' refers to a particular outpatient clinic being closed. The English condition is that no clinic is open, and the sources specifically identify sexual health and urgent care services.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The wording 'helps to prevent HIV' is more definite than the source's 'can help prevent' or 'may stop' infection. It does not explicitly communicate uncertainty about protection.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The card does not name post-exposure prophylaxis (PEP). Giving the name alongside the plain-language description could help readers identify the specific urgent treatment to request.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, ru, low: The wording 'предотвратить ВИЧ' is imprecise because the intended meaning is to prevent HIV infection ('предотвратить заражение ВИЧ'). The plural pronoun 'они' also has a distant antecedent after several intervening sentences.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the explicit WHO warning against inserting a copper-bearing intrauterine device for emergency contraception after sexual assault because of the possible high risk of sexually transmitted infection. Asking which method is suitable does not communicate this exclusion.",
+          "resolution": "No change. The step says to ask which method is suitable after an assault, and the doctor chooses the method. The card does not recommend a device."
+        },
+        {
+          "text": "Step 5, both, high: The 120-hour period has no explicit starting point. The source measures it from unprotected intercourse.",
+          "resolution": "Corrected. The step now counts the time from the assault."
+        },
+        {
+          "text": "Step 5, both, medium: The card applies the 120-hour instruction to emergency contraception generally and tells the reader to use it before asking which method is suitable. The source gives this timing for pills and identifies a method that should not be used after sexual assault.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits that ulipristal acetate emergency contraception pills are more effective than other emergency contraception pills between 72 and 120 hours after unprotected intercourse. This distinction matters to someone seeking help later in the five-day period.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, ru, low: The Russian 'Её применяют' describes usual practice, whereas the English 'Use it' gives a direct instruction. The Russian version makes the action less explicit.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, medium: The phrase 'more time has passed' is ambiguous after two different deadlines. The card does not explicitly advise readers who may have been exposed to HIV more than 72 hours ago to seek an HIV test.",
+          "resolution": "No change. Another step of this card already gives this instruction."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian 'Обследование' is broader than the English 'tests' and does not clearly communicate that laboratory testing remains available.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The card advises asking who will receive information but does not warn that confidentiality can have limits, including when someone is at risk of serious harm. The source does not establish that disclosure to another person will necessarily occur, as 'who will get' may imply.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the possibility of asking for a male or female examiner and choosing who is present during the examination. The source identifies these as additional choices at specialist centres.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card does not explain that a specialist centre may be able to store collected evidence while the person decides whether to involve the police. This option could affect the decision to seek an examination promptly.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, high: Neck compression appears near the end of the card as something to mention to a doctor. The source calls for immediate medical help because strangulation can cause death quickly, even when there is no visible injury.",
+          "resolution": "Corrected. The step now says that pressure on the neck needs medical help as soon as possible, even without marks."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the warning that breathing or swallowing problems, weakness or confusion can worsen after strangulation and require immediate medical help even after an earlier examination. A link to another card leaves this urgent warning unstated here.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, high: The card does not identify facial weakness, arm weakness or speech problems after strangulation as possible stroke signs that require an emergency call.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction not to drive for the first 24 hours after strangulation. This matters when the reader is deciding how to reach medical care.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explain that neck pressure can include a headlock or an object tightened around the neck. Readers may understand the wording to mean only direct squeezing by hand.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explicitly cover alcohol secretly added to a drink. The source includes both alcohol and drugs in its definition of spiking.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, en, medium: The English wording 'gave you a drug' does not explicitly cover an injection of an unknown substance. The Russian version mentions administration by injection and uses the broader term 'substance'.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, medium: For suspected spiking or injection associated with sexual assault, the source advises seeking specialist care and identifies other medical services that can help. The card only says to tell the doctor and open another card, without explaining where to seek this care.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, low: The instruction to open one card 'or' the other does not say to consult both if the person experienced both suspected spiking and neck compression.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 9, both, medium: The helper is told to believe the person but is not told to say that they believe them or to listen without pressing for details.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, low: The card omits practical support, such as offering to accompany the person to medical appointments.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the specific warning to partners not to pressure the person to have sex. Asking before touching does not fully cover sexual pressure.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the advice to be patient and not tell the person to forget about the assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, en, low: The passive phrase 'why it was not stopped' leaves both the event and the person expected to stop it unclear. The source explicitly warns against asking why the survivor did not stop the assault because this can sound blaming.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "671016bc97a32d56",
+      "findings": [
+        {
+          "text": "Step 8, both, medium: Pressure on the neck appears only in step 8, as something to tell the doctor. The source treats it as a reason for medical help as soon as possible, even without visible injury, so the urgency is weaker here and depends on opening another card.",
+          "resolution": "Corrected. The step now says that pressure on the neck needs medical help as soon as possible, even without marks."
+        },
+        {
+          "text": "Step 8, both, low: 'Open the card A or the card B' can be read as a choice of one card, although both a drug and pressure on the neck can apply.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 2, both, low: The card gives the emergency number only for danger (step 1). It does not say to call it for a serious injury or another medical emergency.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: Two evidence steps of the cited section are missing: try to avoid the toilet, and do not tidy or move things at the place of the assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: 'Some days' does not tell a reader that it is still worth asking about a forensic examination after more than 7 days; a reader can think that it is too late.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: 'Take the full course' omits that the medicine is taken every day for 28 days, so the reader does not know how long the course is.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, ru, low: 'Приём нужно начать' comes directly after 'обратитесь в больницу', so 'приём' can be read as a doctor's appointment. 'Приём лекарств нужно начать' is clear; 'нужны ли они вам' is also far from 'лекарствах'.",
+          "resolution": "Corrected. The Russian step now says that the medicine must start in this time."
+        },
+        {
+          "text": "Step 5, both, low: The card only tells the reader to ask which method is suitable. It leaves out the specific warning of the source that a copper IUD should not be inserted for emergency contraception after sexual assault.",
+          "resolution": "No change. The step says to ask which method is suitable after an assault, and the doctor chooses the method. The card does not recommend a device."
+        },
+        {
+          "text": "Step 9, both, low: The advice for helpers leaves out practical support, such as an offer to go with the person to appointments, and telling the person that they are believed.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, ru, low: 'Почему не удалось это остановить' implies that the person tried and failed; the English 'why it was not stopped' is neutral.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9a0518c6c9fd3009",
+      "findings": [
+        {
+          "text": "Step 8, both, medium: Pressure on the neck needs medical help as soon as possible because it can kill or cause a later stroke, but the card gives this only in step 8, after the forensic, HIV and contraception steps. A stressed reader can stop before it.",
+          "resolution": "No change. Another step of this card already gives this instruction."
+        },
+        {
+          "text": "Step 5, both, medium: The source says that a copper IUD should not be inserted for emergency contraception after sexual assault. The card only says to ask which method is suitable, so the reader does not learn that there is a specific restriction.",
+          "resolution": "No change. The step says to ask which method is suitable after an assault, and the doctor chooses the method. The card does not recommend a device."
+        },
+        {
+          "text": "Step 3, both, low: The step leaves out two parts of the evidence advice: try to avoid going to the toilet, and do not tidy up or move things at the place of the assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The step does not say until when the person should try not to wash or change clothes. The source says 'immediately after', and a reader can think that this lasts for days or until a decision about the police.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: 'Take the full course' does not give its length or that the medicine is taken every day. The source says every day for 28 days.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, low: The card links the emergency number only to danger. It does not say to call it for a medical emergency such as a serious injury, but sends the reader to a doctor.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, ru, low: English says 'Some treatment works only in the first days'; Russian says 'Некоторые лекарства', which is narrower than treatment.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, en, low: English 'someone gave you a drug' does not clearly include an injection and can be read as a medicine, while Russian says 'дали или ввели какое-то вещество'. The source names both a spiked drink and an injection.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The card tells the reader to ask who will get the information, but does not say that information can be shared without permission if there is a risk of serious harm, or be used in court.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, low: The step says to believe the person, but not to tell the person this, and it leaves out the warning not to tell the person to forget the assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, ru, low: 'Если вы помогаете, верьте человеку' has no object, so it is not clear at once who is helped. 'Если вы помогаете другому человеку, верьте ему' matches the English text.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 9, en, low: 'Do not ask ... why it was not stopped' is an unclear passive. The source means: do not ask why the person did not stop it.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

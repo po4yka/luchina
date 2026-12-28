@@ -1,5 +1,5 @@
 {
-  "content": "fc806105b5ea48e2",
+  "content": "2b0ca55ecea7da1c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -76,11 +76,11 @@
       "findings": [
         {
           "text": "Step 7, both, medium: screenshots can be visible to a person with access to the account.",
-          "resolution": null
+          "resolution": "Corrected in the text. Step 7 tells the reader of a monitored phone to photograph the screen with a safe device, and step 4 tells the reader to keep all records where this person cannot get to them."
         },
         {
           "text": "Step 11, both, medium: no warning about a phone that this person gave as a gift.",
-          "resolution": null
+          "resolution": "Corrected in the text. Step 12 says not to use a phone or tablet that this person gives to the reader or the children."
         },
         {
           "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
@@ -798,6 +798,951 @@
         },
         {
           "text": "Step 12, ru, low: 'сотрите данные на том, за которым следят, со сбросом до заводских настроек' is awkward and hard to follow; name the phone and the factory reset directly.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "fc806105b5ea48e2",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The title presents surveillance through the phone as established. The passages say that the same signs can result from access to cloud accounts, information from other people or other tracking methods.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The scope restricts Safety Check to an unspecified current iOS version. Apple says it is available from iOS 16, with separate version requirements for some features.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The interface states categorically that the call will remain in the phone’s call history. The passage says stalkerware can monitor call history but does not establish that every call will remain there.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The read-aloud warning mentions only people nearby. A person monitoring the phone may also be able to hear the advice remotely through its microphone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, high: Calling the police is presented as an alternative to calling the emergency number even in immediate danger. The stalking passage specifically directs people in immediate danger to the emergency number.",
+          "resolution": "Not changed. In some countries the police have their own urgent number, and both calls get help."
+        },
+        {
+          "text": "Step 1, both, medium: Apple advises going to a safe public location and contacting law enforcement when a suspected tracking item cannot be found and safety is at risk. The card generalizes this advice to any immediate danger and puts the call first.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, ru, low: «Людное место» means a place with many people, whereas the English text and Apple specify a public place. This could unnecessarily restrict the reader’s choice of a safe location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to use a different device to seek help has no emergency exception here. The exception appears only in step 11, so a reader with no other device could delay an emergency call.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, medium: The safer-device advice is limited to asking for help. NNEDV extends it to all calls and online activity for which the reader wants privacy.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card warns about the microphone but omits the ability to intercept, forward or record calls, receive alerts about calls and secretly join them. Readers may underestimate the risk of making a sensitive call on the monitored phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: Later steps refer to a safe device without explaining that the recommended alternative only offers a better chance of private communication. NNEDV does not guarantee that such a device is safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card makes planning with a helpline or the police sound like a prerequisite. NNEDV recommends thinking through the person’s possible reaction and offers an advocate as an option, without requiring outside assistance or assigning safety planning to the police.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, high: The warning covers removing or changing things but does not explicitly say to consider safety before looking for stalkerware. NNEDV puts safety planning before both investigation and removal.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: The instruction to take screenshots when phone monitoring is not suspected overlooks the separate possibility that someone has account access. Apple says screenshots are saved to the photo library by default, which the card does not explain before directing readers to capture evidence.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card does not explain how to take a screenshot on an iPhone with Face ID or a Home button. The cited passage gives both button combinations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The evidence list does not explicitly mention keeping copies of emails, retaining distressing material or recording telephone conversations if possible. The stalking passage includes all three.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The passages support documenting incidents and warn that phone activity may be visible, but they do not explicitly prescribe paper notes or prohibit all screenshots on a suspected monitored phone. These are additional precautions introduced by the card.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The unconditional instruction to report to the police extends the stalking guidance to everyone in the card’s broader scope, including people who only suspect account access. NNEDV presents reporting technology abuse as an option.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, high: The qualification about sudden silence introduces an exception to the stalking passage’s instruction not to respond. NNEDV discusses escalation after loss of access but does not specifically advise delaying non-response or continuing communication pending advice.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly warn that the person may be gathering information through friends or family. Asking trusted contacts to keep information private only partly addresses that risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: «Не выясняйте с ним отношения» can be understood as avoiding an argument or relationship dispute. The English instruction and source prohibit confrontation more generally.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: The Russian non-response instruction names messages and calls, while the English instruction covers any response. The source explicitly includes emails.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the option of asking the telephone company to take action against unwanted calls. The provider inquiry in step 6 concerns location sharing only.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the option of reporting online harassment to the website or app and the warning that reporting can permanently remove content. The source specifically advises documenting that content before reporting it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card changes the distinction between being followed only in the car and also on foot into a distinction between being located only in the car and always being located. Someone tracked intermittently outside the car may miss the possibility of a device they carry.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The car example omits tracking through roadside assistance or safe-driver services. A reader could conclude that finding no physical tracker rules out tracking through the car.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card directs readers to check apps and accounts but omits the mobile device’s own location-sharing settings. The source explicitly includes all three.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The family-plan example does not mention that a previous shared family plan can also be relevant. NNEDV specifically includes current and former arrangements with the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the example of someone knowing what happens only in a particular part of the home, which can indicate a hidden camera. This leaves out a useful way to distinguish phone surveillance from another source of information.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The named tracker card and the claim that it helps cannot be verified from the supplied passages. Its English and Russian titles also differ in specificity about whether the tracker is hidden.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, high: The warning that Safety Check cannot review or change several types of sharing comes only in step 9, after the instructions to use Emergency Reset. Readers may assume the reset covers all relevant access and stop before learning its limits.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, medium: The card describes Emergency Reset as immediate without explaining that the reader must select Start Emergency Reset, then Reset People & Apps and confirm Reset. A reader could mistake opening the option for completing the reset.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the People, Apps and Information views and the need to review which information is shared before selecting what to stop sharing. The option description alone gives an untrained reader little guidance on making selective changes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: Apple warns that deleted Apple apps may need to be downloaded again to see previously shared information. The card omits this limitation, so an incomplete review could look complete.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The warning mentions losing information but omits losing access to important tools when a sharing relationship changes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card requires a record of who has access before any change and prescribes photographing the screen with another device. The passages recommend considering documentation but do not establish this exact requirement or method.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, medium: «Закрывает всем людям и приложениям доступ» can suggest that Emergency Reset revokes all kinds of access. The English text and Apple describe stopping information sharing, with account and device security handled separately.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, high: The reader is told to set a new iPhone passcode before the warning against changing account passwords on a monitored phone. The passages say stalkerware can observe almost all phone activity and take screenshots, so the card should not imply that a new passcode entered there is necessarily secret.",
+          "resolution": "Not changed. The passcode protects against physical access. The source does not say that the person can see the passcode."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to remove devices and computers does not distinguish devices connected to the Apple Account from synced computers and computers with iPhone Mirroring. Apple limits the latter two reviews to iOS 17 and iOS 18 or later respectively, and only when those connections exist.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the available reviews of iPhone Handoff connections and recent Device Hub sessions, including the option to unpair a device. These are additional routes of access covered by the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: Removing every unfamiliar device or computer and every one the person uses is presented as mandatory. Apple describes reviewing and optionally removing connected devices without prescribing those exact selection rules.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the Continue and Done actions that lead to and complete the security review. It also omits Apple’s warning that Safety Check may work differently with Stolen Device Protection enabled.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The verification instruction does not identify the separate checks for sharing with people, sharing with apps, connected devices, verification numbers, emergency contacts and removed synced computers. Apple lists these checks individually.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card says the other person must not know the passcode but omits the broader instruction not to share it with anyone. This omission recurs in step 12.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card says Safety Check cannot change the listed items but omits that it cannot review them either. It also leaves non-Apple passwords out of the explicit list of limitations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, high: The general instruction to change passwords and enable two-factor authentication comes before the restriction on using a suspected monitored phone. A reader following the steps as written could enter new credentials on that phone before reaching the warning.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, high: The safer-device instruction is conditional on suspected monitoring of this particular phone. NNEDV recommends a safer device when online account access is suspected and says not to use updated accounts on any device suspected of being monitored.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card says some services notify other people of changes as an established fact. Apple advises checking each app’s instructions to determine whether it sends notifications and does not specify the recipients.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the explicit check for other devices or accounts connected to the reader’s mobile device, apps and online accounts outside Safety Check. Changing passwords alone does not constitute the review described in the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits reviewing what installed apps do and removing unfamiliar or unused apps when safe. The source includes these checks alongside its account-security advice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card omits the options to change usernames and create new accounts with non-identifying usernames. These options matter when a person can identify or access existing accounts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: The comma before «и потом не пользуйтесь» unnecessarily separates two coordinated instructions governed by the same initial «Если» clause. It can also obscure that both precautions apply when monitoring is suspected.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits possible signs of stalkerware, including rapid battery drain, unexpected restarts and spikes in data use. It also omits that suspicious knowledge or behaviour by the other person is the most common sign.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The cited Responding to Stalkerware section does not contain the statement that a trained professional may be needed to establish whether stalkerware is present. That statement is supported elsewhere in the supplied source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card makes asking the police before erasing the phone a required step. NNEDV says police or a forensic expert can look for evidence, without requiring police consultation before a reset.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, ru, low: The sentence «Шпионскую программу трудно заметить, и чтобы её найти, может понадобиться специалист» is missing a comma after «и» before the embedded purpose clause.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 11, both, high: The warning against taking a monitored phone to a place that must remain secret appears only when discussing a switch to another phone. The location risk also applies to readers who keep using their current phone, including those who may already have acted on earlier steps.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, medium: The card orders readers not to enable location sharing on the new phone. NNEDV advises considering whether to turn off location sharing and Bluetooth sharing, and the card omits Bluetooth entirely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The passage supports keeping the old device as a possible way to avoid drawing attention to the new one. It does not explicitly prescribe leaving the old phone unerased or waiting until an emergency to use it for help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card turns two possible responses into a direction to replace or erase the phone whenever spyware is suspected. NNEDV presents a new device as potentially the safest option and a factory reset as a possible removal method, without requiring either action.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The new-account instruction is mandatory in both cases and does not identify the device’s cloud account, such as iCloud or Google. NNEDV presents a new cloud account after a reset as an option and specifically warns against linking a new device to accessible old cloud accounts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card prohibits letting the person use or update the phone and using any phone or tablet they give the reader or children. The source advises caution about access and gifts of new devices, without stating these blanket prohibitions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the instruction to install the latest phone and app updates. Coupled with the warning about someone updating the phone, this could leave an untrained reader unsure whether updates themselves are safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the Android instruction to turn off installation from unknown sources and the warning against rooting Android phones or jailbreaking iPhones. The source explains that bypassing these protections can enable more invasive stalkerware.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card omits security apps as a possible way to help prevent installation and scan for stalkerware. The passage describes them as potentially helpful, without guaranteeing detection.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card does not explain that almost all phone stalkerware requires physical access to install and that installation can be quick. This leaves readers without the source’s explanation for the precautions about device access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, low: «И то и другое делайте» can sound like an instruction to perform both actions. The English text makes clear that replacing the phone and resetting it are alternatives.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, ru, low: «Если подозреваете шпионскую программу» is ambiguous because it can mean suspecting a particular program. The English condition concerns suspicion that spyware is present on the phone.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "740e13c971329225",
+      "findings": [
+        {
+          "text": "Step 6, both, low: The step tells the reader to check location sharing in apps and accounts without repeating that this is visible on a monitored phone. It warns only before switching something off.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The step does not say to call the mobile provider from a safe phone, although a monitored phone can reveal the call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: Tracking through a roadside assistance or safe driver service of the car is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The reader must first save who has access, but the card does not say where to see this. Per the source, Manage Sharing & Access shows the lists, while Emergency Reset goes directly to the reset.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say that Safety Check may work differently when Stolen Device Protection is on.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card does not say plainly that Safety Check is not a way to find or remove spyware. A reader can stop after this step and think that the phone is safe.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, low: The interface names are given in Russian, but the passages contain only the English labels, so the Russian label for Manage Sharing & Access cannot be confirmed from them.",
+          "resolution": "Not confirmed. The Russian labels were not checked on a physical iPhone."
+        },
+        {
+          "text": "Step 7, ru, low: The construction 'позволяет проверить..., закрыть доступ выборочно и сразу сохраняет изменения' joins two infinitives with a finite verb and reads awkwardly.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 8, both, low: The step warns against changing account passwords on a monitored phone but gives no such warning for the passcode, although the person may see the entry or notice the new lock.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: Handoff devices and Device Hub access, which Safety Check also lets the user review and remove, are not named.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: Two-factor authentication is advised without a warning that codes sent to a monitored phone can be seen by the person. The source gives the advice without this warning too.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: After a password change from a safe device the reader must not use the accounts, including the Apple Account, on this phone. The card does not explain what this means for an iPhone that is signed in to that Apple Account.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: In English 'When it is safe' also covers turning on two-factor authentication. In Russian this is a separate sentence without the condition.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 10, both, low: The possible signs of spyware are omitted: fast battery drain, the device turning off and on, spikes in data use, and above all that the person knows too much.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The source suggests to consider turning off both location and Bluetooth sharing on the new device. The card mentions only location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The step about keeping the old phone comes before the step that says when and how to change to another phone, so the reader must read ahead.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The step that tells the reader to erase the phone does not repeat that evidence must be saved and the police asked first. This is only in step 10, so a reader who opens step 12 alone can destroy evidence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, both, low: The source says to be cautious if someone wants to use or update the phone and to beware of gifts. The card makes this an absolute refusal without a note that an open refusal can provoke the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: Other prevention advice is omitted: install system and app updates, use security apps, and do not jailbreak the phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, low: The English text covers any phone or tablet that the person gives, while the Russian 'подарил' covers only a gift and not, for example, a loan.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 0, both, low: Steps 7, 8 and 9 each contain many conditions and actions in one paragraph, with separate branches for a monitored and an unmonitored phone. A stressed reader can follow the wrong branch.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8cd32190b9bab688",
+      "findings": [
+        {
+          "text": "Step 0, both, high: The titles present surveillance through the phone as an established fact. The passages explain that access to accounts, information from other people and other forms of tracking can produce the same signs without phone surveillance.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 0, both, medium: The scope restricts Safety Check to a current iOS version. Apple specifies iOS 16 or later, so readers with older supported versions may wrongly conclude that they cannot use it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, en, low: The scope says someone can get into the phone or accounts, while the Russian version explicitly includes someone who already has access. Existing access is an important possibility even without spyware.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, high: The read-aloud warning mentions only people nearby. A monitored phone may allow someone elsewhere to activate its microphone or observe activity in the app, so reading this safety advice aloud may also expose it remotely.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 0, both, medium: The interface offers Quick close without explaining that closing the card cannot be relied on to conceal activity from surveillance software. Readers may mistake closing the screen for protection against remote monitoring.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 0, both, low: The interface states categorically that the call stays in the phone's call history. The passages establish that stalkerware can monitor call history but do not establish that every call is retained.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 1, both, high: The emergency number and the police are presented as interchangeable choices in immediate danger. The stalking passage specifically directs readers to the emergency number in that situation, and an ordinary police contact could delay emergency help.",
+          "resolution": "Not changed. In some countries the police have their own urgent number, and both calls get help."
+        },
+        {
+          "text": "Step 1, both, low: The advice to go to a safe public place is extended to every immediate danger. Apple's passage gives it for a particular situation in which the reader cannot find a tracking device and feels at risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, ru, low: «Людное место» means a place with many people, which is narrower than the English and source wording 'public place'. A reader could overlook a safe public location that is not crowded.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 2, both, high: The instruction to use another device is limited to asking for help. The source also recommends an unmonitored device for other calls and online activities requiring privacy, including activities involved in investigating the surveillance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly warn that the person may see the reader using this very guide, including before the reader reaches the later warning about Safety Check. The source warns that activity on the suspected phone could be visible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The card repeatedly calls an alternative device 'safe', although the source calls it safer and describes private communication as a possibility. Lack of known access by the person is presented with more certainty than the source supports.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The instruction to use any phone in an emergency, including a monitored one, is a safety judgment inferred from the emergency advice. Neither passage explicitly addresses that exception or the monitoring risks that remain during the call.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The commands not to discuss plans near the phone or carry it to a secret location are reasonable deductions from microphone and location surveillance capabilities, but the passages do not explicitly prescribe those precautions.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: «Туда, где вас не должны найти» narrows the English warning about any place that must stay secret to a place where the reader must not be found. Other confidential locations could also be exposed.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, medium: The card makes planning with a helpline or the police sound like a prerequisite. The sources require consideration of safety and offer help from an advocate as an option, so readers without access to either service could believe they cannot take protective action.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The passages recommend advocates for safety planning and police for reporting or investigating. They do not establish that police everywhere provide individualized technology safety planning.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The warning extends to removing, deleting, blocking or switching off anything. The source ties escalation to loss of access or control, and the unrestricted wording could discourage unrelated protective actions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The screenshot decision depends only on whether the phone itself is suspected of monitoring. The person may have access to cloud accounts without stalkerware, and screenshots are saved to the photo library by default, so the reader needs to consider who can access the saved evidence before taking screenshots.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the explicit instruction to keep emails and copies of emails, including distressing material. 'Messages' may not clearly convey email or the need for copies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The conditional suggestion to record telephone conversations if possible is missing. The passage does not establish whether this is permitted or practical in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card tells inexperienced readers to take screenshots without the supplied iPhone button instructions or the default storage location. It also omits screen recording as an alternative for relevant activity.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The absolute prohibition on notes and screenshots on a suspected phone is stronger than the passages. They warn that activity may be visible and describe some survivors deliberately using monitored devices to collect evidence after safety planning.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: Reporting to the police is a blanket instruction even though the card also covers possible account access without established stalking. The technology safety plan presents reporting as an option, while the stronger instruction in the stalking passage applies to being stalked.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, high: The exception about sudden silence weakens the explicit instruction not to respond to calls, texts or emails. The passages discuss escalation after loss of access but do not specifically advise delaying nonresponse or establish that continuing to answer is safer.",
+          "resolution": "Kept as advice of the card. The source warns that a loss of contact or control can increase the danger. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, medium: «Не выясняйте с ним отношения» can mean avoiding an argument or a relationship discussion. It does not convey the full warning against confronting or engaging with the stalker as clearly as the English wording.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, ru, low: The Russian instruction against answering specifies messages and calls, while the English instruction covers any response. Email is not explicitly named as it is in the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explain that the person may obtain information through friends or family members. Asking trusted people to keep information private only partly addresses this alternative explanation for apparent phone surveillance.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to ask others not to pass on any information about the reader broadens the source's specific advice about protecting an address. The Russian version makes the restriction particularly absolute with «никому».",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the option of asking the telephone company whether it can act against unwanted calls. The later instruction to contact the provider concerns location sharing only.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: For online harassment, the card omits reporting to the relevant app or website and the warning to document the content first because a report may cause its permanent removal.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The option of seeking a protective order is omitted. Any such option would need a local availability qualification because the supplied passages do not establish worldwide availability.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, high: The card directs readers to inspect apps and accounts before the specific warning that monitored phone activity may expose security checks. It does not tell them to use a safer device for private online checks where possible.",
+          "resolution": "Not changed. Step 2 says that this person can see the activity on a monitored phone, and step 3 asks for a safety plan before changes."
+        },
+        {
+          "text": "Step 6, both, medium: The location check covers apps and accounts but omits the mobile device's own location-sharing settings. Readers may therefore miss sharing enabled at device level.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The car example omits tracking through roadside assistance or safe-driver services. This could lead readers to focus on finding a physical tracker and overlook a service that already reveals the vehicle's location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The pattern check is confined to location. The source also asks what the person knows and where the information could have come from, including physical phone access, cloud accounts, online information and monitoring confined to one area of the home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The wording about a family plan does not explicitly include a former shared plan. The source flags both current and previous family plans with the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The source also names a private investigator as someone who may be able to check for a hidden device and extends the check to other belongings. The card limits this example to police or a mechanic checking a car.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The linked tracker card and its usefulness cannot be verified from the supplied passages. The English and Russian titles also differ in specificity, which could make the destination harder to identify in offline search.",
+          "resolution": "Not changed. The link opens the card about a hidden tracker in this app."
+        },
+        {
+          "text": "Step 6, ru, low: «Если известно всегда» leaves both the person and what is known implicit. The preceding sentence is long, so a stressed reader may have to reread it to understand that the person always knows the reader's location.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, both, high: The card describes Emergency Reset as immediately stopping sharing but omits the required confirmation sequence, including Start Emergency Reset, Reset People & Apps and Reset. A reader may believe that selecting the first option has already stopped sharing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The selective review omits the separate People, Apps and Information choices and the instruction to inspect what is shared before deciding what to stop. Readers may miss one category of sharing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits Apple's warning that deleted Apple apps such as Fitness or Notes may need to be downloaded again to see information previously shared. This is particularly relevant when the guide is used offline and a complete review may be impossible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to photograph the screen with another device is an inferred evidence method. It does not prevent the person from observing the reader opening or navigating Safety Check on the monitored phone.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card again recommends screenshots whenever phone monitoring is not suspected without addressing separate access to accounts or the photo library. The identity of people with access may itself be sensitive evidence.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: Apple warns about losing access to important tools as well as information. The card mentions information only, so readers may overlook practical consequences of ending a sharing relationship.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The instruction to record who has access before any change makes documentation appear mandatory even for Emergency Reset. Apple presents recording suspicious activity as optional, although the technology safety plan specifically recommends documentation before changing location access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, en, low: The sentence beginning 'Manage Sharing & Access lets you' mixes the actions the reader can perform with 'and saves changes at once'. The grammatical shift makes it harder to distinguish the automatic saving of changes from the reader's choices.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, ru, low: The supplied Apple passage contains only English interface labels. The exact Russian labels, particularly «Управление доступом», cannot be verified from these passages, which matters for offline navigation.",
+          "resolution": "Not confirmed. The Russian labels were not checked on a physical iPhone."
+        },
+        {
+          "text": "Step 8, both, high: The card directs readers to change device security settings on a potentially monitored phone while cautioning only against changing account passwords there. The passages warn that virtually all phone activity may be visible, and they do not establish that entering a new passcode on that phone is private.",
+          "resolution": "Not changed. The passcode protects against physical access. The source does not say that the person can see the passcode."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to remove every unfamiliar device or computer, or any that the person uses, replaces Apple's instruction to review and optionally remove connections. An unfamiliar or shared device could be important to the reader, and removal could be noticed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card describes computer removal without distinguishing synced computers, available for review from iOS 17, and computers with iPhone Mirroring, available from iOS 18. The relevant connection must also have been set up.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The security review omits connected devices using iPhone Handoff and the option to inspect recent Device Hub developer sessions and unpair a device when applicable. A reader may assume that removing ordinary account devices covers these access routes.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: Apple warns that Safety Check may work differently with Stolen Device Protection enabled. The card gives no warning about this possible difference in the flow.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits tapping Continue to reach security controls and Done to finish the process. These navigation steps matter for a reader following the guide without access to online instructions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The final instruction to make sure changes are saved omits the verification checklist. Apple specifically calls for checking sharing with people, sharing with apps, connected devices, verification numbers, emergency contacts and removed synced computers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The card requires reopening Safety Check, although Apple also permits using the Back button. Reopening is only one of the supplied ways to begin verification.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to set a passcode unknown to this person omits the broader warning never to share the passcode. The same omission occurs when setting up the replacement or reset phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, ru, low: «Телефон можете открыть только вы» is less precise than 'only you can unlock the phone'. «Разблокировать телефон» would distinguish unlocking it from opening an app or other action.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 9, both, high: The card says Safety Check does not change the listed items but omits that it cannot review them either. It also fails to name non-Apple passwords explicitly, so readers may assume that the review has already identified problems in those accounts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, high: The prohibition on using updated accounts applies only to 'this phone'. The source says not to access them from any device suspected of monitoring, including another phone, tablet or computer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The final instruction limits password changes to passwords the person may know. The sources also recommend changing credentials when account access is suspected, even if the reader has no reason to think the person knows the password.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the option to change usernames or create new accounts with non-identifying usernames. These measures are relevant when the existing account itself reveals the reader's identity or remains accessible to the person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, high: The general account review does not explicitly tell readers to check for other connected devices or accounts outside Safety Check. Changing passwords alone does not fulfill the separate review recommended in the passage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The notification warning follows the instruction to check third-party services and comes after the earlier location-sharing and Safety Check actions. Apple advises consulting each app's directions before making changes to determine whether notifications are sent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The card states that some services tell other people about changes, while the passage instructs readers to check whether individual apps send notifications. The supplied passage does not specify the recipients of those notifications.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: The advice to turn on two-factor authentication provides no explanation of the term or how it relates to the earlier check of identity-verification numbers. An untrained reader may not recognize which security setting to look for.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits possible warning signs such as rapid battery drain, unexpected shutdowns and restarts, and spikes in data use. It also omits the qualification that the other person's suspicious knowledge is the most common sign and that technical signs alone do not establish spyware.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the explanation that almost all phone stalkerware requires physical access for installation and can operate without visible notifications. These facts help readers assess possible access without relying on visible signs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card makes asking police before erasing the phone sound compulsory and does not mention a forensic expert as an alternative for collecting evidence. The source says that police or a forensic expert can look for evidence without requiring police involvement before a reset.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The warning that erasing the phone may destroy evidence is a reasonable inference from a full reset and the advice to document incidents. The supplied passage does not explicitly describe evidence loss during a reset.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, high: The card presents keeping the old phone as a way to avoid discovery of the new phone before explaining the surveillance risk and asking readers to consider the person's reaction. The safety plan puts consideration of escalation before decisions about retaining or removing technology.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The categorical instruction not to enable location sharing on the new phone strengthens the source's advice to consider turning it off. The source allows the reader to weigh the settings against individual safety needs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits Bluetooth sharing on the new phone and the general recommendation to disable device-to-device access such as Bluetooth when it is not being used.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The warning says the person may see everything done on the old phone. The source says almost everything and describes capabilities that depend on the surveillance tool.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The source mentions a pay-as-you-go phone as a potentially less expensive replacement. The card omits this option, which may matter to readers who cannot afford another device on their current arrangement.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The card directs anyone who suspects spyware to replace or factory-reset the phone. The sources present these as possible responses and describe professional examination and safety planning, so the card turns suspicion into a stronger requirement for a potentially disruptive action.",
+          "resolution": "Not changed. The step permits these actions only when it is safe."
+        },
+        {
+          "text": "Step 12, both, medium: Requiring evidence to have been saved before either replacement or reset creates an absolute prerequisite. The passages recommend documentation but do not require a reader to delay moving to a safer device when evidence cannot be collected safely.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The requirement to create a new account after a factory reset is stronger than the source, which presents a new iCloud or Google account as an additional option. The card also omits those examples, leaving the type of account unclear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The warning about backups addresses apps and files but does not explain that connecting the replacement phone to an old cloud account accessible to the person can itself restore access. The generic instruction against linking accounts may be mistaken for a restriction only on account recovery links.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card turns caution about someone using or updating the phone and gifts from an abuser into absolute prohibitions. The source advises caution and awareness of the risk of quick installation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The card omits the instruction to install the latest phone and app updates. Immediately after being told not to let the other person update the phone, readers could misunderstand the advice as a reason to avoid updates altogether.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The Android-specific instruction to disable installations from unknown sources is missing. This leaves out a concrete prevention measure for readers who cannot use the iPhone-only Safety Check steps.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning against rooting Android phones or jailbreaking iPhones and the explanation that bypassing built-in protections increases vulnerability. It also omits the source's qualification about most iPhone stalkerware requiring a jailbroken device.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the source's option of using antivirus or anti-stalkerware security apps to help prevent installation and scan for malicious software. Any investigation would still need the earlier safety precautions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the general instruction to identify installed apps, understand their functions and remove unfamiliar or unused apps when safe. Reviewing access in Safety Check does not provide that general device review for all readers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8cd32190b9bab688",
+      "findings": [
+        {
+          "text": "Step 2, both, low: The card does not say that reading this card on a monitored phone can also be seen; the reader learns only that asking for help on it is visible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The source names a victim advocate for safety planning. The police as an equal partner for the plan is an addition by the card.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The source advice to keep copies of emails is only covered by the general words 'messages, letters'. The advice to record telephone conversations if possible is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: Screenshots are advised whenever the phone itself is not thought to be monitored, but a person with access only to the cloud account can also monitor the reader. The case of account access is not named here; only the last sentence about storage covers it indirectly.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The source says without a condition not to respond to calls, texts or emails. The exception for dangerous silence is inferred from the escalation warning and is not stated in a passage.",
+          "resolution": "Kept as advice of the card. The source warns that a loss of contact or control can increase the danger. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The step tells the reader to check location sharing in apps and accounts before step 7 warns that activity on a monitored phone can be seen, and it does not suggest a safer device for the check or for the call to the provider.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: For tracking in the car the card names only a tracker. The source also names a roadside assistance or safe driver service of the car.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'An item in your bag' is vague: the source means a tracker in the bag. A stressed reader may not understand how an item shows the location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The scope says 'a current iOS version', but the source gives a clear limit: iOS 16 or later. A reader with an older supported version can wrongly think that the steps do not apply.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source notes that the reader may need to scroll down to find Safety Check. The card omits this, so a stressed reader may not find it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian labels 'Управление доступом' and 'Экстренный сброс' cannot be confirmed from the English-only passages; the first one also drops 'Sharing' from the English name. They must match the iPhone interface.",
+          "resolution": "Not confirmed. The Russian labels were not checked on a physical iPhone."
+        },
+        {
+          "text": "Step 8, both, low: On a phone that may be monitored, only the password change is moved to a safe device. Removing devices and correcting the identity phone numbers stays on that phone, so the person could see a new number, while the source advises a safer device for account updates.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The option to review sessions and unpair the phone in Device Hub, and to remove a device connected through Handoff, is not named; 'devices and computers' covers it only in general.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: 'Do not use these accounts on this phone' includes the Apple Account, which the phone itself uses. The card does not explain what the reader should do with it on this phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The advice to change usernames, or to create new accounts with a name that does not identify the reader, is omitted for readers who keep their phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: English lists 'your devices with another Apple Account'; Russian narrows this to 'доступ на ваших устройствах с другим Аккаунтом Apple'. The meaning differs slightly.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 10, both, low: The possible signs are omitted: fast battery drain, the device turning off and on, data spikes and, most common, that the person knows too much. The reader gets no help to decide whether 'you think that it is on the phone' applies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The source suggests turning off both location and Bluetooth sharing on the new device. The card names only location sharing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, en, low: 'First think how the person can react' is unnatural; 'think about how the person may react' is clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 12, both, low: The source gives a new account as an additional option with a factory reset ('you could also'). The card makes it a requirement in both cases.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: 'Do not let this person use or update the phone' has no reminder that an open refusal can cause a dangerous reaction. The source says only to be cautious.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The prevention advice to install the latest updates, not to jailbreak the phone and to delete unknown apps is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, ru, low: 'полностью сотрите данные на том, за которым следят, со сбросом до заводских настроек' is clumsy: 'на том' is far from its noun and 'стереть со сбросом' is unnatural.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 0, ru, low: Russian scope says 'имеет или может получить доступ'; English says only 'can get into'. The meaning differs slightly.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2b0ca55ecea7da1c",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope limits the Safety Check steps to an iPhone with a 'current' iOS version, but the source says iOS 16 or later. A reader with an older supported version can think that the steps do not apply.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The Russian scope covers a person who already has or can get access ('имеет или может получить'), and the English scope only says 'can get into'. The difference in meaning is small.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 2, both, low: The card does not say that leaving the phone behind or suddenly not using it can itself be noticed, although the source warns that some abusers escalate when they feel that they lost access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The choice between screenshots and paper depends only on whether the reader thinks that the phone is monitored. A person with access to the cloud account can see information without spyware, and screenshots go to the photo library, so the reader can wrongly treat screenshots as safe; the last sentence of the step only partly covers this.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The two conditions 'if you think that it is monitored' and 'if you do not think that it is monitored' leave out a reader who is not sure. Step 7 uses the safer condition 'may be monitored'; steps 4 and 8 do not.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, en, low: The English text names messages, letters and parcels but not emails, which the source names several times. The Russian word 'письма' can include emails.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice to record telephone conversations if possible and to ask the telephone company for action against unwanted calls is absent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The source says without exception not to respond to calls, texts or emails. The card adds an exception for dangerous silence; this is a reasonable inference from the escalation warning, but no passage states it for replies.",
+          "resolution": "Kept as advice of the card. The source warns that a loss of contact or control can increase the danger. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card connects the car only with the case 'they know it only when you are in the car'. For a person who always knows the location, the source also names the vehicle and a separate tracker, so the reader can exclude the car too early.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: Tracking through a roadside assistance or safe driver service of the car is not mentioned; a search for a tracker would not find it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The pattern check omits the case in which the person knows only what happens in one part of the home, which can indicate a hidden camera.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, ru, low: In 'дело может быть в телефоне, вещи в сумке или доступе' the form 'вещи' can be read as a nominative plural, and the text does not say that a tracker can be in the bag. 'В трекере среди вещей в сумке' would be clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, both, low: The step describes Emergency Reset but does not say plainly that it also ends sharing with trusted people, which can remove a useful safety contact. 'For all people and apps' only implies it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: 'When it is safe' is not explained at the point of action. A stressed reader must remember the safety plan from step 3 before a change that the other person can notice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The advice to set a passcode is inside an iPhone-only step, so a reader with another phone gets passcode advice only for the new or erased phone in step 12. The source gives it for any phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The card forbids a change of account passwords on a monitored phone but gives the passcode change without this condition. The reader may not know if a new passcode on a monitored phone is useful or visible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The text says as a fact that some services tell other people about a change. The source only says to check whether other apps send notifications.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: After the Apple Account password is changed on a safe device, the reader must not use the account on the monitored phone. The card does not say that this can visibly change the old phone and conflict with step 11, where the old phone must look as if it is still used.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The option to change usernames or to make a new email account with a name that does not identify the reader is absent for the case without a new phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, ru, low: 'Доступ, открытый в соцсетях, доступ на ваших устройствах с другим Аккаунтом Apple' is heavy and hard to read, and it differs a little from the English 'your devices with another Apple Account'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 10, both, low: The possible signs of spyware are absent: fast battery drain, the device turning off and on, data spikes and, most common, the person knowing too much.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The source suggests turning off location and Bluetooth sharing on the new device. The card mentions only location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, ru, low: 'Добраться до нового' and 'прежде чем пользоваться новым' omit the noun 'телефон' after several sentences about the old phone, so a stressed reader can lose the reference.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 12, both, low: The source says to be cautious if someone wants to use or update the phone and to beware of gifts. The card makes this a full prohibition and does not warn that an open refusal can cause a reaction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card forbids a restore from a backup but does not say that the erase removes contacts, photos and other needed data, so the reader should first write down important numbers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: Preventive advice is absent: install the latest updates, do not jailbreak or root the phone, do not allow apps from unknown sources and consider a security app.",
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]

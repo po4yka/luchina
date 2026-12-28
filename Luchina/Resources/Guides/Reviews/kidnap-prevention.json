@@ -1,5 +1,5 @@
 {
-  "content": "0d15c08bfd7eb871",
+  "content": "49666a40f2784533",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -193,15 +193,15 @@
       "findings": [
         {
           "text": "Step 13, en, medium: the condition of the missed contact is not clear.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 13 says what to do if the reader does not make contact as agreed."
         },
         {
           "text": "Step 9, both, medium: the photo is also useful for a missing child.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 9 names a missing child and a kidnapped child."
         },
         {
           "text": "Steps 5, 8, 11, 13 and 16, both, medium: secrets, the child on social media, privacy settings before a trip, publicity and local authorities are missing.",
-          "resolution": null
+          "resolution": "Corrected in part in a later version of the text: steps 5, 10, 13 and 16 cover secrets, the child on social media, publicity and local authorities. Privacy settings before a trip are not added, because step 11 already says not to publish travel plans or the location."
         },
         {
           "text": "Steps 3 to 8 and 11 to 15, one or both languages, low: details are missing, have no direct source or can be clearer.",
@@ -222,15 +222,15 @@
         },
         {
           "text": "Step 6, both, medium: the call after any case is too wide.",
-          "resolution": null
+          "resolution": "Not changed. Each case in the step is an approach to the child by a car or by a person who follows or tries to take the child, and a report to the police is a safe action."
         },
         {
           "text": "Step 7, both, medium: the safer adults for a lost child are not named.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 7 names a police officer in uniform, a shop assistant with a name badge and a parent with children."
         },
         {
           "text": "Steps 13 and 16, both, medium: publicity and the instructions of local authorities are missing.",
-          "resolution": null
+          "resolution": "Corrected in a later version of the text: step 13 covers publicity, and step 16 says to follow the instructions of the local authorities."
         },
         {
           "text": "Other steps, one or both languages, low: details are missing, have no direct source or can be clearer.",
@@ -1327,7 +1327,969 @@
           "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0d15c08bfd7eb871",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The card does not explain that most child abductions involve someone the child knows, often a relative. This is important context for applying the rules to familiar people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The card omits warning signs of possible family abduction, including previous abduction threats, preparations to leave and a history of domestic violence or child abuse. The source also warns that abduction can occur without these signs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The card does not explicitly include teenagers in safety planning. The source specifically asks parents to include them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The surrounding rhythm, timer and sound controls have no corresponding activity in the passages or card. If displayed here, they could suggest that a safety action must follow a beat or wait for a timer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The school is asked to obtain permission only for people outside the list. NCMEC calls for permission before releasing the child to anyone, while BKA supports an exclusive collection list.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits checking the school's emergency collection rules and supplying the information those rules require. A family list or code word may not satisfy the school's procedure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits making sure every carer can contact the parent and the parent can contact every carer at any time. This is important for the permission checks in steps 2 and 3.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the requirement to obtain permission again when plans change, including before moving from a friend's home to another location.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, high: The general permission rule does not preserve Alberta's explicit prohibition on accepting unplanned rides, even from someone known. Step 3 could lead a child to accept such a ride after checking the word and obtaining permission.",
+          "resolution": "Not changed. The two sources differ. The card needs the permission of the parent or the adult in charge each time."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly cover leaving the yard or play area, entering another person's home or entering a vehicle. A child could understand going somewhere with someone as a narrower situation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain that the adult giving permission must be authorised by the parent or guardian. A child could mistake the person claiming to be in charge for an authorised adult.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: BKA says children should never go anywhere with strangers. The card permits departure after adult approval without explaining this stricter limit or the difference between the sources.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The repeated verb «идти» can suggest going on foot. The English rule covers going anywhere by any means, including accepting a ride.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The code-word requirement applies only to unexpected collection. Alberta requires the word before going with anyone under any circumstances, while Seattle limits its rule to unexpected collection by someone other than a parent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, en, low: The English rule applies to anyone who arrives unexpectedly, including a parent. Seattle expressly excludes parents from this particular rule, and the Russian wording suggests another person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: «Кто-то другой» does not say who the person must be different from. Seattle specifies someone other than a parent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The requirement to agree on the word in person is an added restriction. The passages require a secret word but do not specify how the family must agree on it.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not explicitly tell the child to memorise the word. This matters because step 4 prohibits keeping a written copy.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, medium: The card tells the child not to leave if the person fails the check, but does not explicitly tell the child to move away and report the failed collection attempt immediately.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The passages do not specify that the word should be shared with the closest family members as a group. They describe keeping it secret and giving it to an adult specifically arranged to collect the child.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 4, ru, medium: «Самым близким» can include close friends or other trusted people outside the family. The English text restricts this category to family members.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, low: The absolute ban on writing down the word, including in the app, is not stated in the passages. They require secrecy and changing the word after use or disclosure.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the instruction to report immediately whenever anyone tries to get the child to go somewhere, asks for secrecy or causes discomfort. The reporting instruction has no time limit and is tied mainly to the listed tricks.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the rule that adults should ask other adults for help and that children do not have to help them. It also omits keeping at least one to two arms' lengths away from unknown adults.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The card omits practising a firm refusal and immediately finding a parent or carer when someone asks the child for help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The examples omit accusations of wrongdoing, requests to take photographs, promises of fame or money and the use of an attractive animal to lure a child into a vehicle or home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explain that a person who looks friendly or familiar can still pose a threat, or that asking a child to break a family safety rule is itself a warning sign.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The blanket instruction to refuse gifts omits NCMEC's permission condition. Weatherford's unconditional refusal rule applies specifically to gifts from strangers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The door rule applies only when the child is home alone. NCMEC says not to open the door for anyone when the parents are absent, which also covers children at home together.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, low: The card omits keeping doors locked and checking a visitor's identity without opening the door.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: «Когда кто угодно, даже знакомый, просит хранить секрет или ребёнку с ним не по себе» is awkward because the two alternatives have different grammatical subjects and «с ним» has a distant reference. The second reporting condition could be clearer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The prohibition on approaching a car applies to every car that stops. Seattle specifies cars that stop to ask for help, and Alberta discusses people following the child.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits telling a child that they do not have to answer questions from someone following them. Answering could prolong the encounter.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: For a person following the child on foot, the card says to keep away and seek people but omits running away while yelling if the person is bothering the child. Seattle gives this response before an attempted seizure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, high: The sequence can be read as running to a populated place first and shouting afterwards. The sources say to run and scream together to attract attention immediately.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives no fallback if the child cannot reach a shop, school or other people. Seattle describes asking a householder to call the police as a last resort and explicitly warns the child not to enter the house.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card requires shouting, pulling away and kicking whenever the child is held. NCMEC describes these as examples of proactive escape actions, without requiring all three or assigning them to a particular stage.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to call the emergency number or police after every such case is broader than the cited reporting guidance. It could include a car merely stopping or a driver getting out without any threatening behaviour.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The words 'after' and 'yourself' could make a reader wait for the incident to finish or for a parent to make the call. The passages call for immediate reporting and also teach children to seek police help themselves.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The child is taught how to call but not when to call. The dispatcher instructions also omit stating the child's name and explicitly giving an address when available.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card substitutes the parent's phone number for the child's own or home phone number and omits the area code, the other parent's details where applicable and a close friend's or relative's number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card omits preparing an accessible household emergency contact list and teaching the child where to find it and how to use it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The privacy rule lists only four details and applies only to strangers. The passages also protect age, family information and other personal details, including information requested over the phone without parental permission.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, high: The exceptions could be read as permission to disclose all listed details to any police officer, rescuer or emergency operator without an emergency, or to any adult the lost child chooses. Weatherford limits disclosure to strangers to an absolute emergency, and NCMEC identifies potential helpers without granting blanket permission to share personal information.",
+          "resolution": "Kept. The exceptions are only for an emergency and for a lost child."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits teaching children who answer the phone at home alone to avoid revealing that a parent is absent.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card identifies possible helpers but omits the instruction for a lost child to stay calm and remain where they are, with the specific option of seeking help at a shop checkout.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card does not specify practising realistic scenarios, firm refusals and yelling. Practice could be understood as rehearsing only the emergency call and memorising information.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, low: «Ваши имя, фамилию и номер телефона» is difficult to parse because the plural possessive precedes a singular neuter noun. «Ваше имя, вашу фамилию и ваш номер телефона» makes the agreement and ownership clearer.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits teaching the child to tell a parent where they are going, how they will get there and to contact home directly if they cannot return at the agreed time.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: Adult supervision and route planning omit errands. The fixed-route rule also omits play areas and other regular journeys covered by the source.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: Group travel is presented only as a fallback when no adult can accompany the child. NCMEC advises children to travel and stay with a group, while BKA calls for supervision and does not identify friends as a substitute.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits checking friends' and parents' contact details and finding out who else is present when the child visits a friend's home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits avoiding isolated play areas, public restrooms, building sites and dark streets. It also omits walking common routes with the child to practise finding alternatives.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: Alberta also suggests keeping the child's fingerprints on record with the police. The card omits this optional measure, whose availability outside the source jurisdiction is not established.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The cited passage supports giving information and a photograph to authorities quickly. It does not explicitly specify calling the emergency number for every missing-child situation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits checking the entire background of photos and videos for identifying details. School buildings, logos, school tags, age, class and teacher names can reveal information even when the listed items are hidden.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The instruction to hide the whole school uniform is stricter than the specific guidance to obscure identifying features such as the school emblem.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: Limiting the audience does not preserve the recommendation to share only with people known in person and trusted. The card also omits using a private profile and regularly reviewing privacy settings.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits asking the child before posting, respecting a refusal and obtaining permission from the parent or carer of another child in the photo.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: Watching what the child writes is narrower than supervising social media use and lifestyle disclosures. Photos and other non-written posts are also relevant.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the additional advice for travel to kidnapping-risk areas to enable privacy settings, avoid public messages during the trip and remove material from accounts and devices that local groups could consider provocative.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The ban on posting travel plans and location has no audience qualification. The UK passage specifically addresses public social media, while the next steps require sharing travel information with a trusted person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits preventing others and automatic email replies from disclosing absences or appointments. It also omits keeping schedules and travel documents secure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the warning signs of increased kidnapping risk, including conflict, militant activity and high crime where foreigners are seen as wealthy targets. It does not explicitly direct readers to check the kidnapping risk in the security advice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits changing the route or cancelling the trip if the security situation warrants it. Avoiding destinations already known to have increased risk does not cover a later change in conditions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card refers to one emergency number for the country. The source says to find the local emergency numbers for the destination, which may require more than one number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits saving important contact numbers and keeping the phone charged. These are relevant to using the plan offline and making the agreed check-ins.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card omits checking whether embassy notification or traveller registration is available. BKA presents this as a possibility, and the Canadian registration service is country-specific.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits discussing a security risk assessment and protective measures for arrival with a security professional, host organisation or employer when travel to a risk area is still planned.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: A route and return date may be less information than the detailed itinerary the Canadian source requires the trusted contact to have.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits arranging for the trusted person to act as the contact during kidnapping or detention, to have access to important documents and to be able to manage necessary personal affairs. The source also mentions location tracking if needed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card says to agree on check-ins but does not explicitly instruct the traveller to maintain regular contact during the trip.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The instruction to contact police or the traveller's foreign ministry after a missed check-in is unsupported. The Canadian passage gives Canadian government and consular contact options for a known kidnapping, without establishing a universal procedure or a missed-check-in threshold.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, medium: «Если вы не выйдете на связь» omits the English condition 'as agreed'. The Russian text is less explicit about which missed contact triggers action.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 13, both, medium: The card does not distinguish confirmed kidnapping from a missed contact or explain that consular assistance depends on the country and circumstances. The Canadian source expressly warns that assistance can be limited.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The source calls for questions only the traveller can answer. The card changes this to answers known to two people and adds a specific identity-verification purpose that the passage does not state.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The card introduces an unsupported exception for speaking to journalists or posting after police advice. The source warns that publicity itself may alert kidnappers, increase the victim's perceived value and make the situation more dangerous, without stating that police consultation removes this risk.",
+          "resolution": "Kept. The card now also warns that publicity can put the person in more danger."
+        },
+        {
+          "text": "Step 13, both, medium: The media warning mentions difficulty securing release but omits the source's explicit warning that publicity can increase danger to the kidnapped person.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 14, both, low: The travel passage calls for a driver code word but does not require a different word from the family word or specify who says it first. The first-speaker rule comes from guidance about collecting children.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits asking for the taxi registration number and checking trusted transport providers before departure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits asking the driver to put as little information as possible on a collection sign. It also omits avoiding disclosure of the route or purpose of travel on luggage labels.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, low: The card omits aiming to arrive in daylight.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, ru, low: «С лицензией или разрешением» adds a permit as an alternative to a licence. The passages and English card specify licensed taxi services without establishing that any permit is equivalent.",
+          "resolution": "Kept. In some countries a taxi has a permit and not a licence."
+        },
+        {
+          "text": "Step 15, both, medium: The warning about overheard conversations omits other personal information. The Canadian source covers any personal information as well as travel plans and room numbers.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, medium: The entry restriction covers a room but omits the traveller's residence. The source applies it to both residences and hotel rooms.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, ru, low: «Не ходите» can be understood as a restriction on walking. The English text and source cover travelling to isolated places by any means.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, low: The card omits checking trusted accommodation before departure and the BKA advice to choose a room with a short escape route, away from reception and on the second to sixth floor.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, medium: The card omits checking travel advice regularly during the trip. Following local news alone does not preserve both monitoring instructions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, low: The instruction to report activity extends to anything unusual. The Canadian source says to watch for unusual or suspicious activity, while the UK source specifically says to report suspicious activity.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, ru, medium: «Необычное и подозрительное» can be read as requiring both conditions. The English text and Canadian passage say unusual or suspicious activity.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 16, both, low: The ATM rule says during the day rather than explicitly requiring daylight. A reader could interpret this as a time-of-day restriction even when it is dark.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, medium: The warning about online romantic and business offers appears among precautions during travel. The source places it before departure, so the card can miss offers that induce the person to make the trip.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f54329237bd0f22e",
+      "findings": [
+        {
+          "text": "Step 11, both, medium: The card omits the source's specific measures for travel to a risk area: post no public messages during the trip, and remove photos, comments or other material from accounts and devices that local groups could find controversial or provocative. The source says that a person can be targeted because of such material, and the card has no equivalent warning.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The card does not tell parents that most child abductions involve a relative or someone the child knows, and it gives no warning signs of abduction by a parent or relative. Steps 2 and 5 only mention a relative or known person in passing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: The step omits the advice that everyone who supervises the child must know how to contact the parent and that the parent must be able to contact them. The rule 'unless you agree' depends on that contact.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The rule that the child must still ask an adult after the correct word, and must not go if there is nobody to ask, is stricter than the code-word passages, where the correct word confirms the pick-up. It combines two separate rules, so a genuine emergency pick-up can fail if the parent cannot be reached.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The instruction to agree on the word 'in person' has no support in the passages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: 'Do not write it down, not even in this app' and the limit to the closest family are not in the passages, which only say to keep the word secret and to change it.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The list omits two tricks from the cited section: accusing the child of doing something wrong, and flattery with an offer of photos or modelling. A child may obey an adult who accuses them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The step does not state that the child must never enter anyone's vehicle or home without permission, or keep one to two arms' lengths from unknown adults. These are direct instructions in the cited section.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: 'After any such case, call the emergency number' can be read to include a car that only stops near the child, because that is the first case in the step. The passage asks to report suspicious or threatening incidents to parents, police or other trustworthy people, and does not require an emergency call for each one.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The step does not say what to do if no shop, school or people are near. The source gives a last resort: knock at a house, ask the homeowner to call the police, and do not go inside.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The child is taught how to call the emergency number but not when to call it, and is not told to give their name to the operator. The source lists both.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The step mentions a lost child who asks an adult for help but omits the advice to stay calm and stay where they are.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, ru, low: 'Договоритесь об одной дороге в школу и обратно' is unnatural Russian and can be understood as one particular road; 'об одном и том же маршруте' is clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 9, both, low: The step omits the advice to have the child's fingerprints on record with the police, which the source gives together with the photo. This service may not exist in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The step omits the child's age, class and teacher's name, and the school building in the background, which the sources name as identifying details.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: No passage says that a missed check-in should lead to a call to the police or the foreign ministry. The source gives regular check-ins and, separately, consular contacts for a known kidnapping.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The condition 'without advice from the police' is not in the passage, which only says that social media or local media can be more harmful than helpful.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The source says questions that 'only you can answer'; the card changes this to questions that the traveller and the trusted person both can answer, and adds the purpose of checking identity. The change is reasonable, but the passage does not state it.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, en, low: In 'without advice from the police: this can put you in more danger', the word 'this' is unclear, and a stressed reader could connect it with the police advice instead of the publicity.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 14, ru, low: The Russian says a taxi 'с лицензией или разрешением' (licence or permit), while the English and the sources say only licensed taxis. The Russian condition is slightly wider.",
+          "resolution": "Kept. In some countries a taxi has a permit and not a licence."
+        },
+        {
+          "text": "Step 14, both, low: The step omits the advice to ask for the taxi registration number, and to have as little information as possible on the driver's sign and on luggage labels.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, low: 'The driver must say it first' is taken from the family code word rule; the passage about drivers only says to arrange a code word.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 15, both, low: The source says not to discuss travel plans, the room number or any other personal information where strangers can hear; the card omits other personal information. It also limits the visitor rule to a room, while the source includes the residence.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49666a40f2784533",
+      "findings": [
+        {
+          "text": "Step 0, both, medium: The card does not explicitly warn that most child abductions involve someone the child knows and that a parent can be the abductor. This matters when deciding who may collect the child or know the family code word.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, medium: The card omits warning signs of possible family abduction, including previous threats or attempts, preparations to leave and a history of domestic violence or child abuse. The source also warns that abduction can occur without these signs.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The card does not explicitly tell parents to include teenagers in safety planning. The source identifies children aged 10 to 14 among those frequently involved in attempted abductions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: The surrounding rhythm, timer and sound controls have no stated purpose in this prevention plan. A stressed reader could mistake them for instructions to time an action or wait before seeking help.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 0, both, low: The interface instruction to try another word could be confused with the family code word or the driver's code word if shown alongside these steps without a clear search context.",
+          "resolution": "Not changed here. This text belongs to the shared interface of all cards, not to this card."
+        },
+        {
+          "text": "Step 1, both, medium: The school is asked to obtain consent only for people outside the list. NCMEC advises discussing parental permission before releasing the child to anyone, and the card does not clarify whether the list constitutes sufficient permission for every collection.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits checking the school's emergency collection rules and supplying the information those rules require. A family list or code word may not satisfy the school's procedure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not require everyone supervising the child to know how to contact the parent or guardian, or the parent to be able to contact them at any time. This also makes the permission checks in steps 2 and 3 harder to carry out.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explicitly require fresh permission when plans change, including when moving from one friend's home to another location. A child could assume the original permission still applies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The requirement to ask before going somewhere with someone does not clearly cover leaving a yard or play area alone, entering another person's home or entering a vehicle. The passages specifically cover these situations.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not make clear that the adult in charge must be someone authorised by the parent or guardian. It also omits the broader rule to accept instructions only from authorised people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: The passages differ on who may give permission. The card adopts NCMEC's parent-or-responsible-adult rule without explaining that Seattle specifically requires parental permission, including when plans change.",
+          "resolution": "Not changed. The two sources differ. The card needs the permission of the parent or the adult in charge each time."
+        },
+        {
+          "text": "Step 3, both, high: The code word is required only for unexpected collections. Alberta says the child must never go with anyone who does not know the word, whereas Seattle limits its rule to unexpected collections by someone other than a parent. The card does not resolve this difference for planned collections.",
+          "resolution": "Not changed. The two sources differ. The card needs the permission of the parent or the adult in charge each time."
+        },
+        {
+          "text": "Step 3, both, high: The procedure could be read as allowing an unplanned ride once someone supplies the word and an adult agrees. Alberta explicitly tells children to refuse all unplanned offers of a ride, even from someone they know.",
+          "resolution": "Not changed. The two sources differ. The card needs the permission of the parent or the adult in charge each time."
+        },
+        {
+          "text": "Step 3, ru, medium: «Кто-то другой» introduces an unspecified exception to the English rule for anyone arriving unexpectedly. A child could understand it to exclude a familiar or usual collector, even when the collection is unexpected.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, low: The requirement to agree on the word in person is not stated in the passages. They require a secret word and describe how to use it.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The card does not explicitly tell the child to memorise the word, although it later prohibits writing it down.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, high: The instruction permits disclosure to the closest family members without requiring that they be trusted and authorised to collect the child. The passages do not establish this exception to secrecy and warn that a parent or relative can be the abductor.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The absolute ban on writing down the word, including in the app, is an additional precaution not specified in the passages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not tell children to keep at least one to two arm lengths away when interacting with an unknown adult. This protective distance is particularly relevant when someone asks for help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the explanation that adults should ask other adults for help and that a child does not have to help them. It also omits the instruction to find a parent or caregiver immediately when approached this way.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to tell a trusted adult lacks the source's requirement to report immediately. It also does not clearly cover every approach or attempt to persuade the child to leave, including ones that do not match the listed tricks.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the warning that someone who says the child can ignore family rules or does not need permission is behaving dangerously. It also leaves out the warning that a friendly appearance does not establish safety.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: Two distinct tricks are missing from the examples. Someone may accuse the child of wrongdoing and demand that they come along, or offer photography or modelling opportunities.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: The blanket instruction to refuse all the listed offers does not distinguish permitted gifts from gifts offered without permission. NCMEC specifically teaches children to obtain permission before accepting gifts.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The door rule applies only when no adult is home. NCMEC says not to open the door for anyone when the parents are away, and Seattle requires the child to be able to check a visitor's identity without opening the door.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits keeping doors locked and secure and staying quiet when a stranger rings the doorbell. Refusing to open the door covers only part of the home safety advice.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: «Когда кто угодно, даже знакомый, просит хранить секрет или ребёнку с ним не по себе» awkwardly joins clauses with different grammatical structures. The reference of «с ним» is less clear than in the English sentence.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction applies to any car that stops and any driver who gets out. Seattle describes a car that stops to ask for help, so the card could prompt a child to run and shout when an unrelated driver gets out of a parked car.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the explicit instruction that a child does not have to answer questions from someone following them on foot or in a car.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, high: For someone following the child on foot, the card advises keeping away and going for help but does not clearly say to run and yell if the person is bothering them. Seattle recommends that response before an actual attempt to take the child.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the last-resort procedure for seeking help at a stranger's house. Seattle says to ask the occupant to call the police and specifically warns the child not to enter the house.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to tell an adult after escaping does not specify a trusted adult or repeat the guidance on choosing someone suitable. The source recommends reporting to parents, guardians, police or other trustworthy people.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: The card makes shouting, pulling away and kicking a combined mandatory response specifically when held. NCMEC describes several effective actions children took and does not require all three or restrict physical resistance to that condition.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 6, both, medium: Calling the emergency number or police personally after every such incident is stronger than the cited advice to report suspicious or threatening incidents immediately to a parent, guardian, police or another trustworthy person. The broad wording could include an ordinary car stopping.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card teaches how to call the emergency number but omits when to call and the instruction to give the child's name and address to the dispatcher. Knowing the home address does not explicitly teach the child to communicate it during a call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the child's own telephone number including the area code, a close friend's or relative's number, and where the parents work. A parent's phone number alone does not necessarily cover these details.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The card does not mention making an accessible household emergency contact list or teaching children where to find it and how to use it.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, high: The exceptions for police, rescuers and emergency operators are not expressly limited to emergencies, and the exception for an adult the child asks for help could allow disclosure of all listed details to any such adult. The passages restrict disclosure to an absolute emergency or parental permission and do not establish these blanket exceptions.",
+          "resolution": "Kept. The exceptions are only for an emergency and for a lost child."
+        },
+        {
+          "text": "Step 7, both, medium: The privacy rule covers only a short list of the child's details and only strangers. The passages also protect family information, age and other personal details, particularly over the phone, and require parental permission for disclosure.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits what a child home alone should say when someone calls for an absent parent. Seattle advises avoiding disclosure of the absence and permits not answering the phone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, medium: The card lists people who may help a lost child but omits staying calm and staying where they are. Weatherford also identifies the checkout area as a place to seek help in a supermarket.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: General practice is advised, but the card does not explicitly recommend role-playing the tricks, practising a firm refusal or practising yelling. The sources identify these as specific preparation exercises.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, low: «Ваши имя, фамилию и номер телефона» is awkward in this sentence and may look like an agreement error to readers. «Как вас зовут, вашу фамилию и номер телефона» would be easier to process.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, ru, low: «Отрабатывайте всё это спокойно и регулярно» means to practise regularly, whereas the English explicitly says often. Regular practice need not be frequent.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits supervision during errands and does not extend the agreed route and help-point exercise to play areas, errands and visits to friends.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The child is not explicitly told to report where they are going, how they will get there and who will accompany them, or to contact home directly if they cannot return at the agreed time.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The group advice is conditional on no adult being available and covers walking only. NCMEC recommends travelling and staying with a group, while BKA calls for supervision and Weatherford advises against leaving the house or yard alone. The card could be read as authorising unsupervised outings without addressing those limits.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits checking friends' and parents' contact details and finding out who else is present when the child visits another home.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning against playing in isolated areas and the advice to avoid dark streets, building sites and public restrooms. It also does not tell adults to walk the usual routes with the child to practise finding help.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The card does not mention setting clear boundaries for how far a child can go or agreeing a firm return time. Knowing an expected return time is less specific than establishing a curfew.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: Alberta also suggests having the child's fingerprints on record with police. This is omitted, and the passage does not establish that such a service is available in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source stresses providing information quickly to authorities and sharing the photograph with police. It does not explicitly establish the emergency number as a reporting or photograph-submission channel for every missing-child case.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card covers photographs and captions but omits videos and a general check of the background for identifying features. School buildings, emblems, other location clues and identifying details beyond the four listed items may still be visible.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card omits the warning about sharing the child's age, class and teacher's name or tagging the school. These details can help identify the child when combined.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: Limiting the audience is less specific than sharing images only with people known in person and trusted. The card also omits reviewing privacy settings and checking who is on the approved audience list.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits asking the child whether they agree to publication and respecting a refusal. It also omits checking for other children in the image and obtaining their parent's or carer's permission before posting.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: Watching what the child writes about themselves is narrower than supervising social media use and disclosures about their lifestyle. Images and other non-written disclosures are left out.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the advice against any public messages during a trip to a kidnapping-risk destination. Avoiding posts about travel plans, location or absence alone does not cover that restriction.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits reviewing and removing material from social media and electronic devices that local groups could consider provocative or controversial. The source warns that this could make a traveller a target.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card addresses only the reader's posts. It omits preventing disclosure of appointments and absences by family members, employees and automatic email replies.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The prohibition on posting travel plans or location has no public-sharing qualification. The UK passage specifically addresses public social media posts, while the Canadian passage also calls for private itinerary sharing with a trusted person.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits protecting schedules and documents, securely destroying discarded records and limiting public access to home addresses and telephone numbers. These are additional ways outsiders can obtain targeting information.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card assumes the traveller's foreign ministry publishes relevant advice for the destination. The sources describe particular national services or foreign ministry websites as possible sources, without establishing universal availability.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits the main indicators of increased kidnapping risk, including conflict, militant groups and high crime where foreigners are regarded as wealthy targets. Readers have little guidance on recognising an elevated risk if official advice is incomplete.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: The card omits changing the route or cancelling the journey if the security situation warrants it. The instruction to avoid elevated-risk destinations does not cover deteriorating conditions after plans have been made.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits obtaining a security risk assessment and arranging personal security measures before arrival when travel to a kidnapping-risk area is still planned.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: The source refers to local emergency numbers for the destination, potentially more than one. The card assumes a single countrywide number and omits saving important contact numbers and keeping the phone charged.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card omits checking whether registration with an embassy or a travel emergency notification service is available. These options must remain conditional because the passages do not establish worldwide availability.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: A route and return date may provide less information than the detailed itinerary required by the Canadian passage. The card also omits making the trusted person the designated contact in case of hostage-taking or detention.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card tells the traveller to agree on a contact schedule but does not explicitly instruct them to keep checking in regularly during the trip. The source also includes arranging location tracking if needed.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The instruction to contact police or a foreign ministry after a missed check-in is not supported by the passages. The Canadian instructions concern someone known to have been kidnapped abroad and identify specific Canadian consular channels, without establishing a universal missed-contact procedure.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The card does not give the trusted person a clear reporting action for a known kidnapping independent of a missed check-in. It also omits the warning that consular assistance can be limited, especially in unstable regions.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The passage calls for questions that only the traveller can answer. The card changes this to answers known to both people and adds an identity-verification purpose that the passage does not explicitly explain.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The card omits arranging access to important documents and information needed to manage the traveller's affairs if they become unable to do so. The Canadian passage also mentions login details, without describing a secure way to provide access.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, high: The qualification about obtaining police advice could be understood as permission to publicise the kidnapping once police have been consulted. The source gives no such exception and warns that publicity may alert kidnappers and increase the perceived value of the hostage.",
+          "resolution": "Not changed. The card warns that publicity can put the person in more danger."
+        },
+        {
+          "text": "Step 13, ru, low: «Если вы не выйдете на связь, как договорились» can be read as an agreement not to make contact. «Если вы не выйдете на связь в условленное время» would make the intended trigger clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits asking for the taxi registration number, an explicit additional precaution alongside using licensed taxis.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, ru, low: «С лицензией или разрешением» adds a permit as an alternative to a licence. The English and both travel passages specify licensed taxis and do not establish that any other permit is equivalent.",
+          "resolution": "Kept. In some countries a taxi has a permit and not a licence."
+        },
+        {
+          "text": "Step 14, both, low: Using a different word from the family word and requiring the driver to say it first are additional rules. BKA requires an agreed driver code word, while the first-speaker rule in Seattle concerns unexpected child collection.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits minimising information on an airport collection sign and avoiding route or journey details on luggage labels. These precautions help prevent disclosure to someone posing as the expected driver.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, medium: The card omits researching trusted transport providers, hotels and travel agencies before departure and aiming to arrive in daylight. These preparations need to happen before meeting the driver.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, both, low: The instructions to vary travel routes and times and to keep a child's school route fixed can conflict for families travelling in a risk area. The card does not explain which advice applies to a child's regular school journey in that setting.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, medium: The warning about conversations covers travel plans and room numbers but omits other personal information. The source explicitly includes any other personal information that strangers could overhear.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, medium: The access rule refers only to the traveller's room. The source also covers a residence, which matters for travellers staying in a house or apartment.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, low: The advice to keep expensive things out of sight does not clearly cover displaying wealth through expensive clothing or jewellery worn in public.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, low: The card omits BKA's accommodation advice to choose a room with a short escape route, on the second through sixth floors and away from reception.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, medium: The card tells travellers to follow local news but omits regularly rechecking travel advice while abroad. Reading it only before departure may miss changes in risk.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, low: The instruction to report unusual or suspicious activity expands the UK reporting rule to anything unusual. The Canadian passage says to watch for unusual activity, while the UK passage specifically says to report suspicious activity.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, medium: The ATM rule says during the day rather than explicitly requiring daylight. The source makes actual daylight a condition, which a reader could interpret differently from a time of day.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 16, both, medium: The warning about online romantic or business offers appears only at the end of the advice for someone already in a risk area. The Canadian source places it before departure, so readers could miss it when evaluating an offer that prompts the trip itself.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49666a40f2784533",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The source tells parents to learn the school's rules for emergency pick-ups. The card omits this.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The card does not say that most abductions are by someone the child knows, and it omits the warning signs of abduction by a parent. 'Even with a relative' gives only part of this.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: The sources let the child go when the person gives the right code word. The extra check, and the ban if nobody can be asked, combine this with a different passage and are stricter than any single source.",
+          "resolution": "Not changed. The two sources differ. The card needs the permission of the parent or the adult in charge each time."
+        },
+        {
+          "text": "Step 3, ru, low: 'кто-то другой' has no clear reference inside the step (other than whom?); English says simply 'someone'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, low: 'Do not write it down, not even in this app' is not in the passages. They say only to keep the word secret and to change it.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: Several listed tricks are missing: money, an accusation that the child did something wrong, and flattery with an offer to take pictures.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, both, low: For 'your mother sent me' the card tells the child to refuse and walk away, while one source tells children to scream for help. The card gives shouting only in step 6.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 5, ru, low: 'когда кто угодно, даже знакомый, просит хранить секрет или ребёнку с ним не по себе' joins two clauses with different subjects; the sentence is awkward and hard to read.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 6, both, low: The advice to keep at least one or two arms' lengths from unknown adults is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The step mentions a lost child but omits the source advice to stay calm and stay where they are.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source wants the child also to know the number of a close friend or relative. The card gives only the parent's number.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: The advice not to play in isolated areas and to avoid dark streets, building sites and public toilets is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, low: The source also advises having the child's fingerprints on record with the police. The card omits this without a note.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The child's age, class and teacher's name, tags of the school, and other children in the photo are not named as identifying details.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The advice to remove content that local groups could find controversial or provocative before a trip to a risk area is omitted, although such content can make the traveller a target.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: Registration with the embassy or information to it about the trip is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The card does not name what raises the risk: armed conflict, armed groups and high crime.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The instruction to contact the police or foreign ministry when a check-in is missed is not stated in the passages. There is also no advice to try to reach the traveller first, and the words do not say the police of which country.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The source asks for questions that only the traveller can answer. The card changes this to answers that both people know, and its stated purpose is inferred.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The source says that publicity may be more harmful than helpful. The exception 'without advice from the police' is an addition by the card.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: The nearest embassy or consulate is not named as a contact after a kidnapping abroad, and access of the trusted person to important documents is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 14, ru, low: Russian adds 'или разрешением' (or a permit) to 'licensed taxis'. English and the sources name only a licence.",
+          "resolution": "Kept. In some countries a taxi has a permit and not a licence."
+        },
+        {
+          "text": "Step 14, both, low: The advice to ask for the taxi registration number, to arrive in daylight and to put little information on a pick-up sign is omitted.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 15, both, low: The source gives this advice for areas with a risk of kidnapping. The card gives it for every trip, unlike steps 14 and 16, which keep the condition.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "version": 1,
+    "content": "49666a40f2784533"
+  }
 }
