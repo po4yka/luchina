@@ -1,5 +1,5 @@
 {
-  "content": "fcf97395ec920b42",
+  "content": "84f328601ac2cf77",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -329,6 +329,276 @@
         {
           "text": "Scope, both, minor: The weapon sentence leaves the decision to the reader but gives none of the factors that the source lists, and does not say that survival without a fight is a correct result. The reader gets no help for the most dangerous case.",
           "resolution": "Corrected in the scope."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "fcf97395ec920b42",
+      "findings": [
+        {
+          "text": "Scope, both, major: The scope presents the techniques as suitable for learning from the card. Portland describes its text as an outline of skills taught in a workshop and stresses repeated practice until the response becomes automatic.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, both, minor: The armed-attack advice narrows the decision to whether to use these moves. The source allows the person to choose any course of action and explicitly recognizes survival as the measure of success.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, en, minor: “If you can talk” can mean being physically able to speak. The source means trying to persuade the attacker to let you go, which the Russian wording conveys more clearly.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits buying time and speaking assertively as possible ways to manage the confrontation.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, major: Distraction and leaving appear as separate alternatives. The source specifically tells the reader to use the distraction to flee, which matters because the opportunity may be brief.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, major: The instruction ties shouting to performing a move and omits continuing to call for help. A reader may remain silent while waiting for an opportunity to escape.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The cited practice passage recommends practising alone or with friends. It does not establish the specific restrictions on neck pressure, strikes, finger movements or rolling speed as a sufficient safe practice procedure.",
+          "resolution": "No change. The limits for practice are precautions of this guide, and the records say so."
+        },
+        {
+          "text": "Step 1, both, major: The invitation to practise the roll with another person omits the Army's explicit warning about the upper person's toe position. Moving slowly does not establish that the partner is protected from the severe ankle injury described in the source.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The instruction can be understood as rotating the hand in place. Portland also requires the release movement itself to be directed toward the weak part of the grip. Rotation alone may leave the wrist held.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The card combines the beginning of ASU's technique with Portland's different release. ASU specifies a squat followed by leaning forward and bending the elbow toward the attacker's forearm. Neither passage describes the combined sequence as given.",
+          "resolution": "No change. The firm stance is from the university source and the release from Portland. They do not conflict."
+        },
+        {
+          "text": "Step 2, both, minor: The heading restricts the thumb-directed release to a one-handed grip. Portland also describes it for a two-handed grip and either palm orientation, providing another option if step 3 fails.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The source specifies reaching between the attacker's forearms. “Arms” and «руками» are less precise and may lead the reader to reach through the wrong space.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The card omits the second front-choke release described by Portland. This removes an alternative when the first release fails and the attacker’s little fingers are inaccessible.",
+          "resolution": "No change. The guide gives one release for each hold and then the fingers. A second release makes the text longer in an emergency."
+        },
+        {
+          "text": "Step 4, both, major: The finger technique is presented as an ordinary bending movement. The source describes a potentially bone-breaking action, so the card conceals a significant injury risk and does not establish that a mild bend will release the hold.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, major: «Как только хватка ослабла» means as soon as the grip weakens. The English and the source describe a broken or open hold. Trying to run while the neck remains held could increase danger.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The unconditional instruction to run immediately ignores whether escape is possible. The source specifically includes a confined car as an example where the fallback technique might be used.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The heading describes one arm only. The cited passage covers both one-arm and two-arm rear neck holds, so readers may fail to recognize the second situation.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, major: The source explicitly instructs the reader to grasp the elbow and pull while tucking the chin. The card omits the grasp and puts a full explanatory sentence before the simultaneous pull, which can delay it during neck compression.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, major: The wording suggests that lowering the chin will create breathing space. This is the intended effect in Portland, but the passage provides no guarantee that it will work in an established hold. The reader may mistake the action for proof that the danger has passed.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits that looking down and back is a brief glance to establish aim. It also omits the source's description of the kick as sharp. A prolonged look could delay the response.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: The card does not distinguish between pinned and free arms. Grasping the attacker for balance or reaching their fingers may be impossible with pinned arms, and attempting a kick without the described support may cause loss of balance.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: ASU says to drop body weight. It does not specify a sharp downward movement, and the card does not explain how to retain balance while stamping.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The source says to glance down to aim. The card merely says to look down, leaving the purpose and duration unclear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, ru, minor: «Схватили за волосы» includes a stationary grip. The English and the source describe active pulling, which is the condition for applying counterpressure.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The instruction to pull the hair toward the head is more specific than the source's description of applying opposite pressure. It does not clearly distinguish relieving tension from tugging on one's own hair.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, major: The source makes relief of painful pressure a condition before balancing, aiming and kicking. The card states that pain decreases and proceeds directly to the kick, even if the pressure has not eased. The person could lose balance while still being pulled.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The wording implies that the kick will free the reader. Portland describes the kick after pressure relief but does not establish that it will release the hair grip.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: The description is too broad for the illustrated roll. The Army specifies lying on the back with the attacker astride the body, both knees and feet on the ground near the ribs. Sitting on someone in another position may make the foot trap and roll impossible.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: “When an arm comes near you” can encourage waiting or reaching for any passing arm. The Army describes an attacker whose arms are committed to a choke, and ASU requires an arm that can actually be trapped.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: Keeping the elbows low is less precise than keeping them tucked in and on the ground. The Army explicitly warns that raising the arms exposes the person to a higher mount or an arm lock.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: The initial instruction to bend both knees is plausible but is not explicitly given in either cited passage. It also does not convey the specific knee alignment required later in the Army sequence.",
+          "resolution": "No change. The foot can be on the floor beside the attacker only with a bent knee."
+        },
+        {
+          "text": "Step 8, both, minor: The arm grip follows ASU's shorter description but omits the Army's thumb placement, precise elbow grip and instruction to bring the elbow to the ground if possible. These details affect how securely the arm is trapped.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: The card omits alignment of the opposite knee with the centre of the attacker's spine before lifting the hips. The Army explicitly gives this step to prevent the attacker from entangling the person's legs.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: The card omits the intended effect of the upward hip movement on the attacker's balance. Its description could be read as simply turning sideways under the attacker's weight, which may fail to overturn them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, major: The card acknowledges that the attacker may still hold the reader with their legs but omits the Army's final instruction to establish posture and control the hips. It gives no usable instruction for stabilizing the new position before trying to stand.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: Getting up and running when possible is consistent with the general escape goal, but neither cited mount passage describes standing up or escaping the remaining leg hold.",
+          "resolution": "No change. The general aim of the guide is to get away."
+        },
+        {
+          "text": "Step 9, both, major: The instruction to continue until breathing is possible is unsupported by the cited closing notes and establishes a dangerous stopping point. Breathing can resume while the neck remains compressed, and the supplied medical source warns that strangulation can rapidly become fatal.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, major: The unconditional instruction to try another move conflicts with the subsequent advice to wait when escape is impossible. Neither source establishes the card's universal distinction between neck holds and every other hold.",
+          "resolution": "No change. The difference is on purpose. Without air there is no time to wait."
+        },
+        {
+          "text": "Step 9, both, minor: “A weak attempt” and «Слабая попытка» can suggest that a person with little physical strength should avoid trying. The source warns about a hesitant or half-hearted attempt.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, major: The card delays calling until the person is free and has run or hidden. The source says to notify police immediately when an opportunity arises, which could occur earlier.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, minor: The card omits an open business as a possible destination and changes a group of people to unspecified other people. This loses useful guidance for choosing where to flee.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, minor: The source advises asking witnesses to remain until police arrive. The card omits this potentially useful action after reaching safety.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The source calls for immediate medical help for worsening symptoms and gives examples. The card turns those examples into a closed list, so a reader with another worsening symptom may delay getting help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The card changes the source's condition from worsening symptoms to any occurrence of the listed symptoms and specifies an emergency call. This is a more conservative instruction, but the cited passage does not explicitly require that response in every listed case.",
+          "resolution": "No change. The stricter instruction is on purpose."
+        },
+        {
+          "text": "Step 10, both, minor: IFAS identifies loss of bladder or bowel control as a serious sign of oxygen deprivation. It does not explicitly direct every person with that history to call the emergency service again after a medical assessment.",
+          "resolution": "No change. IFAS calls this a serious sign that the brain had no oxygen. The stricter instruction is on purpose."
+        },
+        {
+          "text": "Step 10, both, major: The card omits the instruction to seek help when uncertain. This matters because IFAS warns that confusion and impaired memory may make it difficult to recognize or recall symptoms.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: “Harm can appear later” and «Вред может проявиться позже» omit the first few days as an important period for watching for deterioration and give no indication that delayed effects can be severe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The card omits the reassurance that medical help should be sought even if the person has not decided whether to report the attack. Fear of police involvement could delay care.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The card omits IFAS's warning about the danger of another strangulation attack and its advice to seek help promptly when strangulation is being used to control the victim.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, en, minor: Both uses of “also if” are less clear than “even if” when expressing that a reassuring circumstance does not remove the need for care. The Russian wording preserves the intended emphasis.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: “Checked on” and «Проверено» do not identify what was checked. Alongside the two professional-review disclaimers, the date could still be mistaken for confirmation that the techniques or medical advice were professionally validated.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "04cde4c50bc02143",
+      "findings": [
+        {
+          "text": "Step 5, both, major: The kick is made conditional on \"When you can breathe\" / \"Когда сможете дышать\", and the step does not say what to do if the chin does not go in and no air comes. A frightened reader can wait for breath and lose consciousness; the step needs an explicit fallback (kick anyway, bend the fingers).",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: English \"ask for help soon\" is weaker than the source, which says to get help as soon as possible because the next attack can be deadly. Russian \"не откладывайте просьбу о помощи\" (do not delay) is stronger than the English, so the two languages differ in urgency.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The card takes the stance from the ASU wrist release but omits its main action: lean forward and bend the elbow toward the attacker's forearm. Without it, the reader has only a hand rotation and a pull, which gives less leverage.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: Step 2 says not to pull straight back, and step 3 says to pull sharply up and back. The source supports step 3, but the card does not explain the difference, so a frightened reader can see a contradiction or pull only back.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 8, both, minor: The full move depends on a trapped arm (\"If the attacker's arm is close to you\"), but the card does not say what to do if no arm is close. The next sentences (\"On the side of that arm\") then have no meaning for the reader.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 8, both, minor: After the roll the reader can be locked between the attacker's legs, but the card only says to get up and run \"as soon as you can\" and gives no way to open the legs. The source handles this as a separate technique, so the end of the escape is incomplete.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: \"The person on top can badly injure an ankle\" / \"тот, кто сверху, может тяжело повредить лодыжку\" does not say whose ankle is at risk. The warning tells the top person how to place the toes to prevent the injury; the card omits this and can be read as the top person injuring the partner.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The first advice is to persuade the attacker or gain time, without an exception for pressure on the neck. The exception (\"do not wait\") comes only in step 9, so a reader who is being choked can lose critical seconds.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The practice limits (do not press on the neck, do not hit or kick, do not bend the fingers, roll only with an instructor) are not in the cited passages. The advice is sensible, but the cited support does not contain it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The card covers a body hold only from behind. The same source gives a separate escape for a hold from the front (free arms: strike the face; pinned arms: lift the thigh hard into the groin), and the card does not have it or say that it is missing.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, ru, minor: \"тяните в обратную сторону\" does not say opposite to what, while English says \"pull against the attacker's pull\". A reader can misunderstand the direction; \"тяните навстречу его рывку, к своей голове\" or similar is clearer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, minor: The instruction for a neck hold (\"do not wait, and do not stop when you can breathe a little\") is not stated in either cited passage. It is safe advice, but it needs a supporting passage, for example the rear choke hold passage.",
+          "resolution": "Corrected in the text from the cited passage."
         }
       ]
     }

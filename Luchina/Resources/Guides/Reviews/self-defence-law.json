@@ -1,5 +1,5 @@
 {
-  "content": "8407e516cada9f6b",
+  "content": "57d634282301a5cc",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -308,6 +308,296 @@
         },
         {
           "text": "Interface, both, minor: The app can show \"Not reviewed by a medical professional\" on this card, because \"medical\" is true. The content is legal, so the notice does not fit and does not tell the reader that no lawyer reviewed the card.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8407e516cada9f6b",
+      "findings": [
+        {
+          "text": "Scope, both, minor: The scope does not distinguish criminal liability from other legal consequences. Several sources establish only when conduct is a criminal offence or punishable, so the card cannot establish immunity from all liability.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Scope, both, minor: The card does not specify whether its general rules cover defence of property. This matters because later steps discuss intruders, break-ins and arson, and France imposes stricter limits on defence of property.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: The medical classification and medical-review warning are inappropriate for a legal information card. They can leave readers uncertain about whether anyone has reviewed the legal advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        },
+        {
+          "text": "Interface, both, minor: The rhythm, visible beat and timer controls have no stated purpose in these steps. If displayed on this card, they could distract readers or suggest that defensive actions have prescribed timing.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Step 1, both, major: The opening permission omits the requirement that the attack be unlawful, unjustified or socially dangerous, as applicable. A reader could wrongly apply it to lawful restraint or another justified use of force.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The card does not explain that the cited rules permitting harm concern harm to the attacker. Readers could mistake the general permission to use force for permission to injure an uninvolved person.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The Russian rule about acting before an attack omits the requirement that the defender have grounds to conclude that the threat is real. Readiness alone can be difficult to distinguish from suspicion, and the source treats mistaken perceptions separately.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The cited Russian passage about an attacker being ready to act specifically discusses attacks without life-threatening violence. The card presents it as an unrestricted rule without distinguishing the separate test for an immediate threat of life-threatening violence.",
+          "resolution": "No change. The step is about the start of the right. A later step has the separate rule for violence that is a danger to life."
+        },
+        {
+          "text": "Step 2, both, major: The UK sentence omits the protective purpose of using force before being attacked. As written, a crime inside the home can appear sufficient by itself to justify striking an intruder first.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The card gives no practical explanation of reasonable force. The source says it depends on the circumstances and identifies what the defender honestly believed necessary at the time as strong evidence of lawful conduct.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The supplied intruder passage does not establish that its rules apply throughout every jurisdiction of the United Kingdom. The country-wide attribution is therefore broader than the supplied evidence establishes.",
+          "resolution": "No change. The source is the page of the UK government and names no other area for this rule."
+        },
+        {
+          "text": "Step 3, both, major: The Russian mistaken-belief exception omits the requirement that the defensive action follow immediately after the attack. Without that limit, someone could understand a delayed retaliatory act to be self-defence.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, en, minor: “Could not see” can suggest a problem with eyesight or visibility. The Russian text and source concern whether the circumstances made the end of the attack unclear to the defender.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The pause example covers only an attacker waiting for a better opportunity. The source also covers other reasons for an obviously temporary interruption, provided the attack has not ended.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, major: The card omits an important warning that taking possession of the attacker's weapon does not by itself establish that the attack has ended. A real threat can remain, particularly when several attackers are involved.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, ru, minor: «Привлечь к ответственности» is broader than the English warning about prosecution. The cited passages concern prosecution or criminal responsibility and do not establish every other form of liability.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The opening instruction is sensible safety advice, but its placement among legal rules can make it sound like a universal legal test. The cited countries use different tests, and steps 6 and 8 describe exceptions.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The Belarusian test is reduced to a mismatch with the danger. The statute requires a mismatch between the defence and both the nature and danger of the attack that is obvious to the defender.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, ru, minor: «Тяжкий вред» does not specify bodily injury and can include other kinds of harm in ordinary Russian. The English text specifies injury, and the Belarusian source expressly requires serious bodily injury or death.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, major: Calling the Russian limit similar to the Belarusian one leaves the Russian criminal test unclear. It requires clearly unwarranted defensive methods or means, unnecessary intentional serious bodily harm or death, and awareness that the harm was unnecessary.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, major: The statement about responsibility is broader than its source. Knowing that harm was unnecessary is a condition for criminal responsibility for exceeding self-defence limits, not a general condition for all responsibility for harming someone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, en, minor: The repeated negatives in “without violence that is a danger to life and without a direct threat of it” make the Russian threshold difficult to parse quickly. A reader could misunderstand which attacks are subject to the limit.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, major: The French rule omits the stricter requirement for defence of property and the express prohibition on intentional killing to defend property. This omission matters because the card also discusses intruders and attacks on premises.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: The French proportionality requirement should identify the seriousness of the attack as the comparison. The present wording could be understood as requiring the same weapon, action or injury.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: “Does not match the attack” and «несоответствие защиты нападению» omit what must be compared. Both statutes refer to the nature and danger of the attack, and Kazakhstan expressly refers to the degree of public danger.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, major: The Kazakhstan test omits the additional requirement that the circumstances did not call for the harm. Clearly excessive harm alone is an incomplete description of the statutory test.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: The statement that the law does not limit harm can sound like permission to inflict any injury for any purpose while danger exists. The sources require action in defence against the attack and harm to the attacker, which excludes using the situation as an opportunity for revenge.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: Kazakhstan's statute says that harm in the specified circumstances does not constitute excessive self-defence. The card gives it the same express unlimited-harm formulation as the Russian judgment, which goes beyond the wording supplied for Kazakhstan.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: “Direct threat” and «прямая угроза» can describe an explicit threat to harm someone later. The sources require an immediate threat of life-threatening violence, which is particularly important before invoking this exception.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: The Kazakhstan list omits the separate category of an attack on a person's life. The supplied statute lists this independently of armed attacks, life-threatening violence and the other specified circumstances.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: “Words about immediate killing” and «слова о немедленном убийстве» are ambiguous. The Russian source describes an expressed intention to kill or inflict life-threatening injury immediately, with circumstances giving grounds to fear that the threat will be carried out.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The examples omit several important ways to recognize life-threatening danger, including strangulation and the threatening display of a weapon or explosive device. A reader could underestimate the danger when the attacker has not yet used a weapon.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, major: “This right” and «это право» immediately follow the unlimited-harm exception. Readers could understand that exception to apply in Belarus and Uzbekistan too, although the cited provisions establish a right to self-defence subject to each country's limits.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, major: The advice to escape safely comes only after six steps about using force and its legal limits. The police source puts avoidance, de-escalation and escape before consideration of physical resistance.",
+          "resolution": "No change. This guide is about the law. The guide on how to fight back starts with ways to avoid a fight."
+        },
+        {
+          "text": "Step 7, both, major: The card omits practical alternatives to fighting, including trying to talk or delay, attracting attention, and finding an opportunity to escape toward people or an open business. These options matter when a frightened reader cannot immediately get away.",
+          "resolution": "No change. The guide on how to fight back contains this advice."
+        },
+        {
+          "text": "Step 7, both, major: The card omits the warning that there is no fixed response to an armed attack. The police source prioritizes survival and calls for assessing physical ability, surroundings and chances of success before resisting.",
+          "resolution": "No change. The guide on how to fight back contains this advice."
+        },
+        {
+          "text": "Step 7, both, major: There is no guidance for someone who cannot escape safely. The source advises waiting for another opportunity and warns that a poorly committed attempt can increase danger.",
+          "resolution": "No change. The guide on how to fight back contains this advice."
+        },
+        {
+          "text": "Step 8, both, minor: The surprise exception omits the requirement that surprise prevented an objective assessment of the nature and degree of danger. The shorter wording may suggest that any subjective difficulty judging danger is enough.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, both, minor: The UK trap warning loses the source's home-intruder context and the condition that the trap was planned for someone. The wording can be read as a general prosecution rule for any trap prepared in advance.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 9, ru, minor: «Привлечь к ответственности» again extends beyond the English and the source, which specifically warn of possible prosecution.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The UK rule about carrying any weapon omits the source's explicit warning that shotguns and firearms have different rules. A reader could wrongly assume that having a good reason is sufficient for carrying them.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The card says most knives are covered but does not identify the exception. The source specifies a folding pocketknife with a cutting edge no longer than three inches that does not lock.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: “Few exceptions” and «за редкими исключениями» assert that legal exemptions are scarce. The supplied passage says that some exemptions exist and does not establish their number or frequency.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The card does not clearly distinguish banned items from items that may be carried for a good reason. The source states that even possession of a listed item can be illegal, subject to legal exemptions.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The statement about protection being absent from the examples is accurate but can be mistaken for a definitive legal ruling. The examples are non-exhaustive, a court decides disputed cases, and the source recommends asking local police or obtaining legal advice.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, ru, minor: «Угрожать любым ножом или оружием» can be understood as making an explicit threat. The English text and source also cover using a knife or weapon in a threatening manner without an explicit threat.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, major: “After an attack” and «после нападения» can tell readers to wait until the attack ends before calling police. The source says to notify police immediately when an opportunity arises, which can be during an ongoing attack if it is safe.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The safety qualification applies explicitly to calling police but not to asking witnesses to stay. Readers and witnesses should not be encouraged to remain in danger or return to an unsafe location.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The card omits the instruction to report the crime and tell police all known facts, including details that seem insignificant. Calling for assistance alone does not convey this follow-up instruction.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The French exceptions are left unexplained. The source describes a presumption of self-defence when repelling certain nighttime entries into inhabited premises and when resisting violent theft or looting.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, ru, minor: «Самооборону обычно доказывает тот, кто защищался» describes usual practice more than a legal burden. The English wording better conveys the obligation, and the source assigns it specifically to the person invoking self-defence.",
+          "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "397f2790aea45b8f",
+      "findings": [
+        {
+          "text": "Step 11, both, major: \"Tell them everything that you know\" comes from US crime-prevention advice for victims who report a crime. This card is for a person who used force and can become a suspect, so a full statement without a lawyer can harm that person, and the step does not mention legal help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, major: The exception for small folding knives omits the size limit: the cutting edge must be no longer than 3 inches (about 7.6 cm). \"Small\" is not a limit that a reader can check, so the reader can carry an illegal knife.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The statement about the attacker's weapon omits the condition in the source: a real threat that the attack will continue must remain. Without it, a reader can think that force is still permitted after the attacker is disarmed and is no longer dangerous.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, ru, minor: The Russian \"не пускаете того, кто ночью вломился\" means that you do not let in a person who already broke in, which is contradictory. The source and the English text say that you push back a person who has entered.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The French exception for an inhabited place at night names only a break-in. The source also includes entry by violence or by deception.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The source does not say to call \"also while the attack continues\"; it says to notify the police when you get the opportunity. A frightened person can try to use the phone during the attack and lose the chance to escape, although \"safely\" decreases this risk.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, ru, minor: The Russian text prohibits holding or showing a knife or weapon so that it looks like a threat. The English text and the source prohibit using it in a threatening way, so the two languages do not have the same meaning.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: \"A court decides in each case\" omits that this occurs only after a person is charged. A reader can think that a court gives permission in advance, or not see that the risk is a prosecution.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The last two sentences (what is reasonable, and the honest belief as strong evidence) come only from the UK source, but they do not name the country. A reader in a different country can take them as a general rule.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The text names only Russia and the UK home case as places where defence is possible before the attack starts. A reader elsewhere can think that they must wait for the first blow, but the law of Kazakhstan also names an immediate threat of life-threatening violence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The Russian limit is given for an attack that \"is not a danger to life\", without the case of an immediate threat of such violence, where the limit also does not apply. Step 6 gives this, but step 4 read alone is incomplete.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: \"There are exceptions to the limits above\" follows limits for Russia, Belarus, France, Kazakhstan and Uzbekistan, but the step gives exceptions only for Russia and Kazakhstan. A reader in the other countries can think that the exceptions also apply there.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The card says that an attack with a weapon, choking or arson is such violence. The source says that these methods can show it when they create a real threat to life, so the card weakens the condition for the rule of unlimited harm.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The card names only a weapon. The source also includes objects used as a weapon and explosive devices, so a person attacked with, for example, a bottle or a hammer can think that the rule does not apply.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 7, both, minor: The step cites the French source but says only that other countries \"can be different\". It does not say here that in France force must be the only solution, which is the important contrast for a person who could run away; this is only in step 4.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: The list of what a Russian court looks at is a separate sentence and does not say what the court decides with it. In Point 4 these factors are for the question whether the attack was a surprise, not for self-defence in general.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Interface, both, minor: The label \"Not reviewed by a medical professional\" is wrong for a card about law. It does not tell the reader that no lawyer reviewed the text, and together with \"Checked on\" it can suggest that the legal content was verified.",
           "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
