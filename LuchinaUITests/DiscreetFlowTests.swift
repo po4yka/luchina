@@ -44,6 +44,13 @@ final class DiscreetFlowTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.disappears(timeout: 4), file: file, line: line)
     }
 
+    /// A new text can change the number of steps, so read it from the title of the first step.
+    private func stepCount(file: StaticString = #filePath, line: UInt = #line) throws -> Int {
+        let title = app.navigationBars.matching(NSPredicate(format: "identifier MATCHES %@", "(Step 1 of|Шаг 1 из) [0-9]+")).firstMatch
+        XCTAssertTrue(title.appears(), "No title with the number of steps", file: file, line: line)
+        return try XCTUnwrap(title.identifier.split(separator: " ").last.flatMap { Int($0) }, file: file, line: line)
+    }
+
     private func capture(_ name: String) {
         let image = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         image.name = name
@@ -51,17 +58,18 @@ final class DiscreetFlowTests: XCTestCase {
         add(image)
     }
 
-    func testADiscreetGuideDoesNotReturnFromTheBackground() {
+    func testADiscreetGuideDoesNotReturnFromTheBackground() throws {
         launch()
         openBurns()
+        let count = try stepCount()
         app.buttons["guide.next"].tap()
-        XCTAssertTrue(app.navigationBars["Step 2 of 6"].appears())
+        XCTAssertTrue(app.navigationBars["Step 2 of \(count)"].appears())
         app.sendToBackground()
         app.activate()
         checkStart()
         // The request for Urgent does not bring it back either.
         openBurns()
-        XCTAssertTrue(app.navigationBars["Step 1 of 6"].appears())
+        XCTAssertTrue(app.navigationBars["Step 1 of \(count)"].appears())
         app.sendToBackground()
         notify_post("luchina.function.urgent")
         app.activate()
@@ -71,17 +79,18 @@ final class DiscreetFlowTests: XCTestCase {
         checkStart()
     }
 
-    func testQuickCloseIsOnEachStepAndRemovesTheSearch() {
+    func testQuickCloseIsOnEachStepAndRemovesTheSearch() throws {
         launch()
         app.tabBars.buttons["Guides"].tap()
         search("burn")
         tap(app.buttons["guide.burns"].firstMatch)
-        for step in 1 ... 6 {
-            XCTAssertTrue(app.navigationBars["Step \(step) of 6"].appears())
+        let count = try stepCount()
+        for step in 1 ... count {
+            XCTAssertTrue(app.navigationBars["Step \(step) of \(count)"].appears())
             XCTAssertTrue(quickClose.becomesHittable(timeout: 4), "\(step)")
             XCTAssertTrue(app.staticTexts["guide.callNote"].isHittable, "\(step)")
             XCTAssertTrue(app.descendants(matching: .any)["guide.call"].firstMatch.isHittable, "\(step)")
-            if step < 6 { app.buttons["guide.next"].tap() }
+            if step < count { app.buttons["guide.next"].tap() }
         }
         quickClose.tap()
         checkStart()
@@ -217,18 +226,19 @@ final class DiscreetFlowTests: XCTestCase {
     }
 
     /// A landscape screen has one row for all buttons. The instruction must be there without a scroll.
-    func testDiscreetGuideFitsInLandscape() {
+    func testDiscreetGuideFitsInLandscape() throws {
         addTeardownBlock { @MainActor in XCUIDevice.shared.orientation = .portrait }
         for (locale, language) in [("en-GE", "en"), ("ru-GE", "ru")] {
             launch(locale, language: language)
             openBurns(language)
+            let count = try stepCount()
             XCUIDevice.shared.orientation = .landscapeLeft
             // The frames are wrong while the screen turns.
             let turned = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in MainActor.assumeIsolated { self.app.frame.width > self.app.frame.height } }, object: nil)
             XCTAssertEqual(XCTWaiter.wait(for: [turned], timeout: 8), .completed)
             XCTAssertTrue(quickClose.becomesHittable(timeout: 6))
             app.buttons["guide.next"].tap()
-            XCTAssertTrue(app.navigationBars[language == "ru" ? "Шаг 2 из 6" : "Step 2 of 6"].appears())
+            XCTAssertTrue(app.navigationBars[language == "ru" ? "Шаг 2 из \(count)" : "Step 2 of \(count)"].appears())
             let instruction = app.staticTexts["guide.instruction"].firstMatch
             XCTAssertTrue(instruction.appears() && quickClose.becomesHittable(timeout: 6))
             XCTAssertLessThanOrEqual(min(instruction.frame.maxY, instruction.frame.minY + 60), quickClose.frame.minY, locale)

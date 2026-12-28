@@ -1,14 +1,26 @@
 import RealityKit
 import simd
 
-/// Revolve a cross section around Y. A single unit mesh can fit many different body parts or fittings.
+extension SceneProfile {
+    /// The outline of a unit sphere with the given number of rings.
+    static func sphere(rings: Int) -> SceneProfile {
+        SceneProfile((0 ... rings).map { ring in
+            let angle = Float.pi * Float(ring) / Float(rings)
+            return [(1 - cos(angle)) / 2, ring == rings ? 0 : sin(angle)]
+        })
+    }
+}
+
+/// Revolve a cross section around Y, or put a bevel on a box.
+/// A single unit mesh can fit many different body parts or fittings.
 struct ProfileSurface {
     private(set) var positions: [V3] = []
     private(set) var normals: [V3] = []
     private(set) var coordinates: [SIMD2<Float>] = []
     private(set) var triangles: [UInt32] = []
 
-    init(_ profile: SceneProfile, sides: Int = 32) {
+    /// `rounds` puts a curve through the outline. An outline with enough points of its own does not need it.
+    init(_ profile: SceneProfile, sides: Int = 32, rounds: Bool = true) {
         guard sides >= 3, let first = profile.points.first, let last = profile.points.last else { return }
         var points = profile.points
         if profile.hollow {
@@ -16,6 +28,7 @@ struct ProfileSurface {
         } else {
             if first.y > 0 { points.insert([first.x, 0], at: 0) }
             if last.y > 0 { points.append([last.x, 0]) }
+            if rounds { points = Self.rounded(points, bend: 2 * .pi / Float(sides)) }
         }
         let ring = (0 ... sides).map { i in
             let angle = Float(i % sides) * 2 * Float.pi / Float(sides)
@@ -55,6 +68,79 @@ struct ProfileSurface {
         }
     }
 
+    /// Put a curve through the drawn points. The curve turns by at most `bend` between rings.
+    /// Upright walls, flat ends and sharp edges keep their shape. The curve stays between adjacent points.
+    private static func rounded(_ drawn: [SIMD2<Float>], bend: Float) -> [SIMD2<Float>] {
+        var points: [SIMD2<Float>] = []
+        for point in drawn where point != points.last { points.append(point) }
+        guard points.count > 2 else { return points }
+        // The second coordinate is a fraction of the radius, which is half of the unit height.
+        func direction(_ v: SIMD2<Float>) -> SIMD2<Float> { simd_normalize(v * [1, 0.5]) }
+        func length(_ a: SIMD2<Float>, _ b: SIMD2<Float>) -> Float { simd_length((b - a) * [1, 0.5]) }
+        func slopes(_ i: Int) -> (arriving: SIMD2<Float>, leaving: SIMD2<Float>) {
+            // The outline continues on the other side of the axis. A closed end becomes a dome.
+            let point = points[i]
+            let before = i > 0 ? points[i - 1] : points[1] * [1, -1]
+            let after = i + 1 < points.count ? points[i + 1] : points[i - 1] * [1, -1]
+            let near = length(before, point), far = length(point, after)
+            let a = (point - before) / near, b = (after - point) / far
+            guard simd_dot(direction(a), direction(b)) > 0.62 else { return (a, b) }
+            var slope = SIMD2<Float>.zero
+            for axis in 0 ..< 2 where a[axis] * b[axis] > 0 {
+                slope[axis] = 3 * (near + far) / ((2 * far + near) / a[axis] + (far + 2 * near) / b[axis])
+            }
+            return (slope, slope)
+        }
+
+        var result = [points[0]]
+        for i in 1 ..< points.count {
+            let from = points[i - 1], to = points[i]
+            let span = length(from, to), chord = direction(to - from)
+            let start = slopes(i - 1).leaving, end = slopes(i).arriving
+            let turn = [start, end].reduce(0) { $0 + acos(min(1, simd_dot(direction($1), chord))) }
+            let steps = max(1, Int((turn / bend - 0.01).rounded(.up)))
+            for step in 1 ..< steps {
+                let t = Float(step) / Float(steps)
+                let bow = (start * (1 - t) - end * t) * span + (to - from) * (2 * t - 1)
+                result.append(from + (to - from) * t + bow * t * (1 - t))
+            }
+            result.append(to)
+        }
+        return result
+    }
+
+    /// A box with a bevel of `steps` flat strips on its half of each edge.
+    /// The texture directions match `MeshResource.generateBox`.
+    init(box size: V3, radius: Float, steps: Int) {
+        let core = size / 2 - radius
+        let line = (-steps - 1 ... steps + 1).filter { $0 != 0 }.map { step -> (side: Float, rise: Float) in
+            (step < 0 ? -1 : 1, tan(Float(abs(step) - 1) / Float(steps) * .pi / 4))
+        }
+        for axis in 0 ..< 3 {
+            for sign: Float in [-1, 1] {
+                var out = V3.zero, right = V3.zero
+                out[axis] = sign
+                right[axis == 0 ? 2 : 0] = axis == 0 ? -sign : axis == 1 ? 1 : sign
+                let up = simd_cross(out, right)
+                let start = UInt32(positions.count), width = UInt32(line.count)
+                for (row, v) in line.enumerated() {
+                    for (column, u) in line.enumerated() {
+                        let corner = core * (out + right * u.side + up * v.side)
+                        let slant = out + right * (u.side * u.rise) + up * (v.side * v.rise)
+                        let normal = simd_normalize(slant), flat = corner + slant * radius
+                        positions.append(corner + normal * radius)
+                        normals.append(normal)
+                        coordinates.append([0.5 + simd_dot(flat, right) / simd_dot(size, abs(right)),
+                                            0.5 + simd_dot(flat, up) / simd_dot(size, abs(up))])
+                        guard row + 1 < line.count, column + 1 < line.count else { continue }
+                        let a = start + UInt32(row) * width + UInt32(column)
+                        triangles.append(contentsOf: [a, a + 1, a + width, a + width, a + 1, a + width + 1])
+                    }
+                }
+            }
+        }
+    }
+
     @MainActor func mesh() throws -> MeshResource {
         var descriptor = MeshDescriptor()
         descriptor.positions = .init(positions)
@@ -70,22 +156,41 @@ struct ProfileSurface {
     private struct Key: Hashable {
         let shape: SceneDrawing.Shape
         let size: V3
+        let detail: Int
     }
 
     private var resources: [Key: MeshResource] = [:]
 
-    mutating func mesh(for part: SceneDrawing.Part) throws -> (mesh: MeshResource, size: V3) {
+    /// Up to a radius of 0.8, chords leave the true circle by at most 0.001.
+    /// That is less than a pixel before the reader zooms in.
+    /// RealityKit gives a 3 cm box 13,068 triangles and each sphere 8,064, whatever their size on screen.
+    private static func segments(radius: Float, atLeast least: Int) -> Int {
+        let exact = Float.pi * (radius / 0.002).squareRoot()
+        return min(64, max(least, 8 * Int((exact / 8).rounded(.up))))
+    }
+
+    /// `reach` is the largest size of the part during the whole motion.
+    mutating func mesh(for part: SceneDrawing.Part, reach: V3) throws -> (mesh: MeshResource, size: V3) {
         var size = V3(repeating: 1)
-        if case .box(let radius) = part.shape, radius > 0 { size = part.size }
-        let key = Key(shape: part.shape, size: size)
+        let detail: Int
+        switch part.shape {
+        case .ball: detail = Self.segments(radius: reach.max() / 2, atLeast: 16)
+        case .turned: detail = Self.segments(radius: max(reach.x, reach.z) / 2, atLeast: 16)
+        case .box(let radius) where radius > 0:
+            size = part.size
+            detail = Self.segments(radius: radius, atLeast: 8) / 8
+        case .box, .cylinder: detail = 0
+        }
+        let key = Key(shape: part.shape, size: size, detail: detail)
         if let mesh = resources[key] { return (mesh, size) }
 
         let mesh: MeshResource
         switch part.shape {
-        case .ball: mesh = .generateSphere(radius: 0.5)
+        case .ball: mesh = try ProfileSurface(.sphere(rings: detail / 2), sides: detail, rounds: false).mesh()
         case .cylinder: mesh = .generateCylinder(height: 1, radius: 0.5)
-        case .box(let radius): mesh = .generateBox(size: size, cornerRadius: radius)
-        case .turned(let profile): mesh = try ProfileSurface(profile).mesh()
+        case .box(let radius):
+            mesh = radius > 0 ? try ProfileSurface(box: size, radius: radius, steps: detail).mesh() : .generateBox(size: size)
+        case .turned(let profile): mesh = try ProfileSurface(profile, sides: detail).mesh()
         }
         resources[key] = mesh
         return (mesh, size)

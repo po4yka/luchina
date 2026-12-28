@@ -15,9 +15,9 @@ class PhraseTests(unittest.TestCase):
     def setUp(self):
         self.data = {"format": 1, "language": "ka", "version": 1, "updated": "2026-12-26", "license": "GPL-3.0-or-later",
                      "phrases": {"help": "a", "yes": "b"}}
-        self.record = {"content": "code", "review": None,
-                       "backTranslation": {"vendor": "V", "model": "M", "date": "2026-12-26", "findings": []}}
-        self.decision = {"result": "approved", "by": "human", "reviewer": "native speaker", "date": "2026-12-26", "content": "code"}
+        checks = [{"vendor": vendor, "model": "M", "date": "2026-12-26", "content": "code", "findings": []} for vendor in ("Anthropic", "OpenAI")]
+        self.record = {"content": "code", "checks": checks, "decision": None}
+        self.decision = {"result": "approved", "by": "owner", "date": "2026-12-26", "content": "code"}
 
     def test_bundled_phrases(self):
         with redirect_stdout(io.StringIO()):
@@ -32,15 +32,19 @@ class PhraseTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 verifier["check_language"]("ka", data, IDS)
 
-    def test_only_a_person_approves_the_current_content(self):
+    def test_only_the_owner_approves_after_two_checks_of_the_current_content(self):
         check = verifier["check_review"]
         self.assertFalse(check("ka", self.record, "code", IDS))
-        self.assertTrue(check("ka", {**self.record, "review": self.decision}, "code", IDS))
-        self.assertFalse(check("ka", {**self.record, "review": {**self.decision, "result": "rejected"}}, "code", IDS))
-        for field, value in (("by", "model"), ("reviewer", " "), ("content", "old"), ("result", "yes")):
+        approved = {**self.record, "decision": self.decision}
+        self.assertTrue(check("ka", approved, "code", IDS))
+        self.assertFalse(check("ka", {**approved, "decision": {**self.decision, "result": "rejected"}}, "code", IDS))
+        for field, value in (("by", "model"), ("content", "old"), ("result", "yes")):
             with self.assertRaises(ValueError):
-                check("ka", {**self.record, "review": {**self.decision, field: value}}, "code", IDS)
+                check("ka", {**approved, "decision": {**self.decision, field: value}}, "code", IDS)
+        first, second = self.record["checks"]
+        finding = {"phrase": "help", "text": "t", "resolution": None}
+        for checks in ([first], [first, first], [first, {**second, "content": "old"}], [first, {**second, "findings": [finding]}]):
+            with self.assertRaises(ValueError):
+                check("ka", {**approved, "checks": checks}, "code", IDS)
         with self.assertRaises(ValueError):
             check("ka", self.record, "new", IDS)
-        with self.assertRaises(ValueError):
-            check("ka", {**self.record, "backTranslation": None}, "code", IDS)

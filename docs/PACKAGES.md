@@ -163,7 +163,7 @@ This point is open. The owner must complete it before a release:
 
 ### Hosting
 
-The packages are in the public dataset repository [po4yka/luchina-packages](https://huggingface.co/datasets/po4yka/luchina-packages) on Hugging Face. The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
+The packages are in the public dataset repository [po4yka/luchina-packages](https://huggingface.co/datasets/po4yka/luchina-packages) on Hugging Face. The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The [models](MODELS.md#server) also use Hugging Face. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
 
 | Point | Value |
 | --- | --- |

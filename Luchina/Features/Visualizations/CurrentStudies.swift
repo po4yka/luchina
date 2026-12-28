@@ -572,9 +572,9 @@ extension SceneDrawing {
     mutating func coastShaking(_ t: Float, alternate: Bool) {
         floorSlab(width: 2.496, depth: 4.384)
         let first = phase(t, 0, 0.236) - phase(t, 0.646, 0.852)
-        let again = alternate ? phase(t, 0.759, 0.923) : 0
-        let cover = phase(t, 0.237, 0.339) - phase(t, 0.568, 0.644)
-        let protect = alternate ? phase(t, 0.92, 1) : 0
+        let again = alternate ? phase(t, 0.75, 0.88) : 0
+        let cover = phase(t, 0.237, 0.359) - phase(t, 0.568, 0.72)
+        let protect = alternate ? phase(t, 0.885, 1) : 0
         let sway = 0.062 * sin(.pi * 8 * phase(t, 0.03, 0.563))
         let second = alternate ? 0.05 * sin(.pi * 6 * phase(t, 0.755, 1)) : 0
         kneelUnderTable(x: 0, drop: min(1, first + again), cover: cover + protect, shift: sway + second)

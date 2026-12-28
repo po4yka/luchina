@@ -458,6 +458,9 @@ struct SceneLayout {
     private(set) var bounds = BoundingBox()
     private(set) var moving = Set<Int>()
     private(set) var movingJoints = Set<Int>()
+    /// The largest size of each part during the motion. It selects the detail of the mesh.
+    private(set) var reach: [V3] = []
+    private(set) var jointReach: [V3] = []
     private var travel: [BoundingBox] = []
 
     init(_ scene: VisualScene) {
@@ -470,6 +473,7 @@ struct SceneLayout {
     private mutating func include(_ scene: VisualScene, joints: Bool) {
         let start = scene.drawing(at: 0, showsJoints: joints).parts
         var boxes = Array(repeating: BoundingBox(), count: start.count)
+        var largest = start.map(\.size)
         // Both paths must use the same framing, including parts visible only in the second path.
         for alternate in scene.comparison != nil ? [false, true] : [false] {
             for frame in 0 ... 16 {
@@ -484,6 +488,7 @@ struct SceneLayout {
                         continue
                     }
                     guard part.visible else { continue }
+                    largest[index] = simd_max(largest[index], part.size)
                     let m = simd_float3x3(part.rotation)
                     let half = (abs(m.columns.0) * part.size.x + abs(m.columns.1) * part.size.y + abs(m.columns.2) * part.size.z) * 0.5
                     boxes[index].formUnion(part.center - half)
@@ -492,6 +497,7 @@ struct SceneLayout {
             }
         }
         travel.append(contentsOf: boxes.filter { !$0.isEmpty })
+        if joints { jointReach = largest } else { reach = largest }
     }
 
     /// Project the swept bounds of each part. Empty corners of a single large box
@@ -516,15 +522,27 @@ struct SceneLayout {
     }
 }
 
+extension VisualScene {
+    /// The motion of each example at the times that `SceneLayout` uses. The first pose is the start.
+    func poses(joints: Bool = false) -> [[SceneDrawing.Part]] {
+        (comparison == nil ? [false] : [false, true]).flatMap { alternate in
+            (0 ... 16).map { drawing(at: Float($0) / 16, alternate: alternate, showsJoints: joints).parts }
+        }
+    }
+}
+
 /// Switch layers in one RealityView. Both layers share the camera, lights, meshes and contact planes.
 @MainActor private struct SceneLayer {
     let root = Entity()
     private(set) var nodes: [ModelEntity] = []
     private(set) var baseSizes: [V3] = []
+    let lifts: [Float]
 
-    init(_ pose: SceneDrawing, meshes: inout SceneMeshes) throws {
-        for part in pose.parts {
-            let resource = try meshes.mesh(for: part)
+    init(_ scene: VisualScene, joints: Bool = false, reach: [V3], meshes: inout SceneMeshes) throws {
+        let poses = scene.poses(joints: joints)
+        lifts = SceneDrawing.lifts(in: poses)
+        for (part, reach) in zip(poses[0], reach) {
+            let resource = try meshes.mesh(for: part, reach: reach)
             let node = ModelEntity(mesh: resource.mesh, materials: [])
             if part.tint == .glass { node.components.set(DynamicLightShadowComponent(castsShadow: false)) }
             root.addChild(node)
@@ -558,9 +576,9 @@ struct SceneLayout {
         layout = SceneLayout(scene)
         pose = scene.drawing(at: 0)
         var meshes = SceneMeshes()
-        surface = try SceneLayer(pose, meshes: &meshes)
+        surface = try SceneLayer(scene, reach: layout.reach, meshes: &meshes)
         if scene.hasJointView {
-            joints = try SceneLayer(scene.drawing(at: 0, showsJoints: true), meshes: &meshes)
+            joints = try SceneLayer(scene, joints: true, reach: layout.jointReach, meshes: &meshes)
         } else {
             joints = nil
         }
@@ -628,7 +646,8 @@ struct SceneLayout {
                 if moved && node.isEnabled != part.visible { node.isEnabled = part.visible }
                 let moving = motion.contains(index)
                 if switched || progress == nil || (moved && moving) {
-                    node.transform = Transform(scale: part.size / layer.baseSizes[index], rotation: part.rotation, translation: part.center)
+                    node.transform = Transform(scale: (part.size + 2 * layer.lifts[index]) / layer.baseSizes[index],
+                                               rotation: part.rotation, translation: part.center)
                 }
                 let tint: SceneTint = highlight ? (moving ? .amber : dark ? .ink : .silver) : part.tint
                 if switched || changed || colors[index] != tint {

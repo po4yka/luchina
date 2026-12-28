@@ -89,6 +89,9 @@ Keep the selected skills and their references on the same revision.
 
 - Keep startup, action cards, and local calculations available offline. A locked
   session must still allow access to emergency cards and the manual network check.
+- The project has no external specialists, such as a doctor, lawyer, instructor or native speaker.
+  Do not make a feature wait for one. Do the check from primary sources with models from two
+  vendors, and let the owner decide. Never describe a model check as a professional or human review.
 - Keep missing supplies distinct from zero. Only show the overall minimum when all
   five categories have valid estimates. Use the household's estimate for medicines.
   Never calculate doses. Complete the [medical content review](docs/SPECIFICATION.md#medical-content-review)

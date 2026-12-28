@@ -13,23 +13,30 @@ struct Phrase: Decodable, Identifiable {
     let urgent: Bool
 }
 
-/// The review record of one language. Only a person who knows the language can complete it.
+/// The review record of one language. It needs checks by models of two vendors and the decision of the owner, the same as a guide.
 struct PhraseReview: Decodable {
+    struct Check: Decodable {
+        struct Finding: Decodable { let resolution: String? }
+        let vendor: GuideReview.Vendor
+        let content: String
+        let findings: [Finding]
+    }
+
     struct Decision: Decodable {
         let result: String
-        /// Always `human`. A check by a model does not count.
+        /// Always `owner`. A model cannot approve.
         let by: String
-        let reviewer: String
         let content: String
     }
 
     let content: String
-    let review: Decision?
+    let checks: [Check]
+    let decision: Decision?
 
     func approves(_ content: String) -> Bool {
-        guard let review else { return false }
-        return review.result == "approved" && review.by == "human" && review.content == content
-            && review.reviewer.contains { !$0.isWhitespace }
+        guard let decision, decision.result == "approved", decision.by == "owner", decision.content == content,
+              checks.allSatisfy({ $0.findings.allSatisfy { $0.resolution?.contains { !$0.isWhitespace } == true } }) else { return false }
+        return Set(checks.filter { $0.content == content }.map(\.vendor)).count >= 2
     }
 
     /// Identifies the phrases of one language and the list with their topics and urgency.
@@ -47,7 +54,7 @@ struct Phrasebook {
 
     let phrases: [Phrase]
     private let texts: [String: [String: String]]
-    /// Languages with a complete human review.
+    /// Languages with complete checks and an approval by the owner.
     let reviewed: Set<String>
     private let showHidden: Bool
 
@@ -95,7 +102,7 @@ struct Phrasebook {
 
     func hidesUrgent(_ language: String) -> Bool { !showHidden && !reviewed.contains(language) }
 
-    /// The text for the other person. An urgent phrase has no text before the human review.
+    /// The text for the other person. An urgent phrase has no text before the approval.
     func text(_ phrase: Phrase, in language: String) -> String? {
         phrase.urgent && hidesUrgent(language) ? nil : texts[language]?[phrase.id]
     }
@@ -105,9 +112,9 @@ struct Phrasebook {
         texts[language.rawValue]?[phrase.id] ?? texts["en"]?[phrase.id] ?? phrase.id
     }
 
-    /// A person checked the phrase and also its meaning on the screen. English is the source of all translations.
-    func isChecked(_ language: String, for interface: AppLanguage) -> Bool {
-        reviewed.contains(language) && (interface == .english || reviewed.contains(interface.rawValue))
+    /// No person checks the translations, so the warning also stays after the approval. English is the source.
+    func isTranslation(_ language: String, for interface: AppLanguage) -> Bool {
+        language != "en" || interface != .english
     }
 
     /// The usual language of the current country, if the phrasebook has it.

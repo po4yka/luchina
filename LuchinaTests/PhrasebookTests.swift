@@ -7,9 +7,14 @@ import Testing
 private let files = Phrasebook.read("Phrasebook")
 private let reviews = Phrasebook.read("Phrasebook/Reviews")
 
-private func review(_ language: String, by: String = "human", reviewer: String = "native speaker", content: String? = nil) throws -> Data {
+private func review(_ language: String, by: String = "owner", vendors: [String] = ["Anthropic", "OpenAI"], checked: String? = nil,
+                    resolution: String = "Kept.", content: String? = nil) throws -> Data {
     let code = try PhraseReview.content(index: #require(files["index"]), language: #require(files[language]))
-    return Data(#"{"content":"\#(code)","review":{"result":"approved","by":"\#(by)","reviewer":"\#(reviewer)","date":"2026-12-26","content":"\#(content ?? code)"}}"#.utf8)
+    let checks: [[String: Any]] = vendors.map {
+        ["vendor": $0, "content": checked ?? code, "findings": [["phrase": "help", "text": "A doubt.", "resolution": resolution]]]
+    }
+    let decision = ["result": "approved", "by": by, "content": content ?? code]
+    return try JSONSerialization.data(withJSONObject: ["content": code, "checks": checks, "decision": decision])
 }
 
 @Test func `all 22 languages have all phrases and a record for the current content`() throws {
@@ -22,8 +27,8 @@ private func review(_ language: String, by: String = "human", reviewer: String =
     }
 }
 
-/// This test must change when the first person approves a language.
-@Test func `urgent phrases stay hidden without a human review`() throws {
+/// This test must change when the owner approves the first language.
+@Test func `urgent phrases stay hidden without an approval`() throws {
     let book = Phrasebook(files: files, reviews: reviews)
     #expect(book.reviewed.isEmpty)
     for language in book.available {
@@ -31,12 +36,14 @@ private func review(_ language: String, by: String = "human", reviewer: String =
     }
 }
 
-@Test func `only a human review of the current content shows the urgent phrases`() throws {
+@Test func `only two checks and an approval of the current content show the urgent phrases`() throws {
     let ambulance = try #require(Phrasebook(files: files, reviews: [:]).phrases.first { $0.id == "ambulance" })
     let approved = Phrasebook(files: files, reviews: ["ka": try review("ka")])
     #expect(approved.reviewed == ["ka"])
     #expect(approved.text(ambulance, in: "ka") != nil && approved.text(ambulance, in: "de") == nil)
-    for record in [try review("ka", by: "model"), try review("ka", reviewer: " "), try review("ka", content: "old"), Data("{}".utf8)] {
+    let wrong = [try review("ka", by: "model"), try review("ka", vendors: ["OpenAI", "openai"]), try review("ka", checked: "old"),
+                 try review("ka", resolution: " "), try review("ka", content: "old"), Data("{}".utf8)]
+    for record in wrong {
         #expect(Phrasebook(files: files, reviews: ["ka": record]).reviewed.isEmpty)
     }
     var changed = files
@@ -49,11 +56,9 @@ private func review(_ language: String, by: String = "human", reviewer: String =
     #expect(visible == ["water", "night", "place", "map", "station", "family", "language", "understand", "write", "thanks"])
 }
 
-@Test func `an unchecked meaning keeps the warning`() throws {
-    let one = Phrasebook(files: files, reviews: ["ka": try review("ka")])
-    #expect(one.isChecked("ka", for: .english) && !one.isChecked("ka", for: .german) && !one.isChecked("fr", for: .english))
-    let both = Phrasebook(files: files, reviews: ["ka": try review("ka"), "de": try review("de")])
-    #expect(both.isChecked("ka", for: .german))
+@Test func `a translation keeps the warning also after the approval`() throws {
+    let book = Phrasebook(files: files, reviews: ["ka": try review("ka"), "en": try review("en")])
+    #expect(book.isTranslation("ka", for: .english) && book.isTranslation("en", for: .russian) && !book.isTranslation("en", for: .english))
 }
 
 @Test func `an invalid language file is left out`() {

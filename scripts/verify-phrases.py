@@ -1,15 +1,13 @@
 #!/usr/bin/env python3
-"""Check the phrasebook and write one review table for each language. See docs/PHRASEBOOK.md."""
+"""Check the phrasebook. See docs/PHRASEBOOK.md."""
 
 import hashlib
 import json
-import sys
 from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "Luchina" / "Resources" / "Phrasebook"
-TABLES = ROOT / "docs" / "phrasebook"
 # The same list and order is in Phrasebook.swift.
 LANGUAGES = {
     "en": "English", "ru": "Russian", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian",
@@ -17,6 +15,7 @@ LANGUAGES = {
     "ro": "Romanian", "cs": "Czech", "el": "Greek", "bg": "Bulgarian", "hu": "Hungarian", "kk": "Kazakh",
     "hy": "Armenian", "az": "Azerbaijani", "be": "Belarusian", "uz": "Uzbek (Latin script)", "ky": "Kyrgyz",
 }
+VENDORS = {"Anthropic", "Google", "Meta", "Mistral AI", "OpenAI", "xAI"}  # The same list is in GuideLibrary.swift.
 TOPICS = {"medical", "danger", "allergies", "water", "shelter", "way", "family", "communication"}
 
 
@@ -62,74 +61,43 @@ def check_language(code, data, ids):
 
 
 def check_review(code, record, content, ids):
-    """Return whether a person approved the current content."""
-    require(set(record) == {"content", "backTranslation", "review"}, f"{code} review has wrong fields")
+    """Return whether two vendors checked the current content and the owner approved it."""
+    require(set(record) == {"content", "checks", "decision"}, f"{code} review has wrong fields")
     require(record["content"] == content, f"{code} review describes other content. The current code is {content}")
-    check = record["backTranslation"]
-    if check is not None:
-        require(filled(check["vendor"]) and filled(check["model"]), f"{code} check has no author")
+    for check in record["checks"]:
+        require(set(check) == {"vendor", "model", "date", "content", "findings"}, f"{code} has an incomplete check")
+        require(check["vendor"] in VENDORS and filled(check["model"]), f"{code} check has an unknown author")
         date.fromisoformat(check["date"])
         for finding in check["findings"]:
             require(finding["phrase"] in ids and filled(finding["text"]) and filled(finding["resolution"]), f"{code} has an open finding")
-    else:
-        require(code == "en", f"{code} has no back translation")
-    review = record["review"]
-    if review is None:
+    decision = record["decision"]
+    if decision is None:
         return False
-    require(set(review) == {"result", "by", "reviewer", "date", "content"}, f"{code} decision has wrong fields")
-    require(review["by"] == "human" and filled(review["reviewer"]), f"{code} needs a review by a person")
-    require(review["result"] in {"approved", "rejected"}, f"{code} has an unknown result")
-    require(review["content"] == content, f"{code} decision describes other content")
-    date.fromisoformat(review["date"])
-    return review["result"] == "approved"
+    require(set(decision) == {"result", "by", "date", "content"} and decision["by"] == "owner"
+            and decision["result"] in {"approved", "rejected"}, f"{code} has an invalid decision")
+    date.fromisoformat(decision["date"])
+    if decision["result"] == "rejected":
+        return False
+    require(decision["content"] == content, f"{code} decision describes other content")
+    require(len({check["vendor"] for check in record["checks"] if check["content"] == content}) >= 2,
+            f"{code} needs checks of this content by models from two vendors")
+    return True
 
 
-def table(code, index, data, english, content):
-    """Return a page that a reviewer can use without the app."""
-    def cell(text):
-        return text.replace("|", "\\|")
-
-    lines = [
-        f"# {LANGUAGES[code]} phrases ({code})", "",
-        f"Version {data['version']}, content code `{content}`. `scripts/verify-phrases.py --write` made this file. Do not edit it.", "",
-        "Is this language your first language, or do you use it at the level of a professional? Then please check each phrase. "
-        "A stranger reads or hears it in an emergency abroad. Check that the meaning is the same, the spelling is correct, "
-        "the form is polite, and nobody can understand it in another way. Write OK or a better text in the last column. "
-        "Check the urgent phrases first. You do not need the app.", "",
-        "Return the table with the content code, the date, and one line about you, for example \"native speaker, nurse\". A name is not necessary.", "",
-    ]
-    for urgent, title in ((True, "Urgent phrases"), (False, "Other phrases")):
-        lines += [f"## {title}", "", "| ID | Meaning | When | Phrase | OK or a better text |", "| --- | --- | --- | --- | --- |"]
-        lines += [f"| {p['id']} | {cell(english[p['id']])} | {cell(p.get('context', ''))} | {cell(data['phrases'][p['id']])} | |"
-                  for p in index["phrases"] if p["urgent"] == urgent]
-        lines.append("")
-    return "\n".join(lines).rstrip() + "\n"
-
-
-def main(write=False):
+def main():
     raw = (FOLDER / "index.json").read_bytes()
-    index = load(FOLDER / "index.json")
-    ids = check_index(index)
+    ids = check_index(load(FOLDER / "index.json"))
     require({path.stem for path in FOLDER.glob("*.json")} == {*LANGUAGES, "index"}, "The files and languages do not agree")
     require({path.stem for path in (FOLDER / "Reviews").glob("*.json")} == set(LANGUAGES), "A review record is missing or unknown")
-    require(write or {path.stem for path in TABLES.glob("*.md")} == set(LANGUAGES), "A review table is missing or unknown. Run with --write")
-    english = load(FOLDER / "en.json")["phrases"]
     approved = []
     for code in LANGUAGES:
         path = FOLDER / f"{code}.json"
-        data = load(path)
-        check_language(code, data, ids)
+        check_language(code, load(path), ids)
         content = hashlib.sha256(raw + path.read_bytes()).hexdigest()[:16]
         if check_review(code, load(FOLDER / "Reviews" / path.name), content, ids):
             approved.append(code)
-        page = table(code, index, data, english, content)
-        target = TABLES / f"{code}.md"
-        if write:
-            TABLES.mkdir(exist_ok=True)
-            target.write_text(page, encoding="utf-8")
-        require(target.read_text(encoding="utf-8") == page, f"{target.name} is not current. Run with --write")
-    print(f"Checked {len(ids)} phrases in {len(LANGUAGES)} languages. Approved by a person: {', '.join(approved) or 'none'}.")
+    print(f"Checked {len(ids)} phrases in {len(LANGUAGES)} languages. Approved by the owner: {', '.join(approved) or 'none'}.")
 
 
 if __name__ == "__main__":
-    main("--write" in sys.argv[1:])
+    main()

@@ -365,6 +365,79 @@
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dacecc2a08b6df21",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 high: The step does not repeat the condition about an evacuation order.",
+          "resolution": "No change. The scope says to leave at once when told and comes before the steps."
+        },
+        {
+          "text": "Step 1, both, 1 high: The lowest level and a small room are not named.",
+          "resolution": "No change. The inner room of a strong building away from glass is the main action."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 high: For a dust storm, the step gives only the actions of a driver.",
+          "resolution": "No change. Step 1 says to go into a building; this step is for a person in a car."
+        },
+        {
+          "text": "Step 4, both, 1 high: A stop on the road itself is not prohibited in words.",
+          "resolution": "No change. The step says to pull off as far as possible, or to drive slowly if that is not possible."
+        },
+        {
+          "text": "Step 4, both, 7 medium, 7 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 high: The plan for an evacuation is left out.",
+          "resolution": "No change. The scope says to leave at once when told; the plan is in the card “Evacuation”."
+        },
+        {
+          "text": "Step 7, both, 7 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 high: The rule to stay until the end of the storm seems absolute.",
+          "resolution": "No change. The scope puts an order to leave first, and step 6 is for flooding."
+        },
+        {
+          "text": "Step 8, both, 1 high: Mould and lung conditions are left out.",
+          "resolution": "No change. This is about later cleaning and not about the storm."
+        },
+        {
+          "text": "Step 8, both, 6 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. None of them is a danger, a wrong number or a difference between the languages that changes what the reader does."
+        }
+      ]
     }
   ],
   "decision": null
