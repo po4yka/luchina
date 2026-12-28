@@ -1,8 +1,8 @@
 {
-  "content": "1e8d9ee98b4a5623",
+  "content": "1de4e22cf78977b8",
   "backTranslation": {
     "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, speak-to-woman",
+    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
     "date": "2026-12-27",
     "findings": [
       {
@@ -31,14 +31,19 @@
         "resolution": "Not changed: it shows a threat in one short sentence."
       },
       {
-        "phrase": "speak-to-woman",
-        "text": "(low) 'istəyirəm' is a little direct; better: Bir qadınla danışmaq istərdim.",
-        "resolution": "Changed to: Bir qadınla danışmaq istərdim."
+        "phrase": "followed",
+        "text": "(low) 'təqib edir' can mean persecution and is formal; the most natural text is: Kimsə məni izləyir.",
+        "resolution": "Changed to: Kimsə məni izləyir."
       },
       {
-        "phrase": "speak-to-woman",
-        "text": "(medium) without context it can be a wish for the company of a woman; better: Mümkünsə, mənə kömək edəcək bir qadınla danışmaq istərdim.",
-        "resolution": "Not changed: the source has the same limit. The context tells the reviewer to check this reading."
+        "phrase": "followed",
+        "text": "(low) 'izləyir' can also mean watching; better: Kimsə arxamca gəlir.",
+        "resolution": "Not changed: the alternative can mean that a person comes to join the speaker. Open doubt: the meaning 'watching' stays possible."
+      },
+      {
+        "phrase": "woman-help",
+        "text": "(low) a long, soft wish; better: Zəhmət olmasa, mənə bir qadın kömək etsin.",
+        "resolution": "Changed to: Zəhmət olmasa, mənə bir qadın kömək etsin."
       }
     ]
   },
