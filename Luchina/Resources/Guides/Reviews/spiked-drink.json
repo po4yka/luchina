@@ -1,5 +1,268 @@
 {
-  "content": "30707716dd76cb4a",
-  "checks": [],
+  "content": "2edc2c3405f2aa46",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "30707716dd76cb4a",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope omits the condition that the substance was given without the person's knowledge or permission. As written, it also covers knowingly accepted alcohol or medication.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 0, both, low: The titles suggest drink spiking only. Someone who suspects an injection or exposure through a vape or cigarette may overlook the card.",
+          "resolution": "No change. Another step of this card already gives this instruction."
+        },
+        {
+          "text": "Step 0, ru, low: The Russian title «Что-то подмешали» presents the addition of a substance as an established event. The English title is less definite, and the scope concerns suspicion.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 1, both, high: The card directs readers to the recovery-position card without warning against moving a person who has suffered trauma. Normal breathing alone does not remove this exception.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, high: The card does not explicitly say to start CPR immediately when the person is unresponsive and breathing abnormally. Opening another card may delay action, and readers are not told to follow the emergency call handler's instructions.",
+          "resolution": "Corrected. The step now says to start CPR with the card."
+        },
+        {
+          "text": "Step 1, both, high: There is no explicit warning that agonal breathing must not lead to the recovery position. An untrained reader may mistake it for normal breathing.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction applies only to an unresponsive person. The source also calls for the recovery position when responsiveness is reduced and CPR is not indicated, subject to the stated exceptions.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 1, both, medium: The caller is not told to mention suspected spiking when requesting an ambulance.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, high: The card does not tell readers to call the emergency number if they are in immediate danger. Its emergency instructions cover medical signs only.",
+          "resolution": "Corrected. Step 3 now says to call the emergency number also in danger."
+        },
+        {
+          "text": "Step 2, both, medium: The instruction to approach someone for help omits moving to a safe place away from other customers. The source also warns against approaching the suspected perpetrator.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, medium: A helper who sees a drink being spiked before anyone drinks it is not explicitly told to warn the intended recipient. The instruction to stop drinking addresses the person affected.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, low: Readers are told to describe their suspicion but are not explicitly encouraged to ask companions or staff to help them obtain medical care.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, ru, low: «Скажите, что подозреваете» is ambiguous and can sound incomplete. It may mean either to explain what is suspected or simply to say that one has a suspicion.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, medium: The symptom list omits nausea, disorientation, paranoia and blackouts. Its introductory wording can also suggest that the list is exhaustive.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits feeling more intoxicated than expected for the amount consumed and the advice to treat uncertain cases as suspected spiking. Readers may dismiss symptoms as ordinary intoxication.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: Difficulty with speech is narrower than inability to communicate clearly. The source does not limit communication problems to speech.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The English version mentions poor balance, while the Russian version mentions poor coordination. The sources list these as separate signs.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: «Плохая координация или зрение» is awkward because the feminine adjective does not match the neuter noun «зрение» when the phrase is read as two alternatives. «Нарушение координации или зрения» would be clearer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits very small pupils as a possible sign of opioid poisoning. This is one of the signs in the cited emergency guidance.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, medium: The emergency instruction lists specific signs but does not give the broader instruction to call immediately whenever urgent medical attention is needed. Readers may wait for one of the listed signs despite another serious symptom.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not warn that symptoms can begin within 15 to 30 minutes, worsen quickly and last for hours or even days. This matters when deciding whether it is safe to leave.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, ru, low: The sequence «дышит медленно или неровно или ему становится хуже» makes the separate emergency conditions difficult to distinguish. A stressed reader may associate deterioration only with abnormal breathing.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, high: Staying with the person does not explicitly instruct the helper to monitor their condition and breathing until emergency assistance arrives. The sources call for continued observation because symptoms can worsen quickly.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 4, both, low: The helper is not told to take the person's account seriously, offer reassurance or seek help from venue staff. These actions are recommended in the sources.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, medium: The card does not distinguish a trusted companion from a staff member or unfamiliar helper. The venue guidance advises staff to work with another staff member and avoid being alone with the affected person, who may feel threatened.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, both, high: The warning against leaving with someone the person does not know well omits people they know but do not trust. The following sentence requires trust only for the journey home, leaving other departures insufficiently covered.",
+          "resolution": "Corrected. The step now also names a person whom the reader does not trust."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explain what to do if the person wants to leave before emergency assistance arrives. The source advises going to an emergency department as soon as possible in that situation.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, en, low: “Do not leave alone” can be read as an incomplete instruction to a helper not to leave someone alone. The intended instruction concerns the affected person leaving the venue without a companion.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, high: The source directs the person to return to the emergency department if they feel worse or someone notices drowsiness or abnormal behaviour. The card weakens this to getting unspecified medical help again and conflicts with step 3, which says to call the emergency number if the person gets worse.",
+          "resolution": "Corrected. The step now says to go to a hospital."
+        },
+        {
+          "text": "Step 6, both, medium: The warning to avoid caffeinated drinks is missing.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: The self-care instructions omit the recommendation to stay hydrated with water, given as 1–2 litres per day in the source.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: The source includes paracetamol for headache as a self-care option, but the card omits it. The instruction to avoid all drugs without a prescription may also leave readers uncertain about this option.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, medium: Preserving the drink appears after the instructions about going home and staying with an adult for 24 hours. Readers following the steps in order may leave the venue or lose the evidence before reaching this instruction.",
+          "resolution": "No change of the order. The health of the person comes first, and the step has the condition “if you can”."
+        },
+        {
+          "text": "Step 7, both, low: The wording may suggest that the glass or bottle is worth keeping only if some drink remains. The source separately instructs readers to keep the container safe as evidence.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The card does not explain that the cover should prevent contamination or give the source's examples of cling film or a clean napkin.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, ru, low: In «сохраните напиток вместе со стаканом или бутылкой и накройте его», the pronoun «его» can refer to the drink or glass and does not agree with «бутылкой». The following «Отдайте его» repeats the ambiguity about what to preserve and hand over.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning that a negative drink test does not rule out spiking and that the drink should be preserved regardless of the result.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 7, both, low: The card omits recording available details about the incident and witnesses, including a description of the suspected perpetrator. These may provide evidence even if a substance cannot be detected.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, high: Reporting and testing appear after the 24-hour self-care instruction, although some substances may no longer be detectable in less than 12 hours. Readers following the numbered sequence may miss the opportunity for early testing.",
+          "resolution": "Corrected in part. The step now says to ask about a test at once. The order of the steps stays: health first, then evidence."
+        },
+        {
+          "text": "Step 8, both, medium: The instruction to act as soon as possible explicitly applies to reporting but does not clearly apply to testing. “Ask also later” and «спросите и позже» can suggest waiting or routinely repeating a request instead of seeking testing immediately and still asking if delayed.",
+          "resolution": "Corrected in part. The step now says to ask about a test at once. The order of the steps stays: health first, then evidence."
+        },
+        {
+          "text": "Step 8, both, medium: Police and medical testing are presented together without explaining their different purposes and limitations. The hospital source says emergency departments do not routinely test for substances, usually cannot confirm spiking and may produce results unsuitable as legal evidence.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 8, both, medium: The warning against relying on self-testing kits is missing. The source says they may be less effective and may weaken a case against the perpetrator.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explicitly say that reporting can still be useful after the testing window has passed. Its explanation of delayed action focuses only on drugs that remain in the body longer.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, medium: The card addresses helpers as well as affected people but does not clarify whose choice governs reporting. A helper could interpret “If you want to report this” as permission to report against the affected person's wishes, while the venue guidance specifies consent when requesting police assistance during an ambulance call.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The card does not explain that a helper can assist with reporting if the affected person is too unwell to do it, once medical care has been obtained.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, both, high: The card directs readers to another card without explicitly advising prompt specialist medical care after suspected sexual assault. Placing this instruction after home care and reporting may suggest that those steps should come first.",
+          "resolution": "Corrected. The step now says to get medical help as soon as possible."
+        },
+        {
+          "text": "Step 9, both, high: The vague reference to a time limit omits the requirement to start HIV post-exposure prophylaxis within 72 hours of a possible exposure and the advice to start as soon as possible. The contents of the linked card are not provided for verification.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not identify emergency contraception as time-sensitive care after sexual assault. The hospital passage gives a 72–96-hour window and says earlier treatment is more effective.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not explain that specialist care and collection of forensic evidence with consent can be available without an immediate police report. Readers who do not want to report may miss these options.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 9, both, medium: The scope includes possible injection, but the card gives no injection-specific information about medical assessment, possible hepatitis B vaccination or later testing for blood-borne viruses. The hospital source describes these options even without suspected sexual assault.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 9, ru, low: «Для части помощи важны сроки» is unnatural and less explicit than the English warning that some help has a time limit. It does not clearly convey that an opportunity for treatment may expire.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2edc2c3405f2aa46",
+      "findings": [
+        {
+          "text": "Step 6, both, low: The cited list is for people who go home after an emergency department visit ('Return to the ED'). The card gives it without this condition, so it can look like an alternative to a medical check.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 6, both, low: For drowsiness step 6 says to go to a hospital, but step 3 says to call the emergency number for a very sleepy person. A stressed reader can find the limit between the two unclear, and step 6 does not refer back to the emergency number.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, low: The self-care advice omits water and the avoidance of caffeine. The rule against drugs that a doctor did not prescribe can also seem to forbid paracetamol, which the same list permits for headache.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, ru, low: In 'не принимайте наркотики и лекарства без назначения врача' the condition can be read with both nouns, which gives 'наркотики без назначения врача'. The wording is awkward.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: 'Ask the police or a doctor' presents both as equal ways to get a test. The sources say that emergency departments do not test routinely, that their results may not be admissible, and that the police test is the most effective, so a reader can lose time.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 8, both, low: 'So ask also later' / 'поэтому спросите и позже' is unclear: it can mean to ask a second time. The intended meaning is that a test is still worth asking for if time has passed, and the source limit of up to 7 days is absent.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The warning not to rely on self-testing kits is missing.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 2, both, low: The card does not warn the reader not to approach the person who is suspected of the spiking.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The list of emergency signs omits very small pupils, and the warning that symptoms can worsen quickly is reduced to 'gets worse'.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 5, ru, low: 'Ехать домой' means to travel by vehicle, while the English 'go home' covers every way of going home.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
