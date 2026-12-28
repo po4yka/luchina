@@ -1,5 +1,209 @@
 {
-  "content": "e9ba61a8f9fac9da",
-  "checks": [],
+  "content": "341575929b144547",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7faebcfb69a0d9df",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 3 medium: The scope puts the call before safety and first aid, for any injury, without the details to report or a fallback when there is no coverage.",
+          "resolution": "No change. The scope only says to call before making a shelter; what to report and how to signal is in the distress card, which step 7 names."
+        },
+        {
+          "text": "Card, ru, 1 low: «Ранен» is narrower than 'hurt'.",
+          "resolution": "Corrected. A person who is ill or injured without a wound must be included, so the Russian says «пострадал»."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Heat loss is called the greatest danger beyond winter conditions.",
+          "resolution": "No change. AdventureSmart says so for shelter, and this card is about shelter from night and bad weather."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 1 low: Looking before staying put, conditional insulation, 'all' spare clothes and unspecified ground material.",
+          "resolution": "No change. Step 1 already tells an unsure reader to stay and insulate, and step 6 names the material."
+        },
+        {
+          "text": "Step 1, both, 1 high: 'Stay where you are' has no exception for a dangerous place.",
+          "resolution": "Corrected. Mountaineering Scotland says to check for immediate danger and make the situation safe; step 1 gets a condition."
+        },
+        {
+          "text": "Step 2, both, 4 high, 1 low: The ban does not cover equipment brought in after use, fumes from outside, heaters and lamps, and the English wording is awkward.",
+          "resolution": "Corrected. Cheshire bans all fuel burning devices inside, says they give off fumes for hours and that exhaust must not vent into shelters; step 2 is rewritten."
+        },
+        {
+          "text": "Step 2, both, 1 medium: No warning about flames near the shelter or fires under trees.",
+          "resolution": "No change. The ban inside a shelter includes a tree shelter; fire placement is content of the campfire card."
+        },
+        {
+          "text": "Step 2, both, 2 low: The absolute ban and 'can kill' are stronger than the passages.",
+          "resolution": "No change. Weakening the carbon monoxide warning would add risk; the source speaks of CO poisoning and hazardous exposure."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Step 3 does not repeat the daylight and energy limits of step 1.",
+          "resolution": "No change. Step 1 gives these limits before step 3 is read."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 2 low: Rockfall sites, the word for dead branches and keeping away from animals.",
+          "resolution": "No change. 'First check for animals and loose rocks' covers these, and «сухие ветки» means dead branches."
+        },
+        {
+          "text": "Step 3, both, 1 high: The check names dead branches but not dead trees under which the reader may shelter.",
+          "resolution": "Corrected. NZ says to avoid sites under dead trees that might fall."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Gorges, river islands and avalanche paths are missing, and the English and Russian snow slope warnings differ.",
+          "resolution": "Corrected. NZ names a riverbed, an island, a gorge, avalanche paths and ground below loaded snow slopes; both languages now say the same."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Well drained ground, moss and cold valley floors are omitted.",
+          "resolution": "No change. Details of comfort; step 1 asks for a dry place."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The New Zealand season for snow slopes is dropped.",
+          "resolution": "No change. The year-round rule is more cautious and a season of one country does not belong in the card."
+        },
+        {
+          "text": "Step 3, both, 1 high: 'These places' can be read as only the riverbeds and snow slopes.",
+          "resolution": "Corrected. A reader could still shelter in a cave in a thunderstorm; the sentence now names natural shelter. Yosemite says to stay away from caves."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: No positive lightning advice and no choice of a site before the storm.",
+          "resolution": "No change. Content of the card 'Lightning', which the step names."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The use of a tarp as a signal is omitted.",
+          "resolution": "No change. Content of the distress card, which step 7 names."
+        },
+        {
+          "text": "Step 5, both, 2 medium: No note on practice, snow depth or collapse.",
+          "resolution": "No change. The trench is built around a tree with snow around it; the collapse warning is for snow caves (NSF)."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The air opening is not supported for a tree shelter.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 2 low: 'Snow around it' and «На снегу» are less precise than the source.",
+          "resolution": "No change. No reader would choose or build differently."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The bed on top of snow is not stated.",
+          "resolution": "Corrected. AdventureSmart says to build on top of the snow; 'or snow' is added."
+        },
+        {
+          "text": "Step 6, ru, 1 medium: The Russian only says not to press against the snow, while the English says not to touch it.",
+          "resolution": "Corrected. AdventureSmart says to avoid direct contact."
+        },
+        {
+          "text": "Step 6, both, 1 low: Damp ground and every type of shelter are not mentioned.",
+          "resolution": "No change. The bedding sentence is unconditional and step 1 asks for a dry place."
+        },
+        {
+          "text": "Step 6, en, 1 low: 'Close your clothes' is unclear English.",
+          "resolution": "Corrected. AdventureSmart says to zip up the clothes."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: No examples of signs, visibility from the air or a signal pattern.",
+          "resolution": "No change. Step 7 names the distress card, which has these."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Timing, temperature, treatment and certainty of hypothermia signs.",
+          "resolution": "No change. Step 8 names the card 'Hypothermia' and the signs are those the Olympic page lists."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "341575929b144547",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 3 medium: Scope puts the call first and lacks report details and a fallback.",
+          "resolution": "No change. The scope only says to call before making a shelter; step 7 names the distress card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 high, 5 medium, 1 low: Order and wording of the first step.",
+          "resolution": "No change. The step tells an unsure reader to stay and insulate; step 6 names the material. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 4 medium, 4 low: Breadth of the fuel-device ban and further fire precautions.",
+          "resolution": "No change. The ban is cautious and covers every shelter. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Natural shelter after dark and in a thunderstorm.",
+          "resolution": "No change. Step 1 gives the limits and step 3 says natural shelter is not safe in a thunderstorm. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 3 low: Rockfall, dead trees and animals.",
+          "resolution": "No change. The check for animals, loose rocks and dead trees covers them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 3 low: Flood level, gorge exception, snow season and comfort details.",
+          "resolution": "No change. The step excludes riverbed, island and gorge and step 1 asks for a dry place; the rest is stricter or detail."
+        },
+        {
+          "text": "Step 4, both, 1 low: Tarp as a signal is omitted.",
+          "resolution": "No change. The distress card has it. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Snow shelter practice, depth and wording.",
+          "resolution": "No change. The trench is built around a tree; no reader builds it differently. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The air opening is not supported for a tree shelter.",
+          "resolution": "No change. Already in owner-28 item 27; an opening is the cautious choice."
+        },
+        {
+          "text": "Step 6, both, 3 low: Bed and clothing wording.",
+          "resolution": "No change. The reader does the same actions."
+        },
+        {
+          "text": "Step 7, both, 2 medium: No examples of signs or signal pattern.",
+          "resolution": "No change. Step 7 names the distress card, which has them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Hypothermia signs and treatment details.",
+          "resolution": "No change. Step 8 names the Hypothermia card. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "341575929b144547",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 low: Covering the head is not mentioned, although the source says much body heat is lost through it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Eating high-energy food and drinking water while waiting are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Apart from the case in step 1, the card does not say to stay where you are once lost, which several sources advise so that searchers find you.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Making sure you are visible to aircraft in daylight, for example with an orange tarp or bright items outside, is not stated.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: 'Watch each other' gives nothing to a person who is alone, who should watch for the same signs in themselves.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The thunderstorm advice to move to a low forested area and avoid tall solitary trees is left only to the Lightning card, while this step offers caves and trees as shelter.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

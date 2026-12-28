@@ -1,5 +1,197 @@
 {
-  "content": "d8f605376f40eff0",
-  "checks": [],
+  "content": "b5fb0f11d701d1dc",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "bbfde367d4534cba",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Scope wording and no 'potentially life-threatening' warning.",
+          "resolution": "No change. The wording is understandable, and step 2 orders urgent help even without signs."
+        },
+        {
+          "text": "Step 1, both, 1 medium: A helper is not told to get the bitten person away from the snake.",
+          "resolution": "Corrected. Healthdirect's first step is to get the person away. A few words are added."
+        },
+        {
+          "text": "Step 1, both, 1 low: No explicit 'do not approach'.",
+          "resolution": "No change. 'Move away' and 'do not try to catch or kill it' cover this, and step 7 allows a photo only from a distance."
+        },
+        {
+          "text": "Step 2, both, 1 high: Private transport is offered as equal to an ambulance.",
+          "resolution": "Corrected. Healthdirect says to ask for an ambulance; the NHS also lets somebody drive. The step now sends the person by car only if no ambulance can come. This order is a decision of the project and not a passage."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The Australian 112 fallback is missing.",
+          "resolution": "No change. This is a local detail for one country; the app supplies the emergency number by region."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: Only the bitten part is kept still, and the step can be read as addressed to the helper.",
+          "resolution": "Corrected. Healthdirect says to keep the person who has been bitten still and calm. The step now names the bitten person and limits all movement."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: The recovery position is not described or named exactly.",
+          "resolution": "No change. NHS names the recovery position, and the Russian phrase is the usual term for it."
+        },
+        {
+          "text": "Step 3, both, 1 high: Staying with the bitten person is missing.",
+          "resolution": "Corrected. Healthdirect: stay with the person until the ambulance arrives. One sentence is added to step 3."
+        },
+        {
+          "text": "Step 5, both, 1 high: The warning not to wash the bite is missing.",
+          "resolution": "No change. The only source is Australian and the reason belongs to the venom test there. Other countries can advise the opposite, so the card says nothing on washing and the owner has the question."
+        },
+        {
+          "text": "Step 5, both, 5 high, 1 medium: The pressure bandage is allowed without its difference from tight tying or its technique.",
+          "resolution": "Corrected. The NHS says to tie nothing tightly; Healthdirect gives a pressure bandage for Australian snakes. The step now allows a bandage only if the emergency service says so. This is a decision of the project and not a passage."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Time, bite mark and a definition of tourniquet are missing.",
+          "resolution": "No change. These are details of the bandage procedure and a word that the reader knows."
+        },
+        {
+          "text": "Step 6, both, 2 high: No warning about anaphylaxis, which can follow a snake bite.",
+          "resolution": "Corrected. Healthdirect names its signs and tells to call and use an adrenaline autoinjector. A pointer to the severe allergic reaction card, which has these actions, is added to step 6."
+        },
+        {
+          "text": "Step 6, both, 2 high, 1 medium, 1 low: The CPR trigger, card links, abbreviation and order differ from Healthdirect.",
+          "resolution": "No change. The step follows the app's CPR rule (no response and no normal breathing) and sends to the cards that hold the procedure. Healthdirect's 'or' must not be mixed into it."
+        },
+        {
+          "text": "Step 6, ru, 1 medium: 'Не отвечает' can mean only no spoken answer.",
+          "resolution": "Corrected. Healthdirect says 'unresponsive', and the CPR cards use 'не реагирует'."
+        },
+        {
+          "text": "Step 6, ru, 1 low: Russian says open the card, English says use it.",
+          "resolution": "No change. Opening the card to follow it is the same action."
+        },
+        {
+          "text": "Step 6, both, 1 low: Paracetamol for pain is not mentioned.",
+          "resolution": "No change. Pain relief does not change the outcome, and the card gives no medicine advice beyond the warning."
+        },
+        {
+          "text": "Step 7, both, 2 low: Remember-or-photo and the position of the step.",
+          "resolution": "No change. The reader can remember the snake at any time, and the photo is already conditional."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b5fb0f11d701d1dc",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: Scope does not name sea snakes or the threat to life.",
+          "resolution": "No change. 'Any snake' covers sea snakes and step 2 orders urgent help."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: No 'do not approach' and the Russian verb for moving away.",
+          "resolution": "No change. 'Move away' and 'do not try to catch it' cover this; step 3 stops further movement."
+        },
+        {
+          "text": "Step 2, both, 1 high: Transport by another driver is allowed only if no ambulance can come.",
+          "resolution": "No change. The order was decided in the first check and is in owner-28.md item 28."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium: Waiting for the ambulance, the word 'ambulance' and the 112 fallback.",
+          "resolution": "No change. Steps 3-6 follow at once and the app supplies the number by region."
+        },
+        {
+          "text": "Step 2, both, 2 medium: Emergency department in Russian and bringing medicines.",
+          "resolution": "No change. The reader goes to a hospital either way; medicines are a detail."
+        },
+        {
+          "text": "Step 2, both, 4 low: Small wording and sign details in step 2.",
+          "resolution": "No change. Step 2 acts even without signs and step 3 restores 'as little as possible'."
+        },
+        {
+          "text": "Step 3, both, 3 medium: Waiting without an ambulance, recovery position, helper role.",
+          "resolution": "No change. The meaning is clear; step 2 covers leaving for hospital."
+        },
+        {
+          "text": "Step 3, both, 3 low: Grammar of step 3.",
+          "resolution": "No change. Style only; the action is clear."
+        },
+        {
+          "text": "Step 5, both, 4 high: Pressure bandage: condition, technique and splints.",
+          "resolution": "No change. The NHS and Healthdirect disagree; the first check decided it and owner-28.md item 15 has the question. Step 2 orders to follow the emergency service."
+        },
+        {
+          "text": "Step 5, both, 1 high: No warning against washing the bite.",
+          "resolution": "No change. Already with the owner (owner-28.md item 29)."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Time and mark of the bandage.",
+          "resolution": "No change. Details of a procedure that the card leaves to the emergency service."
+        },
+        {
+          "text": "Step 6, both, 3 high: CPR trigger and reference to the CPR cards.",
+          "resolution": "No change. The step follows the app's CPR rule and sends to the cards with the procedure, as the first check decided."
+        },
+        {
+          "text": "Step 6, both, 2 high: Anaphylaxis actions and signs.",
+          "resolution": "No change. The severe allergic reaction card holds them; the step names the main signs."
+        },
+        {
+          "text": "Step 6, both, 3 medium: Order of the checks, breathing difficulty, paracetamol.",
+          "resolution": "No change. The call is already made in step 2 and pain relief does not change the outcome."
+        },
+        {
+          "text": "Step 6, ru, 2 low: Russian wording of the referral.",
+          "resolution": "No change. Grammar only."
+        },
+        {
+          "text": "Step 7, both, 2 low: Remember or photograph the snake.",
+          "resolution": "No change. The photo is already conditional."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b5fb0f11d701d1dc",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The card never says that a pressure immobilisation bandage is standard first aid where the snakes of Healthdirect apply. It bans anything tight and leaves the bandage to the emergency service, so a reader there who gets no instruction or has no connection does not do it.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 1 medium: The warning not to wash the bite area is missing; venom left on the skin helps to identify the snake.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, 1 low: Breathing difficulty is also listed as a sign that venom is spreading, but the card sends it only to the allergy card and does not say to tell the emergency service again.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'нужно меньше двигаться' is weaker than 'must move as little as possible'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'в больницу' drops 'emergency department' from the English text.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The advice to keep the bitten limb still with a splint is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Writing down the time of the bite is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card bans aspirin and ibuprofen but does not say that paracetamol can be taken for pain, as the NHS does.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
