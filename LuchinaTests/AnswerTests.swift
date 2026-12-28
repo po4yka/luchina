@@ -463,6 +463,7 @@ private final class SlowModel: AnswerModel {
         try await Task.sleep(for: .seconds(60))
         return ""
     }
+    func close() {}
 }
 
 @MainActor private final class Phone { var isLowPower = false, heat = ProcessInfo.ThermalState.nominal, isInBackground = false }
@@ -573,7 +574,7 @@ private final class SlowModel: AnswerModel {
         defer { try? FileManager.default.removeItem(at: cache) }
         let model = try await GemmaModel(URL(filePath: path), cache: cache)
         // The test files of the library accept only short inputs. They have random weights, so their text ends only at the limit.
-        let prompt = TranslationPrompt(text: "Boil the water.", source: "en", target: "ka")
+        let prompt = TranslationPrompt(original: "Boil the water.", source: "en", target: "ka")
         func run() async throws {
             do { print("LANGUAGE_MODEL text:", try await model.write(prompt)) } catch AnswerModelError.incomplete { print("LANGUAGE_MODEL incomplete") }
         }
@@ -603,6 +604,8 @@ private final class SlowModel: AnswerModel {
 
 /// The model of iOS, only for an evaluation. The app does not use it, because it has no Russian, Polish, Ukrainian and Georgian.
 private struct SystemModel: AnswerModel {
+    func close() {}
+
     func write(_ prompt: any ModelPrompt) async throws -> String {
         try await LanguageModelSession(instructions: prompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
     }

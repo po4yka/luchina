@@ -25,12 +25,12 @@ iOS does not support Georgian. The phrasebook has Georgian phrases.
 
 ## Pairs without iOS
 
-If iOS does not support a pair, Gemma 4 E2B can translate the text. iOS always has priority, because its languages are smaller and faster. The model gets only the text and the two languages. The check for urgent texts comes first, as with iOS.
+If iOS does not support a pair, Gemma 4 E2B can translate the text, but not into Georgian. For Georgian as the target, the screen offers the phrasebook. iOS always has priority, because its languages are smaller and faster. The model gets only the text and the two languages. The check for urgent texts comes first, as with iOS.
 
-- Nobody tested the quality. The [model card](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) has no list of languages and does not name Georgian. The screen says that the quality is not tested.
+- The quality is not sufficient into Georgian, so the app does not use the model for it. On 28 December 2026, Gemma translated short texts in the simulator, and no speaker of Georgian checked them. From Georgian, the meaning was correct in most texts, but "the bus leaves in 15 minutes" became "passes in 15 minutes". Into Georgian, the words for "boil" and "tap" were wrong, and one text had words in the Tamil and Burmese scripts. This includes the safety text "Do not drink water from the tap". The [model card](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm) has no list of languages.
 - The model can add, lose or change information. The app cannot find such an error, so the label "Machine translation" is always there.
 - The translation needs an iPhone with sufficient memory. It is off in low power mode and if the iPhone is too warm. The user can stop it.
-- A text can contain an instruction for the model. The output is only text on the screen and starts no action.
+- A text can contain an instruction for the model. Gemma followed one such text when the task was only in the system message, so the task is now also next to the text. This is not a guarantee. The output is only text on the screen and starts no action.
 
 ## Tested pairs
 

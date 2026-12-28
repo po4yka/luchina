@@ -42,10 +42,6 @@ protocol AnswerModel: Sendable {
     func close() async
 }
 
-extension AnswerModel {
-    func close() async {}
-}
-
 enum AnswerModelError: Error { case unknownFormat, paused, incomplete }
 
 /// A generated text after the check. Each statement has the passages that support it.
@@ -208,6 +204,8 @@ struct StandInModel: AnswerModel {
     private let answer: String
 
     init(_ url: URL) throws { answer = try String(contentsOf: url, encoding: .utf8).trimmed }
+
+    func close() {}
 
     func write(_ prompt: any ModelPrompt) async throws -> String {
         guard let prompt = prompt as? AnswerPrompt else { return "[stand-in] " + prompt.text }
