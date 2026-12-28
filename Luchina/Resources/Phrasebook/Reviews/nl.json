@@ -1,5 +1,5 @@
 {
-  "content": "e02b89b844b83e68",
+  "content": "666d31b001f4c0c0",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -33,6 +33,46 @@
           "resolution": "Not changed: 'alstublieft' is polite and the other phrases use the same form."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "e02b89b844b83e68",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(minor) does not name a danger; 'schuilen' alone often suggests shelter from rain. Alternative: 'Waar kan ik schuilen voor gevaar?'",
+          "resolution": "Not changed: the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "e02b89b844b83e68",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "666d31b001f4c0c0",
+      "findings": [
+        {
+          "phrase": "place",
+          "text": "(minor) slightly stiff, 'op deze locatie'; 'Hoe kom ik op deze plek?' or 'Hoe kom ik hier?' with the place shown is more natural.",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "666d31b001f4c0c0",
+      "findings": []
     }
   ],
   "decision": null

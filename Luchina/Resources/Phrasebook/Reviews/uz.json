@@ -1,5 +1,5 @@
 {
-  "content": "9292f6f57938fb0b",
+  "content": "f8f87636c583b19a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -48,6 +48,50 @@
           "resolution": "Changed to: Iltimos, menga ayol kishi yordam bersin."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "9292f6f57938fb0b",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here' and reads as a past event. Better: 'Bu yerda jarohatlangan odam bor.'",
+          "resolution": "Changed to: Bu yerda jarohatlangan odam bor."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(minor) the third-person imperative 'yordam bersin' can sound like a demand. Better: 'Menga ayol kishi yordam bera oladimi?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        },
+        {
+          "phrase": "station",
+          "text": "(minor) spelling, 'temir yo‘l' is normally written as two words: 'Temir yo‘l vokzali qayerda?'",
+          "resolution": "Changed to: Temir yo‘l vokzali qayerda?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "9292f6f57938fb0b",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "f8f87636c583b19a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "f8f87636c583b19a",
+      "findings": []
     }
   ],
   "decision": null

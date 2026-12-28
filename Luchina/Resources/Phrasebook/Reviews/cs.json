@@ -1,5 +1,5 @@
 {
-  "content": "15aaf440e3d6a2ae",
+  "content": "f9e4c7e70107fb2c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -21,6 +21,93 @@
           "phrase": "woman-help",
           "text": "(low) 'ať mi pomůže' is colloquial; better: Prosím, může mi pomoct nějaká žena?",
           "resolution": "Changed to: Prosím, může mi pomoct nějaká žena?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "15aaf440e3d6a2ae",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) 'sleduje' can also be 'is watching me'; both signal a threat. More explicit: 'Někdo za mnou pořád jde.'",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        },
+        {
+          "phrase": "exit",
+          "text": "(minor) very small; 'východ' also means 'east'. Context normally gives 'exit'. More explicit: 'Kudy se dostanu ven?'",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        },
+        {
+          "phrase": "ambulance",
+          "text": "(minor) 'sanitka' can also be a patient transport vehicle; the usual emergency wording is 'Zavolejte prosím záchranku.'",
+          "resolution": "Changed to: Zavolejte prosím záchranku."
+        },
+        {
+          "phrase": "water-safe",
+          "text": "(minor) 'dá se pít' can also mean 'is it tolerable to drink (does it taste all right)', not 'is it safe'. Better: 'Je tato voda pitná?'",
+          "resolution": "Changed to: Je tato voda pitná?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "15aaf440e3d6a2ae",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) “Sleduje” can also mean watching or monitoring someone. For active pursuit, use “Někdo mě pronásleduje.”",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        },
+        {
+          "phrase": "exit",
+          "text": "(minor) “Východ” also means east. To make the request unambiguous, use “Kudy se dostanu ven?”",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        },
+        {
+          "phrase": "water-safe",
+          "text": "(minor) This can also ask whether the water tastes acceptable. To ask explicitly about drinking-water safety, use “Je tato voda pitná?”",
+          "resolution": "Changed to: Je tato voda pitná?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "f9e4c7e70107fb2c",
+      "findings": [
+        {
+          "phrase": "exit",
+          "text": "(minor) 'východ' also means 'east'; a stranger will almost certainly understand 'exit' (very small risk).",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "f9e4c7e70107fb2c",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) Sleduje can mean watching someone from a distance. If someone is physically following you: Někdo jde pořád za mnou a sleduje mě.",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        },
+        {
+          "phrase": "exit",
+          "text": "(minor) Východ also means east, which could cause confusion outdoors. To ask how to get out: Kudy se dostanu ven?",
+          "resolution": "Not changed: the usual word on signs. In a question in a building it means the exit."
+        },
+        {
+          "phrase": "allergy-this",
+          "text": "(minor) Na toto sounds somewhat stiff in speech. More natural: Mám na to alergii.",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
         }
       ]
     }

@@ -1,5 +1,93 @@
 {
-  "content": "b9e21f912a64ca45",
-  "checks": [],
+  "content": "7a88ea399bf42dfb",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) 'A person is injured' is stiff. Better: 'Someone is injured.'",
+          "resolution": "Changed to: There is an injured person here."
+        },
+        {
+          "phrase": "fire",
+          "text": "(minor) uncertain; 'There is a fire here' is calm and can be read as a fireplace or campfire. More urgent: 'Fire! There is a fire here.'",
+          "resolution": "Not changed: the usual phrase in speech, and the back translation is correct."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(minor) small; 'stay with me' can also mean lodge at my place, or 'stay conscious' as said to a casualty. Better: 'Please stay here with me.'",
+          "resolution": "Changed to: Please stay here with me."
+        },
+        {
+          "phrase": "shelter",
+          "text": "(minor) small; 'take shelter from danger' is slightly unnatural. Alternative: 'Where can I shelter and be safe?'",
+          "resolution": "Not changed: the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) The wording sounds formal and does not specify that the injured person is nearby. Better: Someone here is injured.",
+          "resolution": "Changed to: There is an injured person here."
+        },
+        {
+          "phrase": "stay-with-me",
+          "text": "(major) This can sound like an invitation to stay overnight, and the need for protection is unclear. Better: Please stay here with me. I feel unsafe.",
+          "resolution": "Changed to: Please stay here with me."
+        },
+        {
+          "phrase": "shelter",
+          "text": "(minor) The phrase 'from danger' sounds unnatural because taking shelter already implies protection. Better: Where can I take shelter right now?",
+          "resolution": "Not changed: the meaning is clear."
+        },
+        {
+          "phrase": "map",
+          "text": "(minor) As a standalone request, this leaves unclear what the person should show. Better: Please show me where to go on the map.",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "7a88ea399bf42dfb",
+      "findings": [
+        {
+          "phrase": "station",
+          "text": "(minor) 'railway station' is British and international usage; speakers of American English say 'train station', which all listeners understand: 'Where is the train station?'",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "7a88ea399bf42dfb",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) Following can also refer to social media or harmless accompaniment. Make the threat clear. Better: Someone is following me. I feel unsafe.",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        },
+        {
+          "phrase": "shelter",
+          "text": "(minor) Take shelter from danger sounds slightly unnatural because danger is too general. Better: Where can I take shelter right now?",
+          "resolution": "Not changed: the meaning is clear."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

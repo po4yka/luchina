@@ -1,5 +1,5 @@
 {
-  "content": "dcb63d1ab1c70886",
+  "content": "ff1ea67e2ce3e24c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -38,6 +38,67 @@
           "resolution": "Not changed: 'Калі ласка' makes the request polite."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "dcb63d1ab1c70886",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) 'няхай' can sound like a demand to a third party. Better: 'Ці можа мне дапамагчы жанчына?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) may be heard as a report that someone was hurt here at some earlier time. Better: 'Тут ёсць паранены чалавек.'",
+          "resolution": "Changed to: Тут ёсць паранены чалавек."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "dcb63d1ab1c70886",
+      "findings": [
+        {
+          "phrase": "water-safe",
+          "text": "(minor) Usually asks about safety, but could ask whether drinking it is permitted. Clearer: Ці бяспечна піць гэтую ваду?",
+          "resolution": "Changed to: Гэтую ваду бяспечна піць?"
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) Can describe a past incident without indicating that the injured person is still here. Clearer: Тут ёсць пацярпелы чалавек.",
+          "resolution": "Changed to: Тут ёсць паранены чалавек."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "ff1ea67e2ce3e24c",
+      "findings": [
+        {
+          "phrase": "medicine",
+          "text": "(minor) the predicate is more usual in the short form, 'Мне патрэбны гэтыя лекі' (uncertain; meaning is clear).",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        },
+        {
+          "phrase": "police",
+          "text": "(minor) 'міліцыя' is the official term in Belarus only; elsewhere 'паліцыю' is the usual word (still understood).",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "ff1ea67e2ce3e24c",
+      "findings": []
     }
   ],
   "decision": null

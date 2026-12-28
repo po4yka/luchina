@@ -1,5 +1,5 @@
 {
-  "content": "61e7e124d4e65dd4",
+  "content": "0c522e226b1a9b6a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -53,6 +53,56 @@
           "resolution": "Changed to: Өтінемін, маған әйел адам көмектессе екен."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "61e7e124d4e65dd4",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) uncertain; '-се екен' is a soft wish and can sound like musing rather than a request. Alternative: 'Өтінемін, маған әйел адам көмектессінші.'",
+          "resolution": "Changed to: Өтінемін, маған әйел адам көмектесе ала ма?"
+        },
+        {
+          "phrase": "water",
+          "text": "(minor) uncertain; the accusative 'Суды' points to particular water. Alternative: 'Қайдан су алуға болады?'",
+          "resolution": "Changed to: Қайдан су алуға болады?"
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "61e7e124d4e65dd4",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) The combination of a direct plea and a wish sounds slightly awkward. A more natural request is «Маған әйел адам көмектесе ала ма?»",
+          "resolution": "Changed to: Өтінемін, маған әйел адам көмектесе ала ма?"
+        },
+        {
+          "phrase": "water-safe",
+          "text": "(minor) Could also ask whether drinking it is permitted. To specify safety, use «Бұл суды ішу қауіпсіз бе?»",
+          "resolution": "Changed to: Бұл суды ішу қауіпсіз бе?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "0c522e226b1a9b6a",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "0c522e226b1a9b6a",
+      "findings": []
     }
   ],
   "decision": null

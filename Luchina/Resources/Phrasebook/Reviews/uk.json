@@ -1,5 +1,5 @@
 {
-  "content": "e520e8aa4d971ca4",
+  "content": "db8696a3db1ee602",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -38,6 +38,52 @@
           "resolution": "Not changed: 'Будь ласка' makes the request polite."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "e520e8aa4d971ca4",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) 'нехай' can sound like a demand to a third party. Better: 'Чи може мені допомогти жінка?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "e520e8aa4d971ca4",
+      "findings": [
+        {
+          "phrase": "water-safe",
+          "text": "(minor) Usually asks about safety, but could ask whether drinking it is permitted. Clearer: Чи безпечно пити цю воду?",
+          "resolution": "Changed to: Цю воду безпечно пити?"
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "db8696a3db1ee602",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) 'жінка' can also mean 'wife' in colloquial use; 'якась жінка' would remove any doubt (very unlikely to mislead).",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "db8696a3db1ee602",
+      "findings": []
     }
   ],
   "decision": null
