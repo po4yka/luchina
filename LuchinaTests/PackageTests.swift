@@ -132,9 +132,11 @@ private let part = "tiles/a.bin"
         changed.append(UInt8(ascii: " "))
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: changed, signature: signed.signature).open(keys: keys, app: "0.6.0") }
         #expect(throws: PackageError.untrusted) { try SignedPackage(manifest: signed.manifest, signature: Data()).open(keys: keys, app: "0.6.0") }
-        // The state of a release without a production key.
+        // The state of a version without a production key.
         #expect(throws: PackageError.untrusted) { try signed.open(keys: [], app: "0.6.0") }
         #expect(!PackageTrust(keys: [], server: URL(string: "https://example.com")).canDownload)
+        #expect(PackageTrust(server: URL(string: "https://example.com")).keys.allSatisfy { (try? Curve25519.Signing.PublicKey(rawRepresentation: $0)) != nil })
+        #expect(PackageTrust().canDownload && PackageTrust().keys.count == PackageTrust.keys.count && PackageTrust.server?.scheme == "https")
         // A change of the key accepts both keys.
         let next = Curve25519.Signing.PrivateKey()
         #expect(throws: Never.self) { try signed.open(keys: [next.publicKey.rawRepresentation] + keys, app: "0.6.0") }
