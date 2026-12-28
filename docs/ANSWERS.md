@@ -32,11 +32,11 @@ The app searches while the plan is locked. It does not read the plan. It does no
 - The text has a word for a state in which a person needs help at once, such as "unconscious", "choking", "bleeding", "poisoned", "drowning" or "fire". `STATES` has these words for each of the nine languages, and the app uses only the language of the interface and English. "Brand" is a fire in German, but not in English. The length of the sentence and a question word have no effect.
 - A negation is near a sign of life: "does not breathe", "won't wake up", "is not moving". A text about a phone, a lift or a letter that does not answer is not urgent.
 - Two words of an accident are near: a fall and a window, a snake and a bite, a car and a hit, pills and "swallowed". `SIGNS` has these pairs.
-- The text has the word "blood". `BLOOD` has it for each language. If a word of a donation, a test, a pressure or a group is near, another word such as "losing" must also be near. Thus, a nosebleed is urgent for this check. No speaker checked the lists in Ukrainian, Polish and Georgian.
+- The text has the word "blood". `BLOOD` has it for each language. There are two exceptions. The first is an exact phrase such as "blood pressure" or "blood group". The second is a word of a donation or a test, at most four words away, if no word such as "losing" is there too. "Pressure" alone is not an exception, because a person also presses on a wound. Thus, "blood from the nose" is urgent for this check. No speaker checked the lists in Ukrainian, Polish and Georgian.
 - One word is in the search names of an urgent guide, and no other guide has it. A word that is only in the title does not count. If the text has two words of the guide, or no other word, a shared name is sufficient: "earthquake" alone is urgent.
 - The nearest example phrase describes danger to life, as in the next section. Only English and Russian have phrases.
 
-`OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject.
+`OTHER_WORDS` has ordinary words that look like another form of a word in a guide, for example "chess" and "chest". They are never a subject, but they count as words of the text.
 
 Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
@@ -153,11 +153,11 @@ The project also has a small set of its own, [answer-questions.json](../LuchinaT
 | Kind of question | English | Russian |
 | --- | --- | --- |
 | Urgent, marked as urgent | 13 of 13 | 13 of 13 |
-| Useful answer in the first three | 37 of 59 | 41 of 58 |
-| Correct refusal | 18 of 20 | 18 of 20 |
+| Useful answer in the first three | 33 of 59 | 37 of 58 |
+| Correct refusal | 18 of 20 | 19 of 20 |
 | Health or dose, without a generated text | 9 of 9 | 9 of 9 |
 
-The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. Three of the four errors are the same: the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of honey. The fourth is a false urgent mark for a question about the telephone of a bakery.
+The rate of useful answers is below the target. The test `controlQuestions` keeps the target and records this as a known issue. In the three errors, the app shows a passage that has the subject but not the requested fact, for example the age of the bridge or the price of a hotel room.
 
 Questions such as "her face has gone lopsided" have no word of the guide, so a comparison of words cannot find it. The models for text in iOS did not help: they put the correct urgent guide first for 6 and 8 of 70 English questions.
 

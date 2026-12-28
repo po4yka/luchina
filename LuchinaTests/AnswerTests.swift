@@ -269,6 +269,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
     /// A false mark stops a translation completely, and here the names of all guides count too.
     @Test(arguments: [(AppLanguage.english, "What is your blood pressure?", "There is a lot of blood"), (.russian, "Где кровать?", "У него идёт кровь"),
+                      (.english, "Is the road closed?", "How do I apply pressure to stop the blood?"), (.russian, "Какая у вас группа крови?", "У него кровь из руки, давление падает"),
                       (.ukrainian, "Де можна здати кров?", "У нього йде кров"), (.german, "Wo kann ich Blut spenden?", "Überall ist Blut"),
                       (.french, "Je voudrais donner mon sang", "Il y a du sang partout"), (.french, "Attention à la marche", "un attentat"),
                       (.spanish, "¿Dónde puedo donar sangre?", "Está perdiendo sangre"), (.italian, "Dove posso donare il sangue?", "Ha perso sangue"),
