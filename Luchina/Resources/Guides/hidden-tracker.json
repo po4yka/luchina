@@ -7,7 +7,7 @@
   "discreet": true,
   "symbol": "location.fill.viewfinder",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": {
     "appletracker": {
       "title": "Detect unwanted trackers",
@@ -80,7 +80,7 @@
   },
   "scope": {
     "en": "If someone always knows where you are, or if you got an alert about a tracker or found one in a bag, a car or another place. The iPhone steps are for current iOS versions.",
-    "ru": "Если кто-то всегда знает, где вы, если пришло уведомление о трекере или вы нашли трекер в сумке, машине или другом месте. Шаги про iPhone подходят для актуальных версий iOS."
+    "ru": "Если кто-то всегда знает, где вы, или если пришло уведомление о трекере, или если вы нашли трекер в сумке, машине или другом месте. Шаги про iPhone подходят для актуальных версий iOS."
   },
   "terms": {
     "en": "tracker airtag tag tracking device gps bluetooth hidden bag car beacon unknown tracker alert stalking stalker",
@@ -105,8 +105,28 @@
     },
     {
       "text": {
-        "en": "Do not hurry to remove or disable a tracker, and do not hurry to delete, block or switch off anything on the phone: the person can notice the change and become more dangerous. First plan your safety with a helpline for victims of violence or stalking, if your country has one, or with the police.",
-        "ru": "Не спешите убирать или отключать трекер, а также что-либо удалять, блокировать или отключать в телефоне: человек может заметить перемены и стать опаснее. Сначала продумайте свою безопасность вместе со специалистами линии помощи пострадавшим от насилия или преследования, если она есть в вашей стране, или вместе с полицией."
+        "en": "If you think that someone can see what you do on this phone, use another device to ask for help. Choose one that this person cannot get into now and never could, in person or remotely, for example the phone of a friend or a public computer. A monitored phone may also listen: do not talk about your plans near it.",
+        "ru": "Если думаете, что кто-то может видеть, что вы делаете на этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека нет и никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера. Телефон, за которым следят, может и подслушивать: не обсуждайте рядом с ним свои планы."
+      },
+      "support": [
+        {
+          "source": "nnedvplan",
+          "passage": "Prioritize Safety"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "Responding to Stalkerware"
+        },
+        {
+          "source": "nnedvphone",
+          "passage": "What is Stalkerware?"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not hurry to remove or disable a tracker, and do not hurry to delete, block or switch off anything on the phone: the person can notice the change and become more dangerous. First save evidence and plan your safety with a helpline for victims of violence or stalking, if your country has one, or with the police.",
+        "ru": "Не спешите убирать или отключать трекер, а также что-либо удалять, блокировать или отключать в телефоне: человек может заметить перемены и стать опаснее. Сначала сохраните доказательства и продумайте свою безопасность вместе со специалистами линии помощи пострадавшим от насилия или преследования, если она есть в вашей стране, или вместе с полицией."
       },
       "support": [
         {
@@ -120,29 +140,17 @@
         {
           "source": "nnedvphone",
           "passage": "Responding to Stalkerware"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If you think that someone can see what you do on this phone, ask for help from another device. Use one that this person has never had access to, also not remotely, for example the phone of a friend or a public computer.",
-        "ru": "Если думаете, что кто-то может видеть ваши действия в этом телефоне, обращайтесь за помощью с другого устройства, к которому у этого человека никогда не было доступа, даже удалённого: с телефона друга или общественного компьютера."
-      },
-      "support": [
-        {
-          "source": "nnedvplan",
-          "passage": "Prioritize Safety"
         },
         {
-          "source": "nnedvphone",
-          "passage": "Responding to Stalkerware"
+          "source": "nnedvplan",
+          "passage": "Document the incidents"
         }
       ]
     },
     {
       "text": {
-        "en": "If the iPhone shows an alert about an unknown tracker, tap the alert, then Continue, then Play Sound. If you cannot play a sound, the tracker may no longer be with you, its owner may be near, or its identifier may have changed. If you cannot play the sound or do not hear it, still check your pockets, bags and car. A borrowed item can also cause the alert. If you cannot find the tracker and do not feel safe, go to a safe public place and call the police.",
-        "ru": "Если iPhone предупредил о незнакомом трекере, коснитесь уведомления, затем «Продолжить» и «Воспроизвести звук». Если воспроизвести звук нельзя, трекера может уже не быть с вами, его владелец может быть рядом или у трекера сменился идентификатор. Если звук не воспроизводится или вы его не слышите, всё равно проверьте карманы, сумки и машину. Уведомление может вызвать и вещь, взятая у кого-то на время. Если трекер не нашёлся и вам страшно за свою безопасность, идите в безопасное людное место и звоните в полицию."
+        "en": "If the iPhone shows an alert about an unknown tracker, tap the alert, then Continue, then Play Sound. If you cannot play a sound, the tracker may no longer be with you, its owner may be near, or its identifier may have changed. If you cannot find the tracker by its sound, still check your pockets, bags and car. A borrowed item can also cause the alert. If you cannot find the tracker, do not go to a place that must stay secret. If you do not feel safe, go to a safe public place and call the police.",
+        "ru": "Если iPhone предупредил о незнакомом трекере, коснитесь уведомления, затем «Продолжить» и «Воспроизвести звук». Если воспроизвести звук нельзя, трекера может уже не быть с вами, его владелец может быть рядом или у трекера мог смениться идентификатор. Если по звуку найти трекер не удалось, всё равно проверьте карманы, сумки и машину. Уведомление может вызвать и вещь, взятая у кого-то на время. Если трекер не нашёлся, не ходите в места, о которых владелец трекера не должен знать. Если не чувствуете себя в безопасности, идите в безопасное людное место и звоните в полицию."
       },
       "support": [
         {
@@ -161,8 +169,8 @@
     },
     {
       "text": {
-        "en": "If you find a tracker and this phone may be monitored, do not scan the tracker with this phone: take a photo with a safe device. If you do not think that the phone is monitored, take a photo of the tracker, hold the top of the iPhone near it and tap the notification: if information about the tracker opens, take a screenshot. Tell the police and keep the tracker for them, but read the next step before you move it.",
-        "ru": "Если нашли трекер, а за этим телефоном могут следить, не подносите к трекеру именно этот телефон: сфотографируйте трекер другим, безопасным устройством. Если слежки за телефоном не подозреваете, сфотографируйте трекер, поднесите к трекеру верхний край iPhone и коснитесь уведомления: если откроются сведения о трекере, сделайте снимок экрана. Сообщите в полицию и сохраните трекер для неё, но прежде чем уносить его, прочитайте следующий шаг."
+        "en": "If you find a tracker and this phone may be monitored, do not scan the tracker with this phone: use another, safe phone. Take a photo of the tracker, hold the top of the phone near it until a notification appears, and tap it. This works only with AirTag and compatible trackers. If information about the tracker opens, take a screenshot with the serial number and what it shows about the owner. If there is no harmless explanation for the tracker or you do not feel safe, tell the police and keep the tracker for them, but read the next step before you move it.",
+        "ru": "Если нашли трекер, а за этим телефоном могут следить, не подносите к трекеру именно этот телефон: возьмите другой, безопасный. Сфотографируйте трекер, держите рядом с ним верхний край телефона, пока не появится уведомление, и коснитесь его. Это работает только с AirTag и совместимыми трекерами. Если откроются сведения о трекере, сделайте снимок экрана с серийным номером и тем, что указано о владельце. Если безобидного объяснения нет или вы не чувствуете себя в безопасности, сообщите в полицию и сохраните трекер для неё, но прежде чем перемещать его, прочитайте следующий шаг."
       },
       "support": [
         {
@@ -181,8 +189,8 @@
     },
     {
       "text": {
-        "en": "While the tracker works, its owner can see where it is. Before you take it home or to a place that must stay secret, ask the police what to do with it. Disable it only when it is safe and you have saved photos of it: the owner then no longer sees its location and can notice this. The page with the tracker information usually has the instructions to disable it.",
-        "ru": "Пока трекер работает, владелец может видеть, где он находится. Прежде чем нести его домой или в место, о котором этот человек не должен знать, спросите в полиции, что с ним делать. Отключайте трекер, только когда это безопасно и вы уже сохранили его фотографии: владелец перестанет видеть его местоположение и может это заметить. Инструкция по отключению обычно есть на странице со сведениями о трекере."
+        "en": "While the tracker works, its owner may see where it is. Before you take it home or to a place that must stay secret, ask the police what to do with it. Disable it only when it is safe, if possible after you have saved photos of it: the owner then gets no new locations and can notice this. The owner still knows the places that they saw before. For AirTag and compatible trackers, the page with the tracker information can have the instructions to disable it.",
+        "ru": "Пока трекер работает, владелец может видеть, где находится трекер. Прежде чем нести его домой или в место, о котором этот человек не должен знать, спросите в полиции, что с ним делать. Отключайте трекер, только когда это безопасно, и по возможности сначала сохраните его фотографии: владелец перестанет получать новые данные о том, где трекер, и может это заметить. Места, которые он уже видел, останутся ему известны. Для AirTag и совместимых трекеров инструкция по отключению может быть на странице со сведениями о трекере."
       },
       "support": [
         {
@@ -197,8 +205,8 @@
     },
     {
       "text": {
-        "en": "The iPhone warns only about compatible trackers. Bluetooth, Location Services, Find My iPhone in System Services, and Tracking Notifications must be on, and Airplane Mode must be off. The alert comes only after the tracker has moved with you for some time away from its owner. If there is no alert, there can still be a tracker. A tracker that is away from its owner for some time can make a sound when it is moved: if you hear a sound that you do not know, check your things. If you turn off Bluetooth on your iPhone, the owner can still see where the tracker is.",
-        "ru": "iPhone предупреждает только о совместимых трекерах. Bluetooth, службы геолокации, «Найти iPhone» в системных службах и уведомления об отслеживании должны быть включены, а авиарежим выключен. Уведомление приходит, только когда трекер какое-то время движется с вами вдали от владельца. Даже если уведомления нет, трекер всё равно может быть рядом. Если трекер какое-то время был вдали от владельца, он может издать звук, когда его сдвинут: услышав незнакомый звук, проверьте свои вещи. Если выключить Bluetooth на iPhone, владелец всё равно сможет видеть, где трекер."
+        "en": "The iPhone warns only about compatible trackers. Bluetooth, Location Services, Find My iPhone in System Services, and Tracking Notifications must be on, and Airplane Mode must be off. Before you change these settings, think about your safety: this person may notice the change. The alert comes only after the tracker has moved with you for some time away from its owner. If there is no alert, there can still be a tracker. Some trackers that are away from their owner for some time can make a sound when they are moved: if you hear a sound that you do not know, check your things. If you turn off Bluetooth or Location Services on your iPhone, the owner can still see where the tracker is.",
+        "ru": "iPhone предупреждает только о совместимых трекерах. Bluetooth, службы геолокации, «Найти iPhone» в системных службах и уведомления об отслеживании должны быть включены, а авиарежим выключен. Прежде чем менять эти настройки, подумайте о своей безопасности: этот человек может заметить изменения. Уведомление приходит, только когда трекер какое-то время движется с вами вдали от владельца. Даже если уведомления нет, трекер всё равно может быть рядом. Некоторые трекеры, которые какое-то время были вдали от владельца, могут издать звук, когда их сдвинут: услышав незнакомый звук, проверьте свои вещи. Если выключить на iPhone Bluetooth или службы геолокации, владелец всё равно сможет видеть, где трекер."
       },
       "support": [
         {
@@ -216,13 +224,17 @@
         {
           "source": "applealert",
           "passage": "Disable an AirTag, set of AirPods, Find My network accessory, or compatible location-tracking device"
+        },
+        {
+          "source": "applecare",
+          "passage": "Safety considerations"
         }
       ]
     },
     {
       "text": {
-        "en": "Think about when the person knows where you are. If only when you are in the car, the tracker may be in it: the police or a car mechanic may be able to check. If always, the cause may be your phone, an item in your bag, or location sharing in an app or an account. For the phone and accounts, use the card “Someone watches you through your phone”.",
-        "ru": "Подумайте, когда именно человек знает, где вы. Если только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе. Если всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись. Для телефона и учётных записей откройте карточку «За вами следят через телефон»."
+        "en": "Think about when the person knows where you are. If they know it only when you are in the car, the tracker may be in it: the police or a car mechanic may be able to check. If they always know it, the cause may be your phone, an item in your bag, or location sharing in an app or an account. For the phone and accounts, use the card “Someone watches you through your phone”.",
+        "ru": "Подумайте, когда именно человек знает, где вы. Если ему это известно, только когда вы в машине, трекер может быть в ней: возможно, её смогут проверить в полиции или автосервисе. Если известно всегда, дело может быть в телефоне, вещи в сумке или доступе к геопозиции через приложение или учётную запись. Для телефона и учётных записей откройте карточку «За вами следят через телефон»."
       },
       "support": [
         {
@@ -237,8 +249,8 @@
     },
     {
       "text": {
-        "en": "Save evidence. Write down what happened and when. Keep messages, letters and parcels, and take screenshots. If you think that this phone is monitored, the person can see notes and screenshots on it: write on paper or on a safe device, and keep it where this person cannot get to it.",
-        "ru": "Сохраняйте доказательства. Записывайте, что и когда произошло. Храните сообщения, письма и посылки, делайте снимки экрана. Если думаете, что за этим телефоном следят, человек может увидеть в нём заметки и снимки экрана: пишите на бумаге или на безопасном устройстве и храните записи там, куда у него нет доступа."
+        "en": "Save evidence. If you think that this phone is monitored, do not make notes or screenshots on it, because the person can see them: write on paper or on a safe device. Write down what happened and when. Keep messages, letters and parcels. If you do not think that the phone is monitored, take screenshots. Keep all records where this person cannot get to them.",
+        "ru": "Сохраняйте доказательства. Если думаете, что за этим телефоном следят, не делайте на нём заметок и снимков экрана, потому что человек может их увидеть: пишите на бумаге или на безопасном устройстве. Записывайте, что и когда произошло. Храните сообщения, письма и посылки. Если не думаете, что за телефоном следят, делайте снимки экрана. Все записи храните там, куда у этого человека нет доступа."
       },
       "support": [
         {
@@ -261,8 +273,8 @@
     },
     {
       "text": {
-        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not confront the person who tracks you and do not answer them. But if sudden silence can be dangerous, first ask the police or a helpline for advice.",
-        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не вступайте в конфликт с тем, кто за вами следит, и не отвечайте ему. Но если внезапное молчание может быть опасно, сначала посоветуйтесь с полицией или линией помощи."
+        "en": "Report it to the police. Tell friends, neighbours and colleagues whom you trust, and ask them not to pass on information about you. Do not contact or confront the person who tracks you. Do not answer them either, but if sudden silence can be dangerous, first ask the police or a helpline for advice.",
+        "ru": "Сообщите в полицию. Расскажите друзьям, соседям и коллегам, которым доверяете, и попросите никому не передавать сведения о вас. Не связывайтесь с тем, кто за вами следит, и не выясняйте с ним отношения. На его сообщения и звонки тоже не отвечайте, но если внезапное молчание может быть опасно, сначала попросите совета в полиции или на линии помощи."
       },
       "support": [
         {
