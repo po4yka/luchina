@@ -1,5 +1,5 @@
 {
-  "content": "49cc25485ea2030e",
+  "content": "d9c10b84f2dad25f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -2183,6 +2183,369 @@
         },
         {
           "text": "Step 13, ru, low: 'С работодателем или тем, кто контролирует... с ними' uses a plural pronoun after two singular nouns joined by 'или'; the agreement is slightly awkward.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "49cc25485ea2030e",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope omits physical force or violence as a means of making someone work, listing only threats, deception, debt, or not letting the person leave. The source defines modern slavery and human trafficking as involving force, threat, or deception.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, en, low: In 'If you can, find it out before you need it', the pronoun 'it' comes right after the plural 'landmarks near you' and can briefly confuse a stressed reader trying to tell what it refers to. Repeating 'the address' would be clearer.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 1, both, low: The step narrows 'newspapers/magazines/mail' to 'an envelope' and omits the source tip to ask nearby people about your location if it is safe to speak with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: The step limits violence to 'the employer' rather than any violent situation or controller, and omits concrete examples of dangerous rooms (such as kitchens, bathrooms, garages, and basements) and safer places where a neighbor might see or hear an incident.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian text translates 'try to keep away from' as the stronger unconditional imperative 'избегайте' ('avoid'), and 'Доверяйте своему суждению' is a slightly unnatural calque of English 'Trust your own judgment'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, medium: The step instructs the reader unconditionally to 'report it to the police' if a child is exploited, whereas the source states that child exploitation needs to be reported as a child protection issue (and does not limit reporting to the police). It also omits calling the emergency number if the child is in immediate danger and does not account for readers who fear going to the police.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, both, low: Saying 'One sign is not always proof' alters the source condition that 'the presence or absence of any of the indicators is not necessarily proof', which could imply that two or more signs are always proof.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, ru, low: The phrasing 'угрожают вам или ей' uses 'ей' to refer to 'семье', which is clunky and could momentarily confuse a stressed reader into thinking it refers to a woman. Similarly, 'Просить его можно' uses an ambiguous pronoun 'его' for 'совета'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, high: The step changes a conditional suggestion ('If you save the hotline... consider saving it as a different name') into an unconditional command to save the helpline number under another name. Telling a reader whose phone may be checked or monitored to save the helpline number on their device can put them in danger.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, medium: When advising the reader to delete only help-related pages from browsing history, the step omits the source warning that deleting individual websites might not delete saved passwords or cookies (as well as browser cache and address-bar AutoComplete). It also omits the reminder to check that private browsing is still enabled each time you go online.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, ru, low: The English version says 'private browsing and deletion do not hide you', while the Russian narrows 'deletion' to 'очистка истории' ('clearing history').",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, both, medium: The phrase 'ask what is possible in yours' ('спросите, что возможно в вашей') is easily misunderstood by a stressed reader because 'your country' ('своей страны') earlier in the same step refers to the reader's home country, whereas 'yours' here means the country where they are currently staying.",
+          "resolution": "Clarified in the text. The meaning of the source did not change."
+        },
+        {
+          "text": "Step 5, both, low: The advice to ask a helpline or embassy before giving your name whether the conversation is confidential and whether it can affect your right to stay is not supported by the source passages. Also, 'contact the embassy or consulate of your country' does not clarify that this applies when you are abroad.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: None of the cited passages advise asking an embassy for advice first if you are afraid to go to the police. In addition, 'ask the helpline' drops the country-availability caveat used in step 5.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, both, low: The source passages do not mention telling an embassy if your passport is taken or withheld (only reporting to the police or asking a hotline how to protect documents), and 'the helpline' lacks a caveat that one may not exist in every country. The final sentence also narrows 'your passport and other documents' to just 'your passport'.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 7, ru, low: The Russian phrase 'в редких случаях, ради сохранности и если вы сами добровольно об этом попросили' awkwardly joins a prepositional phrase ('ради сохранности') and a subordinate clause ('если...') with 'и'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 8, ru, low: In 'сделайте копии документов: одну оставьте себе, другую отдайте', the singular feminine pronouns 'одну' and 'другую' disagree in number with the plural 'копии' (copies of multiple documents).",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 9, both, low: The step covers only a spoken danger code word ('when they hear it'), omitting the source recommendation to also set up a second code word meaning it is safe to talk and you are alone, non-spoken signals (such as hand signals, lights, or code messages), and examples of actions the trusted person should take.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: The step omits the instruction found in both sources to practice the departure or exit route with the children and to make sure they know who to call for help, not just how to call.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: 'Ask a helpline about a safe place to stay' presents helpline shelter referrals as generally available everywhere, without noting that helplines and shelter options depend on the country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The step tells the reader to notice at what times nobody watches them, omitting the source detail to also note for how long they are left alone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, ru, low: In Russian, 'повторите его в уме' ('repeat it in your mind') is awkward for mentally rehearsing a route you have never walked, unlike English 'go over it in your mind'. The sentence about children also awkwardly mixes 'как... и где...' with ', и что...' across the clause 'если начнётся насилие'.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 11, en, low: The English text uses 'it' three times ('put them in it too. Keep it where the employer will not find it') to refer back to 'a bag' across a long list of items and 'original documents', which is harder for a stressed reader to follow than the Russian wording ('Держите сумку').",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 12, both, medium: The instruction 'ask a helpline from another phone how to check' whether devices are tracked has no support in the passages and assumes that a helpline offering technical device checks is available in the user's country.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: Narrowing 'passwords for any accounts or profiles your trafficker can access' to 'passwords that they may know' changes the condition: an employer with access to a shared device, saved browser passwords, or spyware can access accounts even if they were never told the password.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 12, both, medium: The post-exit advice omits key safety measures present in both sources, including keeping doors locked, changing locks if the employer or controller has a key, blocking them on phone and social media, and considering changing your phone number.",
+          "resolution": "Not added. The step gives the first actions after the reader leaves. Locks, accounts and a longer plan are a separate topic for a helpline. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The details 'also from your own' (also slightly unidiomatic in English compared to 'even from your own') and 'In danger, you can switch the phone on again to call the emergency number' are not stated in the passages. In addition, telling the reader to keep threatening messages after telling them to switch off their phone does not clarify not to turn a potentially tracked phone back on just to check messages.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: The step alters the source order and conditions for talking with a person who asks for help: the source says to try speaking in person first, and only if that is not possible to speak by phone, ask if they are alone, and use yes/no questions until they say it is safe to talk freely. Treating in-person and phone as equal makes 'First ask if they are alone' confusing after 'only when nobody can watch or hear you', and omits both 'until they indicate it is safe to communicate more freely' and establishing safety words if they are alone.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, ru, low: The English says 'Do not confront the employer or anyone else who controls the person', whereas the Russian says 'Не говорите об этом с работодателем... и не выясняйте с ними отношения' ('do not talk about this with... and do not argue/have it out with them'), which is broader in meaning and uses an informal interpersonal idiom.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, both, low: Step 13 twice mentions contacting 'a helpline' without noting that a helpline may not exist in every country, and 'help them contact the police or a helpline' omits 'if they want to', which could momentarily clash with 'respect their decisions' for a stressed reader.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d9c10b84f2dad25f",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The card leaves out a way to learn your location: if it is safe, ask people nearby where you are.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card does not say to make sure that private browsing is still on each time you go online, so a reader can later browse in a normal window.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The card tells the reader to delete only the pages about help, but does not say that this may leave cookies or saved passwords behind.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, low: The advice to delete only single pages differs from two sources that say to clear the browser history after every session. The card follows the nidirect warning about suspicion, but the reader is not told that this choice leaves other traces, such as the cache.",
+          "resolution": "Not changed. The sources differ. The card follows the source that warns that a cleared history can be noticed."
+        },
+        {
+          "text": "Step 4, both, low: The step is very long and has several nested conditions (monitoring program, checked only device, pages already in the history), so a stressed reader can miss which case applies.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, both, low: The sentence about threats of deportation stands alone and does not say what follows for the reader; a frightened reader can take it as a confirmation of the risk and not as a control tactic.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, ru, low: The Russian text gives the purpose of the threat ('чтобы удержать человека', to hold the person), but the English text only says that people who control others often make it.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 9, both, low: Only a code word for danger is given. The source also advises a separate word that means that it is safe to talk and you are alone.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card tells the reader what to explain to children, but leaves out that the exit route should be practised with them.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: The card says to share the plan with a trusted person, but does not say to tell them when you plan to leave.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 11, both, low: The bank card is not in the list for the bag or among the items to secure, although the source names it as an important item.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: The instruction to ask a helpline from another phone how to check devices for tracking is not directly supported: the source only says to keep devices off until you can make sure that they are not tracked.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 12, both, low: In 'Do this from a device that they cannot check' ('Делайте это'), 'this' can refer to keeping the messages, changing the passwords, or both. Naming the password change would be clearer.",
+          "resolution": "Not changed. A safe device is correct for both actions, so each reading of the sentence is safe."
+        },
+        {
+          "text": "Step 13, both, low: For another person who is not in danger now, the card does not say to report at once, but the source says to alert law enforcement immediately if someone is still in the trafficking situation.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, both, low: 'Respect their decisions' comes without a link to the earlier instruction to call the emergency number or the police, so a reader can be unsure what to do if the person refuses help but is in danger.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, both, low: The advice to agree on safety words with the person who asks for help is missing.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, low: The Russian text also forbids talking about the matter with the employer ('Не говорите об этом с работодателем'), but the English text only says not to confront them. The Russian warning is wider.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, ru, low: After the singular 'с работодателем или тем, кто контролирует' the plural 'с ними' does not agree well, and 'выяснять отношения' is colloquial and can suggest a personal quarrel.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, ru, low: The phrase 'применяют насилие к вам или вашей семье либо угрожают вам или ей' is heavy, and 'ей' is easy to misread under stress.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 0, en, low: The scope names 'you or another person' for forced work but only 'you' for not being allowed to leave; the Russian text covers both people in both cases.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d9c10b84f2dad25f",
+      "findings": [
+        {
+          "text": "Step 0, both, low: The scope lists threats, deception, debt, and not being allowed to leave, omitting physical force or violence and abuse of vulnerability, which the source identifies as core ways people are controlled and exploited.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 0, both, low: Across Steps 2, 4, 7, 11, and 12, the card refers only to \"the employer\", which is narrower than the sources' \"trafficker\", \"controller\", \"partner/employer\", or \"recruitment agency\" and may confuse someone exploited by a recruiter, supervisor, or household member.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, en, medium: In English, \"If you can, find it out before you need it\" has an ambiguous pronoun \"it\" that a stressed reader could read as either the emergency number or the address, whereas the Russian \"узнайте его заранее\" unambiguously refers only to the address.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 1, both, medium: Although the card uses \"the emergency number\" for multi-country use, it never advises finding out and memorizing the local emergency number (or Embassy/Consulate contact details) in advance, which the source recommends for people in another country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 1, both, low: Calling the emergency number \"even if you do not know the address\" is not explicitly stated in the cited passages, and the location tips omit asking nearby people if safe, checking newspapers or magazines, and noting routes you travel.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 2, both, medium: Step 2 omits the source's concrete examples of dangerous rooms (kitchen, garage, bathroom, basement), the warning about rooms with hard surfaces, and examples of safer places where a neighbor might see or hear an incident (front room, yard, or apartment hallway).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 2, both, low: Step 2 narrows \"violent or explosive situations\" to \"If the employer becomes violent\" and changes \"focus on protecting\" to \"protect ... first\"; in Russian, \"избегайте\" drops English \"try to\" and \"Доверяйте своему суждению\" is a stiff calque that may read unnaturally under stress.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, ru, medium: \"Просить его можно, даже если этих признаков нет\" contains a Russian grammar and clarity error: \"просить\" with \"его\" reads like \"ask him\" rather than \"ask for advice\" (which requires genitive \"совета\" or a phrase like \"обратиться за советом\").",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, medium: \"One sign is not always proof\" narrows the source's condition that \"the presence or absence of any of the indicators is not necessarily proof\", which could imply multiple signs are always proof; it also narrows violence or threats against \"themselves or others\" to \"you or your family\".",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 3, both, medium: The child-exploitation sentence drops \"trafficked\" from the source's statement (\"Where children have been trafficked and exploited...\") and directs readers only to \"the police\", omitting child protection services, helplines, and any immediate-danger or safety caveat.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 3, ru, low: In Russian, \"применяют насилие к вам или вашей семье либо угрожают вам или ей\" is awkward because \"ей\" refers back to \"семье\" across intervening words, making it harder for a stressed reader to parse.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, high: Advising \"If there is no such program but your only device is checked, open pages about help only in a private browsing window and close it afterwards\" can put the reader in danger because an untrained person cannot reliably know whether spyware is installed on a checked device, and the source instead warns not to use a checked home device and to verify private browsing is still enabled every time.",
+          "resolution": "Not changed. The card gives a safe device as the first choice. Private browsing is only for the case without a monitoring program."
+        },
+        {
+          "text": "Step 4, both, medium: Step 4 omits key online-safety warnings from the sources: deleting individual sites may not delete cookies or saved passwords, clearing cookies can erase the abuser's saved logins and arouse suspicion, and browsers or email programs can leak activity via AutoComplete, chat logs, and auto-saved email address books.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 4, both, medium: Step 4 says to ask for help from a phone or computer \"when nobody can hear you\", omitting \"when nobody can see or watch you\", even though most of the step describes browsing, searching, and emailing on a screen.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 4, both, low: \"Search words can be stored separately: delete those about help too\" implies selective deletion of individual search terms, whereas the sources only describe clearing search history as a whole; also, spyware defeating private browsing and deletion is inferred rather than explicitly stated, and Russian \"очистка истории\" narrows English \"deletion\".",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, both, medium: The instruction to ask the helpline or embassy before giving your name whether the conversation is confidential and whether it can affect your right to stay is not directly supported in the passages, which only describe specific UK and US NGOs as confidential and separate from police or immigration authorities.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 5, both, medium: \"You can also contact the embassy or consulate of your country\" omits the condition \"if you are in another country\", which immediately follows \"even if nobody moved you to another country\" and can confuse a stressed reader who is in their own country.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 5, both, low: \"People who control others often threaten them with deportation\" adds the unsupported frequency word \"often\" (the source only gives deportation threats as an example of coercion), and the Russian \"Депортацией часто угрожают, чтобы удержать человека\" drops the subject and adds the purpose \"in order to hold/keep the person\".",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 6, both, low: Advising readers to ask \"the embassy\" or helpline for advice first if afraid to go to the police is not directly supported in the cited passages, which only mention specialized law-enforcement referrals from a hotline and embassies for returning home.",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 6, both, low: English \"go to the police\" can be read as physically going in person (whereas Russian starts with \"обратиться и в полицию\" before switching to \"идти в полицию\"), omits non-emergency phone reporting, and refers to \"the helpline or the embassy\" without repeating earlier country-availability caveats.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, both, low: Step 7 starts with \"your passport and other documents\", but its last sentence only mentions \"your passport\", omitting other identity documents; telling \"the embassy\" specifically when a passport is taken is also not directly stated in the cited passages.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 7, both, low: Including the \"safekeeping\" exception from an ILO business FAQ omits the source's points that access must be for any reason (not only visa extension) and that requiring management accompaniment undermines real access, which could make a coerced victim doubt whether an employer's \"safekeeping\" excuse is abusive.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 8, both, low: Step 8 does not specify which phone numbers to memorize and write down (such as the local emergency number, hotlines, Embassy/Consulate, and a trusted person) and omits \"or destroyed\" after \"your phone can be taken\".",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 9, both, medium: Step 9 omits the source's second safety word (meaning it is safe to talk and you are alone), non-verbal signals (code text message, hand signal, lights), and concrete examples of what the trusted person should do; \"when they hear it\" also restricts the signal to spoken use.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, medium: For readers with children, Step 10 omits both sources' instruction to practice the exit route or departure plan with the children and omits making sure children know who to call for help (not only how).",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, both, low: \"Violence can become worse when you leave\" omits \"or attempting to leave\"; the step also omits noting for how long you are left alone and telling a trusted person when you plan to leave, and \"Ask a helpline about a safe place to stay\" drops the caveat that helplines and shelters are not available in every country.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 10, ru, low: Russian \"повторите его в уме\" (\"repeat it in your mind\") differs slightly from English \"go over it in your mind\" and reads oddly when the reader has not walked the route first; the sentence about children also chains several subordinate clauses that can be harder to read under stress.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 11, both, low: Step 11 omits bank cards or bank-account access from the items to secure, and in English \"put them in it too\" places \"it\" far from \"bag\", which a stressed reader could momentarily misread.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 12, both, high: Step 12 omits important post-exit safety steps from the sources: keeping doors locked and changing locks if the employer/trafficker has a key, blocking their numbers and social media or changing your phone number, removing location tags on social media, protecting bank accounts/cards/IDs if they had access, and making a post-exit safety plan with children.",
+          "resolution": "Not added. The step gives the first actions after the reader leaves. Locks, accounts and a longer plan are a separate topic for a helpline. The owner decides."
+        },
+        {
+          "text": "Step 12, both, medium: \"Keep messages and voice messages with threats, and change the passwords... Do this from a device that they cannot check\" is ambiguous because \"Do this\" / \"Делайте это\" seems to apply to saving messages as well as changing passwords and does not warn against turning a potentially tracked phone back on to access messages; it also omits documenting other unwanted contact such as calls, showing up, or screenshots.",
+          "resolution": "Not changed. A safe device is correct for both actions, so each reading of the sentence is safe."
+        },
+        {
+          "text": "Step 12, both, low: \"ask a helpline from another phone how to check\" and \"In danger, you can switch the phone on again to call the emergency number\" are not explicitly supported in the cited passages (and assume a helpline exists and advises on device tracking); English \"also from your own\" is also slightly unnatural compared with \"even from your own\".",
+          "resolution": "Kept as advice of the card without a direct source, because it is low risk and does not conflict with a source. The owner decides."
+        },
+        {
+          "text": "Step 13, both, medium: Step 13 alters the source's order and conditions by treating in-person and phone talks equally (the source prefers speaking in person first, and by phone only if that is not possible), omitting \"until they indicate it is safe to communicate more freely\" for yes/no questions, and telling the reader to ask if the person is alone even after requiring that nobody can watch or hear them.",
+          "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
+        },
+        {
+          "text": "Step 13, both, medium: Step 13 omits the source's tips to establish safety words when the person is alone, reassure them they can reach out at any time, stay nonjudgmental, and ask about their safety concerns and wishes; also, \"In other cases, tell the police or a helpline\" can seem to conflict with \"respect their decisions\" if a person asks for help but does not want police involved.",
+          "resolution": "Not added. The card already gives a safe action, or the point is a detail or a separate topic. The owner decides."
+        },
+        {
+          "text": "Step 13, ru, medium: Russian differs in meaning from English and has a number-agreement error: English \"Do not confront the employer or anyone else who controls the person\" becomes \"Не говорите об этом с работодателем или тем, кто контролирует этого человека, и не выясняйте с ними отношения\" (adding a ban on mentioning it at all, using the awkward idiom \"выяснять отношения\", and using plural \"с ними\" for singular \"или\"-joined nouns); \"Дайте ему прервать разговор\" also reads awkwardly, and \"сам\" adds emphasis not in English.",
           "resolution": "Not changed. The wording is clear in the step, and it does not change the safe action."
         }
       ]
