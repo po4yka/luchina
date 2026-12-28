@@ -34,6 +34,15 @@
       "published": "2025-12-16",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cohome": {
+      "title": "Carbon monoxide: Preventing exposure",
+      "publisher": "Health Canada",
+      "url": "https://www.canada.ca/en/health-canada/services/air-quality/pollutants/carbon-monoxide/preventing-exposure.html",
+      "region": "CA",
+      "published": "2024-11-12",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -59,8 +68,8 @@
   "steps": [
     {
       "text": {
-        "en": "If somebody feels ill in a tent, awning, caravan or cabin where a flame, a stove or a barbecue is or was in use, get everyone out into the fresh air at once. Turn the appliance off if you can. Do not go back in until you have medical advice.",
-        "ru": "Если кому-то стало плохо в палатке, под тентом, в доме на колёсах или каюте, где горит или недавно горел огонь, горелка или мангал, сразу выведите всех на свежий воздух. Если можете, выключите прибор. Не возвращайтесь, пока не получите совет медиков."
+        "en": "If a carbon monoxide alarm sounds, or somebody feels ill in a tent, awning, caravan or cabin where a flame, a stove, a barbecue or a generator is or was in use, get everyone out into the fresh air at once. Do not go back in, even to turn the appliance off.",
+        "ru": "Если сработал датчик угарного газа или кому-то стало плохо в палатке, под тентом, в доме на колёсах или каюте, где пользуются или пользовались огнём, горелкой, мангалом или генератором, сразу выведите всех на свежий воздух. Не возвращайтесь, даже чтобы выключить прибор."
       },
       "support": [
         {
@@ -70,25 +79,41 @@
         {
           "source": "nico",
           "passage": "If affected, you should:"
+        },
+        {
+          "source": "cohome",
+          "passage": "Follow these steps if your carbon monoxide alarm sounds"
+        },
+        {
+          "source": "nico",
+          "passage": "Faulty gas cookers, appliances, or petrol-powered generators have led to carbon monoxide poisoning"
+        },
+        {
+          "source": "nhsco",
+          "passage": "do not go back into the affected building until you have got advice"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number if somebody finds it hard to breathe, is suddenly confused, has lost consciousness, feels weak, or has chest or muscle pain. Do not drive to hospital yourself: somebody else can drive, or call an ambulance. Then use the card “Carbon monoxide”.",
-        "ru": "Звоните в экстренную службу, если человеку трудно дышать, у него внезапно спуталось сознание, он потерял сознание, чувствует слабость либо у него болит грудь или мышцы. Не ведите машину в больницу сами: пусть вас отвезут, или вызовите скорую. Дальше действуйте по карточке «Угарный газ»."
+        "en": "Outside, call the emergency number. Then use the card “Carbon monoxide”, also if there is no signal. To get help without a signal, use the card “Signal for help”.",
+        "ru": "На улице звоните в экстренную службу. Затем действуйте по карточке «Угарный газ», даже если связи нет. Чтобы позвать помощь без связи, откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
           "source": "nhsco",
           "passage": "Immediate action required: Call 999 or go to A&E if:"
+        },
+        {
+          "source": "cohome",
+          "passage": "If your carbon monoxide alarm sounds"
         }
       ]
     },
     {
       "text": {
-        "en": "You cannot see or smell this gas. The signs are like flu or food poisoning: headache, dizziness, nausea or vomiting, weakness, tiredness, sleepiness, confusion, short breath, chest or muscle pain, a hot red face (harder to see on brown or black skin), loss of vision. The signs can come and go, and get better outside. If one of the signs of the step before is present, call the emergency number. With any other sign, get medical advice as soon as possible.",
-        "ru": "Этот газ нельзя увидеть или почувствовать по запаху. Признаки похожи на грипп или пищевое отравление: головная боль, головокружение, тошнота или рвота, слабость, усталость, сонливость, спутанность сознания, одышка, боль в груди или мышцах, лицо горит и краснеет (на тёмной коже это труднее заметить), потеря зрения. Признаки могут то появляться, то проходить и ослабевать на воздухе. При признаках из предыдущего шага звоните в экстренную службу. При любом другом как можно скорее обратитесь к медикам."
+        "en": "You cannot see or smell this gas. The signs are like flu or food poisoning: headache, dizziness, nausea or vomiting, tiredness, sleepiness, loss of vision. They can come and go, and get better outside. If someone finds it hard to breathe, is suddenly confused, feels weak, has chest or muscle pain or has passed out, call the emergency number at once. With any of these signs, get medical advice as soon as possible and do not drive yourself.",
+        "ru": "Этот газ нельзя увидеть или почувствовать по запаху. Признаки похожи на грипп или пищевое отравление: головная боль, головокружение, тошнота или рвота, усталость, сонливость, потеря зрения. Они могут появляться, проходить и ослабевать на воздухе. Если есть одышка, внезапная спутанность сознания, слабость, боль в груди или мышцах или обморок, сразу звоните в экстренную службу. При любом признаке как можно скорее обратитесь к медикам, за руль не садитесь."
       },
       "support": [
         {
@@ -98,13 +123,37 @@
         {
           "source": "nhsco",
           "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "nhsco",
+          "passage": "are finding it hard to breathe"
+        },
+        {
+          "source": "nhsco",
+          "passage": "have suddenly become confused"
+        },
+        {
+          "source": "nhsco",
+          "passage": "have lost consciousness"
+        },
+        {
+          "source": "nhsco",
+          "passage": "are feeling weak"
+        },
+        {
+          "source": "nhsco",
+          "passage": "have chest or muscle pain"
+        },
+        {
+          "source": "nhsco",
+          "passage": "Do not drive to A&E"
         }
       ]
     },
     {
       "text": {
-        "en": "Never take a portable stove, heater, gas lamp or barbecue into a tent, awning, caravan or cabin, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly.",
-        "ru": "Никогда не заносите переносную горелку, обогреватель, газовую лампу или мангал в палатку, под тент, в дом на колёсах или каюту, даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро."
+        "en": "Never use a portable stove, heater, gas lamp, barbecue or other appliance that burns fuel in a tent, awning, caravan or cabin. Do not take it inside, not even for a short time to get warm. An open flap, door or window is not enough. The gas can kill very quickly.",
+        "ru": "Никогда не пользуйтесь переносной горелкой, обогревателем, газовой лампой, мангалом или другим прибором на топливе в палатке, под тентом, в доме на колёсах или каюте. Не заносите их внутрь даже ненадолго, чтобы согреться. Открытого входа, двери или окна недостаточно. Газ может убить очень быстро."
       },
       "support": [
         {
@@ -118,6 +167,10 @@
         {
           "source": "chescamp",
           "passage": "Be carbon monoxide aware"
+        },
+        {
+          "source": "chescamp",
+          "passage": "fuel-burning equipment should never be used inside a tent, camper, or other enclosed shelter"
         }
       ]
     },
@@ -139,8 +192,8 @@
     },
     {
       "text": {
-        "en": "Cook outside, away from the tent, on a level surface. The fumes must not go into the tent. Leave at least {tents} metres between tents and caravans. Do not leave a lit barbecue alone, and do not go to sleep while it burns.",
-        "ru": "Готовьте на открытом воздухе, подальше от палатки, на ровной поверхности. Дым и газ не должны попадать внутрь. Между палатками и домами на колёсах оставляйте не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит."
+        "en": "Cook outside, away from the tent, on a level surface. The fumes must not go into a tent or any other closed shelter. Leave at least {tents} metres between tents and caravans. Do not leave a lit barbecue alone, and do not go to sleep while it burns.",
+        "ru": "Готовьте на открытом воздухе, подальше от палатки, на ровной поверхности. Дым и газ не должны попадать в палатки и другие закрытые укрытия. Между палатками и домами на колёсах оставляйте не меньше {tents} метров. Не оставляйте горящий мангал без присмотра и не ложитесь спать, пока он горит."
       },
       "support": [
         {
@@ -150,18 +203,26 @@
         {
           "source": "nico",
           "passage": "Advice when using a barbecue"
+        },
+        {
+          "source": "chescamp",
+          "passage": "the exhaust should not vent into enclosed shelters"
         }
       ]
     },
     {
       "text": {
-        "en": "Do not use candles in or near a tent, and do not smoke in it. Keep gas cylinders and flammable liquids outside the tent. Turn the gas off before you change a cylinder, and change it outdoors.",
-        "ru": "Не зажигайте свечи в палатке и рядом с ней и не курите внутри. Газовые баллоны и горючие жидкости держите снаружи. Перед заменой баллона перекройте газ и меняйте баллон на улице."
+        "en": "Do not use candles or any other open flame in or near a tent, and do not smoke in it. Keep gas cylinders and flammable liquids outside the tent. Turn the gas off before you change a cylinder, and change it outdoors.",
+        "ru": "Не пользуйтесь в палатке и рядом с ней свечами и другим открытым огнём и не курите внутри. Газовые баллоны и горючие жидкости держите снаружи. Перед заменой баллона перекройте газ и меняйте баллон на улице."
       },
       "support": [
         {
           "source": "chescamp",
           "passage": "fire safety tips"
+        },
+        {
+          "source": "chescamp",
+          "passage": "have any other kind of flame burning apparatus in or near to a tent"
         }
       ]
     },

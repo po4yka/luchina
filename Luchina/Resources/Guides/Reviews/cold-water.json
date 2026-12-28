@@ -1,5 +1,214 @@
 {
-  "content": "8a024b585d1d7708",
-  "checks": [],
+  "content": "da7311e230cce281",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "2b1109146b5c7600",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: The scope does not describe cold shock, repeat the no-entry warning or use a wider Russian title.",
+          "resolution": "No change. The scope only routes the reader; step 1 and the other card hold the content."
+        },
+        {
+          "text": "Step 1, both, 2 medium: The warning against thrashing is missing and the Russian prohibits fast swimming, not hard swimming.",
+          "resolution": "Corrected. Met Office says to fight the instinct to swim hard or thrash about. Both texts now say so."
+        },
+        {
+          "text": "Step 1, both, 1 medium: The card gives no duration for the first shock.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Disorientation and heart effects are not listed.",
+          "resolution": "No change. These are explanations; no action changes."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: \"Head above the water\" may make the reader hold the whole head out, and the Russian clause is abrupt.",
+          "resolution": "Corrected. Met Office page, RNLI quotation: tilt the head back with ears submerged. The wording now matches rip-current step 4."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Relaxing and using the hands are missing.",
+          "resolution": "No change. The step already says how to float and to control breathing."
+        },
+        {
+          "text": "Step 2, both, 1 high: The card does not say to keep clothes and shoes on in the water.",
+          "resolution": "Corrected. US Army: do not discard clothing, it gives warmth, including shoes. The sentence is added early, in step 2."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Holding on is limited to floating things and climbing onto them is not named.",
+          "resolution": "No change. The step already says to get as much of the body out of the water as possible."
+        },
+        {
+          "text": "Step 4, both, 2 high, 2 medium: Swim conditions, loss of muscle control and warning signs are not listed.",
+          "resolution": "No change. The step says to get out as soon as safely possible and limits swimming to a calm reader with a reachable safe place."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: The sources do not show that the knees-to-chest position is only for a life jacket, or give the alternative without one.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, en, 1 medium: The English does not say to press the arms to the body, the Russian does.",
+          "resolution": "Corrected. NWS: press both arms against your side. Only the English changes."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: The huddle lacks \"if possible\" and \"in the water\".",
+          "resolution": "No change. A reader in the water can only press close to people who are there and reachable."
+        },
+        {
+          "text": "Step 6, both, 1 high: The first call to the emergency number comes only after leaving the water.",
+          "resolution": "No change. Step 3 says to call for help, as Met Office does; a phone call from the water is not a realistic action."
+        },
+        {
+          "text": "Step 6, both, 2 high, 3 medium, 3 low: Gentle movement, monitoring, drying, core warming, arrhythmia reason, heat packs and Russian style are not covered.",
+          "resolution": "No change. The card is for the person who was in the water; the prohibitions are present and the Hypothermia card has the rest."
+        },
+        {
+          "text": "Step 6, both, 1 low: Hot drink and brisk walk are omitted.",
+          "resolution": null
+        },
+        {
+          "text": "Step 7, both, 8 medium, 4 low: Many preparation measures are missing.",
+          "resolution": "No change. This is advice for preparation; the step keeps the two main measures."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b72fef43c26663ea",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: Scope does not explain cold shock or repeat the no-entry warning.",
+          "resolution": "No change. The scope only routes the reader to the other card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 medium: No duration of the first shock.",
+          "resolution": "No change. Sources differ; already in owner-28 item 4."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium: Disorientation, heart effects and loss of muscle control are not listed.",
+          "resolution": "No change. Explanations; the actions on the card do not change. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 2 low: Floating and clothing details.",
+          "resolution": "No change. The head position follows the RNLI quotation and clothing is kept on. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Climbing onto objects and Russian verbs.",
+          "resolution": "No change. The reader holds on and gets out of the water as much as possible."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium: Conditions for swimming and warning signs.",
+          "resolution": "No change. The card limits swimming to calm breathing and a reachable safe place. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 1 medium: Posture split by life jacket is not in the sources.",
+          "resolution": "No change. Already in owner-28 item 5."
+        },
+        {
+          "text": "Step 5, en, 1 medium: The English text says to press the head out of the water.",
+          "resolution": "Corrected. NWS: keep your head out of the water. The English text now says the same as the Russian text."
+        },
+        {
+          "text": "Step 5, both, 2 low: Huddle condition and reason for the posture.",
+          "resolution": "No change. No action changes. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 1 high: The emergency call comes after leaving the water.",
+          "resolution": "No change. Step 3 says to call for help. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 2 high, 4 medium, 4 low: Rewarming details, monitoring and Russian style.",
+          "resolution": "No change. The card is for the person who was in the water; the prohibitions are there and the Hypothermia card has the rest. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 1 low: Hot drink and brisk walk are omitted.",
+          "resolution": "No change. Sources differ; already in owner-28 item 5."
+        },
+        {
+          "text": "Step 7, both, 7 medium, 3 low: Preparation measures are missing.",
+          "resolution": "No change. Preparation advice; life jacket and dressing for the water stay. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "da7311e230cce281",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 low: After a boat capsizes, the source says to try to get up on the boat, because water takes heat 25 times as fast as air; the card only says to get as much of the body out as possible.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: There is no warning that muscle control in arms and hands can be lost quickly in cold water, which is why self-rescue must not be delayed or overestimated.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: Using the hands to help stay afloat is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The advice to warm the trunk first, not hands and feet, and the reason (rapid warming may cause dangerous heart rhythms) are missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Preparation advice is missing: check weather and water temperature, tell someone your plan, carry a beacon or VHF radio, and do not go alone.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "da7311e230cce281",
+      "findings": [
+        {
+          "text": "Card, both, 3 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 3 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 2 high: Checks of the breathing and the order of warming are left out.",
+          "resolution": "No change. This card is for the person in the water; the card “Hypothermia” is for the care of others."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 6 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

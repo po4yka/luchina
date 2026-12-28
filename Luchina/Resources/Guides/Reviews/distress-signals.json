@@ -1,5 +1,181 @@
 {
-  "content": "fb4f2aee2f63a951",
-  "checks": [],
+  "content": "3d0bf96437f3d6e6",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e6b4023eca5fa9cb",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: The scope is limited to no hearing or no signal and the Russian opening is stiff.",
+          "resolution": "No change. A reader with a working phone calls anyway and the sentence is understandable."
+        },
+        {
+          "text": "Step 1, both, 1 high: No check for immediate danger although later steps say to stay.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, 1 medium: No first aid before communication.",
+          "resolution": "No change. Content of the first aid cards."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium: Calling twice, another network's coverage and its general availability.",
+          "resolution": "No change. «Сначала» gives the order, and 'can use another network' promises nothing; step 2 covers a failed call."
+        },
+        {
+          "text": "Step 1, both, 2 high, 1 medium, 1 low: Australian retry and dialling rules and the British police routing are omitted.",
+          "resolution": "No change. National procedures do not belong in an international card."
+        },
+        {
+          "text": "Step 1, both, 1 high, 7 medium, 4 low: More report details, other phones, other places and other ways to call.",
+          "resolution": "No change. The step keeps the details that change the response; the operator asks for the others."
+        },
+        {
+          "text": "Step 1, en, 1 medium: 'How many people are with you' can leave out the caller, unlike «сколько вас».",
+          "resolution": "Corrected. Mountain Rescue asks for the number of people in the party."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 low: Text to the emergency number is not available everywhere and the British service needs registration.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: The British message format, weak against no signal and the Russian wording.",
+          "resolution": "No change. 'May be enough' is what the source says and «связи может хватить» is correct Russian."
+        },
+        {
+          "text": "Step 3, both, 5 medium, 1 low: Messaging devices, no recall, registration, subscription and the order after calls.",
+          "resolution": "No change. Device details and preparation; the step already says when to use the beacon and to leave it on."
+        },
+        {
+          "text": "Step 3, both, 1 high: The reader can switch on the beacon and then walk to an open place.",
+          "resolution": "Corrected. Mountaineering Scotland says not to move from the location once the beacon is triggered, so the step now says to do it under open sky."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: The sources give different signal patterns and intervals.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Use only when other contact fails, the word 'torch' and short Russian.",
+          "resolution": "No change. The scope covers the first; the wording is understandable."
+        },
+        {
+          "text": "Step 5, both, 1 low: The direction finding is said of all signals.",
+          "resolution": "No change. Torch and whistle are both in the source paragraph."
+        },
+        {
+          "text": "Step 5, ru, 1 low: «Могут найти направление» does not say which direction.",
+          "resolution": "Corrected. Mountain Rescue says the blasts may be a direction finder; the Russian now says rescuers can tell where you are."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 6 low: Order of visual signals, letter size, contrast, mirror pattern and other materials.",
+          "resolution": "No change. The reader does the same actions; the size rule is not weaker than the source and the rest is detail."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium: Staying in place comes late, is conditional and has no shelter advice.",
+          "resolution": "No change. Step 7 gives the Mountain Rescue rule with its condition; staying when lost is in the card 'Lost outdoors' and shelter in the shelter card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3d0bf96437f3d6e6",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium, 1 low: Scope is narrow and the Russian wording stiff.",
+          "resolution": "No change. A reader with a working phone calls anyway. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 high: No check for immediate danger.",
+          "resolution": "No change. Already in owner-28 item 21. Note for the owner: Mountaineering Scotland does say to make the situation safe."
+        },
+        {
+          "text": "Step 1, both, 2 high, 10 medium, 4 low: Order, networks, retry, routing and further report details.",
+          "resolution": "No change. 'First' gives the order, step 2 covers a failed call, and national procedures do not belong in an international card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 3 medium: Other phones, places and ways to call.",
+          "resolution": "No change. Not needed for the card to be safe. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 2 high: Text to the emergency number is not available everywhere.",
+          "resolution": "No change. Already in owner-28 item 22; the card names registration."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 2 low: Message format and Russian wording.",
+          "resolution": "No change. The wording is understandable and follows the source. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 4 medium, 1 low: Beacon registration, subscription and order.",
+          "resolution": "No change. Device preparation; the step says when to use the beacon and to leave it on. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Sources give different signal patterns.",
+          "resolution": "No change. Already in owner-28 item 1."
+        },
+        {
+          "text": "Step 4, both, 3 low: Long flashes and wording of torch and whistle.",
+          "resolution": "No change. Understandable; no wrong action."
+        },
+        {
+          "text": "Step 5, both, 1 medium: 'Continue until somebody gets to you' comes before later steps.",
+          "resolution": "No change. Cards are read as a whole; signalling on does not cause harm."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 3 low: Details of visual signals.",
+          "resolution": "No change. The reader does the same actions; 3 m per letter is not weaker than the source. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 2 high, 2 medium, 1 low: Staying put is late, conditional and without shelter advice.",
+          "resolution": "No change. Step 7 gives the Mountain Rescue rule; lost and shelter cards cover the rest. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3d0bf96437f3d6e6",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: The text-message advice comes from the UK service only. The card implies it works everywhere and needs registration only 'in some countries', and it does not say that the text may not arrive at all, so a reader may think help has been alerted and stop trying.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, 1 medium: When there is no signal, the advice to consider moving to another place to phone (such as higher ground) is missing.",
+          "resolution": "No change. A move can also put the reader in danger, and the source only says to consider it."
+        },
+        {
+          "text": "Step 7, both, 1 medium: Staying put is advised only after rescuers were told the position (or a beacon was switched on). A lost person with no signal is not told to stay where they are, which two sources advise.",
+          "resolution": "No change. Step 7 follows Mountain Rescue. The card for a lost person says to stay in place without a signal."
+        },
+        {
+          "text": "Step 1, both, 1 low: The retry method is missing: hang up after about 5 seconds, then on later tries wait up to 60 seconds while the phone finds another network. Trying a landline or Wi-Fi calling is also missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The passages also give three of anything as a distress signal; the card gives only six per minute and does not say that three may be used or heard elsewhere.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Signal fires (with fire safety), and lying down with arms and legs spread when an aircraft is overhead, are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: 'Bright things that you do not need for warmth' adds a condition that the passages do not state.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Keeping warm, dry and sheltered while waiting is not mentioned; help may take several hours.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
