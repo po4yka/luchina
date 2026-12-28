@@ -1,5 +1,5 @@
 {
-  "content": "87bd64de6a637a40",
+  "content": "5243ff77335e3b65",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -244,7 +244,7 @@
         },
         {
           "text": "Step 7, ru, low: 'Даже если вы уже встречались' omits 'in real life' and can be read as 'even if you were already dating'. 'Уже виделись лично' gives the English meaning clearly.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "resolution": "Corrected. The Russian step now speaks about a meeting in person."
         },
         {
           "text": "Step 8, ru, low: The Russian 'Перед поездкой' and 'едете' refer to travel by transport, while the English 'where you go' and the scope also cover walking. The cited advice comes from the section 'On foot'.",
@@ -252,6 +252,39 @@
         },
         {
           "text": "Step 8, both, low: For a person who is alone on the way, the card does not say to go to a shop or another place with people when they feel at risk. Step 6 mentions only the staff, who are not present on a street.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5243ff77335e3b65",
+      "findings": [
+        {
+          "text": "Step 5, both, low: For a person who feels unwell after a drink, the step names only the staff, a trusted person and another card, not the emergency number for serious signs. The source says that spiking can make a person seriously ill.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 5, both, low: The instruction to get medical help through the staff or a trusted person is not in the passages given for this card; the excerpts have only the list of signs and the statement that it is not the person's fault.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, both, low: \"Agree when you will call\" is not in the passages, which say to tell someone when to expect you home. The card also does not say what the trusted person should do if the call does not come.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 4, both, low: The source tells the reader not to accept a ride to the meeting. The card extends this to the way home, which is a sensible precaution but goes further than the cited text.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 1, both, low: The card limits the private details to the home address, workplace and bank details. The source also names the surname, email address and phone numbers, and advises to stay on the site or app for messages.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 6, both, low: The card says that the reader can leave, but omits that the reader can change their mind and stop at any time if the date goes further than expected.",
           "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
         }
       ]

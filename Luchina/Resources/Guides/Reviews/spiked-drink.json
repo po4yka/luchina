@@ -1,5 +1,5 @@
 {
-  "content": "2edc2c3405f2aa46",
+  "content": "0ce3e35862fe980a",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -227,7 +227,7 @@
         },
         {
           "text": "Step 6, both, low: For drowsiness step 6 says to go to a hospital, but step 3 says to call the emergency number for a very sleepy person. A stressed reader can find the limit between the two unclear, and step 6 does not refer back to the emergency number.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "resolution": "Corrected. Step 6 now repeats the emergency call for the signs of step 3, and step 3 now speaks about a state that quickly gets worse."
         },
         {
           "text": "Step 6, both, low: The self-care advice omits water and the avoidance of caffeine. The rule against drugs that a doctor did not prescribe can also seem to forbid paracetamol, which the same list permits for headache.",
@@ -259,6 +259,47 @@
         },
         {
           "text": "Step 5, ru, low: 'Ехать домой' means to travel by vehicle, while the English 'go home' covers every way of going home.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0ce3e35862fe980a",
+      "findings": [
+        {
+          "text": "Step 6, ru, medium: The Russian text forbids all medicines without a doctor's prescription (\"лекарства без назначения врача\"), while the English says \"drugs that a doctor did not prescribe\", which can be read as recreational drugs. The Russian reading conflicts with the same leaflet, which recommends paracetamol for headache.",
+          "resolution": "No change. The words follow the source: “Avoid drugs that are not prescribed by a doctor”."
+        },
+        {
+          "text": "Step 6, both, low: The self-care list omits drinking water and avoiding caffeinated drinks, which stand next to the alcohol advice in the source.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 1, both, low: The card does not say to tell the emergency service that a spiked drink is suspected, although the source asks for this in the call for an unconscious person.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: The call to the emergency number for a very sleepy person or slow breathing comes last, after the general advice and a long list of signs. A stressed reader can miss the most urgent part of the step.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, both, low: The card tells the reader to ask the police or a doctor about a test, but does not say that hospitals do not routinely test and that treatment is based on symptoms. A reader can expect a confirmation that the emergency department usually cannot give.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The warning not to rely on self-testing kits is missing; the source says that they may be less effective and may weaken a case.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 0, both, low: The scope covers a drug given in another way, but no step addresses a suspected injection; the steps speak only about a drink and general symptoms.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, ru, low: \"Плохая координация или зрение\" is a clumsy pairing under one adjective of a different gender; \"плохая координация, ухудшение зрения\" is correct and clearer.",
           "resolution": "No change. The wording is clear in the context of the step."
         }
       ]

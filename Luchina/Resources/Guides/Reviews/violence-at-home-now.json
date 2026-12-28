@@ -1,5 +1,5 @@
 {
-  "content": "602193a4bbab593e",
+  "content": "dc133ef620b573e2",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -204,7 +204,7 @@
         },
         {
           "text": "Step 7, ru, low: English says 'get medical help as soon as possible' after pressure on the neck, but Russian says 'обратитесь к врачу', which can be understood as an ordinary visit to a doctor. 'Обратитесь за медицинской помощью' is closer.",
-          "resolution": "No change. The wording is clear in the context of the step."
+          "resolution": "Corrected. The Russian step now says to get medical help."
         },
         {
           "text": "Step 7, both, low: The advice to ask the doctor to write down the injuries is not directly in the passages. The source tells the victim to keep a record of symptoms and injuries, also without a doctor.",
@@ -229,6 +229,55 @@
         {
           "text": "Step 8, both, low: The step warns about phone bills and shared phones, but not that a person with access to the phone can see visited websites and that the history cannot be cleared completely.",
           "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dc133ef620b573e2",
+      "findings": [
+        {
+          "text": "Step 7, both, medium: The step gives no emergency number for a serious injury or for danger signs after pressure on the neck, such as difficulty breathing or swallowing, weakness or confusion. The source says to call in an emergency and to seek immediate help if symptoms get worse; here this depends on opening another card.",
+          "resolution": "No change. The linked card gives this information."
+        },
+        {
+          "text": "Step 8, both, medium: The card recommends a safety plan but does not give the reason: an abuser often strikes back when they believe that the victim is leaving. Without this warning a reader may announce or show the plan to leave.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: The step warns about phone bills and a shared phone, but not that a person with access to the phone or computer can see the visited websites and that the history cannot be cleared completely.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 3, both, low: \"Call as soon as you can\" does not say to call when it is safe or out of the other person's hearing. A stressed reader can call in front of the abuser, although step 4 partly covers this.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 5, both, low: The source gives the safe place for children as something to plan in advance. As an instruction during the incident it has no condition such as \"if they can get there safely\", and its relation to step 1 (leave with the children) is not stated.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The advice to ask the doctor to write down the injuries is not in the cited passages; the text of the cited safety plan section is cut. The nearest support is the advice to keep a record of injuries and copies of medical reports.",
+          "resolution": "No change. The full source page supports this. The check material did not contain that section."
+        },
+        {
+          "text": "Step 4, both, low: \"Each country has its own rules\" and \"Do not rely on a silent call\" are not stated in the passage, which describes only the British procedure. The caution is safe but has no direct support.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 2, both, low: The limit to a window on the ground floor is an addition; the source says a window or a door that leads outside. It is a safe restriction but not in the passages.",
+          "resolution": "No change. The step is more general or more careful than the source on purpose, because the card is for many countries and situations."
+        },
+        {
+          "text": "Step 3, ru, low: \"Сообщите так тому, кто вызовет помощь за вас\" is unclear: \"так\" has no clear reference and the object is missing. \"Подайте его тому, кто сможет вызвать помощь\" would match the English.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 8, ru, low: \"Общий телефон может проверить другой человек\" reads as any other person, while the English \"the other person\" points to the abuser. The warning is weaker in Russian.",
+          "resolution": "No change. The wording is clear in the context of the step."
         }
       ]
     }
