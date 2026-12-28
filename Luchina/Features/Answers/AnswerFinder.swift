@@ -226,6 +226,8 @@ final class AnswerFinder {
 
     /// The work continues without its result after the time limit.
     private nonisolated static func limited<Value: Sendable>(_ time: Duration, _ work: @escaping @Sendable () async -> Value) -> Task<Value?, Never> {
+        // Without time there is no result, also if the work is as fast as the clock.
+        guard time > .zero else { return Task { nil } }
         let (results, report) = AsyncStream.makeStream(of: Value?.self)
         let task = Task { report.yield(await work()) }
         return Task {

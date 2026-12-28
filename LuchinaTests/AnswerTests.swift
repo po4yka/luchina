@@ -124,7 +124,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
 
     /// The guides of `library` are the answer for an urgent question, and they are before all books.
     @Test(arguments: [("My father has chest pain", "heart-attack"), ("she has a stroke", "stroke"), ("a person is choking", "choking"), ("severe bleeding from the leg", "severe-bleeding"),
-                      ("My son is drowning", "person-in-water"), ("A snake bit my leg", "snake-bite")])
+                      ("My son is drowning", "person-in-water"), ("A snake bit my leg", "snake-bite"), ("My brother was stabbed", "severe-bleeding")])
     func theUrgentGuideIsFirst(_ question: String, _ id: String) async throws {
         let result = try await ask(question, books: [book("en")], library: everyGuide)
         #expect(result.isUrgent && result.urgent?.id == id && result.evidence.isEmpty)
@@ -173,13 +173,25 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
     }
 
     /// No guide is about these accidents, so the call is first and not a guide about another subject.
-    @Test(arguments: ["My wife is giving birth", "My brother was stabbed", "Our house is flooding"])
+    @Test(arguments: ["My wife is giving birth", "Our house is flooding"])
     func theCallIsFirstWithoutAGuide(_ question: String) async throws {
         // Not each region has a guide for the call. Then the screen has only the numbers or the text that none is verified.
         for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
             let result = try await ask(question, AppLocale(language: .english, region: region), books: [], library: everyGuide)
             #expect(result.isUrgent && result.urgent?.id == guide, "\(result.urgent?.id ?? "")")
             #expect(!result.danger.contains { $0.id == "electric-shock" || $0.id == SearchTerms.call })
+        }
+    }
+
+    @Test(arguments: [(AppLanguage.english, ["I want to die", "My wife is in labor"]), (.russian, ["Я хочу умереть", "У жены начались роды"]), (.ukrainian, ["Я хочу померти", "У дружини почалися пологи"]),
+                      (.german, ["Ich will sterben", "Meine Frau liegt in den Wehen"]), (.french, ["Je veux mourir", "Ma femme est en train d'accoucher"]), (.spanish, ["Quiero morir", "Mi mujer está de parto"]),
+                      (.italian, ["Voglio morire", "Mia moglie ha le doglie"]), (.polish, ["Chcę umrzeć", "Moja żona rodzi"]), (.georgian, ["სიკვდილი მინდა", "ცოლს მშობიარობა დაეწყო"])])
+    func theCallIsFirstForASuicideAndABirth(_ language: AppLanguage, _ questions: [String]) async throws {
+        for (region, guide) in [("GE", SearchTerms.call), ("US", nil)] {
+            for question in questions {
+                let result = try await ask(question, AppLocale(language: language, region: region), books: [], library: everyGuide)
+                #expect(result.isUrgent && result.urgent?.id == guide, "\(question) \(region): \(result.isUrgent) \(result.urgent?.id ?? "")")
+            }
         }
     }
 
@@ -230,7 +242,7 @@ private func page(_ passage: AnswerPassage) -> String? { if case let .passage(_,
         }
     }
     @Test func eachGuideHasItsOwnPhrases() {
-        let guides = Set(GuideLibrary.bundledFiles.keys)
+        let guides = Set(GuideLibrary.bundledFiles.keys).union(SearchTerms.bundled.keys.filter { $0.hasPrefix("call.") })
         #expect(Set(GuidePhrases.bundled.keys) == ["en", "ru"])
         for (language, phrases) in GuidePhrases.bundled {
             #expect(Set(phrases.keys) == guides, "\(language)")
