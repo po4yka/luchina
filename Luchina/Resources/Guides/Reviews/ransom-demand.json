@@ -1,0 +1,138 @@
+{
+  "content": "e1c4e96e1876e531",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "6933e0217a296708",
+      "findings": [
+        {
+          "text": "The sources differ about the end of the call. RCMP says to hang up and call the person. The FBI says to stay on the line and use another phone. BKA says to listen and agree on the next call. The card asks for time, agrees on the next call and then ends the call if no other check is possible.",
+          "resolution": "The sources differ. On 2026-12-27 the owner decided to keep the order on the card: ask for time, agree on the next call, end the call and check. This is not an approval of the card."
+        },
+        {
+          "text": "The reviewer did not receive page 38 of the BKA brochure, so the steps about the next call, notes and recording had no evidence.",
+          "resolution": "The page was in the source but not in the review file. It supports the steps. The next review received it."
+        },
+        {
+          "text": "The iPhone does not record calls in all countries.",
+          "resolution": "Added from the Apple page."
+        },
+        {
+          "text": "The signs of a scam were categorical, although real kidnappers can also demand secrecy.",
+          "resolution": "The card now says “possible signs” and names this fact (BKA, page 37)."
+        },
+        {
+          "text": "Missing: a call back from the person’s own phone, false numbers, payment details, cash delivery.",
+          "resolution": "Added from the FBI, IC3 and RCMP pages."
+        },
+        {
+          "text": "The advice to say the code word aloud and not to write it in the app has no source.",
+          "resolution": "The code word comes from the IC3 page. To say it aloud and to keep it out of the app is a decision of the project, not advice from a source."
+        },
+        {
+          "text": "Several Russian phrases were unclear.",
+          "resolution": "Corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "87cc334a07826889",
+      "findings": [
+        {
+          "text": "The card did not say what to do if the person is safe.",
+          "resolution": "Added: stop the contact and report the scam to the police (RCMP, IC3)."
+        },
+        {
+          "text": "The voice can be a recording, and the card did not say how to check a photo.",
+          "resolution": "Added from BKA, page 38, and IC3."
+        },
+        {
+          "text": "The steps for the call came after the end of the call, and some fit only a voice call.",
+          "resolution": "The steps now name calls and messages and say when to call the police."
+        },
+        {
+          "text": "“Do not pay” had no time limit.",
+          "resolution": "The card now says “for now”, as BKA does with “at this point”."
+        },
+        {
+          "text": "The card omits the rules for a paper letter and for e-mail.",
+          "resolution": "Left out on purpose. The scope is a call or a message."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "1d195fcfa387111e",
+      "findings": [
+        {
+          "text": "The call to the police depended on the result of the check. BKA says to inform the police immediately.",
+          "resolution": "Corrected. The call no longer waits for contact with the person."
+        },
+        {
+          "text": "Transfers and gift cards were not named.",
+          "resolution": "Added from RCMP."
+        },
+        {
+          "text": "The conflict about the end of the call is not visible on the card.",
+          "resolution": "The owner decided to keep the order on the card. See the first round."
+        },
+        {
+          "text": "The recording of a voice had no citation, and a Russian phrase about photos was confusing.",
+          "resolution": "Corrected."
+        },
+        {
+          "text": "The rules for a paper letter and other small details are missing.",
+          "resolution": "Left out on purpose. The scope is a call or a message."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e1c4e96e1876e531",
+      "findings": [
+        {
+          "text": "The call to the police comes after the check, and both need a second phone.",
+          "resolution": "Step three says to call immediately and not to wait for the result of the check."
+        },
+        {
+          "text": "“Do not send money” is absolute, but RCMP says this for suspicious calls.",
+          "resolution": "Kept. BKA also says to make no promises at this point, and the police advise on the next steps."
+        },
+        {
+          "text": "The warning that criminals use a time when the person cannot be reached is missing.",
+          "resolution": "Left out. The card says that the demand can be false and that the police must check."
+        },
+        {
+          "text": "The rules for a letter and an e-mail are missing.",
+          "resolution": "Left out on purpose. The scope is a call or a message, and the card says to keep all messages."
+        },
+        {
+          "text": "“Not available in all countries” can be read as available in none.",
+          "resolution": "Kept. The usual meaning is clear, and the Russian text agrees with it."
+        },
+        {
+          "text": "“Say it aloud” and “do not write it in this app” have no source.",
+          "resolution": "The code word comes from the IC3 page. To say it aloud and to keep it out of the app is a decision of the project, not advice from a source."
+        },
+        {
+          "text": "Smaller details and signs are missing.",
+          "resolution": "Left out on purpose, as in the earlier rounds."
+        }
+      ]
+    }
+  ],
+  "decision": null
+}

@@ -1,5 +1,5 @@
 {
-  "content": "53c059fd6c45bc31",
+  "content": "8120077fdcc3a0eb",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -29,6 +29,335 @@
       "date": "2026-12-26",
       "content": "53c059fd6c45bc31",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "53c059fd6c45bc31",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope did not say either symptom and had an implicit age limit in Russian.",
+          "resolution": "Corrected. Scope rewritten with the age in both sentences. Source: NHS D&V, introduction."
+        },
+        {
+          "text": "Step 1, both, 3 high: Yellow-green vomit, lips, tongue, blotchy skin, sleepiness and unusual response were missing.",
+          "resolution": "Corrected. Steps 1 and 2. Sources: both NHS pages, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, medium: The card makes a stiff neck alone an emergency criterion. The source specifies a stiff neck together with pain when looking at bright lights, and the card omits the light-related symptom.",
+          "resolution": "No change, left out on purpose. The card stays stricter than the source on purpose: a stiff neck alone and pain from bright light alone each lead to a call, until the owner decides. NHS High temperature in children also names a stiff neck alone. Source: NHS D&V, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 2 low: Russian stiff neck and pain wording, conditions for cold skin and breathing and poisoning were inexact.",
+          "resolution": "Corrected. Steps 1 and 2. Sources: both NHS pages, Immediate action required."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the source's practical explanation of severe pain, such as pain that makes thinking, talking, sleeping or moving very difficult. An untrained reader may have difficulty judging the emergency threshold.",
+          "resolution": "No change, left out on purpose. Left out for length: the description of severe pain explains a word."
+        },
+        {
+          "text": "Step 1, both, medium: No transport advice.",
+          "resolution": "Corrected. Step 2."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to bring any medicines the person takes is missing.",
+          "resolution": "No change, left out on purpose. Left out for length: medicines to bring are preparation."
+        },
+        {
+          "text": "Step 1, 2, 4, both, 3 high, 1 medium: No separate cholera advice.",
+          "resolution": "Corrected. Step 3 starts rehydration at once, continues despite vomiting, seeks care fast and gives the WHO emergency signs; step 5 says water alone is not enough. Source: WHO cholera."
+        },
+        {
+          "text": "Step 2, both, 2 medium, 1 low: Small sips after vomiting, safe water and how much were missing.",
+          "resolution": "Corrected. Step 4. Sources: NHS Dehydration, treat; WHO cholera."
+        },
+        {
+          "text": "Step 2, both, medium: The blanket ban on juice and fizzy drinks follows the NHS general advice but conflicts with WHO's examples of alternative fluids for suspected cholera. The card does not explain the different circumstances or how this ban relates to the fallback in step 4. NHS: no juice or fizzy drinks. WHO cholera: juice and soda listed as other fluids. Kept NHS (step 4). Sources: NHS D&V, Don't; WHO cholera, what should I do.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 2 medium, 2 low: The powder step did not say to drink it, omitted minerals and the pharmacist.",
+          "resolution": "Corrected. Step 5; minerals and the pharmacist are left out for length. Source: NHS Dehydration, pharmacist. The Russian \"порошок для регидратации\" is for a drink as the step says."
+        },
+        {
+          "text": "Step 4, both, medium: The home-made solution recipe and fallback instructions come from guidance specifically about cholera. The card presents them as general treatment for all diarrhoea, vomiting and dehydration without identifying that limitation in the supplied evidence.",
+          "resolution": "No change, left out on purpose. The recipe comes from cholera guidance, but it is the only recipe of the sources and Healthdirect gives the same quantities for dehydration. The owner file says so. Source: WHO cholera, ORS."
+        },
+        {
+          "text": "Step 4, both, 2 medium: The fallback allowed any drink and it was not clear when it applies.",
+          "resolution": "Corrected. Step 7. Source: WHO cholera, ORS."
+        },
+        {
+          "text": "Step 4, both, low: The parenthetical «0.5» or «0,5» repeats the salt quantity without repeating its unit. A stressed reader could mistake it for an additional amount, while the spoken version gives the quantity only once.",
+          "resolution": "Corrected. Step 6 no longer has a number in brackets; it says level spoons and half a spoon of salt. Sources: WHO cholera, ORS; WHO position paper (level)."
+        },
+        {
+          "text": "Step 5, both, 3 high, 1 medium: Urgent signs waited for rehydration and missed tiredness, heart rate, tears and frequency.",
+          "resolution": "Corrected. Steps 8 and 9. Source: NHS Dehydration, Urgent advice."
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium, 2 low: Bleeding from the bottom, urgency for duration, repeated vomiting and Russian wording.",
+          "resolution": "Corrected. Step 9. Source: NHS D&V, Call 111 now if."
+        },
+        {
+          "text": "Step 6, both, 2 high: No limits for anti-diarrhoea medicine and aspirin.",
+          "resolution": "Corrected. Step 10. Source: NHS D&V, Don't."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 1 low: Risk groups incomplete and the advice was optional in Russian and too strict in English.",
+          "resolution": "Corrected. Step 11. Sources: NHS D&V, pharmacist; NHS Dehydration, Causes."
+        },
+        {
+          "text": "Step 6, both, low: The card omits the suggestion to avoid fatty or spicy food if helpful and the advice to give small children their usual diet.",
+          "resolution": "Corrected. Food and rest advice is left out for length. Source: NHS D&V, Do."
+        },
+        {
+          "text": "Step 7, both, 4 medium, 1 low: Hygiene was short.",
+          "resolution": "Corrected. Step 12; toilet and surface cleaning, towels and laundry details are left out for length. The times of handwashing are not listed, \"often\" covers them. Sources: NHS D&V, spread; WHO cholera, household."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Wrong stay-at-home rule; the swimming limit and the fever rule are left out for length.",
+          "resolution": "Corrected. Step 13. Source: NHS D&V, spread."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "141022583fff7c44",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card requires severe breathing difficulty or many quick, short breaths for an emergency call. With signs of dehydration, the NHS requires emergency care for difficulty breathing of any severity or many quick breaths, even if they are not short.",
+          "resolution": "Corrected. Step 1 lists, with signs of dehydration, any difficulty or quick breathing (NHS Dehydration, Immediate action required)."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: More signs of dehydration and the word shock.",
+          "resolution": "No change, left out on purpose. Step 1 says such as; no action changes."
+        },
+        {
+          "text": "Step 1, ru, medium: The emergency signs are joined largely by commas without a clear «или» before the skin-colour changes. A reader could understand several independent emergency signs as conditions that must occur together.",
+          "resolution": "Corrected. Russian step 1 separates the skin signs with a clear or."
+        },
+        {
+          "text": "Step 2, both, medium: The card makes a stiff neck and pain from bright light separate emergency triggers. The NHS specifies a stiff neck AND pain when looking at bright lights.",
+          "resolution": "No change, left out on purpose. The owner decided to keep the stricter rule on a stiff neck (owner choice 8)."
+        },
+        {
+          "text": "Step 2, both, medium: The definition of severe pain omits that it is constant, changes inability to sleep to difficulty sleeping and reduces very difficult movement to difficult movement. This overlaps with the NHS definition of moderate pain.",
+          "resolution": "No change, left out on purpose. Left out for length: the description of severe pain explains a word."
+        },
+        {
+          "text": "Step 2, en, high: “Take the medicines that the person takes” can be understood as an instruction to swallow the medicines. The source says to bring the medicines along to the emergency department, which the Russian wording conveys more clearly.",
+          "resolution": "No change, left out on purpose. Left out for length: medicines to bring are preparation."
+        },
+        {
+          "text": "Step 2, 3, both, 2 medium, 4 low: Alternative wording, fuller cholera description and places.",
+          "resolution": "No change, left out on purpose. Step 3 applies wherever there is cholera and gives the emergency signs."
+        },
+        {
+          "text": "Step 3, ru, low: «Доберитесь до медиков» means to reach medical personnel and is less specific than the English instruction to reach a health centre. WHO specifies a treatment facility or oral rehydration point.",
+          "resolution": "Corrected. Russian step 3 sends the person to medics."
+        },
+        {
+          "text": "Step 3, en, low: “Very much watery diarrhoea” is awkward and can be read as describing how watery the diarrhoea is rather than its volume. WHO specifies large amounts of diarrhoea.",
+          "resolution": "Corrected. English step 3 says a large amount."
+        },
+        {
+          "text": "Step 4, both, medium: The unconditional prohibition on fruit juice and fizzy drinks follows NHS general advice but conflicts with WHO cholera guidance, which explicitly permits juice and soda as alternative fluids. The card does not explain which advice applies when cholera is possible and oral rehydration solution is unavailable. As in the first check: the card keeps the NHS rule on juice and fizzy drinks.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, 5, 6, both, 7 low: Drink and recipe details.",
+          "resolution": "No change, left out on purpose. No change of the key action; the packet instructions are used."
+        },
+        {
+          "text": "Step 6, both, medium: The final clarification “half a spoon” or «половину ложки» drops the teaspoon unit. A reader scanning the recipe could use a different size of spoon despite the correct unit earlier in the sentence.",
+          "resolution": "Corrected. Step 6 says half a teaspoon."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Fallback drinks.",
+          "resolution": "No change, left out on purpose. Safe water stays first; another drink is only for a person without safe water."
+        },
+        {
+          "text": "Step 7, ru, low: «Не из чего» limits the fallback to missing ingredients, whereas the English says to use it whenever neither solution can be made. The Russian sentence is also difficult to parse because the negative construction is split around «ни тот, ни другой раствор».",
+          "resolution": "Corrected. Russian step 7 rewritten."
+        },
+        {
+          "text": "Step 8, ru, high: «При необычной усталости или сонливости у ребёнка» can make both unusual tiredness and drowsiness apply only to children. The NHS and English card also direct an unusually tired adult to get urgent help.",
+          "resolution": "Corrected. Russian step 8 applies tiredness to everybody and sleepiness to a child (NHS Dehydration, Urgent advice)."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not distinguish ordinary urgent fast breathing from the emergency threshold of many quick breaths with dehydration. A reader with dehydration and rapid breathing could follow the less urgent instruction here.",
+          "resolution": "Corrected. Step 8 applies only when there are no emergency signs above."
+        },
+        {
+          "text": "Step 8, ru, low: «При частом дыхании или сердцебиении» can be read as frequent breathing or any noticeable heartbeat. Repeating «частом» before «сердцебиении» would make the fast-heart-rate criterion unambiguous.",
+          "resolution": "Corrected. Russian step 8 repeats the adjective."
+        },
+        {
+          "text": "Step 9, both, low: The card broadens the persistent-dehydration trigger from symptoms remaining after oral rehydration sachets to symptoms after rehydration drinks generally. The English term is also less specific than the Russian «раствора для регидратации».",
+          "resolution": "Corrected. Step 9 says oral rehydration solution (NHS D&V)."
+        },
+        {
+          "text": "Step 9, en, low: “Keeps being sick” can mean continuing to feel ill to an international reader. The source condition concerns repeated vomiting with inability to keep fluids down, which the Russian version makes explicit.",
+          "resolution": "No change, left out on purpose. Left out for length: \"cannot keep fluid down because of vomiting\" says it."
+        },
+        {
+          "text": "Step 11, 12, 13, both, 2 medium, 4 low: Follow-up care, risk groups and outbreak food rules.",
+          "resolution": "No change, left out on purpose. This card is for people from five years; rest and staying home are already given."
+        },
+        {
+          "text": "Step 12, ru, low: «Салфетками для лица» can mean disposable facial tissues or wipes rather than the reusable washing cloths meant by “flannels”. Readers may miss the warning against sharing washcloths.",
+          "resolution": "No change, left out on purpose. Left out for length: the towel advice."
+        },
+        {
+          "text": "Step 12, both, 3 medium: Cholera hygiene was incomplete.",
+          "resolution": "Corrected. Step 12 keeps safe water and no contact with stool or vomit; the rest is left out for length."
+        },
+        {
+          "text": "Step 13, ru, low: «Нет сил на обычные занятия» narrows being too unwell for normal activities to lacking strength or energy. The English and NHS wording cover other reasons for feeling too unwell.",
+          "resolution": "No change, left out on purpose. Left out for length: the rule for a high temperature."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "e731968c62ba50bf",
+      "findings": [
+        {
+          "text": "Card, ru, low: The Russian scope says that a card for children under 5 exists. It does not explicitly direct the reader to use it, as the English scope does.",
+          "resolution": "Corrected. The Russian scope only says that the other card exists, the English says to use it."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Palms, more signs of dehydration and fuller breathing wording",
+          "resolution": "No change, left out on purpose. Step 1 says such as; no action changes."
+        },
+        {
+          "text": "Step 1, ru, low: «При обезвоживании» can suggest that dehydration must already be established. The English version and the source require only signs of dehydration.",
+          "resolution": "Corrected. Russian step 1 asks for dehydration, English and NHS for signs of it."
+        },
+        {
+          "text": "Step 2, both, medium: The card treats a stiff neck and pain from bright light as separate emergency triggers. The source requires both symptoms together. NHS asks for stiff neck with pain from light together; the owner already chose the stricter rule.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 4 low: Russian step 2 ties pain to poisoning, omits bright light and hospital, and English can read as any belly pain",
+          "resolution": "Corrected. Each sign on the NHS list is independent and poisoning means something swallowed."
+        },
+        {
+          "text": "Step 2, both, medium: Steps 1 and 2 instruct readers to call the emergency number first, then suggest arranging transport or calling an ambulance. The source presents an emergency call and immediate travel to an emergency department with another driver as alternatives.",
+          "resolution": "No change, left out on purpose. A call with transport by another person is the safe side and the operator decides."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Cholera screening conditions",
+          "resolution": "No change, the source does not support this. A local outbreak or heavy watery diarrhoea is a fair reason to suspect cholera under WHO."
+        },
+        {
+          "text": "Step 3, both, medium: The emergency instructions come after the instruction to go to a health centre. A reader with severe symptoms could start travelling before reading that immediate emergency help is needed.",
+          "resolution": "No change, left out on purpose. The emergency signs are in the same short step."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Cholera step on sitting unaided, muscle cramps and confusion, and it reads as a general call list",
+          "resolution": "Corrected. WHO gives the list for cholera and names inability to sit without help."
+        },
+        {
+          "text": "Step 4, both, 2 low: Squash wording and small sips after vomiting",
+          "resolution": "No change, left out on purpose. The action does not change."
+        },
+        {
+          "text": "Step 4, ru, 1 medium, 1 low: Russian step 4 drops small from sips and fruit from juice",
+          "resolution": "Corrected. English and NHS have both words."
+        },
+        {
+          "text": "Step 4, both, medium: The unconditional ban on fruit juice and fizzy drinks conflicts with the WHO advice for suspected cholera, which explicitly allows juice and soda as alternative fluids. A reader without rehydration solution or safe water could reject the only available drink. NHS says no juice or fizzy drinks and WHO cholera lists them; the card keeps NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, low: The card applies the categorical statement that water alone is insufficient to every case of dehydration. The WHO statement appears in guidance for cholera, while the NHS recommends fluids generally and replacement of salts when too much fluid is lost.",
+          "resolution": "No change, left out on purpose. Asking for rehydration solution with dehydration is the safe side."
+        },
+        {
+          "text": "Step 7, ru, 1 medium, 1 low: Russian step 7 lets the reader skip the home recipe and its second clause is unclear",
+          "resolution": "Corrected. English and WHO allow the fallback only when no solution can be made."
+        },
+        {
+          "text": "Step 8, ru, 1 medium, 2 low: Russian step 8 can tie tiredness to a child, drops less than usual and no tears",
+          "resolution": "Corrected. NHS and the English card have these."
+        },
+        {
+          "text": "Step 8, both, low: The card says dark urine of any colour. The source specifies dark yellow urine.",
+          "resolution": "No change, the source does not support this. The card says dark urine and does not say any colour."
+        },
+        {
+          "text": "Step 9, ru, 2 low: Russian step 9 drops that vomiting continues and words the blood signs badly",
+          "resolution": "Corrected. English says keeps vomiting."
+        },
+        {
+          "text": "Step 9, 11, both, 2 low: Kind of solution and risk reason for early advice",
+          "resolution": "No change, left out on purpose. No change of the action."
+        },
+        {
+          "text": "Step 11, ru, low: «Нужно рано посоветоваться» is unnatural Russian and can suggest a time of day. «Как можно раньше обратитесь за советом» expresses the intended urgency more clearly.",
+          "resolution": "Corrected. The Russian words for early advice are unnatural and can mean a time of day."
+        },
+        {
+          "text": "Step 12, both, 3 medium, 2 low: Fuller hygiene",
+          "resolution": "No change, left out on purpose. Left out for length (earlier decision)."
+        },
+        {
+          "text": "Step 12, ru, medium: «При холере» can suggest waiting for a confirmed diagnosis before taking the additional precautions. The English version applies them when cholera is possible.",
+          "resolution": "Corrected. Russian step 12 says with cholera, English says possible cholera."
+        },
+        {
+          "text": "Step 13, both, low: The card extends the two-day exclusion from school or work to staying at home altogether. The NHS gives a separate condition for remaining at home and avoiding contact when fever or inability to perform normal activities continues.",
+          "resolution": "No change, left out on purpose. Staying at home is wider than school and work and is safe."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "5cd7bb9ce513abe6",
+      "findings": [
+        {
+          "text": "Step 3, ru, low: «Спешите к медикам» is less specific than the English instruction to go to a health centre. It does not clearly direct the reader to a treatment facility.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now sends the reader to hospital."
+        },
+        {
+          "text": "Step 4, both, medium: The blanket ban on fruit juice and fizzy drinks conflicts with WHO's cholera advice, which explicitly permits juice and soda as alternative fluids. The card does not explain when the NHS restriction gives way to the cholera advice in step 7. NHS forbids juice and fizzy drinks, WHO names them among other fluids in cholera.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, both, high: The card gives only sunken eyes as an example of dehydration before listing the emergency signs that depend on it. A reader may miss the need for emergency help when cold skin or breathing difficulty occurs with thirst, a dry mouth, reduced urination or other signs of dehydration.",
+          "resolution": "No change, left out on purpose. The scope names the signs of dehydration, and the step repeats only one example."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, both, 1 high, 12 medium, 23 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8120077fdcc3a0eb",
+      "findings": [
+        {
+          "text": "Step 8, both, low: Uncertain: step 8 lists 'fast breathing' and 'a drowsy child' as urgent, non-emergency signs, while step 1 says to call the emergency number for quick breaths or unusual sleepiness with signs of dehydration (dark urine in step 8 is such a sign). A reader may choose the slower option.",
+          "resolution": "No change, left out on purpose. The first step holds the emergency signs, and the sources overlap here."
+        }
+      ]
     }
   ],
   "decision": null

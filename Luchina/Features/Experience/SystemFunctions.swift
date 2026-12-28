@@ -58,6 +58,11 @@ struct SystemRequests: ViewModifier {
         content
             .sheet(item: $tool) { item in SystemToolView(shortcut: item) { tool = nil }.environment(current) }
             .urgentGuides(isPresented: $urgent)
+            .onReceive(NotificationCenter.default.publisher(for: .quickClose)) { _ in
+                closeQuestion()
+                opening?.cancel()
+                tool = nil
+            }
             .onChange(of: urgent) { _, isOpen in if !isOpen { urgentClosed() } }
             .onOpenURL { link in if let target = PublicFunction(url: link) { FunctionRequests.shared.next = target } }
             .onChange(of: FunctionRequests.shared.next, initial: true) { _, target in if let target { open(target) } }

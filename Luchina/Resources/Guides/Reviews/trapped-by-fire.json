@@ -1,5 +1,215 @@
 {
-  "content": "afd62cc39f2ecfa9",
-  "checks": [],
+  "content": "0d2093d6ccd6f523",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "afd62cc39f2ecfa9",
+      "findings": [
+        {
+          "text": "Card, both, low: The scope extends the advice to any building. All three passages concern home fires, and the UK guidance also refers to building-specific fire procedures.",
+          "resolution": "No change, left out on purpose. A building fire plan is preparation and the actions on the card apply in any building once every way out is blocked. Source: Home Office, How to escape from a high level building."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the precautions for opening doors while moving everyone into one room. Check the door and handle for heat, leave the door closed if it is warm or smoke comes around it, and open it slowly otherwise, ready to close it quickly.",
+          "resolution": "Corrected. Step 2 now says to check the door and the handle, keep a warm or smoky door closed, open slowly and shut at once. Sources: Ready.gov, During a Fire; Fire Kills, If you are escaping through smoke."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to gather everyone gives no alternative if someone cannot be reached. The passages say to report the person's location to the emergency operator and immediately tell firefighters if anyone is missing.",
+          "resolution": "Corrected. Step 5 now says to report where a missing person is. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 2, both, 2 low: Towels and the Russian word for air vents were missing or vague.",
+          "resolution": "Corrected. Step 4 has both. Sources: Fire Kills, If you cannot escape; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3, both, low: Explicitly telling the operator that you cannot get out is a reasonable addition, but the trapped-person passage explicitly instructs callers only to say where they are.",
+          "resolution": "No change, the source does not support this. Telling the operator that you cannot get out follows from the condition of the passage and does not contradict it. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 3, ru, low: The comma before «и» in «Точно скажите, где вы, и что выйти не можете» is unnecessary because the two subordinate clauses are coordinated by a single «и».",
+          "resolution": "Corrected. The Russian sentence of step 5 is rewritten."
+        },
+        {
+          "text": "Step 4, both, medium: The sequence may suggest that readers must complete the phone call and open the window before signalling. Fire Kills gives a call-for-help instruction without requiring a phone, and Ready.gov gives a window signal without requiring the window to open.",
+          "resolution": "No change, left out on purpose. The order of the call and the window follows the Home Office. A person with no phone goes on to the next step. Source: Home Office, What to do if your escape is blocked."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: The signal had no place and \"torch\" could mean a burning torch.",
+          "resolution": "Corrected. Step 6 now says at the window and a battery torch. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium: The smoke advice came late, did not say to crawl, was limited to the room in Russian.",
+          "resolution": "Corrected. It is now step 1 with these points. Sources: Fire Kills, If you are escaping through smoke; Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, low: The passages describe teaching children beforehand never to hide. The card changes this into an immediate instruction for adults during a fire and places it late in the sequence, after everyone should already have gathered.",
+          "resolution": "Corrected. The advice about children is now in step 3: do not let children hide. Source: Fire Kills, If you have young children."
+        },
+        {
+          "text": "Step 6, both, high: The card restricts waiting for rescue to two or more floors above ground. Fire Kills says to wait on an upper floor without this exception, while the Home Office allows possible window escape one floor above ground. The card silently resolves this disagreement in favour of the latter. Fire Kills, If you cannot escape, says on an upper floor do not jump and wait for rescue. Home Office, What to do if your escape is blocked, permits lowering yourself from the ground or first floor. The card keeps the Home Office limit (steps 7 and 8).",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, 7, ru, 2 high: The Russian floor numbers could be read one floor too high.",
+          "resolution": "Corrected. Steps 7 and 8 count from the floor at ground level and give the Russian floor numbers. Source: Home Office, What to do if your escape is blocked (British ground or first floor)."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: The bedding at the door could be removed, \"постель\" was ambiguous and the lowering was vague.",
+          "resolution": "Corrected. Step 8 now says not to take the bedding at the door and to lower yourself from the window. Source: Home Office, What to do if your escape is blocked."
+        },
+        {
+          "text": "Step 8, both, medium: The glass-breaking instruction relies on «this window» or «это окно» to carry forward the height restriction from step 7. A reader scanning directly to step 8 could miss that restriction and apply the instruction on a higher floor.",
+          "resolution": "Corrected. Step 8 starts with the height limit, and the broken window is part of that step."
+        },
+        {
+          "text": "Step 8, both, 2 medium: The card ended without what to do after getting out.",
+          "resolution": "Corrected. Step 9 has do not go back, keep away from the building and medical help; step 5 has the report of a missing person. Source: Fire Kills, Never go back inside and After you have escaped."
+        },
+        {
+          "text": "Step 2, both, low: The card does not say why to seal the gaps.",
+          "resolution": "No change, left out on purpose. Left out for length: the reason does not change the action."
+        },
+        {
+          "text": "Step 8, both, low: The meeting point is not in the card.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation; the card says to keep back and to report a missing person."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not say to cover the nose and mouth.",
+          "resolution": "No change, left out on purpose. Left out for length: it is not needed to start crawling, and the card \"Fire at home\" has it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4cfdb9332059fafe",
+      "findings": [
+        {
+          "text": "Step card, 1, both, 2 medium, 1 low: Buildings, cloth over the face and closing doors behind.",
+          "resolution": "No change, left out on purpose. As in the earlier check, or not needed to reach the room."
+        },
+        {
+          "text": "Step 1, both, medium: The card tells readers to check the door with the back of the hand but does not explicitly tell them to feel the handle too. A reader could check only the door surface.",
+          "resolution": "No change, the card already covers this. Step 1 names the door and the handle."
+        },
+        {
+          "text": "Step 1, both, low: The card extends the prohibition on opening a warm door to a warm handle. Ready.gov specifies a hot handle, while the UK passages specify a warm door without mentioning the handle.",
+          "resolution": "No change, the source does not support this. A warm handle is a stricter and safe limit."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to be ready to shut the door quickly if there is fire or heavy smoke. It tells readers to shut it only after describing what they encounter.",
+          "resolution": "No change, the card already covers this. Step 1 says to shut the door."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to gather everyone has no qualification for someone who cannot be reached. A reader might delay taking shelter or calling for help while trying to reach that person.",
+          "resolution": "No change, left out on purpose. A rare case; step 3 reports a missing person."
+        },
+        {
+          "text": "Step 2, both, low: “Other cracks” and «Другие щели» could mean every crack in the room. The source specifies cracks around doors, so the broader instruction could delay the emergency call.",
+          "resolution": "No change, the source does not support this. After the door gap the words read as cracks at the door."
+        },
+        {
+          "text": "Step 2, ru, low: «Постелью» can mean the bed itself and is less precise than «постельными принадлежностями». Step 6 uses a different expression for the same material.",
+          "resolution": "Corrected. The Russian word in step 2 can mean the bed itself."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Unknown location and the Russian words for a missing person.",
+          "resolution": "No change, left out on purpose. The operator asks; no unsafe action."
+        },
+        {
+          "text": "Step 4, ru, low: «Машите из окна ... фонариком» tells readers to wave the flashlight and does not make clear that they should use its light to signal. The English text and source specify signalling with a flashlight.",
+          "resolution": "No change, the source does not support this. Waving a torch is a signal."
+        },
+        {
+          "text": "Step 5, 6, both, 1 medium, 1 low: Window escape from the first floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, en, low: “May you get out” expresses permission more strongly than the source’s “may be able to escape.” The Russian «иногда можно» preserves more of the uncertainty about whether escape is possible.",
+          "resolution": "No change, the source does not support this. The English condition is limited by Only and by the heights."
+        },
+        {
+          "text": "Step 6, both, medium: The card says to throw bedding down without telling readers to put it where they will land. The source specifies using it to cushion the fall.",
+          "resolution": "No change, left out on purpose. Throwing down from the window puts the bedding below."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to leave the bedding at the door is a reasonable inference from its smoke-blocking purpose, but none of the passages explicitly gives this restriction.",
+          "resolution": "No change, the source does not support this. Keeping the door bedding follows from its purpose."
+        },
+        {
+          "text": "Step 6, en, low: The English instruction omits “carefully” when telling readers to lower themselves. The Russian text retains this qualification.",
+          "resolution": "Corrected. English step 6 lacks carefully and Russian has it."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Order within step 6 and the blanket.",
+          "resolution": "No change, left out on purpose. One step is read as a whole; a towel is enough."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not tell readers to account for everyone once outside. Without this check, they may fail to identify and report a missing person promptly.",
+          "resolution": "No change, the card already covers this. Step 7 says to report a missing person."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not tell readers to call the emergency number once outside if they could not call from the room. Step 1 allows for a room without a phone, so the fire could remain unreported.",
+          "resolution": "No change, left out on purpose. Step 3 gives the call; a rare case without a phone."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8384504decedf365",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The unconditional instruction to gather everyone could lead a reader to try to reach someone who is inaccessible. The card does not make clear that readers should report that person's location instead of continuing an unsafe rescue attempt.",
+          "resolution": "No change, left out on purpose. The step gathers the people who are near, and step 3 tells the operator where the others are."
+        },
+        {
+          "text": "Step 5, both, high: The card limits the instruction to wait for rescue to people two or more floors above ground level. Fire Kills says to wait on any upper floor, while the Home Office allows possible window escape from one floor above ground. The card resolves this safety-critical difference without retaining the more cautious instruction for that floor. Fire Kills says wait on an upper floor, Home Office permits the lowest two levels.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, en, medium: “Only from the ground floor or one floor above may you get out” can sound like permission to escape from either floor. The Home Office says escape may be possible, and the Russian version retains that uncertainty with «иногда».",
+          "resolution": "Corrected. English and Russian differ: the English step now says that this is possible only sometimes."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 7, both, 10 medium, 5 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "073b87bc1df92c53",
+      "findings": [
+        {
+          "text": "Step 6, ru, low: 'Не прыгайте, а осторожно опуститесь' can be read as 'sink or crouch down carefully' and does not clearly say to lower yourself from the window; wording such as 'осторожно спуститесь, не прыгая' with the hold on the sill would be clearer (the hold itself is not in the passages).",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to climb down with care."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0d2093d6ccd6f523",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

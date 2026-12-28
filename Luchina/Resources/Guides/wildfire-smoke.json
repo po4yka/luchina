@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "smoke.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "wildfire": {
       "title": "Wildfires",
@@ -61,21 +61,21 @@
   },
   "title": {
     "en": "Wildfire smoke",
-    "ru": "Дым от лесного пожара"
+    "ru": "Дым от природного пожара"
   },
   "scope": {
     "en": "For smoke outdoors from a forest, grass or peat fire. For a fire in the building, use the card “Fire at home”.",
-    "ru": "Когда на улице дым от лесного, степного или торфяного пожара. Если горит само здание, действуйте по карточке «Пожар дома»."
+    "ru": "Когда на улице дым от лесного, травяного или торфяного пожара. Если горит само здание, действуйте по карточке «Пожар дома»."
   },
   "terms": {
-    "en": "wildfire smoke forest fire peat smog air quality respirator haze",
-    "ru": "дым лесной пожар торфяной смог гарь качество воздуха респиратор задымление"
+    "en": "wildfire smoke forest fire peat smog air quality respirator haze grass fire",
+    "ru": "дым лесной пожар торфяной смог гарь качество воздуха респиратор задымление природный пожар лесной травяной"
   },
   "steps": [
     {
       "text": {
-        "en": "If the authorities tell you to leave, or the fire is very close to your home, leave at once. If you cannot leave, call the emergency number, say where you are and turn on the lights.",
-        "ru": "Если власти велят покинуть дом или огонь совсем близко, уходите сразу. Если уйти нельзя, звоните в экстренную службу, скажите, где вы, и включите свет."
+        "en": "Follow alerts. If you are told to leave, leave at once. If the fire is very close, leaving before an order can be the best choice.",
+        "ru": "Следите за оповещениями. Если велят эвакуироваться, уходите сразу. Если огонь совсем близко, уйти без приказа может быть лучше всего."
       },
       "support": [
         {
@@ -90,8 +90,44 @@
     },
     {
       "text": {
-        "en": "Call the emergency number if someone gasps or cannot speak, is suddenly confused, has a tight or heavy chest, has pain that spreads to the arms, back, neck or jaw, or if their lips or skin turn very pale, blue or grey (on dark skin, look at the palms). Also call if a child struggles to breathe or becomes floppy. For asthma, use the card “Asthma attack”.",
-        "ru": "Звоните в экстренную службу, если человек задыхается или не может говорить, внезапно стал путаться, чувствует тяжесть или сдавление в груди, боль отдаёт в руки, спину, шею или челюсть либо его губы или кожа сильно побледнели, посинели или посерели (на тёмной коже смотрите на ладони). Звоните и тогда, когда ребёнку тяжело дышать или он обмяк. При астме действуйте по карточке «Приступ астмы»."
+        "en": "If you cannot get out, call the emergency number, say where you are and turn on the lights.",
+        "ru": "Если не можете выбраться, звоните в экстренную службу, скажите, где вы, и включите свет."
+      },
+      "support": [
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call the emergency number at once for severe difficulty breathing or speaking, sudden confusion, a tight or heavy chest, pain that spreads to the arms, back, neck or jaw, or very pale, blue or grey lips or skin (on dark skin, look at the palms). Do not drive yourself to hospital. With asthma, call in the same way and use the card “Asthma attack”.",
+        "ru": "Сразу звоните в экстренную службу, если человеку очень трудно дышать или говорить, у него внезапная спутанность сознания, тяжесть или сдавление в груди, боль отдаёт в руки, спину, шею или челюсть либо губы или кожа сильно бледные, синие или серые (на тёмной коже смотрите на ладони). Не ведите машину в больницу сами. При астме звоните так же и действуйте по карточке «Приступ астмы»."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call at once if a child has difficulty breathing (grunts, stomach sucks in under the ribs), has very pale, blue or grey lips or skin, is suddenly confused (agitated, odd, keeps crying), or is limp or does not respond as usual.",
+        "ru": "Сразу звоните, если ребёнку трудно дышать (кряхтит, живот втягивается под рёбрами), губы или кожа сильно бледные, синие или серые, сознание внезапно спутано (возбуждён, ведёт себя странно, не перестаёт плакать), он обмяк или реагирует не как обычно."
+      },
+      "support": [
+        {
+          "source": "breath",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get urgent medical advice for breathing that is harder than usual, nausea or vomiting, coughing blood, pain or swelling in one leg, or a racing or irregular heart. See a doctor for new or worse symptoms. Smoke is worst for children, older people, pregnant women and people with heart, lung or kidney disease or diabetes.",
+        "ru": "Срочно спросите врача, если дышать труднее обычного, тошнит или рвёт, кашель с кровью, болит или отекла одна нога, сердце колотится или бьётся неровно. При новых симптомах или ухудшении обратитесь к врачу. Дым опаснее для детей, пожилых, беременных и людей с болезнями сердца, лёгких, почек или диабетом."
       },
       "support": [
         {
@@ -99,17 +135,9 @@
           "passage": "Immediate action required"
         },
         {
-          "source": "smoke",
-          "passage": "Pay attention to health symptoms."
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Get medical help if symptoms are new or become worse. Take special care of children, older people, pregnant women and people with heart, lung or kidney disease or diabetes.",
-        "ru": "Обратитесь за медицинской помощью, если симптомы появились или усилились. Особенно берегите детей, пожилых, беременных и людей с диабетом или болезнями сердца, лёгких и почек."
-      },
-      "support": [
+          "source": "breath",
+          "passage": "Urgent advice"
+        },
         {
           "source": "smoke",
           "passage": "Pay attention to health symptoms."
@@ -117,19 +145,19 @@
         {
           "source": "smoke",
           "passage": "Protect yourself from smoke"
-        },
-        {
-          "source": "smokeair",
-          "passage": "What Can I Do During a Wildfire Smoke Event to Reduce My Family's Exposure to Smoke Indoors?"
         }
       ]
     },
     {
       "text": {
-        "en": "Stay inside and close the windows and doors.",
-        "ru": "Оставайтесь в помещении, закройте окна и двери."
+        "en": "If there is no order to leave and the place is safe, stay inside, windows and doors closed. If it is too hot or smoky, go to another safe place.",
+        "ru": "Если эвакуацию не объявили и место безопасно, оставайтесь внутри, закрыв окна и двери. Если слишком жарко или дымно, идите в другое безопасное место."
       },
       "support": [
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        },
         {
           "source": "smokeair",
           "passage": "Keep windows and doors closed"
@@ -142,8 +170,32 @@
     },
     {
       "text": {
-        "en": "Choose one room that you can close off from the outdoor air. If you have an air cleaner, use it there. Set the air conditioner to recirculate or close its outdoor air intake. If you cannot close the intake of a window air conditioner, do not use it.",
-        "ru": "Выберите одну комнату, которую можно закрыть от наружного воздуха. Если есть очиститель воздуха, включите его там. Переведите кондиционер в режим рециркуляции или закройте забор наружного воздуха. Если у оконного кондиционера его закрыть нельзя, не включайте кондиционер."
+        "en": "Stay in one room closed off from outdoor air, with an ozone-free air cleaner if you have one. Never leave a home-made box fan filter unattended.",
+        "ru": "Будьте в комнате, закрытой от наружного воздуха, с очистителем без озона, если есть. Самодельный фильтр на вентиляторе не оставляйте без присмотра."
+      },
+      "support": [
+        {
+          "source": "smoke",
+          "passage": "Keep smoke outside."
+        },
+        {
+          "source": "wildfire",
+          "passage": "Stay Safe During"
+        },
+        {
+          "source": "smokeair",
+          "passage": "Use a portable air cleaner, DIY air cleaner, and/or high-efficiency HVAC filter"
+        },
+        {
+          "source": "smokeair",
+          "passage": "Plan to Filter the Indoor Air"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Set the air conditioner to recirculate or close its outdoor air intake. If a window unit cannot close its intake, do not use the unit. One-hose portable units and evaporative coolers can bring smoke in: use them little.",
+        "ru": "Переведите кондиционер в режим рециркуляции или закройте забор наружного воздуха. Если у оконного кондиционера забор воздуха не закрывается, не включайте этот кондиционер. Мобильный с одним шлангом и испарительный охладитель могут затягивать дым: пользуйтесь ими поменьше."
       },
       "support": [
         {
@@ -158,20 +210,24 @@
     },
     {
       "text": {
-        "en": "Do not make more smoke and dust indoors: do not smoke, burn candles or wood, cook on the stove or use a vacuum cleaner.",
-        "ru": "Не создавайте дома лишний дым и пыль: не курите, не жгите свечи и дрова, не готовьте на плите и не пылесосьте."
+        "en": "Do not smoke or vape, burn anything, fry or grill, use sprays or vacuum. Avoid hard exercise.",
+        "ru": "Не курите, в том числе вейпы, ничего не жгите, не жарьте, не распыляйте аэрозоли и не пылесосьте. Избегайте тяжёлых нагрузок."
       },
       "support": [
         {
           "source": "smoke",
           "passage": "Keep smoke outside."
+        },
+        {
+          "source": "smokeair",
+          "passage": "Avoid activities that create more fine particles indoors"
         }
       ]
     },
     {
       "text": {
-        "en": "If you must go outside, wear a respirator that fits tightly, for example an N{mask} respirator. Respirators are not for children below {child} years of age.",
-        "ru": "Если нужно выйти, наденьте плотно прилегающий респиратор, например класса N{mask}. Респираторы не подходят детям младше {child} лет."
+        "en": "Outside, wear an approved, close-fitting respirator, for example N{mask}; if it does not fit, a well-fitting mask. No respirators or masks below {child} years. For a child, choose a size that covers the nose, goes under the chin and does not block the view.",
+        "ru": "На улице носите сертифицированный, плотно прилегающий респиратор, например N{mask}; если не прилегает — хорошо сидящую маску. Респираторы и маски не для детей младше {child} лет. Ребёнку подбирайте размер, который закрывает нос, заходит под подбородок и не мешает смотреть."
       },
       "support": [
         {
@@ -179,20 +235,8 @@
           "passage": "If you have to go outside, wear a respirator."
         },
         {
-          "source": "wildfire",
-          "passage": "Stay Safe During"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If it becomes too hot inside with closed windows, go to a cooler place with less smoke.",
-        "ru": "Если с закрытыми окнами становится слишком жарко, перейдите туда, где прохладнее и меньше дыма."
-      },
-      "support": [
-        {
-          "source": "smokeair",
-          "passage": "Keep windows and doors closed"
+          "source": "smoke",
+          "passage": "Can children wear respirators?"
         },
         {
           "source": "wildfire",
@@ -202,13 +246,17 @@
     },
     {
       "text": {
-        "en": "When the air outside becomes better, even for a short time, open the windows and air the home.",
-        "ru": "Когда воздух на улице станет чище, даже ненадолго, откройте окна и проветрите дом."
+        "en": "When the air outside gets better, even briefly, air the home; close it again when smoke returns. If you left, do not return until the authorities say it is safe.",
+        "ru": "Когда воздух на улице станет чище, даже ненадолго, проветрите дом; когда дым вернётся, снова закройте. Если вы уехали, не возвращайтесь, пока власти не скажут, что это безопасно."
       },
       "support": [
         {
           "source": "smokeair",
           "passage": "Reduce the smoke that enters your home"
+        },
+        {
+          "source": "wildfire",
+          "passage": "Returning Home After a Wildfire"
         }
       ]
     }

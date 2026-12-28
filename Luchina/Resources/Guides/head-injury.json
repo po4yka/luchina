@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "bandage.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "head": {
       "title": "Head injury and concussion",
@@ -34,6 +34,15 @@
       "published": "2025-04-28",
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "cdctbi": {
+      "title": "Symptoms of Mild TBI and Concussion",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2025-09-15",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -60,6 +69,12 @@
       "unit": "hour",
       "source": "head",
       "quote": "at least the first 24 hours"
+    },
+    "sport": {
+      "amount": 3,
+      "unit": "count",
+      "source": "head",
+      "quote": "do not play contact sports for at least 3 weeks"
     }
   },
   "title": {
@@ -68,17 +83,17 @@
   },
   "scope": {
     "en": "For a blow to the head, or a fall or accident that can injure the neck.",
-    "ru": "Для удара головой, а также падения или аварии, при которых могла пострадать шея."
+    "ru": "При ударе головой или по голове, а также падении или аварии, при которых могла пострадать шея."
   },
   "terms": {
-    "en": "head injury concussion neck spine back fall blow unconscious bump skull",
-    "ru": "травма головы сотрясение мозга шея позвоночник спина упал ударился шишка череп"
+    "en": "head injury concussion neck spine back fall blow unconscious bump skull sport dizzy vomiting",
+    "ru": "травма головы сотрясение мозга шея позвоночник спина упал ударился шишка череп тошнота головокружение спорт"
   },
   "steps": [
     {
       "text": {
-        "en": "After a fall from a height, a dive, a road accident or a crush by a heavy object, the neck can be injured. Ask the person not to move the neck and to keep it in a comfortable position. Never force the person into a position. Call the emergency number.",
-        "ru": "После падения с высоты, ныряния, аварии или сдавления тяжёлым предметом может быть повреждена шея. Попросите человека не двигать шеей и держать её в удобном положении. Не меняйте его положение силой. Звоните в экстренную службу."
+        "en": "Make sure you are safe. Check if the person responds and if there is severe bleeding (card “Severe bleeding”). If the neck may be hurt (fall or dive from a height, road or sports accident, crush), call the emergency number and move the head and neck as little as possible. Ask them to keep the neck still; never force a position.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Проверьте, реагирует ли человек и нет ли сильного кровотечения (карточка «Сильное кровотечение»). Если шея могла пострадать (падение с высоты, ныряние, ДТП, спортивная травма, сдавление), звоните в экстренную службу и как можно меньше двигайте голову и шею. Попросите не двигать шеей; не меняйте положение силой."
       },
       "support": [
         {
@@ -88,35 +103,23 @@
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Structured first aid assessment"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond, call the emergency number and check the breathing. If the breathing is not normal, start CPR. If it is normal, do not turn the person while the airway stays open. Kneel behind the head and hold the head and neck steady, in line with the body.",
-        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание. Если оно ненормальное, начинайте СЛР. Если нормальное, не поворачивайте человека, пока дыхательные пути свободны. Встаньте на колени за его головой и удерживайте голову и шею неподвижно, на одной линии с телом."
+        "en": "If the person does not respond, call the emergency number and check the breathing (gasping is not normal). If they are not breathing normally, start CPR: card “CPR for an adult” or “CPR for a child or an infant”.",
+        "ru": "Если человек не реагирует, звоните в экстренную службу и проверьте дыхание (судорожные вздохи не норма). Если он не дышит нормально, начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу»."
       },
       "support": [
-        {
-          "source": "rcuk",
-          "passage": "Cervical spinal motion restriction"
-        },
         {
           "source": "rcuk",
           "passage": "Cardiac arrest"
         },
-        {
-          "source": "rcuk",
-          "passage": "Recovery position"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "An open airway is more important than a still neck. If the airway does not stay open, use the card “Unconscious but breathing”.",
-        "ru": "Свободное дыхание важнее неподвижности шеи. Если дыхательные пути не остаются свободными, действуйте по карточке «Без сознания, но дышит»."
-      },
-      "support": [
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
@@ -129,8 +132,52 @@
     },
     {
       "text": {
-        "en": "After a blow to the head, call the emergency number if the person cannot stay awake, has a seizure, sees or hears badly, has weakness or numbness, or has problems with walking, speech or understanding. Also call if behaviour has changed.",
-        "ru": "После удара головой звоните в экстренную службу, если человек постоянно засыпает и не может держать глаза открытыми, у него судороги, он плохо видит или слышит, есть слабость или онемение, трудно ходить, говорить или понимать. Также звоните, если изменилось поведение."
+        "ru": "Свободное дыхание важнее неподвижной шеи. Если человек лежит лицом вниз и нужна СЛР или надо открыть дыхательные пути, переверните его на спину целиком, держа голову на одной линии с телом, лучше с помощниками. Если он дышит нормально, но дыхательные пути не остаются открытыми, действуйте по карточке «Без сознания, но дышит».",
+        "en": "An open airway matters more than a still neck. If the person lies face down and needs CPR or an open airway, roll them onto the back as one unit, head in line with the body, with helpers if possible. If they breathe normally but the airway does not stay open, use the card “Unconscious but breathing”."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond but breathes normally, do not turn them while the airway stays open. Hold the head and neck in line with the body and watch the breathing. If it stops being normal, start CPR. If you are trained, open the airway with a jaw thrust and do not bend the neck.",
+        "ru": "Если человек не реагирует, но дышит нормально, не поворачивайте его, пока дыхательные пути открыты. Удерживайте голову и шею на одной линии с телом и следите за дыханием. Если оно перестало быть нормальным, начинайте СЛР. Если вы этому обучены, открывайте дыхательные пути выдвижением челюсти, не сгибая шею."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "sja",
+          "passage": "Spinal recovery position"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After a blow to the head, call the emergency number if the person was knocked out and has not woken up, keeps falling asleep, cannot keep the eyes open, has had a seizure, has trouble seeing, hearing, walking, balancing, understanding, speaking or writing, has new weakness or numbness anywhere, or behaves differently.",
+        "ru": "После ушиба головы звоните в экстренную службу, если человек был без сознания и не очнулся, всё время засыпает, не может держать глаза открытыми, у него были судороги, ему трудно видеть, слышать, ходить, держать равновесие, понимать, говорить или писать, появилась слабость или онемение в любой части тела либо изменилось поведение."
       },
       "support": [
         {
@@ -141,8 +188,8 @@
     },
     {
       "text": {
-        "en": "Also call for clear fluid from the nose or ears, blood from the ears, bruises behind the ears, a black eye without a blow to the eye, a dent in the head or an object in the wound. Call after a fall from more than {height} metre or {stairs} stairs, or a blow at high speed.",
-        "ru": "Также звоните, если из носа или ушей течёт прозрачная жидкость, из ушей идёт кровь, за ушами синяки, появился синяк под глазом без удара в глаз, на голове вмятина или в ране предмет. Звоните после падения с высоты более {height} метра или {stairs} ступеней и после удара на большой скорости."
+        "en": "Also call if clear fluid comes from the nose or ears, blood comes from the ears, there are bruises behind the ears or a black eye without a blow to the eye, or a dent in the head or an object in the wound. Call after a fall of more than {height} metre or {stairs} stairs, or a high-speed blow.",
+        "ru": "Звоните и тогда, когда из носа или ушей течёт прозрачная жидкость, из ушей идёт кровь, есть синяки за ушами или под глазом без удара в глаз, на голове вмятина или в ране предмет. Звоните после падения с высоты более {height} метра или {stairs} ступеней и после удара на большой скорости."
       },
       "support": [
         {
@@ -153,8 +200,8 @@
     },
     {
       "text": {
-        "en": "Call the emergency number for an infant under {infant} year with a bruise, a swelling or a large cut on the head.",
-        "ru": "Звоните в экстренную службу, если у младенца до {infant} года на голове синяк, отёк или большая рана."
+        "en": "Call for an infant under {infant} year with a bruise, swelling or large cut on the head.",
+        "ru": "Звоните, если у младенца до {infant} года на голове синяк, отёк или большая рана."
       },
       "support": [
         {
@@ -165,25 +212,57 @@
     },
     {
       "text": {
-        "en": "Get medical advice urgently if the person vomits, is dizzy, takes medicine that thins the blood, or was drinking alcohol or taking drugs at the time of the injury.",
-        "ru": "Срочно обратитесь за медицинской помощью, если человека рвёт, кружится голова, он принимает препараты, разжижающие кровь, или во время травмы был под действием алкоголя или наркотиков."
+        "en": "If the person is unconscious, call the emergency number, do not drive them. If they lost consciousness and woke up, call or go to an emergency department at once. Get medical help urgently if the person vomits or is dizzy, has a condition or medicine that thins the blood, had alcohol or drugs, or has other worrying symptoms. They must not drive.",
+        "ru": "Без сознания — звоните в экстренную службу, не везите сами. Терял сознание и очнулся — сразу звоните или везите в приёмное отделение. Срочно обратитесь к врачу, если его рвёт, кружится голова, из-за болезни или лекарств плохо свёртывается кровь, он пил алкоголь или принимал наркотики либо беспокоят другие симптомы. За руль ему нельзя."
       },
       "support": [
         {
           "source": "head",
           "passage": "Get help from NHS 111 if"
+        },
+        {
+          "source": "cdctbi",
+          "passage": "Seek immediate emergency medical care if you have danger signs"
         }
       ]
     },
     {
       "text": {
-        "en": "If the injury is minor, an adult must stay with the person for at least the first {watch} hours. Rest, and hold a cold pack in a cloth on the place for short periods. The person can sleep. Do not drink alcohol, and do not drive until fully recovered.",
-        "ru": "Если травма лёгкая, хотя бы первые {watch} часа рядом должен быть взрослый. Нужен покой. Ненадолго прикладывайте холод, завёрнутый в ткань. Спать можно. Не употребляйте алкоголь и не садитесь за руль до полного выздоровления."
+        "en": "If thinking or memory is poor, or there is headache, nausea, sensitivity to light or noise, or unusual emotions, this may be concussion. If behaviour or understanding changes, call the emergency number. Stop sport and physical activity at once and see a doctor.",
+        "ru": "Если стало трудно думать или помнить, болит голова, тошнит, раздражают свет или шум, или эмоции необычны, это может быть сотрясение. Если меняется поведение или трудно понимать, звоните в экстренную службу. Сразу прекратите спорт и нагрузки и покажитесь врачу."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Concussion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the injury is minor, an adult must stay with them for at least the first {watch} hours. They must rest and may sleep. Cold wrapped in cloth, for short periods, helps.",
+        "ru": "Если травма лёгкая, взрослый должен быть рядом хотя бы первые {watch} часа. Нужен покой, спать можно. Помогает холод через ткань, ненадолго."
       },
       "support": [
         {
           "source": "head",
           "passage": "How to care for a minor head injury"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Until recovered, no alcohol and no driving, and sleeping pills only if a doctor advises them. No contact sports for at least {sport} weeks.",
+        "ru": "До выздоровления нельзя пить алкоголь и садиться за руль, а снотворное можно только по совету врача. Контактный спорт нельзя минимум {sport} недели."
+      },
+      "support": [
+        {
+          "source": "head",
+          "passage": "How to care for a minor head injury: Don't"
+        },
+        {
+          "source": "head",
+          "passage": "See a GP if"
         }
       ]
     }

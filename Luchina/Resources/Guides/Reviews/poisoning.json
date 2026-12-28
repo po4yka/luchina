@@ -1,5 +1,5 @@
 {
-  "content": "70f5105d6fc17f73",
+  "content": "6b12980520e80759",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -29,6 +29,364 @@
       "date": "2026-12-26",
       "content": "70f5105d6fc17f73",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "70f5105d6fc17f73",
+      "findings": [
+        {
+          "text": "Card, both, high: The scope describes confirmed exposure. Except for button batteries, the card does not explicitly say to act when exposure is only suspected, even if there are no symptoms.",
+          "resolution": "Corrected. Scope: \"may have\", even without signs (NHS Poisoning, Call 999)."
+        },
+        {
+          "text": "Card, both, medium: The card gives no guidance for someone who is unsure whether the substance is harmful. The source recommends urgent medical advice in this situation.",
+          "resolution": "Corrected. Step 2 or 3: not sure that it is harmful, get medical advice urgently (NHS Poisoning, Urgent advice)."
+        },
+        {
+          "text": "Card, both, 3 low: Scope examples, food poisoning, Russian grammar",
+          "resolution": "Corrected. Scope adds alcohol, drugs, work chemicals; excludes usual food poisoning; new Russian sentence (NHS Poisoning, Causes, Food poisoning)."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 2 low: Gas and carbon monoxide wording",
+          "resolution": "Corrected. Step 1 separates harmful gas, smell of gas (card \"Smell of gas\") and carbon monoxide (no colour or smell, switch off the appliance if you can); re-entry only when a doctor or the service says so (NHS CO, What to do)."
+        },
+        {
+          "text": "Step 1, both, medium: The card applies immediate emergency referral to every suspected carbon monoxide exposure. The general poisoning passage supports this broad approach, but the carbon monoxide passage distinguishes urgent medical advice from emergency referral based on specific symptoms.",
+          "resolution": "No change, left out on purpose. Calling at once for suspected CO follows the general poisoning rule and is the safer of the two levels (NHS Poisoning; NHS CO)."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the instruction to contact the gas emergency service immediately when a gas appliance is suspected of leaking carbon monoxide. The supplied telephone number is specific to Great Britain.",
+          "resolution": "No change, left out on purpose. The gas helpline number is for Great Britain only; the card is used in other regions (NHS CO)."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Emergency department and no driving.",
+          "resolution": "Corrected. Step 2 or 3 names the emergency department and says that the person must not drive (NHS Poisoning)."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the recommendation to use a speakerphone when calling for help, especially when alone.",
+          "resolution": "No change, left out on purpose. Left out for length: advice that the operator gives."
+        },
+        {
+          "text": "Step 1, both, high: The general choice between calling and travelling to hospital also appears to apply to chemical exposure on the skin or in the eyes. The chemical burns passage specifically instructs the reader to call emergency services, although the eye injuries passage allows either option for strong chemicals in the eye.",
+          "resolution": "Corrected. The skin step says to call the emergency number (NHS Acid burns, Call 999)."
+        },
+        {
+          "text": "Step 1, both, medium: The card does not identify loss of consciousness, stopped breathing, severe breathing difficulty or seizures as emergency triggers in their own right. Readers who are unsure about poisoning may miss their significance.",
+          "resolution": "No change, left out on purpose. Step 2 or 3 already calls at once for every suspected poisoning, so these signs add no action; CPR and recovery are in step 4."
+        },
+        {
+          "text": "Step 2, both, 3 high: CPR condition, abbreviation and breathing checks",
+          "resolution": "Corrected. Step 4: keep watching the breathing; CPR only with no response and no normal breathing (NHS, RCUK)."
+        },
+        {
+          "text": "Step 2, both, 3 medium: CPR duration and recovery position safeguards",
+          "resolution": "No change, the card already covers this. The CPR cards and \"Unconscious but breathing\" hold them."
+        },
+        {
+          "text": "Step 2, both, medium: The recovery-position referral is limited to people who do not respond. The resuscitation guidance also covers people with reduced responsiveness who do not meet the criteria for CPR.",
+          "resolution": "No change, left out on purpose. The recovery card is for no response; partial response is covered by the call and the breathing checks (RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Opioid overdose signs and naloxone",
+          "resolution": "Corrected. New step 5, naloxone only if trained and as the packaging says (RCUK, Opiate poisoning)."
+        },
+        {
+          "text": "Step 3, both, low: The instruction against inducing vomiting omits the source's warning that the person could choke and stop breathing.",
+          "resolution": "Corrected. Choking warning added to the vomit step (NHS, Don't)."
+        },
+        {
+          "text": "Step 3, ru, low: «Не давайте ничего есть и пить» uses «и» where «или» or «ни есть, ни пить» would make it clearer that both food and drink are individually prohibited. The same ambiguity occurs in step 4.",
+          "resolution": "Corrected. \"ни есть, ни пить\"."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Emergency department, bleeding risk and no food or drink.",
+          "resolution": "Corrected. Step 9: emergency department or ambulance, the battery can burn the throat, no vomiting, no food or drink (OPSS)."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the possible signs of battery ingestion, including coughing, gagging, drooling and pointing to the throat or abdomen. These clues could help a caregiver suspect an unwitnessed ingestion.",
+          "resolution": "No change, left out on purpose. Left out for length: every child who may have swallowed one must go, with or without signs."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 2 low: Taking the substance and the medicines.",
+          "resolution": "Corrected. Step 10: substance or packaging and medicines, only if safe and without delay (NHS). The vomit container is left out for length."
+        },
+        {
+          "text": "Step 6, 7, both, 2 high: Skin and eye rinsing came late",
+          "resolution": "Corrected. Eye and skin steps now come before battery and collecting; eye first. The one-line vomiting warning stays before them."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 1 low: Brush, water and nothing on the burn.",
+          "resolution": "Corrected. Step 8: brush off (смахните), rinse with water, no creams (NHS Acid burns)."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits “carefully” for removing contaminated clothing and brushing off dry chemicals. It also drops “if possible” for clothing removal.",
+          "resolution": "No change, left out on purpose. Left out for length: the word does not change the action."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not specify clean, non-hot water, holding the eye open, using plenty of water or avoiding a strong flow. The referenced eye card is unavailable for verification.",
+          "resolution": "Corrected. Step 7: clean water that is not hot, at least the value; open eye and flow are in the eye card, which the step names."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 1 low: Continue rinsing, no rubbing, packaging advice.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Eye injury or chemical in the eye\" has it, and this card names it."
+        },
+        {
+          "text": "Step 7, ru, low: «Если вещество попало в глаз» refers to any substance, while the English condition specifically refers to a chemical. The Russian wording broadens the instruction.",
+          "resolution": "Corrected. Russian says \"химическое вещество\"."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "f3d4ffe8c04f35b2",
+      "findings": [
+        {
+          "text": "Card, both, 3 low: Wording of the scope.",
+          "resolution": "No change, left out on purpose. The reader acts the same way; step 9 applies only to a swallowed battery."
+        },
+        {
+          "text": "Step 1, 9, both, 2 medium, 1 low: Rules for gas and re-entry are wider than the sources.",
+          "resolution": "No change, left out on purpose. Kept on purpose: the wider rule is the safer one (RCUK, scene safety)."
+        },
+        {
+          "text": "Step 1, both, 4 medium: The order with a possible carbon monoxide source contradicted the leave-at-once rule; no gas service and no signs.",
+          "resolution": "Corrected. Step 1 says go outside at once and names the card Carbon monoxide, which holds the source rule, the gas service and the signs."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium: Dangerous signs were not a separate reason to call, and the uncertain case could override them.",
+          "resolution": "Corrected. Step 2 or 3 calls at once for no response, choking, no speech or a seizure, and limits medical advice to no dangerous signs (NHS Poisoning)."
+        },
+        {
+          "text": "Step 2, both, medium: The carbon monoxide page has two levels of urgency. As in the first check: the card keeps the stricter general poisoning rule (NHS Poisoning; NHS CO).",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 2 low: Speaker wording.",
+          "resolution": "No change, left out on purpose. The meaning is clear."
+        },
+        {
+          "text": "Step 2, ru, low: «Через часы или дни» is awkward and less clear than «через несколько часов или дней». The source specifies a delay of a few hours or days.",
+          "resolution": "Corrected. Step 2 or 3 says that signs can start later (NHS, Symptoms)."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: Breathing checks and the operator.",
+          "resolution": "No change, the card already covers this. The next step checks breathing; the CPR cards give the operator advice."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Recovery position, gasping, injury and poor response were missing.",
+          "resolution": "Corrected. Step 4 gives them (NHS, While you wait; RCUK, Recovery position)."
+        },
+        {
+          "text": "Step 3, en, medium: “CPR (chest compressions)” presents chest compressions as the definition of CPR. The passages do not establish that equivalence, and the Russian version gives the full name of CPR without this restriction.",
+          "resolution": "No change, left out on purpose. The short explanation of CPR is used in other cards."
+        },
+        {
+          "text": "Step 3, both, medium: The card does not state when to continue or stop CPR. The source specifies professional takeover or instructions to stop, return of responsiveness or normal breathing, or rescuer exhaustion.",
+          "resolution": "No change, the card already covers this. The CPR cards say when to stop."
+        },
+        {
+          "text": "Step 5, both, 3 high, 2 medium, 1 low: Opioid signs, call, order, second dose and naloxone training.",
+          "resolution": "Corrected. Step 6 (RCUK, Opiate poisoning); step 4 keeps the breathing checks."
+        },
+        {
+          "text": "Step 6, 7, both, 1 high, 1 medium: Rinsing could start late.",
+          "resolution": "Corrected. The eye and skin steps say to start at once (NHS, chemical burns)."
+        },
+        {
+          "text": "Step 6, both, high: The eye step does not explicitly require an emergency call. The chemical burns passage requires a call for chemical exposure to the eyes, while the eye injuries passage allows emergency department attendance or a call for strong chemicals. The card does not resolve this difference.",
+          "resolution": "Corrected. The eye step calls the emergency number (NHS chemical burns, the stricter page)."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives the eye washing minimum of 20 minutes but does not address the chemical burns passage's instruction to rinse the affected area for about one hour, which does not expressly exclude the eyes. The two passages leave a potential difference in duration if help arrives early.",
+          "resolution": "No change, the card already covers this. At least the given time; the eye card says to continue while waiting."
+        },
+        {
+          "text": "Step 6, 7, both, 2 medium, 4 low: Secondary details of eye and skin care.",
+          "resolution": "No change, left out on purpose. The eye step names the eye card; the card titles stay."
+        },
+        {
+          "text": "Step 7, ru, low: «Ничего не наносите на ожог: ни кремы, ни другие химические средства» has awkward case agreement with «ничего». The genitive forms «ни кремов, ни других химических средств» would make the negative construction clearer.",
+          "resolution": "Corrected. Russian negative construction corrected."
+        },
+        {
+          "text": "Step 8, both, medium: The battery warning omits that the bleeding can be internal. A reader may expect visible bleeding and underestimate the danger when there is none.",
+          "resolution": "No change, left out on purpose. Left out for length: the step says that the battery can burn the throat."
+        },
+        {
+          "text": "Step 8, 9, both, 6 low: Small wording and search details.",
+          "resolution": "No change, left out on purpose. No change of action."
+        },
+        {
+          "text": "Step 9, both, medium: The instruction to collect a sample of a potentially harmful substance does not mention protection when handling chemicals. The glove instruction is confined to the skin exposure step, although the source recommends protective equipment when handling harmful chemicals.",
+          "resolution": "Corrected. The last step says not to touch chemicals or vomit with bare hands (NHS chemical burns, gloves)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "096ffb854d413bb0",
+      "findings": [
+        {
+          "text": "Step 1, 3, both, 2 high: Rinse first in step 1 and rinse at once in step 3 come before the call and the brushing of dry chemical.",
+          "resolution": "Corrected. Step 7 and the NHS burns page give call, clothing and dry chemical before water."
+        },
+        {
+          "text": "Step 1, both, high: The card directs readers to rinse or transport the person before checking responsiveness and breathing in step 2. This can delay CPR when the person is unresponsive and not breathing normally.",
+          "resolution": "No change, left out on purpose. Step 2 follows at once and gives the call and CPR."
+        },
+        {
+          "text": "Step 1, both, high: Neither version specifies whom to call. The wording can be read as an instruction to telephone an emergency department, whereas the source specifies the emergency number or a visit to an emergency department.",
+          "resolution": "Corrected. Call or take can read as calling an emergency department; NHS says call 999 or go to A&E."
+        },
+        {
+          "text": "Step 1, both, medium: The emergency instruction says 'for any poisoning', which can suggest that poisoning must be established. The source requires immediate action when someone may have been exposed to something harmful, even before poisoning is confirmed.",
+          "resolution": "No change, the card already covers this. The scope says may have, even without signs."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to go outside and stay out applies to all gases and fumes. The supplied passages give this instruction specifically for suspected carbon monoxide poisoning and say to stay out until advice is obtained.",
+          "resolution": "No change, left out on purpose. The wider gas rule was kept on purpose as the safer one."
+        },
+        {
+          "text": "Step 1, ru, medium: «Все выходят» does not specify that everyone must go outdoors. A reader could understand it as leaving the affected room while remaining inside the building.",
+          "resolution": "Corrected. Russian step 1 does not say that everybody goes outside."
+        },
+        {
+          "text": "Step 2, both, medium: The card says to watch breathing but omits continued checks of consciousness in an awake person. The source advises keeping the person talking to detect loss of consciousness.",
+          "resolution": "No change, left out on purpose. Step 2 says to watch the person; talking to them is a detail."
+        },
+        {
+          "text": "Step 2, both, medium: The referral to the recovery-position card includes people with possible trauma without warning against moving them into that position. The source explicitly excludes trauma, and the contents of the linked card are unavailable for verification.",
+          "resolution": "No change, the card already covers this. The card Unconscious but breathing has the injury step."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium: Loss of consciousness and undefined dangerous signs in step 3.",
+          "resolution": "No change, the card already covers this. Step 1 calls at once for any poisoning, even without signs."
+        },
+        {
+          "text": "Step 3, both, medium: For actual airway obstruction, the card gives only an emergency-call instruction and no immediate choking actions or referral to a choking card. The adult choking passage directs the rescuer to encourage coughing and escalate to back blows and abdominal thrusts if needed.",
+          "resolution": "No change, left out on purpose. The NHS lists choking as severe breathing difficulty with a call, which step 3 gives."
+        },
+        {
+          "text": "Step 3, ru, low: «Задыхается» describes breathing distress generally and does not specifically convey choking on something, as the English text does. This can obscure the distinction between airway obstruction and other breathing problems.",
+          "resolution": "No change, the source does not support this. The source groups choking, gasping and no speech, and the Russian words keep that."
+        },
+        {
+          "text": "Step 5, 7, both, 2 high: Call without a number in steps 5 and 7.",
+          "resolution": "No change, the card already covers this. Steps 2 and 6 name the emergency number, and the step 1 replacement names it first."
+        },
+        {
+          "text": "Step 5, both, high: The card omits reassessment after naloxone and the instruction to keep the person under observation until emergency help arrives. Readers could assume that giving naloxone or seeing an initial improvement ends the need for monitoring.",
+          "resolution": "No change, the card already covers this. Step 2 says to watch the breathing."
+        },
+        {
+          "text": "Step 5, ru, medium: «Умеете им пользоваться» means knowing how to use naloxone, which does not necessarily mean having been trained. The English card and the source expressly require training.",
+          "resolution": "Corrected. English step 5 requires training and Russian only requires knowing how (RCUK, Opiate)."
+        },
+        {
+          "text": "Step 6, both, high: The 20-minute minimum does not say to keep rinsing a strong chemical out of the eye while waiting for medical help. A reader could stop after 20 minutes even if help has not arrived.",
+          "resolution": "Corrected. Step 6 now says to keep rinsing until medical help takes over (NHS, Eye injuries)."
+        },
+        {
+          "text": "Step 6, both, medium: The card gives the general eye-washing minimum of 20 minutes without addressing the chemical burns passage's instruction to rinse the affected area for about an hour. That passage includes eye exposure and does not explicitly limit the longer duration to skin. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, medium: The immediate rinsing instruction omits holding the eye open, using plenty of water and avoiding an excessively strong flow. Readers who start rinsing before opening the linked card could rinse ineffectively or use too much pressure.",
+          "resolution": "No change, left out on purpose. Step 6 names the eye card."
+        },
+        {
+          "text": "Step 7, both, 3 medium: Running water, careful removal and nothing on the burn.",
+          "resolution": "No change, left out on purpose. The action is in step 7; the finer words do not change it in a dangerous way."
+        },
+        {
+          "text": "Step 8, ru, low: «Даже разряженную» means even a depleted battery, whereas the English says even a used battery. The Russian wording more precisely reflects the source's specific warning about dead batteries.",
+          "resolution": "No change, the source does not support this. Used and flat battery lead to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The card omits 'nearest' when directing the reader to an emergency department. Choosing a more distant department could delay treatment.",
+          "resolution": "No change, left out on purpose. Nearest is left out; the owner note for this card says that the card has it, but step 8 does not."
+        },
+        {
+          "text": "Step 9, both, low: The instruction to take the substance does not specify taking only a sample. The source says to take some of the substance or its packaging, which avoids suggesting that the whole quantity should be transported.",
+          "resolution": "No change, left out on purpose. Step 9 says substance or packaging, only if safe and without delay."
+        },
+        {
+          "text": "Step 9, both, 2 low: No bare hands for chemicals and vomit in step 9.",
+          "resolution": "No change, the source does not support this. This is about collecting items, not about first aid, and is a safe precaution decided earlier."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cba2983fbca30f11",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card offers immediate transport to hospital before checking responsiveness and breathing. A reader could start transporting someone who needs immediate CPR.",
+          "resolution": "No change, the card already covers this. Step 2 is the check of response and breathing, and the call stands first."
+        },
+        {
+          "text": "Step 1, 6, both, 3 high: Order of the call and the rinse",
+          "resolution": "No change, the card already covers this. Steps 6 and 7 ask for the rinse and the call at once and for more rinsing until help comes."
+        },
+        {
+          "text": "Step 5, both, high: The opioid instructions omit reassessment after naloxone and continued observation until emergency assistance arrives. The earlier general instruction to watch breathing does not clearly tell the helper to check the person's response again after treatment or remain with them.",
+          "resolution": "No change, the card already covers this. Step 2 says to watch the breathing, and the operator stays on the line."
+        },
+        {
+          "text": "Step 6, both, medium: The supplied passages give different rinsing durations that may apply to chemical eye burns. The eye injuries passage specifies at least 20 minutes, while the chemical burns passage includes eyes and gives about 1 hour for the affected area without an explicit eye exception. NHS burns says about 1 hour for the affected area, NHS eye injuries says at least 20 minutes.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, ru, medium: «Пока помощь не примут медики» reverses the intended meaning by making medical staff the recipients of help. «Пока медики не возьмут оказание помощи на себя» would convey the English instruction.",
+          "resolution": "Corrected. English and Russian differ: the Russian words turned the meaning round and now say that medical staff take over."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, both, 17 medium, 9 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eb88f64ae0b1d4ab",
+      "findings": [
+        {
+          "text": "Step 9, ru, low: The Russian 'Возьмите вещество или упаковку и лекарства человека' omits 'с собой' (English 'with you'). A reader can understand it as picking up or handling the substance, not bringing it to the hospital.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to take the things along."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6b12980520e80759",
+      "findings": [
+        {
+          "text": "Step 1, both, low: \"Rinse first\" for a chemical in the eye is placed before calling and before step 2's breathing check, so a helper could rinse the eye of a person who is not breathing before calling or starting CPR. The sources do not give rinsing this priority (uncertain).",
+          "resolution": "No change, left out on purpose. The next step checks the breathing at once, and the rinse and the call go together."
+        },
+        {
+          "text": "Step 7, both, low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

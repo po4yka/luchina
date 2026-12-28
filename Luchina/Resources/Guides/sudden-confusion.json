@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "person.fill.questionmark",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "confusion": {
       "title": "Sudden confusion (delirium)",
@@ -54,24 +54,79 @@
       "license": "No reuse of the text. Facts only, in our own words."
     }
   },
-  "values": {},
+  "values": {
+    "window": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "stroke",
+      "quote": "signs of a stroke within the last 24 hours"
+    }
+  },
   "title": {
     "en": "Sudden confusion",
     "ru": "Внезапная спутанность сознания"
   },
   "scope": {
-    "en": "For a person who suddenly cannot think, speak or understand clearly. It is more common in older people, but can happen to anybody.",
-    "ru": "Для человека, который внезапно перестал ясно думать, говорить или понимать. Чаще бывает у пожилых, но может случиться с каждым."
+    "en": "For a person who suddenly becomes confused: cannot think or speak clearly, does not know where they are, cannot pay attention or remember, or sees or hears things that are not there.",
+    "ru": "Для человека, у которого внезапно спуталось сознание: он не может ясно думать или говорить, не понимает, где находится, не может сосредоточиться или запомнить, видит или слышит то, чего нет."
   },
   "terms": {
-    "en": "confusion confused delirium disoriented hallucinations older elderly dementia",
-    "ru": "спутанность сознания бред делирий не узнаёт путается заговаривается галлюцинации пожилой старик деменция"
+    "en": "confusion confused delirium disoriented hallucinations older elderly dementia delirium disoriented hallucinations",
+    "ru": "спутанность сознания бред делирий не узнаёт путается заговаривается галлюцинации пожилой старик деменция бред дезориентация галлюцинации"
   },
   "steps": [
     {
       "text": {
-        "en": "Ask for the name, the age and today’s date. If the person is suddenly unsure or cannot answer, call the emergency number or go to hospital at once. The person must not drive.",
-        "ru": "Спросите имя, возраст и сегодняшнюю дату. Если человек внезапно не может ответить или не уверен, сразу звоните в экстренную службу или отправляйтесь в больницу. Этому человеку нельзя садиться за руль."
+        "en": "Make sure you are safe. If others are unwell too, it may be carbon monoxide, which has no smell. In that case, turn off the boiler, stove or heater only if you can do it at once, get everybody outside, call the emergency number and do not go back in without medical advice.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Если другим рядом тоже плохо, возможно, это угарный газ, он не пахнет. Тогда выключите котёл, плиту или обогреватель, только если это можно сделать сразу, выведите всех на улицу, звоните в экстренную службу и не возвращайтесь без совета медиков."
+      },
+      "support": [
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Symptoms of carbon monoxide poisoning"
+        },
+        {
+          "source": "co",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "confusion",
+          "passage": "Causes of sudden confusion"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If the person does not respond and does not breathe normally, call and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they respond poorly or not at all but breathe normally, call and use the card “Unconscious but breathing”. Give nothing by mouth to a person who does not respond or cannot swallow safely.",
+        "ru": "Если человек не реагирует и не дышит нормально, звоните и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он реагирует плохо или никак, но дышит нормально, звоните: карточка «Без сознания, но дышит». Если он не реагирует или не может безопасно глотать, ничего не давайте в рот."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Cardiac arrest"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Recovery position"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Hypoglycaemia"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "For any sudden confusion, call the emergency number or go to an emergency department at once: it can be life-threatening. With signs of a stroke, call; do not drive them. The person must not drive. Take their medicines with you.",
+        "ru": "При любой внезапной спутанности сразу звоните в экстренную службу или везите человека в приёмное отделение: это может быть опасно для жизни. При признаках инсульта звоните, не везите сами. Самому за руль ему нельзя. Возьмите его лекарства с собой."
       },
       "support": [
         {
@@ -85,98 +140,66 @@
         {
           "source": "confusion",
           "passage": "Go to A&E or call 999 if: Information"
+        },
+        {
+          "source": "confusion",
+          "passage": "Things you can do while waiting for an ambulance"
+        },
+        {
+          "source": "confusion",
+          "passage": "Go to A&E or call 999 if: Information"
         }
       ]
     },
     {
       "text": {
-        "en": "If other people in the home also feel unwell, it can be carbon monoxide. Everybody must go outside at once. If you can, stop the boiler, stove or heater. Do not go back in until you get advice.",
-        "ru": "Если дома плохо и другим людям, это может быть угарный газ. Всем нужно сразу выйти на улицу. Если можете, выключите котёл, плиту или обогреватель. Не возвращайтесь, пока не получите совет специалистов."
+        "en": "If the face droops, an arm is weak, speech is unclear or the person cannot find words, call an ambulance, even if this stopped but was there within the last {window} hours. Use the card “Stroke”.",
+        "ru": "Если лицо перекошено, рука слабая, речь невнятная или человек не может подобрать слова, вызывайте скорую, даже если это прошло, но было в последние {window} часа. Действуйте по карточке «Инсульт»."
       },
       "support": [
-        {
-          "source": "confusion",
-          "passage": "Causes of sudden confusion"
-        },
-        {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If one side of the face droops, one arm is weak or the speech is slurred, use the card “Stroke”.",
-        "ru": "Если одна сторона лица опустилась, одна рука слабая или речь невнятная, действуйте по карточке «Инсульт»."
-      },
-      "support": [
-        {
-          "source": "confusion",
-          "passage": "Causes of sudden confusion"
-        },
         {
           "source": "stroke",
           "passage": "Check for signs of a stroke"
+        },
+        {
+          "source": "stroke",
+          "passage": "Other symptoms of a stroke"
+        },
+        {
+          "source": "stroke",
+          "passage": "Call 999 now if"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person has diabetes, use the card “Low blood sugar in diabetes”.",
-        "ru": "Если у человека диабет, действуйте по карточке «Низкий сахар при диабете»."
+        "en": "With diabetes or long-term malnutrition it may be low blood sugar: card “Low blood sugar in diabetes”.",
+        "ru": "При диабете или длительном недоедании это может быть низкий сахар: карточка «Низкий сахар при диабете»."
       },
       "support": [
-        {
-          "source": "confusion",
-          "passage": "Causes of sudden confusion"
-        },
         {
           "source": "hypo",
-          "passage": "Symptoms of low blood sugar"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Stay with the person. If the person stops responding, use the card “Unconscious but breathing”, or start CPR if the breathing is not normal. Say who you are and where you are. Use simple words and short sentences. Do not ask many questions.",
-        "ru": "Не оставляйте человека. Если он перестал реагировать, действуйте по карточке «Без сознания, но дышит», а если дышит ненормально, начинайте СЛР. Скажите, кто вы и где вы находитесь. Говорите простыми словами и короткими фразами. Не задавайте много вопросов."
-      },
-      "support": [
-        {
-          "source": "confusion",
-          "passage": "Things you can do while waiting for an ambulance"
+          "passage": "Checking your blood sugar"
         },
         {
           "source": "rcuk",
-          "passage": "Recovery position"
+          "passage": "Hypoglycaemia"
         },
-        {
-          "source": "rcuk",
-          "passage": "Cardiac arrest"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Let the person move around if there is no danger. Write down the medicines that the person takes and give the list to the medical team.",
-        "ru": "Если опасности нет, не мешайте человеку двигаться. Запишите лекарства, которые он принимает, и передайте список медикам."
-      },
-      "support": [
-        {
-          "source": "confusion",
-          "passage": "Things you can do while waiting for an ambulance"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "A head injury, an infection, medicines or alcohol can also be the cause. Do not try to find the cause yourself before you call.",
-        "ru": "Причиной могут быть и травма головы, инфекция, лекарства или алкоголь. Не пытайтесь сами найти причину, прежде чем позвонить."
-      },
-      "support": [
         {
           "source": "confusion",
           "passage": "Causes of sudden confusion"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with them. Say who you are and where they are, reassure them, use short sentences and ask few questions. Let them move if there is no danger. If they stop responding, check the breathing and go back to the second step.",
+        "ru": "Оставайтесь рядом. Скажите, кто вы и где он, успокаивайте, говорите короткими фразами и задавайте мало вопросов. Если опасности нет, не мешайте ему двигаться. Если он перестал реагировать, проверьте дыхание и вернитесь ко второму шагу."
+      },
+      "support": [
+        {
+          "source": "confusion",
+          "passage": "Things you can do while waiting for an ambulance"
         }
       ]
     }

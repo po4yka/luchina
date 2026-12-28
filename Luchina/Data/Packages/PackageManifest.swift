@@ -10,7 +10,7 @@ enum PackageError: String, Error, Codable, CaseIterable {
 /// `docs/PACKAGES.md` describes each field. Every value is untrusted until `SignedPackage.open` returns it.
 struct PackageManifest: Codable, Equatable, Sendable {
     enum Kind: String, Codable, CaseIterable, Sendable {
-        case map, book, document, guides, model
+        case map, book, document, guides, model, images
     }
 
     struct File: Codable, Equatable, Sendable {
@@ -32,6 +32,8 @@ struct PackageManifest: Codable, Equatable, Sendable {
     let license: String
     let attribution: String
     let source: URL
+    /// The license permits a copy for another person. A missing value means no.
+    let redistribution: Bool?
     let size: Int64
     let files: [File]
 

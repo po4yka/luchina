@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "pills.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "sources": {
     "acid": {
       "title": "Acid and chemical burns",
@@ -69,6 +69,12 @@
       "unit": "hour",
       "source": "acid",
       "quote": "pour lots of water over it for about 1 hour"
+    },
+    "eye": {
+      "amount": 20,
+      "unit": "minute",
+      "source": "eye",
+      "quote": "run lots of water over your eyeball for at least 20 minutes"
     }
   },
   "title": {
@@ -76,23 +82,27 @@
     "ru": "Отравление"
   },
   "scope": {
-    "en": "For a person who swallowed, touched or breathed in something harmful: medicines, cleaning products, plants, mushrooms, pesticides or a button battery.",
-    "ru": "Для человека, который проглотил, вдохнул опасное вещество или прикоснулся к нему: лекарства, бытовая химия, растения, грибы, пестициды, батарейка-таблетка."
+    "en": "For a person who may have swallowed, touched or breathed in something harmful, even without signs: medicines, alcohol, drugs, cleaning products, chemicals from work, plants, mushrooms, pesticides or a button battery. It is not for usual food poisoning from spoiled food.",
+    "ru": "Для человека, который мог проглотить или вдохнуть что-то опасное либо прикоснуться к нему, даже если признаков нет: лекарства, алкоголь, наркотики, бытовая и производственная химия, растения, грибы, пестициды, батарейка-таблетка. Эта карточка не для обычного пищевого отравления испорченной едой."
   },
   "terms": {
-    "en": "poison poisoning swallowed overdose pills bleach detergent mushrooms plant pesticide button battery alcohol opioid",
-    "ru": "отравление яд проглотил выпил таблетки передозировка хлорка отбеливатель моющее грибы растение пестицид батарейка алкоголь уксус"
+    "en": "poison poisoning swallowed overdose pills bleach detergent mushrooms plant pesticide button battery alcohol opioid drugs overdose naloxone gas fumes",
+    "ru": "отравление яд проглотил выпил таблетки передозировка хлорка отбеливатель моющее грибы растение пестицид батарейка алкоголь уксус наркотики налоксон газ угарный испарения"
   },
   "steps": [
     {
       "text": {
-        "en": "Make sure that the place is safe for you. If it can be gas or carbon monoxide, everybody must go outside at once. Do not go back in until you get advice. Call the emergency number or go to hospital at once, even if there are no signs yet. Signs can start hours or days later. The poisoned person must not drive.",
-        "ru": "Убедитесь, что вам ничего не угрожает. Если это может быть газ, в том числе угарный, всем нужно сразу выйти на улицу. Не возвращайтесь, пока не получите совет специалистов. Сразу звоните в экстренную службу или отправляйтесь в больницу, даже если признаков ещё нет. Они могут появиться через часы или дни. Пострадавшему нельзя садиться за руль."
+        "en": "Make sure you are safe. If there is gas or fumes, everybody must go outside and stay out: card “Smell of gas” or “Carbon monoxide” (it has no smell). If a chemical is in the eye, rinse first, step below. For any poisoning, even without signs, call the emergency number or take the person to an emergency department at once.",
+        "ru": "Убедитесь, что вам ничего не угрожает. Если есть газ или испарения, все выходят на улицу и не возвращаются: карточка «Пахнет газом» или «Угарный газ» (он без запаха). Вещество в глазу — сначала промывайте, шаг ниже. При любом отравлении, даже без признаков, сразу звоните в экстренную службу или везите в приёмное отделение."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
         },
         {
           "source": "poison",
@@ -103,15 +113,19 @@
           "passage": "Symptoms of poisoning"
         },
         {
-          "source": "co",
-          "passage": "What to do if you think you have carbon monoxide poisoning"
+          "source": "poison",
+          "passage": "Urgent advice: Call NHS 111 if"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
         }
       ]
     },
     {
       "text": {
-        "en": "If the person does not respond but breathes normally, use the card “Unconscious but breathing”. If the person does not breathe normally, start CPR. If the person is awake, keep talking and keep checking the breathing.",
-        "ru": "Если человек не реагирует, но дышит нормально, действуйте по карточке «Без сознания, но дышит». Если он не дышит нормально, начинайте СЛР. Если человек в сознании, говорите с ним и постоянно проверяйте дыхание."
+        "en": "Watch the breathing. If the person does not respond and does not breathe normally (gasping is not normal), call the emergency number and start CPR: card “CPR for an adult” or “CPR for a child or an infant”. If they breathe normally but respond poorly or not at all, use the card “Unconscious but breathing”, then come back here.",
+        "ru": "Следите за дыханием. Если человек не реагирует и не дышит нормально (судорожные вздохи не норма), звоните в экстренную службу и начинайте СЛР: карточка «СЛР взрослому» или «СЛР ребёнку или младенцу». Если он дышит нормально, но реагирует плохо или никак, действуйте по карточке «Без сознания, но дышит», затем вернитесь сюда."
       },
       "support": [
         {
@@ -126,20 +140,124 @@
     },
     {
       "text": {
-        "en": "Do not make the person vomit. Do not give anything to eat or drink.",
-        "ru": "Не вызывайте рвоту. Не давайте ничего есть и пить."
+        "en": "If a chemical is in the eye or on the skin, act at once: see the steps below. If the person chokes, gasps, cannot speak or has a seizure, call the emergency number. If you are not sure it is harmful and there are no dangerous signs, get medical advice urgently.",
+        "ru": "Если вещество попало в глаз или на кожу, сразу действуйте, как в шагах ниже. Если человек задыхается, хватает ртом воздух, не может говорить или у него судороги, звоните в экстренную службу. Если не уверены, что это вредно, и опасных признаков нет, срочно получите медицинский совет."
       },
       "support": [
         {
           "source": "poison",
-          "passage": "While you're waiting for medical help: Don't"
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Urgent advice: Call NHS 111 if"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
         }
       ]
     },
     {
       "text": {
-        "en": "If a child may have swallowed a button battery, go to hospital at once or call the emergency number, even without signs. The battery can burn a hole in the throat. Take the packaging or the device with you if you can. Give no food or drink.",
-        "ru": "Если ребёнок мог проглотить батарейку-таблетку, сразу поезжайте в больницу или звоните в экстренную службу, даже если признаков нет. Батарейка может прожечь горло насквозь. Если можете, возьмите с собой упаковку или устройство. Не давайте есть и пить."
+        "en": "Do not make the person vomit: they can choke. Give nothing to eat or drink. Signs can start hours or days later. The person must not drive.",
+        "ru": "Не вызывайте рвоту: человек может подавиться. Не давайте ни есть, ни пить. Признаки могут появиться через часы или дни. Самому за руль ему нельзя."
+      },
+      "support": [
+        {
+          "source": "poison",
+          "passage": "While you're waiting for medical help: Don't"
+        },
+        {
+          "source": "rcuk",
+          "passage": "Expectations of a first aid provider"
+        },
+        {
+          "source": "co",
+          "passage": "What to do if you think you have carbon monoxide poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "poison",
+          "passage": "Symptoms of poisoning"
+        },
+        {
+          "source": "poison",
+          "passage": "Urgent advice: Call NHS 111 if"
+        },
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "No breathing, slow or irregular breathing, strong sleepiness, no response or very small pupils can mean an opioid overdose: call. If you have naloxone and are trained to use it, use it, and repeat as the packaging says.",
+        "ru": "Если человек не дышит, дышит медленно или неровно, очень сонный, не реагирует или у него очень маленькие зрачки, возможна передозировка опиоидов: звоните. Если у вас есть налоксон и вас учили им пользоваться, применяйте его, в том числе повторно, как сказано на упаковке."
+      },
+      "support": [
+        {
+          "source": "rcuk",
+          "passage": "Opiate/Opioid poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a chemical is in the eye, rinse at once with clean water that is not hot for at least {eye} minutes, call the emergency number and keep rinsing until medical help takes over. Use the card “Eye injury or chemical in the eye”.",
+        "ru": "Если вещество попало в глаз, сразу промывайте его чистой негорячей водой не меньше {eye} минут, звоните в экстренную службу и промывайте, пока помощь не начнут оказывать медики. Действуйте по карточке «Травма глаза или химия в глазу»."
+      },
+      "support": [
+        {
+          "source": "eye",
+          "passage": "Go to A&E or call 999 if"
+        },
+        {
+          "source": "eye",
+          "passage": "How to wash your eye"
+        },
+        {
+          "source": "eye",
+          "passage": "How to treat an eye injury at home: Don't"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a chemical is on the skin, call and act at once. Wear gloves if possible, take off contaminated clothing and brush off dry chemical. Rinse the skin with cool or lukewarm water for about {rinse} hour. Do not put creams or other chemicals on it.",
+        "ru": "Если вещество попало на кожу, звоните и действуйте сразу. По возможности наденьте перчатки, снимите загрязнённую одежду и смахните сухое вещество. Промывайте кожу прохладной или чуть тёплой водой около {rinse} часа. Не наносите кремы и другие средства."
+      },
+      "support": [
+        {
+          "source": "acid",
+          "passage": "First aid for an acid or chemical burn"
+        },
+        {
+          "source": "acid",
+          "passage": "Call 999 if"
+        },
+        {
+          "source": "acid",
+          "passage": "Important"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If a child may have swallowed a button battery, even a used one, take them to an emergency department or call an ambulance at once, even without signs. The battery can burn through the throat. Do not make them vomit and give no food or drink.",
+        "ru": "Если ребёнок мог проглотить батарейку-таблетку, даже разряженную, сразу везите его в приёмное отделение или вызывайте скорую, даже без признаков. Батарейка может прожечь горло. Не вызывайте рвоту, не давайте ни есть, ни пить."
       },
       "support": [
         {
@@ -149,42 +267,26 @@
         {
           "source": "battery",
           "passage": "Introduction"
+        },
+        {
+          "source": "battery",
+          "passage": "Get rid of dead button batteries immediately"
         }
       ]
     },
     {
       "text": {
-        "en": "Look for the packaging, bottle, medicine or plant and take it to the hospital. If the person vomits, put some of the vomit in a container for the medical team.",
-        "ru": "Найдите упаковку, бутылку, лекарство или растение и возьмите с собой в больницу. Если человека вырвало, соберите немного рвоты в ёмкость для медиков."
+        "en": "Take the substance or packaging and the person’s medicines with you if it is safe and causes no delay. Do not touch chemicals or vomit with bare hands.",
+        "ru": "Возьмите с собой вещество или упаковку и лекарства человека, если это безопасно и не задерживает помощь. Не трогайте химию и рвоту голыми руками."
       },
       "support": [
         {
           "source": "poison",
           "passage": "While you're waiting for medical help: Do"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a chemical is on the skin, act at once. Protect your hands with gloves if you can. Take off clothing with the chemical on it and brush off dry chemicals. Rinse the skin with a lot of cool or lukewarm water for about {rinse} hour. Put no cream on it.",
-        "ru": "Если химическое вещество попало на кожу, действуйте сразу. По возможности наденьте перчатки. Снимите загрязнённую одежду и стряхните сухое вещество. Промывайте кожу большим количеством прохладной или чуть тёплой воды около {rinse} часа. Не наносите кремы."
-      },
-      "support": [
+        },
         {
-          "source": "acid",
-          "passage": "First aid for an acid or chemical burn"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "If a chemical is in the eye, start to rinse at once and use the card “Eye injury or chemical in the eye”.",
-        "ru": "Если вещество попало в глаз, сразу начинайте промывать и действуйте по карточке «Травма глаза или химия в глазу»."
-      },
-      "support": [
-        {
-          "source": "eye",
-          "passage": "Go to A&E or call 999 if"
+          "source": "poison",
+          "passage": "Call 999 or go to A&E if: Information"
         }
       ]
     }

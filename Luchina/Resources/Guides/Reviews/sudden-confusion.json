@@ -1,5 +1,5 @@
 {
-  "content": "b9a96b8ce4b92bd6",
+  "content": "b1737a52e979f979",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -29,6 +29,206 @@
       "date": "2026-12-26",
       "content": "b9a96b8ce4b92bd6",
       "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "b9a96b8ce4b92bd6",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card makes emergency help conditional on uncertainty or failure to answer the questions. The source requires immediate medical help for any sudden confusion, even if the person answers correctly.",
+          "resolution": "Corrected. Step 3 says to call for any sudden confusion (NHS, Go to A&E or call 999)."
+        },
+        {
+          "text": "Step 1, both, high: The card puts questions before checking immediate safety and responsiveness. The first aid guidelines give these checks priority, which matters particularly if carbon monoxide is present or the person is already unresponsive.",
+          "resolution": "Corrected. Safety and response are steps 1 and 2 (RCUK, Expectations, Structured assessment)."
+        },
+        {
+          "text": "Step 2, both, 2 high, 2 medium: Carbon monoxide order, condition, medical advice and appliances.",
+          "resolution": "Corrected. Step 1: go outside, call, no re-entry without medical advice, turn off the appliance only if it takes no time; other ill people are the sign (NHS, Carbon monoxide)."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning that carbon monoxide is colourless and odourless. A reader may incorrectly rely on seeing or smelling gas to recognise exposure.",
+          "resolution": "No change, left out on purpose. Left out for length: a reason; the step already says to suspect this gas when others are unwell."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Stroke referral lacks a call, the time window and signs.",
+          "resolution": "Corrected. Step 4 lists the main signs, says to call an ambulance and gives the window (NHS, Stroke)."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: No ban on food when unresponsive, only diabetes.",
+          "resolution": "Corrected. Step 2 says to give no food or drink and step 5 names undernourishment (RCUK, Hypoglycaemia)."
+        },
+        {
+          "text": "Step 4, both, medium: The card refers readers to another card without stating that blood sugar should be checked if possible and that a reading below 4 mmol/L requires treatment. The linked card is unavailable for verification.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Low blood sugar in diabetes\" has the limit, and this card names it."
+        },
+        {
+          "text": "Step 5, both, 2 high, 2 medium: Recovery position and CPR branch: condition, call, injury, CPR cards.",
+          "resolution": "Corrected. Step 2 gives both branches with conditions and names the CPR cards (RCUK)."
+        },
+        {
+          "text": "Card, both, 2 medium, 1 low: The scope had an unsupported age claim and missed forms of confusion.",
+          "resolution": "Corrected. The scope now follows NHS, How to tell if someone is confused."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Emergency department and another driver were missing.",
+          "resolution": "Corrected. Step 3 names the department and says that the person must not drive (NHS)."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Reassurance, where the person is, and the limit of questions.",
+          "resolution": "Corrected. Step 6 follows the NHS waiting list."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: Medicines: take them.",
+          "resolution": "Corrected. Step 3 says so (NHS)."
+        },
+        {
+          "text": "Step 6, both, low: Giving the medicine list to the medical team is a reasonable inference, but the supplied passage explicitly instructs the helper only to make a note of the medicines.",
+          "resolution": "No change, left out on purpose. Left out for length: the list for the medical team is advice for later."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Self-diagnosis limit and cause list.",
+          "resolution": "No change, left out on purpose. Left out for length: the causes do not change an action."
+        },
+        {
+          "text": "Card, both, low: The card omits the explicit warning that some causes of sudden confusion can be life-threatening and require assessment and treatment as soon as possible.",
+          "resolution": "Corrected. Step 3 says it can be life-threatening (NHS)."
+        },
+        {
+          "text": "Step 1, both, 2 low: It was unclear whom to ask.",
+          "resolution": "No change, left out on purpose. Left out for length: the questions are not needed, because every sudden confusion needs a call."
+        },
+        {
+          "text": "Step 2, both, 2 low: Who gives the advice was unclear.",
+          "resolution": "Corrected. Step 1 says medical advice."
+        },
+        {
+          "text": "Step 3, both, 2 low: Unclear stroke sign wording.",
+          "resolution": "Corrected. Step 4 is rewritten."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4e24620ff1eb0166",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: Slow thought, difficulty and the Russian verb for memory in the scope.",
+          "resolution": "No change, left out on purpose. Step 3 calls for any sudden confusion."
+        },
+        {
+          "text": "Step 1, both, medium: The only explicit clue for carbon monoxide poisoning is that others are also unwell. The source says this makes poisoning especially likely, but symptoms that worsen indoors and improve outside can also indicate exposure when only one person is ill.",
+          "resolution": "No change, left out on purpose. Others unwell is the main clue; the carbon monoxide card has more."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium: The appliance and evacuation sentences of step 1 have no condition.",
+          "resolution": "Corrected. They can read as actions for every sudden confusion."
+        },
+        {
+          "text": "Step 2, both, high: Neither branch explicitly covers a person who does not respond at all but breathes normally. A reader may interpret 'respond poorly' or «реагирует плохо» as requiring some response and miss the unconscious-person instructions, including the warning against food and drink.",
+          "resolution": "Corrected. A person who does not respond at all but breathes normally has no branch in step 2."
+        },
+        {
+          "text": "Step 2, both, medium: A person who still responds poorly and breathes abnormally also falls outside both branches. The card leaves the reader without an explicit instruction to call immediately for this combination of warning signs.",
+          "resolution": "No change, the card already covers this. Step 3 calls for any sudden confusion."
+        },
+        {
+          "text": "Step 2, both, low: Both branches say only 'call' or «звоните». A reader who skipped the carbon monoxide instructions has not yet been explicitly told which number to call in these circumstances.",
+          "resolution": "No change, the card already covers this. Steps 1 and 3 name the emergency number."
+        },
+        {
+          "text": "Step 2, both, low: The blanket instruction to withhold food and drink from anyone who responds poorly is broader than the supplied low blood sugar guidance. That guidance permits oral glucose when the person is awake and able to swallow.",
+          "resolution": "Corrected. The food ban for poor response blocks sugar for a person who can swallow (RCUK, Hypoglycaemia)."
+        },
+        {
+          "text": "Step 3, both, high: The option to arrange transport to the emergency department appears before the instruction to call an ambulance for stroke signs. Someone may start driving a person with a suspected stroke before reading step 4.",
+          "resolution": "Corrected. Step 3 lets the helper drive a person with stroke signs before step 4 says to call (CDC)."
+        },
+        {
+          "text": "Step 3, both, high: The card gives no exception for suspected heat stroke when confusion occurs in hot conditions or during strenuous exercise. Immediate transport without first removing the person from the heat and starting cooling reverses the source's explicit order of care.",
+          "resolution": "No change, left out on purpose. Heat stroke has its own care, and the operator of the call directs cooling."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to take the person's medicines could prompt someone to return to a building with suspected carbon monoxide exposure, despite step 1. The source prohibits re-entry until medical advice has been obtained.",
+          "resolution": "No change, the card already covers this. Step 1 forbids going back in."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: Other stroke signs and word finding.",
+          "resolution": "No change, the card already covers this. Step 3 calls for any sudden confusion and step 4 names the card Stroke."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 1 low: Severe undernourishment replaces long-term malnutrition.",
+          "resolution": "Corrected. The source says chronic, and the sugar card says long-term."
+        },
+        {
+          "text": "Step 5, both, 2 medium: Title of the sugar card and the swallowing condition.",
+          "resolution": "No change, the card already covers this. Step 5 names the card, whose scope and first step give both."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to use simple words is missing. Short sentences can still contain words that a confused person cannot understand.",
+          "resolution": "No change, left out on purpose. Short sentences are given."
+        },
+        {
+          "text": "Step 6, ru, 2 low: Russian step 6 changes short sentences and few questions.",
+          "resolution": "Corrected. It differs from English and the source."
+        },
+        {
+          "text": "Step 6, both, medium: The instruction to allow movement gives no specific warning about confusion after a head injury or an accident involving possible neck injury. A helper may see no immediate danger and allow continued physical activity or unnecessary neck movement.",
+          "resolution": "No change, left out on purpose. A head injury has its own card."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b1737a52e979f979",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The instruction to go outside appears conditional on other people also being ill. The source says to go outside whenever carbon monoxide poisoning is suspected, even if only one person has symptoms.",
+          "resolution": "No change, left out on purpose. One confused person has many causes; the call in step 3 covers this case, as decided before."
+        },
+        {
+          "text": "Step 2, both, high: Neither branch covers someone who responds poorly and breathes abnormally. The later option of taking the person to hospital could lead a reader to choose private transport despite signs of a potentially life-threatening emergency.",
+          "resolution": "No change, the card already covers this. Step 3 calls the emergency number for any sudden confusion."
+        },
+        {
+          "text": "Step 3, both, high: The option to go directly to hospital appears before the instructions for recognising stroke. Readers may set off before learning that the signs in step 4 require an ambulance.",
+          "resolution": "No change, the card already covers this. The next sentence of the same step says to call and not to drive with signs of a stroke."
+        },
+        {
+          "text": "Step 3, both, high: The general instruction to go to hospital immediately lacks an exception for suspected heat stroke. The guidelines identify sudden confusion during heat exposure or exertion as a possible sign and explicitly require immediate cooling before transfer.",
+          "resolution": "No change, left out on purpose. Heat stroke has its own care, and the operator directs cooling, as decided before."
+        },
+        {
+          "text": "Step 4, both, high: The 24-hour emergency-call instruction appears to apply only to the four listed signs. The source applies it to any stroke signs, including sudden confusion, memory loss, one-sided numbness or vision loss, even if they have stopped.",
+          "resolution": "No change, left out on purpose. Step 3 calls at once for any sudden confusion, so no sign waits for the time window."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, both, 10 medium, 6 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b1737a52e979f979",
+      "findings": [
+        {
+          "text": "Step 1, both, low: Carbon monoxide is raised only if others are unwell too. A confused person who is alone near a gas or fuel appliance may be left in the poisoned room while the reader waits for help (uncertain).",
+          "resolution": "No change, left out on purpose. One confused person has many causes; the call covers this case, as decided before."
+        }
+      ]
     }
   ],
   "decision": null

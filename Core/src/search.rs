@@ -35,6 +35,9 @@ const STOP: &[&str] = &[
     "l d j m t n c qu all dell nell sull al auf aus au avec bei ce che chi co come con da das de dei del dem den der des di die dla du e ein eine el en er es est et fur gli ich il im in ist jak jest je kein keine la las le les lo los ma mein mi mit mon na nicht nie no non od ohne on par pas per por pour que qui sans se si sie sin su sul sur the ti u un una und une uno von was wie y z za zu",
     // Georgian
     "da ar ra rogor ras tu aris aks",
+    // The husband, the wife or the partner. They tell who needs help and not what occurred.
+    "husband wife partner spouse муж мужа мужу мужем жена жены жене жену женой супруг супруга супругу супруге партнер партнера партнеру партнерша чоловік чоловіка чоловіку чоловікові дружина дружини дружині дружину",
+    "mann ehemann frau ehefrau partnerin mari femme épouse époux conjoint conjointe marido mujer esposo esposa pareja marito moglie compagno compagna mąż męża mężowi żona żony żonie żonę partnerka ქმარი ქმარს ქმრის ცოლი ცოლს ცოლის მეუღლე მეუღლეს მეუღლის",
     // Degrees, and verbs that go with many subjects. A frequent subject must not lose to a guide that has "strong" in its words.
     "high hohe hoher hohes haute alta alto высокая высокий висока wysoka very much more severe strong heavy heavily suddenly has had очень сильно сильный сильная сильное сейчас срочно много дуже сильна сильний сильне зараз терміново багато",
     "sehr stark starke starker viel plötzlich hat habe très beaucoup fort plus il elle son ses ai mucho muy fuerte más esta molto forte tanto più ho ha mio mia bardzo dużo mocno silnie silny silna silne mój moja ძალიან ძლიერი ბევრი მოდის მაქვს",
@@ -373,21 +376,29 @@ impl Card {
     }
 
     fn find_word(&self, word: &[char], typing: bool) -> Match {
-        let best = |words: &[Vec<char>], typos| {
+        let best = |words: &[Vec<char>]| {
             words
                 .iter()
-                .map(|w| quality(word, w, typing, typos))
+                .map(|w| quality(word, w, typing, true))
                 .fold(0., f32::max)
         };
         // Another form of the word is as good as the word, so the input order decides.
         let level = |quality: f32| if quality > TYPO { 1. } else { quality };
-        let title = level(best(&self.title.words, true));
-        let names = level(best(&self.names.words, true)) * NAME;
-        let subject = title.max(names).max(level(best(&self.terms.words, true)));
+        let title = level(best(&self.title.words));
+        let names = level(best(&self.names.words)) * NAME;
+        let subject = title.max(names).max(level(best(&self.terms.words)));
         let score = if subject > 0. {
             subject
         } else {
-            best(&self.text, false) * TEXT
+            // In a text, a vowel for a consonant at the end makes another word, for example "météo" and "meter".
+            let other = |w: &[char]| {
+                let vowel = |w: &[char]| "aeiou".contains(w[4]);
+                word.len() == 5 && w.len() == 5 && word[..4] == w[..4] && vowel(word) != vowel(w)
+            };
+            let text = self.text.iter().filter(|w| !other(w.as_slice()));
+            text.map(|w| quality(word, w, typing, false))
+                .fold(0., f32::max)
+                * TEXT
         };
         Match {
             subject,
@@ -653,17 +664,66 @@ mod tests {
         );
     }
 
+    #[test]
+    fn a_vowel_for_a_consonant_makes_another_word_in_a_text() {
+        let mut card = entry("gas", "Запах газа", "газ утечка", true);
+        card.text = "Close the valve at the gas meter. Не открывайте банка.".into();
+        let index = SearchIndex::new(vec![card]);
+        assert!(index.search("météo").is_empty());
+        assert!(index.search("meteo ").is_empty());
+        assert_eq!(index.search("банку"), ["gas"]);
+        assert_eq!(index.search("meters"), ["gas"]);
+        assert_eq!(index.search("mete"), ["gas"]);
+    }
+
+    /// "My husband" tells who needs help. It must not lead to the guide on violence.
+    #[test]
+    fn a_word_for_a_spouse_is_not_a_subject() {
+        // A rare word is strong. The word for a spouse is in one guide, and "unconscious" is in many.
+        let unconscious = "help unconscious сознания inconscient";
+        let mut entries = vec![
+            entry("call", "Call", "help", true),
+            entry(
+                "escape",
+                "Leave home",
+                "violence hits бьет frappe husband wife муж жена mari",
+                false,
+            ),
+            entry("violence", "Violence at home", "hits бьет frappe", true),
+            entry(
+                "recovery",
+                "Recovery position",
+                "unconscious сознания inconscient",
+                true,
+            ),
+        ];
+        entries.extend(["heat", "cold", "gas", "drugs"].map(|id| entry(id, id, unconscious, true)));
+        let index = SearchIndex::new(entries);
+        for (query, id) in [
+            ("my husband is unconscious", "recovery"),
+            ("wife unconscious", "recovery"),
+            ("жена без сознания", "recovery"),
+            ("mon mari est inconscient", "recovery"),
+            ("my husband hits me", "violence"),
+            ("муж бьет меня", "violence"),
+        ] {
+            assert_eq!(index.search(query)[0], id, "{query}");
+        }
+    }
+
     /// The recovery position is only for a person who breathes.
     #[test]
     fn a_person_who_does_not_breathe_needs_resuscitation() {
-        let adult = "resuscitation not breathing unconscious не дышит без сознания не дихає nie oddycha nieprzytomny atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente";
+        let adult = "resuscitation not breathing unconscious не дышит без сознания не дихає nie oddycha nieprzytomny atmet nicht bewusstlos ne respire pas inconscient no respira inconsciente non respira incosciente";
         let mut recovery = entry(
             "recovery",
             "Recovery position",
             "breathing дышит atmet respire respira",
             true,
         );
-        recovery.names = "unconscious сознания bewusstlos inconscient inconsciente".into();
+        recovery.names =
+            "unconscious сознания непритомний bewusstlos inconscient inconsciente incosciente"
+                .into();
         let index = SearchIndex::new(vec![
             entry("call", "Call", "help", true),
             entry("adult", "CPR for an adult", adult, true),
@@ -683,6 +743,20 @@ mod tests {
             "bewusstlos und atmet nicht mehr",
             "inconscient il ne respire plus",
             "inconsciente no respira",
+            "непритомний не дихав",
+            "без сознания не дышал",
+            "nieprzytomny nie oddychał",
+            "bewusstlos atmete nicht",
+            "inconscient ne respirait pas",
+            "inconsciente no respiraba",
+            "incosciente non respirava",
+            "не дихав",
+            "не дышал",
+            "nie oddychał",
+            "atmete nicht",
+            "ne respirait pas",
+            "no respiraba",
+            "non respirava",
         ] {
             assert_eq!(first(query), "adult", "{query}");
         }

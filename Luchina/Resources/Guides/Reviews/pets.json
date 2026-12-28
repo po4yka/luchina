@@ -1,5 +1,5 @@
 {
-  "content": "765bdbb2350783db",
+  "content": "07324f7f0ee36610",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -7,6 +7,210 @@
       "version": 1,
       "date": "2026-12-26",
       "content": "765bdbb2350783db",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "765bdbb2350783db",
+      "findings": [
+        {
+          "text": "Card, both, medium: The scope includes other pets without distinguishing large animals. The source gives additional instructions for horses, goats and pigs, including early evacuation, transport, alternative routes and shelter decisions.",
+          "resolution": "Corrected. Step 6. Source: Ready.gov pets, Tips for Large Animals."
+        },
+        {
+          "text": "Step card, 1, both, 1 high, 1 medium: No alerts and no order to follow officials.",
+          "resolution": "Corrected. Step 1. Source: Ready.gov pets, Stay Informed."
+        },
+        {
+          "text": "Step 1, both, low: The card explicitly says that a pet can die, whereas the source says 'or worse'. Death is a plausible interpretation but is not stated explicitly.",
+          "resolution": "Corrected. Step 1 says \"or worse\", as the source does. Source: Make a Plan."
+        },
+        {
+          "text": "Step 2, both, medium: The destination must accept pets, but the card omits the source's explicit requirement that it be safe.",
+          "resolution": "Corrected. Step 2 says a safe place. Source: Make a Plan."
+        },
+        {
+          "text": "Step 3, both, low: No place to ask for advice.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 3, both, 2 low: Unclear buddy wording and no place to ask for advice.",
+          "resolution": "Corrected. Step 2. Source: Make a Plan."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Airtight container, medicine reserve and toys or bedding.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 3 low: Kit was one list without airtight food, medicine reserve, first aid, clear sanitation, comfort items or regular check.",
+          "resolution": "Corrected. Step 3. Source: Build a Kit for Your Pet."
+        },
+        {
+          "text": "Step 4, both, low: The card omits the suggested cleaning and grooming supplies, including paper towels, newspapers, household chlorine bleach and pet shampoo.",
+          "resolution": "No change, left out on purpose. Grooming products and bleach are comfort and cleaning items; paper towels and bags are in step 6. Source: Build a Kit, Grooming and Sanitation."
+        },
+        {
+          "text": "Step 5, both, 2 medium, 1 low: Sturdy carrier, spares and registration documents.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 5, en, low: Carrier, spares, identification tag and documents were inexact.",
+          "resolution": "Corrected. Step 4. Source: Build a Kit."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Microchip advice incomplete and suggested location finding.",
+          "resolution": "Corrected. Step 4 has the microchip, the current phone number and a contact outside the area. Source: Make a Plan."
+        },
+        {
+          "text": "Step 6, both, 2 low: Where the carrier stands and the treats.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 6, both, low: Carrier training was incomplete and applied to every pet.",
+          "resolution": "Corrected. Step 5. Source: Prepare Pets for Travel."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 low: The first sign was missing and \"danger\" was too broad.",
+          "resolution": "Corrected. Step 1. Source: Stay Informed."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "284c2a40b3abcceb",
+      "findings": [
+        {
+          "text": "Step card, 1, 5, 6, 7, 8, 9, both, 11 low: Wording, kit extras and order of preparation that change no action.",
+          "resolution": "No change, left out on purpose. None of the five types: shorter emergencies are covered by the same kit; alerts are in the first two steps; grooming items, newspapers, bleach, treats and other bags are optional extras of Build a Kit."
+        },
+        {
+          "text": "Step 1, both, 2 medium: \"Follow the officials\" and \"stay\" were unclear.",
+          "resolution": "Corrected. Step 1 says follow the instructions to evacuate or to take shelter where you are. Source: Ready.gov pets, Stay Informed."
+        },
+        {
+          "text": "Step 2, both, low: The card places the instruction to take pets when leaving before the instruction to bring them indoors at the first warning. A reader following the numbered steps in sequence could miss the earlier trigger.",
+          "resolution": "Corrected. Bring pets indoors is now step 1. Source: Ready.gov pets, Stay Informed."
+        },
+        {
+          "text": "Step 4, ru, low: The animal control service.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 2, ru, low: Russian grammar and the animal control service.",
+          "resolution": "Corrected. Steps 1 and 2. Source: Stay Informed; Make a Plan."
+        },
+        {
+          "text": "Step 5, both, high: The source requires several days’ supply of water. Both versions specify several days only for food, leaving readers without the corresponding water quantity.",
+          "resolution": "Corrected. Step 3 asks for water for several days. Source: Build a Kit, Water."
+        },
+        {
+          "text": "Step 5, en, 2 low: Unclear \"extra regular medicine\" and \"it needs\".",
+          "resolution": "Corrected. Step 3. Source: Build a Kit, Medicine and First aid kit."
+        },
+        {
+          "text": "Step 8, ru, medium: “Добавьте контакт человека из другой местности” omits that this person must be an emergency contact. “В данных” also leaves unclear which contact records the owner should update.",
+          "resolution": "Corrected. Step 4 names the microchip data and an emergency contact. Source: Make a Plan."
+        },
+        {
+          "text": "Step 9, both, low: The blanket inside the carrier.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 9, en, medium: The English did not say that step 9 is training, and the blanket was not inside.",
+          "resolution": "Corrected. Step 5. Source: Prepare Pets for Travel."
+        },
+        {
+          "text": "Step 10, both, high: Equipment to handle large animals.",
+          "resolution": "No change, left out on purpose. Left out for length: preparation detail."
+        },
+        {
+          "text": "Step 10, both, 2 high, 4 medium, 2 low: Large animals: three species looked exclusive, preparation, routes, vehicles, people, equipment, vet care, barn and release were inexact.",
+          "resolution": "Corrected. Step 6. Source: Ready.gov pets, Tips for Large Animals."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "33bf409e06490d89",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The card says to bring pets indoors at the first warning. The source also says to act at the first sign of danger, which may precede a warning.",
+          "resolution": "No change, left out on purpose. The first warning is the practical trigger; Ready.gov also names a first sign, a small difference."
+        },
+        {
+          "text": "Step 1, both, low: The instruction to take pets whenever you leave home is broader than the source, which specifies evacuation.",
+          "resolution": "No change, left out on purpose. Taking pets whenever you leave is the safe side."
+        },
+        {
+          "text": "Step 1, 2, 5, 6, both, 6 low: Small points of wording or breadth",
+          "resolution": "No change, left out on purpose. Each sentence keeps the meaning of the Ready.gov passage."
+        },
+        {
+          "text": "Step 2, both, medium: The card requires a destination that accepts the pet but omits the requirement that it be safe. Acceptance alone does not establish safety during a disaster.",
+          "resolution": "No change, left out on purpose. The step is about finding in advance a place that accepts the animal; safety of the place is obvious."
+        },
+        {
+          "text": "Step 3, 4, 6, both, 3 medium, 4 low: Fine detail of the kit, the documents and large animal transport",
+          "resolution": "No change, left out on purpose. True, but not needed to prevent harm in a preparation card."
+        },
+        {
+          "text": "Step 3, both, medium: The source specifies an extra supply of regular medicine. The card could be read as requiring only the medicine currently in use, leaving the pet without enough during an evacuation or prolonged stay at home.",
+          "resolution": "No change, left out on purpose. Step 3 asks for a kit for several days with the regular medicines, which implies a spare supply."
+        },
+        {
+          "text": "Step 3, both, 2 low: How and how often to check freshness",
+          "resolution": "No change, left out on purpose. The meaning is clear enough in both languages."
+        },
+        {
+          "text": "Step 4, ru, low: «Обновляйте свой телефон» can mean updating the telephone itself. «Обновляйте свой номер телефона» makes the intended action clear.",
+          "resolution": "No change, the source does not support this. The words about the chip database show that the phone number is meant."
+        },
+        {
+          "text": "Step 6, both, medium: The source says to evacuate large animals early whenever possible and to consider a barn or outdoor release only if evacuation itself is impossible. Immediately following “Evacuate early” with “If you cannot” could lead readers to choose those alternatives when evacuation is still possible but early evacuation is not.",
+          "resolution": "Corrected. Ready.gov offers barn or release only if evacuation is not possible, but step 6 ties it to an early evacuation."
+        },
+        {
+          "text": "Step 6, en, medium: “Handlers” omits the source's requirement for experience. The Russian wording more clearly specifies people who know how to handle the animals.",
+          "resolution": "No change, left out on purpose. A handler is a person who can handle the animals, and the Russian says it in full."
+        },
+        {
+          "text": "Step 6, ru, low: «Подготовьте опознавательные знаки» can mean preparing identification markers without putting them on the animals. The source says to ensure that every animal has identification.",
+          "resolution": "No change, left out on purpose. Preparing identification for the animals is understood as putting it on them."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "beb2fb3ef6fdbe95",
+      "findings": [
+        {
+          "text": "Step 6, en, medium: The English card says only “handlers,” whereas the source requires experienced handlers. The Russian wording conveys the need for relevant skills more clearly.",
+          "resolution": "Corrected. English and Russian differ: the English step now asks for experienced handlers."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, both, 1 high, 10 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "07324f7f0ee36610",
       "findings": []
     }
   ],

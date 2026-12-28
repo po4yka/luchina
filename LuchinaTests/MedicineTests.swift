@@ -140,7 +140,7 @@ private let english = AppLocale(language: .english, region: "001")
     try store.write(plan)
     #expect(try store.read() == plan)
     let newBytes = try AES.GCM.open(AES.GCM.SealedBox(combined: row.payload), using: store.key)
-    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 6)
+    #expect(try JSONDecoder().decode(PlanSnapshot.self, from: newBytes).version == 7)
     let saved = row.payload
     plan.medicines[0].instructions = String(repeating: "X", count: PlanBackup.limit)
     #expect(throws: VaultError.tooLarge) { try store.write(plan) }

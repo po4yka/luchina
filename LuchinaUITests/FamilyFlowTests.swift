@@ -45,7 +45,9 @@ final class FamilyFlowTests: XCTestCase {
         tap(app.buttons["family.members"])
         tap(app.buttons["member.add"])
         enter(name, in: "member.name")
-        XCTAssertEqual(app.switches["member.location"].firstMatch.value as? String ?? "0", "0")
+        let location = app.switches["member.location"].firstMatch
+        XCTAssertTrue(app.reach(location))
+        XCTAssertEqual(location.value as? String ?? "0", "0")
         save()
         back()
     }
@@ -134,7 +136,7 @@ final class FamilyFlowTests: XCTestCase {
             app.navigationBars.buttons.firstMatch.tap()
             // The end of the guide must not close the list of the urgent guides.
             XCTAssertTrue(app.buttons["public.close"].appears(), start)
-            XCTAssertFalse(app.buttons["public.close"].disappears(timeout: 2), start)
+            XCTAssertTrue(app.buttons["public.close"].stays(for: 2), start)
             app.buttons["public.close"].tap()
             XCTAssertTrue(screen.disappears(timeout: 8))
             app.openTab(1)

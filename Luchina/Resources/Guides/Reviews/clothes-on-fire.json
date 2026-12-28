@@ -1,5 +1,146 @@
 {
-  "content": "62813c88e5e9a7cf",
-  "checks": [],
+  "content": "05df06769c203c96",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "62813c88e5e9a7cf",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The instruction to coach another person through these steps is an inference. The passages describe what a person whose clothes are burning should do and how to help someone who cannot perform the manoeuvre, but do not explicitly prescribe verbal coaching.",
+          "resolution": "No change, left out on purpose. A short help instruction for the other person follows from the source steps and does not change an action of the source."
+        },
+        {
+          "text": "Step 1, 3, 4, 5, ru, 1 medium, 4 low: Five Russian wordings were awkward, narrow or wrong.",
+          "resolution": "Corrected. Steps 1, 2 and 3 use direct wording, heavy material and smothering. Source: Home Office; Ready.gov."
+        },
+        {
+          "text": "Step 4, both, 3 medium: The fallback missed a person who cannot stop, came too late and did not cover rolling that fails.",
+          "resolution": "Corrected. Step 3 covers cannot stop, drop and roll, and rolling that does not work. Source: Ready.gov; Home Office, smother the flames."
+        },
+        {
+          "text": "Step 5, both, 3 high, 4 medium: The call came before cooling, the burning-building rule was late and incomplete, and medical help was not named.",
+          "resolution": "Corrected. Step 4 comes before the burn call: get out, stay out, and use the card \"Fire at home\" for a blocked exit or a person out of reach (that card was read and covers both, smoke and hot doors). Step 5 starts cooling and calls for medical help together. Source: Ready.gov; Home Office."
+        },
+        {
+          "text": "Step 6, both, high: The card gives no cooling duration. Ready.gov specifies three to five minutes for a clothing fire, while the NHS specifies 20 minutes for burns. The sources disagree, and the card leaves the reader without a stopping point before moving to the next card. Card keeps NHS: \"Hold the burn or scald under cool running water for 20 minutes\". Ready.gov: \"Use cool water to treat the burn immediately for three to five minutes\". Kept 20 minutes, the same as the card \"Burns and scalds\".",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, low: The cross-reference to another app card is not in the source passages. Its availability, contents and ability to supply the omitted burn-care instructions cannot be verified from the supplied material.",
+          "resolution": "No change, the card already covers this. The card \"Burns and scalds\" exists; it was read in this session."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian cross-reference «Ожоги» does not explicitly mention scalds, unlike “Burns and scalds.” The actual localized card title is not supplied, so the accuracy of the reference is uncertain.",
+          "resolution": "No change, left out on purpose. \"Ожоги\" is the exact Russian title of that card."
+        },
+        {
+          "text": "Step 4, both, low: The fire blanket is not named in the short step.",
+          "resolution": "No change, left out on purpose. Left out for length: a coat, a blanket or a towel covers the action."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium, 1 low: Running water, the late start and the clothing rule are not in this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Burns and scalds\" has them, and this card names it."
+        },
+        {
+          "text": "Step 6, both, 2 medium: Covering the burn and the forbidden actions are not in this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Burns and scalds\" has them, and this card names it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "0526eaedf4cfd5eb",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium, 1 low: \"Heavy cloth\" could delay the use of a towel and the Russian did not say to put the flames out.",
+          "resolution": "Corrected. Step 3 names a coat, blanket or towel and says to cover the flames at once. Sources: Ready.gov; Home Office."
+        },
+        {
+          "text": "Step 5, both, high: The building-fire instruction omits calling the emergency number as soon as everyone is clear of the building. Step 6 requests medical help for burns and does not explicitly tell the reader to report the building fire.",
+          "resolution": "Corrected. Step 4 says to call the emergency number for a building fire. Source: Ready.gov, During a Fire."
+        },
+        {
+          "text": "Step 5, both, 2 high, 1 medium: The blocked exit, the person out of reach and smoke are in the card to which step 4 refers.",
+          "resolution": "No change, the card already covers this. Card \"Fire at home\"."
+        },
+        {
+          "text": "Step 7, both, medium: The sources give different cooling durations. The card adopts the NHS duration of 20 minutes without acknowledging that Ready.gov specifically recommends three to five minutes for burns from burning clothes. Same decision as before: NHS 20 minutes, Ready.gov 3 to 5 minutes. The card keeps NHS.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 4, 6, 7, both, 2 medium, 3 low: Additions and order that do not change safety.",
+          "resolution": "No change, left out on purpose. \"At least\" is supported by NHS, the second passage about 20 minutes."
+        },
+        {
+          "text": "Step 7, 8, both, 2 medium, 5 low: The late start, the stuck clothing and the rules for covering and dressing the burn are not in this card.",
+          "resolution": "No change, left out on purpose. Left out for length: the card \"Burns and scalds\" has them, and this card names it."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "05df06769c203c96",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: After telling a bystander what to shout, the card gives the instruction to drop and roll without specifying that it applies to the person whose clothes are burning. A stressed bystander could mistake it for an instruction to themselves.",
+          "resolution": "No change, left out on purpose. Step 2 follows the shout and reads for the burning person."
+        },
+        {
+          "text": "Step 1, ru, low: «Катайся по земле» is less precise than «перекатывайся по земле» and uses a different verb from step 2. The latter more clearly describes repeatedly turning the body over.",
+          "resolution": "No change, left out on purpose. The shouted phrase is a familiar form."
+        },
+        {
+          "text": "Step 3, both, low: The card adds ineffective rolling as an explicit condition for switching to smothering. Ready.gov specifies inability to stop, drop and roll, while the Home Office recommends smothering without specifying this condition.",
+          "resolution": "No change, left out on purpose. Smothering when rolling fails is a safe addition, as before."
+        },
+        {
+          "text": "Step 3, en, medium: “Cover the flames” does not clearly convey the need to smother them. The Russian wording «плотно накройте» more clearly communicates that the covering must fit closely.",
+          "resolution": "No change, left out on purpose. Cover the flames at once is understood."
+        },
+        {
+          "text": "Step 4, both, 2 high: Person out of reach, smoke and hot doors.",
+          "resolution": "No change, the card already covers this. Step 4 names the card Fire at home, recorded before as holding these; I did not reread it."
+        },
+        {
+          "text": "Step 4, both, medium: “With everyone near you” and «вместе с теми, кто рядом» narrow the Home Office instruction to get everyone out as soon as possible. People elsewhere in the building could be overlooked.",
+          "resolution": "No change, left out on purpose. Those near you are the ones a person can reach."
+        },
+        {
+          "text": "Step 5, both, high: The card gives no cooling duration and directs readers to the burns card only after cooling and calling. A reader could stop cooling too soon, and the supplied sources disagree on duration, with Ready.gov specifying 3–5 minutes and the NHS specifying 20 minutes. NHS 20 minutes against Ready.gov 3 to 5; the burns card holds 20, as before.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 1 high, 1 medium: Running water and stuck clothing.",
+          "resolution": "No change, the card already covers this. Step 5 names the card Burns and scalds, which holds these as recorded before."
+        },
+        {
+          "text": "Step 5, both, low: The card places the medical call alongside cooling and before any instruction to cover the burn. Ready.gov lists cooling, covering with a clean, dry cloth and then obtaining medical help immediately, while the NHS recommends laying cling film over the cooled burn if available.",
+          "resolution": "No change, left out on purpose. An early medical call does not harm."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "05df06769c203c96",
+      "findings": [
+        {
+          "text": "Step 4, both, low: A reader who cannot get out is sent to 'Fire at home' instead of 'Trapped by a fire', which the other fire cards use. The reader must go through the escape steps of that card before reaching the trapped advice.",
+          "resolution": "No change, left out on purpose. The card for a fire at home holds the way out and names the card for a blocked way out."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
