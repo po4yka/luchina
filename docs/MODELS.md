@@ -11,12 +11,12 @@ The app runs the language model with [LiteRT-LM](DEPENDENCIES.md) for [answers](
 
 ## Server
 
-The packages are in one public repository of the owner. The app cannot use the repositories of the authors: they have no signed catalog, and the speech models there are compressed.
+The models go to the dataset repository [po4yka/luchina-packages](https://huggingface.co/datasets/po4yka/luchina-packages), beside the map packages. The app has one server and one catalog, so a second repository is not possible. The app cannot use the repositories of the authors: they have no signed catalog, and the speech models there are compressed.
 
 `PackageTrust.server` gets this address. The app adds `catalog.json` or `<id>/<version>/<file>` to it.
 
 ```text
-https://huggingface.co/<owner>/<repository>/resolve/main
+https://huggingface.co/datasets/po4yka/luchina-packages/resolve/main
 ```
 
 - Hugging Face sends each large file from a second address. It supports the continuation of a download. A check of 28 December 2026 with `curl` showed both. A download in the app is not tested. The second address has a time limit, so test a download that continues after some hours.
@@ -36,23 +36,32 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     ```
 
 2. Check that `minimumApp` in the script is the first released version that can use the package. An earlier app does not know the type `speech` and shows the package as not valid.
-3. Sign the packages into the output folder with the catalog of all packages. Then [verify the output](PACKAGES.md#create-a-key-and-sign) with the public key.
+3. Use the output folder that has the published packages. Its `catalog.json` must be the same as the one on the server. Without the old entries, the upload removes the maps from the app. Sign with the production key that signed them. Do not create a new key.
 
     ```sh
-    for package in .build/models/*/; do ./scripts/package.sh sign /Volumes/Keys/luchina-1.key "$package/manifest.json" "$package/files" output/; done
+    for package in .build/models/*/; do ./scripts/package.sh sign <key> "$package/manifest.json" "$package/files" <output>; done
     ```
 
-4. Create a public model repository on Hugging Face. Add a `README.md` with the licenses, the authors and the source of each model.
-5. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have.
+4. [Verify the output](PACKAGES.md#create-a-key-and-sign) with the public key.
+5. Add the [section about the models](../scripts/hugging-face/models.md) to the end of the `README.md` in the repository. Do not replace the file. If you do not publish all packages, remove the others from the table. Copy the license texts:
 
     ```sh
-    hf upload <owner>/<repository> output . --exclude catalog.json
+    mkdir -p <output>/licenses
+    tail -n +7 scripts/licenses/litert-lm.txt > <output>/licenses/Apache-2.0.txt
+    tail -n +5 scripts/licenses/silero-vad.txt > <output>/licenses/MIT-silero-vad.txt
+    cp Core/vendor/tinyasr/LICENSE <output>/licenses/GPL-3.0.txt
+    ```
+
+6. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have.
+
+    ```sh
+    hf upload po4yka/luchina-packages <output> . --repo-type dataset --exclude catalog.json
     ```
 
     ```sh
-    hf upload <owner>/<repository> output/catalog.json catalog.json
+    hf upload po4yka/luchina-packages <output>/catalog.json catalog.json --repo-type dataset
     ```
 
-6. Set `PackageTrust.server` and add the public key to `PackageTrust.keys`. Install each package on an iPhone and speak one sentence in each language.
+7. Make sure that `PackageTrust` has this server and the public key. Install each package on an iPhone and speak one sentence in each language.
 
-For a new revision of a model, change the revision, the hash and `published` in [the script](../scripts/build-models.py), and use `--version` with a higher number. Never change a file of a published version.
+For a new revision of a model, change the revision, the hash and `published` in [the script](../scripts/build-models.py) and the source in [the description](../scripts/hugging-face/models.md), and use `--version` with a higher number. Never change a file of a published version.
