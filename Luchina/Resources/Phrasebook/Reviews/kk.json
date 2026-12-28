@@ -1,56 +1,59 @@
 {
   "content": "831bbd1528483733",
-  "backTranslation": {
-    "vendor": "Anthropic",
-    "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
-    "date": "2026-12-27",
-    "findings": [
-      {
-        "phrase": "language",
-        "text": "(medium) can sound like 'I do not (will not) speak in your language' rather than inability; better: Мен сіздің тіліңізді білмеймін.",
-        "resolution": "Changed to: Мен сіздің тіліңізді білмеймін."
-      },
-      {
-        "phrase": "place",
-        "text": "(low) 'бұл жерге' can be heard as 'to here'; better: Мына жерге қалай баруға болады?",
-        "resolution": "Changed to: Мына жерге қалай баруға болады?"
-      },
-      {
-        "phrase": "injured",
-        "text": "(low) bare 'Адам' reads as a general statement or the name Adam; better: Мұнда бір адам жарақат алды.",
-        "resolution": "Changed to: Мұнда жараланған адам бар."
-      },
-      {
-        "phrase": "injured",
-        "text": "(low) reads as a report of an event, slightly less direct than saying an injured person is here; better: Мұнда жараланған адам бар.",
-        "resolution": "Changed to: Мұнда жараланған адам бар."
-      },
-      {
-        "phrase": "injured",
-        "text": "(low) 'жараланған' suggests a wound more than any injury; better: Мұнда жарақат алған адам бар.",
-        "resolution": "Changed to: Мұнда жарақат алған адам бар."
-      },
-      {
-        "phrase": "followed",
-        "text": "(medium) 'еріп келеді' can mean harmless company; better: Біреу соңыма түсіп алды.",
-        "resolution": "Changed to: Біреу соңыма түсіп алды."
-      },
-      {
-        "phrase": "followed",
-        "text": "(low) the new text is colloquial and can also mean to pester; better: Біреу мені аңдып жүр.",
-        "resolution": "Not changed: it shows an unwanted pursuit, and the alternative can mean only watching."
-      },
-      {
-        "phrase": "followed",
-        "text": "(low) 'соңына түсу' can mean to pester or to court a person; better: Біреу артымнан қалмай келе жатыр.",
-        "resolution": "Changed to: Біреу артымнан қалмай келе жатыр. This text has no further check."
-      },
-      {
-        "phrase": "woman-help",
-        "text": "(medium) 'көмектескенін қалаймын' is heavy and blunt; better: Өтінемін, маған әйел адам көмектессе екен.",
-        "resolution": "Changed to: Өтінемін, маған әйел адам көмектессе екен."
-      }
-    ]
-  },
-  "review": null
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6; claude-sonnet-5-6 for followed, stay-with-me, woman-help",
+      "date": "2026-12-27",
+      "content": "earlier text",
+      "findings": [
+        {
+          "phrase": "language",
+          "text": "(medium) can sound like 'I do not (will not) speak in your language' rather than inability; better: Мен сіздің тіліңізді білмеймін.",
+          "resolution": "Changed to: Мен сіздің тіліңізді білмеймін."
+        },
+        {
+          "phrase": "place",
+          "text": "(low) 'бұл жерге' can be heard as 'to here'; better: Мына жерге қалай баруға болады?",
+          "resolution": "Changed to: Мына жерге қалай баруға болады?"
+        },
+        {
+          "phrase": "injured",
+          "text": "(low) bare 'Адам' reads as a general statement or the name Adam; better: Мұнда бір адам жарақат алды.",
+          "resolution": "Changed to: Мұнда жараланған адам бар."
+        },
+        {
+          "phrase": "injured",
+          "text": "(low) reads as a report of an event, slightly less direct than saying an injured person is here; better: Мұнда жараланған адам бар.",
+          "resolution": "Changed to: Мұнда жараланған адам бар."
+        },
+        {
+          "phrase": "injured",
+          "text": "(low) 'жараланған' suggests a wound more than any injury; better: Мұнда жарақат алған адам бар.",
+          "resolution": "Changed to: Мұнда жарақат алған адам бар."
+        },
+        {
+          "phrase": "followed",
+          "text": "(medium) 'еріп келеді' can mean harmless company; better: Біреу соңыма түсіп алды.",
+          "resolution": "Changed to: Біреу соңыма түсіп алды."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) the new text is colloquial and can also mean to pester; better: Біреу мені аңдып жүр.",
+          "resolution": "Not changed: it shows an unwanted pursuit, and the alternative can mean only watching."
+        },
+        {
+          "phrase": "followed",
+          "text": "(low) 'соңына түсу' can mean to pester or to court a person; better: Біреу артымнан қалмай келе жатыр.",
+          "resolution": "Changed to: Біреу артымнан қалмай келе жатыр. This text has no further check."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(medium) 'көмектескенін қалаймын' is heavy and blunt; better: Өтінемін, маған әйел адам көмектессе екен.",
+          "resolution": "Changed to: Өтінемін, маған әйел адам көмектессе екен."
+        }
+      ]
+    }
+  ],
+  "decision": null
 }

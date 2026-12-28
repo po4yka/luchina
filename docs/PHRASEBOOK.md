@@ -1,6 +1,6 @@
 # Phrasebook
 
-The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. No person has checked a translation yet, so the urgent phrases of all languages are hidden.
+The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. The checks of the translations are not complete, so the urgent phrases of all languages are hidden.
 
 ## Languages
 
@@ -26,26 +26,30 @@ A phrase is urgent if a wrong translation can delay help or cause harm. The mark
 | [index.json](../Luchina/Resources/Phrasebook/index.json) | ID, topic, urgency and context of each phrase, in the order of the screen |
 | `Luchina/Resources/Phrasebook/<code>.json` | The phrases of one language |
 | `Luchina/Resources/Phrasebook/Reviews/<code>.json` | The review record of one language |
-| [docs/phrasebook](phrasebook) | One table for each language that a reviewer can use without the app |
 
 The meaning on the screen is the same phrase in the interface language. Xcode copies the folder, so a new file does not change the project. [Phrasebook](../Luchina/Features/Tools/Phrasebook.swift) leaves out an invalid language file.
 
 ## Checks and approval
 
-A back translation is done for each language except English, which is the source. A model translated the mixed and numbered phrases into English without the source text and marked each doubt. The record names the vendor and the model and keeps each finding with its resolution. The model that made the translations and the model that checked them are the same, so this check is weak. A second review by the same model corrected phrases in French, Italian, Russian, Belarusian, Kazakh and Uzbek. The last wording for an injured person in Russian, Belarusian and Kazakh has no second check. This is not a human review.
+The project has no external specialists or native speakers. The app shows the urgent phrases of a language only if the review record meets all these conditions, the same as for a [guide](GUIDES.md#approval-gate):
 
-The phrases `followed`, `stay-with-me` and `woman-help` came later. `claude-sonnet-5-6` made the first two, and `claude-opus-5-6` made `woman-help` and compared the texts of `followed` again in eight languages. `claude-sonnet-5-6` made all back translations of the three phrases, so the check of `woman-help` used a different model. Most changed texts had a second back translation. The last wording of `followed` in Kazakh and of `woman-help` in Polish and Georgian has no further check. The records name the open doubts for the reviewer. The date in the record is the date of the latest check.
+- Models from two or more vendors checked this exact content.
+- Each finding in the record has a resolution, also a finding on an earlier text.
+- The owner's decision is `approved` for this exact content.
 
-The app shows an urgent phrase only if the record has the decision of a person for this exact content. The content code covers the index and the language file. A change of one of them hides the urgent phrases again. The screen shows a warning with all other phrases until the same review is complete. The warning also stays if no person has checked the interface language, because its phrases show the meaning. English is the source and does not need this check.
+The content code covers the index and the language file. A change of one of them hides the urgent phrases again. After the approval, a warning still says that no person has checked the translation, because this is a true and important limit. Only the English phrases in the English interface have no warning, because English is the source.
 
-1. Send `docs/phrasebook/<code>.md` to a person who has the language as a first language or uses it at the level of a professional.
-2. Put the corrections in the language file and increase `version` if the earlier version was released. Run `python3 scripts/verify-phrases.py`. It gives the new content code. Put it in `content`, then run the script again with `--write`.
-3. If the text changed, ask the reviewer to confirm the new table.
-4. The owner records the decision. Never record a decision that a person did not make. Describe the reviewer without a name:
+1. Give a model the phrases of one language without the source text, in a mixed order. Ask for a back translation and each doubt. Then compare the back translation with the English phrase.
+2. Do the same with a model of another vendor. Do not show it the first answer.
+3. Correct the language file, and increase `version` if the earlier version was released. If the text changed, both vendors check it again. For English, ask for phrases that a reader can understand in two ways.
+4. Run `python3 scripts/verify-phrases.py`. It gives the new content code. Put it in `content`. Add only checks that took place.
+5. The owner records the decision. Never record a decision that the owner did not make:
 
 ```json
-"review": { "result": "approved", "by": "human", "reviewer": "Native speaker, nurse", "date": "2026-12-26", "content": "Content code" }
+"decision": { "result": "approved", "by": "owner", "date": "2026-12-28", "content": "Content code" }
 ```
+
+In the first check of each language, the vendor was Anthropic for the translations and for the back translation. Some wordings changed after it. Thus the record gives `earlier text` as its content, and it does not count for the current text.
 
 A development build shows the hidden phrases with the launch argument `-showHiddenPhrases`. A release build ignores it.
 
