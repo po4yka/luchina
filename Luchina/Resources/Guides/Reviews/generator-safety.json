@@ -256,6 +256,23 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c8d8e8a4fcbecf45",
+      "findings": [
+        {
+          "text": "Step 3, ru, low: Russian says only 'датчики угарного газа с батарейкой' and omits the battery-backup option that the English and the sources allow, so a reader may think a mains alarm with backup does not count.",
+          "resolution": "No change, left out on purpose. An alarm with a battery is right in both languages."
+        },
+        {
+          "text": "Step 3, both, low: 'In each room with a fuel appliance' is not supported by the passages, which say near sleeping areas and on every level (uncertain whether another source outside these passages backs it).",
+          "resolution": "No change, left out on purpose. NHS gives the room with the appliance in the card for prevention."
+        }
+      ]
     }
   ],
   "decision": null

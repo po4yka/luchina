@@ -349,6 +349,19 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "997bcfc4d15c2715",
+      "findings": [
+        {
+          "text": "Step 6, ru, low: \"Иначе прижмите рану\" can be read as 'or else / in another way press the wound' rather than 'in all other cases'; \"В остальных случаях\" would be unambiguous (uncertain).",
+          "resolution": "No change, left out on purpose. The sentence before names the exception, so the meaning is clear."
+        }
+      ]
     }
   ],
   "decision": null

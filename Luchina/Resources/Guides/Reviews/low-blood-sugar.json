@@ -422,6 +422,23 @@
           "resolution": "No change, left out on purpose. Both texts lead to the same call; the Russian word is on the safe side."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8f2e1ebc2b2fd971",
+      "findings": [
+        {
+          "text": "Step 4, both, low: The number of glucose tablets is given only for a person with diabetes; a helper of a person with malnutrition, who is in the card's scope, gets no amount of tablets.",
+          "resolution": "No change, left out on purpose. The card keeps the amounts that a source gives and does not calculate other ones."
+        },
+        {
+          "text": "Step 2, ru, low: RU says 'if he has not FULLY recovered within 10 minutes' ('не пришёл в себя полностью'), while EN and the passage say 'not recovered'; the threshold for telling the operator differs.",
+          "resolution": "No change, left out on purpose. Without this word the Russian verb means only to wake up; the reader calls in the same case."
+        }
+      ]
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "2e052ea901c843c9",
+  "content": "13782d8fbf95d5cb",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -286,6 +286,27 @@
         {
           "text": "Step 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, both, 20 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2e052ea901c843c9",
+      "findings": [
+        {
+          "text": "Step 9, both, low: 'At once if it got hot' gives no limit; the passage says to discard pump insulin exposed above 37 C (98.6 F), and the only temperature on the card is 25 C, so the reader cannot judge.",
+          "resolution": "No change, left out on purpose. The step asks to discard insulin that got hot, which is the safe side."
+        },
+        {
+          "text": "Step 10, both, medium: The 28-day room-temperature limit is stated only for insulin 'in use', but FDA applies it to opened and unopened vials and cartridges. A reader without a fridge may treat unopened insulin kept warm for months as fully good.",
+          "resolution": "Corrected. A limit was too narrow: the step now covers insulin that is kept outside the refrigerator, as FDA says."
+        },
+        {
+          "text": "Step 8, both, low: 'After more than a day without power, throw away other medicines' ignores step 7, so medicines kept cold all the time in a cooler with ice would also be thrown away. Uncertain: the Ready.gov passage is worded the same way.",
+          "resolution": "No change, the card already covers this. Step 7 holds medicines that stay cold in a cooler, and the label decides."
         }
       ]
     }

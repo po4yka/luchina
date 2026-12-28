@@ -340,6 +340,27 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9411d7d435a336d7",
+      "findings": [
+        {
+          "text": "Step 3, both, low: The added clause 'a generator from any building' (RU 'генератор — от любых зданий') is not in the passages, which give 6 m from windows, doors and attached garages; the elliptical wording is also hard to parse.",
+          "resolution": "No change, the card already covers this. Health Canada gives this distance from buildings; the named card has the source."
+        },
+        {
+          "text": "Step 6, both, low: The card says to turn off the main breaker without stepping into water but gives no action when that is impossible; the passage says to call an electrician to turn it off.",
+          "resolution": "No change, left out on purpose. The step forbids to step into water, which is the danger."
+        },
+        {
+          "text": "Step 7, both, low: Uncertain: 'turn off ... other appliances' can lead a reader to switch off or unplug the fridge and freezer, which then stay off when power returns.",
+          "resolution": "No change, left out on purpose. The card for the refrigerator holds this case."
+        }
+      ]
     }
   ],
   "decision": null

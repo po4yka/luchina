@@ -1,5 +1,5 @@
 {
-  "content": "d740f422533124f0",
+  "content": "9f5ca0221ff7f28b",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -299,6 +299,23 @@
         {
           "text": "Step 2, 3, 4, 5, 6, 7, 8, 9, 10, both, 9 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "d740f422533124f0",
+      "findings": [
+        {
+          "text": "Step 9, both, low: The 'keep still' list names neck, back, hip, leg and broken bone but not the head, which step 3 includes; a lone person with a head injury (possible neck injury) is then told by 'If not' to move and change position.",
+          "resolution": "Corrected. Danger: the step now keeps a person with a possible head injury still."
+        },
+        {
+          "text": "Step 2, both, low: \"If a bone shows or may be broken under the wound, press only around the wound\" is not in this card's passages, which say to apply direct pressure to any bleeding site (uncertain; it matches common open-fracture advice).",
+          "resolution": "No change, left out on purpose. The rule protects a broken bone, as the source for an open fracture asks."
         }
       ]
     }

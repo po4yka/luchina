@@ -438,6 +438,23 @@
           "resolution": "No change, left out on purpose. The step is the last one and stands after the special cases on purpose."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7959a22dee9a919b",
+      "findings": [
+        {
+          "text": "Step 8, both, low: The in-water step omits moving the person to shallow water if possible, so a rescuer may hold the head where the water is deeper than necessary.",
+          "resolution": "No change, left out on purpose. The step asks for help only if it is safe to reach the person."
+        },
+        {
+          "text": "Step 5, both, low: Step 5 says to call and start CPR with no exception for a seizure in water; a reader who follows the order may skip the 5 rescue breaths that step 9 requires. Uncertain, as step 4 points to the water steps.",
+          "resolution": "No change, the card already covers this. The step about water stands in the list of the emergency call and holds the rescue breaths."
+        }
+      ]
     }
   ],
   "decision": null

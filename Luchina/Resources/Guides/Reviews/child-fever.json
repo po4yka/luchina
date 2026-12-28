@@ -1,5 +1,5 @@
 {
-  "content": "46ba232aeb5c0916",
+  "content": "c3b42dfe431fb871",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -247,6 +247,23 @@
         {
           "text": "Step 1, 2, 3, 4, 6, 7, 8, 9, 10, both, 1 high, 9 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "46ba232aeb5c0916",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: 'No response' is given as a seizure sign on its own, and then only the listed cases call the emergency number, otherwise 'get medical advice'. A reader with an unresponsive child may follow this instead of calling, against step 1.",
+          "resolution": "Corrected. Danger: a child who does not respond needs the call of step 1. This sign is no longer in the list for a seizure."
+        },
+        {
+          "text": "Step 5, ru, low: Russian says 'от 3 до 6 месяцев включительно'; English says '3 to 6 months' without 'inclusive', and the source does not say it either.",
+          "resolution": "No change, left out on purpose. The Russian word shows that the upper limit belongs to the range, which is the safe side."
         }
       ]
     }

@@ -320,6 +320,23 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b2eecd52be0c2883",
+      "findings": [
+        {
+          "text": "Step 3, both, low: Uncertain: step 3 discards perishable food warm for 2 hours wherever it was kept, while step 5 (and step 4 for the freezer) lets the reader keep some such items, for example butter, hard cheese and bread; a reader can be unsure which rule wins and waste safe food.",
+          "resolution": "No change, left out on purpose. The stricter rule wastes some food and shows no danger."
+        },
+        {
+          "text": "Step 4, both, low: Step 3 sends frozen fruit and vegetables to step 4, but step 4 gives no clear keep or discard action for thawed fruit warmer than 4 °C, or for vegetables warm for less than 6 hours; the chart allows refreezing both.",
+          "resolution": "No change, left out on purpose. The step before throws away doubtful food; the table of the source is long."
+        }
+      ]
     }
   ],
   "decision": null

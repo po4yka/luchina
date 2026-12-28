@@ -1,5 +1,5 @@
 {
-  "content": "e09066d05d6069fc",
+  "content": "e74df5e24e373349",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -720,6 +720,23 @@
         {
           "text": "Step 7, ru, low: English says 'fingers off the ribs'; Russian says only 'не на рёбра' about the heel of the hand, so the warning to keep the fingers lifted off the ribs is lost.",
           "resolution": "Corrected. English and Russian differ: the Russian step now keeps the fingers off the ribs."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e09066d05d6069fc",
+      "findings": [
+        {
+          "text": "Step 2, ru, medium: The Russian drops 'In that case': 'Нужна СЛР — делайте её 1 минуту, только потом сходите за помощью' is a separate sentence that reads as a general rule. A rescuer who has a phone and is talking to the operator could stop CPR after 1 minute and leave the child.",
+          "resolution": "Corrected. Danger: a rescuer with a phone could stop CPR. The Russian condition is back for a person alone without a phone."
+        },
+        {
+          "text": "Step 15, both, low: Uncertain: the step is for a child with signs of life but no normal breathing, yet it ends 'If the child still does not respond and does not breathe normally, continue CPR' and never says to restart compressions when the signs of life stop. A reader may not know whether to give only breaths or also compressions.",
+          "resolution": "No change, left out on purpose. The step names signs of life first and CPR when they are absent, as NHS does."
         }
       ]
     }
