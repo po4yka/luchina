@@ -14,6 +14,7 @@ Run `python3 scripts/verify-regions.py` for regional resources, translations, ca
 | `access` | `AccessTests` | A push to `main`, or a pull request with the label `full-ui` |
 | `maps` | `MapFlowTests`, `ConnectivityFlowTests`, `PackageFlowTests` and `DiscreetFlowTests` | The same |
 | `plan` | The interface tests of supplies, family, exchange and recovery | The same |
+| `scenes` | `VisualizationFlowTests` and `ExperienceFlowTests` | The same |
 | `flows` | All other tests | The same |
 
 Without `TEST_PART` the script runs everything. Add the label `full-ui` before you merge a change of navigation, layout, locking or an interface test, because `fast` does not cover it. A change of only documentation or agent skills runs no app tests. If an app job fails, the run keeps its result bundle for seven days as `test-results-<part>`. A pull request can merge after the check `result` passes.
