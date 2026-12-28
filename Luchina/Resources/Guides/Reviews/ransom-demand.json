@@ -1,5 +1,5 @@
 {
-  "content": "7ae1f4e56b889a69",
+  "content": "a7d6402127e8c5bf",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -850,6 +850,127 @@
         },
         {
           "text": "Step 0, both, low: The search terms differ: English has 'proof of life' with no Russian equivalent, and Russian has 'требуют деньги' with no English equivalent.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The words are for the search in each language."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a7d6402127e8c5bf",
+      "findings": [
+        {
+          "text": "Step 2, both, medium: The passages conflict: RCMP says to hang up and independently call the loved one, while FBI says to stay on the line and use another phone. The card makes the FBI method the default and hides that hanging up at once is an official option.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The owner decided to connect the two methods, and the pull request names the difference."
+        },
+        {
+          "text": "Step 3, both, medium: Steps 2 and 3 compete for the same moment: step 2 says to end the call and 'check immediately', and step 3 says to call the police 'as soon as the conversation ends'. The police step comes second, so a stressed reader can finish the check first, although BKA says to inform the police immediately.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. Step 3 says not to wait until the reader reaches the person."
+        },
+        {
+          "text": "Step 4, both, medium: The card offers a call from the person's own phone as a check, but step 8 says that the phone number can be fake. Step 4 does not warn that the correct number on the screen is not proof.",
+          "resolution": "No change. Step 4 also asks for an answer that only this person can give, and step 8 says that the number can be fake."
+        },
+        {
+          "text": "Step 6, both, medium: The card tells the reader to write down and save evidence but never says to give it to the police. IC3 asks people to submit phone numbers, payment information, text and audio communications and photos.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The police ask for this material."
+        },
+        {
+          "text": "Step 0, both, medium: The BKA instructions for a paper blackmail letter are missing: stop handling it, use gloves, put it unfolded in a big paper envelope, and note when and how it arrived and who touched it. The scope covers only 'a call or a message' and does not say that letters are excluded.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The scope names a call or a message."
+        },
+        {
+          "text": "Step 8, both, low: Two FBI and RCMP signs are missing: the call does not come from the victim's own phone, and the caller tells you to bring cash to a specific place.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. Step 4 asks for a call from the person's own phone."
+        },
+        {
+          "text": "Step 7, both, low: The card states that the caller hears the iPhone recording notice but does not say what to do about it. A stressed reader cannot tell if the function is recommended, discouraged or dangerous.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The step names the second device first."
+        },
+        {
+          "text": "Step 7, both, low: 'Use a second device' is narrower than the passage, which also lists an answering machine and a mobile phone. The passage does not require a second device.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. "
+        },
+        {
+          "text": "Step 7, both, low: 'Not available in some countries' hides the useful detail that the passage names the European Union, Russia and Turkey. Many readers of the Russian text can be in an affected country and can lose time looking for the function.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The list of countries changes."
+        },
+        {
+          "text": "Step 1, both, low: 'For now' limits only the sentence about demands and promises, while the ban on sending money is absolute and applies to 'anyone'. RCMP limits it to strangers, and IC3 only says to try to contact the loved one before considering payment, so for a real kidnapping the ban is stronger than the passages.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. Step 9 leaves later decisions to the police."
+        },
+        {
+          "text": "Step 2, both, low: The card tells the reader to end the call but gives no instruction if the caller threatens or forbids hanging up. The passages describe this as typical behavior.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The step does not ask for the permission of the caller."
+        },
+        {
+          "text": "Step 2, both, low: The FBI advice to try to contact the person through social media is not named. The card says only to call, send a message or ask people nearby.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. "
+        },
+        {
+          "text": "Step 3, both, low: 'Do not wait until you reach the person' is not stated in any passage. It is an inference from 'inform the police immediately'.",
+          "resolution": "No change. It is the direct meaning of the instruction to call immediately."
+        },
+        {
+          "text": "Step 3, both, low: 'Do this' ('Сделайте это') follows the sentence 'Do not wait until you reach the person', so its reference to the police call is not direct. Repeating 'Call the police' would be clearer for a stressed reader.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The words follow the sentence about the police call."
+        },
+        {
+          "text": "Step 4, both, low: 'Do not say the word yourself' has no support in the passages.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. These are safe rules for a secret word."
+        },
+        {
+          "text": "Step 4, both, low: The card limits the code word to a call ('in a call, ask for your family code word'). IC3 describes it as a word to communicate with and gives no such limit.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. These are safe rules for a secret word."
+        },
+        {
+          "text": "Step 4, both, low: The ready-made FBI question 'How do I know my loved one is okay?' is missing. It would give a stressed reader exact words to say.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. "
+        },
+        {
+          "text": "Step 5, both, low: The BKA advice to try to obtain further information is reduced to asking questions if something is not clear.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. "
+        },
+        {
+          "text": "Step 6, both, low: 'How the voice sounds' ('особенности голоса') does not clearly include accent and peculiar wording, which BKA names explicitly.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. How the voice sounds covers the accent."
+        },
+        {
+          "text": "Step 6, both, low: The screenshot advice covers only photos, but the passage says that criminals send a photo or a video and advises to screenshot or record it. The card does not say how to keep a video.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The step says to save all messages, which covers a video."
+        },
+        {
+          "text": "Step 8, both, low: The card tells the reader to look for errors in photos but does not say that a photo without errors is not proof of a real kidnapping. The passage says only that inspection 'often' reveals inaccuracies.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The step calls the signs possible and leaves the check to the police."
+        },
+        {
+          "text": "Step 9, both, low: The advice to ask the police before posting or speaking to journalists is not in the media passage, which says that publicity may be more harmful than helpful. The passage is also only about kidnappings outside Canada, and the card makes it general without saying so.",
+          "resolution": "No change. BKA says to coordinate the next steps with the police, so the police give the advice about publicity. The danger of publicity is the same in each country. The pull request names the limit of the page."
+        },
+        {
+          "text": "Step 9, both, low: The warning to tell few people comes only in step 9, after step 2 has told the reader to contact other people. A reader can spread the news before seeing the limit.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. Step 2 asks only where the person is."
+        },
+        {
+          "text": "Step 10, both, low: 'Say it aloud to each other' and 'Do not write it in this app or in messages' have no support in the passages.",
+          "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. These are safe rules for a secret word."
+        },
+        {
+          "text": "Step 0, both, low: The card is marked as medical, so the label 'Not reviewed by a medical professional' can appear, but the card has no medical content. The label can confuse the reader about what was not checked.",
+          "resolution": "No change. The field `medical` is always true in the format of the guides."
+        },
+        {
+          "text": "Step 6, ru, low: In 'Запишите номер, время и длительность звонка' the word 'номер' attaches to 'звонка' and does not clearly mean the caller's phone number. The English says 'the phone number'; 'номер телефона' would be clear.",
+          "resolution": "No change. The sentence is about a call, so the number is a phone number."
+        },
+        {
+          "text": "Step 4, ru, low: 'Спросите семейное кодовое слово' is colloquial and slightly unclear; 'попросите назвать семейное кодовое слово' is more exact. 'Он может быть записью' about a voice is also awkward.",
+          "resolution": "No change. The meaning is clear in both sentences."
+        },
+        {
+          "text": "Step 0, ru, low: The Russian search terms have no equivalent of the English term 'proof of life', so the two search lists differ.",
           "resolution": "No change. This finding repeats an earlier check, and the reason there still applies. The words are for the search in each language."
         }
       ]
