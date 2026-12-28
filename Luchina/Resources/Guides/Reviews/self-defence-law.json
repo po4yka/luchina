@@ -1,5 +1,5 @@
 {
-  "content": "264d6cdb2ef7406b",
+  "content": "0b132a1ab530868d",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -963,6 +963,91 @@
         {
           "text": "Step 11, ru, minor: “Кража с насилием” is potentially confusing legal terminology for Russian readers. A more descriptive expression such as “насильственное хищение” would convey the French wording without suggesting a specific domestic offence.",
           "resolution": "No change. The difference is small and does not change what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "264d6cdb2ef7406b",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The card limits defence to a continuing attack and adds a real or imminent threat only for Russia ('also'). Armenia expressly permits defence against a real threat, and Kazakhstan, Kyrgyzstan, Tajikistan and Turkmenistan cover an immediate threat of violence, so a reader there may think they must wait to be hit.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: For Kyrgyzstan the card omits that Art. 46(2) defines exceeding the limits as intentional acts, although it states the intent condition for other countries.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: For Kyrgyzstan 'does not match the attack' drops that the mismatch is with the nature and degree of public danger of the attack.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: For Kyrgyzstan the card gives only violence dangerous to life and health and drops the immediate threat of such violence; the elliptical 'this is so' / Russian fragment also does not carry it over clearly.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: For Kyrgyzstan the 'weapon against a group' exception omits that a group does not include attacks by pregnant women or children under 14, so a reader may use a weapon against a group of children believing there is no limit.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The verbal threat is narrowed to words that the attacker will kill you now; the source also includes a stated intent to immediately cause life-dangerous harm, and threats against another person.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The signs of life-dangerous violence omit the first one in the source: injury that creates a real threat to life, such as wounds to vital organs.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: 'Signs of it' / 'На него может указывать' follows 'or against an immediate threat of it', so it is unclear whether the signs refer to the violence or to the threat.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: For Tajikistan 'the law does not limit the harm' is an inference: Art. 40(1) states no limit condition but, unlike Turkmenistan, does not say any harm is allowed.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The step is one very long block with many country-specific conditions and elliptical sentences ('В Кыргызстане — от насилия...'), so a frightened reader can attach an exception, such as using a weapon or killing, to the wrong country.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The weapon exceptions are given with no safety warning that fighting an armed attacker or a group with a weapon can be more dangerous than escaping or not resisting; legality can be read as advice to do it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: For Armenia the card says a mistaken defence is self-defence but omits that exceeding the limits in that situation is still punishable, and that negligent harm is punishable if the defender could have realised there was no attack.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 8, both, minor: For Ukraine the card keeps only 'matched the danger' and drops the alternative 'or the circumstances of the defence'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: 'Protection is not in the official examples of good reasons, and ... a court decides' can be read as saying a court may well accept protection; the source only gives work, religion and costume as examples and says nothing about protection.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, ru, minor: 'Защиты нет среди официальных примеров' is unclear: bare 'защиты' does not say self-protection and can be read as 'there is no protection'.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 11, both, minor: The advice to ask a lawyer if you used force is not supported by either cited passage.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 11, both, minor: The card ties 'at night' to the entry ('a person who entered at night'); the source sets the night as the time of the repelling in an inhabited place, followed by entry by break-in, violence or trick.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The second French presumption covers violent theft or looting (pillage); the card mentions only theft, and 'for example' suggests more cases than the two listed.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: This legal card is marked medical and shows 'Not reviewed by a medical professional', which can make a reader think a legal review is not an issue or that the card gives medical guidance.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
     }
