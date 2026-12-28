@@ -42,6 +42,8 @@ final class Translator {
     /// What iOS can do with two languages. `model`: only the language model can translate.
     enum Pair: Equatable { case checking, ready, needsDownload, unsupported, model }
     enum Output: Equatable { case none, working, urgent, done(String), failed, paused(AnswerModelHost.Pause) }
+    /// The model writes dangerous errors in these languages, for example in "Do not drink water from the tap". It can read them.
+    static let notWrittenByModel: Set<String> = ["ka"]
 
     /// The functions of iOS that a test can replace.
     struct System {
@@ -109,7 +111,8 @@ final class Translator {
         pair = .checking
         // iOS has no translation into the same language.
         let found = source == target ? .unsupported : await system.status(source, target)
-        if !Task.isCancelled, check == checks { pair = found == .unsupported && source != target && model() != nil ? .model : found }
+        let canUseModel = found == .unsupported && source != target && !Self.notWrittenByModel.contains(target) && model() != nil
+        if !Task.isCancelled, check == checks { pair = canUseModel ? .model : found }
         if pair != .model { host.release() }
     }
 

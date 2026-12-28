@@ -59,26 +59,30 @@ private struct EchoModel: AnswerModel {
 
     @Test func theModelTranslatesOnlyAPairThatIOSDoesNotHave() async throws {
         let model = try withModel(.unsupported)
-        await model.check("en", "ka")
-        await model.translate(" Where is the station?", from: "en", to: "ka", app: app)
+        await model.check("ka", "en")
+        await model.translate(" Where is the station?", from: "ka", to: "en", app: app)
         #expect(model.pair == .model && model.output == .done("English Georgian Where is the station?") && calls.texts.isEmpty)
         for pair in [Translator.Pair.ready, .needsDownload] {
             let system = try withModel(pair)
             await system.check("en", "de")
             #expect(system.pair == pair)
         }
-        await model.check("ka", "ka")
-        #expect(model.pair == .unsupported)
+        // The model writes dangerous errors in Georgian, so the phrasebook must help there.
+        for source in ["ka", "en", "ru"] {
+            await model.check(source, "ka")
+            await model.translate("Where is the station?", from: source, to: "ka", app: app)
+            #expect(model.pair == .unsupported && model.output == .none)
+        }
     }
 
     @Test func theModelGetsNoUrgentTextAndStopsInLowPowerMode() async throws {
         let model = try withModel(.unsupported)
-        await model.check("en", "ka")
-        await model.translate("My father has chest pain", from: "en", to: "ka", app: app)
+        await model.check("ka", "en")
+        await model.translate("My father has chest pain", from: "ka", to: "en", app: app)
         #expect(model.output == .urgent)
         let paused = try withModel(.unsupported, isLowPower: true)
-        await paused.check("en", "ka")
-        await paused.translate("Where is the station?", from: "en", to: "ka", app: app)
+        await paused.check("ka", "en")
+        await paused.translate("Where is the station?", from: "ka", to: "en", app: app)
         #expect(paused.output == .paused(.lowPower))
     }
 
