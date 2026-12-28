@@ -1,5 +1,5 @@
 {
-  "content": "0ce3e35862fe980a",
+  "content": "fc715efa5930a31d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -227,7 +227,7 @@
         },
         {
           "text": "Step 6, both, low: For drowsiness step 6 says to go to a hospital, but step 3 says to call the emergency number for a very sleepy person. A stressed reader can find the limit between the two unclear, and step 6 does not refer back to the emergency number.",
-          "resolution": "Corrected. Step 6 now repeats the emergency call for the signs of step 3, and step 3 now speaks about a state that quickly gets worse."
+          "resolution": "Corrected. Step 6 now gives the emergency call for a person who is very sleepy, breathes slowly or irregularly, or cannot get to a hospital at once."
         },
         {
           "text": "Step 6, both, low: The self-care advice omits water and the avoidance of caffeine. The rule against drugs that a doctor did not prescribe can also seem to forbid paracetamol, which the same list permits for headache.",
@@ -301,6 +301,51 @@
         {
           "text": "Step 3, ru, low: \"Плохая координация или зрение\" is a clumsy pairing under one adjective of a different gender; \"плохая координация, ухудшение зрения\" is correct and clearer.",
           "resolution": "No change. The wording is clear in the context of the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "fc715efa5930a31d",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: The card never tells the reader to say to the emergency service or medical staff that a drink may have been spiked. Step 2 tells the reader to say this only to a trusted person or the staff, and a helper who calls for an unconscious or confused person can omit it.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 4, both, low: The helper is told to stay, but not to keep watching because the condition can become worse quickly. Step 3 mentions 'gets worse' only as a reason to call, so a helper can relax too early.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, ru, low: In «плохая координация или зрение» the feminine adjective does not agree with the neuter noun «зрение», so the text can be read as if vision itself is a sign. «Плохая координация, ухудшение зрения» would be correct.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 3, both, low: The English text says 'poor balance' and the Russian text says 'poor coordination'. Both signs are in the passages, but the two versions do not give the same sign.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 6, both, low: The ban on all medicines that a doctor did not prescribe is wider than the advice in the cited leaflet, which permits paracetamol for a headache in the same list. The Russian text names medicines («лекарства») explicitly, so it excludes paracetamol more clearly than the English 'drugs'.",
+          "resolution": "No change. The words follow the source: “Avoid drugs that are not prescribed by a doctor”."
+        },
+        {
+          "text": "Step 6, both, low: The self-care step omits the advice to drink water and to avoid drinks with caffeine, although it uses the other items of the same list.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: For a person who wants to report, the card presents the police and a doctor as equal sources of a test. The passages say that emergency departments do not test routinely, that their results may not be accepted as evidence and that the police test is the most effective, so a person can lose time with a doctor.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
+        },
+        {
+          "text": "Step 8, both, low: 'So ask also later' («поэтому спросите и позже») is not clear: it can mean that the reader must ask a second time. The intended meaning is that it is still worth asking if the reader could not ask at once.",
+          "resolution": "No change. The wording is clear in the context of the step."
+        },
+        {
+          "text": "Step 7, both, low: The card does not warn against reliance on self-test kits. A person can trust a negative result and not get help or an official test.",
+          "resolution": "No change. The detail is in the source, but it does not change what the person must do at this step. The card stays short."
         }
       ]
     }
