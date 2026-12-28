@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.badge.exclamationmark.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -108,8 +108,8 @@
     },
     {
       "text": {
-        "en": "If you smell gas, do not touch switches. Leave at once and use the card “Smell of gas”.",
-        "ru": "Если пахнет газом, не трогайте выключатели, сразу выйдите и действуйте по карточке «Пахнет газом»."
+        "en": "If you smell gas, do not touch switches and do not light a flame. Leave at once and use the card “Smell of gas”.",
+        "ru": "Если пахнет газом, не трогайте выключатели, не зажигайте огонь, сразу выйдите и действуйте по карточке «Пахнет газом»."
       },
       "support": [
         {
@@ -119,6 +119,18 @@
         {
           "source": "cdccleansafe",
           "passage": "Be careful when entering damaged buildings."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Children must not help with the cleaning. People with asthma, another lung disease or weak immunity must stay out if there is mould or damp.",
+        "ru": "Дети не должны участвовать в уборке. Людям с астмой, другими болезнями лёгких или слабым иммунитетом нельзя заходить, если есть плесень или сырость."
+      },
+      "support": [
+        {
+          "source": "floodready",
+          "passage": "After a Flood"
         }
       ]
     },
@@ -137,8 +149,8 @@
     },
     {
       "text": {
-        "en": "Turn off the electricity at the main switch, but only from a dry place. If you must stand in water to reach it, call an electrician. Do not turn the power on before an electrician has checked the wiring.",
-        "ru": "Отключите электричество на щитке, но только с сухого места. Если до щитка можно дойти только по воде, вызовите электрика. Не включайте электричество, пока электрик не проверит проводку."
+        "en": "Turn off the electricity at the main switch, but only from a dry place. If you must stand in water to reach it, call an electrician. Do not touch wet appliances. Do not turn the power on before an electrician has checked the wiring.",
+        "ru": "Отключите электричество на щитке, но только с сухого места. Если до щитка можно дойти только по воде, вызовите электрика. Не трогайте мокрые приборы. Не включайте электричество, пока электрик не проверит проводку."
       },
       "support": [
         {
@@ -148,18 +160,6 @@
         {
           "source": "cdcreenter",
           "passage": "Warning!"
-        }
-      ]
-    },
-    {
-      "text": {
-        "en": "Children must not help with the cleaning. People with asthma, another lung disease or weak immunity must stay out if there is mould or damp.",
-        "ru": "Дети не должны участвовать в уборке. Людям с астмой, другими болезнями лёгких или слабым иммунитетом нельзя заходить, если есть плесень или сырость."
-      },
-      "support": [
-        {
-          "source": "floodready",
-          "passage": "After a Flood"
         }
       ]
     },
@@ -217,8 +217,8 @@
     },
     {
       "text": {
-        "en": "Until officials say that the tap water is safe, do not use it to drink, cook, wash food, dishes or hands, or brush your teeth. Do not use water from a flooded well before a laboratory has tested it.",
-        "ru": "Пока власти не скажут, что вода из-под крана безопасна, не пейте её, не готовьте на ней, не мойте ею продукты, посуду и руки и не чистите ею зубы. Воду из затопленного колодца не используйте, пока её не проверит лаборатория."
+        "en": "Until officials say that the tap water is safe, do not use it to drink, cook, prepare baby formula, make ice, wash food, dishes or hands, or brush your teeth. Do not use water from a flooded well before a laboratory has tested it.",
+        "ru": "Пока власти не скажут, что вода из-под крана безопасна, не пейте её, не готовьте на ней еду и детскую смесь, не делайте из неё лёд, не мойте ею продукты, посуду и руки и не чистите ею зубы. Воду из затопленного колодца не используйте, пока её не проверит лаборатория."
       },
       "support": [
         {
@@ -246,7 +246,7 @@
     {
       "text": {
         "en": "Wash your hands with soap after the work. If a wound becomes red or swollen, or fluid comes out of it, get medical help at once.",
-        "ru": "После работы вымойте руки с мылом. Если рана покраснела, опухла или мокнет, сразу обратитесь к врачу."
+        "ru": "После работы вымойте руки с мылом. Если рана покраснела, опухла или из неё выделяется жидкость, сразу обратитесь к врачу."
       },
       "support": [
         {

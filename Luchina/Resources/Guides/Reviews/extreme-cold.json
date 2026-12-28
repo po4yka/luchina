@@ -1,5 +1,233 @@
 {
-  "content": "8ae6a6ef9a2a00ee",
-  "checks": [],
+  "content": "e3f0bd0e263388a1",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8ae6a6ef9a2a00ee",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The ban on generators, barbecues and camp stoves is limited to heating, so a reader may run a generator indoors or in a garage for power, or cook on a camp stove inside. The source forbids these devices inside homes, basements, garages or near windows for any use.",
+          "resolution": "Corrected. Step 6 now prohibits these devices indoors and in a garage for each use."
+        },
+        {
+          "text": "Step 6, both, medium: There is no advice to use a carbon monoxide alarm.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The clothing list omits the coat, although the source lists a water-resistant coat and boots.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The source says not to drink alcoholic or caffeinated drinks. The card drops caffeine and forbids alcohol only as a way to get warm.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the condition for people with heart disease or high blood pressure (follow the doctor's advice about shoveling) and the advice to work slowly.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: 'Do not fall asleep in a position where you can roll onto the baby' suggests that some sleeping position is safe and drops the risk of smothering. The source says to take precautions against rolling on or smothering the baby.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, medium: The signs of hypothermia in a baby (bright red, cold skin, very low energy) are missing, although the card gives baby advice. Step 2 names only signs that fit older children and adults.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: Other signs are missing: drowsiness, exhaustion and fumbling hands for hypothermia, and grayish-yellow, firm or waxy skin for frostbite.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: Step 2 sends anyone who shivers to the 'Hypothermia' card, but step 8 says only to go indoors if you shiver all the time. The two instructions for shivering can confuse.",
+          "resolution": "No change. Step 2 is for signs of illness, and step 8 is an early action outside."
+        },
+        {
+          "text": "Step 8, ru, low: 'Если дрожь не проходит' can be read as 'wait and see whether it stops'; the English says 'if you shiver all the time'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The advice to remove a layer when too warm, so that sweat does not cool the body, is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: For snowstorms the card says nothing about avoiding travel, staying in a stranded car, or ice falls.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, en, low: 'Dress the baby in warm sleep clothes, without pillows and soft blankets' is unclear: the pillows and blankets must be removed from the sleep place, not from the clothing.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, en, low: 'the cold already loads the heart' is unnatural English and can be unclear; 'puts strain on the heart' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "79f5b3c13f3aec8f",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The carbon monoxide warning forbids barbecues, stoves and generators only indoors or in a garage; it omits basements and running them near windows, doors or vents (generators at least 20 feet / 6 m away), which can kill.",
+          "resolution": "Corrected. Step 6 now also prohibits these devices near windows. The guide \"Use a generator safely\" has the distance."
+        },
+        {
+          "text": "Scope, both, medium: Although the scope includes snowstorms outside, there is no warning to stay off the roads or what to do if stranded in a car (stay inside, run the engine only briefly, keep the exhaust clear of snow).",
+          "resolution": "No change. The guide \"Car stuck in snow\" has this case."
+        },
+        {
+          "text": "Step 2, both, medium: The warning signs omit drowsiness and exhaustion, and the baby signs (bright red cold skin, very low energy), although the card covers babies.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, medium: RU says not to put pillows and soft blankets 'near' the baby, while the source says to remove any pillows or soft bedding; a soft blanket over or under the baby seems allowed.",
+          "resolution": "Corrected. Both texts now say not to put pillows or soft blankets in the bed."
+        },
+        {
+          "text": "Step 3, en, medium: 'Dress the baby in warm sleep clothes, without pillows and soft blankets' is garbled; removing pillows and soft bedding should be a separate instruction, with the suffocation risk.",
+          "resolution": "Corrected. The rule for pillows and blankets is now a separate sentence."
+        },
+        {
+          "text": "Step 4, both, low: Step 4 warns only about rolling onto the baby and omits smothering.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: RU step 2 drops 'somebody', so it can be read as applying only to the reader's own symptoms.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, low: Frostbite signs omit grayish-yellow and firm or waxy skin; 'white' alone may be missed, especially on darker skin.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The clothing list omits a water-resistant coat and changes water-resistant boots to 'waterproof'.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: Step 9 omits that people with heart disease or high blood pressure should follow medical advice about shoveling; 'the cold already loads the heart' is also unidiomatic English.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The source says not to drink alcoholic or caffeinated drinks in extreme cold; the card limits this to alcohol used to get warm and omits caffeine.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, low: There is no warning about falls on ice.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: No advice to fit a battery carbon monoxide detector.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e3f0bd0e263388a1",
+      "findings": [
+        {
+          "text": "Step 6, both, high: The generator/grill warning says only indoors, garage and near windows: it drops doors and vents and the distance of at least 20 feet (6 m). A reader can run a generator beside an open door or vent and be poisoned by carbon monoxide.",
+          "resolution": "No change. The step prohibits the danger indoors, in a garage and near windows. The guide \"Use a generator safely\" has the distance and the doors."
+        },
+        {
+          "text": "Step 6, both, medium: Basements are not named in the list of forbidden places, and some readers do not count a basement as indoors in the sense meant.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: There is no advice to install a battery carbon monoxide detector.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The card gives no fire warning for heaters, fireplaces or candles (keep 1 m from fabric, never cover, do not leave children alone, only vented combustion heaters), although the scope is days of frost at home. The referral in step 6 applies only when there is no heating.",
+          "resolution": "No change. The guide \"Light and heat without power\", which step 6 names, has the rules for heaters and candles."
+        },
+        {
+          "text": "Scope, both, medium: Nothing covers travel: stay off the roads, stay in the car if stranded, and keep the exhaust pipe clear of snow while the engine runs, although the scope includes a snowstorm outside.",
+          "resolution": "No change. The guide \"Car stuck in snow\" has this case."
+        },
+        {
+          "text": "Scope, both, low: The risk of falls on ice is not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: Advice to keep heat in (close unused rooms, block door cracks, cover windows at night) is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The baby signs of hypothermia (bright red, cold skin, very low energy) are missing, so a parent reading the adult signs can miss a cold baby.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: Drowsiness, exhaustion, fumbling hands and memory loss are missing from the triggers for the Hypothermia card.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: Frostbite signs are reduced to 'white or numb': grayish-yellow and firm or waxy skin are missing, and 'white' is hard to judge on darker skin.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian sentence has no subject ('Если появились дрожь...'), while English says 'If somebody', so a reader can think it is only about themselves.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: 'Do not fall asleep in a position where you can roll onto the baby' changes the source 'if you must sleep, take precautions to prevent rolling on or smothering'. It drops smothering and suggests that some sleeping position is safe without other precautions.",
+          "resolution": "No change. The step prohibits the dangerous position, and it is only for an emergency without another source of heat."
+        },
+        {
+          "text": "Step 4, both, low: 'In an emergency' and 'В крайнем случае' (as a last resort) differ in meaning.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The reason for removing soft bedding (smothering, sudden infant death) is missing, and 'pillows or soft blankets' is narrower than 'pillows or other soft bedding'.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: 'отвезите ребёнка туда, где тепло' can be read as sending the baby away or travelling in the storm; the source means to stay elsewhere for a time.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: People over 65 are not told to check the temperature in their own home, and sick people and children are not named as at greater risk.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The water-resistant coat (outer layer) is missing; only boots are named as waterproof, so loose layers can get wet.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: There is no advice to remove extra layers when too warm and to avoid sweating, which the source says increases heat loss.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: 'If you shiver all the time, go indoors' can make a reader ignore early shivering, which the source calls an important first sign.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: People with heart disease or high blood pressure are not told to follow their doctor's advice before shoveling snow.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The warning about caffeinated drinks is missing, and 'eat and drink something warm' allows hot coffee or strong tea.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: 'To get warm' narrows the warning: the source says not to drink alcohol in extreme cold at all.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, low: The safe way to thaw a pipe (slowly, with warm air from a hair dryer) and keeping the home warm are missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

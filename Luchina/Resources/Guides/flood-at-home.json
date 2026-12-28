@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "house.and.flag.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "sources": {
     "lfbflood": {
       "title": "Flood water is coming into my home",
@@ -77,8 +77,8 @@
     },
     {
       "text": {
-        "en": "If you cannot leave the building, go to the highest floor. Take children, pets and the phone with you.",
-        "ru": "Если выйти из здания невозможно, поднимитесь на самый верхний этаж. Возьмите с собой детей, домашних животных и телефон."
+        "en": "If you cannot leave the building safely, go to the highest floor. Take children, pets and the phone with you.",
+        "ru": "Если безопасно выйти из здания нельзя, поднимитесь на самый верхний этаж. Возьмите с собой детей, домашних животных и телефон."
       },
       "support": [
         {
@@ -117,22 +117,6 @@
     },
     {
       "text": {
-        "en": "Turn off the gas, electricity and water if you can do it safely from a dry place. Do not go back down to the water to do it.",
-        "ru": "Отключите газ, электричество и воду, если это можно безопасно сделать с сухого места. Не спускайтесь ради этого обратно к воде."
-      },
-      "support": [
-        {
-          "source": "lfbflood",
-          "passage": "What should I do if water is coming into my home?"
-        },
-        {
-          "source": "beflood",
-          "passage": "Actions you can take if you are about to be flooded or during a flood"
-        }
-      ]
-    },
-    {
-      "text": {
         "en": "Do not touch wet switches or appliances. While you stand in water, do not touch any switches or appliances.",
         "ru": "Не трогайте мокрые выключатели и приборы. Если стоите в воде, не трогайте никакие выключатели и приборы."
       },
@@ -149,8 +133,24 @@
     },
     {
       "text": {
-        "en": "Go out only if the way is safe. Do not go through the water: even shallow fast water can knock an adult down, there can be holes and sharp things under it, and a fallen wire can electrify it.",
-        "ru": "Выходите, только если путь безопасен. Не идите через воду: даже мелкий быстрый поток может сбить взрослого с ног, под водой могут быть ямы и острые предметы, а упавший провод может пустить по ней ток."
+        "en": "Turn off the gas, electricity and water if you can do it safely from a dry place. Do not go back down to the water to do it.",
+        "ru": "Отключите газ, электричество и воду, если это можно безопасно сделать с сухого места. Не спускайтесь ради этого обратно к воде."
+      },
+      "support": [
+        {
+          "source": "lfbflood",
+          "passage": "What should I do if water is coming into my home?"
+        },
+        {
+          "source": "beflood",
+          "passage": "Actions you can take if you are about to be flooded or during a flood"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go out only if the way is safe. Stay off bridges over fast water. Do not go through the water: even shallow fast water can knock an adult down, there can be holes and sharp things under it, and a fallen wire can electrify it.",
+        "ru": "Выходите, только если путь безопасен. Не идите по мостам над быстрой водой. Не идите через воду: даже мелкий быстрый поток может сбить взрослого с ног, под водой могут быть ямы и острые предметы, а упавший провод может пустить по ней ток."
       },
       "support": [
         {

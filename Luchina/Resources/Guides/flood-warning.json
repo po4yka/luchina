@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "cloud.heavyrain.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-26",
+  "updated": "2026-12-28",
   "sources": {
     "floodready": {
       "title": "Floods",
@@ -61,8 +61,8 @@
   "steps": [
     {
       "text": {
-        "en": "If officials tell you to leave, leave at once. Use the card “Evacuation”.",
-        "ru": "Если власти велят уходить, уходите сразу. Действуйте по карточке «Эвакуация»."
+        "en": "If officials tell you to leave, leave at once. If the water rises or you are in danger, do not wait for an order: go to higher ground or a higher floor. Use the card “Evacuation”.",
+        "ru": "Если власти велят уходить, уходите сразу. Если вода поднимается или вам грозит опасность, не ждите приказа: уходите на возвышенность или верхний этаж. Действуйте по карточке «Эвакуация»."
       },
       "support": [
         {
@@ -72,6 +72,10 @@
         {
           "source": "beflood",
           "passage": "Actions you can take if you are about to be flooded or during a flood"
+        },
+        {
+          "source": "floodready",
+          "passage": "If you are under a flood warning"
         }
       ]
     },
@@ -105,8 +109,8 @@
     },
     {
       "text": {
-        "en": "Turn off the gas, electricity and water if you can do it safely. Never touch an electrical switch while you stand in water.",
-        "ru": "Отключите газ, электричество и воду, если это можно сделать безопасно. Никогда не трогайте щиток и выключатели, стоя в воде."
+        "en": "Turn off the gas, electricity and water if you can do it safely. Never touch a wet switch, or any switch while you stand in water.",
+        "ru": "Отключите газ, электричество и воду, если это можно сделать безопасно. Никогда не трогайте мокрые щиток и выключатели, а стоя в воде — никакие."
       },
       "support": [
         {
