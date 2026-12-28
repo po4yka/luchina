@@ -57,7 +57,7 @@
           "resolution": "No change. These are details; the sources even give different thickness units."
         },
         {
-          "text": "Step 7, both, 1 high, 1 low: The outer bag is never closed, and '\u041f\u043e\u0434\u043f\u0438\u0448\u0438\u0442\u0435 \u0435\u0433\u043e' is ambiguous.",
+          "text": "Step 7, both, 1 high, 1 low: The outer bag is never closed, and 'Подпишите его' is ambiguous.",
           "resolution": "Corrected. CDC step 7 says to close and seal the trash bag; the new sentence names the bag."
         },
         {
@@ -67,6 +67,88 @@
         {
           "text": "Step 8, both, 1 high: The card omits the advice for homes with young children or pregnant women.",
           "resolution": "Corrected. CDC step 8 tells such homes to ask a health or environmental agency for advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2ea66876030733d9",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 4 medium, 1 low: Identification, large-spill details and thresholds differ.",
+          "resolution": "No change. The first check decided this; any larger spill sends people out and to a service."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium, 2 low: Ventilation details are left out, including cold air returns.",
+          "resolution": "No change. The card opens windows, turns down heating, stops central air conditioning and closes inner doors; return vents are a further detail of CDC step 1."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium: The order to stay still comes late.",
+          "resolution": "No change. Step 1 already says that nobody must walk through the mercury."
+        },
+        {
+          "text": "Step 2, both, 1 high, 5 medium, 2 low: Decontamination, washing and disposal details are shortened.",
+          "resolution": "No change. The first check decided this; the card bags the things that touched mercury and forbids the washing machine."
+        },
+        {
+          "text": "Step 3, both, 1 high, 3 medium, 3 low: Supplies, bag types, labels and bag sealing are simplified.",
+          "resolution": "No change. The first check decided this; all bags go into the closed outer bag of step 7."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 3 low: Collection technique details are left out.",
+          "resolution": "No change. The first check decided this; step 4 says to push slowly and check the whole room."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 4 low: Other collection tools and methods are simplified.",
+          "resolution": "No change. Technique detail; everything that was used goes into the outer bag."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 1 low: CDC and EPA differ on household trash.",
+          "resolution": "No change. The choice is already listed in owner-28.md, item 42."
+        },
+        {
+          "text": "Step 6, ru, 1 low: A Russian phrase in step 6 could be clearer.",
+          "resolution": "No change. The next sentence gives the meaning."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 1 low: Bag thickness and labelling are general.",
+          "resolution": "No change. The first check decided this; the sources give different units and the card names whom to ask."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Airing, monitoring and poison control details are shortened.",
+          "resolution": "No change. The first check decided this; windows are open from step 1 and medical help is named."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2ea66876030733d9",
+      "findings": [
+        {
+          "text": "Step 4, both, 1 low: The card does not say that collecting beads works only on smooth surfaces such as wood, linoleum or tile; the carpet rule comes only in step 6, so a reader may try to push mercury around on a carpet first.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not say to use fans to blow the air outside, also during the 24-hour airing in step 8; it only says to turn off the other fans.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The source says to close cold air returns so that vapor is not carried through the house; the card leaves this out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The card says to get medical help if somebody feels ill but does not name a poison control centre, which both sources name.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian scope is a sentence fragment ('Если ртути не больше, чем в одном градуснике.') with no main clause; 'Для случая, когда...' is needed.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

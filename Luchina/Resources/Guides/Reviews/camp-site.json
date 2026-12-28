@@ -14,14 +14,14 @@
         },
         {
           "text": "Card, ru, 1 low: The Russian scope can be read as permission to stop briefly.",
-          "resolution": "No change. In a camping card \u00ab\u043e\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0442\u044c\u0441\u044f\u00bb is the usual word for staying at a site; nobody acts wrongly."
+          "resolution": "No change. In a camping card «останавливаться» is the usual word for staying at a site; nobody acts wrongly."
         },
         {
           "text": "Step 1, both, 2 low: The card omits allowing plenty of time and the precautions for leaving camp after dark.",
           "resolution": "No change. Step 1 already says to make camp before dark; the rest is preparation or a detail (NPS, NZ MSC)."
         },
         {
-          "text": "Step 1, en, 1 low: The English 'ground' is narrower than the Russian \u00ab\u043c\u0435\u0441\u0442\u043d\u043e\u0441\u0442\u044c\u00bb.",
+          "text": "Step 1, en, 1 low: The English 'ground' is narrower than the Russian «местность».",
           "resolution": "No change. The action in daylight is the same in both languages."
         },
         {
@@ -37,8 +37,8 @@
           "resolution": "Corrected. NPS says 'Away from dead trees that might fall'; step 3 now excludes places near dead trees."
         },
         {
-          "text": "Step 3, both, 1 medium, 1 low: Plants growing on branches are omitted and \u00ab\u0441\u0443\u0445\u0438\u043c\u0438\u00bb may mean temporarily dry.",
-          "resolution": "No change. The large epiphytes are a regional detail of the NZ source; \u00ab\u0441\u0443\u0445\u043e\u0435 \u0434\u0435\u0440\u0435\u0432\u043e\u00bb is normal Russian for a dead tree."
+          "text": "Step 3, both, 1 medium, 1 low: Plants growing on branches are omitted and «сухими» may mean temporarily dry.",
+          "resolution": "No change. The large epiphytes are a regional detail of the NZ source; «сухое дерево» is normal Russian for a dead tree."
         },
         {
           "text": "Step 4, both, 2 medium, 1 low: The New Zealand season is dropped and the snow slope wording differs from 'loaded snow slopes'.",
@@ -83,6 +83,104 @@
         {
           "text": "Step 8, both, 1 high, 2 medium: Food in the tent, scented personal items and garbage are not covered.",
           "resolution": "Corrected. Parks Canada says to keep tents free of food and drinks and to store toothpaste and garbage like food."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "22bcb298bef229cd",
+      "findings": [
+        {
+          "text": "Card, ru, 1 low: Russian scope can mean a short stop.",
+          "resolution": "No change. Normal camping usage; no wrong action. First check decided this and the reason holds."
+        },
+        {
+          "text": "Card, both, 2 medium: Designated sites, fire and storage rules are omitted.",
+          "resolution": "No change. 'First find out if you may camp there' covers permission. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 2 low: Inspection order, time to search and leaving camp after dark.",
+          "resolution": "No change. Step 1 says to make camp before dark; the rest is detail."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Flash floods are not named and the gorge exception follows a ban.",
+          "resolution": "No change. The step says water can rise and flood the camp. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The ban on ravines conflicts with the lightning advice to camp in low places.",
+          "resolution": "No change. NWS and NPS differ; the choice is already in owner-28 item 34."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 1 low: Plants on branches and the Russian word for dead trees.",
+          "resolution": "No change. Regional detail; the Russian wording is normal for a dead tree."
+        },
+        {
+          "text": "Step 4, both, 2 low: Season and 'loaded' snow slopes are not kept.",
+          "resolution": "No change. The card is more cautious than the source."
+        },
+        {
+          "text": "Step 5, both, 2 high, 3 medium, 1 low: Thunderstorm actions, forecast and exposed places.",
+          "resolution": "No change. Step 5 sends the reader to the Lightning card and names lone trees, peaks and edges. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 5 low: Details of pitching the tent are omitted.",
+          "resolution": "No change. Comfort and detail; step 6 covers water, sharp objects, door and head direction."
+        },
+        {
+          "text": "Step 7, both, 1 medium, 1 low: Separate eating area and trip hazards of tent lines.",
+          "resolution": "No change. Layout detail; no danger from the card text."
+        },
+        {
+          "text": "Step 8, both, 2 medium: Order of wildlife checks and the bear-country condition.",
+          "resolution": "No change. The reader still leaves a bad site; step 7 keeps food from animals everywhere."
+        },
+        {
+          "text": "Step 8, both, 1 low: Sources give different food distances.",
+          "resolution": "No change. The larger distance is on the card; already in owner-28 item 11."
+        },
+        {
+          "text": "Step 8, both, 1 high, 5 medium: Food caches, pet food, rubbish, dishes and scented items.",
+          "resolution": "No change. Method depends on the park; the card keeps food out of reach and away from the tent. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 2 low: Wording of 'digging' and 'leave'.",
+          "resolution": "No change. The reader leaves the place in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "22bcb298bef229cd",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 low: The advice to avoid the middle of a field or open ground in a thunderstorm is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'Поставьте палатку входом от ветра' is terse and can be read the wrong way; 'входом в подветренную сторону' or 'спиной входа к ветру' style wording such as 'входом в сторону, противоположную ветру' is clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: How to store food in bear country (special caches, bear box or bag, or hung between two trees at least 4 m above ground, and check local rules) is not given.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Pet food, scented items such as deodorant and perfume, and dirty dishes and dishwater are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: The advice to camp in designated areas where they exist is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The advice that after dark you stay in places seen in daylight, go with a companion and use a headlamp is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

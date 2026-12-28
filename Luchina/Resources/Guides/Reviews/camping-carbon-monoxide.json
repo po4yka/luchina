@@ -1,5 +1,5 @@
 {
-  "content": "11185881fc7db5e1",
+  "content": "1951ab49cb7a924c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,8 +21,8 @@
           "resolution": "Corrected. Health Canada says to leave at once when the alarm sounds; step 8 tells the reader to have an alarm."
         },
         {
-          "text": "Step 1, both, 2 high, 1 low: The trigger excludes generators, Russian '\u043d\u0435\u0434\u0430\u0432\u043d\u043e' limits previous use and the Russian sentence is awkward.",
-          "resolution": "Corrected. nidirect names petrol-powered generators; Cheshire says fumes stay for hours. The Russian clause is rewritten with '\u043f\u043e\u043b\u044c\u0437\u0443\u044e\u0442\u0441\u044f \u0438\u043b\u0438 \u043f\u043e\u043b\u044c\u0437\u043e\u0432\u0430\u043b\u0438\u0441\u044c'."
+          "text": "Step 1, both, 2 high, 1 low: The trigger excludes generators, Russian 'недавно' limits previous use and the Russian sentence is awkward.",
+          "resolution": "Corrected. nidirect names petrol-powered generators; Cheshire says fumes stay for hours. The Russian clause is rewritten with 'пользуются или пользовались'."
         },
         {
           "text": "Step 1, both, 1 high: The ban on going back seems limited to turning off the appliance.",
@@ -65,7 +65,7 @@
           "resolution": "No change. Step 4 now bans every fuel-burning appliance inside, step 5 covers the cooling barbecue, and disposal is fire safety."
         },
         {
-          "text": "Step 6, both, 4 medium, 2 low: Base under the barbecue, benches, flammables, ventilation, spacing and Russian '\u0433\u043e\u0440\u0438\u0442'.",
+          "text": "Step 6, both, 4 medium, 2 low: Base under the barbecue, benches, flammables, ventilation, spacing and Russian 'горит'.",
           "resolution": "No change. These are fire safety details or already clear."
         },
         {
@@ -83,6 +83,153 @@
         {
           "text": "Step 8, both, 2 medium, 2 low: Alarm testing, manual, smoke alarm difference and loudness.",
           "resolution": "No change. These are preparation details."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "11185881fc7db5e1",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium: Scope exception for built-in appliances.",
+          "resolution": "No change. Installation and maintenance conditions and the alarm limit it. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 2 high: No ban on searching for the source and no condition for re-entry.",
+          "resolution": "No change. 'Get everyone out at once' and 'do not go back in' give the action. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 high, 2 medium: Trigger sentence of the evacuation step.",
+          "resolution": "No change. An alarm alone is a trigger and fast exit is kept. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 2 low: Call criteria, card references, wording and the gas advice line.",
+          "resolution": "No change. The step calls the emergency number for every ill person, which is safe. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 high: The warning not to drive yourself is missing.",
+          "resolution": "Corrected. NHS: do not drive to A&E. The step now says so."
+        },
+        {
+          "text": "Step 3, both, 4 medium, 7 low: Scope of 'these signs', further symptoms and wording.",
+          "resolution": "No change. The step gives the signs, an emergency call for the severe ones and medical advice. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Breadth of the ban on equipment and the Russian words.",
+          "resolution": "No change. Step 4 bans every appliance that burns fuel; the stricter rule is safe."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Manufacturer instructions and hose checks are omitted.",
+          "resolution": "No change. Preparation advice. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 1 high, 2 medium: Other cooling devices, smouldering and disposal.",
+          "resolution": "No change. Step 4 bans every fuel appliance inside and step 5 covers the barbecue. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 1 high, 5 medium, 1 low: Base, benches, flammables and generator precautions.",
+          "resolution": "No change. Step 4 bans these appliances inside and step 6 keeps fumes out of shelters. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 2 low: Cylinder storage, oil appliances and escape plan.",
+          "resolution": "No change. Preparation detail; outdoor cylinder change is stricter. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: Alarm testing and appliance servicing.",
+          "resolution": "No change. Preparation detail. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "11185881fc7db5e1",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: The warning not to drive to hospital is missing. A reader with CO poisoning and no signal may try to drive.",
+          "resolution": "Corrected. NHS: do not drive to A&E. The step says so."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Generators are named only as a trigger in step 1; no step says never to run one in a tent or enclosed space, or to keep it at least 6 metres away with the exhaust pointed away from openings.",
+          "resolution": "No change. Step 4 bans each appliance that burns fuel inside, and step 1 names the generator."
+        },
+        {
+          "text": "Step 1, both, 1 low: The source says to stop using the suspected appliance if you can and to open doors and windows on the way out; the card mentions neither.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Step 2 tells everyone to call the emergency number, then step 3 splits signs into 'call at once' and 'get medical advice', and 'any of these signs' is unclear about which list it means.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Breathlessness, lightheadedness and flushing are not in the list of common signs (breathing difficulty appears only as an urgent sign).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, ru, 1 low: 'обморок' means a brief faint; for 'has passed out' 'потерял сознание' is clearer, so that a person who is still unconscious is clearly included.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: 'под тентом' for 'awning' suggests an open canopy, not an enclosed awning, which is the risk the source describes.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Checking appliances and hoses for damage before use, and the limited life of CO alarms, are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The advice to dispose of a barbecue only when the fire and ashes are completely out is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1951ab49cb7a924c",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium: Step 1 names a generator, but no step says where a generator may run: never in or near a tent or camper, at least 6 m away, with the exhaust directed away from doors and windows. Step 4 covers only use inside.",
+          "resolution": "No change. Step 4 bans each appliance that burns fuel inside, and step 1 names the generator."
+        },
+        {
+          "text": "Step 1, both, 1 low: The source says to stop using the suspected appliance if you can before going outside; the card omits this and only forbids going back to turn it off, so a burning appliance is left on even when it could be shut off on the way out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: 'Do not go back in' next to 'get everyone out' does not say what to do if somebody who cannot walk is still inside.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: Left out: open doors and windows to ventilate on the way out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Step 2 tells the reader to call the emergency number in every case, while step 3 reserves the call for severe signs and otherwise says to get medical advice; the two can be read as conflicting.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, en, 1 low: 'Then use the card \"Carbon monoxide\", also if there is no signal' is unnatural and unclear; 'even if there is no signal' is meant.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Left out: check that gas equipment and hoses are undamaged and properly attached, and read the manufacturer's instructions.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Left out: dispose of a barbecue only when the fire and ashes are completely extinguished.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Left out: carbon monoxide alarms have a limited life and may need replacing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

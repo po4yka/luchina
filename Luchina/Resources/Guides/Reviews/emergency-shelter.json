@@ -13,8 +13,8 @@
           "resolution": "No change. The scope only says to call before making a shelter; what to report and how to signal is in the distress card, which step 7 names."
         },
         {
-          "text": "Card, ru, 1 low: \u00ab\u0420\u0430\u043d\u0435\u043d\u00bb is narrower than 'hurt'.",
-          "resolution": "Corrected. A person who is ill or injured without a wound must be included, so the Russian says \u00ab\u043f\u043e\u0441\u0442\u0440\u0430\u0434\u0430\u043b\u00bb."
+          "text": "Card, ru, 1 low: «Ранен» is narrower than 'hurt'.",
+          "resolution": "Corrected. A person who is ill or injured without a wound must be included, so the Russian says «пострадал»."
         },
         {
           "text": "Step 1, both, 1 medium: Heat loss is called the greatest danger beyond winter conditions.",
@@ -46,7 +46,7 @@
         },
         {
           "text": "Step 3, both, 1 high, 1 medium, 2 low: Rockfall sites, the word for dead branches and keeping away from animals.",
-          "resolution": "No change. 'First check for animals and loose rocks' covers these, and \u00ab\u0441\u0443\u0445\u0438\u0435 \u0432\u0435\u0442\u043a\u0438\u00bb means dead branches."
+          "resolution": "No change. 'First check for animals and loose rocks' covers these, and «сухие ветки» means dead branches."
         },
         {
           "text": "Step 3, both, 1 high: The check names dead branches but not dead trees under which the reader may shelter.",
@@ -85,7 +85,7 @@
           "resolution": null
         },
         {
-          "text": "Step 5, both, 2 low: 'Snow around it' and \u00ab\u041d\u0430 \u0441\u043d\u0435\u0433\u0443\u00bb are less precise than the source.",
+          "text": "Step 5, both, 2 low: 'Snow around it' and «На снегу» are less precise than the source.",
           "resolution": "No change. No reader would choose or build differently."
         },
         {
@@ -111,6 +111,96 @@
         {
           "text": "Step 8, both, 3 medium, 1 low: Timing, temperature, treatment and certainty of hypothermia signs.",
           "resolution": "No change. Step 8 names the card 'Hypothermia' and the signs are those the Olympic page lists."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "341575929b144547",
+      "findings": [
+        {
+          "text": "Card, both, 1 high, 3 medium: Scope puts the call first and lacks report details and a fallback.",
+          "resolution": "No change. The scope only says to call before making a shelter; step 7 names the distress card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 1 high, 5 medium, 1 low: Order and wording of the first step.",
+          "resolution": "No change. The step tells an unsure reader to stay and insulate; step 6 names the material. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 4 medium, 4 low: Breadth of the fuel-device ban and further fire precautions.",
+          "resolution": "No change. The ban is cautious and covers every shelter. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 2 high, 1 medium: Natural shelter after dark and in a thunderstorm.",
+          "resolution": "No change. Step 1 gives the limits and step 3 says natural shelter is not safe in a thunderstorm. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 3 low: Rockfall, dead trees and animals.",
+          "resolution": "No change. The check for animals, loose rocks and dead trees covers them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 3 low: Flood level, gorge exception, snow season and comfort details.",
+          "resolution": "No change. The step excludes riverbed, island and gorge and step 1 asks for a dry place; the rest is stricter or detail."
+        },
+        {
+          "text": "Step 4, both, 1 low: Tarp as a signal is omitted.",
+          "resolution": "No change. The distress card has it. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 1 low: Snow shelter practice, depth and wording.",
+          "resolution": "No change. The trench is built around a tree; no reader builds it differently. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The air opening is not supported for a tree shelter.",
+          "resolution": "No change. Already in owner-28 item 27; an opening is the cautious choice."
+        },
+        {
+          "text": "Step 6, both, 3 low: Bed and clothing wording.",
+          "resolution": "No change. The reader does the same actions."
+        },
+        {
+          "text": "Step 7, both, 2 medium: No examples of signs or signal pattern.",
+          "resolution": "No change. Step 7 names the distress card, which has them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 1 low: Hypothermia signs and treatment details.",
+          "resolution": "No change. Step 8 names the Hypothermia card. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "341575929b144547",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 low: Covering the head is not mentioned, although the source says much body heat is lost through it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Eating high-energy food and drinking water while waiting are not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Apart from the case in step 1, the card does not say to stay where you are once lost, which several sources advise so that searchers find you.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Making sure you are visible to aircraft in daylight, for example with an orange tarp or bright items outside, is not stated.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: 'Watch each other' gives nothing to a person who is alone, who should watch for the same signs in themselves.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The thunderstorm advice to move to a low forested area and avoid tall solitary trees is left only to the Lightning card, while this step offers caves and trees as shelter.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

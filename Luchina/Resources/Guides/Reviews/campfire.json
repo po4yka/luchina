@@ -1,5 +1,5 @@
 {
-  "content": "1e706ede25e825b9",
+  "content": "6824629ea240624e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -41,7 +41,7 @@
           "resolution": "No change. Open sky, the distance in step 3 and the clearing in step 4 cover the hazards; upwind placement is a detail; the stricter wind wording is safe."
         },
         {
-          "text": "Step 3, ru, 1 low: Russian '\u0432 \u043e\u0442\u043a\u0440\u044b\u0442\u043e\u043c \u043f\u043e\u043b\u0435' differs slightly from 'stay away from open fields'.",
+          "text": "Step 3, ru, 1 low: Russian 'в открытом поле' differs slightly from 'stay away from open fields'.",
           "resolution": "No change. The source says to avoid open fields; both versions give the same action."
         },
         {
@@ -65,7 +65,7 @@
           "resolution": "No change. Step 5 already places water and a shovel, requires an adult at all times and keeps children and pets away; the rest is preparation detail."
         },
         {
-          "text": "Step 5, ru, 1 low: Russian '\u0436\u0438\u0432\u043e\u0442\u043d\u044b\u0445' is wider than 'pets'.",
+          "text": "Step 5, ru, 1 low: Russian 'животных' is wider than 'pets'.",
           "resolution": "No change. Keeping all animals away is not wrong."
         },
         {
@@ -97,7 +97,7 @@
           "resolution": null
         },
         {
-          "text": "Step 7, both, 1 medium, 1 low: Toxic fumes from plastics and Russian '\u043d\u0435 \u0431\u0440\u043e\u0441\u0430\u0439\u0442\u0435' instead of 'never burn'.",
+          "text": "Step 7, both, 1 medium, 1 low: Toxic fumes from plastics and Russian 'не бросайте' instead of 'never burn'.",
           "resolution": "No change. The prohibition of rubbish and containers covers the action; the Russian wording gives the same result."
         },
         {
@@ -105,7 +105,7 @@
           "resolution": "No change. These are details or content of the burns card."
         },
         {
-          "text": "Step 8, both, 1 high, 2 medium: Location is not mentioned, order of leaving and calling, and Russian '\u0433\u043e\u0440\u044f\u0449\u0438\u0435 \u0443\u0433\u043b\u0438'.",
+          "text": "Step 8, both, 1 high, 2 medium: Location is not mentioned, order of leaving and calling, and Russian 'горящие угли'.",
           "resolution": "No change. The dispatcher asks for the location; 'get everyone away and call at once' is correct; the Russian term is clear."
         },
         {
@@ -131,6 +131,169 @@
         {
           "text": "Step 9, both, 1 high, 2 medium, 1 low: The extinguishing method, hot coals, burying and cleanup are not on this card.",
           "resolution": "No change. Step 9 sends the reader to the card 'Put out a campfire', which has the method and these warnings; cleanup is not safety critical."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "1e706ede25e825b9",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: Source support for the shelter ban and for 'no smell, can kill'.",
+          "resolution": "No change. True by other official passages; the warning must stay. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Land manager, later forecast and alternatives.",
+          "resolution": "No change. Step 1 covers permission, rules and dangerous or windy weather. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Source support for the shelter ban and for 'no smell, can kill'.",
+          "resolution": "No change. True by other official passages; the warning must stay. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 medium, 1 low: Outdoor fumes, used equipment and an escape plan.",
+          "resolution": "No change. Content of the card about a stove in a tent; this card bans fire in a shelter. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 high: 3 m is less than the US 15 feet.",
+          "resolution": "No change. Already in owner-28 items 11 and 35."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: Other flammable objects, upwind placement and the no-wind wording.",
+          "resolution": "No change. Open sky, the distance and the 1 m clearing cover them; the wind wording is stricter. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Peat moss ground is not excluded.",
+          "resolution": "Corrected. Alberta lists peat moss among what a fire site must be clear of. Clearing around the pit does not help on ground that itself burns, so the first check's reason that the clearing covers this hazard is wrong."
+        },
+        {
+          "text": "Step 4, both, 1 high, 2 medium, 1 low: Cleared area, mineral soil, depth and no pit without permission to dig.",
+          "resolution": "No change. Already in owner-28 items 35 and 36."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Scraping, designated pits and ring priority are omitted.",
+          "resolution": "No change. Step 4 uses a ready pit first and clears around it; the rest is detail. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 4 low: Container, phone, water quantity, supervision and wording.",
+          "resolution": "No change. The step requires enough water, a shovel and constant adult watch. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 5 low: Wood choice, sizes and technique details.",
+          "resolution": "No change. Technique that does not change safety. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 1 low: NPS permits lighter fluid, USDA does not.",
+          "resolution": "No change. Already in owner-28 item 37."
+        },
+        {
+          "text": "Step 7, both, 4 medium, 4 low: Spare wood, wind wording, cooking tools, clothing, fumes and alcohol.",
+          "resolution": "No change. Detail or stricter wording; the card says to stop the fire if the wind rises and lists what never to burn. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 1 low: Sources give different maximum fire sizes.",
+          "resolution": "No change. Already in owner-28 items 11 and 35."
+        },
+        {
+          "text": "Step 8, both, 1 high, 4 medium, 2 low: Location, order of calling, triggers and wording in the emergency step.",
+          "resolution": "No change. 'Spreads or gets out of control' and 'call at once' give the action; the operator asks the location. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 1 high: BC requires fighting an escaped fire, NPS says not to try alone.",
+          "resolution": "No change. Already in owner-28 item 38."
+        },
+        {
+          "text": "Step 9, both, 2 high, 2 medium, 1 low: Extinguishing details are left to another card.",
+          "resolution": "No change. The card 'Put out a campfire' has them and step 9 names it. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f2ca0b313a50be7f",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium: The card says to keep the fire at least 3 metres from trees, bushes, tents and buildings, while the US Forest Service and National Park Service passages say at least 15 feet (about 4.5 m). The card takes the weaker distance, which comes from the BC page.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 1 medium: 'Do not try to put it out alone' right after 'get everyone away' can be read as 'fight the spreading fire together with others'. The source line about not doing it by yourself is about a fire one sees, and the BC pages require immediate fire control, so the card gives no clear action.",
+          "resolution": null
+        },
+        {
+          "text": "Step 8, both, 1 low: The advice to note your location before calling is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Nothing is said about clothing: stop, drop and roll if it catches fire, and synthetic fabric melting near the fire.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The advice to keep the tent, gear and spare firewood upwind of the fire is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: Only 1 metre of clearing around the pit is asked (Alberta), while the Forest Service asks for at least a 10-foot diameter circle; the digging depth of about 1 foot is also omitted.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: 'Carbon monoxide has no smell' is not stated in the passages of this card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, ru, 1 low: Grammar: 'на торфяном мхе' should be 'на торфяном мху'.",
+          "resolution": "Corrected. The Russian grammar is corrected."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6824629ea240624e",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium: The card gives 'at least 3 metres' from trees, bushes, tents and buildings (BC Wildfire Service), but two US sources require at least 15 feet (about 4.5 m) from tents, vegetation and low branches. The card took the less strict of conflicting limits.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 low: Clearing 'within 1 metre of the pit' follows Alberta, while Smokey Bear asks for a cleared 10-foot (3 m) diameter, which can be wider than the card's distance.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Left out: tent, gear and spare firewood should be upwind of the fire.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, en, 1 low: 'Stay away from open fields' reads as general advice about where to be, while the Russian says not to make the fire in an open field.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The statement that carbon monoxide has no smell is not in this card's passages (they only say fuel-burning devices can cause CO poisoning).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not say what to do if there is no fire pit and digging is not allowed; also the pit depth of about 1 foot (30 cm) is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: 'Enough water' has no quantity; the source gives at least 8 litres (or a hand tool).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: 'Do not try to put it out alone' comes from advice about fires a visitor finds; BC rules for one's own campfire say to carry out fire control immediately if it spreads. A reader may not try to stop a very small spread that is still easy to put out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Left out: what to do if clothes catch fire (stop, drop and roll) or somebody is burned, and that synthetic clothing melts near sparks. No pointer to a burns card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

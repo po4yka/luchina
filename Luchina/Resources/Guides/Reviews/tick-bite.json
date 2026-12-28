@@ -9,8 +9,8 @@
       "content": "f0db9e6c846e9696",
       "findings": [
         {
-          "text": "Card, both, 2 low: The scope is vague about what to ask and '\u043e\u043d\u0438' could be ambiguous.",
-          "resolution": "No change. '\u041e\u043d\u0438' reads naturally as infections, and the question to a doctor is clear enough."
+          "text": "Card, both, 2 low: The scope is vague about what to ask and 'они' could be ambiguous.",
+          "resolution": "No change. 'Они' reads naturally as infections, and the question to a doctor is clear enough."
         },
         {
           "text": "Step 1, both, 2 medium, 2 low: Step 1 omits examples of allergy signs and could be read slowly.",
@@ -57,7 +57,7 @@
           "resolution": "No change. The card is not less cautious, the step has no room and these are details or other content."
         },
         {
-          "text": "Step 5, both, 1 medium, 1 low: The history for the doctor is narrow and '\u043f\u043e\u0435\u0437\u0434\u043a\u0430' is awkward.",
+          "text": "Step 5, both, 1 medium, 1 low: The history for the doctor is narrow and 'поездка' is awkward.",
           "resolution": "Corrected. NHS says to tell if you were recently in forests or grassy areas."
         },
         {
@@ -75,6 +75,132 @@
         {
           "text": "Step 8, both, 2 medium, 8 low: Step 8 omits prevention details and vaccination.",
           "resolution": "No change. Advice for preparation; the repellent label covers age limits."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4a19ed4fa566318b",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Region in the scope and a Russian pronoun.",
+          "resolution": "No change. The question to a doctor is clear and the pronoun reads naturally."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 3 low: Examples and layout of the allergy signs.",
+          "resolution": "No change. The signs themselves are present and the step is at the word limit."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: The Moscow page prefers a clinician and allows gauze-wrapped fingers.",
+          "resolution": "No change. The difference between the sources is already with the owner (owner-28.md item 43)."
+        },
+        {
+          "text": "Step 2, en, 1 low: 'Tick tool' is less specific.",
+          "resolution": "No change. The meaning is clear."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: 'Firmly', skin infection, black dot and wording about mouthparts.",
+          "resolution": "No change. Details; the step already says to try not to leave the mouth in the skin."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The Moscow method rotates the tick.",
+          "resolution": "No change. Already with the owner (owner-28.md item 43)."
+        },
+        {
+          "text": "Step 3, both, 2 medium: Keeping the tick for testing.",
+          "resolution": "No change. Already with the owner (owner-28.md item 44)."
+        },
+        {
+          "text": "Step 4, both, 5 medium, 2 low: Hand washing, unknown local risk, wording and general insect-bite care.",
+          "resolution": "No change. The action is to see a doctor early; the rest is comfort and detail."
+        },
+        {
+          "text": "Step 4, both, 4 high, 1 medium: Conditions, hour limit and drug of the protection after a bite.",
+          "resolution": "No change. Already with the owner (owner-28.md items 18 and 44); the reader goes to a doctor early in each variant."
+        },
+        {
+          "text": "Step 5, both, 1 high: Emergency signs come after removal and cleaning.",
+          "resolution": "No change. The step starts with the call, and a reader with these signs meets it at once in a short card."
+        },
+        {
+          "text": "Step 5, both, 1 high, 3 medium, 3 low: Driving, emergency department, and wording of the emergency list.",
+          "resolution": "No change. The card orders the emergency call; one sign from the list is read as enough in both languages."
+        },
+        {
+          "text": "Step 5, both, 7 medium, 2 low: Time windows, more symptoms and later course.",
+          "resolution": "No change. The card is not less cautious, and the step has no room."
+        },
+        {
+          "text": "Step 6, both, 7 medium, 4 low: Features of the rash and more facts about Lyme disease.",
+          "resolution": "No change. Step 5 symptoms apply without a rash; the rest is detail."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 5 low: More checks and prevention details.",
+          "resolution": "No change. Prevention advice that does not change what to do after a bite."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium, 6 low: More prevention details, children and repellents, vaccine.",
+          "resolution": "No change. The card tells the reader to follow the repellent label; the rest is advance planning."
+        },
+        {
+          "text": "Step 8, both, 1 medium, 1 low: 'Some are only for clothes' and a Russian plural.",
+          "resolution": "No change. The CDC passage gives permethrin for clothes only; the grammar does not change the meaning."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4a19ed4fa566318b",
+      "findings": [
+        {
+          "text": "Step 6, both, 1 medium: 'These signs can be Lyme disease' points at all of step 5, including the emergency signs of brain infection that the sources give for tick-borne encephalitis. Only the flu-like signs and the rash are given as Lyme signs, and encephalitis can also start with flu-like signs.",
+          "resolution": "No change. Step 5 sends the reader to the emergency service for the severe signs before step 6."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The condition for seeing a doctor urgently is lost: the sources require a tick bite or a visit to a tick area in the past month (TBE) or 3 months (Lyme). 'Also if you did not notice a bite' reads as if any headache or chill needs an urgent visit.",
+          "resolution": "No change. The scope limits the card to a tick bite and places with ticks. An early visit is not a danger."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The card does not say what to do if the reader does not know whether local ticks carry encephalitis. A reader without a doctor at hand can decide not to go and miss the short window for protection.",
+          "resolution": "No change. The step sends the reader to a doctor in the first days, and the doctor knows the area."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'Only in the first days' does not give the limit: immunoglobulin is given within 96 hours (4 days), and antibiotic protection against borreliosis no later than day 5.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The card does not say to keep the tick for a laboratory test, although the Russian source bases emergency protection on that result; the NHS says only to dispose of it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: No way is given to remove the tick without tweezers or a tick tool: the Russian source allows fingers wrapped in clean gauze or removal at an injury clinic.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The advice to wash the hands after removing the tick is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Feeling sick or vomiting, tiredness and joint pain are left out of the signs for seeing a doctor.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, ru, 1 low: 'боль от яркого света' is unclear; the source means pain when looking at bright light, for example 'боль в глазах от яркого света'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The hair and places such as under the arms, around the ears, behind the knees and between the legs are not named for the check.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The vaccine against tick-borne encephalitis for people who go to areas where it is common is not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

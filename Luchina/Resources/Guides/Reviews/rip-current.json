@@ -10,7 +10,7 @@
       "findings": [
         {
           "text": "Card, both, 1 medium, 1 low: The scope covers more currents than the source and the Russian omits the word beach.",
-          "resolution": "No change. \"\u0411\u0435\u0440\u0435\u0433\" includes a beach, and the advice stays right for a current that carries a swimmer from a beach."
+          "resolution": "No change. \"Берег\" includes a beach, and the advice stays right for a current that carries a swimmer from a beach."
         },
         {
           "text": "Step 2, both, 1 high, 2 medium, 1 low: Step 2 depends on touching the bottom, step 3 differs between languages, and \"walk\" loses \"wade to safety\".",
@@ -51,6 +51,88 @@
         {
           "text": "Step 6, both, 1 high: The rule to stay within standing depth where waves break is missing.",
           "resolution": "Corrected. HM Coastguard: \"Stay within your depth where waves are breaking\". It fits the word limit."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4e9ceaeb0d18ccc1",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope words differ slightly from the source.",
+          "resolution": "No change. The first check decided this; the advice is right for any current that carries a swimmer from the shore."
+        },
+        {
+          "text": "Card, both, 1 medium: The scope does not say that strong swimmers are caught too.",
+          "resolution": "No change. Explanation only."
+        },
+        {
+          "text": "Step 3, both, 1 medium: There is no explicit ban on swimming straight to the shore.",
+          "resolution": "No change. The first check decided this; step 1 bans swimming against the current and step 3 gives the route."
+        },
+        {
+          "text": "Step 3, both, 1 medium: A reader who cannot swim along the shore is not sent to step 4.",
+          "resolution": "No change. Step 4 follows and starts with its own condition."
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 medium: Float first until breathing is under control, then call or swim.",
+          "resolution": "No change. The choice is already listed in owner-28.md, item 33."
+        },
+        {
+          "text": "Step 4, both, 1 medium: The advice not to thrash is left out of step 4.",
+          "resolution": "No change. Step 4 says to relax and float, which gives the same action."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: The signal for help is conditional and its wording is questioned.",
+          "resolution": "No change. The first check decided this; NWS gives the same condition and order."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 2 low: The Coastguard is not named, the no-entry rule and the linked title are questioned.",
+          "resolution": "No change. The first check decided this; regional detail, and not entering the water protects the reader."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 2 low: Spotting currents, the timing and the names of structures are not exact.",
+          "resolution": "No change. Detail that does not change what the reader does near a current."
+        },
+        {
+          "text": "Step 6, both, 3 low: The wording of the current and depth sentences could be clearer.",
+          "resolution": "No change. Style; the meaning is clear."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium: The flag colours are not explained.",
+          "resolution": "No change. The card says to obey the signs and flags on the beach, which carry this meaning; regional detail."
+        },
+        {
+          "text": "Step 6, ru, 2 low: Two Russian phrases sound unnatural.",
+          "resolution": "No change. Style only."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 4 low: Other prevention advice is left out or unconditional.",
+          "resolution": "No change. Preparation detail or a more cautious rule; no room in the step."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "4e9ceaeb0d18ccc1",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 low: 'Do not go in after the person' has no support in the two rip current passages, which only say to alert lifeguards or call for help.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The source says to call the emergency number and ask for the Coastguard. The card does not say which service to ask for, so the caller can lose time.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card does not say to swim between the red and yellow flags on a lifeguarded beach, or that a red flag means do not enter the water. It only says to obey signs and flags.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

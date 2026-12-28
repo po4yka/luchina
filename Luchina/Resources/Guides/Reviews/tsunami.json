@@ -133,6 +133,96 @@
           "resolution": "No change. A general emergency call is not specific to a tsunami."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f6f0e040a51fddb5",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high: People outside the hazard zone are also told to leave.",
+          "resolution": "No change. The offline reader usually does not know the zone; going higher and farther is not a danger, as the first check decided."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Warning, advisory and watch are not separated.",
+          "resolution": "No change. Step 1 names only a warning and natural signs."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Wall of water and exposed sea floor are not named.",
+          "resolution": "No change. 'Water suddenly rises or goes away' covers both."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium: Order of earthquake protection, safe movement, evacuation orders and staying out of water.",
+          "resolution": "No change. Step 1 says to go when the shaking stops, not to wait and to get far from the sea; step 2 follows at once."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Any-strength rule and details of drop, cover and hold on.",
+          "resolution": "No change. The card is for the coast; the actions are present and the rest belongs to the earthquake card."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: Own emergency plan and the picture of the sign.",
+          "resolution": "No change. Preparation and explanation; the direction to go is given."
+        },
+        {
+          "text": "Step 3, both, 1 high: A reinforced building is advised without advance planning.",
+          "resolution": "No change. The card says 'may protect you' and only when a safe place is out of reach."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 low: Building exception and the condition 'if you see damage'.",
+          "resolution": "No change. The exception applies only when there is no other way from the wave; the warning follows the NWS condition."
+        },
+        {
+          "text": "Step 5, both, 1 medium: Floating advice only for people caught by the water.",
+          "resolution": "No change. A person who is already in the water is included."
+        },
+        {
+          "text": "Step 6, both, 1 high, 2 medium, 1 low: Safe depth, local advice, harbour destination and a long wait at sea.",
+          "resolution": "No change. The direction is correct per Ready.gov, step 7 forbids an early return and no depth number exists."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 1 low: Monitoring updates, currents and English wording.",
+          "resolution": "No change. Steps 3 and 7 make the reader follow officials and stay away until they say it is safe."
+        },
+        {
+          "text": "Step 8, both, 2 high, 3 medium, 3 low: More aftermath details: water depth, lines, roads, professionals, medical help, friends.",
+          "resolution": "No change. The dangerous actions are already forbidden; the rest is general recovery advice and the step has no room."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f6f0e040a51fddb5",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 low: The card does not say that a person outside the tsunami hazard or evacuation zone, who receives a warning, is in a safe place and stays there unless officials say otherwise, and it does not name the zone at all.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The warning to stay out of the water and away from beaches and waterways after an official warning is not stated directly (for example, do not go to watch the wave).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The exception allows a tall concrete building after visible earthquake damage without saying that the building itself must be undamaged; the passages do not state this exception for damaged areas.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: A boat at sea is not told to stay away from harbours under warning until officials say the threat has passed, or that it may have to stay at sea for a day or more.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The advice to call the emergency number for a medical emergency is missing, next to 'make phone calls only for emergencies'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Staying out of damaged or flooded buildings until a professional or official says it is safe, and staying away from damaged roads and bridges, are only partly given.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
     }
   ],
   "decision": null

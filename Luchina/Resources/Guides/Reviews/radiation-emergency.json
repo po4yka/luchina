@@ -1,5 +1,5 @@
 {
-  "content": "ab585e6e4c9126d4",
+  "content": "7f14717e0f85db4c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -9,7 +9,7 @@
       "content": "458789f565980f0c",
       "findings": [
         {
-          "text": "Card, ru, 1 low: The Russian scope is stiff and uses '\u0438'.",
+          "text": "Card, ru, 1 low: The Russian scope is stiff and uses 'и'.",
           "resolution": "No change. The list of cases is read the same way."
         },
         {
@@ -33,7 +33,7 @@
           "resolution": "Corrected. Ready.gov says 'within a few minutes of the explosion'; without it a later reader could leave shelter during fallout."
         },
         {
-          "text": "Step 3, both, 2 low: Fallout is called dust and '\u043c\u0435\u0442\u0440\u043e' is short.",
+          "text": "Step 3, both, 2 low: Fallout is called dust and 'метро' is short.",
           "resolution": "No change. Explanation only; the meaning is clear."
         },
         {
@@ -103,6 +103,125 @@
         {
           "text": "Step 9, both, 1 medium: Sources differ on breastfeeding during radioactive iodine exposure.",
           "resolution": null
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ab585e6e4c9126d4",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: Step 1 leaves out conditions and qualifiers.",
+          "resolution": "No change. The first check decided this; Ready.gov's GET INSIDE order is unconditional too."
+        },
+        {
+          "text": "Step 1, both, 1 high: Going inside comes before the blast actions.",
+          "resolution": "No change. The first check decided this; step 2 covers the explosion case explicitly."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 low: The conditions for taking cover are questioned.",
+          "resolution": "No change. Ready.gov says both to get inside when warned and to take cover from the blast; the card joins them for a person who cannot get inside."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The condition about the building can be read as valid also for an explosion that already happens.",
+          "resolution": "Corrected. Ready.gov: if you are outside, lie face down. The Russian condition now belongs only to a warning, as in the English text."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 2 low: The time to reach shelter and the wording are questioned.",
+          "resolution": "No change. The first check decided this; the step says to go at once."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 5 low: Ventilation and damper wording differs slightly.",
+          "resolution": "No change. The first check decided this; the card is not less protective."
+        },
+        {
+          "text": "Step 5, both, 4 low: Decontamination qualifiers and explanations are left out.",
+          "resolution": "No change. The first check decided this; the card is equally or more cautious."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 6 low: Washing and pet cleaning are simplified.",
+          "resolution": "No change. The first check decided this; the differences are detail or more cautious."
+        },
+        {
+          "text": "Step 7, both, 3 medium, 3 low: The 24-hour shelter rule is simplified.",
+          "resolution": "No change. The first check decided this; Ready.gov also says sheltering usually lasts at least 24 hours."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 2 low: Food rules wording is questioned.",
+          "resolution": "No change. The first check decided this; the reader does the same things."
+        },
+        {
+          "text": "Step 9, both, 3 high, 2 medium, 2 low: Ways to get messages and care after the event are left out.",
+          "resolution": "No change. The first check decided this; step 9 sends the reader to official messages and covers urgent help."
+        },
+        {
+          "text": "Step 9, both, 6 high, 5 medium, 1 low: Limits, timing, groups and harms of iodine tablets are left out.",
+          "resolution": "No change. The first check decided this; the card gives no doses and allows tablets only when authorities tell."
+        },
+        {
+          "text": "Step 9, both, 1 medium: Breastfeeding advice is missing.",
+          "resolution": "No change. The choice is already listed in owner-28.md, item 41."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ab585e6e4c9126d4",
+      "findings": [
+        {
+          "text": "Step 2, ru, 1 high: In Russian the condition 'сразу зайти в здание нельзя' covers both an explosion that already caught the reader outside and a warning, so a reader near a door may run instead of lying down before the blast wave. The English can be read as applying the condition only to the warning, and the source says to lie face down if you are outside.",
+          "resolution": "Corrected. Ready.gov: if you are outside, lie face down. The Russian condition now belongs only to a warning."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Step 1 says to go into a building immediately for every radiation emergency, including a nuclear explosion, and only step 2 says to take cover and lie down until the blast wave passes. A reader who acts on step 1 can be in the open when the blast arrives.",
+          "resolution": "No change. Ready.gov gives the order to get inside first, and step 2 has the case of an explosion."
+        },
+        {
+          "text": "Step 9, both, 1 low: The card says to follow official messages but does not say how to get them when phones and internet fail (battery or hand-crank radio).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 1 low: The card does not say that iodine tablets protect only the thyroid and do not help against fallout after a nuclear explosion, so a reader may feel protected by them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7f14717e0f85db4c",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 low: Step 1 tells every reader to go into a building immediately, while the take-cover-first action for a detonation while outside comes only in step 2; a reader who acts on step 1 may keep running during the blast.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, ru, 1 low: 'Выходите раньше, только если разрешили власти...' starts with what sounds like the command 'go out earlier'; 'Раньше выходите, только если...' is unambiguous.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 1 low: Following official messages (stay tuned, have a way to receive alerts such as a battery radio) comes only in the last step, although the source makes it part of the core action of getting and staying inside.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 1 low: The card does not warn against leaving shelter to look for iodine tablets, or that they protect only the thyroid and do not protect against fallout radiation.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 9, both, 1 low: Iodine tablets are allowed only if the authorities say so; CDC also allows a healthcare provider's instruction.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Step 6 has no condition of its own, so it is unclear whether washing applies only to people who were outside or contaminated, as in the source.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

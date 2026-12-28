@@ -1,5 +1,5 @@
 {
-  "content": "0d4cdf8be6639b44",
+  "content": "89c4af28b4bf1b5b",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -77,8 +77,142 @@
           "resolution": "No change. The card about burns has both, and this step sends the reader there."
         },
         {
-          "text": "Step 7, ru, 2 low: The Russian title \"\u041e\u0436\u043e\u0433\u0438\" and the verb \"\u043e\u0442\u043a\u0440\u043e\u0439\u0442\u0435\" are less exact than the English words.",
+          "text": "Step 7, ru, 2 low: The Russian title \"Ожоги\" and the verb \"откройте\" are less exact than the English words.",
           "resolution": "No change. It is the title of that card, and all cards use the same verb for a reference."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "0d4cdf8be6639b44",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Scope and the 'temporary measure' warning.",
+          "resolution": "No change. Explanation only; no action changes, as the first check decided."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 4 low: Order and wording of approach, hazard lights and flames.",
+          "resolution": "No change. The order gives no unsafe result and both texts are understood."
+        },
+        {
+          "text": "Step 1, ru, 1 medium, 1 low: Russian wording about flames on a person.",
+          "resolution": "No change. Burning clothing and a burning person lead to the same action."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Gloves come only in step 5.",
+          "resolution": "No change. Gloves are in the step where blood is touched, as the first check decided."
+        },
+        {
+          "text": "Step 2, both, 3 medium, 1 low: Bystanders, speaker phone and order of the call.",
+          "resolution": "No change. The CPR and recovery position cards give speaker and breathing details; the call is already 'as soon as possible'."
+        },
+        {
+          "text": "Step 2, both, 1 high: No step for a lone rescuer without a phone.",
+          "resolution": "No change. The CPR for an adult card, step 2, gives this procedure, and step 4 sends the reader there."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 5 low: Small wording points of the call report.",
+          "resolution": "No change. Each sentence is understood as written."
+        },
+        {
+          "text": "Step 3, both, 2 high: Removal exception and order of the breathing check.",
+          "resolution": "No change. Step 3 states the full condition, and CPR needs the person out; the first check decided it."
+        },
+        {
+          "text": "Step 3, ru, 1 medium, 1 low: Russian verbs for moving the person and the neck.",
+          "resolution": "No change. The neck warning limits the movement; the meaning is clear."
+        },
+        {
+          "text": "Step 3, both, 3 high, 1 medium: Details of neck stabilisation.",
+          "resolution": "No change. The card asks, it does not force; head holding and log roll are trained techniques outside the step limit."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Helmet removal criterion is not explained.",
+          "resolution": "No change. The source gives the same condition without more detail."
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 medium: Path for a responsive person and wording of no response.",
+          "resolution": "No change. The breathing branches follow 'if there is no response', and step 5 continues with a responsive person."
+        },
+        {
+          "text": "Step 4, both, 1 high, 3 medium: Detail of airway and breathing check.",
+          "resolution": "No change. The check is understood; jaw thrust is a trained technique and airway has priority."
+        },
+        {
+          "text": "Step 4, both, 6 high, 2 medium, 1 low: Gasping, doubt, compressions, AED and stopping.",
+          "resolution": "No change. The linked CPR cards hold this content, and step 4 is at the word limit."
+        },
+        {
+          "text": "Step 4, both, 1 high: Recovery position after trauma.",
+          "resolution": "No change. The card 'Unconscious but breathing', step 3, limits turning after a road accident."
+        },
+        {
+          "text": "Step 5, both, 2 high: Bleeding check comes after breathing.",
+          "resolution": "No change. The order follows Highway Code section 4, as the first check decided."
+        },
+        {
+          "text": "Step 5, both, 2 high, 6 medium, 1 low: Details of wound care and tourniquet.",
+          "resolution": "No change. The severe bleeding card gives dressing, packing and tourniquet; the rest is detail."
+        },
+        {
+          "text": "Step 5, both, 1 high: The card tells to press only on other wounds, so a bleeding open chest wound gets no pressure.",
+          "resolution": "Corrected. First Aid Guidelines 2025, Open chest wounds: if necessary, control localised bleeding with direct pressure. The words 'any other wound' now exclude this."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 3 low: Detail of care and Russian carriageway wording.",
+          "resolution": "No change. The meaning is clear and the omitted items are comfort details."
+        },
+        {
+          "text": "Step 7, both, 2 high, 1 medium, 1 low: Burn details and the title of the burns card.",
+          "resolution": "No change. The burns card gives cooling time, stuck material and cover."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "89c4af28b4bf1b5b",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium: The second reason to take a person out ('does not respond and does not breathe normally') is not in the passages; the Highway Code says not to move casualties from vehicles unless there is a threat of further danger.",
+          "resolution": "No change. RCUK: CPR needs a firm surface, and an unresponsive person who does not breathe normally needs CPR. The step has this source."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Step 3 asks the reader to act on 'does not respond and does not breathe normally' before step 4 explains how to check response and breathing, so the order of the source (response, airway, breathing, then action) is reversed.",
+          "resolution": "No change. Step 4 explains the check, and the step order follows the danger first."
+        },
+        {
+          "text": "Step 3, both, 1 low: Neck protection is given only for a person who is awake. For an unresponsive person the First Aid guideline says to hold the head and neck in line and to open the airway with a jaw thrust, while step 4 says only to lift the chin (as the Highway Code does).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The warning never to force an uncooperative person into a position is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not say that gasping or slow, laboured breathing is not normal breathing, or that CPR should start if there is any doubt; it relies on the linked CPR card.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: In 'почувствуйте его щекой' the pronoun can be read as the person, not the breath. 'почувствуйте щекой дыхание' is clear.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Heavy bleeding is looked for only after the breathing step and its jump to another card, although the First Aid guideline says to give immediate attention to life-threatening bleeding.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, ru, 1 low: 'Другую рану без предмета' can be read as 'the second wound'; EN means any other wound. 'самым чистым материалом' also drops 'that you have'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: Putting out flames on a person comes before switching off engines and warning traffic; the source puts the scene dangers first and gives flames under Burns with care for your own safety.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

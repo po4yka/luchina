@@ -13,8 +13,8 @@
           "resolution": "No change. Step 3 gives it, and a reader who saw the burial does not lose it in one step. Companion Rescue puts the threat check first, as step 1 does."
         },
         {
-          "text": "Step 1, ru, 1 low: '\u0417\u0430\u0434\u044b\u0445\u0430\u044e\u0442\u0441\u044f' may read as breathing difficulty.",
-          "resolution": "No change. With '\u043c\u0435\u043d\u044c\u0448\u0435 \u0447\u0435\u043c \u0437\u0430 {time} \u043c\u0438\u043d\u0443\u0442' it reads as death from lack of air, and the urgency to act is the same."
+          "text": "Step 1, ru, 1 low: 'Задыхаются' may read as breathing difficulty.",
+          "resolution": "No change. With 'меньше чем за {time} минут' it reads as death from lack of air, and the urgency to act is the same."
         },
         {
           "text": "Step 2, both, 2 medium, 2 low: Call-first order, division of duties and the no-signal fallback are partly not in the passages; 'no signal' is ambiguous in English.",
@@ -71,6 +71,88 @@
         {
           "text": "Step 8, both, 1 high, 3 medium, 1 low: Beacon check, airbag, tool types, courses and first aid training are missing.",
           "resolution": "No change. This is preparation advice. The card already requires a transmitting transceiver and the skill to use the equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9a3433596011827b",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Wording of the 15-minute survival time and of the safety check.",
+          "resolution": "No change. The urgency and the check for another avalanche give the right action."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Division of duties and the no-signal fallback are partly not in the passages.",
+          "resolution": "No change. Consistent with Ready.gov and Companion Rescue. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 medium: The last-seen point comes after the call.",
+          "resolution": "No change. Step 3 gives it; a witness does not lose the point in one step. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 2 high, 5 medium, 2 low: Transceiver search details and patterns are missing.",
+          "resolution": "No change. Technique for trained searchers; the card says to search down the slope from the last-seen point, switch to search and probe. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 4, both, 2 high, 2 medium, 2 low: Shovelling details are missing.",
+          "resolution": "No change. 'A little below, not from above' gives the safe action. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 3 high, 4 medium, 2 low: Airway, CPR trigger, order, shock and training conditions after digging out.",
+          "resolution": "No change. The CPR and bleeding cards hold the procedure; passages give an untrained reader no further action. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, both, 1 high, 3 medium, 1 low: Warming details and hypothermia signs are omitted.",
+          "resolution": "No change. Step 6 sends the reader to the Hypothermia card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 1 high, 13 medium, 5 low: Trip planning, terrain and warning-sign details are omitted or shortened.",
+          "resolution": "No change. Preparation advice; the card has the slope limit, the main signs and says that an avalanche is possible without them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 1 low: Beacon check, airbag, tool types and training are missing.",
+          "resolution": "No change. Preparation advice; the card requires a transmitting transceiver and the skill to use it. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9a3433596011827b",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 low: The split 'one calls and the others search' and 'if there is no signal, search' are not stated in the passages, though they follow from them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The warning that phones, other electronics and running snowmobiles can interfere with the transceiver signal is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The search pattern (zigzag or parallel strips about 40 m apart and 20 m from the sides of the debris) is not given.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'A little below' drops the source distances: start one step downhill for a burial under 1 m and two steps for a deeper one.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: Treatment for trauma and shock of the recovered person is not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The advice to tell someone where you are going and when you will return is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The check before setting out that every transceiver is on and transmitting is not stated as a group check, and the avalanche airbag is not mentioned.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

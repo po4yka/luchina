@@ -13,7 +13,7 @@
           "resolution": "No change. The scope is about nosebleeds and errs on the side of care; step 3 gives the exact condition (NHS, Nosebleed)."
         },
         {
-          "text": "Card, ru, 1 low: The Russian scope starts with an unnatural '\u0414\u043b\u044f \u043a\u0440\u043e\u0432\u043e\u0442\u0435\u0447\u0435\u043d\u0438\u044f'.",
+          "text": "Card, ru, 1 low: The Russian scope starts with an unnatural 'Для кровотечения'.",
           "resolution": "No change. Style only; the meaning is clear."
         },
         {
@@ -26,11 +26,11 @@
         },
         {
           "text": "Step 3, both, 1 medium, 1 low: The list of signs and the ambulance wording could be misread.",
-          "resolution": "No change. Each sign is joined by '\u0438\u043b\u0438', and '\u0432\u044b\u0437\u043e\u0432\u0438\u0442\u0435 \u0441\u043a\u043e\u0440\u0443\u044e' is clear (NHS)."
+          "resolution": "No change. Each sign is joined by 'или', and 'вызовите скорую' is clear (NHS)."
         },
         {
           "text": "Step 4, both, 1 medium, 4 low: Aftercare wording differs slightly from the source.",
-          "resolution": "No change. The 24 hours opens the step and covers the list; the prohibitions are cautious and '\u043f\u043b\u0430\u0448\u043c\u044f' means flat (NHS, When a nosebleed stops)."
+          "resolution": "No change. The 24 hours opens the step and covers the list; the prohibitions are cautious and 'плашмя' means flat (NHS, When a nosebleed stops)."
         },
         {
           "text": "Step 5, both, 1 medium, 5 low: Step 5 omits labels, examples and baseline comparisons.",
@@ -39,6 +39,56 @@
         {
           "text": "Step 5, ru, 1 low: The Russian list of signs reads as closed, while English and the source give examples.",
           "resolution": "Corrected. NHS says 'such as'; the Russian step now says so."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "be45da7dcb797a56",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: The scope does not say that the bleeding must start after the blow.",
+          "resolution": "No change. The first check decided this; step 3 gives the exact condition."
+        },
+        {
+          "text": "Step 1, en, 1 low: 'Hold your head forward' could be read without a tilt.",
+          "resolution": "No change. Step 1 says to lean forward and keep the head forward, not back."
+        },
+        {
+          "text": "Step 2, both, 1 low: The optional ice pack is left out.",
+          "resolution": "No change. An optional detail with weak evidence, as the source says."
+        },
+        {
+          "text": "Step 3, both, 1 high: The emergency signs come after the pinching step.",
+          "resolution": "No change. The first check decided this; step 3 is a direct instruction that is read while the nose is pinched."
+        },
+        {
+          "text": "Step 3, both, 2 medium: The step does not say 'immediately' or how to get the ambulance.",
+          "resolution": "No change. 'Go to a hospital emergency department' and 'call an ambulance' give the same action."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 4 low: The wording of the aftercare differs slightly from the source.",
+          "resolution": "No change. The first check decided this; the wording is cautious and the action is the same."
+        },
+        {
+          "text": "Step 5, both, 3 medium, 5 low: Step 5 shortens the labels, explanations and examples.",
+          "resolution": "No change. Left-out detail or style; breathing difficulty is already an emergency sign in step 3."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "be45da7dcb797a56",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 low: Step 5 sends a person with 'short breath' to a doctor, while step 3 sends a person who 'finds it hard to breathe' to the emergency department. The source means these as signs of anaemia, but the card does not say so, so a stressed reader can mix up the two.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }

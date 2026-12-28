@@ -1,5 +1,5 @@
 {
-  "content": "277857f91ae31908",
+  "content": "c4464a98813dde7d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -119,6 +119,116 @@
         {
           "text": "Step 8, both, 1 medium, 3 low: Open or read, generator scope, phone use and insurance.",
           "resolution": "No change. Opening the card is the usual wording of the app; the rest is detail."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "277857f91ae31908",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium, 1 low: Titles, storm surge and evacuation preparation.",
+          "resolution": "No change. The scope names the storms and gives the evacuation rule; the rest is advance planning."
+        },
+        {
+          "text": "Step 1, both, 1 high, 3 medium, 1 low: Which warning, evacuation priority and choice of room.",
+          "resolution": "No change. The scope gives priority to an order to leave; an inner room away from glass gives the same action."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Flood condition for the basement and its Russian wording.",
+          "resolution": "No change. The condition protects the reader, as the first check decided, and it is understood."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Deadline for leaving a mobile home.",
+          "resolution": "No change. 'Before the wind gets strong' leads to the same early move."
+        },
+        {
+          "text": "Step 3, both, 1 low: Condition of the outdoor precautions.",
+          "resolution": "No change. The last sentence tells the reader to find a protected place."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 2 low: Parked car, list of high vehicles and Russian wording of the parking place.",
+          "resolution": "No change. A parked reader cannot slow down, and the listed vehicles and place are understood."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium: Priority of the dust storm rule and indoor dust precautions.",
+          "resolution": "No change. The sentence that begins with 'In a dust storm' overrides the general advice; indoor dust is not the wind hazard."
+        },
+        {
+          "text": "Step 4, both, 1 high: After the stop in a dust storm the card omits the parking brake and the foot off the brake pedal, so the tail lights can stay lit.",
+          "resolution": "Corrected. US NWS, During a High Wind Event: set the emergency brake and take the foot off the brake pedal so that the tail lights are not lit. Other drivers can follow lit tail lights into the car."
+        },
+        {
+          "text": "Step 4, both, 1 high, 3 medium, 1 low: Other details of dust storm driving and Santa Ana winds.",
+          "resolution": "No change. 'Pull off the road' already forbids a stop on it; horn and centre line are details, and the fix in this step makes all lights dark."
+        },
+        {
+          "text": "Step 5, both, 1 medium, 3 low: Emergency number, wording and the linked card.",
+          "resolution": "No change. The police are reached by an emergency call and the card exists in the app."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 3 low: Water depths, turning around, contamination and wording.",
+          "resolution": "No change. The prohibition and the dangers that change the action are present."
+        },
+        {
+          "text": "Step 7, both, 5 medium, 4 low: Position of the preparation step and more preparation advice.",
+          "resolution": "No change. The step starts with a time condition; the rest is advance planning."
+        },
+        {
+          "text": "Step 8, both, 1 high, 2 medium, 2 low: Eye of the storm, leaving rule, news after the storm and the generator card.",
+          "resolution": "No change. The rule is cautious and the scope gives priority to an order to leave."
+        },
+        {
+          "text": "Step 8, both, 1 high, 3 medium, 2 low: Cleanup, mould, children, main breaker, phones and insurance.",
+          "resolution": "No change. Details of recovery after a flood; the step already forbids contact with wet electrical equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c4464a98813dde7d",
+      "findings": [
+        {
+          "text": "Step 4, both, 1 medium: In the dust storm part the explicit warning never to stop on the travelled part of the road is missing, while the step tells the driver to stop and turn off all lights.",
+          "resolution": "No change. The step says to pull off the road before the stop, and to drive slowly if that is not possible."
+        },
+        {
+          "text": "Step 4, both, 1 low: When the driver cannot leave the road, the source also says to use a speed suited to visibility, sound the horn at times, follow the painted centre line and look for a safe place to pull off.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: 'выключите огни' drops 'all' from 'turn off all lights'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: For a dust storm away from a car, the advice to get indoors, close all windows and turn off air conditioning is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The hurricane passages say to use a room on the lowest level, or a designated storm shelter, with as many walls as possible between you and the outside; the card says only an inner room.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Storm surge areas are not mentioned: be prepared to evacuate if you live in one. Covering the windows is also left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: 'Go out only when officials say that the storm is over' is not stated in the passages; they say only to pay attention to local officials for instructions.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The advice to turn off electricity at the main breaker if it is safe to do so is left out.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: The titles differ: 'Severe storm' in English and 'Ураганный ветер' (hurricane wind) in Russian, which can make a Russian reader think the card is not for an ordinary storm.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
     }
