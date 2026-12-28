@@ -101,6 +101,7 @@ struct KnowledgeView: View {
     @State private var cache = GuideSearchCache()
     @State private var sources = SearchSources()
     @State private var opened: SearchTarget?
+    @State private var speech = SpeechInput()
     // Setup has no session.
     @Environment(Session.self) private var session: Session?
 
@@ -129,6 +130,10 @@ struct KnowledgeView: View {
                     .accessibilityIdentifier("answers.open")
                 }
             }
+            // The urgent screen shows only what helps at once.
+            if session?.urgent == false, SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
+                Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
+            }
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
@@ -155,6 +160,9 @@ struct KnowledgeView: View {
             if !words.isEmpty { SearchResults(words: words, sources: sources) { opened = $0 } }
         }
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text(app.text("Guides, places, books", table: "Search")))
+        .speechInput(speech, language: app.language.rawValue)
+        // The cover hides the stop button.
+        .onChange(of: opened != nil) { if $1 { speech.cancel() } }
         // A correction can replace the name of a place or a person.
         .autocorrectionDisabled()
         .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {

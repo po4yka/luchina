@@ -253,7 +253,7 @@ A backup contains the reports but no keys, trusted iPhones, messages or queues, 
 
 [Search](SEARCH.md) describes the search in guides, the plan, maps and books.
 
-[Answers](ANSWERS.md) describes the passages for a question and the optional language model. [Translation](TRANSLATION.md) describes the translation of a text with iOS.
+[Answers](ANSWERS.md) describes the passages for a question and the optional language model. [Translation](TRANSLATION.md) describes the translation of a text with iOS. [Speech input](SPEECH.md) describes how the core writes speech as text.
 
 ## Reminders and recovery
 
