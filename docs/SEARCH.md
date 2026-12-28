@@ -46,7 +46,7 @@ The search uses the words in the language of the interface, in the language of t
 - A rare word has more weight than a frequent one. Words of degree, such as "strong" and "very", have none. A name has more weight than a term, and a term has more weight than the text of the guide.
 - A result that is not urgent must contain more than half of the weight of the known words. Thus a text with two different subjects can find neither of them.
 
-The index has no files. The app makes it again when the language or the set of guides changes.
+The index has no files. The app makes it when the list of guides opens, and again when the language or the set of guides changes. Thus the first letter does not wait for it.
 
 ## Private data
 
@@ -116,4 +116,4 @@ The search adds 67 KB to the Luchina core. The project linked the release core f
 | --- | --- |
 | Rust tests in [search.rs](../Core/src/search.rs) | Order, spelling errors, word forms, writing systems and random input |
 | [Search tests](../LuchinaTests/SearchTests.swift) | The control set in nine languages, hidden guides, the plan after a lock, and damaged or missing sources |
-| [Search UI tests](../LuchinaUITests/SearchFlowTests.swift) | All public sources with a locked plan, and a private record that disappears after a lock |
+| [Search UI tests](../LuchinaUITests/SearchFlowTests.swift) | All public sources with a locked plan, a private record that disappears after a lock, a closed keyboard above an open guide, and the first step with the largest text |

@@ -168,6 +168,9 @@ struct KnowledgeView: View {
         .task(id: SearchSources.Query(words: words, packages: packages, app: app)) {
             await sources.search(.init(words: words, packages: packages, app: app))
         }
+        // The first letter must not wait for the index. If Return arrives during that wait, iOS leaves the keyboard open above the guide.
+        .onChange(of: revision, initial: true) { _ = cache.search(app, revision: revision) }
+        .onChange(of: app) { _ = cache.search(app, revision: revision) }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
@@ -370,9 +373,10 @@ struct GuideView: View {
                 // Large text must not push the rhythm off the first screen. A landscape screen is too short for both.
                 if verticalSize != .compact { rhythmControl }
                 VStack(alignment: .leading, spacing: 16) {
-                    Text(guide.title).font(.headline).foregroundStyle(.secondary)
+                    // The size limit keeps the first action near the top with the largest text.
+                    Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                     // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope }
+                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
