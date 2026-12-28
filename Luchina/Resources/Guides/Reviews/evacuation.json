@@ -45,6 +45,59 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "bf7d7992171e683e",
+      "findings": [
+        {
+          "text": "Step 5, both, medium: Step 5 tells the reader to unplug appliances and turn off utilities when a flood may be coming, but has no warning not to touch electrical equipment that is wet or while standing in water.",
+          "resolution": "No change. The guides \"Flood warning\" and \"Flood water in the home\" have this warning."
+        },
+        {
+          "text": "Step 7, both, medium: Step 7 (close and lock, leave a note) and step 4 (change clothes) have no 'if there is time' condition, unlike steps 3, 5 and 6, so a reader in close danger may delay despite step 1.",
+          "resolution": "No change. Step 1 says to leave at once and not to collect things if the danger is close."
+        },
+        {
+          "text": "Step 1, both, medium: 'If you see danger, leave at once' is broader than the sources: in some floods and chemical releases it is safer to stay or shelter, and the stay-inside sentence covers only an official order.",
+          "resolution": "No change. The step puts the order to stay inside before the own decision of the reader."
+        },
+        {
+          "text": "Scope, both, medium: The card does not tell the reader to keep listening to the radio or local alerts and follow instructions during the evacuation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: Step 8 omits washed-out roads and bridges and the warning not to drive around barriers, and does not mention swimming in flood water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: Step 8 gives no direction when officials name no route, and no hazard-specific escape direction (high ground and inland for a tsunami, upwind for chemicals).",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card never says where to go (shelter, friends, motel) and gives no action, such as calling the emergency number, if the reader cannot leave or has no transport.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: 'A shelter may not accept pets' omits that service animals are allowed, so a user with an assistance dog may be misled.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, ru, low: 'Всех людей и животных' is broader than 'all the people and pets' and reads oddly; it should refer to the household and домашних животных.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The fridge sentence drops freezers, and the condition that utility shut-off applies when the home is damaged is also dropped.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: Step 9 drops the source condition 'If time allows' for contacting the out-of-state contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

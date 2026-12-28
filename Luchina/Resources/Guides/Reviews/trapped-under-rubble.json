@@ -33,6 +33,35 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "eec0622a957988f3",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: The card does not say to save the phone battery, although a trapped person may wait long and needs the phone to call and text.",
+          "resolution": "No change. The call and the message in step 4 come first, and a longer list slows a person who is trapped."
+        },
+        {
+          "text": "Step 2, both, low: 'Do not touch switches or appliances' can be read to forbid using the flashlight or phone that steps 4 and 6 ask the reader to use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: For the emergency call the card does not say to tell the operator where you are; only the family text includes the location.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The information that water from the toilet tank can be drunk if trapped for a long time is not included.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: 'Если сильно идёт кровь' is colloquial and less direct than 'Если у вас сильное кровотечение', which also matches the linked card title.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

@@ -106,6 +106,47 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ae1bffc0095c7d14",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The card lets people leave into slow water and warns only against walking through fast water. It does not warn that flood water hides open drains, holes and debris, or that any walk through it is dangerous, which several passages say.",
+          "resolution": "No change. The step permits the walk only if the way to dry ground is safe."
+        },
+        {
+          "text": "Step 3, both, medium: The reader gets no way to judge when water is too fast or deep to walk in, although the passages say six inches of moving water can knock an adult down.",
+          "resolution": "No change. The step asks for two conditions: the water does not flow fast and the way is safe. In doubt, step 4 keeps the reader in the car."
+        },
+        {
+          "text": "Step 3, both, low: There is no warning about fallen or underground power lines that can electrify the water around the car.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, low: The warning to stay off bridges over fast-moving water is missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: Step 4 sends people to the roof before step 5 says to turn on the lights and sound the horn, which can no longer be reached from the roof.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 6, both, low: The emergency call comes last, so a trapped reader who follows the order may delay calling while water rises.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 4, both, low: The roof advice has no mention of signalling for help from the roof; step 5 is conditioned on not being able to leave the car, which a person on the roof may not read as applying.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: 'Сразу выведите всех' reads as leading others out and does not clearly include the reader; 'выбирайтесь все' matches 'get everybody out'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null
