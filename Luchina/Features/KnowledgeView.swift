@@ -253,6 +253,7 @@ struct GuideView: View {
     @Environment(Session.self) private var session: Session?
     @State private var place: OpenGuide
     @State private var speaker = AVSpeechSynthesizer()
+    @State private var speechStart: Task<Void, Never>?
     @State private var rhythm = Rhythm()
     @State private var asksToRead = false
     @AccessibilityFocusState private var reading: Bool
@@ -297,12 +298,12 @@ struct GuideView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
         .onChange(of: step) {
-            speaker.stopSpeaking(at: .immediate)
+            stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
             reading = true
         }
         .onChange(of: isWithdrawn) {
-            speaker.stopSpeaking(at: .immediate)
+            stopReading()
             rhythm.stop()
             AccessibilityNotification.Announcement(app.text("This guide was withdrawn", table: "Packages")).post()
         }
@@ -310,7 +311,7 @@ struct GuideView: View {
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
         .onChange(of: place, initial: true) { session?.guide = place }
         .onDisappear {
-            speaker.stopSpeaking(at: .immediate)
+            stopReading()
             rhythm.stop()
             session?.guide = nil
             session?.leaveGuide()
@@ -334,7 +335,7 @@ struct GuideView: View {
     }
 
     private func closeQuickly() {
-        speaker.stopSpeaking(at: .immediate)
+        stopReading()
         rhythm.stop()
         // An animation would show the guide for a moment longer.
         var transaction = Transaction()
@@ -343,10 +344,22 @@ struct GuideView: View {
     }
 
     private func readAloud() {
+        stopReading()
+        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let language = app.guides.language.voice
+        speechStart = Task {
+            // The voice service can take minutes to answer. The buttons must work during this time.
+            let voice = await Task.detached { AVSpeechSynthesisVoice(language: language) }.value
+            guard !Task.isCancelled else { return }
+            let speech = AVSpeechUtterance(string: text)
+            speech.voice = voice
+            speaker.speak(speech)
+        }
+    }
+
+    private func stopReading() {
+        speechStart?.cancel()
         speaker.stopSpeaking(at: .immediate)
-        let speech = AVSpeechUtterance(string: guide.steps[step].speech ?? guide.steps[step].text)
-        speech.voice = AVSpeechSynthesisVoice(language: app.guides.language.voice)
-        speaker.speak(speech)
     }
 
     private var instructions: some View {

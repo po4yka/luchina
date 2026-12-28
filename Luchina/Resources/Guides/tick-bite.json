@@ -25,6 +25,42 @@
       "published": "2025-06-03",
       "checked": "2026-12-27",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "rptick": {
+      "title": "О рекомендациях, что делать в случае присасывания клещей",
+      "publisher": "Роспотребнадзор, Управление по городу Москве",
+      "url": "https://77.rospotrebnadzor.ru/index.php/press-centr/186-press-centr/11889-o-rekomendatsiyakh-chto-delat-v-sluchae-prisasyvaniya-kleshchej-23-06-2023",
+      "region": "RU",
+      "published": "2023-06-23",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nhstbe": {
+      "title": "Tick-borne encephalitis (TBE)",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/tick-borne-encephalitis/",
+      "region": "GB",
+      "published": "2024-07-19",
+      "checked": "2026-12-27",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "cdctbe": {
+      "title": "Symptoms of Tick-borne Encephalitis",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/tick-borne-encephalitis/signs-symptoms/index.html",
+      "region": "US",
+      "published": "2026-06-23",
+      "checked": "2026-12-27",
+      "license": "US public domain"
+    },
+    "cdctickp": {
+      "title": "Preventing Tick Bites",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/ticks/prevention/index.html",
+      "region": "US",
+      "published": "2026-12-10",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {
@@ -91,7 +127,7 @@
     {
       "text": {
         "en": "Pull upwards slowly. Do not squeeze or crush the tick, and try not to leave its mouth in the skin.",
-        "ru": "Медленно тяните вверх. Старайтесь не сдавить и не раздавить клеща и не оставить его хоботок в коже."
+        "ru": "Медленно тяните вверх. Не сдавливайте и не раздавливайте клеща и старайтесь не оставить его хоботок в коже."
       },
       "support": [
         {
@@ -101,25 +137,37 @@
         {
           "source": "nhsinsect",
           "passage": "Slowly pull upwards"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "taking care not to squeeze or crush the tick"
         }
       ]
     },
     {
       "text": {
-        "en": "Clean the bite with an antiseptic or with soap and water.",
-        "ru": "Обработайте место укуса антисептиком или промойте водой с мылом."
+        "en": "Clean the bite with an antiseptic or with soap and water. If ticks can carry encephalitis where the bite happened, contact a doctor as soon as possible. Do not wait for signs: the protection after a bite is given only in the first days.",
+        "ru": "Обработайте место укуса антисептиком или промойте водой с мылом. Если там, где укусил клещ, клещи могут переносить энцефалит, обратитесь к врачу как можно скорее. Не ждите признаков: средство для защиты от болезни вводят только в первые дни."
       },
       "support": [
         {
           "source": "nhslyme",
           "passage": "How to spot and remove ticks"
+        },
+        {
+          "source": "rptick",
+          "passage": "необходимо обратиться в медицинскую организацию"
+        },
+        {
+          "source": "rptick",
+          "passage": "о дате и территории, на которой произошло присасывание клеща"
         }
       ]
     },
     {
       "text": {
-        "en": "See a doctor urgently if you feel hot, cold or shivery, have a headache or aching muscles, or get a round or oval rash. The rash usually appears {early} to {early-end} weeks after the bite, but it can appear up to {late} months after it. On brown or black skin it can look like a bruise. These can be signs of Lyme disease, also if you did not notice a bite. Tell the doctor about the bite or the trip to a forest or tall grass.",
-        "ru": "Срочно обратитесь к врачу, если вас бросает в жар или в холод, знобит, болит голова или мышцы либо появилась круглая или овальная сыпь. Сыпь обычно появляется через {early}–{early-end} недели после укуса, но может появиться и позже, в течение {late} месяцев. На тёмной коже она может быть похожа на синяк. Это могут быть признаки болезни Лайма, даже если вы не заметили укуса. Скажите врачу об укусе или о поездке в лес или высокую траву."
+        "en": "Call the emergency number for a severe headache with a stiff neck, pain from bright light, a seizure, confusion, slurred speech, a change in behaviour, loss of coordination, weakness or loss of movement in part of the body, or drooping of one side of the face. See a doctor urgently if you feel hot, cold or shivery, have a headache or aching muscles, or get a round or oval rash, also if you did not notice a bite.",
+        "ru": "Звоните в экстренную службу, если появились сильная головная боль и скованность шеи, боль от яркого света, судорожный припадок, спутанное сознание, невнятная речь, изменения в поведении, нарушение координации, слабость или неподвижность части тела, перекос половины лица. Срочно обратитесь к врачу, если вас бросает в жар или в холод, знобит, болит голова или мышцы либо появилась круглая или овальная сыпь, даже если вы не заметили укуса."
       },
       "support": [
         {
@@ -127,8 +175,40 @@
           "passage": "Urgent advice: Ask for an urgent GP appointment or get help from NHS 111 if:"
         },
         {
+          "source": "nhstbe",
+          "passage": "Call 999 or go to A&E if"
+        },
+        {
+          "source": "cdctbe",
+          "passage": "Severe symptoms can include:"
+        },
+        {
+          "source": "nhstbe",
+          "passage": "weakness or loss of movement in part of the body, including the face drooping on 1 side"
+        },
+        {
+          "source": "nhsinsect",
+          "passage": "Immediate action required: Call 999"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "These signs can be Lyme disease: tell the doctor about the bite, or that you were recently in a forest or grass. The rash usually appears {early} to {early-end} weeks after the bite, but it can appear up to {late} months after it. On brown or black skin it can look like a bruise.",
+        "ru": "Это может быть болезнь Лайма: скажите врачу об укусе или о том, что недавно были в лесу или в траве. Сыпь обычно появляется через {early}–{early-end} недели после укуса, но может появиться и позже: до {late} месяцев после укуса. На тёмной коже она может быть похожа на синяк."
+      },
+      "support": [
+        {
           "source": "nhslyme",
           "passage": "Symptoms of Lyme disease"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "Tell them if you have recently been in forests or grassy areas"
+        },
+        {
+          "source": "nhslyme",
+          "passage": "3 months"
         }
       ]
     },
@@ -146,13 +226,17 @@
     },
     {
       "text": {
-        "en": "In a forest or tall grass, cover your skin and put your trousers into your socks. Wear clothes of a light colour, so that you can see ticks, and use an insect repellent on clothes and skin. Stay on clear paths.",
-        "ru": "В лесу и высокой траве закрывайте кожу и заправляйте брюки в носки. Надевайте светлую одежду: на ней легче заметить клеща. Наносите репеллент на одежду и кожу. Держитесь расчищенных дорожек."
+        "en": "In a forest or tall grass, cover your skin and put your trousers into your socks. Wear clothes of a light colour, so that you can see ticks, and use a tick repellent as its label says: some are only for clothes. Stay on clear paths.",
+        "ru": "В лесу и высокой траве закрывайте кожу и заправляйте брюки в носки. Надевайте светлую одежду: на ней легче заметить клеща. Наносите средство от клещей по инструкции: некоторые предназначены только для одежды. Держитесь расчищенных дорожек."
       },
       "support": [
         {
           "source": "nhslyme",
           "passage": "How to avoid tick bites"
+        },
+        {
+          "source": "cdctickp",
+          "passage": "Permethrin can be used to treat boots, clothing and camping gear"
         }
       ]
     }

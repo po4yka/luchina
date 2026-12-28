@@ -1,5 +1,128 @@
 {
-  "content": "c3afdbe2b5f61277",
-  "checks": [],
+  "content": "3e6366614b448686",
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c3afdbe2b5f61277",
+      "findings": [
+        {
+          "text": "Step 3, both, medium: The card only says to ask whether a list exists; it does not say to register yourself or the person on it.",
+          "resolution": "No change. To ask for the list is the first action, and the officials say how to be on it."
+        },
+        {
+          "text": "Step 2, both, medium: Helpers are shown the supplies and equipment but not how to give the medicines.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The medicine list omits doses (and diagnosis), which helpers and medical staff need.",
+          "resolution": "Corrected. Step 4 asks for the doses."
+        },
+        {
+          "text": "Step 4, both, medium: Nothing is said about keeping refrigerated medicines cold (cooler, ice packs) or taking backup oxygen.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The title and scope suggest use during an evacuation, but all steps are advance preparation; a reader with an urgent need gets no action for now (the passages give little on this).",
+          "resolution": "No change. The guide is in the group for plans and not in the urgent group."
+        },
+        {
+          "text": "Step 1, both, low: A written contact list of helpers, relatives and doctors in the kit, and a medical ID bracelet, are not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: Service animals and pets, and checking that the shelter accepts them, are missing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The step does not say how to respond to agitation: answer the emotion and reassure the person.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: Tyre repair kit and pump for a wheelchair, and a plan to replace lost assistive devices, are not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The addressee changes without notice between the person who needs help (steps 2 and 5-7) and the helper (step 8).",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, ru, low: 'С несколькими людьми поблизости, кто поможет' has weak agreement; use 'которые помогут'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3e6366614b448686",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: Spare oxygen, medicines that need to be kept cold, and necessary medical supplies are not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, ru, medium: 'Список лекарств с дозами, аллергий и врачей' is garbled and can be misread; write 'список лекарств с дозами, а также список аллергий и врачей'.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, ru, medium: 'Договоритесь с несколькими людьми поблизости, кто поможет в ЧС' is ungrammatical and unclear (needs 'которые помогут' or 'о том, кто поможет').",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, en, low: 'Agree with several people nearby who will help' can be read as agreeing with people who are already going to help, or as agreeing who will help.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: There is no contact list of the support network and doctors or relatives to notify.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The trusted person should also know how to give the medicines; only the equipment is mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The step asks only whether a list exists and does not say to register on it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The source advises spare (extra) glasses, hearing aids and batteries; the card says only what is needed every day.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: Copies of insurance documents and medical ID tags or bracelets are not mentioned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: Nothing about flat tyres (patch kit, pump) or a spare cane or walker for wheelchair users.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: People who use a communication device get no advice to take it or to plan for its failure; 'say how to communicate' cards are the only measure.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: Service animals and pets are not mentioned, although some shelters do not accept pets.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card does not say to follow warnings so that the person starts to leave in time; it has no guidance for receiving alerts, especially for deaf or blind people.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card switches from addressing the person ('you') in steps 5 to 7 to addressing the helper in step 8 without saying so, which can confuse a stressed reader.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The step does not mention asking the power supplier for priority restoration or a doctor about keeping equipment running, unless the linked card does.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

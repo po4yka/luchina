@@ -1,5 +1,149 @@
 {
-  "content": "d0f67e1632b36705",
-  "checks": [],
+  "content": "e55384ed7829b964",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "7c74827bb3e5c596",
+      "findings": [
+        {
+          "text": "Card, ru, 1 medium: Russian 'горящие угли' may suggest only visible coals.",
+          "resolution": "No change. It is the usual term and matches 'embers'."
+        },
+        {
+          "text": "Step 1, both, 1 medium: No prohibition to sleep while the fire is hot.",
+          "resolution": "Corrected. NPS: if the campfire is too hot to touch, do not leave or go to sleep."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Grey coals and insulation by dirt are not described.",
+          "resolution": "No change. Step 2 bans dirt only and burial and says embers stay hot; step 3 covers coals that are not red and step 6 checks for heat."
+        },
+        {
+          "text": "Step 2, ru, 2 low: Russian 'лесной пожар' is narrower than wildfire and 'тлеть' differs from 'stay hot'.",
+          "resolution": "No change. 'Лесной пожар' is the usual term in the app and both versions give the same action."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Sources differ about dirt and sand when there is no water.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 2 medium, 1 low: Supervision, earlier preparation of water and a container are not mentioned.",
+          "resolution": "No change. Step 1 forbids leaving the burning fire; preparation of water is in the card about making a campfire."
+        },
+        {
+          "text": "Step 3, both, 1 high: Spreading the embers before the water is skipped.",
+          "resolution": "No change. Step 4 stirs, step 5 repeats until no smoke and everything is cool, and step 6 checks heat, so the result is the same."
+        },
+        {
+          "text": "Step 3, en, 1 low: English 'Wet all the embers' is weaker than the source and the Russian.",
+          "resolution": "Corrected. Smokey Bear says to drown all the embers."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 3 low: Exposing burning material, sand, thorough mixing and more dirt are omitted.",
+          "resolution": "No change. Stirring, scraping, repeating and the hand check in steps 3 to 6 cover this; Alberta supports the water-and-stir method."
+        },
+        {
+          "text": "Step 4, ru, 1 low: Russian allows embers to stay on the wood if they do not smoulder.",
+          "resolution": "Corrected. English and Smokey Bear require that all embers be removed."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'Тыльную сторону ладони' is anatomically ambiguous.",
+          "resolution": "No change. It is the usual Russian expression for the back of the hand."
+        },
+        {
+          "text": "Step 7, both, 1 high: A fire out of control is not a trigger to call.",
+          "resolution": "Corrected. NPS names loss of control as a trigger; step 7 gets it."
+        },
+        {
+          "text": "Step 7, both, 1 high, 2 medium: Location, order of call and evacuation, and not going back to the fire.",
+          "resolution": "No change. The dispatcher asks for the location and the step says to get away and call at once."
+        },
+        {
+          "text": "Step 7, both, 1 high: Without signal the reader is not told whom to report to.",
+          "resolution": "Corrected. NPS: contact the nearest park ranger or campground host."
+        },
+        {
+          "text": "Step 7, en, 1 low: 'Embers fly out of the pit' is narrower than the scope and the Russian 'из костра'.",
+          "resolution": "Corrected. Smokey Bear speaks of embers outside the fire. English is aligned with the Russian."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e55384ed7829b964",
+      "findings": [
+        {
+          "text": "Card, both, 2 medium: Scope trigger and the Russian word for embers.",
+          "resolution": "No change. Step 7 covers spreading and flying embers; the term is usual. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, ru, 1 low: Russian says forest fire.",
+          "resolution": "No change. Usual term; the same action."
+        },
+        {
+          "text": "Step 1, both, 1 medium, 1 low: Grey coals and supervision are not mentioned.",
+          "resolution": "No change. Step 1 forbids leaving and step 6 checks for heat. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 1 medium: No method without water.",
+          "resolution": "No change. Smokey Bear and NPS differ; already in owner-28 item 39."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 medium, 1 low: Water prepared late, no container and embers not spread.",
+          "resolution": "No change. Steps 4 to 6 stir, repeat and check heat, so the fire is found out. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Details of stirring and scraping.",
+          "resolution": "No change. Stirring, scraping, repeating and the hand check cover them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 1 low: Details of stirring and scraping.",
+          "resolution": "No change. Stirring, scraping, repeating and the hand check cover them. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 6, ru, 1 low: Russian expression for the back of the hand.",
+          "resolution": "No change. It is the usual expression. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 1 high, 1 medium, 2 low: Location, order of calling and wording of the ranger contact.",
+          "resolution": "No change. 'At once' is stated and the operator asks the location. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e55384ed7829b964",
+      "findings": [
+        {
+          "text": "Step 3, both, 1 medium: There is no instruction for a reader without enough water. The source gives a fallback: spread the coals and keep stirring dirt and sand among them until they go out, without just piling soil on top.",
+          "resolution": "No change. Step 2 warns against dirt only. The method without water is weaker, and the scope tells the reader to call if the fire spreads."
+        },
+        {
+          "text": "Step 7, both, 1 medium: 'Do not try to put it out alone' right after 'get everyone away' can be read as 'fight the spreading fire together with others', so the action is unclear.",
+          "resolution": null
+        },
+        {
+          "text": "Step 3, both, 1 low: Spreading the embers or coals out in the pit before adding water is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The advice to note your location before calling is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, both, 1 low: Nothing is said about what to do if clothing catches fire (stop, drop and roll).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

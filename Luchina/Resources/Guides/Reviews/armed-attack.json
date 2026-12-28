@@ -1,5 +1,125 @@
 {
-  "content": "5849a5609d93179b",
-  "checks": [],
+  "content": "b8076168bf500eb5",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "302ed67e2b288621",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: The scope names only public places, and the Russian opening is stiff.",
+          "resolution": "No change. The card is for attacks away from home, and the Russian scope has the same form as other guide scopes; no wrong action results."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 3 low: Calm, safest route, place of safety and order of details in the run step.",
+          "resolution": "No change. 'If there is a safe way out' already sets the safety condition; the rest is detail (RUN HIDE TELL)."
+        },
+        {
+          "text": "Step 2, both, 3 high, 2 medium: Conditions for hiding, cover that is not safety, and wall wording.",
+          "resolution": "No change. Step 1 sets the safety condition for running; 'thick' and 'ordinary brick' match 'substantial brickwork' in Stay Safe, and the card already says which materials may not stop bullets."
+        },
+        {
+          "text": "Step 2, ru, 1 low: The Russian word means reinforced concrete, which is narrower than 'reinforced'.",
+          "resolution": "Corrected. Both passages say reinforced walls, not reinforced concrete. Only the Russian word changes."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 1 low: Where possible, furniture, other entrances and the order of silencing the phone.",
+          "resolution": "No change. These are details; the current order follows the 2026 guidance."
+        },
+        {
+          "text": "Step 3, both, 1 medium: No instruction to stay away from windows.",
+          "resolution": "Corrected. Stay Safe, Use your judgement: stay out of sight and away from windows."
+        },
+        {
+          "text": "Step 4, both, 1 high, 1 medium, 1 low: The police are not named and the silent call condition is narrow.",
+          "resolution": "No change. The emergency number reaches the police, and 'cannot speak' covers a caller who must stay silent."
+        },
+        {
+          "text": "Step 5, both, 6 medium, 3 low: Detail and wording of the report to the police.",
+          "resolution": "No change. The operator asks for these details; the card holds the main items of 'Information to give the police'."
+        },
+        {
+          "text": "Step 7, both, 3 medium: More detail on what armed police may do.",
+          "resolution": "No change. 'Follow their instructions' and keeping hands visible already give the action."
+        },
+        {
+          "text": "Step 8, both, 1 high, 1 medium, 3 low: Bleeding action and first aid details are left to another card.",
+          "resolution": "No change. The severe bleeding card starts with the pressure instruction and is one tap away."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b8076168bf500eb5",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: The scope is limited to public places.",
+          "resolution": "No change. No wrong action results. First check decided this and the reason holds."
+        },
+        {
+          "text": "Card, ru, 1 low: Russian scope wording is stiff.",
+          "resolution": "No change. Style only; the guide scopes use this form."
+        },
+        {
+          "text": "Step 1, both, 1 high, 1 medium, 4 low: Calm, safest route, place of safety, order and wording in the run step.",
+          "resolution": "No change. 'If there is a safe way out' sets the safety condition; the rest is detail. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 2, both, 2 high, 1 medium, 1 low: Cover, wall wording and the condition for hiding.",
+          "resolution": "No change. The card says which materials may not stop bullets; step 1 sets the condition for running. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 3 medium, 2 low: 'Where possible', furniture, entrances, order and 'stay hidden' wording.",
+          "resolution": "No change. Details of the same actions; both languages tell the reader to stay hidden. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 4, both, 2 medium, 1 low: Police are not named and the silent-call condition is narrow.",
+          "resolution": "No change. The emergency number reaches the police and 'cannot speak' covers a silent caller. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Details of the report to the police are shortened.",
+          "resolution": "No change. The operator asks for them; the main items are on the card. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 7, both, 2 medium, 3 low: Details of the police response are omitted or worded differently.",
+          "resolution": "No change. 'Follow their instructions' and visible hands give the action."
+        },
+        {
+          "text": "Step 8, both, 2 medium, 2 low: First aid and bleeding are left to another card.",
+          "resolution": "No change. The severe bleeding card starts with pressure and is one tap away. First check decided this and the reason holds."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b8076168bf500eb5",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 low: The warning that being out of sight does not mean you are safe is missing. A reader behind a visual screen only may think it protects them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The source applies the call-taker instruction to people who cannot speak or make a noise; the card says only 'cannot speak'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, ru, 1 low: 'куда ушли' drops the sense of 'last seen' that the English keeps ('where you last saw them go'), so it can be read as asking for knowledge of where they are.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The card does not warn that police may treat you firmly and question you, or that officers will evacuate you when it is safe.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

@@ -1,5 +1,43 @@
 {
   "content": "2002e793fcb63c24",
-  "checks": [],
+  "checks": [
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2002e793fcb63c24",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: The card calls bottled water the safest supply and mentions baby formula, but gives no warning that bottled water is not sterile, is not usually recommended for formula, and must be boiled and checked for sodium and sulphate if used. A carer may make powdered formula with unboiled bottled water.",
+          "resolution": "No change. The guide for an infant without safe water has the preparation of formula."
+        },
+        {
+          "text": "Step 1, both, medium: The card gives 3 litres as the minimum, but CDC and Ready.gov say at least 1 US gallon (about 3.8 L) per person per day, which includes sanitation; only the UK source says 3 litres of drinking water. CDC also advises a 2-week supply if possible.",
+          "resolution": "No change. The British source gives 3 litres of drinking water. The gallon of the US sources also includes water to wash."
+        },
+        {
+          "text": "Step 5, both, low: The step depends wholly on another card and does not say here to use food-grade, tightly closed containers that never held toxic chemicals.",
+          "resolution": "No change. The guide \"Clean a water container\" has these conditions, and the step names it."
+        },
+        {
+          "text": "Step 8, both, low: 'Drink as much as you need today' omits the second half of the source advice: try to find more water for tomorrow.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: There is no warning against drinking suspicious water without treatment, or against replacing water with caffeinated drinks or alcohol.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: There is no advice to take water out with a clean utensil and not to touch the water or the inside of the container with hands.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, en, low: 'Move less and stay cool, then your body needs less water' is a run-on sentence; 'so that your body needs less water' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    }
+  ],
   "decision": null
 }
