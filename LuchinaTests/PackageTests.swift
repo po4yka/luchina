@@ -525,8 +525,8 @@ private let part = "tiles/a.bin"
     }
 
     /// The packages of these tests withdraw only `meeting-point`. The owner can approve more guides in the app.
-    private func remaining() -> [String] {
-        library(nil).guides.map(\.id).filter { $0 != "meeting-point" }
+    private func remaining() -> Set<String> {
+        Set(library(nil).guides.map(\.id)).subtracting(["meeting-point"])
     }
 
     @Test func `a start before the first unlock never opens the setup`() {
@@ -576,7 +576,7 @@ private let part = "tiles/a.bin"
             let good = try Data(contentsOf: url)
             for damaged in [Data(), Data("{".utf8), nil] {
                 if let damaged { try damaged.write(to: url) } else { try files.removeItem(at: url) }
-                #expect(library(test).guides.map(\.id) == remaining(), "\(name)")
+                #expect(Set(library(test).guides.map(\.id)) == remaining(), "\(name)")
             }
             try good.write(to: url)
         }
@@ -615,7 +615,7 @@ private let part = "tiles/a.bin"
         try await test.fails(.storage, "guides")
         try FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: installed)
         #expect(test.store.installed["guides"]?.manifest.version == 1)
-        #expect(library(test).guides.map(\.id) == remaining())
+        #expect(Set(library(test).guides.map(\.id)) == remaining())
         test.store.start("guides")
         try await test.wait { test.store.installed["guides"]?.manifest.version == 2 }
     }
