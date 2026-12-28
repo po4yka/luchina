@@ -1,5 +1,5 @@
 {
-  "content": "e74df5e24e373349",
+  "content": "442d438b56597008",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -737,6 +737,23 @@
         {
           "text": "Step 15, both, low: Uncertain: the step is for a child with signs of life but no normal breathing, yet it ends 'If the child still does not respond and does not breathe normally, continue CPR' and never says to restart compressions when the signs of life stop. A reader may not know whether to give only breaths or also compressions.",
           "resolution": "No change, left out on purpose. The step names signs of life first and CPR when they are absent, as NHS does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e74df5e24e373349",
+      "findings": [
+        {
+          "text": "Step 15, both, medium: Step 15 says to continue rescue breaths while there are signs of life, but never says to restart chest compressions if the signs of life stop (only the alone-with-no-phone path re-checks). A rescuer may keep giving only breaths to a child who has lost all signs of life.",
+          "resolution": "Corrected. Danger: the step now says to start compressions again when the signs of life stop."
+        },
+        {
+          "text": "Step 15, both, low: Uncertain: a rescuer who cannot or will not give breaths (allowed in step 9) gets no action for a child who moves or coughs but does not breathe normally: step 14 ends CPR on movement or coughing and step 15 offers only rescue breaths.",
+          "resolution": "No change, left out on purpose. The operator directs this rare case, and the step still asks for breaths."
         }
       ]
     }

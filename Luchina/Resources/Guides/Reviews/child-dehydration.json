@@ -366,6 +366,27 @@
           "resolution": "No change, left out on purpose. The sources overlap, and the first steps hold the emergency signs."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "35d9f60163f17abb",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: Step 4 lists drowsiness and fast breathing as signs that need only urgent medical help, while step 1 says that with signs of dehydration, unusual sleepiness or quick breaths need the emergency number. A reader who reaches step 4 with a sleepy, dehydrated child may not call, despite the opening words 'Without those emergency signs'.",
+          "resolution": "No change, left out on purpose. The first steps hold the emergency signs, and this step excludes them in its first words."
+        },
+        {
+          "text": "Step 3, both, low: Uncertain omission: the card says to give oral rehydration solution at once for possible cholera but, without packets, offers only feeds and water (step 8). The passage gives a home-made solution (1 litre safe water, 6 teaspoons sugar, half a teaspoon salt), which a reader far from help may need.",
+          "resolution": "No change, left out on purpose. The home-made solution is only in the card for adults, as decided before; the card never gives this mixture for a child."
+        },
+        {
+          "text": "Step 3, ru, low: Russian says to take the child to a hospital ('в больницу'), English says to a health centre. A reader in a cholera area may pass over a nearer health centre, cholera treatment centre or rehydration point.",
+          "resolution": "No change, left out on purpose. A hospital treats cholera too; the reader acts in the same way."
+        }
+      ]
     }
   ],
   "decision": null

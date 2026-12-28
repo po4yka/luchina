@@ -309,6 +309,23 @@
           "resolution": "No change, the card already covers this. Step 7 holds medicines that stay cold in a cooler, and the label decides."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-sonnet-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "13782d8fbf95d5cb",
+      "findings": [
+        {
+          "text": "Step 9, both, low: Pump insulin is to be discarded 'at once if it got hot', but no temperature is given, and step 10 speaks of 25 °C for other insulin. A reader cannot tell what counts as hot and can keep overheated insulin or discard usable insulin.",
+          "resolution": "No change, left out on purpose. The step asks to discard insulin that got hot, which is the safe side."
+        },
+        {
+          "text": "Step 11, both, low: Uncertain: the step allows use of heated, possibly weaker insulin but does not tell the reader to check blood sugar more often; only step 9, for pump failure, says this.",
+          "resolution": "No change, left out on purpose. The step asks for a replacement at once, and the step about the pump asks for more checks."
+        }
+      ]
     }
   ],
   "decision": null
