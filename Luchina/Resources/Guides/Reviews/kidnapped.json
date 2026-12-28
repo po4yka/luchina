@@ -1,5 +1,5 @@
 {
-  "content": "7ff4d8413eaa8c0c",
+  "content": "500878abf02f6d96",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -126,11 +126,11 @@
       "findings": [
         {
           "text": "No step tells the reader to use the phone only when the kidnappers cannot see or hear it. A call can also be heard, and the call history line does not say this.",
-          "resolution": null
+          "resolution": "Added to step one: use the phone only if the kidnappers cannot see or hear it, and first turn off the sound and vibration (BKA, pages 33 and 40). The call history line is shared by all discreet guides."
         },
         {
           "text": "The card does not say that a voluntary release is also a tense and dangerous moment (BKA, page 34, and OSAC).",
-          "resolution": null
+          "resolution": "Added to step eleven from BKA, page 34, and OSAC."
         },
         {
           "text": "The line about a specialist in support for victims of violence does not name the review that this card lacks, by a specialist in hostage situations. The call history line and the question before reading aloud do not state the consequence for a hostage.",
@@ -159,6 +159,72 @@
         {
           "text": "Small details of the sources are missing, such as lies of the kidnappers, reassurance, solid walls, raised hands and the police interview.",
           "resolution": "Left out on purpose, as in the second round."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "82df6698681868a2",
+      "findings": [
+        {
+          "text": "The words “then turn off its sound and vibration first” are awkward, also in Russian.",
+          "resolution": "Corrected in both languages: “but first”."
+        },
+        {
+          "text": "BKA gives the advice on silent mode for an attack in a public place, not for captivity. It does not name vibration or the condition about the kidnappers.",
+          "resolution": "The condition applies the rule of BKA, page 33, to contact people only without danger. Silent mode and vibration are the same action for this reader. The owner sees this in the pull request."
+        },
+        {
+          "text": "The interface does not say that kidnappers can hear a call, that an accidental tap can start one, or that the title stays in the list.",
+          "resolution": "Step one now limits any use of the phone. The other points are known limits that all discreet guides share."
+        },
+        {
+          "text": "No step names the emergency number during captivity.",
+          "resolution": "The sources for captivity do not advise a call. Step seven permits contact only without danger."
+        },
+        {
+          "text": "The conflicts about hands, resistance, the place in the room and the locked room are not visible on the card.",
+          "resolution": "See the first and second rounds."
+        },
+        {
+          "text": "Small details of the sources are missing, and some Russian words are narrower or wider than the English words.",
+          "resolution": "Left as is. The meaning and the actions do not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "500878abf02f6d96",
+      "findings": [
+        {
+          "text": "The advice on the phone comes last in step one, and the sound comes after the condition.",
+          "resolution": "Left as is. The behavior at the start is the main action. The condition comes first, so that the reader does not take out the phone to change the sound while the kidnappers watch."
+        },
+        {
+          "text": "The passage on silent mode is about attacks in a public place.",
+          "resolution": "See the fifth and sixth rounds. The rule for a captive comes from BKA, page 33."
+        },
+        {
+          "text": "“In a call” in step five can seem to cover a secret call.",
+          "resolution": "Left as is. The step first asks for permission to speak to the family and then names the orders of the kidnappers."
+        },
+        {
+          "text": "The interface warns only about the call history, and no step says when to call the emergency number.",
+          "resolution": "See the sixth round."
+        },
+        {
+          "text": "The conflicts about hands, escape, resistance, the place in the room and the locked room are not visible on the card.",
+          "resolution": "See the first and second rounds. The owner decided on the condition for an escape."
+        },
+        {
+          "text": "Small details of the sources are missing, and some Russian phrases can be smoother.",
+          "resolution": "Left as is. The meaning and the actions do not change."
         }
       ]
     }
