@@ -1,5 +1,5 @@
 {
-  "content": "e023fc893720a106",
+  "content": "0543935beaa2dc2e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -318,6 +318,35 @@
         {
           "text": "Step 10, ru, 1 medium, 2 low: Russian step 10 says with cholera, limits safe water to handwashing and does not name bedding",
           "resolution": "Corrected. English says possible cholera, use safe water, and clothes and bedding."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e023fc893720a106",
+      "findings": [
+        {
+          "text": "Step 3, ru, high: “Скорее обратитесь к медикам” can mean contacting a medical professional remotely. The English version and WHO specifically direct the caregiver to take the child to a health facility as quickly as possible.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now sends the reader to hospital with the child."
+        },
+        {
+          "text": "Step 4, both, high: Fast breathing and drowsiness appear in both the urgent and emergency instructions. Because the card also identifies them as signs of dehydration, readers may be unsure whether either sign alone requires an emergency call or urgent medical advice.",
+          "resolution": "No change, left out on purpose. The step for the emergency call asks for signs of dehydration together with these signs, and in doubt the earlier level applies."
+        },
+        {
+          "text": "Step 8, both, high: If sachets are unavailable in suspected cholera, the card skips WHO's home-made solution of 1 litre of safe water, 6 teaspoons of sugar and half a teaspoon of salt. It sends caregivers directly to feeds and water even when the ingredients are available, despite warning that water alone does not replace lost salts.",
+          "resolution": "No change, left out on purpose. The home-made solution is only in the card for adults, as decided before; the card never gives this mixture for a child."
+        },
+        {
+          "text": "Step 9, both, medium: The unconditional ban on juice and fizzy drinks follows NHS advice for young children but conflicts with WHO's cholera guidance, which includes juice and soda among alternative fluids. The card does not address this conflict when no preferred fluid is available. NHS forbids juice and fizzy drinks for a young child, WHO names them among other fluids in cholera.",
+          "resolution": null
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 5, 6, 7, 8, 10, both, 1 high, 16 medium, 20 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

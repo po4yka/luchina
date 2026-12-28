@@ -1,5 +1,5 @@
 {
-  "content": "54df5392e943ce75",
+  "content": "9411d7d435a336d7",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -305,6 +305,39 @@
         {
           "text": "Step 11, both, medium: ‘Open public place’ and especially ‘открытое общественное место’ can suggest an outdoor space. The source refers to a community location with power and directs readers to check which heating or cooling facilities are open.",
           "resolution": "Corrected. The Russian open public place reads as an outdoor place, which is dangerous in great cold or heat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "54df5392e943ce75",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The general instruction to keep away from fallen lines could lead someone to leave a car that a line has fallen across. The CDC specifically instructs the driver to stay inside and drive away if possible.",
+          "resolution": "Corrected. Danger: the step now says to stay in a car when a line fell on it."
+        },
+        {
+          "text": "Step 3, both, 1 high, 1 low: Engine in a garage and names of devices in Russian",
+          "resolution": "Corrected. The Russian step now forbids to start a car in a garage and names a grill and a camping stove."
+        },
+        {
+          "text": "Step 5, en, medium: “Torch” can mean a burning torch to some international readers. The FDA explicitly distinguishes battery-powered flashlights from torches when oxygen is in use.",
+          "resolution": "Corrected. The English word can mean an open flame: the step now asks for a battery torch."
+        },
+        {
+          "text": "Step 6, both, 3 high: Main breaker and water",
+          "resolution": "No change, left out on purpose. The step forbids to step into water and asks for an electrician before the next use."
+        },
+        {
+          "text": "Step 7, both, high: The unconditional instruction to leave a needed medical device on has no explicit support in the passages and could conflict with the instruction to disconnect power when equipment gets wet. The FDA specifically warns against using wet electrical connections for medical devices.",
+          "resolution": "No change, left out on purpose. The step excepts a device that a person needs; the card for medical devices holds wet equipment."
+        },
+        {
+          "text": "Step 1, 3, 4, 6, 8, 10, 11, both, 13 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

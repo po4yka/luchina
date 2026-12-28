@@ -1,5 +1,5 @@
 {
-  "content": "beb2fb3ef6fdbe95",
+  "content": "07324f7f0ee36610",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -185,6 +185,23 @@
         {
           "text": "Step 6, ru, low: «Подготовьте опознавательные знаки» can mean preparing identification markers without putting them on the animals. The source says to ensure that every animal has identification.",
           "resolution": "No change, left out on purpose. Preparing identification for the animals is understood as putting it on them."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "beb2fb3ef6fdbe95",
+      "findings": [
+        {
+          "text": "Step 6, en, medium: The English card says only “handlers,” whereas the source requires experienced handlers. The Russian wording conveys the need for relevant skills more clearly.",
+          "resolution": "Corrected. English and Russian differ: the English step now asks for experienced handlers."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, both, 1 high, 10 medium, 13 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

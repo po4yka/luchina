@@ -1,6 +1,6 @@
 {
   "content": "574a590e431878cf7f4db4a28a0fd822cc443cb96ca5bbeb4d5a1b61631ee998",
-  "checked": "2026-12-27",
+  "checked": "2026-12-28",
   "reviews": [
     {
       "vendor": "Anthropic",
@@ -71,6 +71,13 @@
       "date": "2026-12-27",
       "findings": "Check of the shortened text: 3 high, 23 medium and 19 low. Corrected: 7. Left out on purpose or already in the card: 35. Not supported by a source: 2. Open for the owner: 1. This changed the text.",
       "content": "d79be74b89530bedbe09ff57caa9220245a5d87178895d9934894a377579cf51"
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "findings": "Second reading of the short text: 10 high, 29 medium and 16 low. Corrected: 0. Left out on purpose or already in the card: 54. Not supported by a source: 0. Open for the owner: 1. The text did not change.",
+      "content": "574a590e431878cf7f4db4a28a0fd822cc443cb96ca5bbeb4d5a1b61631ee998"
     }
   ],
   "open": "The text changed after the check by the second vendor. New checks of the current content by models from two vendors are necessary. The owner must also decide two differences between the sources: the injury that permits a person to leave shelter, and the time before fallout arrives.",

@@ -1,5 +1,5 @@
 {
-  "content": "3046cb7288666d01",
+  "content": "c8d8e8a4fcbecf45",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -213,6 +213,47 @@
         {
           "text": "Step 7, both, medium: The English “disconnects it” has an unclear referent, while Russian «отсоединяет её» specifically refers to the home wiring. The source requires approved automatic-interrupt devices but does not specify the exact disconnection arrangement described by either version.",
           "resolution": "No change, left out on purpose. The automatic disconnection is understandable in both languages."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "3046cb7288666d01",
+      "findings": [
+        {
+          "text": "Card, both, high: The card directs readers to another card after evacuation without telling them to call the emergency number once outside. Opening and reading another card could delay the emergency call.",
+          "resolution": "No change, the card already covers this. The named card starts with the way out and the call to the emergency number."
+        },
+        {
+          "text": "Step 2, both, medium: The card permits exactly 20 feet from windows, doors and vents. CDC requires more than 20 feet, although Ready.gov and Health Canada use an inclusive minimum for some distances. CDC says more than 20 feet, Ready.gov and Health Canada at least this distance.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, high: The card omits the instruction to switch off power at the main breaker or fuse when household circuits or equipment are wet or in or near water. It also omits the warning against entering standing water to reach the switch and the instruction to call an electrician if access is unsafe.",
+          "resolution": "No change, left out on purpose. The card for medical devices and the card for a power cut hold the main breaker."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 1 low: Water and electricity in Russian",
+          "resolution": "Corrected. English and Russian differ: the step now separates the three prohibitions and names switches and appliances."
+        },
+        {
+          "text": "Step 6, both, high: The FDA says to seek emergency services immediately if someone depends on a medical device to stay alive. The card puts the compatibility check first and then directs the reader to another card without stating the urgency, which could delay help.",
+          "resolution": "No change, the card already covers this. The named card starts with the call for a device that keeps a person alive."
+        },
+        {
+          "text": "Step 6, ru, medium: 'Мощные удлинители' is an imprecise translation of 'heavy-duty extension cords'. It does not clearly tell an untrained reader to choose cords designed for heavy electrical loads.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now asks for cords made for a large load."
+        },
+        {
+          "text": "Step 6, ru, low: 'Если от него зависит жизнь' has two possible masculine antecedents, the generator and the medical device. The FDA's emergency instruction specifically concerns dependence on the medical device.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now names the medical device."
+        },
+        {
+          "text": "Step card, 2, 3, 4, 5, 6, 7, both, 8 medium, 10 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

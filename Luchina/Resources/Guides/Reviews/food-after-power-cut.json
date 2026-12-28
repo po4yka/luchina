@@ -299,6 +299,27 @@
           "resolution": "No change, left out on purpose. The botulism card holds the further signs."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b2eecd52be0c2883",
+      "findings": [
+        {
+          "text": "Step 2, both, high: The exception for ice or gel packs says only that they kept the refrigerator cold. It does not specify that the food must have remained at 4 °C (40 °F) or below, so a reader may rely on how cold the refrigerator feels.",
+          "resolution": "No change, left out on purpose. The next step gives the limit in degrees."
+        },
+        {
+          "text": "Step 3, both, 2 high: Food in a cool box",
+          "resolution": "No change, left out on purpose. The step gives the stricter time limits and sends doubtful food to waste."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, both, 19 medium, 16 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
     }
   ],
   "decision": null

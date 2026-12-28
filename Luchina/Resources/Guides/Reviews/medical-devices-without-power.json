@@ -1,5 +1,5 @@
 {
-  "content": "02d067fbc4d1db99",
+  "content": "2e052ea901c843c9",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -249,6 +249,43 @@
         {
           "text": "Step 11, both, 1 high, 1 low: Step 11 lets heated insulin be used although step 9 discards heated pump insulin, and Russian is weaker.",
           "resolution": "Corrected. The two steps clash and English and Russian differ."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "02d067fbc4d1db99",
+      "findings": [
+        {
+          "text": "Step 5, both, high: The water check comes after the instruction to run a generator and does not explicitly say to check before connecting the medical device. A reader following the steps in order could connect wet equipment first.",
+          "resolution": "No change, the card already covers this. The step says not to plug in anything wet, and the card for a generator repeats it."
+        },
+        {
+          "text": "Step 5, ru, low: «Не используйте» means do not use, while the English explicitly says to discard wet single-use supplies. The Russian wording could be understood as allowing use after drying.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now says to throw the wet supplies away."
+        },
+        {
+          "text": "Step 8, both, high: The instruction to discard medicines appears before the exception for a life-critical medicine with no replacement. A reader who acts on the first sentence could discard the only supply before reading the warning.",
+          "resolution": "Corrected. Danger: a reader could throw away the only supply. The step now starts with the medicine that keeps a person alive."
+        },
+        {
+          "text": "Step 9, both, high: The card replaces the explicit pump-insulin discard threshold of above 98.6°F (37°C) with «got hot» or «нагрелся». Readers could retain insulin exposed above the threshold or discard insulin after much less warming.",
+          "resolution": "No change, left out on purpose. A person has no thermometer in the pump; the step asks to discard insulin that got hot."
+        },
+        {
+          "text": "Step 10, both, low: The 25°C limit is supported by NDSS, but the FDA allows up to 30°C for specified vials and cartridges. Presenting 25°C as the only limit may cause readers to treat usable insulin as heat-damaged. NDSS gives 25 degrees and FDA 30; the card keeps the safer limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 11, both, high: The card warns that heat and humidity can cause inaccurate glucose readings but gives no action to verify them. The FDA instructs users to consult the meter and strip instructions and perform quality-control checks, which is particularly important when step 9 calls for frequent monitoring.",
+          "resolution": "No change, left out on purpose. The step warns about wrong readings and the instructions of the meter hold the test."
+        },
+        {
+          "text": "Step 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, both, 20 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }

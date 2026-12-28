@@ -1,5 +1,5 @@
 {
-  "content": "e86e56df16acc57b",
+  "content": "b298a29b3c443043",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -666,6 +666,39 @@
         {
           "text": "Step 11, both, medium: The card narrows the advice to seek medical help after possible exposure to contaminated water to people who drank it or think it made them ill. The NPS also advises consultation after potential exposure without specifying ingestion or requiring symptoms.",
           "resolution": "No change, the card already covers this. Step 11 includes water that can be contaminated."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e86e56df16acc57b",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card recommends stored water without specifying that it must have been properly prepared and stored as an emergency supply. A reader could use untreated or improperly stored water directly.",
+          "resolution": "No change, left out on purpose. The step names bottled or stored drinking water, and the scope is safe water."
+        },
+        {
+          "text": "Step 3, ru, medium: «Проверить воду» can mean simply inspecting the water. It does not clearly convey the English requirement to have the well water tested.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now asks for a test of the water from the well."
+        },
+        {
+          "text": "Step 5, both, low: The 1,000 m threshold agrees with EPA's metric figure, but EPA pairs it with 5,000 feet, which is not equivalent. CDC and NPS use 6,500 feet, so the card selects the lowest stated threshold without resolving the source discrepancy. EPA gives 1,000 metres and CDC 6,500 feet; the card keeps the safer limit.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, ru, medium: The Russian text omits the English restriction to household bleach. «Жидкий хлорный отбеливатель» could include products intended for other uses.",
+          "resolution": "Corrected. English and Russian differ: the Russian step now asks for household bleach."
+        },
+        {
+          "text": "Step 7, both, high: The instruction to use tablets instead does not direct readers to step 9 or tell them to skip step 8. A reader could apply the bleach waiting time, smell check and repeat dose to tablets before reaching the product-specific instructions and iodine warnings.",
+          "resolution": "No change, the card already covers this. The step about tablets follows and asks for the instructions on the label."
+        },
+        {
+          "text": "Step card, 1, 2, 3, 4, 6, 7, 8, 9, 10, 11, both, 13 medium, 8 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
     }
