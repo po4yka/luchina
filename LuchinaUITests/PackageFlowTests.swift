@@ -156,9 +156,15 @@ final class PackageFlowTests: XCTestCase {
         tap(app.buttons["public.urgent"].firstMatch)
         tap(app.buttons["guide.meeting-point"])
         XCTAssertTrue(app.buttons["guide.next"].waitForExistence(timeout: 8))
+        tap(app.buttons["scene.disclosure"])
+        tap(app.buttons["scene.play"])
+        XCTAssertTrue(app.buttons["scene.play"].wait(for: \.label, toEqual: "Pause", timeout: 3))
         server.hold("/guides/1/withdrawals.json", nil)
         XCTAssertTrue(app.descendants(matching: .any)["guide.withdrawn"].firstMatch.waitForExistence(timeout: 30))
         XCTAssertFalse(app.buttons["guide.next"].exists)
+        XCTAssertFalse(app.buttons["scene.play"].exists)
+        XCTAssertFalse(app.buttons["scene.disclosure"].exists)
+        XCTAssertFalse(app.descendants(matching: .any)["scene.surface"].firstMatch.exists)
         capture("withdrawn")
     }
 }
