@@ -259,8 +259,20 @@ extension SceneDrawing {
         careCross([1.24, 0.529, -0.421], size: 0.429, .porcelain)
         box([1.24, 0.172, -0.059], [0.294, 0.341, 0.043], .sky, radius: 0.015)
         for x: Float in [0.947, 1.533] { box([x, 0.29, -0.059], [0.179, 0.132, 0.041], .blue) }
-        let travel = phase(t, 0.144, 0.958)
-        careMedicines([1.199, 0, 0.783 - 0.484 * travel], scale: 1.078)
+        // The ambulance leaves the hospital after the call. The bitten person does not travel to it.
+        let van = V3(1.24, 0, 0.3 + 0.46 * phase(t, 0.62, 0.958))
+        box(van + [0, 0.274, -0.055], [0.394, 0.348, 0.46], .porcelain, radius: 0.034)
+        box(van + [0, 0.201, 0.224], [0.378, 0.203, 0.17], .porcelain, radius: 0.041)
+        box(van + [0, 0.342, 0.177], [0.334, 0.126, 0.036], .sky, radius: 0.012)
+        box(van + [0, 0.462, 0.107], [0.226, 0.041, 0.071], .blue, radius: 0.016)
+        careCross(van + [0, 0.452, -0.107], size: 0.219, .teal)
+        for side: Float in [-1, 1] {
+            box(van + [side * 0.199, 0.233, -0.055], [0.011, 0.047, 0.447], .clay)
+            for z: Float in [-0.174, 0.184] {
+                rod(van + [side * 0.139, 0.083, z], van + [side * 0.207, 0.083, z], radius: 0.083, .rubber)
+            }
+        }
+        contact([van.x, 0, van.z], width: 0.55, depth: 0.79)
         // The hospital and phone are visible at the first frame. No symptoms or delay are required.
         for f: Float in [-1, 1] {
             let p = V3(-0.91, 0.054, 0.504)

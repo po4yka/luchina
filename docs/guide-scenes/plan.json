@@ -225,36 +225,36 @@
   },
   "camp-site": {
     "version": 1,
-    "content": "7afaf3b2e5dbfbd5",
+    "content": "22bcb298bef229cd",
     "steps": [
       ["terrain", "For a permitted campsite, daylight reveals the ground under a movable tent outline. The inspection and setup both precede dusk.", "Slide the day marker to dusk. Find the last ground check before the tent stands."],
       ["terrain", "Water rises past debris on the bank into a channel, river island, ravine and low hollow. A separate unavoidable gorge example shows possible exits.", "Compare debris height with the bed, island and hollow. Identify more than one exit in the gorge without treating the debris line as a maximum."],
       ["terrain", "An upward view traces a dead limb and a standing dead tree to the ground below. Both areas exclude the tent.", "Switch from canopy to ground. Identify the exposure under a dead limb on an otherwise live tree."],
       ["terrain", "Profiles of a cliff and a snowy slope project rockfall and avalanche paths over prospective pitches below them.", "Trace each path from its source. Check the area below heavy snow even without a visible slide."],
-      ["terrain", "A ridge section exposes the summit, ledge and cliff edge to wind and lightning. A storm view also excludes the middle of an open field.", "Change from ridge to field. Show why an open centre does not become a campsite in a thunderstorm."],
+      ["terrain", "A ridge section exposes the summit, ledge and cliff edge to wind and lightning. A storm view also excludes the ground by a tall tree that stands alone.", "Follow the bolt to the lone tree. Check that neither the ridge nor the ground by the tree has a tent, and that a tent gives no protection from lightning."],
       ["terrain", "A ground section compares a hollow with a sheltered level patch above flood marks. Sticks and stones clear, the door turns away from the wind and a separate slope view places the head uphill.", "Follow runoff past the level patch. Reverse the wind and inspect the entrance, then locate the head end on the incline."],
       ["terrain", "The plot separates sleeping fabric from both the fire and the cooking area. A spark path explains the separation. Food sits beyond the reach of animals.", "Locate both heat sources relative to the tent and inspect the food store separately. The sketch cannot set a local minimum distance."],
-      ["terrain", "In bear country, two distance lines start at the sleeping area and extend to the cook site and food store. Cooking clothes remain outside the sleeping kit.", "Compare each line with its own guide minimum. Check both start at the sleeping area and find the separate clothes."]
+      ["terrain", "In bear country, two distance lines start at the tent and extend to the cook site and food store. Cooking clothes remain outside the sleeping kit.", "Compare both lines with the one guide minimum. Check that both start at the tent and find the separate clothes."]
     ]
   },
   "campfire": {
     "version": 1,
-    "content": "27c9199c44dc2c5e",
+    "content": "6824629ea240624e",
     "steps": [
-      ["decision", "A local restriction blocks both the pit and ignition. A separate weather panel blocks lighting in dry, windy or other dangerous conditions.", "Compare permission with dangerous weather and a ban with calm weather. Neither case shows a flame."],
+      ["decision", "A local restriction blocks both the pit and ignition. A separate weather panel blocks lighting in dry, windy or other dangerous conditions and when wind is forecast.", "Compare permission with dangerous weather and a ban with calm weather. Neither case shows a flame."],
       ["home", "A tent and an enclosed shelter both exclude the fire. A cutaway leaves the air clear while the text explains the invisible, odourless hazard.", "Inspect both interiors. Check that no smoke or smell is required for the warning."],
-      ["terrain", "A level, sheltered site under open sky has a horizontal clearance to tents, plants and branches and a vertical clearance above the flames. An exposed field stays excluded.", "Change the flame height. Compare the vertical multiple with the fixed horizontal minimum in the guide."],
-      ["terrain", "An existing ring stays in place. Only the permitted new pit shows a depth section and a stone or metal rim. Both views clear fuel across the full surrounding circle.", "Compare depth with diameter. Switch off digging permission and verify that no new pit appears."],
+      ["terrain", "A level, sheltered site under open sky has a horizontal clearance to trees, bushes, tents and buildings and a vertical clearance above the flames. An exposed field stays excluded.", "Change the flame height. Compare the vertical multiple with the fixed horizontal minimum in the guide."],
+      ["terrain", "An existing ring stays in place. Only the permitted new pit shows a depth section and a stone or metal rim. Both views clear fuel from a strip that starts at the edge of the pit.", "Check that the strip is measured from the edge of the pit and not from its centre. Switch off digging permission and verify that no new pit appears."],
       ["supplies", "Water and a shovel reach the pit before ignition. An adult stays beside it while young children and pets remain away.", "Pause before the flame appears. Find both tools and track the adult through the last frame."],
       ["supplies", "Dry fallen wood separates by size. The centre receives fine tinder, thin sticks and then larger dry pieces. A match or lighter reaches the centre. No live branch or liquid fuel enters.", "Lift each layer to find the ignition point and trace the wood back to the ground."],
-      ["equipment", "Two limit lines constrain flame height and width. Rubbish, pressurised containers, batteries, glass and aluminium remain in a separate excluded group.", "Compare both axes with the guide maximum. Inspect the fuel area for any discarded object."],
-      ["communication", "The view splits between fire reaching vegetation and embers leaving the ring. Either event reveals an immediate emergency call example.", "Follow a single ember past the rim while nearby plants remain unlit. The call option must still appear."],
+      ["equipment", "Two limit lines constrain flame height and width. The fire goes out if the wind rises. Rubbish, pressurised containers, batteries, glass and aluminium remain in a separate excluded group.", "Compare both axes with the guide maximum. Inspect the fuel area for any discarded object."],
+      ["communication", "The view splits between fire reaching vegetation and embers leaving the ring. In both cases everyone moves away first and then the emergency call example appears.", "Follow a single ember past the rim while nearby plants remain unlit. The people must still leave and the call option must still appear."],
       ["decision", "The departure path remains closed while the pit burns or retains heat. The extinguishing card replaces the travel sequence.", "Compare visible fire with hot ash. Confirm the same handoff and no automatic release after a delay."]
     ]
   },
   "campfire-out": {
     "version": 1,
-    "content": "d0f67e1632b36705",
+    "content": "e55384ed7829b964",
     "steps": [
       ["decision", "In a controlled pit the wood can burn down to ash when conditions permit. Separate flame, smoke and residual heat cues each block departure.", "Remove the visible flame and smoke. Check that the heat cue alone still blocks departure."],
       ["terrain", "A soil section reveals heat under a layer of earth or sand. Rain and snow examples leave the heat below the surface unresolved.", "Hide the top layer. Find the ember beneath it even after the surface looks wet."],
@@ -262,7 +262,7 @@
       ["equipment", "The shovel folds wet soil and embers together. A close view follows the scraping edge along each stick and log to dislodge remaining embers.", "Look below the wet surface, then inspect the underside of the wood for missed embers."],
       ["decision", "Another pour precedes another turn of the soil. Smoke, steam or heat keeps the repeat path open.", "Compare a clear but hot pit with a cool one free of smoke and steam. No fixed number of passes ends the loop."],
       ["hand", "The back of the hand hovers over ash. A heat report withdraws it and returns the sequence to water and stirring. Departure requires no felt heat.", "Check the air gap from the side. Change the heat report without moving the hand down."],
-      ["communication", "Fire crossing the rim or a flying ember interrupts the pit sequence and reveals the emergency call immediately.", "Try each trigger alone. Verify the call example appears before any further stirring and never dials."]
+      ["communication", "Fire crossing the rim or a flying ember interrupts the pit sequence. Everyone moves away and then the emergency call appears.", "Try each trigger alone. Verify that the people leave before the call example appears, that nobody goes back to stir the pit and that the example never dials."]
     ]
   },
   "danger-at-home": {
@@ -294,15 +294,15 @@
   },
   "river-crossing": {
     "version": 1,
-    "content": "dc5abf0c424c8280",
+    "content": "9dcd8ccae54c2c0c",
     "steps": [
       ["terrain", "Separate examples interrupt a crossing for speed, discoloured water, debris, flood, roaring or moving stones. Entry and exit each require a usable bank.", "Try a clear river with only a sound cue, then a blocked exit. Verify that either condition alone stops the crossing."],
       ["decision", "An unsafe crossing leaves three choices visible from dry ground. Wait for lower water, turn back or take another route. A delay notice goes to the contact.", "Text first. Change the choice while the river is still high. No path enters it, and the notice has no delivery claim."],
       ["terrain", "An overhead survey shows banks, bed, rapids, trees and confluences. A section compares depth to the shortest person's thighs. A stick in the fastest flow is compared with walking along the bank.", "Make the stick outpace the walker, then block the far exit or raise depth. Each change must rule out the candidate even with an even bed."],
-      ["equipment", "A pack detail separates the open chest strap from the fastened waist belt. The beacon or phone stays on clothing. Shoes stay on and loose garments come off.", "Turn the wearer around. Check both buckle states and verify that removing the pack would leave the device on the person."],
-      ["pair", "A group practises on land, agrees on a turn signal and forms a close line. The strongest person is upstream. Children remain between adults. Adjacent hands grip clothes or hip belts.", "Reverse flow direction. Check who takes the upstream position, where children stand and whether every grip reaches the correct neighbour."],
+      ["equipment", "A pack detail separates the open chest strap from the fastened waist belt. The beacon or phone stays on clothing. The contents of the pack are in a waterproof bag. Shoes stay on and loose garments come off.", "Turn the wearer around. Check both buckle states and verify that removing the pack would leave the device on the person."],
+      ["pair", "A group practises on land, agrees on a turn signal and forms a close line. The strongest person is upstream. Children remain between adults: two children need three adults, and the line has no more than five people. Adjacent hands grip clothes or hip belts.", "Reverse flow direction. Check who takes the upstream position, where children stand and whether every grip reaches the correct neighbour."],
       ["body", "Alone, both hands load a strong pole planted ahead and upstream. Its length comes from the card. If unsure or without a pole the person waits for company or changes route.", "Inspect the order of support. Only a stable stance permits movement of the pole."],
-      ["body", "A wide stance stays sideways to the flow. Small low steps follow a downstream diagonal. Danger changes the direction back toward the starting bank.", "Compare foot clearance and downstream drift with the fixed bed. Check the return case before reaching the far bank."],
+      ["body", "A wide stance stays sideways to the flow. Small low steps follow a downstream diagonal. Danger changes the direction back toward the starting bank. A person who cannot turn in the current backs out.", "Compare foot clearance and downstream drift with the fixed bed. Check the return case before reaching the far bank."],
       ["body", "When swept away the person leans back on the pack with feet ahead downstream and uses the limbs toward the bank. A snag changes the sequence to belt release and raised arms.", "Compare drift with and without a snag. The pack separates only in the snag case after the belt opens."],
       ["supplies", "On the far bank the wet outer layer gives way to a dry layer and warm cover immediately after the crossing.", "Trace the change from the water to dry ground. No drying step begins midstream or promises a time to recover."]
     ]
@@ -323,16 +323,16 @@
   },
   "wood-stove": {
     "version": 1,
-    "content": "387e10b8c66b0fb1",
+    "content": "49353eb7e2224b9b",
     "steps": [
-      ["decision", "Possible carbon monoxide symptoms move every occupant outside. A return barrier remains pending medical advice. The severe symptom group reveals an emergency call and the carbon monoxide card.", "Compare headache with confusion. Check the common exit, the additional urgent response and the absence of any visible gas test."],
-      ["home", "A report of indoor smoke smell stops stove use and opens a window. A section checks the open flue before the stove or chimney professional contact appears.", "Follow the open path through the flue. Contrast the stopped stove with a closed damper, which would not satisfy this step."],
-      ["home", "Each room with a combustion appliance gets an audible carbon monoxide alarm. A chimney section shows a crack as a possible smoke path and a yearly professional inspection marker.", "Add a second combustion room. Check alarm coverage in both rooms and distinguish the service interval from the alarm response."],
-      ["home", "A distance band starts at the stove. Curtains, furniture, books and paper move beyond its minimum edge. The extinguisher remains accessible.", "Check the nearest curtain fold and chair corner against the guide clearance from above. Locate the extinguisher without moving furniture."],
-      ["supplies", "Newspaper, small dry sticks and a natural fire starter appear as separate ignition materials. Petrol, kerosene and lighter fluid remain outside the firebox.", "Cycle the three starter options. Verify no bottle, pour or liquid ignition appears."],
+      ["decision", "An alarm or any listed symptom moves every occupant outside. Nobody goes back in. The emergency call appears in both cases and the carbon monoxide card follows.", "Compare the alarm with symptoms alone. Check the same exit and the same call, and the absence of any visible gas test."],
+      ["home", "A report of indoor smoke smell ends the supply of wood and opens a window. The fire burns down. A section checks the open flue before the stove or chimney professional contact appears.", "Follow the open path through the flue. Check that no more wood goes in. Contrast the open flue with a closed damper, which would not satisfy this step."],
+      ["home", "Each room with a combustion appliance and the hallway outside the bedrooms get an audible carbon monoxide alarm. A chimney section shows a crack as a possible smoke path and a yearly professional inspection marker.", "Add a second combustion room. Check alarm coverage in both rooms and distinguish the service interval from the alarm response."],
+      ["home", "A distance band with one interval for the guide clearance starts at the stove. Curtains, furniture, books and paper move beyond its minimum edge. The extinguisher remains accessible.", "Check the nearest curtain fold and chair corner against the guide clearance from above. Locate the extinguisher without moving furniture."],
+      ["supplies", "The damper opens before the fire is lit. Newspaper, small dry sticks and a natural fire starter appear as separate ignition materials. Petrol, kerosene and lighter fluid remain outside the firebox.", "Cycle the three starter options. Verify no bottle, pour or liquid ignition appears."],
       ["supplies", "Only dry split wood reaches the fuel basket. Fresh, wet, mouldy, rotten, treated and composite wood, sea driftwood and the listed waste stay outside.", "Compare similar-looking pieces by their labels. Appearance alone cannot identify treated or dry fuel."],
       ["equipment", "A hinged stove door stays shut during normal burning and briefly opens only for loading or stirring. Smouldering remains a separate warning.", "Scrub across both service openings. Check that a closed door cannot by itself clear the smouldering warning."],
-      ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
+      ["equipment", "A regular ash removal sequence transfers ash into a metal container. Its lid seats on the rim and the closed container rests outdoors, away from the building, on a noncombustible base.", "Inspect the lid contact from the side, then locate the container relative to the wall and the supporting surface."]
     ]
   }
 }
