@@ -2420,6 +2420,55 @@
           "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b37551e209d88ddb",
+      "findings": [
+        {
+          "text": "Step 11, both, minor: 'If you used force, ask a lawyer for advice as soon as you can' is not in either cited passage; the police page says nothing about lawyers, and the French passage is about who must prove self-defence.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card says the Turkmen limit applies when there is no 'direct' threat of life-threatening violence, but part 2 says only 'threat'; 'direct' is in part 1 only. The card's wording widens the limit regime to include attacks with a non-direct threat, which the text of part 2 excludes.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: For Russia the card gives only words that the attacker will 'kill you' now. The source also includes a stated intent to cause life-threatening harm to health, and threats against another person, so a reader may think such threats do not count.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The list of signs of life-threatening violence in Russia leaves out the first sign that the source gives: harm to health that creates a real threat to life, such as wounds to vital organs.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: For the second Kyrgyz test the card says only that the defence 'does not match the attack'; the law compares it with the nature and degree of public danger of the attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The GOV.UK guidance is given for the whole United Kingdom (also the trap rule in step 9). From general knowledge, not from the source text, it states the law of England and Wales, and Scotland and Northern Ireland have their own rules; verify the jurisdiction.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: 'Protection is not in the official examples of good reasons ... a court decides if your reason was good' can be read by a frightened person as 'I can carry a knife for protection and explain it in court'. The card does not say plainly not to count on protection as a good reason.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 11, both, minor: The card does not say that the French presumption of self-defence can be disproved. 'Starts from the view' ('изначально считает') can be read as permission to use any force at night or against violent theft.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The step tells when harm with weapons is not beyond the limit but has only 'get away' as a safety note. The cited police advice that an armed attack needs a judgement of your abilities and chances, and that a half-hearted attempt can be worse than none, is nowhere on the card.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked medical, so the app shows 'Not reviewed by a medical professional' on a card about law. This is irrelevant and can suggest that other review, for example legal, was done, although the scope says that no lawyer checked it.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
     }
   ],
   "decision": null
