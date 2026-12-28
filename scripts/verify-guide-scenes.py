@@ -27,13 +27,18 @@ def read_people():
 
 
 def check_people(groups, boards, studies):
-    """The first step is 1 in both the design register and the study file."""
+    """The first step is 1 in both the design register and the study file. The last result names the studies that the app hides until a new comparison."""
     steps = {f"{name}/{step}": (family, record, name, step)
              for group in groups.values() for name, record in group.items()
              for step, (family, _, _) in enumerate(record["steps"], 1)}
     expected = {key: entry for key, entry in steps.items() if entry[0] in PEOPLE}
     used = set()
     designs = {}
+    current = {}
+    for name in {source["guide"] for source in studies.values()}:
+        data = (RESOURCES / "Guides" / f"{name}.json").read_bytes()
+        current[name] = load(RESOURCES / "Guides" / f"{name}.json")["version"], GUIDES["content"](data)
+    hidden = sorted(scene for scene, s in studies.items() if (s["version"], s["content"]) != current[s["guide"]])
 
     def bind(key, scene):
         _, guide, name, step = steps[key]
@@ -41,10 +46,9 @@ def check_people(groups, boards, studies):
                 f"{key}: active and text steps cannot have a Debug study")
         require(isinstance(scene, str) and scene in studies and scene not in used, f"{key}: invalid study")
         source = studies[scene]
-        require(isinstance(source, dict) and type(source.get("step")) is int
-                and type(source.get("version")) is int and source == {
-                    "guide": name, "step": step, "version": guide["version"], "content": guide["content"]
-                }, f"{key}: stale study {scene}")
+        require(type(source["step"]) is int and type(source["version"]) is int
+                and set(source) == {"guide", "step", "version", "content"}
+                and (source["guide"], source["step"]) == (name, step), f"{key}: wrong step for study {scene}")
         used.add(scene)
 
     fields = ("view", "start", "motion", "check")
@@ -68,8 +72,8 @@ def check_people(groups, boards, studies):
     for key, scene in boards["objects"].items():
         require(key in steps and key not in expected, f"{key}: expected a nonhuman design")
         bind(key, scene)
-    require(used == set(studies), f"Studies without a storyboard: {sorted(set(studies) - used)}")
-    return len(expected), movements
+    require(set(studies) - used <= set(hidden), f"Studies without a storyboard: {sorted(set(studies) - used - set(hidden))}")
+    return len(expected), movements, hidden
 
 
 def check(groups, active):
@@ -126,7 +130,7 @@ def main():
     groups, active = read()
     counts, families, waiting = check(groups, active)
     boards, studies = read_people()
-    total, previews = check_people(groups, boards, studies)
+    total, previews, hidden = check_people(groups, boards, studies)
     models = {(s["guide"], s["step"]): name for name, s in studies.items()}
     if args.guide:
         group = next((records for records in groups.values() if args.guide in records), None)
@@ -152,6 +156,8 @@ def main():
     print(", ".join(f"{name} {n}" for name, n in sorted(families.items())))
     for name, problem in sorted(waiting.items()):
         print(f"Warning: {name}: {problem}")
+    if hidden:
+        print(f"Warning: {len(hidden)} studies need a comparison with the new text: {', '.join(hidden)}")
 
 
 if __name__ == "__main__":
