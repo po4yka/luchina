@@ -1,5 +1,5 @@
 {
-  "content": "8a4066a328bc496c",
+  "content": "7ff4d8413eaa8c0c",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -114,6 +114,51 @@
         {
           "text": "Small details of the sources are missing, and some words are narrower or wider than in the sources.",
           "resolution": "Left as is. The meaning and the actions do not change."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7ff4d8413eaa8c0c",
+      "findings": [
+        {
+          "text": "No step tells the reader to use the phone only when the kidnappers cannot see or hear it. A call can also be heard, and the call history line does not say this.",
+          "resolution": null
+        },
+        {
+          "text": "The card does not say that a voluntary release is also a tense and dangerous moment (BKA, page 34, and OSAC).",
+          "resolution": null
+        },
+        {
+          "text": "The line about a specialist in support for victims of violence does not name the review that this card lacks, by a specialist in hostage situations. The call history line and the question before reading aloud do not state the consequence for a hostage.",
+          "resolution": "Left as is. All discreet guides share this text, and each line is true for this card."
+        },
+        {
+          "text": "The app does not keep the step, and the list still shows the title of the card. A kidnapper who takes the phone can see which app it is.",
+          "resolution": "Known limits of the discreet mode in GUIDES.md and SECURITY.md. An open card that appears again is the larger danger for this reader."
+        },
+        {
+          "text": "The conflicts about hands, escape, resistance, the place in the room and the locked room are not visible on the card.",
+          "resolution": "See the first and second rounds. The card shows one action, and the owner decided on the condition for an escape."
+        },
+        {
+          "text": "Steps four and five can seem to contradict each other about lies.",
+          "resolution": "See the fourth round. Step five covers only what the kidnappers order the person to say."
+        },
+        {
+          "text": "Step seven does not name a person to contact or a method, and step eleven does not name the emergency number.",
+          "resolution": "The sources give no method. Step seven permits contact only without danger, and step eleven names the police, the embassy and the family."
+        },
+        {
+          "text": "The Russian scope, “не сопротивляйтесь”, “уверены”, “спецназ” and the sentence about a call differ slightly from the English text.",
+          "resolution": "Left as is. The Security Service of Ukraine also says not to resist, and the actions do not change."
+        },
+        {
+          "text": "Small details of the sources are missing, such as lies of the kidnappers, reassurance, solid walls, raised hands and the police interview.",
+          "resolution": "Left out on purpose, as in the second round."
         }
       ]
     }
