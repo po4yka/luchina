@@ -171,7 +171,7 @@ Use a public dataset repository on [Hugging Face](https://huggingface.co). The o
 | Storage | Free for public repositories, without a promised amount. Above some gigabytes, the content must have value for other users. |
 | File size | 500 GB or less. Hugging Face recommends less than 200 GB. |
 | Requests | 3,000 file requests in 5 minutes for each IP address without an account. The limit can change. |
-| Continued downloads | The server answers a request for a part of a file with status 206. The app has not used this server yet. |
+| Continued downloads | The server sends the app to a file address that is valid for about one hour. The app continues at this address. If the address is no longer valid, the app starts the file again from the first byte. A local server with the same behavior confirmed both cases in the simulator. The app has not used Hugging Face yet. |
 
 Hugging Face gives no guarantee of the service, and the address is in the app. Thus a move to a different server needs a release of the app. Keep a copy of all signed packages, so that a move needs no new build of the data. The signature protects the content on each server. Hugging Face and its delivery network see the IP address of the user and the selected files.
 
