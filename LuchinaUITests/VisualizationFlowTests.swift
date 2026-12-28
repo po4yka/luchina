@@ -127,7 +127,8 @@ import XCTest
         XCTAssertTrue(app.buttons["scene.play"].firstMatch.appears())
         XCTAssertTrue(close.becomesHittable(timeout: 6))
         close.tap()
-        XCTAssertTrue(app.buttons["now.tools"].firstMatch.appears())
+        // The list creates "Tools" only after a scroll.
+        XCTAssertTrue(app.navigationBars["Сейчас"].appears())
         XCTAssertFalse(close.exists || app.buttons["scene.sharedTraces"].firstMatch.exists)
     }
 
