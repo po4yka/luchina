@@ -19,16 +19,16 @@ final class PhraseSpeaker: NSObject, AVSpeechSynthesizerDelegate {
     @ObservationIgnored private let synthesizer = AVSpeechSynthesizer()
 
     /// Portuguese phrases use the European form.
-    private static let preferred = ["en": "en-US", "pt": "pt-PT", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL"]
+    nonisolated private static let preferred = ["en": "en-US", "pt": "pt-PT", "es": "es-ES", "fr": "fr-FR", "nl": "nl-NL"]
 
     /// The best installed voice. The system can return a voice for another language, so compare the language.
-    static func voice(for language: String, in voices: [AVSpeechSynthesisVoice] = AVSpeechSynthesisVoice.speechVoices()) -> AVSpeechSynthesisVoice? {
+    nonisolated static func voice(for language: String, in voices: [AVSpeechSynthesisVoice] = AVSpeechSynthesisVoice.speechVoices()) -> AVSpeechSynthesisVoice? {
         voices
             .filter { Locale.Language(identifier: $0.language).languageCode?.identifier == language && !$0.voiceTraits.contains(.isNoveltyVoice) }
             .max { rank($0, language) < rank($1, language) }
     }
 
-    private static func rank(_ voice: AVSpeechSynthesisVoice, _ language: String) -> Int {
+    nonisolated private static func rank(_ voice: AVSpeechSynthesisVoice, _ language: String) -> Int {
         (voice.language == preferred[language] ? 10 : 0) + voice.quality.rawValue
     }
 
@@ -179,6 +179,7 @@ struct PhraseCard: View {
     @ScaledMetric(relativeTo: .largeTitle) private var size = 44.0
     @State private var speaker = PhraseSpeaker()
     @State private var voice: AVSpeechSynthesisVoice?
+    @State private var isVoiceKnown = false
     let text: String
     let meaning: String
     let language: String
@@ -217,6 +218,8 @@ struct PhraseCard: View {
                     .buttonStyle(.borderedProminent)
                     .listRowInsets(EdgeInsets())
                     .accessibilityIdentifier("phrase.play")
+                } else if !isVoiceKnown {
+                    ProgressView().frame(maxWidth: .infinity)
                 } else {
                     Label(app.text("This iPhone has no voice for this language. Show the text to the other person.", table: "Phrasebook"), systemImage: "speaker.slash")
                         .accessibilityIdentifier("phrase.noVoice")
@@ -234,5 +237,11 @@ struct PhraseCard: View {
         .onReceive(NotificationCenter.default.publisher(for: AVSpeechSynthesizer.availableVoicesDidChangeNotification).receive(on: DispatchQueue.main)) { _ in findVoice() }
     }
 
-    private func findVoice() { voice = PhraseSpeaker.voice(for: language) }
+    private func findVoice() {
+        Task {
+            // The voice service can take minutes to answer. The screen must work during this time.
+            voice = await Task.detached { [language] in PhraseSpeaker.voice(for: language) }.value
+            isVoiceKnown = true
+        }
+    }
 }
