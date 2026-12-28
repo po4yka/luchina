@@ -187,7 +187,7 @@ Exit with 50–100 reviewed guides. Include a stable ID, urgency, scope, version
 | LUC-064 | P2 | Add a timer for sheltering after a nuclear explosion. Use an official source and the medical content review. Put current official instructions first. Never state that it is safe to go outside. |
 | LUC-065 | P1 | Add an offline phrasebook in 22 languages from the [language rollout](#language-rollout). Show a phrase in large text and speak it when a voice is available. Require checks by models from two vendors and the approval of the owner for urgent phrases. Track these languages separately from the interface. |
 
-Status on 26 December 2026: LUC-065 is partial. The phrasebook has 31 phrases in 22 languages. The app hides the 21 urgent phrases until a person reviews each translation.
+Status on 28 December 2026: the phrasebook has 34 phrases in 22 languages. Models from two vendors checked all languages, and the owner approved them, so the app shows the 24 urgent phrases. No native speaker checked them.
 
 ## 0.9 — Maps and travel
 
