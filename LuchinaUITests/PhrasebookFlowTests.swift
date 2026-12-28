@@ -47,7 +47,8 @@ final class PhrasebookFlowTests: XCTestCase {
         XCTAssertEqual(text("phrase.text").label, "სად შემიძლია წყალი ვიშოვო?")
         XCTAssertTrue(text("phrases.unchecked").exists)
         // The result depends on the voices of this simulator. One of the two states must show.
-        XCTAssertTrue(text("phrase.play").exists || text("phrase.noVoice").exists)
+        let voiceState = app.descendants(matching: .any).matching(NSPredicate(format: "identifier IN %@", ["phrase.play", "phrase.noVoice"])).firstMatch
+        XCTAssertTrue(voiceState.waitForExistence(timeout: 8))
         capture("card")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         select("Armenian")
