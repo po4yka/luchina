@@ -1,5 +1,5 @@
 {
-  "content": "f7b8488219d6a2b6",
+  "content": "c6f9b8d5a50ca938",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -627,6 +627,209 @@
         {
           "text": "Step 5, both, minor: For a hold around the body from behind, the card omits the simpler options in the sources: drop your weight, stomp on the attacker's feet, or bend the fingers back. A person who cannot balance on one leg for a rear kick gets no alternative in this step.",
           "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "f7b8488219d6a2b6",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The advice to wait for a better moment if you see no chance now has no exception for a person who cannot breathe. A person who is being choked can read it as advice to wait, although step 5 and the source require immediate action to get air.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, major: The card covers only a choke with a bent arm from behind. The source also gives a release from a choke with the hands, from the front or from behind (arms straight up outside the hold, then turn swiftly), and the card neither gives it nor says that the elbow technique does not apply to that hold.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The words 'also if you still cannot breathe' / 'даже если дышать всё ещё не получается' are not in the source. The source makes air the most important thing and puts the kick after it; it does not say what to do if the chin tuck fails.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The life-saving choke release is at the end of a long paragraph, after details about kick direction and a different hold. A frightened reader who is looking for help with a choke can miss it; it would be clearer as its own step.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, ru, minor: In 'схватитесь за локоть нападающего и сильно тяните его вниз' the word 'его' can mean the elbow or the attacker. A reader can try to pull the attacker down; the English 'pull it down' is clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, en, minor: 'Kick back at the knee' can be read as 'kick in return' and not as 'kick backwards'. The Russian 'бейте ногой назад' gives the direction clearly; step 6 has the same problem with 'hit back at the nose'.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 7, both, minor: The claim that this can severely injure the eyes is not in the cited eye passages. They mention pain, effectiveness and temporary interference with vision, so the warning is plausible but has no direct support.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: 'But keep your balance' is not in the cited nose passages. The source says to put the whole body weight into the blow and gives no such limit.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: The statement that this blow is mainly for a male attacker is an inference. The cited passages assume a male attacker but do not state this limit.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The card says to wait for a better moment but omits how a source says to create one: in the phase when the attacker tries to exhaust the victim, pretend to comply, because the grip can loosen and resistance can waste energy.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 10, both, minor: The instruction to go to a safe place is not in the passages cited for this step. It is in the avon source, which this step does not cite.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The statement that the limits in the law can be different in each country has no support in the cited passages, which describe only the rules for intruders in a home in Great Britain. The statement is reasonable, but it is uncited.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The card describes a choke in step 5 but does not tell the reader to get medical help after a choke or an injury. No given source contains this advice, so it would need a new source.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, both, minor: 'Practise without contact' is not in the sources. The source recommends frequent practice alone, with friends or in front of a mirror, and does not say to avoid contact.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "abbe54c85f2babad",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The step says 'free your neck at once' but gives no method. The only method on the card is for an arm around the neck from behind (step 5), so a reader who is choked with two hands from the front or back gets no release, although both sources give one.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, major: The test 'If you can breathe and see no chance now, wait' can be dangerous when the neck is squeezed: pressure on the sides of the neck can cause loss of consciousness while the person can still breathe. The sources do not make waiting depend on breathing; the card should say to free the neck at once whenever it is squeezed.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: 'also if you still cannot breathe' / 'даже если дышать всё ещё не получается' is not in the source. The source puts air first and the kick after it, and does not say to go on to the kick without air.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The release from a choke, the most urgent situation on the card, is in the second half of a long step that starts with 'Knee'. A frightened reader who looks for help with choking can miss it, and step 2 does not point to it.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: There is no fallback if the choke or body hold release fails or there is no room to kick, for example in a car. Both sources give one: bend back the attacker's fingers.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages do not support the sentence about freeing the neck when you cannot breathe. The support is in the Portland choke hold passages, which this step does not cite.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 10, both, minor: The cited legal source covers only force against intruders inside a home in Great Britain. The card uses it for an attack in any place and any country without saying so.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: 'The limits in the law can be different in each country' is not stated in any cited passage. The gb page describes only one country's rule.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: Step 1 says to call the police, but step 10 says to call the emergency number (en) or 'экстренную службу' (ru). The source says police, and the Russian does not say which service, so the reader can be unsure whom to call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: 'practise without contact' / 'тренируйтесь без контакта' is not in any source. The sources recommend a class and much practice, also with friends, but do not give this condition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: 'but keep your balance' is an addition that the cited passages do not give for this blow. The source says to put the whole body weight into it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: 'mainly for a male attacker' is an inference. The cited passages assume a male attacker but do not state this limit.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The advice to wait omits how to wait. The source says that fighting when the attacker is exhausting the victim can waste energy, and that pretending to comply can make him loosen his grip.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c6f9b8d5a50ca938",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The release from a two-hand choke is given only for a person who stands. A person choked while lying, sitting in a car or pressed against something is told to free the neck at once but gets no method, although the source gives a fallback for this case (bend the attacker's little fingers back).",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: The step does not say what to do after the arms-up release breaks the hold. The source says that the release gives time to run or to attack further, so a frightened reader can stop after the move and be grabbed again.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: For an arm around the neck from behind, the most urgent case, the reader is sent to another step, where the instruction is in the second half of a long paragraph about knee kicks. A person who looks for choke advice can miss it.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The instruction not to wait when the neck is squeezed, even if the person can still breathe, is not in any cited passage. It is an addition that is reasonable for safety, but the listed sources do not support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The card tells the reader to kick back at the knee also if they still cannot breathe. The source puts air first and the kick after it, and does not give this extra condition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The condition to keep your balance during the palm strike is not in the cited passages, which say only to throw the whole body weight into the move. The addition is sensible but has no source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 7, both, minor: The statement that this can severely injure the eyes is not in the cited passages. They speak of pain and at least temporary interference with vision.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 8, both, minor: For a hold from behind with the arms held, this step gives only the groin blow. The source names the knee as the other available target in the same hold and calls the groin attack often not effective, so the step should also point to the kick back at the knee.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 9, both, minor: The sentence about carrying a knife or a weapon stands under the opening words \"Things that can help\". A reader can understand that a knife is a recommended aid if the local law permits it, which no given source recommends.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 10, both, minor: The general limits on force cite a page that covers only intruders inside the home in the United Kingdom. The card applies them to every place and country, so the cited passage supports the rule only in part.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 10, both, minor: The card describes a squeezed neck and severe blows, but the last step does not tell the reader to get medical help after the attack. No given source covers this, so it is a gap in both the card and its sources.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Scope, both, minor: The advice to practise without contact has no support in the given sources. The sources ask for frequent practice, alone or with friends, and do not mention contact.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Scope, both, minor: English says \"if possible in a class\", but Russian says \"лучше на занятиях\" (preferably in a class). The strength of the advice is slightly different.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The step tells the reader to shout loudly and not to stop, and then to talk their way out and gain time, without saying that these are alternatives for different situations. A frightened person can see a contradiction, most of all with an armed attacker.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, en, minor: In \"shout loudly for help and for someone to call the police, and do not stop\", it is not clear if \"do not stop\" means shouting or running. The Russian text has less ambiguity.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card has no release from a wrist grab, although two of its sources give one and it is a common hold. A reader who is held by the wrist gets only blows.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
+        },
+        {
+          "text": "Step 2, both, minor: The card gives nothing for a person who is pinned on the ground, although a cited source describes how to turn over from this position. All techniques in the card assume that the reader stands.",
+          "resolution": "No change. The guide on how to break free gives the releases for this hold. This guide is about blows."
         }
       ]
     }

@@ -1,5 +1,5 @@
 {
-  "content": "622d6a9f0b927b58",
+  "content": "a45f967f7db5f6b8",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -454,7 +454,7 @@
         },
         {
           "text": "Step 1, both, major: People followed by an unknown vehicle receive the general walking instructions first. They may try crossing the street or reaching a shop before discovering the requirement to call immediately in step 4.",
-          "resolution": "Corrected in the text from the cited passage."
+          "resolution": "No change. A person on foot also needs a place with people if a vehicle follows. The vehicle step adds the immediate call."
         },
         {
           "text": "Step 1, both, minor: A busy or well-lit place matches PSNI, but Toronto specifies a place that is both well lit and populated. The card gives no preference to a place with both features, so someone might choose an empty illuminated area.",
@@ -583,6 +583,273 @@
         {
           "text": "Interface, both, minor: The unqualified “Checked on” label beside a warning that the content has not been professionally reviewed may be mistaken for expert verification. The supplied dates establish no such review.",
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "622d6a9f0b927b58",
+      "findings": [
+        {
+          "text": "Step 1, both, major: The first sentence sends a person on foot who is followed by a vehicle past steps 1 to 3 to step 4. Step 4 says only to get away quickly and names no destination, so this reader misses the advice to go to a place with people and ask them for help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: \"The advice for this below\" / \"к совету об этом ниже\" gives no step number, and two different steps apply (4 on foot, 5 driving). A frightened reader must search for the correct one and can stop at the wrong one.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, ru, minor: The Russian says \"за вами едет машина\" (a car drives behind you), but the English says \"a vehicle follows you\". The Russian leaves out motorcycles and other vehicles that its own scope names, and it can describe an ordinary car behind the reader.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The card requires a place with people and makes light only a preference. The cited PSNI passage accepts a busy place or a well-lit area, so a reader with no people nearby is not told that a well-lit area is the alternative.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The limits \"look at the traffic and do not lose time on this\" are not in the cited passages. They are sensible, but they are the card's own addition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: \"You can call on the way\" is not in the cited passages, which say to get to a safe location and call for help. Another given source warns that talking on the phone reduces awareness of nearby problems, and the card warns only about traffic.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The advice for a park or other isolated area is missing: use the presence of a passerby, turn towards the follower and ask loudly if they are following you. The card gives no specific advice for isolated places, where the reader is most exposed. If the omission is deliberate because confrontation has a risk, it needs a decision.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The source says an occupied home, but the card says \"someone else's home\" / \"чужом доме\". The condition that people are there is only implied, and a frightened reader can lose time at an empty house or think that they should enter a stranger's home.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The source says to avoid using an enclosed telephone box, but the card makes this an absolute prohibition. A reader without a mobile phone gets no alternative way to call, for example to ask people in a shop to call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The condition \"or if you feel threatened by a driver\" is not clearly limited to people on foot. A reader who is driving and feels threatened by another driver can apply \"get away as quickly as you can\", which conflicts with the calm, slow driving in step 5 and can cause dangerous speed.",
+          "resolution": "No change. The step for drivers tells them to stay calm, and the first step sends drivers directly to it."
+        },
+        {
+          "text": "Step 4, ru, minor: \"За вами едет незнакомый транспорт\" is unnatural, and \"транспорт\" alone often means public transport. \"Незнакомая машина или другой транспорт\" is easier to understand under stress.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: A driver who is alone is told to contact the police at once and also not to hold the phone, but the card does not say how to call, for example hands-free or by voice. The reader can give up the call or stop the car, against the advice to keep moving.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: \"If someone is with you, let them call\" and \"do not hold the phone in your hand while you drive\" are not in either cited passage. No given source supports these two sentences.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The source says to make sure that the doors and boot are locked, but the card gives an instruction to lock the trunk. In a car without central locking, a frightened driver can stop and get out to do this. The card does not say to stay in the car.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card says not to drive home but gives no other destination if no open police station is near or known. The driver has no next action except to keep moving.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: \"Even if you know few details\" / \"даже если деталей мало\" is not in the cited passages. They only say to write down details and report.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The last sentence is hard to read in both languages (\"Do not wait until then with the emergency call\", \"Не откладывайте до этого экстренный звонок\"). \"Then\" / \"до этого\" has no clear reference, and a direct sentence such as \"Call the emergency number first, before you write anything down\" is safer.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Title, ru, minor: \"Вас преследуют\" can also mean persecution or long-term harassment, so it is wider than \"Someone is following you\". Both titles also state a fact, while the scope and the sources cover a person who only suspects it.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card has \"medical\": true, so the app can show \"Not reviewed by a medical professional\" / \"Не проверено медицинским специалистом\". The card has no medical content, so the label can confuse the reader or reduce trust in police advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "7a5a8cc660d0635b",
+      "findings": [
+        {
+          "text": "Step 5, both, major: Step 1 sends drivers directly to this step, so they skip step 2, the step that tells everyone to call the emergency number. This step says only \"Contact the police\" / \"свяжитесь с полицией\", so a driver can look for an ordinary police number instead of calling the emergency number.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, major: The sources tell the driver to call the police immediately, with no condition. The card tells a lone driver to use only hands-free or voice and not to hold the phone, and gives no option if hands-free is not available, so that driver can decide not to call at all. No given source supports the hands-free and passenger advice.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, major: The card tells a person who is driving to go to advice further down, which means that they scroll and read a phone while they drive. Nothing tells the driver to let a passenger read it, and the warning not to hold the phone comes only in step 5.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, en, minor: In English, the second \"or if you feel threatened by a driver\" can stand apart from \"on foot\", so a driver threatened by another driver can apply \"Get away as quickly as you can\" and drive too fast. In Russian, \"Если вы идёте пешком\" more clearly covers both cases, so the two languages differ.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The scope includes a person who feels threatened by a driver, also while driving, but step 4 is for people on foot and step 5 speaks only of \"if you are driving\" without this case. A driver who is threatened but not followed has no clear step.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The source says to make sure that the boot is locked. The card says \"lock all doors and the trunk (boot)\" / \"заприте двери и багажник\", and a frightened driver can understand that they must stop and get out to lock it.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The card omits the Toronto advice for a park or other isolated area: use the presence of a passerby, turn to the follower and ask loudly \"Are you following me?\". The card has no advice for an isolated place. If the omission is deliberate because confrontation can be dangerous, this is acceptable.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: PSNI gives a busy place or a well-lit area as alternatives. The card requires a place with people and makes light only a preference, so a person with no people near at night does not learn that a well-lit area is also a valid target.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The advice that a person on foot can call on the way is not in the cited passages. PSNI gives the order as go to the place and call, and ProtectUK warns that talking on the phone reduces awareness of danger nearby.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: \"Get away as quickly as you can\" / \"Как можно быстрее уходите\" gives no direction. A frightened person can run into an empty street or into traffic; the step does not repeat that the target is a place with people.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card gives the police station only \"if you can\" and forbids driving home, but says nothing about where to go if no open station is near. The driver can be left without a destination. The sources have the same gap.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 5, both, minor: The condition \"when the traffic lets you\" / \"если позволяет движение вокруг\" is not in the source, which says to keep moving without a condition. It is a reasonable safety addition, but the cited passage does not support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: PSNI says to avoid an enclosed telephone box. The card changes this to an absolute \"Do not go into\" / \"Не заходите\", which can stop a person without a phone from using the only means to call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: English asks for a home \"where you see that people are in\", Russian for a home \"где точно кто-то есть\" (where someone is definitely in). The Russian condition is stricter and does not tell the reader to judge by what they see.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: English says \"ask for the police\" (the service), Russian says \"попросите прислать полицию\" (ask them to send the police). The meaning is slightly different; the same difference is in step 4.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, ru, minor: English says \"lock all doors\", Russian says only \"заприте двери\"; \"все\" is used only for the windows. A driver can check only their own door.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The phrase \"even if you know few details\" / \"даже если деталей мало\" is not in the cited passages. They ask the reader to record and report, but do not say that few details are enough.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The warnings to look at the traffic and not to lose time on the check are not in the cited passages. They are sensible, but the support list does not cover them.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The first step has five sentences and starts with an instruction for drivers. A frightened person on foot must read past it to find the action that matters: go to a place with people.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked \"medical\": true, so the app can show \"Not reviewed by a medical professional\" / \"Не проверено медицинским специалистом\". The card has no medical content, so the label can confuse the reader or make correct safety advice look doubtful.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The card gives 2026-12-27 as the publication date of the PSNI, Toronto and Long Beach pages, the same as the check date. The supplied page texts show no publication date, so this claim has no support.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "a45f967f7db5f6b8",
+      "findings": [
+        {
+          "text": "Step 5, both, minor: English says \"use a hands-free or voice call\", but Russian says to call by voice command or on speakerphone. \"Voice call\" normally means any ordinary phone call, so the English wording is unclear and does not match the Russian.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The advice to let a passenger call, to use hands-free, not to hold the phone, and to drive to a place with people and call there is not in either cited passage. The sources only say to contact the police immediately and to drive to a police station if possible.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: A driver who is alone and has no hands-free is told to delay the call until arrival at a place with people, while both sources tell the driver to call immediately. The card also does not say what to do on arrival, for example to stay in the locked vehicle while calling, so the reader may get out next to the follower.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card gives two destinations, \"a place with people\" and then \"the nearest open police station\", without saying which has priority. A frightened driver can be unsure where to go; the sources name only the police station.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The card opens by sending drivers to \"the advice for drivers below\" without a step number, and that advice is only in step 5. Step 4 also mentions a driver and a vehicle but is for pedestrians, so a frightened reader can stop at the wrong step.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The driver is told not to read while driving and to let a passenger read, but a driver who is alone gets no instruction in this step. The key actions (keep moving, lock the doors, call, do not go home) are not given here, so a lone driver may read at the wheel or stop.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The step sends everyone \"in a vehicle\" to the driver advice, but step 5 starts with \"If you are driving\". A passenger without control of the vehicle, for example in a taxi or bus, gets no matching advice.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The source offers a busy place or a well-lit area as alternatives, but the card requires a place with people and makes light only a preference. A reader with no populated place nearby gets no fallback to a well-lit area.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: \"You do not have to be sure\", \"look at the traffic\" and \"do not lose time on this\" are not stated in the cited passages. They are sensible additions, but the sources do not support them directly.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The street-crossing check is given to every pedestrian, also one followed by a vehicle, because the step does not direct that reader to step 4. Crossing in front of a following vehicle can add danger, and the PSNI vehicle passage does not give this check.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The Toronto advice for a park or other isolated area is omitted: when a passerby is present, turn to the follower and ask loudly if they are following you. The omission may be deliberate because this is confrontational, but the card gives no other advice for an isolated place.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, ru, minor: English \"go straight to the nearest place\" can mean by a direct route, as in the source, but Russian \"сразу идите\" means only \"go immediately\". The idea of going directly is lost in Russian.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages do not say that you can call while walking or that you must look at the traffic. PSNI says to go to the busy or well-lit place and call the police.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: English says \"where you see that people are in\", but Russian says \"где точно кто-то есть\" (where someone is definitely in). The English is also awkward and can be hard to understand under stress; \"where you can see that someone is home\" would be clearer.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The source says to call the police immediately when an unknown vehicle follows you, but this case appears only in step 4, after the shop, home and telephone box advice. A pedestrian followed by a vehicle reaches the most relevant actions late: get away quickly, shout, use an alarm.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: Step 2 tells the reader to shout if in immediate danger and people are near, while step 4 tells the reader to shout without any condition. The sources differ in the same way, but on one card the reader can be unsure when to shout.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: \"Even if you know few details\" is not in either cited passage. The sources ask for the registration number and descriptions but do not say that a report with few details is useful.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Title, ru, minor: \"Вас преследуют\" can also mean long-term stalking or persecution, while the English title clearly means being followed now. A reader with a different problem may open this card, or a reader may not recognize the situation at once.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card has \"medical\": true although it contains no medical advice. If this flag makes the app show \"Not reviewed by a medical professional\", the notice is irrelevant here and can make a frightened reader doubt the safety advice.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: The \"published\" date for psni, toronto and longbeach is 2026-12-27, the same as the check date, but the supplied source texts show no publication date. If the app shows this date, it presents the day of checking as the day of publication.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
         }
       ]
     }

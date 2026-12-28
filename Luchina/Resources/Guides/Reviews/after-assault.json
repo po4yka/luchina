@@ -642,7 +642,7 @@
         },
         {
           "text": "Step 1, both, minor: The reader is told to give their location and then move elsewhere. The card does not say to tell the operator where they have moved, which could make it harder for responders to find them.",
-          "resolution": "Corrected in the text from the cited passage."
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
         },
         {
           "text": "Step 1, both, minor: For an assault during a robbery, the card omits the source's advice to prioritize personal safety over possessions and surrender the demanded item. This advice is specific to robbery and should retain that condition.",
@@ -763,6 +763,115 @@
         {
           "text": "Interface, both, minor: The checked-date label does not identify what was checked or by whom. Readers could mistake a source-check date for professional approval despite the separate medical and victim-support review disclaimers.",
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cc31f65eb19dcf95",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: \"For severe bleeding, first use the card\" can conflict with step 1, which says to call at once for a bad injury. A frightened reader cannot tell if the call or the bleeding card comes first.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 2, both, minor: No cited passage says that a doctor must examine you \"even if you see no injuries\". The sources ask for an examination after physical violence, for care and documentation, so this is an addition (a cautious one).",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The instructions for severe bleeding and for pressure on the neck have no support in the three cited passages. They depend fully on the other two cards, and step 1 does not name pressure on the neck as a reason to call.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The source says that in some places injuries can be documented anonymously and that this does not oblige you to report to the police. The card omits this, so a person who fears a police report can avoid medical care.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 2, ru, minor: English says \"Get medical help for your injuries\", but Russian says only \"Обратитесь за медицинской помощью\" and drops the injuries. Russian also adds \"в медицинские документы\", which English does not have.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: \"Do not wash anything\" / \"ничего не стирайте и не мойте\" can be read as a ban on washing a wound or yourself. The source speaks only about the home, and the card does not say that wound care comes first.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: \"Ask the police when you can do this\" is not in the cited list. The list only says to change nothing, clean nothing and put nothing away.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, en, minor: \"The clothes that you wore\" does not say when they were worn. It is clearer to say \"wore during the attack\"; the Russian \"которая была на вас\" has the same weakness to a smaller degree.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The source names the home, the computer and the phone as places where storage can be a problem. The card warns only about the phone and computer, so prints or a memory card at home are not covered in this step.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, minor: The source asks you to look for any skin changes and gives bruises and redness as examples. The card limits the check to these two signs.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, both, minor: The cited passages do not directly give two of the call conditions: that the attack \"can start again\" and that a person is \"badly injured\". The advice is sensible, but the listed conditions are a crime in progress, police needed quickly, an acute situation or children present.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, both, minor: The source says that the operator can stay on the phone until police arrive, if you want. The card does not tell the reader to stay on the line or that this is possible.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The step puts about eight items to report into one long sentence, and the location does not stand out. The source marks the location as extra important, because the operator cannot see where you call from.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The step starts with \"When you are safe\" and then says to ask witnesses for their contact details. By then the witnesses have usually left, and the source only says to name witnesses to the police, not to collect the data yourself.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 5, both, minor: The attacker's name is not in the cited lists of details to remember. The list also omits glasses, which the cited German police passage names as a noticeable feature.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The police report is step 6, and only there does the reader learn that the other steps need not be finished first. The German ministry list puts the police first, so a reader who follows the steps in order can report late.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: \"As soon as you can\" is not in the cited passages, which only say how and where to report. The nearest support is a different section of the Swedish page about a fast start of the investigation.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The source asks victims to tell the police if they think the attack was because of skin colour, origin, religion or sexual orientation. The card omits this from the list of things to tell.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: \"People whom you told about it\" / \"кому вы о нём говорили\" is unclear: \"it\" can mean this attack or only the earlier violence. The source means any threats or violence that you told a close person about.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The advice to report has no caution for a person who lives with the attacker or depends on them. In some regions a report can increase the danger, and the card does not suggest that this person first gets to a safe place or gets support.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 7, both, minor: \"If you cannot go home safely\" / \"Если домой возвращаться опасно\" does not cover a reader who is at home now with a dangerous attacker. The source names shelters and protected housing, which the card does not name.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: \"Hurt you in another way\" also includes sexual violence, but the card has no pointer to other help for it. A victim of sexual violence can think that these steps are complete.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Title, both, minor: \"After an attack\" / \"После нападения\" does not say that a person did it. In an emergency app it can also be read as an animal attack or, mainly in English, an air attack or a medical attack.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card gives 2026-12-27 as the \"published\" date of the toronto, proppk and bmj pages, the same as the check date. The supplied texts show no publication date for these pages, so the date is unsupported if the app shows it.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
+        },
+        {
+          "text": "Interface, ru, minor: The search terms differ between the languages: English has \"evidence\", but Russian has no word such as \"улики\" or \"доказательства\". \"Kicked\" / \"пнули\" is in the scope but not in the terms of either language.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
         }
       ]
     }

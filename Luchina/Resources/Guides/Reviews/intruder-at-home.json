@@ -1,5 +1,5 @@
 {
-  "content": "ac48c9c0a41ff435",
+  "content": "2373c6e3d0d40b07",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -325,7 +325,7 @@
         },
         {
           "text": "Step 3, both, minor: Steps 1 and 2 say \"call the police\", but step 3 says \"call the emergency number\" (\"позвоните в экстренную службу\"). A frightened reader can think that these are two different calls, and \"if you have not called yet\" becomes unclear.",
-          "resolution": "Corrected in the text from the cited passage."
+          "resolution": "No change. The two names lead to the same call, and the step on the call tells the reader to ask for the police."
         },
         {
           "text": "Step 4, both, minor: The cited passages do not say to ask for the police, give the address, or say whether the intruder is inside, only suspected, or gone. Polizei supports only the description of the offender and vehicle, and Indiana supports only having a script ready.",
@@ -450,7 +450,7 @@
         },
         {
           "text": "Step 3, both, major: The source refers to a designated safe room. The card substitutes any room that locks from inside and directs the reader to move there, although such a room may lack the communications equipment and supplies specified by Indiana.",
-          "resolution": "Corrected in the text from the cited passage."
+          "resolution": "No change. A person without a prepared room still needs a place to shelter. The last step tells the reader to prepare one."
         },
         {
           "text": "Step 3, both, major: The condition that the person can reach the room without meeting the intruder is an added rule. Avoiding a direct encounter does not establish that moving to the room is safe.",
@@ -571,6 +571,245 @@
         {
           "text": "Interface, ru, minor: «Включить звук снова» suggests that sound will be turned on successfully, whereas «Try the sound again» explicitly describes an attempt. The distinction matters when the interface has already reported a sound failure.",
           "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ac48c9c0a41ff435",
+      "findings": [
+        {
+          "text": "Step 6, both, major: The card says that children alone at home must call the emergency number first and then a trusted adult. The source gives no such order: it only says to teach children to call trusted adults, and separately to teach the household how to call the emergency number.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, major: The rule for children makes the call the first action during a break-in and does not mention leaving or going to the safe room. This conflicts with steps 2 and 3, where the reader calls only when it is possible without danger, so a child can stay near the intruder to make the call.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The step says to go into a room that can be locked or secured, but never says to lock or secure the door after entry. A frightened person can miss this action.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: \"Stay in the room until the police arrive\" comes after the branch for a person who could not reach a lockable room, so it is not clear which room is meant. That person can think that they must stay in an unsecured room even if a safe way out appears; the source limits this advice to the safe room.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, en, minor: \"Call the emergency number as soon as you can do it without danger, until you reach the police\" is unclear: it does not say to try again, and \"reach the police\" can mean to get to them physically. The Russian text clearly means to keep calling until someone answers.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The cited passages do not support the instruction to keep calling until the police answer, or the fallback to keep away from the intruder if no lockable room can be reached. Both are inferences by the author.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, ru, minor: \"Secure from the inside\" is translated as \"закрыть изнутри\", which can mean only to close the door. The Russian reader can choose a room whose door closes but cannot be held against an intruder; the same wording is in step 6.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passages do not directly say to leave at once if it is safe, or not to go and look. The German source says only not to get in the way and to call the police, and the Indiana source says only to practise escape routes in advance.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: The source says to inform the police immediately if there is a possibility, but the card delays the call until the reader has left and is out of danger. A person who can safely call from inside can lose time.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The cited passages do not support the list of what to say: ask for the police, give the address, say if you are inside, and say if the intruder is inside, only suspected, or gone. The sources give only a prepared script without its content and a description of the offender and vehicle.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: \"Do not go closer to see more\" is not stated in either cited passage. It is a safe inference from the warning not to get in the way, but it is not a sourced instruction.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The source says to let the police search the property, but it does not state the condition that you go in only when the police say that it is safe. The condition is a reasonable inference that the passage does not contain.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 1, ru, minor: \"Отойдите от дома в другое место\" can mean only to step back from the building, which is weaker than \"Go to another place, away from the home\". A reader can stay close to the entrance and meet the intruder on the way out.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: \"Never open the door to strangers\" has no exception for the police, who are strangers to the reader and whom step 3 tells the reader to wait for. A child or frightened person in a locked room can refuse to open to them, and the card does not say what to do when they arrive.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The preparation step omits the basic prevention advice to lock or secure windows and doors both when at home and when away, although the source gives it twice.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Interface, both, minor: The card has \"medical\": true, so the app can show \"Not reviewed by a medical professional\" although the card has no medical instruction. The notice is not relevant to a break-in and can make a frightened reader doubt the advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        },
+        {
+          "text": "Interface, ru, minor: The Russian interface uses the same word in \"Не проверено медицинским специалистом\" and \"Проверено %@\", so the two lines can look contradictory. English separates them as \"reviewed\" and \"checked\".",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "65dc335f1b90fac6",
+      "findings": [
+        {
+          "text": "Step 2, both, major: The source says to notify the police immediately if there is a possibility. The card moves the call to after the exit ('as soon as you are out of danger'), so a person who can call safely now may delay the call.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: Neither cited passage says 'If you can leave safely, leave at once'. Indiana only tells people to practise escape routes and to designate a safe room, so the priority of leaving over the safe room is the card's own inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: 'Do not go to look' is not stated in the cited passages. The source only says not to get in the way of a burglar that you notice and not to play the hero.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: Steps 2 and 3 speak only to one person and do not mention children or other people in the home. A frightened reader can leave without warning them or telling the police that they are still inside; the source plans for all household members.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 3, both, major: The call for help comes near the end of a long step, after the fallback for people who cannot reach a room. A person who has locked the door can stop reading at 'stay there until the police arrive' and wait without having called anyone.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The fallback 'If you cannot get to such a room, keep away from the intruder and leave when there is a safe way' and the condition 'without meeting the intruder' are not in the cited Indiana passages.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: 'If nobody answers, call again' has no support in any given source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The instruction to call as soon as possible rests on the polizei passage, but step 3 cites only Indiana. The cited passages do not say when to call during a break-in.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: Steps 1 and 2 say to call the police, but step 3 says to call the emergency number (RU 'экстренную службу'). In a region with a separate police number, the reader may not know which one to call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The cited passages do not list the address, whether you are inside, or whether the intruder is inside, suspected or gone. They support only a description of the offender and vehicle, and a prepared script with unspecified content.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: 'Do not go closer to see more' is not stated in either cited passage. It is a sensible inference from the advice not to get in the burglar's way.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, ru, minor: 'Назовите адрес дома' can be understood as the address of the building only, so a person in a flat may not give the flat number. English 'the address of the home' means the dwelling itself.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The source says to let the police search the property, but it does not say to enter only when the police say that it is safe. This stricter condition is an inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The card leaves out the source's advice to give the police a complete description and serial numbers of missing property. It is not urgent for safety, but the step already covers what to tell the police.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, ru, minor: Russian says 'уйти или спрятаться от постороннего' (leave or hide), but English says only 'get away from the intruder'. The option to hide is missing in English.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The sequence for children (first get away, then call the emergency number and an adult) is not in the source. Indiana only says that children should call trusted adults when adults are not at home, and it does not refer to a break-in there.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: 'Never open the door to strangers' matches the source, but the card has no exception for the police whom the reader has called. A child or frightened person in a locked room may not open to them, and the card does not say how to check who is there.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Title, ru, minor: 'В доме посторонний' can mean a stranger in the apartment building, not in the reader's own flat. The Russian scope and steps also use only 'дом', so a reader in a flat may not see that the card applies.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card is marked 'medical': true, so the app can show 'Not reviewed by a medical professional' although the steps give no medical advice. The notice can confuse the reader or reduce trust in correct police advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2373c6e3d0d40b07",
+      "findings": [
+        {
+          "text": "Step 2, both, minor: \"If you can leave safely, leave at once\" is not in either cited passage. Indiana only says to choose and practise escape routes and to use a safe room, so the priority of leaving over the safe room is the card's own decision.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 2, both, minor: \"Do not go to look\" is not stated in the cited passages. The polizei text only says not to stand in the burglar's way and not to play the hero after you notice him.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: \"If nobody answers, call again\" has no support in any given source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The fallback for a person who cannot reach a safe room (keep away, leave when there is a safe way, call later) is not in the cited passages. The condition \"if you can get there without meeting the intruder\" is also the card's own addition.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The step holds two different situations and many conditions in one long paragraph. A frightened person can miss the main actions (lock the door, call, stay) or read \"leave when there is a safe way\" as applying also after they locked themselves in.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The instructions to give the address, to say if you are inside, and to say if the intruder is inside, only suspected or gone are not in the cited passages. The sources support only a description of the offender and vehicle, and a prepared script.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: \"Do not go closer to see more\" is not stated in the cited passages. It is a reasonable inference from the advice not to confront the burglar, but not a sourced claim.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: \"Go in only when the police say that it is safe\" is stronger than the source, which says to let the police search and then speaks about entering. It does not state that the police must give permission.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: The step is written only for a person who is outside (\"Go in only when...\") but does not say so. A person who is locked in a room under step 3 can be unsure if it applies to them.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The card omits the source's advice to prepare a full description and serial numbers of missing property for the police. This is not urgent for safety.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: The order for children, \"first get away or hide from the intruder, then call the emergency number and an adult\", is not in the source. The source only says to teach children to call trusted adults when adults are not at home, and to teach the household to call 911.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The preparation step omits the source's basic advice to lock or secure windows and doors both when at home and when away.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 6, both, minor: \"Never open the door to strangers\" matches the source, but the card gives no exception for the police it tells the reader to call. A child or a frightened person who is sheltering can refuse to open to the police.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: \"Important numbers\" / \"важные номера\" does not say that these are phone numbers of contacts. The source is explicit.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, ru, minor: English \"home\" includes an apartment, but Russian \"дом\" can also mean the whole apartment building. For a person in an apartment, \"проник к вам в дом\" here and \"в дом кто-то проник\", \"Уйдите от дома\" and \"проверит дом\" in steps 1 and 5 can be read as the building, not the apartment.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Scope, both, minor: The construction \"or you think so: you are inside, or you just came back\" / \"или вы так думаете: вы внутри или только что вернулись\" is hard to parse. The text after the colon can be read as what the person thinks, not as the two situations that the card covers.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Interface, both, minor: The card has \"medical\": true, so the app possibly shows \"Not reviewed by a medical professional\" on a card with no medical instruction. This can confuse the reader or reduce trust in the police-based advice.",
+          "resolution": "No change. The guide format sets this field for each guide, and the app shows the same notice on all of them."
         }
       ]
     }

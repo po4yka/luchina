@@ -1,5 +1,5 @@
 {
-  "content": "06273a818b30bd94",
+  "content": "52365d0040918ead",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -463,6 +463,184 @@
         {
           "text": "Step 6, both, minor: The singular “the bank” and «в банк» can suggest that notifying one bank is sufficient when stolen cards came from several institutions.",
           "resolution": "Corrected in the text from the cited passage."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "06273a818b30bd94",
+      "findings": [
+        {
+          "text": "Step 3, both, major: The order is confusing: get to safety first, then \"do the next step first\" if someone is badly injured, then call. Step 4 only says to get medical help and does not say to call an ambulance, so a frightened reader can jump between steps and delay the emergency call, which both sources put immediately after the robbery.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 4, both, minor: Step 3 sends the reader here if \"someone\" is badly injured, but the first sentence of step 4 covers only \"you\". A reader who helps an injured companion gets no instruction except for severe bleeding.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: The step tells the reader to ask only for the police. It says to report injuries but not to ask for an ambulance, which can delay medical help where police and ambulance are separate services or numbers.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 1, both, minor: The card omits the Toronto advice to make noise and shout to create witnesses and deter the robber, although the source lists it under \"ALWAYS\". If the omission is deliberate because shouting can provoke the robber, that decision needs confirmation.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The card limits compliance to giving up things. Long Beach gives the wider advice to cooperate and comply with the robbers' demands, so an instruction such as to stay still or move away is not covered.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 1, ru, minor: In \"запомните, как он выглядит\" the pronoun \"он\" has no antecedent, because the Russian step never names the robber. English says \"what the robber looks like\"; use \"как выглядит грабитель\".",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, ru, minor: \"Попросите позвонить других людей\" has an awkward word order and can be misread at first as a request to phone other people. \"Попросите других людей позвонить\" matches the English and is clear.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 3, both, minor: \"As soon as you can\" / \"Как можно скорее\" is weaker than the \"immediately\" that both cited sources use for the call.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: Neither cited passage supports asking other people to call if the phone was stolen, or telling the operator what happened and if someone is injured. The advice is sensible but has no source here.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: English says \"Call the emergency number\" and Russian says \"позвоните в экстренную службу\" (call the emergency service). The action is the same, but the wording differs.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The cited passage says only to seek medical attention if injured. \"At once\", \"Do not wait until the police arrive\" and the severe bleeding instruction are not in any given source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: \"Do not wait until the police arrive\" can seem to contradict step 3, \"Wait for the police in a safe place\". An injured reader can think that they must leave the safe place to find help.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 2, both, minor: The source limits this advice to chasing the suspect out of a business or home, and the card applies it to every place. The wider rule is safe, but the passage does not fully support it.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, both, minor: \"Build\" / \"телосложение\" and \"what was taken\" / \"что забрали\" are not in the source lists. Long Beach supports them only in general terms.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, ru, minor: The last Russian sentence is hard to parse: \"были ли у них оружие и транспорт и какие и в какую сторону скрылись\" chains three questions with \"и\". The English is clearer; split the Russian into two sentences.",
+          "resolution": "Corrected in the text from the cited passage."
+        },
+        {
+          "text": "Step 6, both, minor: The source tells the reader to notify financial institutions and agencies about stolen documents and lists only identity documents. It does not mention bank cards or the bank that issued each card, so the first sentence is an inference.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The step gives no urgency and does not say to ask the bank to block the cards, so a reader can delay while the robber uses them. The given sources do not state this either.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "52365d0040918ead",
+      "findings": [
+        {
+          "text": "Step 1, both, minor: The card omits the advice to make noise and scream or yell to create witnesses and deter the robber, which Toronto puts in its ALWAYS list. The omission may be deliberate, because noise can conflict with compliance and only this source gives it for a robbery.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The card tells the reader only to give up things, but Long Beach tells the reader to cooperate and comply with the demands in general. A reader does not learn what to do about a demand that is not for an item.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: During the robbery the card asks the reader to remember only what the robber looks like. Toronto also asks for a mental note of the direction of travel, the time, weapons and vehicles; the card names these only in step 5, when they can be forgotten.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Step 1, both, minor: The supplied Toronto text is cut in the middle of its NEVER list, so the card cannot be checked against the full list of prohibitions. A missing prohibition is possible.",
+          "resolution": "No change. The full page of the source was read on 2026-12-28. The list also says not to chase and not to use a weapon, and the guide says both."
+        },
+        {
+          "text": "Step 2, both, minor: The cited passage limits the advice to not chasing the suspect out of a business or home. The card applies it to every robbery, including on the street; this is sensible but wider than the source.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The card changes the order: a person who is not safe must first reach a safe place and then call. Toronto says to call immediately and find a place of safety until police arrive, and Long Beach says to call immediately, so neither cited passage supports safe place first and the call can be delayed.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: The advice to ask other people to call if the phone was stolen is not in the cited passages. The nearest text in Toronto is prevention advice to carry the phone and keys separately.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, both, minor: The instructions to ask for an ambulance and to say what happened and who is injured are not in the cited passages. Toronto says only to call and, separately, to seek medical attention.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 3, ru, minor: English says \"injured\", but Russian \"пострадавшие\" and \"кто пострадал\" can also mean any victim of the crime. A robbed person without an injury can think that an ambulance is necessary; \"раненые\" or \"есть травмы\" is more exact.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 3, both, minor: English says to call \"the emergency number\", but Russian says to call \"экстренную службу\" (an emergency service). Where police and ambulance have separate numbers, the two texts can lead to different actions.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The severe bleeding instruction has no support in the cited passage, which says only to seek medical attention if injured. No given source mentions bleeding.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: No given source says that medical help must not be put off because of the police.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 4, both, minor: \"Do not put this off because of the police\" / \"Не откладывайте это из-за полиции\" is unclear. A frightened reader can take it as a warning about the police or as a reason not to wait for them; say directly that the reader must not wait for the police before getting medical help.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 4, both, minor: The severe bleeding instruction comes after the call and after \"Wait for help in a safe place\". A reader who follows the steps in order can start bleeding control late, although the text says \"at once\".",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: \"As soon as you are safe, write down everything\" does not say that the call comes first. A reader who opens this step can write notes before the call; Long Beach puts the immediate call first.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 5, both, minor: The cited passages do not name \"build\" or \"what was taken\" as details to record. These are small additions to the lists in the sources.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 5, ru, minor: \"когда и что забрали\" can be read as when and what they took, while English lists the time of the event and the stolen things as separate items. A comma or \"время\" makes the list clear.",
+          "resolution": "No change. The difference is small and does not change what the reader does."
+        },
+        {
+          "text": "Step 6, both, minor: The cited passage does not mention bank cards or the banks that issued them. It says to notify financial institutions and government agencies of stolen documents, with identity documents as examples.",
+          "resolution": "No change. This is a precaution or a conclusion of the guide. The source does not state it in these words."
+        },
+        {
+          "text": "Step 6, both, minor: The step gives no time for telling the bank and does not say to block the cards. A reader can delay while the robber uses them; the given sources do not state this either.",
+          "resolution": "No change. The guide leaves out this detail on purpose to stay short in an emergency."
+        },
+        {
+          "text": "Interface, both, minor: \"Checked on\" / \"Проверено\" can appear on the same card as \"Not reviewed by a medical professional\" / \"Не проверено медицинским специалистом\". Russian uses the same word for both, so a reader can take the source check date as a review of the medical content.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, both, minor: All three sources have a \"published\" date of 2026-12-27, the same as the check date, but the supplied pages show no publication date. If the app shows this date, it makes the sources look newly published.",
+          "resolution": "No change. For a page without a printed date, the field contains the date of the check."
+        },
+        {
+          "text": "Interface, both, minor: English \"Luchina guide\" and Russian \"Карточка «Лучины»\" (Luchina card) use different terms for the same item, while step 4 in English calls such an item a \"card\".",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
+        },
+        {
+          "text": "Interface, ru, minor: \"Try the sound again\" is a new attempt after a failure, but \"Включить звук снова\" means turn the sound on again and does not say that the attempt can fail.",
+          "resolution": "No change in this guide. The text belongs to the interface of all guides."
         }
       ]
     }
