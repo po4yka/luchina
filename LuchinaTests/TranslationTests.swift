@@ -6,6 +6,13 @@ private let app = AppLocale(language: .english, region: "US")
 
 @MainActor private final class Calls { var texts: [String] = [] }
 
+private struct EchoModel: AnswerModel {
+    func write(_ prompt: any ModelPrompt) async throws -> String {
+        let names = ["English", "Georgian"].filter(prompt.instructions.contains)
+        return (names + [prompt.text]).joined(separator: " ")
+    }
+}
+
 @MainActor @Suite struct TranslationTests {
     private let calls = Calls()
 
@@ -39,6 +46,39 @@ private let app = AppLocale(language: .english, region: "US")
         await translator.check("en", "ka")
         await translator.translate("Hello", from: "en", to: "ka", app: app)
         #expect(translator.pair == pair && translator.output == .none && calls.texts.isEmpty)
+    }
+
+    private func withModel(_ pair: Translator.Pair, isLowPower: Bool = false) throws -> Translator {
+        let manifest = try PackageManifest.read(TestPackage(id: "model.test", type: "model", files: ["a": Data("a".utf8)], changes: ["memory": 1]).manifest, app: "9.0.0")
+        let package = InstalledPackage(manifest: manifest, folder: .temporaryDirectory)
+        let host = AnswerModelHost(conditions: .init(isLowPower: { isLowPower }, heat: { .nominal }, isInBackground: { false }), open: { _ in EchoModel() })
+        let calls = calls
+        return Translator(system: .init(status: { _, _ in pair }, translate: { text, _, _ in calls.texts.append(text); return text }), host: host, model: { package })
+    }
+
+    @Test func theModelTranslatesOnlyAPairThatIOSDoesNotHave() async throws {
+        let model = try withModel(.unsupported)
+        await model.check("en", "ka")
+        await model.translate(" Where is the station?", from: "en", to: "ka", app: app)
+        #expect(model.pair == .model && model.output == .done("English Georgian Where is the station?") && calls.texts.isEmpty)
+        for pair in [Translator.Pair.ready, .needsDownload] {
+            let system = try withModel(pair)
+            await system.check("en", "de")
+            #expect(system.pair == pair)
+        }
+        await model.check("ka", "ka")
+        #expect(model.pair == .unsupported)
+    }
+
+    @Test func theModelGetsNoUrgentTextAndStopsInLowPowerMode() async throws {
+        let model = try withModel(.unsupported)
+        await model.check("en", "ka")
+        await model.translate("My father has chest pain", from: "en", to: "ka", app: app)
+        #expect(model.output == .urgent)
+        let paused = try withModel(.unsupported, isLowPower: true)
+        await paused.check("en", "ka")
+        await paused.translate("Where is the station?", from: "en", to: "ka", app: app)
+        #expect(paused.output == .paused(.lowPower))
     }
 
     @Test func oneLanguageIsNotAPair() async {

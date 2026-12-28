@@ -1,6 +1,6 @@
 # Answers
 
-A question gives the best passages of the visible guides and the installed books. Each passage shows its source and opens its exact place. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and no real model ran. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. A release has no library for a model, so it offers no download of a model, shows no button for a generated text and promises none.
+A question gives the best passages of the visible guides and the installed books. Each passage shows its source and opens its exact place. This part needs no language model. A language model is an optional package that can write a short text from these passages. LUC-076 and LUC-077 are partial: the search does not reach the targets of the specification, see [Evaluation](#evaluation), and Gemma did not run in the app yet. For this reason, a release does not show this screen. `AnswerRelease.languages` has the languages whose measured numbers reach all four targets, and it is empty. A debug build shows the screen in all languages. The normal search, the search in books and the guides do not depend on this list. A release offers the download of a model only for the [translation](TRANSLATION.md#pairs-without-ios) and shows no button for a generated text.
 
 ## Order
 
@@ -67,7 +67,7 @@ The search compares words, not meaning. A passage with the words of the question
 
 ## Rules for a generated text
 
-The app writes a text only when the user taps "Write a short answer". The button is only there in a build with a library for a model, if a model package is installed and there is sufficient evidence.
+The app writes a text only when the user taps "Write a short answer". The button is only there if a model package is installed and there is sufficient evidence.
 
 | Rule | How the app applies it |
 | --- | --- |
@@ -87,9 +87,13 @@ This check has limits. It cannot find a false statement that is in the book itse
 
 ## Model package
 
-A model is a package of type `model` with the format of [Packages](PACKAGES.md). The package screen shows the size, the license, the source and the memory that the iPhone must have. An iPhone with less memory cannot start the download. A version without a library for a model does not show a model in the list. The user can remove the model. The search, the guides and the emergency numbers work without it.
+A model is a package of type `model` with the format of [Packages](PACKAGES.md). The package screen shows the size, the license, the source and the memory that the iPhone must have. An iPhone with less memory cannot start the download. The user can remove the model. The search, the guides and the emergency numbers work without it.
 
 [AnswerModelHost](../Luchina/Features/Answers/AnswerModel.swift) opens the model for an answer. It stops the work and frees the memory in low power mode, at a serious or critical temperature, in the background, after a memory warning, and when the user leaves the screen.
+
+[GemmaModel](../Luchina/Features/Answers/GemmaModel.swift) runs the file `model.litertlm` with LiteRT-LM on the processor. The graphics chip is faster, but needs more than twice the memory. The input and the output together have at most 4096 tokens. If a text reaches this limit, the app shows an error and not the incomplete text. The library writes its cache into the folder `Cache` of the installed version, so the removal of the package also removes the cache. The size of the cache with Gemma is not measured. The native log of the library is off, because it could contain a text of the user. The Swift files of the library log only error descriptions. The file of the library that can download models is not in the app.
+
+The same model translates pairs that iOS does not have, see [Translation](TRANSLATION.md#pairs-without-ios). Each screen frees the model when the user leaves it, opens Urgent or starts a recording. All screens together have at most one model in the memory. The library cannot stop while it opens the file, so then the memory is free only after that. After a complete text, the model stays in the memory for the next one.
 
 In a debug build, a package with the file `stand-in.txt` starts a stand-in. It is not a language model: it repeats the first sentence of each passage, so that the tests can use the complete way from the download to the screen. A release build does not contain it.
 
@@ -113,7 +117,7 @@ The selection is Gemma 4 E2B with LiteRT-LM. [Models](MODELS.md) describes its p
 - The Apple model has no Russian, Polish, Ukrainian and Georgian, so it cannot be the only model.
 - The smaller models have no published numbers for an iPhone, and no page gives their quality in our languages.
 
-No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its quality in each language is unknown until a test. The library adds about 50 MB to the app, so the app does not contain it before a real model ran.
+No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its quality in each language is unknown until a test. The library is a framework of 51 MB for the iPhone. The owner accepted this size on 28 December 2026, before Gemma ran in the app.
 
 ## Evaluation
 

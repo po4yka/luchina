@@ -28,6 +28,8 @@ packages:
     exactVersion: 7.1.0
   RouteLibrary:
     path: Packages/RouteLibrary
+  LanguageLibrary:
+    path: Packages/LanguageLibrary
 targets:
   Luchina:
     type: application
@@ -56,6 +58,8 @@ targets:
       - sdk: libc++.tbd
       - package: MapLibre
       - package: RouteLibrary
+      - package: LanguageLibrary
+        product: LiteRTLM
     settings:
       base:
         TARGETED_DEVICE_FAMILY: "1"

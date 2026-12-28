@@ -7,7 +7,7 @@ The app downloads two kinds of models as [packages](PACKAGES.md): five packages 
 | `speech.en-ru-uk`, `speech.ka-hy`, `speech.fr-de`, `speech.en-es-it-pt`, `speech.pl-cs-sk` | TinyASR and Silero VAD | 39 to 43 MB each |
 | `model.gemma-4-e2b` | `gemma-4-E2B-it.litertlm` as `model.litertlm`, Apache-2.0 | 2.48 GB |
 
-**The language model has no use yet.** The app has no library that can run it, so the list of packages does not show it. The library [LiteRT-LM](DEPENDENCIES.md) is the next step. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
+The app runs the language model with [LiteRT-LM](DEPENDENCIES.md) for [answers](ANSWERS.md#model-package) and for the [translation](TRANSLATION.md#pairs-without-ios) of pairs that iOS does not have. A release hides the answers, so it uses the model only for the translation. The value 6 GB for `memory` is an estimate, because the model did not run on an iPhone for this project.
 
 ## Server
 

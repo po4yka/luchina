@@ -177,6 +177,7 @@
 		99596CE8DCB70FB4BA0FE26B /* PhrasebookFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3FD1EAA443C0EF59ABCB184 /* PhrasebookFlowTests.swift */; };
 		9A0FAD5DAB9B134BBD58D283 /* andorra-places.json in Resources */ = {isa = PBXBuildFile; fileRef = 56B9E6B256145547B4D1E3AB /* andorra-places.json */; };
 		9B6DC5DCC2A75C35198A729C /* RegionalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D6B7E9E3DCA7C6176E9E059 /* RegionalTests.swift */; };
+		9C339AD02981846EF47B408A /* GemmaModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BE0D66CBAD6946D71A0820B /* GemmaModel.swift */; };
 		9CA1FA2EF21F3953DF403904 /* CheckIn.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1778A4BAFC35F9EA559285E /* CheckIn.swift */; };
 		9CD156476E1BECE710A39220 /* VisualScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2223804F22759291E544AE63 /* VisualScene.swift */; };
 		9FA847D5E0503CB4CE6059D7 /* LuchinaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AC8BF1C334DB11574F4180A /* LuchinaApp.swift */; };
@@ -228,6 +229,7 @@
 		C8495E734C5AFBDE98D1BE80 /* ContactWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = E084EBBD7E6834C42601E509 /* ContactWindow.swift */; };
 		C88CCC815F6D7E623E4F75B9 /* SkyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 260E8613E9E900ECA107B09F /* SkyView.swift */; };
 		C9B2EEA4848E45838E591F27 /* EnergyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FFF9C05752E57813024655E /* EnergyView.swift */; };
+		C9F62C90CCECD1CD2AEC7033 /* LiteRTLM in Frameworks */ = {isa = PBXBuildFile; productRef = 5298859AD7BACC856526542B /* LiteRTLM */; };
 		CB0F9D276AA020E737D5CEE8 /* MessageComposer.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB3662E9D17533010ACA3AEE /* MessageComposer.swift */; };
 		CB2AC9F9F5C609741750A960 /* Packages.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 34CDD5D718EF0F5DF5524376 /* Packages.xcstrings */; };
 		CC4166FDBFE3F64530F9C14F /* MapStyle.json in Resources */ = {isa = PBXBuildFile; fileRef = 694633005BD06FAB902DA1D4 /* MapStyle.json */; };
@@ -393,6 +395,7 @@
 		3926405DA75C434A411B1E7A /* AnswersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnswersView.swift; sourceTree = "<group>"; };
 		39A3E8242857FA506B417E73 /* RecoveryFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecoveryFlowTests.swift; sourceTree = "<group>"; };
 		3C5202CA7AB73E7F923947B9 /* GuidePhrases.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = GuidePhrases.json; sourceTree = "<group>"; };
+		3CE1363B319DB59B2E73365D /* LanguageLibrary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = LanguageLibrary; path = Packages/LanguageLibrary; sourceTree = SOURCE_ROOT; };
 		3D17911746F9DDCE59DD9D3C /* PackageManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackageManifest.swift; sourceTree = "<group>"; };
 		3D8C9B513DE39DA85A4BD3BF /* Translation.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Translation.xcstrings; sourceTree = "<group>"; };
 		3FF898A1D229A08894A244F4 /* InstrumentScenes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstrumentScenes.swift; sourceTree = "<group>"; };
@@ -411,6 +414,7 @@
 		49DD6E6E0342DA07AA3A0985 /* MapStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapStyle.swift; sourceTree = "<group>"; };
 		49FEDED6F4B7867574E391EF /* SharingFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharingFlowTests.swift; sourceTree = "<group>"; };
 		4BC1812F5BB1FC53CFBD0BD5 /* Stars.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Stars.xcstrings; sourceTree = "<group>"; };
+		4BE0D66CBAD6946D71A0820B /* GemmaModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GemmaModel.swift; sourceTree = "<group>"; };
 		4CEE0F158B5DA28C585DC829 /* ExchangeReviewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExchangeReviewTests.swift; sourceTree = "<group>"; };
 		4D1F197ACB337692C2B46611 /* ShoppingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShoppingView.swift; sourceTree = "<group>"; };
 		4D522B2DB03E82B0E00A8743 /* MapScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapScreen.swift; sourceTree = "<group>"; };
@@ -620,6 +624,7 @@
 				229E4C2654B73B222A442A19 /* libc++.tbd in Frameworks */,
 				E95A834E3B4BA7BF2F8EECCF /* MapLibre in Frameworks */,
 				3DF1ECECCAB1DC64E613BB8E /* RouteLibrary in Frameworks */,
+				C9F62C90CCECD1CD2AEC7033 /* LiteRTLM in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -744,6 +749,7 @@
 		419835D61E8651EFACDE668E /* Packages */ = {
 			isa = PBXGroup;
 			children = (
+				3CE1363B319DB59B2E73365D /* LanguageLibrary */,
 				84538F4CABD034830E1B7044 /* RouteLibrary */,
 			);
 			path = Packages;
@@ -1005,6 +1011,7 @@
 				C10EBC0E7794CEE4D209EACD /* AnswerFinder.swift */,
 				B2D9E57453B983A70A0F83FA /* AnswerModel.swift */,
 				3926405DA75C434A411B1E7A /* AnswersView.swift */,
+				4BE0D66CBAD6946D71A0820B /* GemmaModel.swift */,
 			);
 			path = Answers;
 			sourceTree = "<group>";
@@ -1239,6 +1246,7 @@
 			packageProductDependencies = (
 				619C6DEB69CFF2D9342C1600 /* MapLibre */,
 				E9D649141234FEAB73944149 /* RouteLibrary */,
+				5298859AD7BACC856526542B /* LiteRTLM */,
 			);
 			productName = Luchina;
 			productReference = C13FD921AA64E495A17B85D9 /* Luchina.app */;
@@ -1295,6 +1303,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */,
+				6D741C09B0A6CF2E8D4156B8 /* XCLocalSwiftPackageReference "Packages/LanguageLibrary" */,
 				8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */,
 			);
 			preferredProjectObjectVersion = 77;
@@ -1465,6 +1474,7 @@
 				34829A353B24B15946CEC472 /* FamilyView.swift in Sources */,
 				656C4FD72F19E9BDAA9B8484 /* FileTransfer.swift in Sources */,
 				7CD51F07402BCFC0368DE3CD /* FilesView.swift in Sources */,
+				9C339AD02981846EF47B408A /* GemmaModel.swift in Sources */,
 				2F47C1CFD409E31BAF856882 /* GuideLibrary.swift in Sources */,
 				87051CE7847254D64207CD79 /* GuideSearch.swift in Sources */,
 				70D01CD87ECE1AD343BDD708 /* HelplineSection.swift in Sources */,
@@ -2329,6 +2339,10 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
+		6D741C09B0A6CF2E8D4156B8 /* XCLocalSwiftPackageReference "Packages/LanguageLibrary" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/LanguageLibrary;
+		};
 		8EB8ED5914DEA9953D4FB5F8 /* XCLocalSwiftPackageReference "Packages/RouteLibrary" */ = {
 			isa = XCLocalSwiftPackageReference;
 			relativePath = Packages/RouteLibrary;
@@ -2347,6 +2361,10 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		5298859AD7BACC856526542B /* LiteRTLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = LiteRTLM;
+		};
 		619C6DEB69CFF2D9342C1600 /* MapLibre */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = EC519652354DF948EBE1068F /* XCRemoteSwiftPackageReference "maplibre-gl-native-distribution" */;

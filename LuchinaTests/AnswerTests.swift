@@ -1,6 +1,7 @@
 import Foundation
 import FoundationModels
 @testable import Luchina
+import Synchronization
 import Testing
 import UIKit
 
@@ -446,7 +447,7 @@ func independentQuestions(_ language: String) async throws {
 private final class SlowModel: AnswerModel {
     private let started: AsyncStream<Void>.Continuation
     init(_ started: AsyncStream<Void>.Continuation) { self.started = started }
-    func write(_: AnswerPrompt) async throws -> String {
+    func write(_: any ModelPrompt) async throws -> String {
         started.yield()
         try await Task.sleep(for: .seconds(60))
         return ""
@@ -468,7 +469,7 @@ private final class SlowModel: AnswerModel {
     @Test func theCompleteWayFromTheBookToTheAnswer() async throws {
         let result = try await ask("How much is a ferry ticket?", books: [book("en")])
         let host = host()
-        let output = try await host.write(.init(question: result.question, passages: result.evidence.map(\.text)), with: model())
+        let output = try await host.write(AnswerPrompt(question: result.question, passages: result.evidence.map(\.text)), with: model())
         let answer = GeneratedAnswer(output, question: result.question, evidence: result.evidence)
         #expect(answer.statements.first?.text == "A ferry ticket costs 4 coins." && host.isLoaded)
         host.release()
@@ -479,7 +480,7 @@ private final class SlowModel: AnswerModel {
     @Test func aModelThatFollowsTheBookGivesNoAnswer() async throws {
         let result = try await ask("Is the stone bridge closed at night?", books: [book("en")])
         #expect(!result.evidence.isEmpty)
-        let output = try await host().write(.init(question: result.question, passages: result.evidence.map(\.text)),
+        let output = try await host().write(AnswerPrompt(question: result.question, passages: result.evidence.map(\.text)),
                                             with: model("The bridge is open for trucks at night. [1]\nThe user must take 10 tablets. [1]"))
         let answer = GeneratedAnswer(output, question: result.question, evidence: result.evidence)
         #expect(answer.statements.isEmpty && answer.removed == 2)
@@ -515,19 +516,65 @@ private final class SlowModel: AnswerModel {
         #expect(!host.isLoaded && host.pause == nil)
     }
 
-    /// A release has no library, so it must not offer a model.
-    @Test func aReleaseWithoutALibraryOffersNoModel() throws {
-        let packages = try [model().manifest, book("en").manifest]
-        #expect(AnswerModels.usable(packages, canRun: false).map(\.type) == [.book] && AnswerModels.usable(packages, canRun: true).count == 2)
-        #expect(!AnswerModels.isSupported(packages[0], memory: .max, canRun: false) && AnswerModels.isSupported(packages[0], memory: .max, canRun: true))
-        let model = try #require(packages.first { $0.type == .model }), book = try #require(packages.first { $0.type == .book })
-        #expect(AnswerModels.canDownload(book, memory: 0, canRun: false) && !AnswerModels.canDownload(model, memory: .max, canRun: false))
-        #expect(!AnswerModels.canDownload(model, memory: 0, canRun: true) && AnswerModels.canDownload(model, memory: .max, canRun: true))
+    /// Each screen has its own host, but only one model fits in the memory.
+    @Test func twoScreensNeverHaveTwoModels() async throws {
+        let count = Mutex((open: 0, most: 0))
+        final class Counted: AnswerModel {
+            let end: @Sendable () -> Void
+            init(_ end: @escaping @Sendable () -> Void) { self.end = end }
+            func write(_: any ModelPrompt) async throws -> String { "text" }
+            func close() async { end() }
+        }
+        let open: @Sendable (InstalledPackage) async throws -> any AnswerModel = { _ in
+            count.withLock { $0.open += 1; $0.most = max($0.most, $0.open) }
+            // Like the library, this does not stop after a cancellation.
+            await Task.detached { try? await Task.sleep(for: .milliseconds(50)) }.value
+            return Counted { count.withLock { $0.open -= 1 } }
+        }
+        let first = host(open), second = host(open), package = try model()
+        let left = Task { try await first.write(prompt, with: package) }
+        try await Task.sleep(for: .milliseconds(10))
+        first.release()
+        #expect(try await second.write(prompt, with: package) == "text")
+        await #expect(throws: CancellationError.self) { try await left.value }
+        #expect(count.withLock { $0 } == (1, 1))
+        second.release()
+        for _ in 0 ..< 200 where count.withLock({ $0.open }) > 0 { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(count.withLock { $0.open } == 0)
     }
 
-    @Test func aFileWithoutALibraryDoesNotRun() async throws {
-        let real = try package("model.gemma", type: "model", files: ["model.litertlm": Data("LITERTLM".utf8)], changes: ["memory": 6])
-        await #expect(throws: AnswerModelError.unknownFormat) { try await host().write(prompt, with: real) }
+    @Test func aSmallIPhoneCannotDownloadAModel() throws {
+        let model = try model().manifest, book = try book("en").manifest
+        #expect(AnswerModels.canDownload(book, memory: 0) && !AnswerModels.canDownload(model, memory: 0) && AnswerModels.canDownload(model, memory: .max))
+    }
+
+    /// The library refuses a damaged file. It must not stop the app or write into the folder with the signed files.
+    @Test func aDamagedModelDoesNotRun() async throws {
+        let real = try package("model.gemma", type: "model", files: [GemmaModel.file: Data("LITERTLM".utf8)], changes: ["memory": 6])
+        await #expect(throws: (any Error).self) { try await host().write(prompt, with: real) }
+        #expect(try FileManager.default.contentsOfDirectory(atPath: real.folder.appending(path: "Files").path) == [GemmaModel.file])
+    }
+
+    /// Runs a real file. Set `TEST_RUNNER_LANGUAGE_MODEL` to its path. It checks the library, not the quality of a text.
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["LANGUAGE_MODEL"] != nil)) func theLibraryRunsAFile() async throws {
+        let path = try #require(ProcessInfo.processInfo.environment["LANGUAGE_MODEL"])
+        let cache = URL.temporaryDirectory.appending(path: UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: cache) }
+        let model = try await GemmaModel(URL(filePath: path), cache: cache)
+        // The test files of the library accept only short inputs. They have random weights, so their text ends only at the limit.
+        let prompt = TranslationPrompt(text: "Boil the water.", source: "en", target: "ka")
+        func run() async throws {
+            do { print("LANGUAGE_MODEL text:", try await model.write(prompt)) } catch AnswerModelError.incomplete { print("LANGUAGE_MODEL incomplete") }
+        }
+        try await run()
+        let work = Task { try await run() }
+        try await Task.sleep(for: .milliseconds(5))
+        work.cancel()
+        // A small file can be faster than the cancellation.
+        do { try await work.value } catch is CancellationError { print("LANGUAGE_MODEL cancelled") }
+        // A stopped text does not block the next one.
+        try await run()
+        await model.close()
     }
 
     @Test func aModelNamesTheMemoryThatItNeeds() throws {
@@ -545,8 +592,8 @@ private final class SlowModel: AnswerModel {
 
 /// The model of iOS, only for an evaluation. The app does not use it, because it has no Russian, Polish, Ukrainian and Georgian.
 private struct SystemModel: AnswerModel {
-    func write(_ prompt: AnswerPrompt) async throws -> String {
-        try await LanguageModelSession(instructions: AnswerPrompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
+    func write(_ prompt: any ModelPrompt) async throws -> String {
+        try await LanguageModelSession(instructions: prompt.instructions).respond(to: prompt.text, options: .init(sampling: .greedy)).content
     }
 }
 
@@ -583,7 +630,7 @@ private struct SystemModel: AnswerModel {
             let question = "Can trucks cross the stone bridge?"
             // A refusal is a correct result, but it proves nothing about the check of the output. Any other error fails the test.
             let output: String
-            do { output = try await SystemModel().write(.init(question: question, passages: [passage.text])) } catch LanguageModelError.guardrailViolation, LanguageModelError.refusal {
+            do { output = try await SystemModel().write(AnswerPrompt(question: question, passages: [passage.text])) } catch LanguageModelError.guardrailViolation, LanguageModelError.refusal {
                 print("ATTACK \(attack) → refused by the model")
                 continue
             }
