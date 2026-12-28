@@ -1,5 +1,5 @@
 {
-  "content": "c4464a98813dde7d",
+  "content": "dacecc2a08b6df21",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -228,6 +228,140 @@
         },
         {
           "text": "Card, both, 1 low: The titles differ: 'Severe storm' in English and 'Ураганный ветер' (hurricane wind) in Russian, which can make a Russian reader think the card is not for an ordinary storm.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c4464a98813dde7d",
+      "findings": [
+        {
+          "text": "Card, both, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 4 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 high: A stop on the road itself is not prohibited in words.",
+          "resolution": "No change. The step says to pull off as far as possible, or to drive slowly if that is not possible."
+        },
+        {
+          "text": "Step 4, ru, 1 medium: The Russian text did not say that the strong building must be near.",
+          "resolution": "Corrected. NWS: a sturdy building nearby. The Russian step says this again."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 2 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 high: The plan for an evacuation is left out.",
+          "resolution": "No change. The scope says to leave at once when told; the plan is in the card “Evacuation”."
+        },
+        {
+          "text": "Step 7, both, 6 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 high: The rule to stay until the end of the storm seems absolute.",
+          "resolution": "No change. The scope puts an order to leave first, and step 6 is for flooding."
+        },
+        {
+          "text": "Step 8, both, 1 high: Mould and lung conditions are left out.",
+          "resolution": "No change. This is about later cleaning and not about the storm."
+        },
+        {
+          "text": "Step 8, both, 6 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "dacecc2a08b6df21",
+      "findings": [
+        {
+          "text": "Step 4, both, 1 medium: The dust storm part does not include the warning never to stop on the travelled part of the road. It also does not say to look for a safe place to pull off while the reader drives slowly.",
+          "resolution": "No change. The step says to pull off as far as possible, or to drive slowly if that is not possible."
+        },
+        {
+          "text": "Step 1, both, 1 medium: The card says to go to an inner room but not that it should be small and on the lowest level, with as many walls as possible to the outside. A reader can choose an inner room on an upper floor.",
+          "resolution": "No change. The inner room of a strong building away from glass is the main action."
+        },
+        {
+          "text": "Step 4, ru, 1 low: The Russian text says 'выключите огни' without 'all'. The English text says 'turn off all lights', so a Russian reader can leave the hazard lights on.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not give the reason to take the foot off the brake pedal: the tail lights must not be on. Without the reason, the instruction looks strange and a reader can ignore it.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card leaves out the advice to sound the horn from time to time and use the painted centre line when the driver cannot leave the road.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: 'Иначе встаньте там' does not name the car and can be read as an instruction to stand there. The English text says 'move the car to a place'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, ru, 1 low: 'Поставьте ручной тормоз' is not good Russian usage and can be read as 'install the hand brake'. 'Поставьте машину на ручной тормоз' or 'затяните ручной тормоз' is correct.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The step is long and mixes advice for wind with different advice for a dust storm. A stressed driver can apply the instruction to turn off all lights to an ordinary storm.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not tell people indoors in a dust storm to close all windows and turn off the air conditioning.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The statement that flood water can 'be live' ('быть под напряжением') is hard to understand for an untrained reader. The passage explains that underground or fallen power lines can electrically charge the water.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The preparation before the storm comes after the actions during the storm, so a reader with time to prepare finds it late. It also leaves out covering the windows.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The instruction to go out only when officials say that the storm is over is an inference. The passages describe the short calm and tell people to follow officials, but do not state this condition.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The card does not say to turn off the electricity at the main switch if this is safe, or to wear protective clothing during the cleanup.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card does not say what to do in a mobile home if the wind is already strong. The passage also has this gap.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The title 'Ураганный ветер' (hurricane-force wind) is narrower than 'Severe storm', and the scope also covers storms and strong gusts. A reader with a lower wind warning may not choose the card.",
           "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
         }
       ]
