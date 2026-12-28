@@ -314,6 +314,31 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e09a77697b11a445",
+      "findings": [
+        {
+          "text": "Step 2, ru, medium: “Затронутые водой домашние консервы” suggests confirmed water contact. The English version includes possible contact, and the CDC lists home-canned food among the foods to discard after a flood.",
+          "resolution": "No change, the card already covers this. Step 1 already rejects all food that the water may have touched."
+        },
+        {
+          "text": "Step 9, both, high: The card tells readers to open and eat recovered food before it tells them to clean and sanitize flooded can openers, utensils and food-contact surfaces. Readers following the steps in order may contaminate the recovered food.",
+          "resolution": "No change, the card already covers this. The food is boiled in the closed can first; steps 8 and 9 name the clean opener and dishes."
+        },
+        {
+          "text": "Step 9, both, high: FDA and CDC give different amounts of bleach The step gives no amount; the owner can select one.",
+          "resolution": null
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 6, 7, 9, 10, 11, both, 8 medium, 12 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

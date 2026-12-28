@@ -395,6 +395,23 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "de670fde2ddc9f61",
+      "findings": [
+        {
+          "text": "Step 6, both, medium: The water and powder instructions do not explicitly say that they apply to powdered formula. The passages also identify concentrated liquid formula, which requires water, so a reader may confuse liquid concentrate with ready-to-feed formula.",
+          "resolution": "No change, the card already covers this. Step 2 prohibits water with chemicals, also after boiling."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 19 medium, 18 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,

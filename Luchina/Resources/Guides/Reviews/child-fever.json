@@ -251,6 +251,31 @@
       ]
     },
     {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "c3b42dfe431fb871",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card limits loss of interest in feeding to breast or bottle feeding. The source covers feeding generally, so a child who has lost interest in other forms of feeding could receive only the urgent advice in step 6 instead of an emergency call.",
+          "resolution": "No change, the card already covers this. A child who will not eat gets urgent help; the emergency step also has no interest in usual activities."
+        },
+        {
+          "text": "Step 3, both, high: The source calls for emergency action when the caregiver thinks the child is having a seizure and an emergency criterion applies. The card assumes a recognised seizure and gives only stiffness or jerking as identifying signs, which may delay action when the caregiver is uncertain or sees other seizure symptoms.",
+          "resolution": "No change, the card already covers this. The other card, which this step names, has it."
+        },
+        {
+          "text": "Step 4, both, high: The card omits checking that breathing returns to normal immediately after the seizure, turning the child onto their side and checking for anything obstructing breathing. A reader who stays on this card could miss an immediate breathing problem.",
+          "resolution": "No change, the card already covers this. The other card, which this step names, has it."
+        },
+        {
+          "text": "Step 1, 2, 3, 4, 5, 6, 8, 9, 10, both, 9 medium, 11 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
+          "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
+        }
+      ]
+    },
+    {
       "vendor": "Anthropic",
       "model": "claude-sonnet-5-6",
       "version": 1,
