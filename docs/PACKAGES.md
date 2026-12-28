@@ -159,19 +159,20 @@ If a private key is lost, do the same steps. If someone else got the key, remove
 These points are open. The owner must complete them before a release can accept a package:
 
 - Create the production key and add the public key to `PackageTrust.keys`.
-- Select the hosting and set `PackageTrust.server` to its HTTPS address.
+- Create the repository of the [hosting](#hosting) and set `PackageTrust.server` to its HTTPS address.
 - Test a background download, Wi-Fi only, mobile data and a restart on an iPhone. Include a download that finishes before the first unlock after a restart.
 
-### Recommended hosting
+### Hosting
 
-Use Cloudflare R2 with a custom domain. The figures are from the [R2 pricing](https://developers.cloudflare.com/r2/pricing/) and [R2 limits](https://developers.cloudflare.com/r2/platform/limits/) pages on 26 December 2026.
+Use a public dataset repository on [Hugging Face](https://huggingface.co). The owner selected it on 28 December 2026, because it has no cost and the user needs no account. The repository keeps the folders of [the server](#files-on-the-server), so `PackageTrust.server` is `https://huggingface.co/datasets/<account>/<repository>/resolve/main`. The figures are from the pages on [storage](https://huggingface.co/docs/hub/storage-limits) and [rate limits](https://huggingface.co/docs/hub/rate-limits) on 28 December 2026.
 
 | Point | Value |
 | --- | --- |
-| Storage | 10 GB free, then $0.0185 for each GB in a month from 1 January 2027. 200 GB cost about $3.50 in a month. |
-| Data transfer to users | Free. This is the reason for the choice, because one map has several gigabytes. |
-| Requests | 10 million reads in a month are free, then $0.36 for each million. |
-| Public address | Use a custom domain. The `r2.dev` address has a rate limit and is only for tests. |
-| Cache | The Free, Pro and Business plans cache files up to 512 MB. The server sends larger files from the bucket. |
+| Storage | Free for public repositories, without a promised amount. Above some gigabytes, the content must have value for other users. |
+| File size | 500 GB or less. Hugging Face recommends less than 200 GB. |
+| Requests | 3,000 file requests in 5 minutes for each IP address without an account. The limit can change. |
+| Continued downloads | The server answers a request for a part of a file with status 206. The app has not used this server yet. |
 
-Check the maximum object size and the upload method for files above 5 GB before setup. R2 sees the IP address of the user and the selected package. Turn off request logs that you do not need. GitHub Releases needs no new account, but [limits each file](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) to less than 2 GiB, so it cannot hold large maps or models without splitting.
+Hugging Face gives no guarantee of the service, and the address is in the app. Thus a move to a different server needs a release of the app. Keep a copy of all signed packages, so that a move needs no new build of the data. The signature protects the content on each server. Hugging Face and its delivery network see the IP address of the user and the selected files.
+
+The alternatives are Cloudflare R2 and GitHub Releases. [R2](https://developers.cloudflare.com/r2/pricing/) has 10 GB free, then a price of $0.0185 for each GB in a month from 1 January 2027, and needs a domain. It has the same folders, so it is the first choice for a move. GitHub Releases has no folders and [limits each file](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases) to less than 2 GiB.

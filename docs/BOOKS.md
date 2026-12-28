@@ -15,7 +15,7 @@ A book is a package of the type `book` with one `.zim` file. The format did not 
 | Source of the list | The signed catalog of Luchina. The app does not read the Kiwix catalog. |
 | Files | The owner copies a book from Kiwix to the package server and signs its manifest. |
 | Reason | The Kiwix catalog has no signature that the app can check. If the app read it, a changed server could supply any content to an app for emergencies. The rules for signatures, withdrawal and versions stay the same for all packages. |
-| Cost | The owner must publish each new edition. Storage has a [low price](PACKAGES.md#recommended-hosting) and transfer is free. |
+| Cost | The owner must publish each new edition. Storage and transfer are [free](PACKAGES.md#hosting), without a guarantee. |
 | Alternative | The server could answer with a redirect to a Kiwix mirror, because the hash in the manifest protects the content. Kiwix deletes earlier editions, so a signed manifest would stop working after some months. Use this only for books that are too large for the server. |
 
 The ID of a book is `book.<topic>.<language>` with an optional edition, for example `book.wikivoyage.ru` or `book.wikipedia.ru.top-mini`. The suggestion reads the topic from it. `languages` is optional in the package format, but a book needs it: the app does not show a book without a language. Use the two-letter code. The topic of a software manual starts with `manual-`, for example `book.manual-git.en`. `published` is the date of the ZIM file. `license`, `attribution` and `source` are the values that the user sees before the download.
