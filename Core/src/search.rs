@@ -172,6 +172,8 @@ fn keys(text: &str) -> Vec<Vec<char>> {
 
 /// The key, the written word without accents, and if it has only Latin letters.
 type Word = (Vec<char>, String, bool);
+/// A word of the query if it counts, its meaning, and its rank.
+type Term<'a> = (Option<&'a [char]>, Option<char>, Rank);
 
 fn words(text: &str) -> Vec<Word> {
     let mut words = Vec::new();
@@ -527,7 +529,7 @@ impl SearchIndex {
         let all = self.join(&words(&query));
         let only_stop = all.iter().all(|word| self.stop.contains(&word.0));
         let last = all.last().map(|word| &word.0[..]);
-        let mut terms: Vec<(Option<&[char]>, Option<char>, Rank)> = Vec::new();
+        let mut terms: Vec<Term> = Vec::new();
         for (word, meanings) in all.iter().zip(MEANINGS.find(&all)) {
             let rank = RANKS.get(word).copied().unwrap_or(Rank::Subject);
             let is_used = only_stop || !self.stop.contains(&word.0) || !meanings.is_empty();
