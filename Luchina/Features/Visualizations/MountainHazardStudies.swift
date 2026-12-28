@@ -714,7 +714,7 @@ extension SceneDrawing {
         for y: Float in [0.167, 0.397] {
             rod([-1.876, y, -0.61], [1.826, y, -0.61], radius: 0.022, .silver)
         }
-        rod([-2.011, 0, -0.212], [-2.011, 1.346, -0.212], radius: 0.051, .graphite)
+        rod([0, 0, -0.66], [0, 1.346, -0.66], radius: 0.051, .graphite)
         let p = phase(t, 0, 0.958)
         for side: Float in [-1, 0, 1] {
             let x = side * (0.345 + 1.299 * p)

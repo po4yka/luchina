@@ -128,5 +128,13 @@ import Testing
         }
         #expect(last < -1.4)
     }
+
+    @Test func noWaterRunsWhenWashingIsNotPossible() {
+        func water(_ alternate: Bool) -> Bool {
+            VisualScene.washAfterDust.drawing(at: 0.9, alternate: alternate).parts.contains { $0.visible && $0.tint == .water }
+        }
+        #expect(water(false))
+        #expect(!water(true))
+    }
 }
 #endif
