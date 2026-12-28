@@ -1,5 +1,5 @@
 {
-  "content": "1d59774649d54ee1",
+  "content": "5d09f095bd475739",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -18,7 +18,68 @@
           "resolution": "Not changed: 'някоя' prevents the meaning 'my wife'. The earlier phrase with 'жена' only had this doubt. The second back translation has no doubt. A reviewer must confirm it."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "1d59774649d54ee1",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here'. Better: 'Тук има ранен човек.'",
+          "resolution": "Changed to: Тук има ранен човек."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(minor) 'нека ... някоя жена' can sound a bit like a demand. Better: 'Може ли да ми помогне жена?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "1d59774649d54ee1",
+      "findings": [
+        {
+          "phrase": "language",
+          "text": "(minor) For formal written address to one stranger, capitalize the possessive pronoun. Use „Не говоря Вашия език.“",
+          "resolution": "Not changed: the traveller uses the phrasebook of the language of the country."
+        },
+        {
+          "phrase": "phone",
+          "text": "(minor) For formal written address to one stranger, capitalize the pronoun. Use „Може ли да използвам телефона Ви?“",
+          "resolution": "Not changed: the small letter is also correct, and the phrase is polite."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "5d09f095bd475739",
+      "findings": [
+        {
+          "phrase": "water-safe",
+          "text": "(minor) colloquial 'става ли' asks whether the water is usable or good enough to drink; 'Безопасна ли е тази вода за пиене?' asks about safety more exactly.",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "5d09f095bd475739",
+      "findings": []
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "5d09f095bd475739"
+  }
 }

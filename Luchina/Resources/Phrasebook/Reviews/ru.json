@@ -1,5 +1,5 @@
 {
-  "content": "6d744463054e5406",
+  "content": "0c5ca770de76a8c4",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -33,7 +33,74 @@
           "resolution": "Not changed: the alternative is not a natural sentence."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "6d744463054e5406",
+      "findings": [
+        {
+          "phrase": "woman-help",
+          "text": "(minor) 'пусть' can sound like a demand to a third party. Better: 'Можно, чтобы мне помогла женщина?'",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) may be heard as a report that someone was hurt here at some earlier time. Better: 'Здесь есть пострадавший, ему нужна помощь.' or 'Здесь раненый человек.'",
+          "resolution": "Changed to: Здесь есть пострадавший."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "6d744463054e5406",
+      "findings": [
+        {
+          "phrase": "water-safe",
+          "text": "(minor) Usually asks about safety, but could ask whether drinking it is permitted. Clearer: Безопасно ли пить эту воду?",
+          "resolution": "Changed to: Эту воду безопасно пить?"
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) Can describe a past incident without indicating that the injured person is still here. Clearer: Здесь есть пострадавший человек.",
+          "resolution": "Changed to: Здесь есть пострадавший."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "0c5ca770de76a8c4",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) 'пострадавший' means an affected person or casualty and does not clearly say physically injured; 'Здесь есть раненый / Здесь человек с травмой' is more specific (uncertain).",
+          "resolution": "Not changed: the usual word for a person of any gender who is hurt, and the back translation is correct."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "0c5ca770de76a8c4",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) Пострадавший can also mean someone affected by an incident without physical injury. If physical injury is intended, use «Здесь есть человек с травмой.»",
+          "resolution": "Not changed: the usual word for a person of any gender who is hurt, and the back translation is correct."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "0c5ca770de76a8c4"
+  }
 }

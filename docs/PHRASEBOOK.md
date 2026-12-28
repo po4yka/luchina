@@ -1,6 +1,6 @@
 # Phrasebook
 
-The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. The checks of the translations are not complete, so the urgent phrases of all languages are hidden.
+The phrasebook has 34 phrases for an emergency abroad in 22 languages. It works offline and with a locked plan in Now → Tools → Phrasebook. Its languages are separate from the interface and guide languages. Models from two vendors checked all languages, and the owner approved them on 2026-12-28, so the urgent phrases are visible.
 
 ## Languages
 

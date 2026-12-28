@@ -1,5 +1,5 @@
 {
-  "content": "b979f85c9191832c",
+  "content": "d2a607170bd5b4d2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -33,7 +33,51 @@
           "resolution": "Not changed: the usual phrase for this danger. The alternative does not show a threat."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "b979f85c9191832c",
+      "findings": [
+        {
+          "phrase": "followed",
+          "text": "(minor) 'mă urmărește' can also be 'is watching/monitoring me'; both signal a threat. More explicit: 'Cineva se ține după mine.'",
+          "resolution": "Not changed: the usual phrase in speech. The other texts can mean persecution, a visit or a threat that is not certain."
+        },
+        {
+          "phrase": "night",
+          "text": "(minor) very small and uncertain; 'a petrece' also means 'to party'. Alternative: 'Unde pot să înnoptez?'",
+          "resolution": "Not changed: the meaning is clear, and the difference is only in style."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "b979f85c9191832c",
+      "findings": []
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "d2a607170bd5b4d2",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "d2a607170bd5b4d2",
+      "findings": []
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "d2a607170bd5b4d2"
+  }
 }

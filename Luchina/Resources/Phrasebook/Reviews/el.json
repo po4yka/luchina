@@ -1,5 +1,5 @@
 {
-  "content": "725ee8e7b7d00270",
+  "content": "474c95f555a67891",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -43,7 +43,94 @@
           "resolution": "Not changed: the direct translation is clear in this context."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "725ee8e7b7d00270",
+      "findings": [
+        {
+          "phrase": "shelter",
+          "text": "(minor) 'προφυλαχτώ' is closer to taking precautions than finding shelter. Better: 'Πού μπορώ να βρω καταφύγιο από τον κίνδυνο;'",
+          "resolution": "Changed to: Πού μπορώ να βρω καταφύγιο από τον κίνδυνο;"
+        },
+        {
+          "phrase": "injured",
+          "text": "(minor) does not say 'here', so it can sound like a general report. Better: 'Εδώ υπάρχει ένας τραυματίας.'",
+          "resolution": "Changed to: Εδώ υπάρχει ένας τραυματίας."
+        },
+        {
+          "phrase": "fire",
+          "text": "(minor) 'Έχει φωτιά' is colloquial and near 'Έχεις φωτιά;' (got a light?). Better: 'Έπιασε φωτιά εδώ!'",
+          "resolution": "Not changed: the usual phrase in speech, and the back translation is correct."
+        },
+        {
+          "phrase": "daughter",
+          "text": "(minor) 'αγνοείται' is formal news or police register. More natural: 'Χάθηκε η κόρη μου.'",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        },
+        {
+          "phrase": "son",
+          "text": "(minor) 'αγνοείται' is formal news or police register. More natural: 'Χάθηκε ο γιος μου.'",
+          "resolution": "Not changed: the other text can also mean that the child died or is only a formal report."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "725ee8e7b7d00270",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) The masculine form ένας τραυματίας can suggest an injured man. A gender-neutral version that also specifies the location is Υπάρχει ένα τραυματισμένο άτομο εδώ.",
+          "resolution": "Changed to: Εδώ υπάρχει ένας τραυματίας."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "date": "2026-12-28",
+      "content": "474c95f555a67891",
+      "findings": [
+        {
+          "phrase": "fire",
+          "text": "(minor) 'Έχει φωτιά' is colloquial and can suggest a lit fire or flame rather than a dangerous blaze; 'Εδώ έχει πυρκαγιά!' is unambiguous.",
+          "resolution": "Not changed: the usual phrase in speech, and the back translation is correct."
+        },
+        {
+          "phrase": "woman-help",
+          "text": "(minor) polite but reads as a preference without 'please'; 'Παρακαλώ, ας με βοηθήσει μια γυναίκα' is a clearer request.",
+          "resolution": "Not changed: the word 'please' makes the request polite, and the meaning is clear."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-28",
+      "content": "474c95f555a67891",
+      "findings": [
+        {
+          "phrase": "injured",
+          "text": "(minor) The masculine article and noun can suggest a male casualty. For an injured person of any gender, use «Εδώ υπάρχει ένα τραυματισμένο άτομο.»",
+          "resolution": "Not changed: the usual word for a person of any gender who is hurt, and the back translation is correct."
+        },
+        {
+          "phrase": "fire",
+          "text": "(minor) The colloquial wording can also describe an ordinary, controlled fire. For an emergency, use «Εδώ έχει ξεσπάσει πυρκαγιά!»",
+          "resolution": "Not changed: the usual phrase in speech, and the back translation is correct."
+        }
+      ]
     }
   ],
-  "decision": null
+  "decision": {
+    "result": "approved",
+    "by": "owner",
+    "date": "2026-12-28",
+    "content": "474c95f555a67891"
+  }
 }
