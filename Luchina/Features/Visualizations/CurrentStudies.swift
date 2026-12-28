@@ -700,7 +700,7 @@ extension SceneDrawing {
         box([0, -0.105, 0], [4.982, 0.21, 3.591], .slate, radius: 0.077)
         box([-1.763, 0.282, 0], [1.445, 0.572, 3.572], .sand, radius: 0.074)
         damagedHome([0.622, 0, -0.982], fall: 1)
-        downedLine([0.75, 0, 0.207])
+        downedLine([0.8, 0, 0.207])
         box([0.722, 0.219, 0], [3.517, 0.438, 3.579], .glass, radius: 0.042)
         let cut = phase(t, 0.109, 0.796)
         let depth = 3.561 - cut * 2.933
