@@ -1,5 +1,589 @@
 {
-  "content": "245497b3c4e9d5d2",
-  "checks": [],
+  "content": "437a85a87e4df723",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "4146be7ca48d8c96",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: A thrown grenade is not separated from a found one in the scope.",
+          "resolution": "No change. A reader has no time to read when a grenade is thrown (ICRC p. 67)."
+        },
+        {
+          "text": "Card, both, 3 low: Wording of the title and scope.",
+          "resolution": "No change. The scope already includes any suspicious object and the meaning is clear."
+        },
+        {
+          "text": "Step 1, both, 1 high: The reader is told to look for wires but not told never to touch or step over them.",
+          "resolution": "Corrected. UNMAS: never touch, approach or step over tripwires. The warning goes to step 1 because step 3 is at the word limit."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Disturbing the object and its sensitivity are not explained.",
+          "resolution": "No change. 'Do not touch, do not move, it can explode' gives the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 2 medium, 2 low: When to stay still and how the condition is worded.",
+          "resolution": "No change. 'If there can be mines' covers warning clues, and 'do not move your feet' means stay still."
+        },
+        {
+          "text": "Step 2, both, 1 high: No instruction for a reader who is in a vehicle in a mined area.",
+          "resolution": "Corrected. UNMAS 4.1.2: stay in the vehicle unless it is on fire or in a life-threatening position."
+        },
+        {
+          "text": "Step 3, both, 1 high, 2 medium, 4 low: No safe area visible, invisible wires, untrained helpers and Russian wording in step 3.",
+          "resolution": "No change. If no safe place is found the reader cannot reach it and step 2 already says not to move; step 3 is at the word limit."
+        },
+        {
+          "text": "Step 3, both, 1 medium: A tripwire can also be string, not only thin wire.",
+          "resolution": "Corrected. UNMAS defines a tripwire as a thin metal wire or string."
+        },
+        {
+          "text": "Step 3, both, 1 medium: A reader who cannot leave and is not heard has no advice.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 2 high, 1 low: A station and a flat as places without mines, and other hazards on the way out.",
+          "resolution": "No change. The condition 'where there are no mines' stays in front of the examples, and the examples let a reader leave a suspicious object in peacetime; the card does not claim that every building is safe."
+        },
+        {
+          "text": "Step 4, both, 1 high: No evacuation distance for a suspected homemade bomb; 100 metres can be read as a safe distance.",
+          "resolution": "Corrected. UNMAS 4.2.1: for an improvised explosive device clear the area at a minimum of 300 metres. Add value 'clear' = 300 metre (source unmas, quote below) and the unmas passage to step 4."
+        },
+        {
+          "text": "Step 4, both, 2 medium: More precautions for a suspected homemade bomb.",
+          "resolution": "No change. Distance and keeping others away give the main action; cover from a triggerman is detail."
+        },
+        {
+          "text": "Step 4, ru, 1 medium: The Russian sentence names only a road, not a path.",
+          "resolution": "Corrected. The English text and UNMAS cover a safe path. Only the Russian text changes."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The sources give 50 and 100 metres for radio transmissions.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 4 medium, 3 low: Details of the phone rule and of reporting and marking.",
+          "resolution": "No change. The phone rule covers satellite phones, 'further away' refers to the stated distance, and marking is content for trained people."
+        },
+        {
+          "text": "Step 5, ru, 1 medium, 1 low: The Russian report condition names only a road and is elliptical.",
+          "resolution": "Corrected. The English text says a safe path. The Russian text is made complete with no new content."
+        },
+        {
+          "text": "Step 6, both, 1 high: The reader is not told to warn the injured person not to move.",
+          "resolution": "Corrected. UNMAS section 5: talk to the victim and warn them not to move."
+        },
+        {
+          "text": "Step 6, both, 1 high, 1 medium: 'Call for help' does not say what help, and can be read as a phone call next to a device.",
+          "resolution": "Corrected. UNMAS: arrange both clearance assistance and medical evacuation. The English text now says shout, and the call waits until it is safe."
+        },
+        {
+          "text": "Step 6, both, 2 high: The ban on going to an explosion applies only when someone is hurt, and only mines are named.",
+          "resolution": "Corrected. UNMAS 4.2.2: do not run to the site of the explosion; the threat of a second device is very high."
+        },
+        {
+          "text": "Step 6, both, 3 medium: Report details and first aid after the casualty reaches safe ground.",
+          "resolution": "No change. These are detail for the operator or for a later phase."
+        },
+        {
+          "text": "Step 7, both, 1 high, 8 medium, 4 low: More travel precautions and wording in mined areas.",
+          "resolution": "No change. Advice for preparation and travel; step 7 already says to use frequented routes, ask local people and obey signs."
+        },
+        {
+          "text": "Step 7, en, 1 low: 'The side of the road' can be read as a driving lane.",
+          "resolution": "Corrected. UNMAS: never drive onto the shoulders or verges. Only the English text changes."
+        },
+        {
+          "text": "Step 7, ru, 1 low: The Russian word for overgrown places does not clearly include high grass.",
+          "resolution": "Corrected. The English text names high grass and bushes, and UNMAS says never walk through overgrown areas."
+        },
+        {
+          "text": "Step 8, both, 5 medium, 2 low: Longer lists of dangerous places and objects, and Russian wording in step 8.",
+          "resolution": "No change. Details of prevention; the main rules on souvenirs, abandoned sites and dug ground are present."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8ecc13f0a750ab70",
+      "findings": [
+        {
+          "text": "Card, both, 3 medium, 2 low: Title, thrown grenades, disguised objects and places of finds.",
+          "resolution": "No change. The scope includes any suspicious object; a thrown grenade leaves no time to read."
+        },
+        {
+          "text": "Step 1, both, 3 medium: Tampering, approaching tripwires and the Russian word for string.",
+          "resolution": "No change. 'Do not touch, do not move' and 'do not step over' give the action."
+        },
+        {
+          "text": "Step 2, both, 1 high, 4 medium, 4 low: Trigger for standing still, vehicle details and wording.",
+          "resolution": "No change. 'If there can be mines' covers warning clues; horn, first aid and wording do not change the main action."
+        },
+        {
+          "text": "Step 2, both, 1 high: The card does not say whether to reverse or turn the wheel; the sources disagree.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 high: The card lets the reader get out of a vehicle in a mined area but does not say where to step.",
+          "resolution": "Corrected. UNMAS 4.1.2, Emergency procedures in a vehicle: after leaving, walk in the tracks of the vehicle until you reach safe ground. Without this, a reader who leaves a burning vehicle steps onto unknown ground."
+        },
+        {
+          "text": "Step 3, both, 2 high, 3 medium, 3 low: No safe area, invisible wires, marking and wording.",
+          "resolution": "No change. Step 2 already says not to move; the no-signal case is with the owner (owner-28.md item 17)."
+        },
+        {
+          "text": "Step 4, both, 5 high, 4 medium, 2 low: Examples of places without mines, more precautions for a homemade bomb and wording.",
+          "resolution": "No change. The condition 'without mines' stays before the examples; 300 metres and keeping others away give the main action, as the first check decided."
+        },
+        {
+          "text": "Step 5, both, 2 high, 3 medium, 3 low: Phone rule, distances and reporting.",
+          "resolution": "No change. The phone distance and the reader who cannot leave are already with the owner (owner-28.md items 7 and 17); step 4 gives the 300 metres before the call."
+        },
+        {
+          "text": "Step 6, both, 1 high: The distance after an explosion is missing.",
+          "resolution": "Corrected. UNMAS: at least 300 metres after an unknown explosion. The step now has the distance for a place that surely has no mines."
+        },
+        {
+          "text": "Step 6, both, 1 high: The reader is told to speak to a hurt person from a place that can be dangerous.",
+          "resolution": "Corrected. UNMAS: secure yourself first. The step now says to speak from a distance and to go away where there are surely no mines."
+        },
+        {
+          "text": "Step 6, both, 2 high, 4 medium, 2 low: Own safety, other hazards, report details, first aid and Russian wording.",
+          "resolution": "No change. The card forbids the approach and the touching of the object; the rest is detail for the operator or a later phase."
+        },
+        {
+          "text": "Step 7, both, 1 high, 7 medium, 3 low: More travel precautions and Russian wording.",
+          "resolution": "No change. The step says to use frequented routes, ask local people and obey signs; the rest is travel preparation."
+        },
+        {
+          "text": "Step 8, both, 3 medium, 3 low: Longer lists of dangerous places and objects and wording.",
+          "resolution": "No change. The main rules on souvenirs, abandoned places and dug ground are present."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "6104e09c4a38bf0f",
+      "findings": [
+        {
+          "text": "Step 6, both, 1 high: After an explosion the card only says not to go to that place and to act 'from where you are', with no instruction to move away, take cover or watch for a second device. A bystander near a bomb blast, outside a minefield, can stay within reach of a second bomb.",
+          "resolution": "Corrected. UNMAS: at least 300 metres after an unknown explosion. The step has the distance for a place that surely has no mines."
+        },
+        {
+          "text": "Step 2, both, 1 medium: The vehicle instruction says stop and stay in it but does not say not to reverse, turn or move the steering wheel to get out. UNMAS forbids this, while ICRC allows careful reversing in the tracks in an anti-personnel mine area.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium: For leaving the vehicle the card omits stepping down straight into the wheel tracks without touching other ground, going one at a time at least five metres apart, and watching for tripwires.",
+          "resolution": "No change. The step now gives the way in the wheel tracks. The rest is a detail for trained teams."
+        },
+        {
+          "text": "Step 2, ru, 1 medium: English says 'If you are in a vehicle there', but Russian drops 'there' ('Если вы в машине'). A Russian reader can think that a driver must stay in the car next to any suspicious object, also where there are no mines.",
+          "resolution": "Corrected. The Russian step says “there” again."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A person who must stay still and wait for rescuers is not told whether or when to phone: the call is allowed only 'further away on a safe path', and step 6 says 'when it is safe to phone' without a condition. Shouting is then the only way the card gives to get help, which can fail in a remote place.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, 1 medium: The card omits telling the hurt person how to give first aid to themselves (above all to stop bleeding) and that help is coming.",
+          "resolution": "No change. First aid by voice is a detail that does not change the action of the reader."
+        },
+        {
+          "text": "Step 7, both, 1 medium: The card says to obey warning signs but not that an area without signs can still be mined. A reader can take the absence of signs as safety.",
+          "resolution": "No change. Step 7 limits the reader to paved roads and used paths, also without signs."
+        },
+        {
+          "text": "Step 8, both, 1 low: There is no warning not to pick up anything you did not drop yourself, including attractive or out-of-place objects that can be booby traps or bomblets, and nothing about keeping children away from them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 low: The card does not say that an old, rusty or harmless-looking object, or one that was already moved, can still explode at the slightest touch.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The card does not say what to do if no surely safe place can be seen at all; the stay-still rule is tied only to not being able to reach 'it'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: A distance is given only for a homemade bomb. For a shell, grenade or mine the reader does not learn how far to go, although fragments can injure at 50 to 100 metres or more.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: For a homemade bomb the card omits taking cover, keeping out of its line of sight, withdrawing the way you came, and watching for tripwires and further devices.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, en, 1 low: 'Staying is deadly' and 'If there can be mines' are unclear for a stressed reader; 'staying puts your life in danger' and 'If there may be mines' are clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'Не двигайте ногами' is unnatural Russian and can be read as 'do not wiggle your legs'; 'не переставляйте ноги' or 'не сходите с места' is clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "8ff2384687a9c022",
+      "findings": [
+        {
+          "text": "Step 4, ru, 1 medium: In 'отойдите по ней не меньше чем на 300 метров' the nearest feminine noun for 'ней' is 'бомба', not the road or path, so it can be read as 'move along the bomb'; in the flat or station case there is no path to refer to at all.",
+          "resolution": "Corrected. The Russian step now says “along the safe path”."
+        },
+        {
+          "text": "Step 3, both, 1 medium: Step 3 has no condition, unlike steps 2 and 4, so a reader who is surely on a safe path or in a flat can read it as 'do not move and do not go back the way you came, wait for rescuers'. The source limits these rules to a mined or contaminated area.",
+          "resolution": "No change. Step 2 has the condition, and step 4 has the case of a safe place."
+        },
+        {
+          "text": "Step 5, both, 1 medium: The phone and radio ban comes only as step 5, after the reader was told to stop, look, warn and shout; calling is often the first instinct, so the warning can come too late.",
+          "resolution": "No change. The first step is not to move. The phone comes after it in the order of the sources."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A person who must stay still (steps 2 and 3) is told to call only when further away on a safe path, and is never told whether to phone for rescue when no object is within 100 metres. A trapped person who is alone has no stated way to get help.",
+          "resolution": null
+        },
+        {
+          "text": "Step 6, both, 1 medium: The card does not say to tell the hurt person how to give themselves first aid (for example to stop bleeding) and that help is on the way. The source gives both right after 'warn them not to move'.",
+          "resolution": "No change. First aid by voice is a detail that does not change the action of the reader."
+        },
+        {
+          "text": "Step 6, both, 1 medium: 'From a distance, tell a hurt person not to move' is followed by 'go at least 300 metres away' with no word about staying in voice contact or waiting. The helper is likely to leave the casualty; the 300 m is the IED-explosion rule and is merged with the victim-assistance rule, which says to keep talking and wait.",
+          "resolution": "No change. UNMAS: secure yourself first. The step also says to shout for help and to call medical teams."
+        },
+        {
+          "text": "Step 2, both, 1 medium: For a vehicle in a mined area the card omits 'do not reverse out and do not move the steering wheel'; a driver who stays in the car can still try to back out. The ICRC passage advises careful reversing for anti-personnel mines, so the sources disagree.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium: When people must leave the vehicle, the card omits that they go one at a time, at least five metres apart, and step straight into the wheel tracks without touching other ground.",
+          "resolution": "No change. The step gives the way in the wheel tracks. The rest is a detail for trained teams."
+        },
+        {
+          "text": "Step 4, both, 1 medium: For a homemade bomb the card omits the danger of a second device and the need to take cover and stay out of the line of sight of a possible triggerman; it gives only the distance.",
+          "resolution": "No change. The step gives the distance, and step 6 warns about more bombs."
+        },
+        {
+          "text": "Step 7, both, 1 medium: 'Obey the warning signs' comes without the warning that most dangerous areas have no sign, so a reader can take an unmarked place as safe.",
+          "resolution": "No change. Step 7 limits the reader to paved roads and used paths, also without signs."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'For example in a station or a flat' presents these as places without mines. No passage says this, and the sources warn that houses and buildings in conflict areas can be mined or booby-trapped.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card does not say to withdraw the way you came, which the source gives for a found IED; step 3 also forbids walking back in your own footprints without saying this is only for unknown ground.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: No distance is given for a shell, grenade or other object that is not a homemade bomb, although fragments can injure at 50 to 100 metres or more; the reader may stop very close.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: 'When you are further away on a safe path' does not fit the flat or station case of step 4, where the reader may think there is no 'safe path' from which to call.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'идите назад только по колее' does not say it is the track of your own vehicle ('its wheel tracks' in English), so another rut can be followed.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, ru, 1 low: 'Предупредите людей' drops 'near you' from the English 'Warn the people near you'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The car horn to call for help is omitted.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian title 'Мина или снаряд' drops 'unexploded' from 'Mine or unexploded shell'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'скажите ему не двигаться' and 'даже если там пострадавший' are colloquial calques; 'скажите, чтобы он не двигался' and 'даже если там есть пострадавший' are correct and clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The card omits not to touch parts thrown by the explosion and to note the time, place and number of injured for the call.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The advice not to travel at night or after dark, when signs and clues cannot be seen, is omitted.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: Step 7 covers only places where there was fighting; current and former military training and firing ranges are not named.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: The card does not warn that dangerous items can look like harmless scrap, stones, pipes or bright toys, or that children are drawn to them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Only abandoned buildings and military vehicles are named; abandoned weapons and military positions or installations (trenches, bunkers) are omitted.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "cc5b0ab4fc617e6e",
+      "findings": [
+        {
+          "text": "Step 5, both, 1 medium: The ban on phones and radios within 100 m comes only in step 5, after steps that the reader follows while close to the object (stop, call for help, look around, walk away). A frightened reader can phone at once before reaching this warning; it belongs in step 1 or 2.",
+          "resolution": "No change. The first step is not to move. The phone comes after it in the order of the sources."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A person who must stand still on unknown ground is never told when phoning is allowed: step 5 permits the call only when further away on a safe path, although the source restricts transmissions only near the device. A stuck person with no object within 100 m may not call for help by phone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium: For the driver the card says only to stop and stay in the vehicle. It omits the source's explicit warnings not to reverse out and not to move the steering wheel, which are natural reactions.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium: When leaving the vehicle, the card does not say to put the feet directly into the wheel tracks without touching other ground first, or to leave one person at a time at least 5 m apart.",
+          "resolution": "No change. The step gives the way in the wheel tracks. The rest is a detail for trained teams."
+        },
+        {
+          "text": "Step 2, ru, 1 medium: The Russian says 'идите назад только по колее' and drops 'its' (the vehicle's own tracks). A reader may follow any rut on the ground; say 'по колее своей машины'.",
+          "resolution": "Corrected. The Russian step names the wheel tracks of the car again."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The card tells the reader to talk to the hurt person from a distance and then to go at least 300 m away and shout for help. At 300 m the victim cannot be heard or reassured; the 300 m rule comes from IED explosions, while the mine-accident advice is to stay safe nearby, talk to the victim and wait. The card does not say which applies.",
+          "resolution": "No change. UNMAS: secure yourself first. The step also says to shout for help and to call medical teams."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The card omits telling the hurt person how to give first aid to themselves (above all to stop bleeding) and that help is coming. Rescue may take long and bleeding is the main avoidable cause of death.",
+          "resolution": "No change. First aid by voice is a detail that does not change the action of the reader."
+        },
+        {
+          "text": "Step 6, both, 1 low: 'Go at least 300 metres away' does not say to go along a safe road or path, as step 4 does, and step 6 gives no action for a reader who is not sure there are no mines (stand still).",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: For a homemade bomb the card omits to stay out of its line of sight or behind cover and to expect a second device.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: 'For example in a station or a flat' presents these as places without mines. The passages do not support this and warn that houses in war areas can be mined or booby-trapped.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: 'Staying is deadly' / 'смертельной опасности' is vague: a stressed reader in a minefield may think that any stay is deadly and get out. The source speaks of a fire or a vehicle that has ended up in a life-threatening position.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The card omits sounding the car horn to call for help.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 low: The card says to stay still if the safe place cannot be reached, but not if no safe place can be seen at all.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The card omits not to leave the road to get round an obstacle, to turn or to let another vehicle pass; obstacles can be placed to force drivers onto mined ground.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: The card says to obey warning signs but not that a place without signs can still be mined, or that local signs can be stones, cloth or sticks.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: 'Do not collect ammunition or war souvenirs' omits the wider rule not to pick up any unfamiliar or out-of-place object that you did not drop, which can be a booby trap.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, ru, 1 low: 'Не наступайте на ямы' is unnatural Russian; use 'Не наступайте в ямы и на перекопанную землю'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, ru, 1 low: 'Скажите ему не двигаться' is a calque; use 'Крикните ему, чтобы не двигался'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, ru, 1 low: 'Леску' means fishing line, narrower than English 'string'; a reader may not count a cord or twine as a tripwire.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The title 'Мина или снаряд' drops 'unexploded' from the English 'Mine or unexploded shell'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "437a85a87e4df723",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: For a vehicle in a mined area the card says only to stop and stay in it; it leaves out not to reverse out and not to move the steering wheel, which a driver is likely to try. The ICRC passage advises reversing in the tracks, so the card should state its choice.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 1 medium: When the vehicle must be left, the card does not say to step straight into the wheel track without touching other ground, or that people leave one at a time, at least 5 metres apart.",
+          "resolution": "No change. The step gives the way in the wheel tracks. The rest is a detail for trained teams."
+        },
+        {
+          "text": "Step 5, both, 1 medium: A person who must stay still in a mined area cannot get 100 metres away, and the card does not say how that person gets help if no one hears the shouting, or whether a phone may be used when no object is visible nearby.",
+          "resolution": null
+        },
+        {
+          "text": "Step 4, both, 1 medium: A retreat distance is given only for a homemade bomb; for a shell, grenade or other object there is none, and an untrained reader cannot tell them apart, so may stop a few metres away.",
+          "resolution": "No change. The passages give a distance only for a homemade bomb. The step says to go away from each object."
+        },
+        {
+          "text": "Step 6, both, 1 medium: The hurt person is only told not to move. The card leaves out telling them how to give themselves first aid, above all to stop bleeding, and that help is coming.",
+          "resolution": "No change. First aid by voice is a detail that does not change the action of the reader."
+        },
+        {
+          "text": "Card, both, 1 medium: The card does not say what these objects can look like (rusty scrap, stones, cans, balls, brightly coloured pieces) or warn that children are attracted to them and must be kept away.",
+          "resolution": "No change. The card tells the reader not to touch an object that can be dangerous. The appearance is a detail."
+        },
+        {
+          "text": "Step 7, both, 1 medium: The card says to look for and obey warning signs but does not describe them (red signs, skull, tape, painted stones or posts, tied grass, crossed sticks) or say that a lack of signs does not mean the area is safe.",
+          "resolution": "No change. Step 7 limits the reader to paved roads and used paths, also without signs."
+        },
+        {
+          "text": "Step 3, both, 1 low: The step says what to do only if the last safe place cannot be reached, and together with 'do not walk back in your own footprints' a reader may not know whether to move when it can be reached.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The advice to withdraw the way you came is missing for a person who is on a safe path.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 low: The phone and radio warning comes only after the retreat step, so a reader may phone while still near the object.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Only the case with surely no mines is given; the card does not repeat here that otherwise the reader must not move their feet.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The warning not to touch parts thrown by the explosion is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 1 low: It leaves out not travelling at night, not going where local people do not go, and not driving over objects or around obstacles on the road.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 1 low: Old military positions, trenches and installations are not named among the places to avoid.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, ru, 1 low: 'Не наступайте на ямы' is unnatural (one does not step on a pit) and 'перешагивайте через них' is unclear for dug ground; 'Обходите ямы и перекопанную землю, не перешагивайте через них' would be clearer.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Card, ru, 1 low: The Russian title says 'Мина или снаряд' and drops 'unexploded' from the English title.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "437a85a87e4df723",
+      "findings": [
+        {
+          "text": "Card, both, 1 high: A grenade that somebody has just thrown is not separate.",
+          "resolution": "No change. The scope is an object that the reader finds."
+        },
+        {
+          "text": "Card, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 1 high: More warnings about wires.",
+          "resolution": "No change. The step prohibits going near, touching and stepping over."
+        },
+        {
+          "text": "Step 1, both, 2 medium: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 5 high: More conditions and details for standing still and for leaving a vehicle.",
+          "resolution": "No change. “If there can be mines” covers the warning clues, and the step gives the main rule: stay in, and use only the wheel tracks."
+        },
+        {
+          "text": "Step 2, both, 1 high: UNMAS and ICRC disagree about driving back.",
+          "resolution": null
+        },
+        {
+          "text": "Step 2, both, 5 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 2 high: The words “unknown ground” and the case between steps 3 and 4.",
+          "resolution": "No change. Without a surely safe path, step 3 says to stay still and wait."
+        },
+        {
+          "text": "Step 3, both, 5 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 4 high: Places without mines, and more precautions for a homemade bomb.",
+          "resolution": "No change. An earlier check decided this: the condition stays before the examples, and the distance and the safe path give the main action."
+        },
+        {
+          "text": "Step 4, both, 3 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 1 high: The rule about phones comes in step 5.",
+          "resolution": "No change. Step 2 says to shout, and no earlier step tells the reader to phone."
+        },
+        {
+          "text": "Step 5, both, 1 high: The passages do not say when a person who cannot move away can phone.",
+          "resolution": null
+        },
+        {
+          "text": "Step 5, both, 2 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 6 high: More precautions and details of the report after an explosion.",
+          "resolution": "No change. The step says to stay away, to move only if there are surely no mines, and to ask for both teams; steps 2 and 3 are for ground with mines."
+        },
+        {
+          "text": "Step 6, both, 5 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 7, both, 2 high: More rules for roads.",
+          "resolution": "No change. The step names the safe roads, the verge, local people and signs."
+        },
+        {
+          "text": "Step 7, both, 8 medium, 3 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 8, both, 4 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

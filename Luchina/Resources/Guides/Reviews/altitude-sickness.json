@@ -1,5 +1,223 @@
 {
-  "content": "c96c744be4e2429f",
-  "checks": [],
+  "content": "9b957638e9a7f97d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-27",
+      "content": "5ae9a72cfda55b39",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: The scope names only people in the mountains.",
+          "resolution": "No change. High places where the reader can become ill are covered well enough by 'высоко в горах'; step 3 gives the height."
+        },
+        {
+          "text": "Step 1, both, 3 medium, 4 low: Wording and order of the emergency signs differ slightly from the NHS page.",
+          "resolution": "No change. Each sign still leads to help, and the differences are on the cautious side or are style. The list reads as alternatives."
+        },
+        {
+          "text": "Step 1, ru, 1 medium: 'Задыхается' is stronger than 'short of breath'.",
+          "resolution": "Corrected. NHS says 'feel short of breath, even when resting'. A reader with milder breathlessness at rest must not dismiss the sign."
+        },
+        {
+          "text": "Step 2, both, 1 high: 'Do not wait for help or morning' is not in the source.",
+          "resolution": "No change. NHS says to go lower straight away if you can, and the first sentence of step 2 keeps the safety condition."
+        },
+        {
+          "text": "Step 2, ru, 1 medium: The Russian makes only the route a condition.",
+          "resolution": "Corrected. The English and NHS ('if you can') refer to whether the descent can be done safely at all."
+        },
+        {
+          "text": "Step 3, both, 2 low: 'Possible above about 2500' reads as a lower limit, and the Russian is awkward.",
+          "resolution": "Corrected. NHS says 'usually more than 2,500 metres'. Both languages now say 'usually happens above'."
+        },
+        {
+          "text": "Step 3, both, 2 medium, 4 low: Sea level, onset wording and symptom wording differ in detail.",
+          "resolution": "No change. The meaning is the same for the reader, and the serious signs are in step 1."
+        },
+        {
+          "text": "Step 4, both, 1 high: 'Rest at the same altitude' can be read as an option for a person with emergency signs.",
+          "resolution": "Corrected. NHS gives rest for ordinary symptoms and immediate descent for the urgent ones. A condition is added."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Feeling better, medicines and recovery time are missing.",
+          "resolution": "No change. 'All signs are gone' is not weaker than the source, and the rest is detail or medicine advice."
+        },
+        {
+          "text": "Step 5, both, 1 low: The one-day wait could be applied to worsening.",
+          "resolution": "No change. 'Если становится хуже или через {wait} день не стало лучше' keeps the two triggers apart."
+        },
+        {
+          "text": "Step 6, both, 1 low: 'To prevent it' promises more than the source.",
+          "resolution": "Corrected. NHS speaks only of reducing the risk."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 3 low: More prevention advice is missing and two constructions could be clearer.",
+          "resolution": "No change. This is preparation detail. The card gives slow ascent, the sleeping height, rest days and no alcohol."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "61b59188b7f5b38f",
+      "findings": [
+        {
+          "text": "Card, both, 1 medium: The scope names only the mountains.",
+          "resolution": "No change. The card is for the mountains; step 3 gives the height that matters."
+        },
+        {
+          "text": "Step 1, both, 1 medium: Feeling very unwell alone is an emergency sign.",
+          "resolution": "No change. The difference only leads to earlier help."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 1 low: Wording of balance, breathlessness and confusion differs slightly from NHS.",
+          "resolution": "No change. Each sign still leads to help; First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, ru, 1 medium: Russian cough and sleepiness signs are separated by commas.",
+          "resolution": "No change. The list reads as alternatives. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 1, both, 2 low: The advice about palms and soles is short and awkward.",
+          "resolution": "No change. The reader looks in the same places; style only."
+        },
+        {
+          "text": "Step 2, both, 1 high, 1 low: Safety condition and 'do not wait' in the descent step.",
+          "resolution": "No change. NHS says go lower straight away if you can; the first sentence keeps the safety condition. First check decided this and the reason holds."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 3 low: Sea level, onset and symptom wording differ.",
+          "resolution": "No change. The meaning for the reader is the same; serious signs are in step 1."
+        },
+        {
+          "text": "Step 4, both, 2 low: Medicines and recovery time are omitted.",
+          "resolution": "No change. No doses or medicine advice, and no action changes."
+        },
+        {
+          "text": "Step 4, both, 1 medium: Feeling better is not named before going higher.",
+          "resolution": "No change. 'All signs are gone' is not weaker than NHS."
+        },
+        {
+          "text": "Step 6, both, 3 medium, 2 low: More prevention advice and the time limit on alcohol are omitted.",
+          "resolution": "No change. Preparation detail; the card gives slow ascent, sleeping height, rest days and no alcohol."
+        },
+        {
+          "text": "Step 6, en, 1 low: English coordination of 'try not to' and 'rest' is unclear.",
+          "resolution": "No change. Resting is the right action in either reading."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "61b59188b7f5b38f",
+      "findings": [
+        {
+          "text": "Step 2, both, 1 medium: 'Do not wait on the mountain for help or for the morning' has no support in the passage, which only says to go lower straight away if you can. It can push a sick person into a night descent without waiting for rescuers and sits uneasily with step 1 (get medical help).",
+          "resolution": "Corrected. The NHS passage does not say it, so the sentence is not in the card any more."
+        },
+        {
+          "text": "Step 6, both, 1 low: The source's advice not to go from below 1,200 m to above 3,500 m in 1 day is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The advice not to fly directly to a high place, and if unavoidable to rest 1 day before going higher, is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: The advice to see a doctor or travel clinic before the trip after earlier altitude sickness or for a fast ascent is missing.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The source says anti-sickness medicine or painkillers such as ibuprofen or paracetamol may ease symptoms; the card omits this.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9b957638e9a7f97d",
+      "findings": [
+        {
+          "text": "Step 1, both, 1 low: Step 1 says to get medical help immediately but does not say to call the emergency number or what to do without a signal; a stressed reader high in the mountains may not know how to get help. The source says only 'Get medical help immediately'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, ru, 1 low: 'плохо понимает, что происходит' is weaker and vaguer than 'is confused'; 'спутанность сознания' or 'путается' would match.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 low: The condition 'if you can do it safely' is not in the source, which says 'if you can'.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, en, 1 low: The list of signs follows 'It usually starts 6 to 10 hours after you get there:' without saying that these are the signs, so it reads as a broken sentence.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 low: The card leaves out that symptoms usually get better in 1 to 3 days and that painkillers or anti-sickness medicine can ease them.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Left out: do not go from below 1200 m to above 3500 m in one day; do not fly directly to high altitude, and if unavoidable rest 1 day before going higher.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 1 low: Left out: see a doctor before the trip if you had altitude sickness before or will ascend quickly, because preventive medicine may be prescribed.",
+          "resolution": "No change. The remark shows no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9b957638e9a7f97d",
+      "findings": [
+        {
+          "text": "Card, both, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 1, both, 2 medium, 4 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 2, both, 1 medium, 1 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 3, both, 1 medium, 6 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 4, both, 1 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 5, both, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        },
+        {
+          "text": "Step 6, both, 2 high: The limits for travel to a high place in one day and for a flight are left out.",
+          "resolution": "No change. The step says to go up slowly and to spend a few days below 2500 metres first, which is the stricter rule."
+        },
+        {
+          "text": "Step 6, both, 1 medium, 2 low: Details of the sources that are not in the text, and remarks about wording.",
+          "resolution": "No change. Each remark was read: they show no danger, no wrong number and no difference that changes what the reader does."
+        }
+      ]
+    }
+  ],
   "decision": null
 }

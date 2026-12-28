@@ -61,6 +61,24 @@
       "published": "2026-09-04",
       "checked": "2026-12-27",
       "license": "US public domain"
+    },
+    "msccamp": {
+      "title": "Camping",
+      "publisher": "New Zealand Mountain Safety Council",
+      "url": "https://www.mountainsafety.org.nz/learn/skills/camping",
+      "region": "NZ",
+      "published": "2026-10-01",
+      "checked": "2026-12-27",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "usap2": {
+      "title": "Field Manual for the U.S. Antarctic Program, Chapter 11: Snow Shelters",
+      "publisher": "US National Science Foundation",
+      "url": "https://webarchive.library.unt.edu/eot2008/20080916015609/http:/usap.gov/travelAndDeployment/documents/FieldManual-Chapt11SnowShelters.pdf",
+      "region": "US",
+      "published": "2026-12-27",
+      "checked": "2026-12-27",
+      "license": "US public domain"
     }
   },
   "values": {},
@@ -70,7 +88,7 @@
   },
   "scope": {
     "en": "For a night or bad weather outdoors when you have no tent and cannot get to a building. If somebody is hurt or in danger, call the emergency number first.",
-    "ru": "Для ночёвки или непогоды на природе, если нет палатки и нельзя добраться до здания. Если кто-то ранен или в опасности, сначала звоните в экстренную службу."
+    "ru": "Для ночёвки или непогоды на природе, если нет палатки и нельзя добраться до здания. Если кто-то пострадал или в опасности, сначала звоните в экстренную службу."
   },
   "terms": {
     "en": "shelter night outdoors forest snow no tent lean-to tarp cold bivouac",
@@ -79,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "The loss of heat is the greatest danger. While it is light, look for a dry place out of the wind. If you are not sure that you will find shelter, do not use up time and strength: stay where you are, put on more clothes and put something between you and the ground.",
-        "ru": "Главная опасность: потеря тепла. Пока светло, ищите сухое место, защищённое от ветра. Если не уверены, что найдёте укрытие, не тратьте время и силы: оставайтесь на месте, наденьте всю запасную одежду и подложите что-нибудь между собой и землёй."
+        "en": "The loss of heat is the greatest danger. While it is light, look for a dry place out of the wind. If you are not sure that you will find shelter, do not use up time and strength: stay where you are if it is safe there, put on all your spare clothes and put something between you and the ground.",
+        "ru": "Главная опасность: потеря тепла. Пока светло, ищите сухое место, защищённое от ветра. Если не уверены, что найдёте укрытие, не тратьте время и силы: оставайтесь на месте, если там безопасно, наденьте всю запасную одежду и подложите что-нибудь между собой и землёй."
       },
       "support": [
         {
@@ -90,25 +108,37 @@
         {
           "source": "scothelp",
           "passage": "Finding shelter"
+        },
+        {
+          "source": "scothelp",
+          "passage": "Check that you, the casualty and group aren't in immediate danger. If you are, seek to make the situation safe"
         }
       ]
     },
     {
       "text": {
-        "en": "Never burn a stove, barbecue or other flame inside a shelter. Carbon monoxide can kill, even when the entrance is open.",
-        "ru": "Никогда не зажигайте горелку, мангал или другой огонь внутри укрытия. Угарный газ может убить, даже если вход открыт."
+        "en": "Never use a stove, barbecue, heater or lamp that burns fuel inside a shelter, and do not make a fire there. Do not bring this equipment in after use: it gives off dangerous fumes for hours. When you use it outside, do not let the fumes get into the shelter. Carbon monoxide can kill, even when the entrance is open.",
+        "ru": "Никогда не пользуйтесь внутри укрытия горелкой, мангалом, обогревателем или лампой на топливе и не разводите там огонь. Не заносите эти приборы внутрь и после использования: они ещё часами выделяют опасный газ. Когда пользуетесь ими снаружи, следите, чтобы газ не шёл в укрытие. Угарный газ может убить, даже если вход открыт."
       },
       "support": [
         {
           "source": "chescamp",
           "passage": "Be carbon monoxide aware"
+        },
+        {
+          "source": "chescamp",
+          "passage": "They give off fumes for hours and hours after you have used them"
+        },
+        {
+          "source": "chescamp",
+          "passage": "when using fuel-burning devices outdoors, the exhaust should not vent into enclosed shelters"
         }
       ]
     },
     {
       "text": {
-        "en": "Look for a natural shelter: the side of an overhanging rock that is away from the wind, a cave, or the space under a tree. Animals can live there, so look first. In a thunderstorm, stay away from caves and tall trees that stand alone. A shelter that you build yourself also helps, but it can need training and practice.",
-        "ru": "Ищите природное укрытие: подветренную сторону нависающей скалы, пещеру или место под деревом. Там могут жить звери, поэтому сначала осмотритесь. В грозу держитесь подальше от пещер и высоких одиноких деревьев. Построенное укрытие тоже помогает, но для этого могут понадобиться навык и практика."
+        "en": "Look for a natural shelter: the side of an overhanging rock that is away from the wind, a cave, or the space under a tree. First check for animals, loose rocks, and dead trees and branches. Do not shelter in a riverbed, on a river island, in a gorge, in the path of avalanches or below slopes with a lot of snow. A natural shelter is not safe in a thunderstorm: use the card “Lightning”.",
+        "ru": "Ищите природное укрытие: подветренную сторону нависающей скалы, пещеру или место под деревом. Сначала проверьте, нет ли зверей, шатких камней, сухих деревьев и веток. Не укрывайтесь в русле реки, на речном острове, в ущелье, на пути лавин и под заснеженными склонами. Природное укрытие в грозу не подходит: откройте карточку «Гроза и молния»."
       },
       "support": [
         {
@@ -118,6 +148,26 @@
         {
           "source": "yose",
           "passage": "Weather"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Avoid campsites that are:"
+        },
+        {
+          "source": "msccamp",
+          "passage": "Under dead trees or large epiphytes (plants that grow on branches) which might fall"
+        },
+        {
+          "source": "msccamp",
+          "passage": "In avalanche paths or below loaded snow slopes"
+        },
+        {
+          "source": "msccamp",
+          "passage": "In a riverbed, on an island in a riverbed, or in a gorge where rising waters could flood your camp"
+        },
+        {
+          "source": "yose",
+          "passage": "During a storm, stay away from peaks (particularly Half Dome), ridges, caves, water, and open areas"
         }
       ]
     },
@@ -135,20 +185,24 @@
     },
     {
       "text": {
-        "en": "In snow, choose a tree of medium size with low branches and snow around it. Dig a trench around the trunk. Or, if a large branch is buried in the snow, dig a space under it instead, just big enough for you. The branch is the roof.",
-        "ru": "На снегу выберите дерево среднего размера с низкими ветками, вокруг которого намело снег. Выкопайте траншею вокруг ствола. Или, если большая ветка засыпана снегом, выкопайте вместо этого под ней нишу, ровно такую, чтобы поместиться. Ветка будет крышей."
+        "en": "In snow, choose a tree of medium size with low branches and snow around it. Dig a trench around the trunk. Or, if a large branch is buried in the snow, dig a space under it instead, just big enough for you. The branch is the roof. Keep an opening for air.",
+        "ru": "На снегу выберите дерево среднего размера с низкими ветками, вокруг которого намело снег. Выкопайте траншею вокруг ствола. Или, если большая ветка засыпана снегом, выкопайте вместо этого под ней нишу, ровно такую, чтобы поместиться. Ветка будет крышей. Оставьте отверстие для воздуха."
       },
       "support": [
         {
           "source": "wshelter",
           "passage": "To Hug-A-Tree and Survive in Winter"
+        },
+        {
+          "source": "usap2",
+          "passage": "A vent hole the diameter of a tennis ball should be"
         }
       ]
     },
     {
       "text": {
-        "en": "Make a bed of evergreen branches or leaves between you and the cold ground. Snow protects from cold and wind, but do not touch it with your body: it cools you. Before you go in, close your clothes and tuck them in.",
-        "ru": "Сделайте подстилку из хвойных веток или листьев, чтобы не лежать на холодной земле. Снег защищает от холода и ветра, но не прижимайтесь к нему: он охлаждает тело. Прежде чем забраться внутрь, застегните и заправьте одежду."
+        "en": "Make a bed of evergreen branches or leaves between you and the cold ground or snow. Snow protects from cold and wind, but do not touch it with your body: it cools you. Before you go in, zip up your clothes and tuck them in.",
+        "ru": "Сделайте подстилку из хвойных веток или листьев, чтобы не лежать на холодной земле или снегу. Снег защищает от холода и ветра, но не касайтесь его: он охлаждает тело. Прежде чем забраться внутрь, застегните и заправьте одежду."
       },
       "support": [
         {
@@ -158,13 +212,25 @@
         {
           "source": "wshelter",
           "passage": "Snow is an excellent insulator and windbreaker."
+        },
+        {
+          "source": "wshelter",
+          "passage": "Build on top of it to provide additional insulation"
+        },
+        {
+          "source": "wshelter",
+          "passage": "Avoid direct contact because it cools the body"
+        },
+        {
+          "source": "wshelter",
+          "passage": "remember to tuck in and zip up your clothes"
         }
       ]
     },
     {
       "text": {
-        "en": "Leave clear signs outside. It is difficult for searchers to see or hear a person in a shelter.",
-        "ru": "Оставьте снаружи заметные знаки. Спасателям трудно увидеть или услышать человека в укрытии."
+        "en": "Leave clear signs outside. It is difficult for searchers to see or hear a person in a shelter. Use the card “Signal for help”.",
+        "ru": "Оставьте снаружи заметные знаки. Спасателям трудно увидеть или услышать человека в укрытии. Откройте карточку «Как подать сигнал бедствия»."
       },
       "support": [
         {
