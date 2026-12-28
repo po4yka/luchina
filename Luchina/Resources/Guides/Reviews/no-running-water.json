@@ -331,6 +331,59 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b742f5094e49ad71",
+      "findings": [
+        {
+          "text": "Step 9, both, medium: 'To clean and to wash' / 'для уборки и мытья' does not say what may be washed. The passage allows pool water for personal hygiene, cleaning and related uses, so a reader may wrongly use it to wash food or dishes.",
+          "resolution": "No change. The guide names drinking water separately in steps 3 to 8, and this step limits the pool water to cleaning and washing."
+        },
+        {
+          "text": "Step 8, both, low: The card allows treated rainwater for drinking, while the UK passage says not to drink water from a rain butt because it could contain bacteria or disease. The CDC and Washington passages support the card, but the sources differ.",
+          "resolution": "No change. The step permits rainwater only after the treatment, as two of the sources say."
+        },
+        {
+          "text": "Step 5, both, low: The step tells the reader to boil the water only if a hose was used. The passage also requires boiling or bleach if the container cannot be cleaned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The step omits the advice to reduce the body's need for water by less activity and staying cool, and not to replace water with caffeinated or alcoholic drinks.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, low: The instruction to ask if the water is safe before drinking is not stated in the after-outage passage. It is also the last sentence, after the advice about colour, so a reader whose water is clear can miss it.",
+          "resolution": "No change. The last sentence applies to all water after the supply returns, and step 1 names the officials to ask."
+        },
+        {
+          "text": "Step 12, both, low: The card omits that the cold tap to run is the one nearest to the stopcock, usually in the kitchen.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, ru, low: The Russian 'дайте ей стечь' drops 'for a while', so the reader may run the tap too briefly. 'После включения' does not say what was turned on, and 'идёт вода с необычным цветом' is unnatural Russian.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, ru, low: The English sends every reader to the toilet card, but the Russian adds the condition 'if the toilet does not work'. A reader whose toilet is intact but has no water to flush can think that the card does not apply.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, low: There is no advice for people who need more water for a medical condition or use a medical device that needs water, for example to contact the water company or care team for support.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The card does not explain how to wash hands with little water, although the passage describes a clean bowl with water and soap.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, low: The list of water sources at home omits the water that can be drained from the house pipes.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

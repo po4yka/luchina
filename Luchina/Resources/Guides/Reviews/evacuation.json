@@ -1,5 +1,5 @@
 {
-  "content": "9fcb390d6f971f88",
+  "content": "39d05eea46488006",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -329,6 +329,132 @@
         {
           "text": "Step 10, both, low: The return instruction omits preparation for disrupted services, including charging devices, arranging backup power and taking water, non-perishable food and sufficient fuel for the journey.",
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "9fcb390d6f971f88",
+      "findings": [
+        {
+          "text": "Step 4, both, medium: This step has no 'if there is time' condition, while steps 3 and 5-7 have one. A reader in close danger can lose time changing clothes, against step 1.",
+          "resolution": "Corrected. Step 4 now starts with the condition that there is time."
+        },
+        {
+          "text": "Step 9, both, medium: The condition 'if time allows' is missing, and the step does not say to send the message only once safe. A stressed reader can stop to write while the danger is close.",
+          "resolution": "Corrected. Step 9 now starts with the condition that there is time."
+        },
+        {
+          "text": "Step 1, both, low: The rules can collide: leave at once if you see danger, but stay inside if officials say so. The card does not say which rule wins when both apply.",
+          "resolution": "No change. An order to stay inside is about a danger outside. A reader who sees fire or another danger in the building leaves, and the hazard guides say this."
+        },
+        {
+          "text": "Scope, both, low: The card does not tell the reader to follow a battery radio or official alerts during the evacuation, though steps 1, 5, 8 and 10 depend on official instructions.",
+          "resolution": "No change. Step 1 follows official orders, and the hazard guides tell the reader to listen to official messages."
+        },
+        {
+          "text": "Step 5, both, low: The source shuts off the utilities if the home is damaged and you are instructed to do so; the card keeps only the instruction. The sentence also has no clear link to the 'if there is time' condition.",
+          "resolution": "No change. An instruction from officials is the stricter condition, and it prevents a needless loss of gas and electricity."
+        },
+        {
+          "text": "Step 2, both, low: 'A shelter may not accept pets' omits that service animals may be allowed. A person with an assistance animal can wrongly avoid a shelter.",
+          "resolution": "No change. The step tells the reader to find out where else to go with pets. It does not tell anyone to avoid a shelter."
+        },
+        {
+          "text": "Step 2, both, low: 'Find out where else you can go' is a planning task in the source, but here it stands without a time condition before the reader leaves and can delay departure.",
+          "resolution": "No change. Step 1 says to leave at once in danger and has priority. The sentence is about a place that accepts pets."
+        },
+        {
+          "text": "Step 6, both, low: The priority for older and disabled people is not in the evacuation passage, which names only neighbours who may need a ride. The Kyrgyz passage also names children, whom the card omits.",
+          "resolution": "No change. Older and disabled people are the neighbours who most often need help. The step does not exclude other people."
+        },
+        {
+          "text": "Step 8, both, low: Washed-out roads and bridges are omitted from the route hazards.",
+          "resolution": "No change. Step 8 keeps the reader on official routes and out of water, and the guide \"Flood warning\" gives the bridges."
+        },
+        {
+          "text": "Step 10, both, low: The step omits that the return can still be dangerous before debris is cleared and that fallen lines may be live.",
+          "resolution": "No change. Step 10 permits the return only when officials say that it is safe. The guide \"Home after a flood\" gives the dangers of the return."
+        },
+        {
+          "text": "Step 9, ru, low: English says 'a contact' (the planned contact person); Russian says 'близкому человеку', a close person. Russian also uses 'куда вы едете' here but 'куда идёте' in step 7, although evacuation can be on foot.",
+          "resolution": "No change. A close person is a natural contact person in Russian, and the action is the same."
+        },
+        {
+          "text": "Step 6, ru, low: The phrase 'не нужно ли им помочь или подвезти их' is clumsy, with a doubled pronoun and uneven government. 'не нужна ли им помощь и не надо ли их подвезти' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "39d05eea46488006",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The two rules can conflict: a reader who sees danger must leave at once, but a reader told to stay inside must stay. The card does not say that the officials' instruction has priority, although in a chemical incident leaving can be the more dangerous choice.",
+          "resolution": "No change. An order to stay inside is about a danger outside. A reader who sees fire or another danger in the building leaves, and the hazard guides say this."
+        },
+        {
+          "text": "Step 1, both, low: 'You see danger, leave at once' is a general rule, but the passages give it only for specific hazards (natural signs of a tsunami, an explosion when it is safe to leave). During earthquake shaking the passages say to protect yourself first and leave after the shaking stops.",
+          "resolution": "No change. The hazard guides give the first action for each danger, for example the guide \"Earthquake\"."
+        },
+        {
+          "text": "Scope, both, medium: The card does not tell the reader to listen to a battery-powered radio or other official alerts during the evacuation. Steps 1, 5, 8 and 10 depend on instructions from officials, but no step says how to get them.",
+          "resolution": "No change. Step 1 follows official orders, and the hazard guides tell the reader to listen to official messages."
+        },
+        {
+          "text": "Step 2, both, low: 'Find out where else you can go' has no time condition and can delay a person who must leave at once. The source gives this as preparation before an evacuation.",
+          "resolution": "No change. Step 1 says to leave at once in danger and has priority. The sentence is about a place that accepts pets."
+        },
+        {
+          "text": "Step 2, both, low: The card says that a shelter may not accept pets but omits the exception for service animals. A person with a guide dog can think that the dog will be refused.",
+          "resolution": "No change. The step tells the reader to find out where else to go with pets. It does not tell anyone to avoid a shelter."
+        },
+        {
+          "text": "Step 2, ru, low: The Russian text says 'животных' (animals), which also includes farm animals, while the English text says 'pets'. 'Домашних питомцев' would be closer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The condition 'If there is time' is not in the source for clothing and shoes. The source gives this item without a condition.",
+          "resolution": "No change. The condition is a deliberate limit: in close danger the reader leaves at once, as step 1 says."
+        },
+        {
+          "text": "Step 5, both, medium: The step tells the reader to unplug appliances and possibly turn off electricity without the warning not to touch electrical equipment that is wet or while standing in water. The same step mentions flood risk, so this case is likely.",
+          "resolution": "No change. The step is for the time before the departure. The guides \"Flood water in the home\" and \"Home after a flood\" give the danger of wet electrical equipment."
+        },
+        {
+          "text": "Step 5, both, low: The source connects the shut-off of gas, water and electricity to damage to the home and an instruction. The card keeps only the instruction; the Kyrgyz earthquake passage tells people to shut them off before leaving without waiting for an instruction.",
+          "resolution": "No change. An instruction from officials is the stricter condition, and it prevents a needless loss of gas and electricity."
+        },
+        {
+          "text": "Step 5, both, low: The card names only the fridge, but the source also names freezers. A reader can unplug a separate freezer.",
+          "resolution": "No change. The fridge is the common case. A freezer that is switched off loses food but causes no danger to people."
+        },
+        {
+          "text": "Step 6, ru, low: 'Не нужно ли им помочь или подвезти их' is clumsy: the verb government changes and the pronoun repeats. 'Не нужна ли им помощь и не надо ли их подвезти' is clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, ru, low: The note must say 'куда идёте' (on foot), but step 9 says 'куда вы едете' (by vehicle). The English text uses the neutral 'going' in both steps.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, low: The road hazards are incomplete: washed-out roads and bridges, bridges over fast-moving water and barricades are not mentioned.",
+          "resolution": "No change. Step 8 keeps the reader on official routes and out of water, and the guide \"Flood warning\" gives the bridges."
+        },
+        {
+          "text": "Step 9, both, low: The message to the contact comes after the travel step, while the source puts it before securing the home. A driver can read this as an instruction to write a message on the way.",
+          "resolution": "No change. The message has the condition that there is time. The guide \"Reach your family after a disaster\" gives the rules for messages."
+        },
+        {
+          "text": "Step 9, ru, low: The English text says 'a contact', but the Russian text says 'близкому человеку' (a loved one). This narrows the choice and loses the idea of an agreed family contact.",
+          "resolution": "No change. A close person is a natural contact person in Russian, and the action is the same."
         }
       ]
     }

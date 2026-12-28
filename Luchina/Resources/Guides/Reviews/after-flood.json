@@ -455,6 +455,79 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e4f89a0398e7afbb",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: The step tells the reader to wash hands with soap, but step 10 forbids tap water for washing hands. The card never names the safe alternative (bottled, boiled or treated water), so the two steps conflict.",
+          "resolution": "No change. Step 10 forbids tap water for the hands until officials permit it, and this also applies to step 12. The guide \"Warning about tap water\" names the safe water."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning to leave the building at once if you hear shifting or strange noises, because it may be about to fall. Step 1 covers only damage that is known before entry.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until an inspector says that it is safe."
+        },
+        {
+          "text": "Step 5, both, medium: The order puts airing the closed home (step 5) before the power is switched off (step 6). The source lists the main power first and the airing later, so a reader who follows the numbers walks through a wet home with the power on.",
+          "resolution": "No change. Step 2 keeps the reader out of water in the home, and step 6 permits the switch only from a dry place."
+        },
+        {
+          "text": "Step 11, both, medium: 'Outdoors, away from windows and doors' omits the 20-foot minimum distance and the explicit ban on garages, basements, porches and places near vents. The distance is left to another card.",
+          "resolution": "No change. The guide \"Use a generator safely\", which step 11 names, gives the distance and the forbidden places."
+        },
+        {
+          "text": "Step 3, both, low: The step does not say to report the gas leak or to stay out until told that it is safe. It only refers to another card.",
+          "resolution": "No change. The guide \"Smell of gas\", which step 3 names, gives the call and the return."
+        },
+        {
+          "text": "Step 5, both, low: The step does not say that the first entry must be brief. 'Open the windows and doors and wait outside' leaves the short entry implicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The ban on touching appliances covers only wet ones. The source also forbids touching electrical equipment, or using a tool or appliance, while you stand in water.",
+          "resolution": "No change. Step 2 says not to step into water in the home, and step 6 permits the switch only from a dry place."
+        },
+        {
+          "text": "Step 4, both, low: Pets are omitted; the source says to keep children and pets away until the cleanup is complete.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: 'Respirator' has no type. The source specifies N95 or a higher protection level, and an untrained reader can choose a mask that does not protect.",
+          "resolution": "No change. A respirator is a certified filter device and not a cloth mask. The exact grade does not change the action."
+        },
+        {
+          "text": "Step 9, both, low: For bleach the card says to open the windows only; the source says to open windows and doors before use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The card bans tap water until officials declare it safe. The source ban applies to water that you suspect or have been told is contaminated, so the card is stricter than the passage.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, low: 'Laboratory test' is more specific than the passage, which says only to get the well water tested.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 12, both, low: 'Deep' wounds are not named in the passages, which name puncture wounds, embedded objects and wounds contaminated with soil or faeces. Fever and increasing pain as signs of infection are omitted.",
+          "resolution": "No change. A puncture is a deep wound, and the step now sends each deep or dirty wound to medical help."
+        },
+        {
+          "text": "Step 12, both, low: The step does not say to wash a wound that touched flood water with soap and clean water, or to cover it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: There is no warning about snakes and other animals that may be in the house.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, ru, low: English requires an inspector to say that the building is safe; Russian says unspecified 'специалисты'. The Russian text is vaguer about who can decide.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null
