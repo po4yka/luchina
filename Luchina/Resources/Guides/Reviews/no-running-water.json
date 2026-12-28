@@ -384,6 +384,191 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "b742f5094e49ad71",
+      "findings": [
+        {
+          "text": "Step 1, both, high: The card omits the instruction to follow local advice about water precautions. Officials may advise shutting off the main water valve to prevent contaminants from entering household pipes.",
+          "resolution": "No change. Step 1 sends the reader to the water company and the local officials, who give this advice if it is necessary."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the possibility of additional water supplies for people registered for assistance and the instruction to contact the supplier promptly if expected assistance does not arrive. The specific registration scheme in the passage is UK-based.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The restriction to drinking, cooking and handwashing follows Be Ready but omits other uses for which CDC requires safe water, including brushing teeth, washing dishes, washing food, making ice and preparing infant formula. Readers could use unsafe water for these tasks.",
+          "resolution": "No change. The guide \"Make water safer\" lists all uses that need safe water, also food, dishes, ice, baby formula and teeth."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits practical instructions for washing hands without running water, including using a large clean bowl of water and soap. It also omits the option of wet wipes and sanitizer when running water is unavailable.",
+          "resolution": "No change. The guide \"Hygiene with little water\" gives the bowl, the soap and the sanitizer."
+        },
+        {
+          "text": "Step 2, both, low: The card omits the instruction to minimize water use to prolong alternative supplies. The restriction on permitted uses does not explain how to conserve water within those uses.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits reducing physical activity and staying cool to reduce the body's water needs.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the warning against replacing drinking water with carbonated or caffeinated drinks and the warning that caffeine and alcohol increase the need for water. Be Ready permits some fizzy drinks as safe fluids, but Ready.gov specifically warns against using them as substitutes for water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card does not mention that children, nursing mothers and sick people may need more water or that very hot conditions can double water needs.",
+          "resolution": "No change. The step says to drink as much as you need, which includes a larger need."
+        },
+        {
+          "text": "Step 3, ru, low: The separate imperative «Экономьте, только если так велят власти» leaves its object implicit. A reader could understand it as applying to all water conservation, whereas the English exception concerns drinking water specifically.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to drink water known to be uncontaminated first and to seek alternative household sources when bottled, boiled or treated water is unavailable. The sequence alone does not make this priority explicit.",
+          "resolution": "No change. Step 2 starts with bottled and safe water, and step 4 gives the other sources at home."
+        },
+        {
+          "text": "Step 4, both, high: The card does not explain how to identify the correct heater tank by its connection to taps and showerheads. The English term 'tap water heater' may be unfamiliar, and the Russian «водонагревателя (бойлера)» omits the tap-water qualification altogether. The warning about heating systems comes only after the draining instructions.",
+          "resolution": "No change. Both languages mean the tank that heats tap water. Step 6 prohibits water from the heating system for each use."
+        },
+        {
+          "text": "Step 4, both, low: The card omits household pipes as another possible water source and the required sequence of shutting off the incoming supply, opening an upstairs tap and collecting water from the lowest tap.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, high: The source requires electricity and/or gas to be turned off before opening the drain. Using 'or' and «или» can suggest that turning off just one supply is sufficient even when both are connected.",
+          "resolution": "No change. A heater has one of the two supplies. A reader who has a heater with both turns off both, because the step is about its supply."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not identify the heater's drain spout as the point from which to collect water. An untrained reader is told to drain the heater without being told which opening to use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The source also requires treatment when the collection container cannot be cleaned. The card requires a clean container but gives no instructions for the case where one cannot be cleaned.",
+          "resolution": "No change. The step asks for a clean container. The guide \"Make water safer\" treats water from a heater in each case."
+        },
+        {
+          "text": "Step 5, both, medium: The card delegates boiling to another card without stating the minimum duration or the higher-altitude exception. The supplied text does not establish whether that card specifies a rolling boil for one minute, or three minutes above 6,500 feet.",
+          "resolution": "No change. The card \"Make water safer\" gives a rolling boil of 1 minute, and 3 minutes above 1000 metres."
+        },
+        {
+          "text": "Step 5, both, low: The card omits the source's alternative of disinfecting heater water with household bleach when a hose was used or the container cannot be cleaned. The supplied passages give different bleach instructions, so the applicable method would need to be clear.",
+          "resolution": "No change. The card \"Make water safer\" gives the bleach method if boiling is not possible."
+        },
+        {
+          "text": "Step 5, both, low: The generic prohibition on containers that held 'chemicals' or «химии» omits the source's concrete examples of pesticides, oils and solvents. A reader may overlook a container previously used for oil.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The card prohibits every use of heating-system water. CDC explicitly prohibits drinking, cooking and hygiene, but the passages do not establish a prohibition on every other use.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, ru, medium: The phrase «в бачок не клали чистящее средство» can suggest only products physically placed in the tank. The source excludes water chemically treated with toilet cleaners, which also covers liquid products.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The wording can be read as excluding any tank that ever contained toilet cleaner. CDC states the condition in terms of whether the water has been chemically treated.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, high: The card does not explicitly require filtering outdoor water before boiling or disinfecting it. Washington DOH specifies this order, and CDC requires filtering or settling cloudy water and drawing off the clear water first. The referenced treatment card is unavailable for verification.",
+          "resolution": "No change. The card \"Make water safer\", which the step names, says to let cloudy water settle and to filter it first, and then to boil or disinfect it."
+        },
+        {
+          "text": "Step 8, both, high: The card permits treated rainwater without distinguishing water collected in a rain butt. Be Ready expressly warns against drinking water from a rain butt, while CDC lists rainwater generally as potentially treatable.",
+          "resolution": "No change. The step allows rainwater only after the treatment, as CDC does. It also prohibits water that is dark or smells."
+        },
+        {
+          "text": "Step 8, both, medium: The card expands the warning about fuel and toxic chemicals to all chemicals and makes an unrestricted claim that treatment does not help. CDC specifies fuel and toxic chemicals, and Ready.gov states that distillation removes most other chemicals.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the warning that boiling or disinfecting cannot make water contaminated with radioactive materials safe.",
+          "resolution": "No change. The card \"Make water safer\", which the step names, says that boiling and disinfection do not remove radioactive material."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction to switch to bottled water or another source and contact the health department for specific advice when fuel or toxic chemical contamination is suspected.",
+          "resolution": "No change. The card \"Make water safer\" says to use a different source and to ask the local health service."
+        },
+        {
+          "text": "Step 8, both, medium: The contamination warning appears after the instruction to treat outdoor water and within a step about outdoor sources. Readers may miss that suspected fuel or toxic chemical contamination also rules out household and tap water.",
+          "resolution": "No change. The card \"Make water safer\" gives this rule for each source. The guide \"Warning about tap water\" covers the tap."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not warn that well water may be contaminated during floods. Readers who rely on a well may assume it remains safe.",
+          "resolution": "No change. The card \"Make water safer\" says that a flooded well must be disinfected and its water tested."
+        },
+        {
+          "text": "Step 8, both, medium: The card provides no guidance for the case where suspicious water cannot be treated. Ready.gov advises delaying drinking it as long as possible while avoiding dehydration. This advice does not override the separate prohibition on water contaminated with fuel or toxic chemicals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The list of potentially treatable outdoor sources omits streams, ponds and other moving bodies of water. The card also does not explicitly state that all outdoor sources require treatment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, medium: The phrase «берите ... только после обработки» literally tells readers to collect the water only after treatment. The English version and the sources require treatment before use, which normally follows collection.",
+          "resolution": "No change. The phrase is about the use for drinking, cooking and washing, and nobody can treat water before the collection."
+        },
+        {
+          "text": "Step 9, both, medium: The unrestricted words 'wash' and «мытья» could be understood to include washing food or dishes. CDC permits pool water for personal hygiene, cleaning and related uses, and separately requires safe water for washing food and dishes.",
+          "resolution": "No change. Step 2 keeps safe water for cooking, and the guide \"Make water safer\" asks for safe water for food and dishes."
+        },
+        {
+          "text": "Step 9, ru, low: The Russian «только» makes cleaning and washing an exclusive list. The English version does not impose that restriction, and CDC also permits related uses.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: The card omits spas as another source of water for personal hygiene and cleaning, subject to the same prohibition on drinking.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, ru, medium: The Russian directs readers to the toilet card only «если не работает туалет». The English referral is unconditional, and the source also covers a working toilet with no water for flushing or a failed sewage system.",
+          "resolution": "No change. Without water a toilet does not flush, so the Russian condition also covers this case."
+        },
+        {
+          "text": "Step 10, both, high: The card gives no immediate warning that ready-to-feed formula is safest, powdered formula is not sterile and bottled water is not normally suitable for preparing formula. Readers may apply step 2 to infant feeds before consulting the separate card, whose contents are unavailable for verification.",
+          "resolution": "No change. The step sends the reader with a baby to the card \"Feed an infant without safe water\", which names ready-to-feed formula as the safest."
+        },
+        {
+          "text": "Step 10, both, medium: The card does not state the exceptional conditions for using still bottled water for formula, the limits of 200 mg/L sodium and 250 mg/L sulphate, or the requirement to boil it and let it cool for no more than 30 minutes. These details cannot be verified in the referenced infant-feeding card.",
+          "resolution": "No change. The card \"Feed an infant without safe water\" gives the water, the boiling and the cooling for formula."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not identify people who may need extra support, including older adults, young children, people with long-term conditions and people with increased medical water needs. It also omits the specific concern about medical devices that require water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The card narrows the community check to neighbours and omits the suggestion to help eligible people register for additional support where that service exists.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: The source specifies running the cold tap nearest the main stopcock, usually under the kitchen sink. The card leaves out which cold tap to use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, ru, low: The Russian «дайте ей стечь» omits the English and source instruction to run the tap for a while. It gives no indication of how long to try clearing the discolouration before contacting the supplier.",
+          "resolution": "No change. The reader sees when the colour is gone, and the next sentence gives the water company if it stays."
+        },
+        {
+          "text": "Step 12, both, low: The card limits contacting the water company to persistent discolouration. The source recommends contacting it for any continuing water supply problems.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 12, both, medium: The final instruction to ask whether the water is safe may appear to apply only when the returning water is discoloured. CDC warns that tap water after an emergency may be unsafe and directs readers to follow health department recommendations, without making visible discolouration a condition.",
+          "resolution": "No change. The last sentence is separate and is about each return of the water."
+        },
+        {
+          "text": "Step 12, en, low: The instruction 'ask if the water is safe' does not explicitly require receiving confirmation before drinking. The Russian «узнайте, безопасна ли вода» more clearly requires finding out the answer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

@@ -581,6 +581,271 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "ac7728111cb78e53",
+      "findings": [
+        {
+          "text": "Scope, both, low: The scope mentions days of hard frost or a snowstorm but does not explicitly cover the period after a storm. The CDC guidance also applies after the storm.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to find shelter immediately when a winter storm warning is in effect. Staying indoors if possible does not convey the same urgency to someone already outside.",
+          "resolution": "No change. Step 1 keeps the reader indoors, step 8 sends a person who shivers indoors, and the guide \"Severe storm\" gives the shelter in a storm."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to monitor weather reports, warnings and emergency alerts.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, high: The card does not warn readers to avoid road travel whenever possible, particularly in poor visibility or on icy roads. A short trip can still be dangerous under these conditions.",
+          "resolution": "No change. Step 1 says to stay indoors, which also covers a trip by car. The guide \"Car stuck in snow\" is for the road."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to stay inside a stranded vehicle and the precautions against carbon monoxide poisoning when running its engine, including clearing the exhaust pipe and opening a window slightly.",
+          "resolution": "No change. The guide \"Car stuck in snow\" says to stay in the car, to clear the exhaust pipe and to open one window a little."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the warning against walking on ice and the advice to reduce slipping hazards on steps and walkways.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The hypothermia signs omit exhaustion, fumbling hands, memory loss and drowsiness. Someone with only one of these signs might not open the hypothermia card.",
+          "resolution": "No change. The card \"Hypothermia\", which the step names, has the full list of signs, and it also opens from the list of guides and from the search. The step gives the signs that another person sees first."
+        },
+        {
+          "text": "Step 2, both, high: The frostbite signs omit grayish-yellow skin and unusually firm or waxy skin. The wording could cause readers to miss frostbite before the skin becomes white or numb.",
+          "resolution": "No change. The card \"Frostbite\", which the step names, covers hard and frozen skin. The step gives the two signs that a person without training sees."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not explain that frostbite can affect a small area of skin, especially the nose, ears, cheeks, chin, fingers or toes. Readers may overlook localized changes.",
+          "resolution": "No change. The card \"Frostbite\", which the step names, names fingers, toes, the nose and the ears."
+        },
+        {
+          "text": "Step 2, both, high: The card refers readers elsewhere without stating that suspected hypothermia requires a temperature check and that a temperature below 95°F (35°C) requires immediate medical attention. The contents of the linked card are unavailable for verification.",
+          "resolution": "No change. The card \"Hypothermia\", which the step names, says to call the emergency number at one sign. This is earlier than a temperature measurement."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explicitly tell readers to seek medical care for signs of frostbite. The linked card may contain this instruction, but its contents are unavailable for verification.",
+          "resolution": "No change. The card \"Frostbite\", which the step names, says when to call the emergency number and to show any other frostbite to a doctor."
+        },
+        {
+          "text": "Step 2, both, high: The card gives no immediate warming instructions for suspected hypothermia if medical help is delayed, including moving to a warm room, warming the center of the body first and keeping the person dry and wrapped. These instructions cannot be verified in the linked card.",
+          "resolution": "No change. The card \"Hypothermia\", which the step names, gives the warm room, the dry blankets and the warming of the chest, neck, head and groin."
+        },
+        {
+          "text": "Step 2, both, high: The card omits immediate frostbite precautions, particularly the warnings against massage and heating pads. The linked card may contain them, but its contents are unavailable for verification.",
+          "resolution": "No change. The card \"Frostbite\", which the step names, says not to rub the skin and not to use a heating pad."
+        },
+        {
+          "text": "Step 2, both, low: The first set of hypothermia signs is presented as applying to anyone, whereas the CDC identifies that list specifically as adult warning signs and gives separate signs for babies.",
+          "resolution": "No change. The step gives the signs of a baby separately. An adult sign in a child also needs the card."
+        },
+        {
+          "text": "Step 2, en, low: “Speaks unclearly” is broader than the source's “slurred speech” and could include difficulty being heard or understood for unrelated reasons.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: «Если появились дрожь, невнятная речь или спутанность сознания» uses a plural verb before singular alternatives connected by «или». The singular «появилась» is preferable here.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: The instruction covers pillows and soft blankets but omits other soft bedding. It also tells readers not to put these items in the bed without explicitly telling them to remove items already there.",
+          "resolution": "No change. The step names the usual soft things in a bed. A reader who follows it leaves no pillow or soft blanket with the baby."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the warning that pillows and soft bedding can increase the risk of smothering and sudden infant death syndrome.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: Taking the baby somewhere warm does not clearly convey the source's instruction to arrange to stay elsewhere temporarily if the home cannot be kept warm. A short visit could be understood as sufficient.",
+          "resolution": "No change. The step has the condition that the home cannot be kept warm, so the baby stays in the warm place while this is true."
+        },
+        {
+          "text": "Step 3, ru, low: «Если дом не прогреть» refers to being unable to warm the home, while the English and source also cover being unable to maintain a warm temperature once the home is heated.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, ru, medium: «Отвезите» suggests transporting the baby by vehicle, whereas the English and source leave the method open. This matters because the passages also advise avoiding road travel during winter storms.",
+          "resolution": "No change. The Russian verb is the usual word for taking a child to another place. The action, a warm place for the baby, is the same."
+        },
+        {
+          "text": "Step 4, both, high: The sleep warning addresses rolling onto the baby but omits the separate danger of smothering the baby by other means. A reader could assume that preventing rolling is sufficient.",
+          "resolution": "No change. The step names the cause of the danger in sleep, a body on the baby. An adult who avoids this position also keeps the face of the baby free."
+        },
+        {
+          "text": "Step 4, ru, low: «В крайнем случае» suggests a last resort, whereas the source and English permit body warming in an emergency without requiring other options to be exhausted.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, ru, low: «Навалиться на ребёнка» is less precise than the English warning about rolling onto the baby while asleep. It may suggest leaning or placing weight on the baby while awake.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the specific instruction for people over 65 to check the temperature in their own homes frequently during extreme cold. The existing instruction addresses people checking on others.",
+          "resolution": "No change. Step 5 asks for a check of the temperature in the home of an older person. An older reader does the same check."
+        },
+        {
+          "text": "Step 6, both, high: “Near doors and windows” replaces the minimum generator clearance of 20 feet (about 6.1 metres). The card also omits vents and attached garages from the locations requiring that clearance.",
+          "resolution": "No change. The guide \"Use a generator safely\" gives the distance of 6 metres, the vents and the garages. The step prohibits a place near doors and windows."
+        },
+        {
+          "text": "Step 6, ru, medium: «В доме» is narrower than the English “indoors” and may leave other enclosed buildings outside the prohibition. The source requires generators and grills to be used outdoors only.",
+          "resolution": "No change. The step also names the garage, and the guide \"Use a generator safely\" names the other closed places."
+        },
+        {
+          "text": "Step 6, both, medium: The card does not explicitly mention basements or similar fuel-burning devices. The CDC includes both in its prohibition, which may help readers recognize hazards in spaces or equipment they do not associate with the listed examples.",
+          "resolution": "No change. The guides \"Use a generator safely\" and \"Prevent carbon monoxide poisoning\" name the cellar and the other devices."
+        },
+        {
+          "text": "Step 6, ru, medium: «Мангал» may be understood as a charcoal brazier only. The CDC explicitly prohibits both gas and charcoal grills in the listed locations.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the instruction to install and test working carbon monoxide detectors with battery backup on every level of the home. It also omits that carbon monoxide is colorless and odorless.",
+          "resolution": "No change. The guide \"Prevent carbon monoxide poisoning\" gives the alarms and says that the gas has no smell."
+        },
+        {
+          "text": "Step 6, both, high: The generator warning omits protection from rain, snow and flooding and the prohibition against using wet generators or appliances because of the electrical shock hazard.",
+          "resolution": "No change. The guide \"Use a generator safely\" gives the protection from rain and the danger of wet equipment."
+        },
+        {
+          "text": "Step 6, both, high: The generator instructions omit letting the generator cool before refueling and keeping gasoline out of indoor spaces. The passages identify ignition hazards from spilled fuel and gasoline fumes.",
+          "resolution": "No change. The guide \"Use a generator safely\" gives the cooling before the fuel and the storage of fuel outdoors."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the instruction to connect appliances to a generator with individual heavy-duty extension cords rated for outdoor use.",
+          "resolution": "No change. The guide \"Use a generator safely\" gives the heavy-duty extension cords."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the requirement for combustion heaters, fireplaces and wood stoves to vent properly outdoors without exhaust leaks, and for kerosene heaters to have adequate ventilation.",
+          "resolution": "No change. The guide \"Prevent carbon monoxide poisoning\" gives the chimneys, the vents and the heaters that are not for indoor use."
+        },
+        {
+          "text": "Step 6, both, high: The card omits space-heater fire precautions, including keeping heaters at least 3 feet (about 0.9 metres) from flammable materials, never covering them and never leaving children unattended nearby.",
+          "resolution": "No change. The card \"Light and heat without power\", which the step names, gives the distance of 1 metre, the ban on laundry and the rule for children near a heater."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits space-heater electrical and placement precautions, including avoiding water, furniture, extension cords, damaged cords and cords under rugs. It also omits the recommendation for automatic shut-off switches and non-glowing elements.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The referral to the power-outage card is conditional on having no heating. A power failure can also create lighting hazards, and the source recommends battery-powered lights and warns against unattended candles even when heating remains available.",
+          "resolution": "No change. The guide \"Power cut\" and the card \"Light and heat without power\" cover a power failure with and without heating."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits practical measures for retaining heat, including closing unused rooms, limiting unnecessary opening of doors and windows, blocking drafts and covering windows at night while preserving necessary ventilation.",
+          "resolution": "No change. The card \"Light and heat without power\", which the step names, gives closed curtains, unused rooms, layers and blankets."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the advice to prepare an alternative source of warmth before a power failure, such as extra blankets, sleeping bags and warm coats. The contents of the linked power-outage card cannot be verified.",
+          "resolution": "No change. The card \"Light and heat without power\", which the step names, gives layers and blankets."
+        },
+        {
+          "text": "Step 6, both, low: The warning about heating with a cooker or oven mentions carbon monoxide alone. Ready.gov also identifies fires, burns and appliance damage as hazards.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The scarf instruction covers the mouth only. The CDC specifies covering the face and mouth and separately advises against leaving any skin exposed to the cold.",
+          "resolution": "No change. The step covers the head, the mouth, the hands and the feet, and step 2 sends numb or white skin to the card \"Frostbite\"."
+        },
+        {
+          "text": "Step 7, both, medium: The clothing list omits a water-resistant coat, sleeves snug at the wrists and an outer layer that protects against wind, rain and snow.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card specifies several loose layers without explaining that the inner layer should retain heat without absorbing moisture and that an insulating layer should trap air.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card requires waterproof footwear, which is a stronger specification than the source's water-resistant boots. A reader may conclude that water-resistant boots are inadequate.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, ru, low: «Обувь» allows any footwear, whereas the English and source specifically recommend boots.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction to remove extra layers when too warm to prevent excessive sweating and increased heat loss.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card does not explain that even initial shivering is an important warning of heat loss. Although step 2 mentions shivering, the emphasis on continuous shivering here may encourage readers to wait before taking action.",
+          "resolution": "No change. Step 2 sends a person who shivers to the card \"Hypothermia\". Step 8 adds the way indoors."
+        },
+        {
+          "text": "Step 8, ru, medium: «Идите в тепло» does not explicitly require going indoors, unlike the English and the CDC instruction for constant shivering.",
+          "resolution": "No change. The Russian phrase means a warm place. A person who shivers all the time reaches warmth in both languages."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the warning that cold, dry air can trigger an asthma attack and the advice to follow an asthma action plan.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits the warning to keep gasoline and alcohol off the skin during de-icing, refueling or snow-blower use because they increase heat loss.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits precautions for extended outdoor activities, including telling others where you will be, preparing for emergency shelter and carrying dry clothing and communication equipment.",
+          "resolution": "No change. Step 1 keeps each trip outside short, and the guide \"Lost outdoors\" covers a longer stay."
+        },
+        {
+          "text": "Step 9, both, high: The card omits the specific instruction for people with heart disease or high blood pressure to follow their doctor's advice about shoveling snow or doing other strenuous work in the cold.",
+          "resolution": "No change. Step 9 tells each reader not to overwork, also a person with a heart disease. The guide \"Chest pain or heart attack\" gives the emergency."
+        },
+        {
+          "text": "Step 9, both, medium: The warning is limited to clearing snow. The passages also warn against overexertion when walking in snow or doing other heavy outdoor tasks and advise working slowly to avoid excessive sweating.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, en, low: “The cold already loads the heart” is unnatural English and may be difficult to understand under stress. The source says that cold puts extra strain on the heart.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: The instruction prohibits drinking alcohol for warmth only. The CDC advises avoiding alcoholic drinks altogether during these conditions, regardless of the reason for drinking.",
+          "resolution": "No change. The step prevents the dangerous use, alcohol for warmth, and gives the reason."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the warning against caffeinated drinks. Its general recommendation to drink something warm could be understood to include caffeinated beverages.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The source recommends well-balanced meals and warm, sweet beverages or broth. The card replaces this with a general recommendation for warm food and drink, losing the nutritional guidance and adding a temperature requirement for food that the passage does not specify.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The card omits the advice to consult a doctor about dietary restrictions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, low: The outdoor safety guidance also advises avoiding other mood-altering substances, which the card does not mention.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The card does not specify that all water taps should drip continuously when freezing temperatures are expected. Readers may open only some taps or let them drip briefly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, medium: The pipe-freezing instructions omit keeping the home warm and ensuring heated air reaches the pipes. Opening sink cupboards is only one example of how to achieve this.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, medium: The card prohibits thawing pipes with a flame but omits the recommended alternative of thawing them slowly with warm air from an electric hair dryer.",
+          "resolution": "No change. The step prevents the dangerous method. It does not prohibit warm air."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the instruction to use bottled water or obtain water from a neighbor if pipes cannot be thawed or have burst.",
+          "resolution": "No change. The guide \"No running water\" gives the other sources of water."
+        },
+        {
+          "text": "Step 11, both, medium: The card omits the last-resort water guidance for when no other water is available. The CDC permits melting snow and explains that a rolling boil for one minute kills most germs but does not remove chemicals.",
+          "resolution": "No change. The guide \"Make water safer\" gives the treatment of melted ice and the boiling time."
+        }
+      ]
     }
   ],
   "decision": null
