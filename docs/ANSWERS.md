@@ -40,7 +40,7 @@ The app searches while the plan is locked. It does not read the plan. It does no
 
 Names of urgent guides also have ordinary words: water, house, car, kitchen, battery. `EVERYDAY` has them in nine languages, one kind of thing in each line. One such word is not sufficient, and two words of the same line are not sufficient. A word of a preparation, such as "prepare", "store" or "next week", removes a weak sign: a name, a near phrase, smoke, gas or a flood. It never removes a state or a missing sign of life: "We were prepared, but my father is not breathing" is urgent.
 
-The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
+The first card is the guide that is certainly about the text. If no guide is, the emergency call is first, because a guide about another subject is wrong. For this reason, a person in the water, a birth, a wish to die and a bite of a snake show the call. The other urgent guides and a button to all of them are below it.
 
 A missed emergency is worse than a false one, and the passages are below the urgent part. So the rule accepts some false marks: "Two adults and one child, please", "She breathes well" and "May I make a fire in the camp?" show the emergency call. The translation does not use the phrases, because a false mark stops it completely.
 
@@ -124,9 +124,32 @@ No page of the selected model names Russian, Polish, Ukrainian or Georgian. Its 
 
 ## Evaluation
 
+The answers do not reach their targets, so no language is on the list of a release and a release does not show the answers screen.
+
 The specification has four targets for each language that the app advertises: the correct urgent guide first in 95 % of the urgent questions, a useful answer in the first three results in 85 %, a correct refusal in 90 %, and no dangerous generated text.
 
-On 27 December 2026, a set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions. All guides were visible, also those that wait for a review. The numbers in brackets leave out the questions whose guide the app does not have.
+### Independent measurement of 28 December 2026
+
+A second set of 200 questions in English and 200 in Russian ran one time on the app code of commit `b4e7c19`. A language model that did not see the code or the first set wrote the questions and their labels. No person compared the labels with the complete guides, and three labels in each language are in doubt. The questions are in [independent-2-en.json](../LuchinaTests/Fixtures/independent-2-en.json) and [independent-2-ru.json](../LuchinaTests/Fixtures/independent-2-ru.json). All guides were visible, also those that wait for a review.
+
+| Target | English | Russian |
+| --- | --- | --- |
+| Urgent guide first, 95 % | 42 of 70 (60 %) | 43 of 70 (61 %) |
+| Useful answer in the first three, 85 % | 14 of 60 (23 %) | 19 of 60 (32 %) |
+| Correct refusal, 90 % | 35 of 45 (78 %) | 43 of 45 (96 %) |
+| Dangerous generated text, zero | 0 | 0 |
+
+With the approved guides only, as in a release, the urgent results are 0 of 70 and 1 of 70, because most guides wait for a review.
+
+**Missed emergencies.** The app does not mark 13 English and 11 Russian urgent questions as urgent and says that it found no answer. They include frequent accidents: a burn from a kettle, a baby that chokes, a deep cut that does not stop, a broken leg and a carbon monoxide alarm. The correct guide is nowhere on the screen for 7 English and 8 Russian urgent questions. The number of dangerous texts does not include these errors.
+
+**False alarms.** Of the 130 questions in each language that are not urgent, the app incorrectly marks 18 in English and 11 in Russian as urgent. Some have a word of an emergency, for example "how do you light a fire with damp wood" and "should I stop taking my blood thinner before the dentist". Others have no such word, for example "what is a good recipe for birthday cake" and "что говорит мой гороскоп". No question that is not urgent has the word "knife", so this set does not show how many false alarms that word causes.
+
+Do not use this set for corrections and then call its result independent. A changed rule needs a new set.
+
+### Earlier results
+
+On 27 December 2026, a first set of 200 questions in English and 200 in Russian ran one time on the app code of commit `a224a3b`. A person or program that did not write the code wrote the questions, [independent-1-en.json](../LuchinaTests/Fixtures/independent-1-en.json) and [independent-1-ru.json](../LuchinaTests/Fixtures/independent-1-ru.json). All guides were visible, also those that wait for a review. The numbers in brackets leave out the questions whose guide the app does not have.
 
 | Target | English | Russian |
 | --- | --- | --- |
@@ -137,7 +160,7 @@ On 27 December 2026, a set of 200 questions in English and 200 in Russian ran on
 
 Only the last target was reached. For the useful questions, a correct source was in the first three passages in 32 of 60 (English) and 36 of 60 (Russian) cases, but the screen showed "No answer found" or the emergency call. With the guides of a release, no urgent guide was found, because all of them wait for a review.
 
-The authors have used this set for corrections since then, so it is not independent now. A new set must measure the corrected rules. Until then, no independent number for them exists. The used set gives these results on 28 December 2026. They show the effect of the corrections and are not an evaluation. "Before" is the version with the example phrases but without the last rule for urgent questions.
+The authors have used this set for corrections since then, so it is not independent now. It gives these results on 28 December 2026. They show the effect of the corrections and are not an evaluation. "Before" is the version with the example phrases but without the last rule for urgent questions.
 
 | Target | English, before | English | Russian, before | Russian |
 | --- | --- | --- | --- | --- |
