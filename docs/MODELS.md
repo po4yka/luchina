@@ -52,10 +52,10 @@ Only the owner signs and publishes. The app accepts no package before the [open 
     cp Core/vendor/tinyasr/LICENSE <output>/licenses/GPL-3.0.txt
     ```
 
-6. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have.
+6. Upload the packages first and the catalog last. If the catalog is first, the app offers files that the server does not have. An external disk can have files of macOS that start with `._`. The second pattern leaves them out.
 
     ```sh
-    hf upload po4yka/luchina-packages <output> . --repo-type dataset --exclude catalog.json
+    hf upload po4yka/luchina-packages <output> . --repo-type dataset --exclude catalog.json --exclude "*._*"
     ```
 
     ```sh
