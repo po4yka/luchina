@@ -175,7 +175,7 @@ import XCTest
     }
 
     func testChimneyFireShowsExitAndCurrentSource() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.homeStudies")
