@@ -1,0 +1,92 @@
+{
+  "format": 1,
+  "id": "hail",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "cloud.hail.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "stormnow": {
+      "title": "What to Do During Severe Weather",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/safety/thunderstorm-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    },
+    "hailstorm": {
+      "title": "Skywarn Weather Spotter Training and Safety",
+      "publisher": "US National Weather Service",
+      "url": "https://www.weather.gov/media/hgx/BasicSkywarn_2024.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. Text in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Large hail",
+    "ru": "Крупный град"
+  },
+  "scope": {
+    "en": "Large hail is falling or forecast nearby.",
+    "ru": "Начался крупный град или объявлено предупреждение."
+  },
+  "terms": {
+    "en": "hailstorm hailstones large hail broken glass",
+    "ru": "град градины крупный град выбило стёкла"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get inside a sturdy building now. Stay away from windows, glass doors and skylights. Avoid trees and sheds.",
+        "ru": "Сразу укройтесь в прочном здании. Отойдите от окон, стеклянных дверей и остекления в крыше. Не укрывайтесь под деревьями или в сараях."
+      },
+      "support": [
+        {
+          "source": "stormnow",
+          "passage": "During a thunderstorm"
+        },
+        {
+          "source": "hailstorm",
+          "passage": "Hail Safety, indoors"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "At school or work, use the designated shelter. Stay away from large halls and gyms.",
+        "ru": "В школе или на работе идите в отведённое для укрытия место. Не оставайтесь в больших залах или спортзале."
+      },
+      "support": [
+        {
+          "source": "stormnow",
+          "passage": "During a thunderstorm"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "In a car, reach sturdy shelter if there is time. Otherwise pull safely off the road and stay inside. Turn away from windows and cover your head with a coat or blanket against flying glass.",
+        "ru": "В машине, если успеваете, доберитесь до прочного укрытия. Иначе безопасно съедьте с дороги, остановитесь и оставайтесь внутри. Отвернитесь от окон и прикройте голову курткой или одеялом от осколков."
+      },
+      "support": [
+        {
+          "source": "stormnow",
+          "passage": "During a thunderstorm"
+        },
+        {
+          "source": "hailstorm",
+          "passage": "Hail Safety, driving"
+        }
+      ],
+      "links": [
+        "lightning"
+      ]
+    }
+  ]
+}
