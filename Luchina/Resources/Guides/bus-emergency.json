@@ -1,0 +1,122 @@
+{
+  "format": 2,
+  "id": "bus-emergency",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "bus.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "bus": {
+      "title": "Pre-trip safety information for motorcoach passengers",
+      "publisher": "Federal Motor Carrier Safety Administration",
+      "url": "https://www.fmcsa.dot.gov/safety/passenger-safety/pre-trip-safety-information-motorcoach-passengers",
+      "region": "US",
+      "published": "2019-07-31",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "evacbus": {
+      "title": "Evacuating the bus",
+      "publisher": "US Department of Transportation",
+      "url": "https://rosap.ntl.bts.gov/view/dot/1540/dot_1540_DS1.pdf#page=70",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "vehicle": {
+      "title": "Vehicle Fire Safety",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/vehicle-fires/",
+      "region": "US",
+      "published": "2023-03-22",
+      "checked": "2026-12-29",
+      "license": "Facts only. No source text is reproduced."
+    },
+    "highway": {
+      "title": "The Highway Code, Annex 7: First aid on the road",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road",
+      "region": "GB",
+      "published": "2025-10-22",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Bus crash or fire",
+    "ru": "Авария или пожар в автобусе"
+  },
+  "scope": {
+    "en": "For passengers on a bus or coach.",
+    "ru": "Для пассажиров городского или междугородного автобуса."
+  },
+  "terms": {
+    "en": "bus coach crash smoke emergency exits fire window hatch",
+    "ru": "автобус маршрутка авария пожар дым люк аварийный выход"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the bus catches fire, alert the driver and leave promptly when stopped. Use the main door if safe. If blocked, follow the signs for emergency doors, push-out windows or roof hatches. Follow the driver’s instructions.",
+        "ru": "При пожаре предупредите водителя и сразу выходите после остановки. Если безопасно, используйте основную дверь. Если проход перекрыт, ищите обозначенные аварийные двери, окна с аварийным открыванием или люки. Слушайте водителя."
+      },
+      "support": [
+        {
+          "source": "bus",
+          "passage": "Emergency exits and seat belts"
+        },
+        {
+          "source": "evacbus",
+          "passage": "Emergency exits, traffic and assembly"
+        },
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Watch for traffic on exit. Help children and passengers who need assistance if safe. After a crash without immediate danger, stay seated and listen to the driver until told to move.",
+        "ru": "При выходе следите за движением. Если безопасно, помогите детям и тем, кому трудно выйти. После ДТП без прямой угрозы оставайтесь на местах и слушайте водителя до команды на выход."
+      },
+      "support": [
+        {
+          "source": "bus",
+          "passage": "Emergency exits and seat belts"
+        },
+        {
+          "source": "evacbus",
+          "passage": "Emergency exits, traffic and assembly"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Gather away from the bus and traffic. Call emergency services from safety. Report the location, trapped people and injuries. Do not return to a burning bus.",
+        "ru": "Соберитесь подальше от автобуса и движения. Из безопасного места вызовите экстренные службы. Назовите место, сообщите о пострадавших и тех, кто не смог выйти. Не возвращайтесь в горящий автобус."
+      },
+      "support": [
+        {
+          "source": "evacbus",
+          "passage": "Emergency exits, traffic and assembly"
+        },
+        {
+          "source": "vehicle",
+          "passage": "If your vehicle catches fire"
+        },
+        {
+          "source": "highway",
+          "passage": "Deal with danger and get help"
+        }
+      ],
+      "links": [
+        "road-crash"
+      ]
+    }
+  ]
+}

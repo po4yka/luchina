@@ -1,0 +1,585 @@
+{
+  "alarmPress": {
+    "guide": "stuck-in-lift",
+    "step": 1,
+    "check": "The fingertip releases the alarm. The pause has no reply signal."
+  },
+  "canOpener": {
+    "guide": "food-supply",
+    "step": 3,
+    "check": "The crank turns by hand. The opener ends beside the cans."
+  },
+  "cabinBreath": {
+    "guide": "stuck-in-lift",
+    "step": 6,
+    "check": "The occupant waits in the closed cabin and breathes. The vents stay open. There is no smoke or water.",
+    "designStep": 5
+  },
+  "floorReach": {
+    "guide": "older-fall",
+    "step": 6,
+    "check": "The hand reaches the alarm from the floor. There is no attempt to rise."
+  },
+  "petExit": {
+    "guide": "pets",
+    "step": 2,
+    "check": "This is the departure branch. Both animals cross the threshold with the owner."
+  },
+  "infantSupport": {
+    "guide": "choking-infant",
+    "step": 3,
+    "check": "The thigh carries the forearm. Follow the support under the neck and head.",
+    "designStep": 2
+  },
+  "infantBack": {
+    "guide": "choking-infant",
+    "step": 3,
+    "check": "After positioning, check the heel of the hand between the shoulder blades. No impact is shown."
+  },
+  "infantTurn": {
+    "guide": "choking-infant",
+    "step": 4,
+    "check": "After the turn, both thumbs meet the marker on the chest. The knees carry the infant."
+  },
+  "clothContact": {
+    "guide": "broken-bone",
+    "step": 6,
+    "check": "The cloth meets the forearm before pressure. This example has no exposed bone or suspected fracture under the wound.",
+    "designStep": 3
+  },
+  "clearWrist": {
+    "guide": "broken-bone",
+    "step": 7,
+    "check": "The strap opens before the ring slides off. The supported wrist stays still.",
+    "designStep": 4
+  },
+  "legSupport": {
+    "guide": "broken-bone",
+    "step": 9,
+    "check": "The rolls close in from the sides without lifting the knee or ankle.",
+    "designStep": 6
+  },
+  "coughExchange": {
+    "guide": "choking",
+    "step": 1,
+    "check": "The adult still coughs effectively. Both hands of the helper stay free."
+  },
+  "backSupport": {
+    "guide": "choking",
+    "step": 3,
+    "check": "The chest has support before contact between the shoulder blades. No impact is shown."
+  },
+  "abdominalGrip": {
+    "guide": "choking",
+    "step": 4,
+    "check": "The second hand encloses the fist. Check the inward and upward path on the adult model."
+  },
+  "chestGrip": {
+    "guide": "choking",
+    "step": 5,
+    "check": "The fist moves towards the helper at chest level in this separate adult example."
+  },
+  "clearHazards": {
+    "guide": "seizure",
+    "step": 1,
+    "check": "The object moves away, the head gains support and the collar opens."
+  },
+  "freeSpace": {
+    "guide": "seizure",
+    "step": 3,
+    "check": "Watch the clearance at the mouth and limbs. The hands never restrain the person."
+  },
+  "wakingCheck": {
+    "guide": "seizure",
+    "step": 10,
+    "check": "The person has not fully recovered. Both the drink and the food stay out of reach.",
+    "designStep": 6
+  },
+  "coolPack": {
+    "guide": "head-injury",
+    "step": 10,
+    "check": "In the minor injury example, a layer of fabric separates the pack from the skin.",
+    "designStep": 8
+  },
+  "coverAtRest": {
+    "guide": "older-fall",
+    "step": 7,
+    "check": "The cover settles without a lift or a change of position."
+  },
+  "conversationCheck": {
+    "guide": "poisoning",
+    "step": 2,
+    "check": "Watch the face and the chest separately. A missing reply does not stop the chest movement in the comparison."
+  },
+  "introduction": {
+    "guide": "sudden-confusion",
+    "step": 6,
+    "check": "The first gesture identifies the speaker. A pause precedes the gesture towards the room."
+  },
+  "rinseAndCall": {
+    "guide": "eye-injury",
+    "step": 1,
+    "check": "The stream continues during the call. The container is a reference for the following step.",
+    "designStep": 2
+  },
+  "feedingPause": {
+    "guide": "infant-feeding",
+    "step": 4,
+    "check": "The adult stays with the infant during the pause in feeding."
+  },
+  "freshAir": {
+    "guide": "gas-smell",
+    "step": 6,
+    "check": "Both people leave before the signal outside. Neither crosses back."
+  },
+  "selfCheck": {
+    "guide": "after-earthquake",
+    "step": 5,
+    "check": "The helper checks for injury before turning to the neighbour. Compare the branch without help."
+  },
+  "watchPan": {
+    "guide": "cook-without-power",
+    "step": 5,
+    "check": "Smoke precedes the switch turning off. Check the burner, handle, lid and child separately.",
+    "designStep": 4
+  },
+  "petCarer": {
+    "guide": "pets",
+    "step": 3,
+    "check": "The second adult stays with the dog or takes it out. The owner is absent from the route."
+  },
+  "aftershockHold": {
+    "guide": "after-earthquake",
+    "step": 4,
+    "check": "The grip tracks the moving leg of the table while the other arm covers the neck."
+  },
+  "householdDrill": {
+    "guide": "earthquake-prepare",
+    "step": 3,
+    "check": "Each adult has a separate support during the household drill."
+  },
+  "smokeCrawl": {
+    "guide": "home-fire",
+    "step": 3,
+    "check": "Inspect the face below the smoke and the alternating knee and palm contacts. The door has a separate model.",
+    "companion": "doorBackCheck"
+  },
+  "strideStop": {
+    "guide": "clothes-on-fire",
+    "step": 1,
+    "check": "Both feet stop after the last stride. The voice cue belongs to the helper."
+  },
+  "faceCoverDrop": {
+    "guide": "clothes-on-fire",
+    "step": 2,
+    "check": "The hips descend as both hands cover the face. Compare the final pose with the roll."
+  },
+  "coveredRoll": {
+    "guide": "clothes-on-fire",
+    "step": 2,
+    "check": "The shoulders and hips turn together. The hands stay over the face.",
+    "designStep": 3
+  },
+  "soleShuffle": {
+    "guide": "power-line-down",
+    "step": 2,
+    "check": "Check that both soles stay down. The heel reaches the toe of the other foot before the next slide."
+  },
+  "sillJump": {
+    "guide": "power-line-down",
+    "step": 9,
+    "check": "The hands stay at the chest. Both shoes clear the sill before either reaches the ground.",
+    "designStep": 8
+  },
+  "landingShuffle": {
+    "guide": "power-line-down",
+    "step": 10,
+    "check": "After landing, one foot slides at a time. Compare the heel with the opposite toe. The feet finish together.",
+    "designStep": 9
+  },
+  "restAfterFall": {
+    "guide": "older-fall",
+    "step": 3,
+    "check": "Follow the inspection marks. The person remains down while checking for injury."
+  },
+  "rollToSupport": {
+    "guide": "older-fall",
+    "step": 8,
+    "check": "In the able and uninjured branch, the body rolls to the side and the knees approach stable furniture."
+  },
+  "riseToSeat": {
+    "guide": "older-fall",
+    "step": 9,
+    "check": "The foot loads before the rise. The hands retain support until the seat takes the weight."
+  },
+  "hipLandmarks": {
+    "guide": "broken-bone",
+    "step": 4,
+    "check": "The marks distinguish the groin and the upper leg. No weight goes onto either foot.",
+    "designStep": 2
+  },
+  "supportedRest": {
+    "guide": "heart-attack",
+    "step": 5,
+    "check": "Compare the two supports for a conscious person. The floor example shows bent knees."
+  },
+  "mealAtRest": {
+    "guide": "dehydration",
+    "step": 4,
+    "check": "Watch the water level settle between sips. Compare smaller sips. The example gives no dose or drinking rate.",
+    "designStep": 6
+  },
+  "lipContour": {
+    "guide": "allergic-reaction",
+    "step": 1,
+    "check": "Compare the swollen lip with the fixed outline. It shows one sign only."
+  },
+  "armDrift": {
+    "guide": "stroke",
+    "step": 1,
+    "check": "Both arms rise first. One falls relative to the stationary side."
+  },
+  "oneBodySide": {
+    "guide": "stroke",
+    "step": 4,
+    "check": "The arm and leg markers stay on one side. The model gives no diagnosis.",
+    "designStep": 5
+  },
+  "mouthCorner": {
+    "guide": "sudden-confusion",
+    "step": 3,
+    "check": "One mouth corner drops relative to a fixed line. Compare both sides of the face."
+  },
+  "droopingLids": {
+    "guide": "unsafe-cans",
+    "step": 1,
+    "check": "Watch the lids descend. The double image is a separate visual sign."
+  },
+  "chestPaths": {
+    "guide": "heart-attack",
+    "step": 1,
+    "check": "Trace the separate paths to the arms and jaw. The torso stays at rest."
+  },
+  "neckReference": {
+    "guide": "head-injury",
+    "step": 1,
+    "check": "Compare the ear and shoulder as the other person speaks. There is no forced turn."
+  },
+  "wakefulness": {
+    "guide": "head-injury",
+    "step": 5,
+    "check": "The eyes close again. Watch the reopening between the two closures.",
+    "designStep": 4
+  },
+  "earLandmarks": {
+    "guide": "head-injury",
+    "step": 6,
+    "check": "Follow the marks at the nose, ear and behind the ear. The head stays still.",
+    "designStep": 5
+  },
+  "biteLocations": {
+    "guide": "animal-bite",
+    "step": 8,
+    "check": "The mark moves between the hand, foot, face and scalp. These are separate locations.",
+    "designStep": 6
+  },
+  "infantScalp": {
+    "guide": "head-injury",
+    "step": 7,
+    "check": "The contour rises over the infant scalp. The outline does not measure severity.",
+    "designStep": 6
+  },
+  "childEyeContour": {
+    "guide": "child-dehydration",
+    "step": 7,
+    "check": "Inspect both eye contours against the fixed reference on the child model."
+  },
+  "childBreathing": {
+    "guide": "child-fever",
+    "step": 1,
+    "check": "Short chest excursions repeat above a fixed back. Playback gives no clinical rate."
+  },
+  "feverLayers": {
+    "guide": "child-fever",
+    "step": 11,
+    "check": "The child keeps a light layer. The sponge and extra covers stay aside."
+  },
+  "eyeFlow": {
+    "guide": "poisoning",
+    "step": 6,
+    "check": "Water reaches the eye before the link to the separate eye guide.",
+    "designStep": 7
+  },
+  "openEye": {
+    "guide": "eye-injury",
+    "step": 1,
+    "check": "The lids remain apart and the gentle stream crosses the exposed eye."
+  },
+  "dustRinse": {
+    "guide": "eye-injury",
+    "step": 5,
+    "check": "The dust example shows irrigation without rubbing. No object penetrates the eye."
+  },
+  "coolPatch": {
+    "guide": "clothes-on-fire",
+    "step": 5,
+    "check": "The flames are already out. Water passes over the mark without making it disappear.",
+    "designStep": 6
+  },
+  "looseCuff": {
+    "guide": "burns",
+    "step": 2,
+    "check": "Cooling continues while the loose cuff moves. Nothing stuck to skin is pulled.",
+    "designStep": 1
+  },
+  "evacuationWear": {
+    "guide": "evacuation",
+    "step": 4,
+    "check": "The bent elbow exposes the sleeve end. Inspect the long trousers and shoes."
+  },
+  "feetAtRest": {
+    "guide": "frostbite",
+    "step": 10,
+    "check": "The seat carries the body and neither foot starts a step."
+  },
+  "keyPass": {
+    "guide": "assisted-evacuation",
+    "step": 2,
+    "check": "The trusted helper takes the key. Follow the separate gestures towards the supplies and equipment."
+  },
+  "floodTin": {
+    "guide": "food-after-flood",
+    "step": 4,
+    "check": "Check the record before label removal. Only the intact metal can branch is shown."
+  },
+  "tinBeforeHeat": {
+    "guide": "cook-without-power",
+    "step": 7,
+    "check": "Label removal, washing and disinfection precede opening. The heat stays off.",
+    "designStep": 5
+  },
+  "wristDrops": {
+    "guide": "infant-feeding",
+    "step": 16,
+    "check": "Drops reach the wrist. They cannot establish the temperature."
+  },
+  "stingClear": {
+    "guide": "allergic-reaction",
+    "step": 5,
+    "check": "The sideways motion applies only to an accessible sting. Compare the unreachable case."
+  },
+  "bitePressure": {
+    "guide": "animal-bite",
+    "step": 1,
+    "check": "The cloth remains on the bleeding limb. The example does not show an open chest wound."
+  },
+  "biteWash": {
+    "guide": "animal-bite",
+    "step": 4,
+    "check": "Water and soap cross the mark on the forearm. This branch excludes heavy bleeding.",
+    "designStep": 2
+  },
+  "biteDressing": {
+    "guide": "animal-bite",
+    "step": 5,
+    "check": "The drying pad lifts before the clean dressing covers the same area."
+  },
+  "filmEdges": {
+    "guide": "burns",
+    "step": 6,
+    "check": "The film rests loosely on the cooled area. Check that no edge circles the limb.",
+    "designStep": 4
+  },
+  "waterproofPatch": {
+    "guide": "hygiene-without-water",
+    "step": 10,
+    "check": "The waterproof dressing follows the wash. It does not enter surface water."
+  },
+  "powderAway": {
+    "guide": "poisoning",
+    "step": 7,
+    "check": "The glove moves the cloth and the dry particles clear before the water starts.",
+    "designStep": 6
+  },
+  "chemicalCall": {
+    "guide": "burns",
+    "step": 3,
+    "check": "Compare removal of dry material from skin with immediate irrigation of the eye.",
+    "designStep": 2
+  },
+  "protectEye": {
+    "guide": "eye-injury",
+    "step": 3,
+    "check": "The hand clears the eye and leaves the embedded object in place."
+  },
+  "freeFinger": {
+    "guide": "frostbite",
+    "step": 5,
+    "check": "The loose ring or mitten slides off indoors while the forearm rests on a support."
+  },
+  "waterCheck": {
+    "guide": "frostbite",
+    "step": 7,
+    "check": "The unaffected hand checks the water before the other hand approaches. Compare the hot branch."
+  },
+  "gelCoverage": {
+    "guide": "hygiene-without-water",
+    "step": 4,
+    "check": "Follow the wet film over the palms and fingers until the sheen fades."
+  },
+  "cleanupHands": {
+    "guide": "after-flood",
+    "step": 12,
+    "check": "The hands turn in lather away from the tray of used tools."
+  },
+  "separateBedding": {
+    "guide": "child-dehydration",
+    "step": 13,
+    "check": "After hand washing, the soiled clothes and bedding move into a separate load."
+  },
+  "roomSurvey": {
+    "guide": "missing-child",
+    "step": 5,
+    "check": "The two search lines reach under the bed and into the cupboard. The belongings stay in place."
+  },
+  "bookedTaxi": {
+    "guide": "safer-meeting",
+    "step": 8,
+    "check": "Compare the booking details with the car before entry. A match does not establish a licence."
+  },
+  "iceVoice": {
+    "guide": "fell-through-ice",
+    "step": 2,
+    "check": "The caller stays on land. After the pause the person grips, kicks and slides out flat. Compare floating if exit fails."
+  },
+  "searchTimes": {
+    "guide": "missing-child",
+    "step": 3,
+    "check": "Separate the last sighting from the later discovery of absence."
+  },
+  "searchAlert": {
+    "guide": "missing-child",
+    "step": 4,
+    "check": "Medicines and attraction to water appear as separate details for the report."
+  },
+  "searchThreshold": {
+    "guide": "missing-child",
+    "step": 6,
+    "check": "The visitor stays at the entrance. The belongings and dark screens remain untouched."
+  },
+  "searchCompanion": {
+    "guide": "missing-child",
+    "step": 7,
+    "check": "Compare a companion with a route notice. The log records the places already checked."
+  },
+  "searchFolder": {
+    "guide": "missing-child",
+    "step": 8,
+    "check": "The example has no real photo. Car details appear only in the missing vehicle branch."
+  },
+  "refugeFollowup": {
+    "guide": "under-attack",
+    "step": 7,
+    "check": "The neck reference needs no visible mark. The other link points to care after sexual violence."
+  },
+  "quietRequest": {
+    "guide": "kidnapped",
+    "step": 3,
+    "check": "The child remains close. A request alone does not permit movement."
+  },
+  "privateRecall": {
+    "guide": "kidnapped",
+    "step": 7,
+    "check": "Sound, clothing, vehicle and location cues appear in memory. No recording is made."
+  },
+  "visibleHands": {
+    "guide": "kidnapped",
+    "step": 9,
+    "check": "During release both hands remain visible. The figure stays face down and still."
+  },
+  "publicDestination": {
+    "guide": "kidnapped",
+    "step": 11,
+    "check": "After release the route ends at a safe place. Contact does not imply a reply."
+  },
+  "effectsCase": {
+    "guide": "kidnapped",
+    "step": 12,
+    "check": "The clothing and notes remain together for the police after release."
+  },
+  "secondLine": {
+    "guide": "ransom-demand",
+    "step": 2,
+    "check": "Compare the second phone with a check just after the call. Neither shows a successful reply."
+  },
+  "policeLine": {
+    "guide": "ransom-demand",
+    "step": 3,
+    "check": "The connection to police does not wait for an answer from the missing person."
+  },
+  "callNotes": {
+    "guide": "ransom-demand",
+    "step": 6,
+    "check": "Watch the image disappear while the copy and notes remain separate. No mail is forwarded."
+  },
+  "recordingNotice": {
+    "guide": "ransom-demand",
+    "step": 7,
+    "check": "Both ends receive a recording notice on the phone. The separate recorder has its own control."
+  },
+  "limitedCircle": {
+    "guide": "ransom-demand",
+    "step": 9,
+    "check": "The two links stop at the helper and police. The wider list remains separate."
+  },
+  "securedCar": {
+    "guide": "being-followed",
+    "step": 5,
+    "check": "Check the windows, four doors and boot. The moving driver holds no phone."
+  },
+  "ownReturn": {
+    "guide": "safer-meeting",
+    "step": 4,
+    "check": "The independent routes keep the charged phone and return fare visible."
+  },
+  "pourInView": {
+    "guide": "safer-meeting",
+    "step": 5,
+    "check": "Compare a visible pour with a drink of unknown origin. Appearance proves nothing."
+  },
+  "unblockedExit": {
+    "guide": "safer-meeting",
+    "step": 6,
+    "check": "The exit route bypasses the counter. The emergency call appears in the danger branch."
+  },
+  "callBeside": {
+    "guide": "spiked-drink",
+    "step": 4,
+    "check": "The helper stays beside the person during the call. There is no reply or treatment result."
+  },
+  "escortedReturn": {
+    "guide": "spiked-drink",
+    "step": 5,
+    "check": "The departure branch needs both a trusted companion and the ability to travel."
+  },
+  "roomOpenings": {
+    "guide": "violence-at-home-now",
+    "step": 2,
+    "check": "Compare the door with a ground floor window. The phone stays with the person."
+  },
+  "childDestinations": {
+    "guide": "violence-at-home-now",
+    "step": 5,
+    "check": "Both routes end away from the conflict. Neither child returns to intervene."
+  },
+  "lateSymptoms": {
+    "guide": "after-strangulation",
+    "step": 6,
+    "check": "Later signs trigger the care path again even after an earlier visit."
+  },
+  "imageFingerprint": {
+    "guide": "intimate-image-threats",
+    "step": 7,
+    "check": "For adults the image stays local. Only its fingerprint moves to participating services."
+  }
+}

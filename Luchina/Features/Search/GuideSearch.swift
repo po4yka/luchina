@@ -197,6 +197,9 @@ struct GuideSearch: Sendable {
                 fever.contains { word.hasPrefix($0) }
             }) else { return nil }
         }
+        // A nearer phrase of another guide is a better subject, for example "I lost my mother in a shop".
+        if let nearest = phrases?.find(text: text, ordinary: index.search(query: text)).first,
+           nearest.id != match.id, !nearest.id.hasPrefix("pet-"), nearest.score > match.score { return nil }
         return match
     }
 
