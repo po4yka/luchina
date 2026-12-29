@@ -1,0 +1,140 @@
+import SwiftUI
+
+/// Routes contain only identifiers. A package can replace or withdraw a guide on either screen.
+struct GuideBrowser: View {
+    enum Page: Hashable {
+        case index
+        case collection(GuideGroup)
+    }
+
+    @Environment(\.appLocale) private var app
+    @Environment(\.dynamicTypeSize) private var textSize
+    @State private var grouping = GuideGrouping.topic
+    let page: Page
+
+    var body: some View {
+        let _ = PackageStore.shared.guideRevision
+        let index = GuideTopics(Guide.catalog(app))
+        List {
+            switch page {
+            case .index:
+                collections(index)
+            case let .collection(group):
+                guides(index[group], in: group)
+            }
+        }
+        .navigationTitle(textSize.isAccessibilitySize ? app.text("Guides") : app.text("Browse guides", table: "GuideBrowser"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
+    }
+
+    @ViewBuilder private func collections(_ index: GuideTopics) -> some View {
+        let available = GuideGrouping.allCases.filter { !index.groups(in: $0).isEmpty }
+        if available.isEmpty {
+            empty
+        } else {
+            let selected = available.contains(grouping) ? grouping : .topic
+            Section {
+                Menu {
+                    ForEach(available) { choice in
+                        Button {
+                            grouping = choice
+                        } label: {
+                            if choice == selected {
+                                Label(choice.title(app), systemImage: "checkmark")
+                            } else {
+                                Text(choice.title(app))
+                            }
+                        }
+                        .accessibilityIdentifier("browse.by.\(choice.rawValue)")
+                    }
+                } label: {
+                    HStack {
+                        rowTitle(selected.title(app), symbol: "line.3.horizontal.decrease.circle")
+                        Spacer()
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small)
+                    }
+                    .frame(minHeight: 44)
+                    .menuRow()
+                }
+                .accessibilityIdentifier("browse.grouping")
+            }
+            Section {
+                ForEach(index.groups(in: selected)) { group in
+                    let label = group.label(app)
+                    let count = index[group].count
+                    NavigationLink(value: Page.collection(group)) {
+                        LabeledContent {
+                            Text(count, format: .number).monospacedDigit()
+                        } label: {
+                            rowTitle(label.title, symbol: label.symbol)
+                        }
+                        .frame(minHeight: 44)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(label.title)
+                        .accessibilityValue(app.text("Guides — \(count)", table: "GuideBrowser"))
+                    }
+                    .accessibilityIdentifier("browse.group.\(group.rawValue)")
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func guides(_ cards: [Guide], in group: GuideGroup) -> some View {
+        let label = group.label(app)
+        Section {
+            rowTitle(label.title, symbol: label.symbol)
+                .font(textSize.isAccessibilitySize ? .headline : .title2.bold())
+                .accessibilityAddTraits(.isHeader)
+            if app.guides.language != app.language {
+                LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
+            }
+        }
+        if cards.isEmpty {
+            empty
+        } else {
+            ForEach(GuideDocument.Urgency.allCases, id: \.self) { urgency in
+                let matches = cards.filter { $0.urgency == urgency }
+                if !matches.isEmpty {
+                    Section(heading(urgency)) {
+                        ForEach(matches) { GuideLink(guide: $0) }
+                    }
+                }
+            }
+        }
+    }
+
+    /// A list label reserves space for its symbol even when the title needs the entire line.
+    @ViewBuilder private func rowTitle(_ title: String, symbol: String) -> some View {
+        if textSize.isAccessibilitySize {
+            Text(title).fixedSize(horizontal: false, vertical: true)
+        } else {
+            Label(title, systemImage: symbol).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private func heading(_ urgency: GuideDocument.Urgency) -> String {
+        switch urgency {
+        case .immediate: app.text("Immediate action", table: "GuideBrowser")
+        case .soon: app.text("Urgent help", table: "GuideBrowser")
+        case .plan: app.text("Preparation", table: "GuideBrowser")
+        }
+    }
+
+    private var empty: some View {
+        Text(app.text("No guides available", table: "GuideBrowser")).foregroundStyle(.secondary)
+    }
+}
+
+struct GuideLink: View {
+    @Environment(\.appLocale) private var app
+    let guide: Guide
+
+    var body: some View {
+        NavigationLink(value: SearchTarget.guide(guide)) {
+            DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
+                        color: guide.urgency == .immediate ? .red : .blue)
+        }
+        .accessibilityIdentifier("guide.\(guide.id)")
+    }
+}

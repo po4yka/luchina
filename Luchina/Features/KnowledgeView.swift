@@ -96,6 +96,7 @@ extension Guide {
 /// The guides, and one search field for the guides, the unlocked plan, the saved maps and the books. `docs/SEARCH.md` describes the order.
 struct KnowledgeView: View {
     @Environment(\.appLocale) private var app
+    @Environment(\.dynamicTypeSize) private var textSize
     var store = PackageStore.shared
     @State private var query = ""
     @State private var cache = GuideSearchCache()
@@ -134,11 +135,25 @@ struct KnowledgeView: View {
             if session?.urgent == false, SpeechModels.package(for: app.language.rawValue, in: store.installed.values) != nil {
                 Section { SpeechRows(store: store, input: speech, language: app.language.rawValue) { query = $0 } }
             }
+            let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
+            if words.isEmpty, session?.urgent == false, cards.contains(where: { $0.id != SearchTerms.call }) {
+                Section {
+                    NavigationLink(value: GuideBrowser.Page.index) {
+                        let title = app.text("Browse guides", table: "GuideBrowser")
+                        let detail = app.text("By topic, place, person, stage or missing resources", table: "GuideBrowser")
+                        if textSize.isAccessibilitySize {
+                            Text(title).fixedSize(horizontal: false, vertical: true).accessibilityHint(detail)
+                        } else {
+                            DetailLabel(title: title, detail: detail, symbol: "square.grid.2x2")
+                        }
+                    }
+                    .accessibilityIdentifier("guides.browse")
+                }
+            }
             Section {
                 if app.guides.language != app.language {
                     LabeledContent(app.text("Guide language"), value: app.guides.language.nativeName)
                 }
-                let cards = words.isEmpty ? Guide.catalog(app) : cache.search(app, revision: revision).find(words)
                 if cards.isEmpty {
                     // One row, because the next sections can have results.
                     DetailLabel(title: app.text("No results"),
@@ -147,13 +162,7 @@ struct KnowledgeView: View {
                                     : app.text("Try another word. This set has no medical instructions."),
                                 symbol: "magnifyingglass", color: .secondary)
                 }
-                ForEach(cards) { guide in
-                    NavigationLink(value: SearchTarget.guide(guide)) {
-                        DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon,
-                                    color: guide.urgency == .immediate ? .red : .blue)
-                    }
-                    .accessibilityIdentifier("guide.\(guide.id)")
-                }
+                ForEach(cards) { GuideLink(guide: $0) }
             } header: {
                 Text(app.text("Offline guides"))
             }
@@ -172,6 +181,7 @@ struct KnowledgeView: View {
         .onChange(of: revision, initial: true) { _ = cache.search(app, revision: revision) }
         .onChange(of: app) { _ = cache.search(app, revision: revision) }
         // A link with a value keeps its screen open when a lock or a withdrawal removes the row.
+        .navigationDestination(for: GuideBrowser.Page.self) { GuideBrowser(page: $0) }
         .navigationDestination(for: SearchTarget.self) { SearchTargetView(target: $0) }
         .fullScreenCover(item: $opened) { SearchCover(target: $0) }
     }
