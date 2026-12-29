@@ -30,7 +30,7 @@ class GuideTests(unittest.TestCase):
         guide = copy.deepcopy(self.guide)
         change(guide)
         with self.assertRaisesRegex(ValueError, message):
-            verifier["check_guide"](guide, "burns")
+            verifier["check_guide"](guide, self.guide["id"])
 
     def reject_review(self, message, change, code="code"):
         review = copy.deepcopy(self.review)
@@ -90,6 +90,15 @@ class GuideTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown card"):
             verifier["check_references"](guides, set())
 
+    def test_bundled_app_references_respect_withdrawals(self):
+        guides = {path.stem: verifier["load"](path) for path in GUIDES.glob("*.json")}
+        for source, target in [("contact-plan", "meeting-point"), ("overloaded-networks", "share-status")]:
+            with self.subTest(source=source):
+                verifier["check_references"](guides, {source})
+                with self.assertRaisesRegex(ValueError, f"hidden card {target}"):
+                    verifier["check_references"](guides, {source}, {target})
+                verifier["check_references"](guides, {source}, {source, target})
+
     def test_navigation_and_regional_text(self):
         choice = {"label": {"en": "Outside", "ru": "Снаружи"}, "step": 2}
         for targets in ([choice, choice], [choice | {"step": True}], [choice | {"step": 1}], [choice | {"step": 999}]):
@@ -130,6 +139,8 @@ class GuideTests(unittest.TestCase):
         verifier["check_references"](cards, set(cards))
         with self.assertRaisesRegex(ValueError, "hidden card target"):
             verifier["check_references"](cards, {"start"})
+        with self.assertRaisesRegex(ValueError, "hidden card target"):
+            verifier["check_references"](cards, set(cards), {"target"})
         target["steps"][0].pop("anchor")
         with self.assertRaisesRegex(ValueError, "missing step"):
             verifier["check_references"](cards, set())
@@ -298,6 +309,12 @@ class GuideTests(unittest.TestCase):
         self.reject("reviewed format", lambda guide: guide.update(medical=False))
         self.reject("wrong timer", lambda guide: guide["steps"][0].update(timer="child"))
         self.reject("missing or unknown fields", lambda guide: guide.pop("license"))
+
+    def test_discreet_warning_needs_all_interface_languages(self):
+        self.guide = verifier["load"](GUIDES / "safe-location-sharing.json")
+        self.reject("discreet call warning", lambda guide: guide.update(discreet=False))
+        self.reject("discreet call warning", lambda guide: guide["callWarning"].pop("ka"))
+        self.reject("discreet call warning", lambda guide: guide["callWarning"].update(ru=" "))
 
     def test_a_new_image_needs_a_new_code(self):
         with tempfile.TemporaryDirectory() as folder:

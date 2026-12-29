@@ -1,0 +1,204 @@
+{
+  "format": 1,
+  "id": "return-home",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "house.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "home": {
+      "title": "Safety Guidelines: Returning Home After a Natural Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/natural-disasters/safety/returning-home-after-natural-disaster.html",
+      "region": "US",
+      "published": "2026-04-30",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nws": {
+      "title": "During a Flood",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "burbank": {
+      "title": "Post-Disaster Recovery",
+      "publisher": "City of Burbank Fire Department",
+      "url": "https://www.burbankca.gov/web/fire-department/post-disaster-recovery",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "gas": {
+      "title": "What To Do If You Smell Natural Gas",
+      "publisher": "Connecticut Public Utilities Regulatory Authority",
+      "url": "https://portal.ct.gov/pura/gas-pipeline-safety/what-to-do-if--you-smell-natural-gas",
+      "region": "US",
+      "published": "2026-03-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Returning home safely",
+    "ru": "Как безопасно вернуться домой"
+  },
+  "scope": {
+    "en": "Before you go back after a disaster.",
+    "ru": "Перед возвращением домой после бедствия."
+  },
+  "terms": {
+    "en": "return home reentry after evacuation safe inspection damage electricity gas lines flooding",
+    "ru": "возвращение после эвакуации обратно домой повреждения осмотр дом газ электричество провода трещины"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Wait for official permission to return. Before leaving, check the route with officials where you are and at home. The area may be open even if your house is unsafe.",
+        "ru": "Дождитесь разрешения властей вернуться. Перед выездом уточните маршрут у местных служб там, где вы сейчас, и там, где живёте. Даже если район открыли, входить в дом может быть опасно."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "After an Evacuation"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Go in daylight if possible. Charge your phone and bring drinking water and food. Water and power may still be off.",
+        "ru": "По возможности езжайте засветло. Зарядите телефон, возьмите питьевую воду и еду. В доме ещё может не быть воды и электричества."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "After an Evacuation"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not walk or drive through floodwater or go around barriers. Stay away from fallen wires and report them to the power company immediately.",
+        "ru": "Не идите и не езжайте через паводковую воду, не обходите и не объезжайте заграждения. Не приближайтесь к упавшим проводам. Сразу сообщите о них в электросетевую службу."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "After an Evacuation"
+        },
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "From outside, look for fallen trees and cracks in walls or foundations. Be alert for signs of leaking gas. Never search for the leak. If you see damage or are unsure, stay out until a specialist confirms it is safe.",
+        "ru": "Снаружи осмотрите стены и фундамент на случай трещин, проверьте, нет ли упавших деревьев. При признаках утечки газа не ищите её источник. При повреждениях или сомнениях не входите, пока специалист не подтвердит, что это безопасно."
+      },
+      "support": [
+        {
+          "source": "burbank",
+          "passage": "Before entering"
+        },
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        },
+        {
+          "source": "gas",
+          "passage": "If you smell gas inside:"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you smell gas or hear a hiss, leave immediately and warn others away. Avoid flames. Do not switch anything on or off or use phones, lifts, vehicles or tools nearby. Call the gas company from safety. Wait for the gas company to confirm it is safe to return. Never restore gas yourself.",
+        "ru": "При запахе газа или шипении сразу уходите и предупредите других. Не зажигайте огонь. Рядом ничего не включайте и не выключайте. Не пользуйтесь телефоном, лифтом, машиной или инструментами. Из безопасного места вызовите газовую службу. Дождитесь её разрешения вернуться. Сами газ не включайте."
+      },
+      "support": [
+        {
+          "source": "gas",
+          "passage": "If you smell gas inside:"
+        },
+        {
+          "source": "burbank",
+          "passage": "When entering your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay out of rooms where water covers outlets or cords. If you see sparks or hear electrical buzzing or crackling, get out immediately.",
+        "ru": "Не входите, если розетки или провода под водой. При искрах, гудении или треске электропроводки немедленно выйдите."
+      },
+      "support": [
+        {
+          "source": "nws",
+          "passage": "Practice Electrical Safety"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Never touch wet electrical equipment. Do not touch electrical systems if you are wet or standing in water. Call an electrician before restoring power.",
+        "ru": "Не трогайте мокрое электрооборудование. Если вы промокли или стоите в воде, не прикасайтесь ни к какому электрооборудованию. Перед восстановлением электроснабжения вызовите электрика."
+      },
+      "support": [
+        {
+          "source": "home",
+          "passage": "Make sure your home is safe to enter."
+        },
+        {
+          "source": "burbank",
+          "passage": "When entering your home"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Leave immediately if the roof, chimney or foundation looks unstable. Stay out until a specialist confirms the building is safe.",
+        "ru": "Если крыша, дымоход или фундамент выглядят неустойчивыми, сразу выйдите. Не входите снова, пока специалист не подтвердит, что здание безопасно."
+      },
+      "support": [
+        {
+          "source": "burbank",
+          "passage": "When entering your home"
+        },
+        {
+          "source": "burbank",
+          "passage": "Before entering"
+        }
+      ]
+    }
+  ]
+}

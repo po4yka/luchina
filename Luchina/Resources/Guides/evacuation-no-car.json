@@ -1,0 +1,240 @@
+{
+  "format": 1,
+  "id": "evacuation-no-car",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "bus.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "gecall": {
+      "title": "FAQ",
+      "publisher": "Public Safety Command Center of Georgia",
+      "url": "https://112.gov.ge/?lang=en&page_id=1715",
+      "region": "GE",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "highrise": {
+      "title": "High-Rise Apartment and Condominium Fire Safety",
+      "publisher": "U.S. Fire Administration",
+      "url": "https://www.usfa.fema.gov/downloads/pdf/publications/high-rise-fire-safety-infographic.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "nj": {
+      "title": "Evacuation",
+      "publisher": "New Jersey Office of Emergency Management",
+      "url": "https://nj.gov/njoem/plan-prepare/evacuation.shtml",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "evacready": {
+      "title": "Evacuation",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/evacuation",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "aid": {
+      "title": "Preparing Makes Sense for People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/sites/default/files/2020-03/preparing-makes-sense-for-people-with-disabilities_0.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "disabready": {
+      "title": "People with Disabilities",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/disability",
+      "region": "US",
+      "published": "2026-09-09",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "access": {
+      "title": "Evacuation & Transportation",
+      "publisher": "California Governor’s Office of Emergency Services",
+      "url": "https://www.caloes.ca.gov/office-of-the-director/policy-administration/access-functional-needs/evacuation-transportation/",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "pets": {
+      "title": "Prepare Your Pets for Disasters",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/pets",
+      "region": "US",
+      "published": "2026-03-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "nws": {
+      "title": "During a Flood",
+      "publisher": "National Weather Service",
+      "url": "https://www.weather.gov/safety/flood-during",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuation without a car",
+    "ru": "Эвакуация без автомобиля"
+  },
+  "scope": {
+    "en": "When you need to leave and have no vehicle.",
+    "ru": "Когда нужно уехать, а машины нет."
+  },
+  "terms": {
+    "en": "no car bus on foot pickup transport ride evacuation assistance",
+    "ru": "нет машины без автомобиля пешком вывоз транспорт автобус остановка место посадки попутчик"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If you are in danger and cannot get away, call emergency services now. Give your location and say what keeps you from leaving.",
+        "ru": "Если вам грозит опасность и вы не можете уйти, сразу звоните в экстренную службу. Скажите, где вы и что мешает выйти."
+      },
+      "support": [
+        {
+          "source": "gecall",
+          "passage": "WHEN TO CALL 112"
+        },
+        {
+          "source": "highrise",
+          "passage": "If you cannot get out of your apartment because of fire, smoke or if you have a disability"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If ordered to evacuate and you can safely use an authorised route, leave immediately. Take pets if safe. If you cannot walk the route, ask for transport now.",
+        "ru": "Если объявили эвакуацию и вы можете безопасно уйти по разрешённому маршруту, сразу уходите. Берите питомцев, если это безопасно. Если не можете пройти этот путь пешком, сразу запросите транспорт."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "evacready",
+          "passage": "Know Your Information Sources"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If you need transport, check official alerts or local radio for pickup points, times and routes. Your usual bus may not be running.",
+        "ru": "Если нужен транспорт, уточните место посадки, время отправления и маршрут по официальным оповещениям или местному радио. Обычный автобус может не ходить."
+      },
+      "support": [
+        {
+          "source": "nj",
+          "passage": "What does it mean to Evacuate?"
+        },
+        {
+          "source": "evacready",
+          "passage": "Know Your Information Sources"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Contact your agreed driver or backup. If neither can come, ask local authorities or transport providers what options are available.",
+        "ru": "Свяжитесь с тем, кто обещал вас подвезти, или с его заменой. Если никто не может приехать, узнайте у местных властей или перевозчиков, какой транспорт доступен."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "aid",
+          "passage": "Page 2: personal support network and accessible transportation"
+        },
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Say where you are and how many need a ride. Check transport and shelter arrangements for mobility aids, assistance animals and pets. Find a place that accepts your pets.",
+        "ru": "Скажите, где вы и сколько человек нужно вывезти. Уточните условия перевозки и размещения для людей со средствами передвижения и животными-помощниками. Узнайте, можно ли везти питомцев и где их примут."
+      },
+      "support": [
+        {
+          "source": "access",
+          "passage": "Evacuation"
+        },
+        {
+          "source": "disabready",
+          "passage": "Make a Plan"
+        },
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "evacready",
+          "passage": "During an Evacuation"
+        },
+        {
+          "source": "pets",
+          "passage": "Make a Plan"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Take a bag you can carry. Go on foot only if the route is safe and local instructions allow it. Avoid floodwater, damaged bridges and fallen wires.",
+        "ru": "Возьмите сумку, которую сможете нести. Идите пешком, только если путь безопасен и местные указания это допускают. Избегайте паводковой воды, повреждённых мостов и упавших проводов."
+      },
+      "support": [
+        {
+          "source": "evacready",
+          "passage": "Before an Evacuation"
+        },
+        {
+          "source": "nj",
+          "passage": "When it is Time to Evacuate"
+        },
+        {
+          "source": "nws",
+          "passage": "Avoid Flood Waters"
+        }
+      ]
+    }
+  ]
+}
