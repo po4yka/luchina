@@ -35,6 +35,26 @@ struct Guide: Identifiable {
     var version = 0
     var bundledContent: String?
 
+    var isFamily: Bool { GuideTopics.membership[id]?.contains(.family) == true }
+    var actionFirst: Bool { isFamily && urgency != .plan }
+    var isAnimal: Bool { id == "pets" || id.hasPrefix("pet-") }
+
+    func spokenStep(_ index: Int) -> String {
+        let instruction = steps[index].speech ?? steps[index].text
+        guard let scope, isFamily else { return instruction }
+        return actionFirst ? instruction + " " + scope : scope + " " + instruction
+    }
+
+    /// Look up the quoted titles on the current screen only. Never use the unfiltered bundle.
+    func links(at index: Int, in app: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
+        guard isFamily, !discreet, steps.indices.contains(index) else { return [] }
+        let text = steps[index].text + " " + (index == 0 ? scope ?? "" : "")
+        guard text.contains("«") || text.contains("“") else { return [] }
+        return Self.catalog(app, library: library).filter {
+            $0.id != id && !$0.discreet && (text.contains("«\($0.title)»") || text.contains("“\($0.title)”"))
+        }
+    }
+
     static func catalog(_ preferences: AppLocale, library: GuideLibrary = .bundled) -> [Guide] {
         let app = preferences.guides
         let guides = library.guides.map { Guide($0, app.language) }
@@ -311,7 +331,7 @@ struct GuideView: View {
         .background(Color(uiColor: .systemGroupedBackground))
         .navigationTitle(isWithdrawn ? guide.title : app.text("Step \(step + 1) of \(guide.steps.count)"))
         .navigationBarTitleDisplayMode(.inline)
-        .toolbar { ToolbarItem(placement: .topBarTrailing) { CallItem() } }
+        .toolbar { ToolbarItem(placement: .topBarTrailing) { if !guide.isAnimal { CallItem() } } }
         .onChange(of: step) {
             stopReading()
             if guide.steps[step].rhythm == nil { rhythm.stop() }
@@ -324,15 +344,19 @@ struct GuideView: View {
         }
         // The rhythm turns off Auto-Lock. A lock could close this screen during CPR, so hide the plan first.
         .onChange(of: rhythm.started) { if rhythm.started != nil { session?.hide() } }
+        .onAppear { session?.guide = place }
         .onChange(of: place, initial: true) { session?.guide = place }
         .onDisappear {
             stopReading()
             rhythm.stop()
-            session?.guide = nil
-            session?.leaveGuide()
+            if session?.guide?.id == guide.id || guide.discreet {
+                session?.guide = nil
+                session?.leaveGuide()
+            }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
             rhythm.stop()
+            stopReading()
             // The lock keeps Settings and the tour open, and the setup has no lock.
             if guide.discreet { closeQuickly() }
         }
@@ -360,7 +384,7 @@ struct GuideView: View {
 
     private func readAloud() {
         stopReading()
-        let text = guide.steps[step].speech ?? guide.steps[step].text
+        let text = guide.spokenStep(step)
         let language = app.guides.language.voice
         speechStart = Task {
             // The voice service can take minutes to answer. The buttons must work during this time.
@@ -385,19 +409,19 @@ struct GuideView: View {
                 VStack(alignment: .leading, spacing: 16) {
                     // The size limit keeps the first action near the top with the largest text.
                     Text(guide.title).font(.headline).foregroundStyle(.secondary).dynamicTypeSize(...DynamicTypeSize.accessibility1)
-                    // The first step shows who the card is for. Later the action comes first.
-                    if step == 0 { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
+                    // Urgent family guides give the action before the scope.
+                    if step == 0 && !guide.actionFirst { scope.dynamicTypeSize(...DynamicTypeSize.accessibility1) }
                     ProgressView(value: Double(step + 1), total: Double(guide.steps.count))
                         .accessibilityHidden(true)
                     Text(guide.steps[step].text).font(.title2.weight(.medium))
                         .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.steps[step].speech ?? guide.steps[step].text)"))
+                        .accessibilityLabel(app.text("Step \(step + 1) of \(guide.steps.count). \(guide.spokenStep(step))"))
                         .accessibilityFocused($reading)
                         .accessibilityIdentifier("guide.instruction")
                     if let image = guide.steps[step].illustration {
                         Image(image.name).resizable().scaledToFit().accessibilityLabel(image.label)
                     }
-                    if step > 0 { scope }
+                    if step > 0 || guide.actionFirst { scope }
                 }
                 .padding(.vertical, 8)
                 if verticalSize == .compact { rhythmControl }
@@ -414,6 +438,14 @@ struct GuideView: View {
                     // The question covers the button at the bottom.
                     Button(app.text("Quick close", table: "DiscreetGuides"), role: .destructive, action: closeQuickly)
                     Button(app.text("Cancel"), role: .cancel) {}
+                }
+                ForEach(guide.links(at: step, in: app)) { target in
+                    NavigationLink {
+                        GuideView(guide: target)
+                    } label: {
+                        Label(target.title, systemImage: target.icon)
+                    }
+                    .accessibilityIdentifier("guide.link.\(target.id)")
                 }
                 if let scene = VisualScene.guideScene(for: guide, step: step, in: .bundled) {
                     VisualizationDisclosure(scene: scene, guideLanguage: true)
@@ -444,7 +476,7 @@ struct GuideView: View {
             }
             // The note at the top has a size limit. This one has the full text size and covers each call below.
             if guide.discreet { callNote }
-            EmergencyCall()
+            if !guide.isAnimal { EmergencyCall() }
             HelplineSection(guide: guide.id)
         }
     }
@@ -454,7 +486,11 @@ struct GuideView: View {
     }
 
     @ViewBuilder private var scope: some View {
-        if let scope = guide.scope { Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true) }
+        if let scope = guide.scope {
+            // The family instruction already includes the scope in its accessibility label.
+            Text(scope).font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                .accessibilityHidden(guide.isFamily)
+        }
     }
 
     private var stepControls: some View {

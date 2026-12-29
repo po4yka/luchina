@@ -146,7 +146,7 @@ class GuideSceneTests(unittest.TestCase):
             (lambda b, s: b["body"].pop("earthquake/6"), "check storyboards"),
             (lambda b, s: b["hand"]["go-bag/4"].update(view=" "), "incomplete storyboard"),
             (lambda b, s: b["body"]["earthquake/6"].update(b["body"]["earthquake/4"]), "duplicate storyboard"),
-            (lambda b, s: b["pair"]["pets/1"].update(content="stale"), "stale storyboard"),
+            (lambda b, s: b["pair"]["pets/6"].update(content="stale"), "stale storyboard"),
             (lambda b, s: s["pillowCover"].update(step=6), "wrong step"),
             (lambda b, s: s["alarmPress"].update(step=True), "wrong step"),
             (lambda b, s: b["hand"]["go-bag/4"].update(scene=None), "without a storyboard"),

@@ -6,16 +6,25 @@
   "medical": true,
   "symbol": "basket.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
-    "powercut": {
-      "title": "Power cuts",
-      "publisher": "Be Ready, UK Government",
-      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
-      "region": "GB",
-      "published": "2026-10-21",
-      "checked": "2026-12-26",
-      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    "cup": {
+      "title": "Cup Feeding Infants During Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/cup-feeding.html",
+      "region": "US",
+      "published": "2024-10-10",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "foodpower": {
+      "title": "Food and Water Safety During Power Outages and Floods",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
+      "region": "US",
+      "published": "2024-03-05",
+      "checked": "2026-12-29",
+      "license": "US public domain"
     },
     "foodstock": {
       "title": "Food",
@@ -23,7 +32,7 @@
       "url": "https://www.ready.gov/food",
       "region": "US",
       "published": "2026-03-12",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
     "kit": {
@@ -32,17 +41,17 @@
       "url": "https://www.ready.gov/kit",
       "region": "US",
       "published": "2026-07-01",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "US public domain"
     },
-    "foodpower": {
-      "title": "Food and Water Safety During Power Outages and Floods",
-      "publisher": "US FDA",
-      "url": "https://www.fda.gov/food/buy-store-serve-safe-food/food-and-water-safety-during-power-outages-and-floods",
-      "region": "US",
-      "published": "2024-03-05",
-      "checked": "2026-12-26",
-      "license": "US public domain"
+    "powercut": {
+      "title": "Power cuts",
+      "publisher": "Be Ready, UK Government",
+      "url": "https://beready.campaign.gov.uk/be-informed-about-hazards/power-cuts/",
+      "region": "GB",
+      "published": "2026-10-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -50,7 +59,7 @@
       "amount": 3,
       "unit": "day",
       "source": "powercut",
-      "quote": "at least 3 days’ worth of bottled water"
+      "quote": "at least 3 days’ worth of bottled water … and non-perishable food"
     },
     "water": {
       "amount": 3,
@@ -64,8 +73,8 @@
     "ru": "Запас еды на случай ЧС"
   },
   "scope": {
-    "en": "To prepare food for several days without shops, power or tap water.",
-    "ru": "Как подготовить еду на несколько дней без магазинов, электричества и воды из крана."
+    "en": "UK power-cut supply targets. Follow local guidance if it calls for more food or water.",
+    "ru": "Ориентиры Великобритании на случай отключения электричества. Если местные рекомендации предусматривают больше еды или воды, следуйте им."
   },
   "terms": {
     "en": "food supply stock emergency kit canned water storage water shelf expiry",
@@ -85,6 +94,10 @@
         {
           "source": "foodstock",
           "passage": "Suggested Emergency Food Supplies"
+        },
+        {
+          "source": "powercut",
+          "passage": "Keep at least three days of water and non-perishable food"
         }
       ]
     },
@@ -130,8 +143,8 @@
     },
     {
       "text": {
-        "en": "If needed, add special diet food, baby food, ready-to-feed formula that needs no water, bottles, pet food and pet water. See the cards “Feed an infant without safe water” and “Pets in an emergency”.",
-        "ru": "Если нужно, добавьте диетическое и детское питание, готовую жидкую смесь, не требующую воды, бутылочки, корм и воду для животных. См. карточки «Как кормить младенца без безопасной воды» и «Домашние животные в чрезвычайной ситуации»."
+        "en": "If needed, add special diet food, baby food, ready-to-feed formula that needs no water, bottles, pet food and pet water. See the cards “Feed an infant without safe water” and “Prepare pets for evacuation”. If you cannot wash bottles safely, pack clean disposable feeding cups instead.",
+        "ru": "Если нужно, добавьте диетическое и детское питание, готовую жидкую смесь, не требующую воды, бутылочки, корм и воду для животных. См. карточки «Как кормить младенца без безопасной воды» и «Подготовка питомца к эвакуации». Если нельзя безопасно вымыть бутылочки, вместо них возьмите чистые одноразовые стаканчики для кормления."
       },
       "support": [
         {
@@ -145,6 +158,10 @@
         {
           "source": "kit",
           "passage": "Additional Emergency Supplies"
+        },
+        {
+          "source": "cup",
+          "passage": "Before cup feeding"
         }
       ]
     },

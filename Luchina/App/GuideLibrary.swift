@@ -188,9 +188,12 @@ struct GuideLibrary {
         "electric-shock", "heart-attack", "after-strangulation", "tsunami", "landslide", "lightning", "road-crash", "chemical-release",
         "carbon-monoxide", "gas-smell", "gas-cylinder", "cooking-fire", "battery-fire", "unexploded-device", "intruder-at-home",
         "being-followed", "radiation-emergency", "after-earthquake", "flood-at-home", "wildfire-near-home", "trapped-under-rubble",
-        "heatstroke", "hypothermia", "stroke", "seizure", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
+        "child-danger", "newborn-ill", "heatstroke", "hypothermia", "stroke", "seizure", "febrile-seizure",
+        "swallowed-battery-magnet", "fall-alone", "poisoning", "snake-bite", "low-blood-sugar", "head-injury", "sudden-confusion",
         // Here a call to the police or calm conduct helps, not first aid. The cards for injuries and hazards stay before them.
-        "missing-child", "kidnapped", "ransom-demand",
+        "missing-child", "dementia-missing", "kidnapped", "ransom-demand",
+        // These emergencies need a veterinarian.
+        "pet-breathing", "pet-injury", "pet-heat", "pet-poisoning",
     ]
 
     let guides: [GuideDocument]

@@ -216,8 +216,7 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("choking", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("choking-infant", ["infant": 1, "blows": 5, "thrusts": 5]),
     ("burns", ["cooling": 20, "window": 3, "child": 10, "rinse": 1, "adult": 49, "fever": 38]),
-    ("safer-water", ["boil": 1, "boil-high": 3, "altitude": 1000, "storage": 1, "strength-low": 5, "strength-high": 9, "volume": 1,
-                     "drops": 2, "stand": 30, "stand-again": 15]),
+    ("safer-water", ["storage": 1, "boil": 1, "altitude": 6500, "strength-low": 5, "strength-high": 9, "volume": 1, "drops": 2, "stand": 30, "stand-again": 15, "boil-high": 3]),
     ("recovery-position", ["infant": 1, "turn": 30]),
     ("stroke", ["window": 24]),
     ("allergic-reaction", ["second": 5]),
@@ -231,12 +230,23 @@ func `urgent guides have a fixed order in the list`(language: AppLanguage) {
     ("eye-injury", ["rinse": 20, "better": 24]),
     ("animal-bite", ["wash": 15, "tetanus": 10]),
     ("dehydration", ["child": 5, "water": 1, "sugar": 6, "salt": 0.5, "diarrhoea": 7, "vomiting": 2, "home": 2, "stop": 12, "aspirin": 16]),
-    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 2]),
-    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "paracetamol": 2, "ibuprofen": 3,
-                      "weight": 5, "aspirin": 16, "seizure": 5, "day": 24, "sleepy": 1]),
-    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3,
-                         "altitude": 1000, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
-    ("older-fall", ["move": 30]),
+    ("child-dehydration", ["child": 5, "infant": 12, "boil": 6, "stop": 12, "aspirin": 16, "diarrhoea": 7, "vomiting": 24, "dry": 12, "stay": 2, "awake": 8]),
+    ("child-fever", ["fever": 38, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "long": 5, "aspirin": 16, "paracetamol": 2, "ibuprofen": 3, "weight": 5, "seizure": 5, "day": 24, "sleepy": 1, "child": 5, "dry": 12, "us": 6, "days": 3, "baby": 3, "kg": 4, "weeks": 37]),
+    ("infant-feeding", ["wait": 5, "premature": 2, "use": 2, "begin": 1, "alcohol": 60, "weeks": 37, "hot": 70, "boil": 1, "boil-high": 3, "altitude": 6500, "chilled": 24, "off": 4, "cold": 4, "cold-f": 40]),
+    ("pet-injury", ["press": 3]),
+    ("pet-livestock", ["feed": 72]),
+    ("infant-sleep", ["room": 6]),
+    ("child-coping", ["low": 2, "high": 4]),
+    ("dementia-missing", ["search": 15]),
+    ("older-weather", ["age": 65]),
+    ("pet-breathing", ["assess": 15, "compressions": 30, "breaths": 2, "slow": 100, "fast": 120, "check": 2, "rescue": 10, "initial": 5, "duration": 1, "thrusts": 5, "blows": 5]),
+    ("older-fall", ["move": 30, "window": 24]),
+    ("febrile-seizure", ["seizure": 5, "day": 24, "sleepy": 1, "child": 5]),
+    ("child-danger", ["child": 5, "cold": 36, "dry": 12, "young": 3, "youngtemp": 38, "low": 3, "high": 6, "hightemp": 39, "times": 2, "minutes": 10, "awake": 8, "vomiting": 24, "long": 5]),
+    ("newborn-ill", ["cold": 36, "dry": 12, "fever": 38, "times": 2, "minutes": 10]),
+    ("cup-feeding", ["alcohol": 60]),
+    ("expressed-milk", ["travel": 24, "chilled": 24, "off": 4, "cold-f": 40, "cold": 4, "alcohol": 60]),
+    ("fall-alone", ["move": 30]),
     ("home-fire", ["escape": 2]),
     ("wildfire-smoke", ["mask": 95, "child": 2]),
     ("power-line-down", ["line": 10, "line-feet": 33]),
@@ -297,8 +307,8 @@ func `guide quantities match the sources`(id: String, expected: [String: Double]
     let water = try GuideDocument.load(Data(text.replacingOccurrences(of: "\"amount\": 9,", with: "\"amount\": 8.25,").utf8), id: "safer-water")
     let russian = Guide(water, .russian).steps.map(\.text).joined()
     let english = Guide(water, .english).steps.map(\.text).joined()
-    #expect(russian.contains("8,25%") && russian.contains("1000 м"))
-    #expect(english.contains("8.25%") && english.contains("1000 m"))
+    #expect(russian.contains("8,25%") && russian.contains("6500 фут"))
+    #expect(english.contains("8.25%") && english.contains("6500 feet"))
     #expect(!(russian + english).contains("{"))
     #expect(Guide(water, .russian).steps.compactMap(\.timer) == [1800])
 }

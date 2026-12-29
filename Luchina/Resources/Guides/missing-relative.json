@@ -6,17 +6,8 @@
   "medical": true,
   "symbol": "person.fill.viewfinder",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "sources": {
-    "missingorg": {
-      "title": "How to report someone missing",
-      "publisher": "Missing People (UK charity)",
-      "url": "https://www.missingpeople.org.uk/get-help/report-a-missing-person",
-      "region": "GB",
-      "published": "2026-12-10",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
-    },
     "avon": {
       "title": "Report a missing person",
       "publisher": "Avon and Somerset Police",
@@ -26,21 +17,21 @@
       "checked": "2026-12-26",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "explosions": {
-      "title": "Explosions",
-      "publisher": "US Ready.gov",
-      "url": "https://www.ready.gov/explosions",
-      "region": "US",
-      "published": "2025-07-17",
-      "checked": "2026-12-26",
-      "license": "US public domain"
-    },
     "cdceqafter": {
       "title": "Safety Guidelines: After an Earthquake",
       "publisher": "US CDC",
       "url": "https://www.cdc.gov/earthquakes/safety/stay-safe-after-an-earthquake.html",
       "region": "US",
       "published": "2026-08-21",
+      "checked": "2026-12-26",
+      "license": "US public domain"
+    },
+    "explosions": {
+      "title": "Explosions",
+      "publisher": "US Ready.gov",
+      "url": "https://www.ready.gov/explosions",
+      "region": "US",
+      "published": "2025-07-17",
       "checked": "2026-12-26",
       "license": "US public domain"
     },
@@ -53,6 +44,15 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "ifrcrfl": {
+      "title": "Reconnecting families",
+      "publisher": "International Committee of the Red Cross",
+      "url": "https://www.icrc.org/en/what-we-do/reconnecting-families",
+      "region": "001",
+      "published": "2026-08-27",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
     "kidsready": {
       "title": "Make a Plan",
       "publisher": "US Ready.gov",
@@ -62,23 +62,32 @@
       "checked": "2026-12-26",
       "license": "US public domain"
     },
+    "missingorg": {
+      "title": "How to report someone missing",
+      "publisher": "Missing People (UK charity)",
+      "url": "https://www.missingpeople.org.uk/get-help/report-a-missing-person",
+      "region": "GB",
+      "published": "2026-12-10",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "school": {
+      "title": "Before, During, and After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html",
+      "region": "US",
+      "published": "2025-12-24",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "ukmissing": {
       "title": "Report or find a missing person",
       "publisher": "GOV.UK",
       "url": "https://www.gov.uk/report-missing-person",
       "region": "GB",
       "published": "2015-09-08",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
-    },
-    "ifrcrfl": {
-      "title": "Reconnecting families",
-      "publisher": "International Committee of the Red Cross",
-      "url": "https://www.icrc.org/en/what-we-do/reconnecting-families",
-      "region": "001",
-      "published": "2026-08-27",
-      "checked": "2026-12-26",
-      "license": "No reuse of the text. Facts only, in our own words."
     }
   },
   "values": {
@@ -136,8 +145,8 @@
     },
     {
       "text": {
-        "en": "Look in the home and in the place where the person was last seen, also in small spaces. Send the person a text message and check your agreed meeting place.",
-        "ru": "Осмотрите дом и место, где человека видели в последний раз, в том числе тесные места. Отправьте ему текстовое сообщение и проверьте условленное место встречи."
+        "en": "Look in the home and in the place where the person was last seen, also in small spaces. Send the person a text message and check your agreed meeting place. Check only safe, accessible places. Leave dangerous areas to rescuers. Do not go to an evacuated school.",
+        "ru": "Осмотрите дом и место, где человека видели в последний раз, в том числе тесные места. Отправьте ему текстовое сообщение и проверьте условленное место встречи. Проверяйте только доступные и безопасные места. Опасные участки оставьте спасателям. Не идите в эвакуированную школу."
       },
       "support": [
         {
@@ -151,13 +160,17 @@
         {
           "source": "ukmissing",
           "passage": "Report or find a missing person"
+        },
+        {
+          "source": "school",
+          "passage": "School emergency"
         }
       ]
     },
     {
       "text": {
-        "en": "Ask your contact in another city, relatives, friends, neighbours and the school if they know where the person is.",
-        "ru": "Спросите человека в другом городе, которого вы выбрали для связи, родных, друзей, соседей и школу, не знают ли они, где пропавший."
+        "en": "Ask your contact in another city, relatives, friends, neighbours and the school if they know where the person is. Follow school instructions. Wait for confirmation that pickup is safe. See “Collect a child after a school emergency”.",
+        "ru": "Спросите человека в другом городе, которого вы выбрали для связи, родных, друзей, соседей и школу, не знают ли они, где пропавший. Следуйте указаниям школы. Дождитесь подтверждения, что ребёнка безопасно забрать. См. «Как забрать ребёнка из школы при ЧС»."
       },
       "support": [
         {
@@ -167,6 +180,10 @@
         {
           "source": "kidsready",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "school",
+          "passage": "School emergency"
         }
       ]
     },

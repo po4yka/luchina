@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "dementia-missing",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "person.2.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "az": {
+      "title": "Preparing for Emergencies",
+      "publisher": "Alzheimer’s Association",
+      "url": "https://www.alz.org/help-support/caregiving/safety/in-a-disaster",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "ukmissing": {
+      "title": "Report or find a missing person",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/report-missing-person",
+      "region": "GB",
+      "published": "2015-09-08",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "wander": {
+      "title": "Wandering",
+      "publisher": "Alzheimer’s Association",
+      "url": "https://www.alz.org/help-support/caregiving/stages-behaviors/wandering",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "search": {
+      "amount": 15,
+      "unit": "minute",
+      "source": "wander",
+      "quote": "If the person is not found within 15 minutes"
+    }
+  },
+  "title": {
+    "en": "Missing person with dementia",
+    "ru": "Пропал человек с деменцией"
+  },
+  "scope": {
+    "en": "A person who may be unable to find the way back.",
+    "ru": "Если человек может не найти дорогу обратно."
+  },
+  "terms": {
+    "en": "dementia alzheimer wandering missing disoriented",
+    "ru": "деменция альцгеймер пропал ушла потерялся блуждает бабушка дедушка"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the person may be in danger, call the emergency number now. Report the disappearance to police without delay. Say that the person has dementia. Ask others to check nearby safe places at once while someone calls.",
+        "ru": "Если человеку может грозить опасность, сразу звоните в экстренную службу. Без промедления сообщите о пропаже в полицию. Скажите, что у человека деменция. Пока один звонит, попросите других сразу проверить безопасные места поблизости."
+      },
+      "support": [
+        {
+          "source": "ukmissing",
+          "passage": "Report a missing person"
+        },
+        {
+          "source": "wander",
+          "passage": "When someone with dementia is missing"
+        },
+        {
+          "source": "wander",
+          "passage": "When a person is missing"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Give a recent photo, clothing, the last time and place seen and familiar destinations. Tell police about nearby water, busy roads and other hazards.",
+        "ru": "Передайте свежее фото, описание одежды, время и место последней встречи, привычные места. Сообщите полиции о водоёмах, оживлённых дорогах и других опасностях рядом."
+      },
+      "support": [
+        {
+          "source": "wander",
+          "passage": "Search efforts"
+        },
+        {
+          "source": "ukmissing",
+          "passage": "Information for police"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Start checking the immediate area at once if safe. Ask others to help. Check less-used rooms, the yard, familiar routes and places the person went before. Do not enter danger. Check fences and trees. Alert rescuers to water. US guidance calls for an emergency report if still missing after {search} minutes of searching. Never wait in danger.",
+        "ru": "Если безопасно, сразу проверяйте ближайшие места. Попросите других помочь. Проверьте редко используемые комнаты, двор, привычные маршруты и места, куда человек уходил раньше. Не подвергайте себя опасности. Проверьте места у оград и деревьев. Укажите спасателям на водоёмы. В США при безуспешном поиске в течение {search} минут рекомендуют звонить в экстренную службу. При опасности не ждите."
+      },
+      "support": [
+        {
+          "source": "wander",
+          "passage": "Search efforts"
+        },
+        {
+          "source": "az",
+          "passage": "Prevent wandering"
+        }
+      ]
+    }
+  ]
+}

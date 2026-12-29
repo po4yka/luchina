@@ -1,0 +1,35 @@
+{
+  "content": "140fefc102734ac0",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "b4f70973d66ce627",
+      "findings": [
+        {
+          "text": "Step 1: The scope includes a shelter-at-home order, but the first screen assumes a staffed facility. Label this step for evacuation centres and direct people sheltering at home immediately to the safe-room instructions.",
+          "resolution": "Step 1 covers an order to stay at home before the separate shelter-staff instructions."
+        },
+        {
+          "text": "Step 3: Handwashing is limited to cleaning up urine. Require washing after any contact with animal urine.",
+          "resolution": "Step 3 covers handwashing after animal contact and immediate washing and medical assessment for bites and scratches. See CDC and the human bite guide."
+        },
+        {
+          "text": "Step 3: Reporting bites alone omits immediate wound care and scratches. Wash bites and scratches immediately with soap and water and seek medical advice promptly.",
+          "resolution": "Step 3 covers handwashing after animal contact and immediate washing and medical assessment for bites and scratches. See CDC and the human bite guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "140fefc102734ac0",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

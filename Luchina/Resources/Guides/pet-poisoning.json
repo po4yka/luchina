@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "id": "pet-poisoning",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "vet": {
+      "title": "First aid tips for pet owners",
+      "publisher": "American Veterinary Medical Association",
+      "url": "https://avma.org/resources-tools/pet-owners/emergencycare/first-aid-tips-pet-owners",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "vetfda": {
+      "title": "Who Do You Call if You Have a Pet Emergency?",
+      "publisher": "US FDA",
+      "url": "https://www.fda.gov/animal-veterinary/animal-health-literacy/who-do-you-call-if-you-have-pet-emergency",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "vetkit": {
+      "title": "Pet first aid",
+      "publisher": "American Veterinary Medical Association",
+      "url": "https://ebusiness.avma.org/files/productdownloads/LR_COM_FirstAid_010816.pdf",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Possible poisoning in a pet",
+    "ru": "Питомец мог отравиться"
+  },
+  "scope": {
+    "en": "A pet may have eaten, inhaled or touched something harmful.",
+    "ru": "Если животное могло съесть, вдохнуть или задеть что-то опасное."
+  },
+  "terms": {
+    "en": "pet dog cat poison medicine chemical chocolate toxic",
+    "ru": "собака кошка кот щенок отравился съел яд шоколад таблетки химия"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If the label calls for flushing skin or eyes with water, start immediately if safe. Call a vet or animal poison service now. Collapse, impaired consciousness, trouble breathing or seizures? Go to the emergency vet immediately.",
+        "ru": "Если этикетка требует промыть кожу или глаза водой, сразу начните, если безопасно. Немедленно позвоните ветеринару или в ветеринарную токсикологическую службу. Внезапное падение, нарушение сознания, затруднённое дыхание или судороги? Сразу везите в ветклинику."
+      },
+      "support": [
+        {
+          "source": "vetkit",
+          "passage": "Poisoning"
+        },
+        {
+          "source": "vetfda",
+          "passage": "Urgent veterinary advice"
+        },
+        {
+          "source": "vet",
+          "passage": "Poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Do not make the animal vomit or give any medicine unless a veterinarian or animal poison service specifically instructs you to.",
+        "ru": "Не вызывайте рвоту и не давайте лекарства без прямого указания ветеринара или ветеринарной токсикологической службы."
+      },
+      "support": [
+        {
+          "source": "vetkit",
+          "passage": "Poisoning"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Keep the package if safe. Report the product, possible amount, time, symptoms, species and weight. Do not delay transport to collect these details.",
+        "ru": "Если безопасно, сохраните упаковку. Сообщите название вещества, возможное количество, время, признаки, вид и вес животного. Не задерживайте поездку ради сбора сведений."
+      },
+      "support": [
+        {
+          "source": "vetkit",
+          "passage": "Poisoning, information to provide"
+        }
+      ]
+    }
+  ]
+}

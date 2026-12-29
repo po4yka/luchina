@@ -6,45 +6,72 @@
   "medical": true,
   "symbol": "pawprint.fill",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
+    "homefire": {
+      "title": "Fire safety in the home",
+      "publisher": "UK Home Office",
+      "url": "https://www.gov.uk/government/publications/make-your-home-safe-from-fire/fire-safety-in-the-home-accessible-version",
+      "region": "GB",
+      "published": "2022-05-25",
+      "checked": "2026-12-26",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "petcdc": {
+      "title": "Be Prepared: Pet Safety in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/healthy-pets/emergency-preparedness/index.html",
+      "region": "US",
+      "published": "2024-04-09",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
     "pets": {
       "title": "Prepare Your Pets for Disasters",
       "publisher": "US Ready.gov",
       "url": "https://www.ready.gov/pets",
       "region": "US",
       "published": "2026-03-20",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "plan": {
+      "title": "Home Fire Escape Plans",
+      "publisher": "US Fire Administration",
+      "url": "https://www.usfa.fema.gov/prevention/home-fires/prepare-for-fire/home-fire-escape-plans/",
+      "region": "US",
+      "published": "2026-09-03",
+      "checked": "2026-12-29",
       "license": "US public domain"
     }
   },
   "values": {},
   "title": {
-    "en": "Pets in an emergency",
-    "ru": "Домашние животные в чрезвычайной ситуации"
+    "en": "Prepare pets for evacuation",
+    "ru": "Подготовка питомца к эвакуации"
   },
   "scope": {
-    "en": "To prepare a cat, a dog or another pet for an evacuation or a long stay at home.",
-    "ru": "Чтобы подготовить кошку, собаку или другое животное к эвакуации или долгому пребыванию дома."
+    "en": "Plan ahead for a cat or dog. For departure now see the card “Evacuate with a pet now”.",
+    "ru": "План для кошки или собаки. Если пора уезжать, откройте карточку «Эвакуация с питомцем прямо сейчас»."
   },
   "terms": {
-    "en": "pet dog cat animal carrier evacuation shelter food leash microchip horse goat pig kit",
-    "ru": "питомец собака кошка кот животное переноска эвакуация укрытие корм поводок чип лошадь коза свинья набор"
+    "en": "pets dog cat evacuation kit microchip shelter documents",
+    "ru": "питомцы собака кошка кот животные эвакуация чип набор документы"
   },
   "steps": [
     {
       "text": {
-        "en": "At the first warning of a storm or disaster, bring pets indoors. Follow local alerts and officials. If you leave home, take your pets: a pet left behind can get lost, injured or worse.",
-        "ru": "При первом предупреждении о буре или бедствии заводите животных в дом. Следите за оповещениями и выполняйте указания властей. Уезжая, берите животных с собой: оставленное животное может потеряться, пострадать или погибнуть."
+        "en": "Fire? Get out now. Stay out and call the fire service immediately. Tell firefighters where the pet may be. Never go back for a pet.",
+        "ru": "Пожар? Немедленно выходите. Оставайтесь снаружи и сразу вызывайте пожарных. Скажите им, где может быть питомец. Не возвращайтесь за ним."
       },
       "support": [
         {
-          "source": "pets",
-          "passage": "Stay Informed"
+          "source": "plan",
+          "passage": "Get out and stay out"
         },
         {
-          "source": "pets",
-          "passage": "Make a Plan"
+          "source": "homefire",
+          "passage": "What to do if there is a fire"
         }
       ]
     },
@@ -57,25 +84,33 @@
         {
           "source": "pets",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "petcdc",
+          "passage": "Make a plan, prepare a kit and practise evacuation"
         }
       ]
     },
     {
       "text": {
-        "en": "Make a home kit and a light evacuation kit: food and water for several days, a bowl, regular medicines in a waterproof container, a pet first aid kit and, if used, litter. Check that food and medicine are fresh.",
-        "ru": "Соберите набор для дома и лёгкий для эвакуации: корм и воду на несколько дней, миску, лекарства, которые животное принимает регулярно, в непромокаемом контейнере, аптечку для животного и, если нужно, наполнитель. Проверяйте свежесть корма и лекарств."
+        "en": "Make a home kit and a light evacuation kit: food and water for several days, a bowl, regular medicines in a waterproof container, a pet first aid kit and, if used, litter. Check that food and medicine are fresh. Keep original medicine packaging and follow storage instructions.",
+        "ru": "Соберите набор для дома и лёгкий для эвакуации: корм и воду на несколько дней, миску, лекарства, которые животное принимает регулярно, в непромокаемом контейнере, аптечку для животного и, если нужно, наполнитель. Проверяйте свежесть корма и лекарств. Сохраняйте заводскую упаковку лекарств и соблюдайте условия хранения."
       },
       "support": [
         {
           "source": "pets",
           "passage": "Build a Kit for Your Pet"
+        },
+        {
+          "source": "petcdc",
+          "passage": "Make a plan, prepare a kit and practise evacuation"
         }
       ]
     },
     {
       "text": {
-        "en": "Prepare a carrier, a collar with an identification tag and a leash. Keep copies of the documents and a photo of you with your pet. Microchip it, keep your phone number current and add a contact outside your area.",
-        "ru": "Подготовьте переноску, ошейник с адресником и поводок. Храните копии документов и фото, где вы вместе с животным. Поставьте микрочип, обновляйте свой телефон в базе чипов и добавьте контакт человека из другой местности."
+        "en": "Prepare a carrier, a collar with an identification tag and a leash. Keep copies of the documents and a photo of you with your pet. Microchip it, keep your phone number current and add a contact outside your area. Register the chip with your current contact details.",
+        "ru": "Подготовьте переноску, ошейник с адресником и поводок. Храните копии документов и фото, где вы вместе с животным. Поставьте микрочип, обновляйте свой телефон в базе чипов и добавьте контакт человека из другой местности. Зарегистрируйте чип и укажите актуальные контакты."
       },
       "support": [
         {
@@ -85,6 +120,10 @@
         {
           "source": "pets",
           "passage": "Make a Plan"
+        },
+        {
+          "source": "petcdc",
+          "passage": "Make a plan, prepare a kit and practise evacuation"
         }
       ]
     },
@@ -97,18 +136,22 @@
         {
           "source": "pets",
           "passage": "Prepare Pets for Travel"
+        },
+        {
+          "source": "petcdc",
+          "passage": "Make a plan, prepare a kit and practise evacuation"
         }
       ]
     },
     {
       "text": {
-        "en": "For horses, goats, pigs and other large animals, prepare before a disaster: identification, two routes, transport, experienced handlers and a destination with food, water and veterinary care. Evacuate early. If you cannot evacuate them at all, decide whether to move them into a barn or turn them loose outside.",
-        "ru": "Лошадям, козам, свиньям и другим крупным животным заранее подготовьте опознавательные знаки, два маршрута, транспорт, людей, умеющих обращаться с ними, и место с кормом, водой и ветеринарной помощью. Эвакуируйте их заранее. Если вывезти их невозможно, решите: перевести в сарай или выпустить на открытый участок."
+        "en": "Label carriers with contact details. Rehearse the trip and arrange transport if needed. Write down a vet clinic near the destination and pack vaccination and treatment records. Practise leaving safely with a leashed dog or a cat in a carrier. Never delay escape from a fire.",
+        "ru": "Подпишите переноски и укажите контакты. Отрепетируйте поездку и договоритесь о транспорте. Запишите контакты ветклиники у места назначения. Возьмите сведения о прививках и лечении. Потренируйтесь выходить с собакой на поводке или кошкой в переноске. При пожаре уходите без промедления."
       },
       "support": [
         {
-          "source": "pets",
-          "passage": "Tips for Large Animals"
+          "source": "petcdc",
+          "passage": "Practice evacuating with your pet"
         }
       ]
     }

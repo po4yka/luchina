@@ -88,3 +88,26 @@ The last column describes the part of the step that the [scene code](../../Luchi
 | `help-someone-abused/8` | `supportRemains` | The support link remains when the person stays and when the person returns. It shows no delivery result. |
 | `intimate-image-threats/9` | `otherDevice` | When someone can check the first phone, the help prompt appears only on the second phone. |
 | `kidnapped/6` | `dailyRhythm` | A marker repeats a cycle past food, water, a book and a bed. The clock sets no schedule. **Russian scope change.** The guide now names hostage-taking alongside kidnapping. The English scope already covered both. |
+
+## Revised family guides
+
+On 29 December 2026 we compared the actions with the revised steps. These steps differ from the unchanged steps above. The register uses the current guide codes. The comparison with `e61a1b8` restores 16 studies in Debug. All six public scenes stay available. This check covers the source and the step assignment. It does not approve a scene for release.
+
+| Guide | Earlier step | Current step | Study |
+| --- | ---: | ---: | --- |
+| `child-dehydration` | 2 | 7 | `childEyeContour` |
+| `child-dehydration` | 8 | 13 | `separateBedding` |
+| `child-fever` | 2 | 1 | `childBreathing` |
+| `child-fever` | 7 | 11 | `feverLayers` |
+| `food-supply` | 3 | 3 | `canOpener` |
+| `infant-feeding` | 1 | 3 | `feedingPause` |
+| `infant-feeding` | 6 | 12 | `wristDrops` |
+| `older-fall` | 3 | 7 | `coverAtRest` |
+| `older-fall` | 6 | 6 | `floorReach` |
+| `older-fall` | 2 | 3 | `restAfterFall` |
+| `older-fall` | 5 | 9 | `riseToSeat` |
+| `older-fall` | 4 | 8 | `rollToSupport` |
+| `pets` | 3 | 2 | `petCarer` |
+| `pets` | 1 | 6 | `petExit` |
+| `sudden-confusion` | 5 | 6 | `introduction` |
+| `sudden-confusion` | 3 | 3 | `mouthCorner` |

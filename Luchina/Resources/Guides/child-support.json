@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "child-support",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "access": {
+      "title": "Special Needs Preparedness",
+      "publisher": "Amador County",
+      "url": "https://www.amadorcounty.gov/departments/office-of-emergency-services/are-you-ready-preparedness-information/people-with-special-needs",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "needs": {
+      "title": "Children and Youth with Special Healthcare Needs in Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/special-healthcare-needs/",
+      "region": "US",
+      "published": "2024-10-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "Evacuate a child with additional needs",
+    "ru": "Эвакуация ребёнка, которому нужна особая помощь"
+  },
+  "scope": {
+    "en": "Medical, physical, sensory or communication needs.",
+    "ru": "Если нужна медицинская помощь, поддержка при передвижении, восприятии или общении."
+  },
+  "terms": {
+    "en": "autism sensory disability routine child support communication",
+    "ru": "аутизм сенсорная перегрузка ребёнок особенности развития общение уход"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Plan with the care team and emergency services. Involve the child when possible. Write down needs and ways to communicate. Confirm accessible transport for the child and equipment, a backup and a suitable shelter. Practise.",
+        "ru": "Составьте план с лечащей командой и экстренными службами. По возможности привлеките ребёнка. Запишите потребности и способы общения. Уточните доступный транспорт для ребёнка и оборудования, запасной вариант и подходящее убежище. Потренируйтесь."
+      },
+      "support": [
+        {
+          "source": "needs",
+          "passage": "Before a disaster"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Pack essential medicines, equipment, communication aids and a familiar calming item. Plan a quieter place away from excessive noise and visual stimulation. Include spare medical supplies. Plan backup power for essential devices with the care team and tell local responders.",
+        "ru": "Соберите необходимые лекарства, оборудование, средства общения и знакомую успокаивающую вещь. Продумайте, где найти тихое место вдали от шума и зрительных раздражителей. Возьмите запас медицинских принадлежностей. Согласуйте с лечащей командой резервное питание важных приборов и предупредите местные службы."
+      },
+      "support": [
+        {
+          "source": "needs",
+          "passage": "Emergency kit"
+        },
+        {
+          "source": "access",
+          "passage": "Reduce visual stimulation"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Explain each change in simple words. Watch gestures and reactions. Keep the environment and routine as familiar as possible.",
+        "ru": "Объясняйте каждую перемену простыми словами. Следите за жестами и реакциями. По возможности сохраняйте привычную обстановку и распорядок."
+      },
+      "support": [
+        {
+          "source": "needs",
+          "passage": "During and after a disaster"
+        }
+      ]
+    }
+  ]
+}

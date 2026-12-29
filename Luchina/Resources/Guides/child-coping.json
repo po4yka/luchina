@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "child-coping",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "cope": {
+      "title": "Helping Children Cope with a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/helping-children-cope.html",
+      "region": "US",
+      "published": "2026-01-12",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "low": {
+      "amount": 2,
+      "unit": "count",
+      "source": "cope",
+      "quote": "more than two to four weeks"
+    },
+    "high": {
+      "amount": 4,
+      "unit": "count",
+      "source": "cope",
+      "quote": "more than two to four weeks"
+    }
+  },
+  "title": {
+    "en": "Help a child after a disaster",
+    "ru": "Как помочь ребёнку после бедствия"
+  },
+  "scope": {
+    "en": "When the immediate danger has passed.",
+    "ru": "Когда непосредственная опасность миновала."
+  },
+  "terms": {
+    "en": "child stress fear nightmares regression trauma support",
+    "ru": "ребёнок страх кошмары тревога стресс регресс плачет сон"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Stay calm. Ask what the child knows and how they feel. Listen and answer honestly in simple words suitable for their age.",
+        "ru": "Сохраняйте спокойствие. Спросите, что ребёнок знает и что чувствует. Выслушайте его и отвечайте честно простыми словами с учётом возраста."
+      },
+      "support": [
+        {
+          "source": "cope",
+          "passage": "After a disaster"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Limit repeated news and frightening pictures. Restore familiar meals, play and bedtime routines where possible.",
+        "ru": "Ограничьте повторный просмотр новостей и пугающих кадров. По возможности верните привычное время еды, игр и сна."
+      },
+      "support": [
+        {
+          "source": "cope",
+          "passage": "Helping children cope"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Get professional help if reactions worsen at any time. Also seek help for anxiety, fear, sadness or anger lasting more than {low}–{high} weeks or prolonged disruption of childcare, school or relationships.",
+        "ru": "При ухудшении в любой момент обратитесь к специалисту. Помощь нужна и если тревога, страх, грусть или злость сохраняются дольше {low}–{high} недель либо надолго нарушены обычная жизнь в детском саду, учёба или общение."
+      },
+      "support": [
+        {
+          "source": "cope",
+          "passage": "Common reactions and when to seek help"
+        }
+      ]
+    }
+  ]
+}

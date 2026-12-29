@@ -1,5 +1,5 @@
 {
-  "content": "de670fde2ddc9f61",
+  "content": "53ae107d930a358e",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -188,7 +188,7 @@
         },
         {
           "text": "Step 8, both, medium: The altitude threshold is inconsistent across the supplied sources. The card uses the EPA's stated 1,000 metres, but the same EPA sentence gives 5,000 feet, and CDC specifies 6,500 feet. The card does not acknowledge this conflict. EPA: longer boiling above 5,000 feet (1,000 metres). CDC Special Considerations: above 6,500 feet. The card keeps EPA, the stricter one, which is given in metres.",
-          "resolution": null
+          "resolution": "The two guides use the CDC rule above 6,500 feet. The EPA imperial and metric thresholds disagree. Step 5 of the water guide gives local instructions priority."
         },
         {
           "text": "Step 8, both, 2 medium, 2 low: Boiling and filtering details.",
@@ -321,7 +321,7 @@
         },
         {
           "text": "Step 8, both, low: The altitude threshold of 1,000 metres follows the EPA's metric figure, but the same EPA sentence gives 5,000 feet, and the infant-specific CDC passage gives 6,500 feet. The sources disagree on when three minutes of boiling are required. EPA and CDC give different altitudes; open owner point.",
-          "resolution": null
+          "resolution": "The two guides use the CDC rule above 6,500 feet. The EPA imperial and metric thresholds disagree. Step 5 of the water guide gives local instructions priority."
         },
         {
           "text": "Step 8, ru, low: «Остудите до комнатной температуры» omits the English instruction to cool the water before mixing. This makes the order less explicit, particularly after the opposite mixing and cooling sequence in step 7.",
@@ -378,7 +378,7 @@
         },
         {
           "text": "Step 8, both, medium: The three-minute boiling threshold conflicts across the supplied passages. The card follows the EPA's stated 1,000 metres, but the EPA pairs this with 5,000 feet, while the CDC infant-feeding guidance specifies 6,500 feet. These thresholds are not equivalent. EPA gives 1,000 metres and CDC 6,500 feet; the card keeps the safer limit.",
-          "resolution": null
+          "resolution": "The two guides use the CDC rule above 6,500 feet. The EPA imperial and metric thresholds disagree. Step 5 of the water guide gives local instructions priority."
         },
         {
           "text": "Step 10, ru, medium: «А если кормление началось» can make the one-hour limit sound like a replacement for the two-hour limit. Both deadlines apply, so starting a feed shortly before the two-hour deadline must not extend it.",
@@ -403,7 +403,7 @@
       "findings": [
         {
           "text": "Step 6, both, medium: The water and powder instructions do not explicitly say that they apply to powdered formula. The passages also identify concentrated liquid formula, which requires water, so a reader may confuse liquid concentrate with ready-to-feed formula.",
-          "resolution": "No change, the card already covers this. Step 2 prohibits water with chemicals, also after boiling."
+          "resolution": "Steps 7–11 distinguish ready-to-feed liquid, concentrate and powder. Only powder gets the high-risk hot preparation step. Water is measured first."
         },
         {
           "text": "Step 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, both, 19 medium, 18 low: Detail, order or style that shows no danger, no wrong number and no other action in one language",
@@ -427,6 +427,143 @@
           "resolution": "No change, left out on purpose. The last round corrects only those three; the text stays."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7b459cd5570230a2",
+      "findings": [
+        {
+          "text": "Steps 1–3: Breastfeeding and expressing milk are instructed before hand hygiene appears. Put the hand-cleaning requirement before the first feeding or expression instruction.",
+          "resolution": "Steps 2–3 require clean hands first and hand expression when safe pump cleaning is impossible. See CDC emergency feeding."
+        },
+        {
+          "text": "Steps 4–5: The guide tells users to wash feeding equipment before identifying flood-exposed items that must be discarded. Move the discard check before cleaning or reuse.",
+          "resolution": "Step 4 separates unsafe water exposure of formula containers from possible flood or storm exposure of hard-to-clean feeding items. Disposal precedes washing."
+        },
+        {
+          "text": "Step 4: Cup feeding can begin without checking that the baby is awake and ready. Add that prerequisite and support for the head, neck and body before directing users to the cup guide.",
+          "resolution": "Step 5 checks readiness and specifies upright head, neck and body support before the CDC cup guide."
+        },
+        {
+          "text": "Step 5: The supplied CDC passage establishes disposal of flood-exposed nipples and pacifiers. It does not establish the broader rule covering all potentially exposed food, storm water and hard-to-clean supplies. Supply supporting evidence or narrow the claim.",
+          "resolution": "Step 4 separates unsafe water exposure of formula containers from possible flood or storm exposure of hard-to-clean feeding items. Disposal precedes washing."
+        },
+        {
+          "text": "Steps 6–8: The water-treatment instructions are restricted to powder, leaving liquid concentrate without the CDC emergency fallback when bottled water is unavailable. Explain the safe-water sequence for both products.",
+          "resolution": "Steps 1, 7 and 8 distinguish water for preparation, ready-to-feed formula, liquid concentrate and nonsterile powder. The safest-formula comparison excludes breast milk."
+        },
+        {
+          "text": "Step 8: The attached five-minute timer conflicts with the displayed one- or three-minute boiling instruction. Move it to step 9 and identify it as the post-boiling wait for higher-risk infants.",
+          "resolution": "Step 9 applies only to high-risk powder preparation. The five-minute timer starts after boiling and the CDC target is about 70 °C. Step 11 measures water before powder."
+        },
+        {
+          "text": "Step 9: The supplied formula passage supports very hot water and an approximate five-minute wait but does not contain the quoted 70 °C target. Verify the numerical target against a complete passage.",
+          "resolution": "Step 9 applies only to high-risk powder preparation. The five-minute timer starts after boiling and the CDC target is about 70 °C. Step 11 measures water before powder."
+        },
+        {
+          "text": "Step 10: The supplied formula passage ends before the emergency section and the disaster passage only says to let water cool. Obtain support for the specific room-temperature requirement.",
+          "resolution": "Step 10 uses the CDC emergency room-temperature instruction for other babies. Ordinary treatment cannot replace hot preparation for high-risk infants."
+        },
+        {
+          "text": "Step 13: The temperature rule changes both the threshold and duration. FoodSafety.gov specifies exposure at or above 4 °C (40 °F) for more than two hours. Restore both conditions separately from the four-hour power-outage rule.",
+          "resolution": "Step 6 precedes preparation and limits disposal to refrigerated formula. CDC Special Considerations gives the four-hour or above-40 °F test. The general food chart supplies the Celsius equivalent only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "324cca9551d00988",
+      "findings": [
+        {
+          "text": "Steps 3 and 5: A manual pump is suggested before establishing whether its parts can be cleaned safely. A disposable feeding cup does not solve pump contamination. Use hand expression if pump parts cannot be cleaned between uses.",
+          "resolution": "Steps 2–3 require clean hands first and hand expression when safe pump cleaning is impossible. See CDC emergency feeding."
+        },
+        {
+          "text": "Step 4: The discard rule covers confirmed floodwater contact but misses possible exposure to other unsafe water and other hard-to-clean feeding items. Discard affected formula containers and hard-to-clean items, including when contamination is uncertain.",
+          "resolution": "Step 4 separates unsafe water exposure of formula containers from possible flood or storm exposure of hard-to-clean feeding items. Disposal precedes washing."
+        },
+        {
+          "text": "Steps 6–8: The emergency preference for ready-to-feed formula is weakened, especially for vulnerable infants. State that powdered formula is not sterile and should be used only when ready-to-feed formula is unavailable.",
+          "resolution": "Steps 1, 7 and 8 distinguish water for preparation, ready-to-feed formula, liquid concentrate and nonsterile powder. The safest-formula comparison excludes breast milk."
+        },
+        {
+          "text": "Steps 8 and 10: The vulnerable-infant screen instructs users to mix and cool the feed before the later screen explains how to measure water first and add powder. Put the measurement sequence before mixing and avoid instructing users to mix twice.",
+          "resolution": "Step 9 applies only to high-risk powder preparation. The five-minute timer starts after boiling and the CDC target is about 70 °C. Step 11 measures water before powder."
+        },
+        {
+          "text": "Step 13 (English): The outage discard rule can include opened dry powder stored outside the refrigerator. Limit it to opened or prepared formula that was refrigerated, as the Russian text does.",
+          "resolution": "Step 6 precedes preparation and limits disposal to refrigerated formula. CDC Special Considerations gives the four-hour or above-40 °F test. The general food chart supplies the Celsius equivalent only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "40a308d8ff981acc",
+      "findings": [
+        {
+          "text": "Step 1: Bottled water is presented as an alternative to formula, which could suggest feeding plain water. Specify that bottled water is for preparing formula.",
+          "resolution": "Steps 1, 7 and 8 distinguish water for preparation, ready-to-feed formula, liquid concentrate and nonsterile powder. The safest-formula comparison excludes breast milk."
+        },
+        {
+          "text": "Step 6: Russian calls ready-to-feed formula the safest option without limiting the comparison to formulas. Specify that it is safest among formulas, consistent with the English text and CDC breastfeeding advice.",
+          "resolution": "Steps 1, 7 and 8 distinguish water for preparation, ready-to-feed formula, liquid concentrate and nonsterile powder. The safest-formula comparison excludes breast milk."
+        },
+        {
+          "text": "Steps 7–9: The high-risk boiling and hot-mixing instructions can be read as applying to liquid concentrate as well as powder. Restrict these extra precautions to powdered formula and keep concentrate preparation separate.",
+          "resolution": "Step 9 applies only to high-risk powder preparation. The five-minute timer starts after boiling and the CDC target is about 70 °C. Step 11 measures water before powder."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "60a0d5f2cd9fe146",
+      "findings": [
+        {
+          "text": "Step 7: The instruction to boil clear water for germs does not exclude an official do-not-use advisory, which can also cover microbial contamination. Require compliance with local water restrictions before treating or using tap water.",
+          "resolution": "Step 8 defers to local restrictions. Both guides use the CDC 6,500-foot altitude threshold because the EPA equivalents disagree."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9d5439381be4d8d3",
+      "findings": [
+        {
+          "text": "Step 4: Both languages extend the CDC floodwater disposal rule to any possible contact with unsafe water. This could unnecessarily eliminate essential feeding supplies. Distinguish floodwater or stormwater exposure from items that can be safely cleaned and sanitized.",
+          "resolution": "Step 4 separates unsafe water exposure of formula containers from possible flood or storm exposure of hard-to-clean feeding items. Disposal precedes washing."
+        },
+        {
+          "text": "Steps 8–9: The fallback to treated water on a separate screen does not explicitly exclude high-risk infants. State that water treatment alone cannot replace the hot-water precautions for their powdered formula.",
+          "resolution": "Step 10 uses the CDC emergency room-temperature instruction for other babies. Ordinary treatment cannot replace hot preparation for high-risk infants."
+        },
+        {
+          "text": "Step 13: The refrigerator disposal rule appears after feeding instructions. Caregivers could use unsafe stored formula before reaching it. Put the outage checks before any instruction to use refrigerated formula.",
+          "resolution": "Step 6 precedes preparation and limits disposal to refrigerated formula. CDC Special Considerations gives the four-hour or above-40 °F test. The general food chart supplies the Celsius equivalent only."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53ae107d930a358e",
+      "findings": []
     }
   ],
   "decision": null

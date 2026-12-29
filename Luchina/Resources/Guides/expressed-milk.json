@@ -1,0 +1,147 @@
+{
+  "format": 1,
+  "id": "expressed-milk",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "disaster": {
+      "title": "Feeding Your Child Safely During a Disaster",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/breastfeeding/php/guidelines-recommendations/feeding-your-child-safely-during-a-disaster.html",
+      "region": "US",
+      "published": "2025-02-20",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "foodchart": {
+      "title": "Food Safety During Power Outage",
+      "publisher": "US FoodSafety.gov",
+      "url": "https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage",
+      "region": "US",
+      "published": "2024-08-08",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    },
+    "special": {
+      "title": "Special Considerations for Emergencies",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/infant-feeding-emergencies-toolkit/php/special-considerations.html",
+      "region": "US",
+      "published": "2026-08-12",
+      "checked": "2026-12-29",
+      "license": "US public domain"
+    }
+  },
+  "values": {
+    "travel": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "special",
+      "quote": "with frozen ice packs for up to 24 hours"
+    },
+    "chilled": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "special",
+      "quote": "within 24 hours from the time it thaws completely"
+    },
+    "off": {
+      "amount": 4,
+      "unit": "hour",
+      "source": "special",
+      "quote": "power has been off for 4 hours or more"
+    },
+    "cold-f": {
+      "amount": 40,
+      "unit": "fahrenheit",
+      "source": "special",
+      "quote": "if the refrigerator temperature is above 40°F"
+    },
+    "cold": {
+      "amount": 4,
+      "unit": "celsius",
+      "source": "foodchart",
+      "quote": "40°F (4°C) or above for more than 2 hours"
+    },
+    "alcohol": {
+      "amount": 60,
+      "unit": "percent",
+      "source": "disaster",
+      "quote": "hand sanitizer that contains at least 60% alcohol"
+    }
+  },
+  "title": {
+    "en": "Breast milk without power",
+    "ru": "Грудное молоко без холодильника"
+  },
+  "scope": {
+    "en": "During an outage or evacuation.",
+    "ru": "При отключении света или эвакуации."
+  },
+  "terms": {
+    "en": "expressed breast milk pump frozen thawed ice cooler",
+    "ru": "грудное молоко хранить холодильник сцеживание разморозилось заморозить лёд"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Keep refrigerator and freezer doors closed during an outage. If unsure whether the milk is safe, discard it. Ask shelter staff about cold storage and label the milk. An unopened fridge stays cold about {off} hours. Check for {cold-f} °F (about {cold} °C) or lower.",
+        "ru": "При отключении света не открывайте холодильник и морозильник без необходимости. При сомнениях в безопасности молока вылейте его. Спросите в убежище, где есть холодильник, и подпишите ёмкость. Закрытый холодильник держит холод около {off} часов. Проверьте, что внутри не выше {cold-f} °F (около {cold} °C)."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Power outage considerations"
+        },
+        {
+          "source": "special",
+          "passage": "Power outage considerations"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Wash hands with soap and safe water before handling milk. Express by hand or use a manual pump if needed. Ask for a clean place to express milk and wash pump parts with safe soapy water between uses. Without soap and water for hands only, use hand sanitizer with at least {alcohol}% alcohol. If the pump cannot be cleaned safely, express by hand.",
+        "ru": "Перед контактом с молоком вымойте руки безопасной водой с мылом. При необходимости сцеживайте вручную или ручным молокоотсосом. Попросите чистое место для сцеживания и мойки деталей безопасной водой с мылом после каждого использования. Если нет воды и мыла, только для рук используйте средство с содержанием спирта от {alcohol}%. Если нельзя безопасно вымыть молокоотсос, сцеживайте вручную."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies"
+        },
+        {
+          "source": "disaster",
+          "passage": "Hand hygiene"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Carry freshly expressed milk in an insulated cooler with frozen ice packs for up to {travel} hours. On arrival use it immediately, refrigerate or freeze it. Keep frozen milk in a cooler with frozen packs too. Check it after a few hours.",
+        "ru": "Свежее сцеженное молоко перевозите в сумке-холодильнике с замороженными аккумуляторами холода до {travel} часов. По прибытии сразу используйте, охладите в холодильнике или заморозьте. Замороженное молоко тоже перевозите в термосумке с замороженными хладоэлементами. Проверьте его через несколько часов."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "After an outage or transport, refreeze milk only if ice crystals remain. If fully thawed but still cold, refrigerate and use within {chilled} hours of complete thawing. Discard if unsure.",
+        "ru": "После отключения света или перевозки повторно замораживайте молоко только при наличии кристаллов льда. Если оно полностью оттаяло, но осталось холодным, поставьте в холодильник и используйте в течение {chilled} часов после полного оттаивания. При сомнении выбросьте."
+      },
+      "support": [
+        {
+          "source": "special",
+          "passage": "Transporting breast milk and supplies"
+        }
+      ]
+    }
+  ]
+}

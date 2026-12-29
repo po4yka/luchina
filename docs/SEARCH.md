@@ -18,13 +18,19 @@ Books are always last. If no guide matches, the app says that there are no resul
 
 The search reads only the guides that the user can open. The title and the text of a hidden or withdrawn guide are not in the index, so the app shows neither its title nor a count.
 
-In a region with verified numbers, the terms of all urgent subjects also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
+In a region with verified numbers, the terms of urgent subjects for people also belong to the emergency call. Thus an urgent term finds the call, also while the matching guide waits for approval. The app never shows the title or the number of the hidden guides. If a visible urgent guide is the best match, it is before the call. If the best match is a hidden urgent guide, the call is first, and not a visible guide with a similar name. In a region without verified numbers, there is no emergency call in the results. If the best match there is a hidden urgent guide, the search finds no guide, because a similar guide can be wrong.
 
 [SearchTerms.json](../Luchina/Resources/SearchTerms.json) contains the search words for each guide in nine languages. It is not a part of the reviewed content, because the app never shows it. `names` are the usual names of the subject. `terms` are other words that a person can write. The guide itself contains terms in English and Russian, so an entry gives them for the other seven languages, and more words for English and Russian where they are necessary. An urgent guide needs `names` in all nine languages. The tests find a missing entry, and an entry without a guide.
 
 The keys with the prefix `call.` are subjects that have no guide: `call.birth` and `call.suicide`. A text about them gives the emergency call first and not a guide with a similar word. If the region has no number to call, the search gives no guide. Such a key is not a guide, so it is not in the list of guides, in the review records or in the number of guides. When a guide for the subject exists, move its words to the key of the guide and remove the `call.` key.
 
 The search uses the words in the language of the interface, in the language of the guides and in English.
+
+### Children, older adults and pets
+
+The 30 new subjects have a search name in each interface language. The app checks those names separately. It uses separate indexes for their examples in English and Russian and for animal care. This keeps the terms of a new scenario from changing the weights for unrelated questions. A hidden guide can never supply an instruction. When a single word occurs in several instructions, the search also checks the titles and search terms. A word in the body alone cannot select a subject from several guides. The emergency call keeps its priority.
+
+A question about a sick animal can find veterinary guides. If the guide is hidden, do not substitute a human emergency call or first aid for a person. A bite to a person and a question about an injured child still use the search for people. [Search tests](../LuchinaTests/SearchTests.swift) check the distinction with both the complete and the public catalog.
 
 ## Ranking
 

@@ -6,7 +6,7 @@
   "medical": true,
   "symbol": "figure.fall",
   "license": "GPL-3.0-or-later",
-  "updated": "2026-12-27",
+  "updated": "2026-12-29",
   "sources": {
     "falls": {
       "title": "Falls",
@@ -14,6 +14,24 @@
       "url": "https://www.nhs.uk/conditions/falls/",
       "region": "GB",
       "published": "2025-03-06",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fracture": {
+      "title": "Fractures",
+      "publisher": "Healthdirect Australia",
+      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
+      "region": "AU",
+      "published": "2024-10-01",
+      "checked": "2026-12-29",
+      "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "head": {
+      "title": "Head injury and concussion",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/head-injury-and-concussion/",
+      "region": "GB",
+      "published": "2025-05-29",
       "checked": "2026-12-26",
       "license": "Open Government Licence v3.0. Facts only, in our own words."
     },
@@ -23,17 +41,26 @@
       "url": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/first-aid-guidelines",
       "region": "GB",
       "published": "2025-10-27",
-      "checked": "2026-12-26",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
     },
-    "fracture": {
-      "title": "Fractures",
-      "publisher": "Healthdirect Australia",
-      "url": "https://www.healthdirect.gov.au/accidents-and-injuries/fractures",
-      "region": "AU",
-      "published": "2024-10-01",
-      "checked": "2026-12-26",
+    "sjabone": {
+      "title": "Broken bones and fractures",
+      "publisher": "St John Ambulance",
+      "url": "https://www.sja.org.uk/first-aid-advice/fractures-and-broken-bones/",
+      "region": "GB",
+      "published": "2025-04-28",
+      "checked": "2026-12-29",
       "license": "No reuse of the text. Facts only, in our own words."
+    },
+    "stroke": {
+      "title": "Symptoms of a stroke",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/conditions/stroke/symptoms/",
+      "region": "GB",
+      "published": "2024-09-12",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
     }
   },
   "values": {
@@ -42,6 +69,12 @@
       "unit": "minute",
       "source": "falls",
       "quote": "change position about every 30 minutes"
+    },
+    "window": {
+      "amount": 24,
+      "unit": "hour",
+      "source": "stroke",
+      "quote": "signs of a stroke within the last 24 hours"
     }
   },
   "title": {
@@ -49,8 +82,8 @@
     "ru": "Упал пожилой человек"
   },
   "scope": {
-    "en": "For an older person who fell at home, and for the person who helps.",
-    "ru": "Для пожилого человека, который упал дома, и для того, кто ему помогает."
+    "en": "For a helper after a fall. Alone on the floor? Open the card “I fell and cannot get up”.",
+    "ru": "Для помощника после падения. Вы одни на полу? Откройте карточку «Я упал и не могу встать»."
   },
   "terms": {
     "en": "fall older elderly fell floor get up hip grandmother grandfather alone",
@@ -59,8 +92,8 @@
   "steps": [
     {
       "text": {
-        "en": "Check that helping is safe. If the person does not respond, call the emergency number. If they also do not breathe normally, start CPR: use the card “CPR for an adult”. If they breathe normally, do not turn them while the airway stays open: use the card “Unconscious but breathing”.",
-        "ru": "Убедитесь, что помогать безопасно. Если человек не реагирует, звоните в экстренную службу. Если он при этом не дышит нормально, начинайте СЛР по карточке «СЛР взрослому». Если дышит нормально, не поворачивайте его, пока дыхательные пути свободны: карточка «Без сознания, но дышит»."
+        "en": "Check safety, response, breathing and severe bleeding. If unresponsive, call now. If also not breathing normally, start CPR. See “CPR for an adult”. With normal breathing keep the airway open. After trauma turn only if needed for the airway. Gasping is not normal breathing.",
+        "ru": "Проверьте безопасность, реакцию, дыхание и сильное кровотечение. Если реакции нет, вызывайте скорую. Если при этом нет нормального дыхания, начните СЛР. См. «СЛР взрослому». При нормальном дыхании следите за проходимостью дыхательных путей. После травмы поворачивайте только для обеспечения дыхания. Редкие судорожные вдохи — не нормальное дыхание."
       },
       "support": [
         {
@@ -87,20 +120,24 @@
     },
     {
       "text": {
-        "en": "For heavy bleeding, call the emergency number, press firmly on the wound and use the card “Severe bleeding”. If a bone shows or may be broken under the wound, press only around the wound.",
-        "ru": "При сильном кровотечении звоните в экстренную службу, крепко прижмите рану и действуйте по карточке «Сильное кровотечение». Если видна кость или под раной может быть перелом, нажимайте только вокруг раны."
+        "en": "For heavy bleeding call now. If a bone shows or a fracture is possible under the wound, press only around it. Otherwise press firmly on the wound. See the card “Severe bleeding”.",
+        "ru": "При сильном кровотечении сразу вызывайте скорую. Если видна кость или под раной возможен перелом, нажимайте только вокруг раны. В остальных случаях крепко прижмите рану. Откройте карточку «Сильное кровотечение»."
       },
       "support": [
         {
           "source": "rcuk",
           "passage": "Control of life-threatening bleeding"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open fracture, pressure around the wound"
         }
       ]
     },
     {
       "text": {
-        "en": "Call the emergency number if the head, back, neck or hip may be injured, the person cannot get up, it was a major accident or a fall from a height, the pain is severe, an arm or leg has an unusual colour or shape, or a bone has broken the skin.",
-        "ru": "Звоните в экстренную службу, если могли пострадать голова, спина, шея, бедро или тазобедренный сустав, человек не может встать, была серьёзная авария или падение с высоты, боль сильная, рука или нога необычного цвета или формы или кость вышла наружу."
+        "en": "Call now if unable to get up, after a fall from height or serious accident or for possible head, neck, back or hip injury. Call for severe pain, unusual shape or colour, numbness, tingling, heat or cold at the injury, a possible pelvic or long-bone fracture or a wound over a possible break.",
+        "ru": "Сразу вызывайте скорую, если человек не может встать, упал с высоты, серьёзно пострадал или мог повредить голову, шею, спину или тазобедренный сустав. Также вызывайте при сильной боли, изменении формы или цвета, онемении, покалывании, жаре или холоде в месте травмы, возможном переломе таза, длинной кости или ране над возможным переломом."
       },
       "support": [
         {
@@ -118,6 +155,10 @@
         {
           "source": "rcuk",
           "passage": "Cervical spinal motion restriction"
+        },
+        {
+          "source": "sjabone",
+          "passage": "Open, pelvic and long bone fractures"
         }
       ]
     },
@@ -143,20 +184,36 @@
     },
     {
       "text": {
-        "en": "If you fell, do not hurry to get up. First check for pain and injuries.",
-        "ru": "Если упали вы, не спешите вставать. Сначала проверьте, нет ли боли и травм."
+        "en": "Call now for any suspected stroke, even if signs in the last {window} hours have stopped. Look for a drooping face, one-sided weakness or numbness, sudden confusion, speech, vision or balance changes. See “Stroke”. Report a head impact and blood thinners. See “Head or neck injury”. Call for sudden confusion alone too.",
+        "ru": "При подозрении на инсульт вызывайте скорую, даже если признаки за последние {window} часа прошли. Ищите перекос лица, слабость или онемение с одной стороны, внезапную спутанность, изменения речи, зрения или равновесия. См. «Инсульт». Сообщите об ударе головой и средствах для разжижения крови. См. «Травма головы или шеи». Даже при одной внезапной спутанности сразу вызывайте скорую."
       },
       "support": [
         {
-          "source": "falls",
-          "passage": "What to do if you fall"
+          "source": "stroke",
+          "passage": "FAST"
+        },
+        {
+          "source": "head",
+          "passage": "Blood thinners and head injury"
         }
       ]
     },
     {
       "text": {
-        "en": "If you help, do not lift the person. Keep them warm. Help them up only if they can get up and there is no reason to call or to keep still.",
-        "ru": "Если помогаете вы, не поднимайте человека. Укройте его. Помогайте встать, только если он может и нет причин звонить или не двигаться."
+        "en": "If you are helping by phone and the person cannot get up, call the emergency number now. If the connection fails, they can use a personal alarm within reach. See “I fell and cannot get up”.",
+        "ru": "Если вы помогаете по телефону и человек не может встать, сразу вызывайте скорую. При обрыве связи человек может нажать тревожную кнопку под рукой. См. «Я упал и не могу встать»."
+      },
+      "support": [
+        {
+          "source": "falls",
+          "passage": "If you cannot get up"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Stay with the person and keep them warm. Never lift them yourself. Call the emergency number now if they cannot get up.",
+        "ru": "Оставайтесь рядом и укройте человека. Не поднимайте его самостоятельно. Если он не может встать, вызывайте скорую."
       },
       "support": [
         {
@@ -167,8 +224,8 @@
     },
     {
       "text": {
-        "en": "Get up only if there is no reason to call, no bone seems broken and you feel able. Roll onto your side, push up onto hands and knees, and crawl to stable furniture. Put one foot flat on the floor, stand up slowly holding on, then sit and rest.",
-        "ru": "Вставайте, только если нет причин звонить, нет признаков перелома и вы чувствуете, что сможете. Повернитесь на бок, встаньте на четвереньки и доползите до устойчивой мебели. Поставьте одну ногу на пол всей стопой, медленно встаньте, держась, затем сядьте и отдохните."
+        "en": "Only if there is no reason to call, no pain or injury and the person feels well and able to get up unaided, suggest rolling onto one side, pushing up onto hands and knees and crawling to stable furniture.",
+        "ru": "Только если нет причин вызывать скорую, боли и травм и человек хорошо себя чувствует и может встать сам, предложите ему повернуться на бок, встать на четвереньки и подползти к устойчивой мебели."
       },
       "support": [
         {
@@ -179,20 +236,20 @@
     },
     {
       "text": {
-        "en": "If you cannot get up, call the emergency number or use a personal alarm. If that is not possible, shout or bang on the wall or floor. Cover yourself with a coat, a rug or anything within reach.",
-        "ru": "Если не можете встать, звоните в экстренную службу или нажмите тревожную кнопку. Если это невозможно, кричите или стучите в стену или пол. Укройтесь пальто, ковриком или тем, что под рукой."
+        "en": "Only if still well, able and uninjured, suggest placing one foot flat on the floor, holding the furniture, standing up slowly and sitting to rest. Do not lift them.",
+        "ru": "Только если человек хорошо себя чувствует и по-прежнему может встать сам и травм нет, предложите ему поставить одну стопу на пол, держась за мебель, медленно встать и сесть отдохнуть. Не поднимайте его."
       },
       "support": [
         {
           "source": "falls",
-          "passage": "If you do not feel able to get up"
+          "passage": "If you can get up"
         }
       ]
     },
     {
       "text": {
-        "en": "While you wait, if the head, neck, back, hip or a leg may be injured or a bone broken, keep still. If not, gently move your arms and legs and change position about every {move} minutes.",
-        "ru": "Пока ждёте, не двигайтесь, если могли пострадать голова, шея, спина, бедро, тазобедренный сустав или нога либо возможен перелом. Если нет, осторожно двигайте руками и ногами и меняйте положение примерно каждые {move} минут."
+        "en": "Keep the person still if the head, neck, back, hip or leg may be injured or a bone may be broken. Otherwise suggest gentle movement of uninjured limbs and changes of position about every {move} minutes. Do not move an injured part.",
+        "ru": "При возможной травме головы, шеи, спины, тазобедренного сустава, ноги или переломе попросите не двигаться. Иначе предложите слегка двигать неповреждёнными конечностями и менять положение примерно каждые {move} минут. Не двигайте травмированной частью тела."
       },
       "support": [
         {

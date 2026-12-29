@@ -1,0 +1,48 @@
+{
+  "content": "cb1cb71f1bbb50fd",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c6d4146f1ba64c5d",
+      "findings": [
+        {
+          "text": "Step 1: Explicitly call the local fire service once outside. Telling firefighters about the pet assumes they have already been notified, and this guide has no emergency button.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        },
+        {
+          "text": "Step 2: The general retrieval and kit instructions follow the fire warning on a separate screen. State that they must never delay escape or involve re-entering a burning building.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        },
+        {
+          "text": "Step 4: The shelter advice omits the possible service-animal exception. Distinguish ordinary pets from service animals and check applicable local rules.",
+          "resolution": "Step 4 distinguishes the possible local exception for service animals in the CDC shelter guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "221a2e1556909e7d",
+      "findings": [
+        {
+          "text": "Step 1: Both languages put notifying firefighters before calling them and repeat the call instruction. Get outside, stay outside, call the fire service immediately, then report the pet’s possible location.",
+          "resolution": "Step 1 follows USFA escape and call order. Step 2 explicitly excludes a fire before suggesting collection of pets or equipment."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb1cb71f1bbb50fd",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

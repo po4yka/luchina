@@ -84,7 +84,7 @@ struct AnswersView: View {
                 Text(app.text("The app searches the visible guides and your books on this iPhone. It does not use your plan and does not save the question.", table: "Answers"))
             }
             if let result = finder.result {
-                if result.isUrgent { urgent(result.urgent) }
+                if result.isUrgent, result.urgent != nil || !GuideSearch.animalQuery(result.question) { urgent(result.urgent) }
                 danger(result.danger, isUrgent: result.isUrgent)
             }
             if finder.isSearching {
@@ -151,7 +151,7 @@ struct AnswersView: View {
 
     private func urgent(_ guide: Guide?) -> some View {
         Section(app.text("Do this first", table: "Answers")) {
-            EmergencyCall().accessibilityIdentifier("answers.urgent")
+            if guide?.isAnimal != true { EmergencyCall().accessibilityIdentifier("answers.urgent") }
             if let guide {
                 NavigationLink(value: SearchTarget.guide(guide)) {
                     DetailLabel(title: guide.title, detail: app.text("Steps — \(guide.steps.count)"), symbol: guide.icon, color: .red)

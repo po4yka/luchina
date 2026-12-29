@@ -1,0 +1,85 @@
+{
+  "format": 1,
+  "id": "child-separated",
+  "version": 1,
+  "urgency": "soon",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "lost": {
+      "title": "The Personal Safety Guide",
+      "publisher": "City of Charlottesville",
+      "url": "https://www.charlottesville.gov/DocumentCenter/View/600/The-Personal-Safety-Guide-PDF",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "school": {
+      "title": "Before, During, and After an Emergency",
+      "publisher": "US CDC",
+      "url": "https://www.cdc.gov/children-and-school-preparedness/before-during-after/index.html",
+      "region": "US",
+      "published": "2025-12-24",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {},
+  "title": {
+    "en": "I cannot find my family",
+    "ru": "Я потерял родителей"
+  },
+  "scope": {
+    "en": "For a child separated from the adult they came with.",
+    "ru": "Для ребёнка, который потерял из виду своего взрослого."
+  },
+  "terms": {
+    "en": "lost parents child alone separated mum dad help",
+    "ru": "потерял маму папу родителей я один потерялась помощь"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "If safe, stay here. Stay inside a safe building. Do not go looking for your family. Do not go with anyone without your caregiver’s permission.",
+        "ru": "Если здесь безопасно, оставайся на месте. Из безопасного здания не выходи. Не иди искать родных. Без разрешения родителей или того, кто за тобой присматривает, ни с кем не уходи."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Separated from a parent in a store or park"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Ask a police officer or a store worker with a name badge for help. Say that you are lost. Ask them to call your family. You can also ask a security officer or uniformed staff.",
+        "ru": "Обратись к полицейскому или сотруднику магазина с бейджем. Скажи, что потерялся. Попроси позвонить родным. Можно также обратиться к охраннику или сотруднику в форме."
+      },
+      "support": [
+        {
+          "source": "lost",
+          "passage": "Getting help"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Tell the helper your name and your family’s phone number or show your contact card. Do not leave with a stranger.",
+        "ru": "Назови помощнику своё имя и телефон родных или покажи карточку с контактами. Не уходи с незнакомым человеком."
+      },
+      "support": [
+        {
+          "source": "school",
+          "passage": "Family contacts"
+        },
+        {
+          "source": "lost",
+          "passage": "Getting help"
+        }
+      ]
+    }
+  ]
+}

@@ -44,12 +44,20 @@ The guides `meeting-point` and `share-status` explain the app. Their bundled ver
 | `urgency` | `immediate` for a threat to life, `soon` for other urgent help, `plan` for preparation. The list uses this order. A new `immediate` guide also needs a place in `GuideLibrary.urgentOrder`: first by how fast the condition kills, then by how much a helper can do. |
 | `medical` | Always `true`. The card then shows "Not reviewed by a medical professional." |
 | `discreet` | Optional. `true` for a guide that can put the reader in danger if another person sees it open, for example about violence at home. An absent field means `false`. See [Discreet guides](#discreet-guides). |
-| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. |
+| `scope` | The people and conditions that the guide applies to. The first step shows it above the instruction, later steps below. In the family topic, an immediate or soon guide gives the action first on every step. |
 | `terms` | Search words, including common spelling variants |
 | `speech` | Optional text for a step if the voice reads the normal text incorrectly |
 | `timer` | Optional name of a value in minutes or seconds. The step shows a countdown. |
 | `rhythm` | Optional name of a value per minute. The step shows the sound and the visible beat. |
 | `illustration` | Optional `name` of an image set, a `label` in both languages and the `sha256` of the files in the set. The content code covers this value, so a new image needs a new review. The verifier prints the value. |
+
+## Children, older adults and pets
+
+The family topic includes the guides for a missing child and a missing relative. See the [roadmap](ROADMAP.md#children-older-adults-and-pets) for the complete count. Speech includes the scope of each family guide. Keep the first action short. Give the conditions for that action in the step itself.
+
+To link to a related guide, put its exact title in curly double quotes in English and in « » in Russian. The app looks for a title in the current step and in the scope on the first step. It can only open a visible guide that is not discreet. Keep the immediate action in the original guide in case the link is unavailable.
+
+For animal care, use the ID `pets` or the prefix `pet-`. Give the veterinary action in the text. A regional emergency number for people does not identify a veterinary service. A bite to a person still needs the human first aid guide.
 
 ## Discreet guides
 

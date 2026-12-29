@@ -1,5 +1,5 @@
 {
-  "content": "07324f7f0ee36610",
+  "content": "eb4b481dc8f98453",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -228,6 +228,52 @@
       "version": 1,
       "date": "2026-12-28",
       "content": "07324f7f0ee36610",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f391ee0f449ff901",
+      "findings": [
+        {
+          "text": "Step 1: Neither language says to call the fire service once outside. Add this explicitly because animal guides have no emergency button.",
+          "resolution": "Step 1 follows USFA. Exit, stay outside, call the fire service and tell responders the animal's location. Step 6 is practice away from a fire."
+        },
+        {
+          "text": "Step 3: The supplied passages do not establish the two-kit distinction or the several-day pet supply target. Obtain supporting evidence or remove those specifics.",
+          "resolution": "Step 3 follows the emergency kits section of Ready.gov Pets and preserves the original packaging and storage instructions for medicines."
+        },
+        {
+          "text": "Step 3: Waterproof storage alone does not preserve all medicines. Keep them in their original labelled containers and follow their temperature and storage requirements.",
+          "resolution": "Step 3 follows the emergency kits section of Ready.gov Pets and preserves the original packaging and storage instructions for medicines."
+        },
+        {
+          "text": "Step 4: Implantation alone does not enable microchip recovery. Explicitly register the chip with the manufacturer and keep the registered contact details current.",
+          "resolution": "Step 4 includes chip registration and a current contact, as required for identification."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c9a757f71ceb0c8f",
+      "findings": [
+        {
+          "text": "Step 1: Both languages put notifying firefighters before calling them and repeat the call instruction. Get outside, stay outside, call the fire service immediately, then report the pet’s possible location.",
+          "resolution": "Step 1 follows USFA. Exit, stay outside, call the fire service and tell responders the animal's location. Step 6 is practice away from a fire."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eb4b481dc8f98453",
       "findings": []
     }
   ],

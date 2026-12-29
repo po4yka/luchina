@@ -1,0 +1,179 @@
+{
+  "format": 1,
+  "id": "newborn-ill",
+  "version": 1,
+  "urgency": "immediate",
+  "medical": true,
+  "symbol": "figure.2.and.child.holdinghands",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "dv": {
+      "title": "Diarrhoea and vomiting",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/",
+      "region": "GB",
+      "published": "2023-12-21",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "fever": {
+      "title": "High temperature (fever) in children",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/symptoms/fever-in-children/",
+      "region": "GB",
+      "published": "2024-01-03",
+      "checked": "2026-12-29",
+      "license": "Open Government Licence v3.0. Facts only, in our own words."
+    },
+    "ill": {
+      "title": "When to get urgent medical help for babies and children under 5",
+      "publisher": "NHS",
+      "url": "https://www.nhs.uk/baby/health/when-to-get-urgent-medical-help-for-babies-and-children-under-5/",
+      "region": "GB",
+      "published": "2026-08-06",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "neo": {
+      "title": "Signs your baby may be unwell",
+      "publisher": "South Tees Hospitals NHS Foundation Trust",
+      "url": "https://www.southtees.nhs.uk/services/children-and-young-people/specialty/neonatal/family-guide/signs-your-baby-may-be-unwell/",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    },
+    "uhs": {
+      "title": "Signs that your baby may be unwell",
+      "publisher": "University Hospital Southampton NHS",
+      "url": "https://www.uhs.nhs.uk/Media/UHS-website-2019/Patientinformation/Pregnancyandbirth/Signs-that-your-baby-may-be-unwell-587-PIL.pdf",
+      "region": "GB",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "cold": {
+      "amount": 36,
+      "unit": "celsius",
+      "source": "ill",
+      "quote": "less than 36C"
+    },
+    "dry": {
+      "amount": 12,
+      "unit": "hour",
+      "source": "ill",
+      "quote": "has not had a pee in the past 12 hours"
+    },
+    "fever": {
+      "amount": 38,
+      "unit": "celsius",
+      "source": "fever",
+      "quote": "A high temperature is 38C or more"
+    },
+    "times": {
+      "amount": 2,
+      "unit": "count",
+      "source": "ill",
+      "quote": "check 2 more times within 10 minutes"
+    },
+    "minutes": {
+      "amount": 10,
+      "unit": "minute",
+      "source": "ill",
+      "quote": "check 2 more times within 10 minutes"
+    }
+  },
+  "title": {
+    "en": "A newborn is unwell",
+    "ru": "Новорождённому стало плохо"
+  },
+  "scope": {
+    "en": "A baby in the first weeks of life.",
+    "ru": "Для ребёнка первых недель жизни."
+  },
+  "terms": {
+    "en": "newborn baby grunting not feeding cold sleepy",
+    "ru": "новорождённый грудничок вялый не сосёт грудь мерзнет кряхтит"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Get help immediately if the baby seems ill. Call now for any breathing difficulty, breathing pauses, grunting, pulling in under the ribs, very fast breathing, unusual floppiness or responses, difficulty waking or no interest in feeding.",
+        "ru": "Если малыш кажется больным, сразу обратитесь за помощью. Вызывайте скорую при любом затруднении дыхания, паузах в дыхании, кряхтении, втяжении живота под рёбрами, очень частом дыхании, непривычной вялости или реакции, если трудно разбудить или пропал интерес к кормлению."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "fever",
+          "passage": "Call 999 if your child"
+        },
+        {
+          "source": "neo",
+          "passage": "Symptoms"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for a temperature of {fever} °C or more or below {cold} °C, cold or clammy skin, a weak, shrill or continuous cry, a seizure or no urine in {dry} hours. Also call for shivering. If below {cold} °C, recheck {times} times within {minutes} minutes without delaying the call. Also call after fainting, even if the baby wakes.",
+        "ru": "Сразу вызывайте скорую при температуре от {fever} °C или ниже {cold} °C, холодной или липкой коже, слабом, пронзительном или непрерывном плаче, судорогах или отсутствии мочи за последние {dry} часов. При ознобе тоже вызывайте скорую. Если ниже {cold} °C, повторите измерение ещё {times} раза за {minutes} минут, не откладывая вызов. После обморока тоже вызывайте скорую, даже если малыш пришёл в себя."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "ill",
+          "passage": "A low temperature"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for blue, grey, pale or blotchy skin, lips or tongue or a rash that does not fade under pressure. Look at the palms and soles too. Call if swollen lips, tongue or throat make swallowing difficult.",
+        "ru": "Сразу вызывайте скорую, если кожа, губы или язык синие, серые, бледные или пятнистые либо сыпь не бледнеет при надавливании. Осмотрите также ладони и стопы. Вызывайте скорую при отёке губ, языка или горла с затруднением глотания."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Immediate action required"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Call now for any green, yellow-green, bloody or coffee-ground vomit. Get immediate help for brown or black vomit or even one large vomit. Also get immediate help if the baby feels hot or cold. Contact a doctor promptly for any new vomiting.",
+        "ru": "Сразу вызывайте скорую при зелёной, жёлто-зелёной рвоте, рвоте с кровью или вида кофейной гущи. При коричневой, чёрной или даже однократной обильной рвоте немедленно обратитесь за помощью. Если малыш на ощупь горячий или холодный, тоже сразу обратитесь за помощью. При любой впервые возникшей рвоте срочно свяжитесь с врачом."
+      },
+      "support": [
+        {
+          "source": "ill",
+          "passage": "Trust your instincts"
+        },
+        {
+          "source": "fever",
+          "passage": "Call 111 if your child"
+        },
+        {
+          "source": "uhs",
+          "passage": "Seek help immediately"
+        },
+        {
+          "source": "dv",
+          "passage": "Immediate action required"
+        },
+        {
+          "source": "neo",
+          "passage": "Vomiting"
+        }
+      ]
+    }
+  ]
+}

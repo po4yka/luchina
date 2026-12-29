@@ -4,6 +4,15 @@ import Testing
 import UIKit
 
 @Suite struct GuideTopicsTests {
+    @Test func familyCoverage() {
+        let groups = GuideTopics.membership.filter { $0.value.contains(.family) }
+        #expect(groups.count == 38)
+        #expect(groups.values.filter { $0.contains(.pet) }.count == 12)
+        #expect(groups["sudden-confusion"]?.contains(.older) == true)
+        #expect(groups["infant-feeding"]?.contains(.noPower) == true)
+        #expect(groups["child-support"]?.contains(.disability) == true)
+    }
+
     @Test func everyBundledGuideHasOneSubjectAndAStage() throws {
         let groups = GuideGrouping.allCases.flatMap(\.groups)
         #expect(Set(groups) == Set(GuideGroup.allCases))

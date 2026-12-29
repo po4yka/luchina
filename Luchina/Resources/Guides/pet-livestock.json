@@ -1,0 +1,91 @@
+{
+  "format": 1,
+  "id": "pet-livestock",
+  "version": 1,
+  "urgency": "plan",
+  "medical": true,
+  "symbol": "pawprint.fill",
+  "license": "GPL-3.0-or-later",
+  "updated": "2026-12-29",
+  "sources": {
+    "stock": {
+      "title": "Disaster Preparedness for Livestock",
+      "publisher": "Tuolumne County Animal Control",
+      "url": "https://www.tuolumnecounty.ca.gov/DocumentCenter/View/12114/Disaster-Preparedness-for-Livestock--2",
+      "region": "US",
+      "published": "2026-12-29",
+      "checked": "2026-12-29",
+      "license": "Facts only, in our own words."
+    }
+  },
+  "values": {
+    "feed": {
+      "amount": 72,
+      "unit": "hour",
+      "source": "stock",
+      "quote": "Store a minimum of 72 hours of feed and hay"
+    }
+  },
+  "title": {
+    "en": "Evacuate horses and livestock",
+    "ru": "Эвакуация лошадей и сельскохозяйственных животных"
+  },
+  "scope": {
+    "en": "Plan with experienced handlers before a disaster.",
+    "ru": "Заранее составьте план с теми, кто умеет обращаться с животными."
+  },
+  "terms": {
+    "en": "horse cow goat pig livestock trailer barn pasture",
+    "ru": "лошади скот корова коза свинья ферма прицеп пастбище сарай"
+  },
+  "steps": [
+    {
+      "text": {
+        "en": "Prepare identification, photos, medical and veterinary records, allergies and contact numbers. Store them in a waterproof envelope ready to take. Identify each animal individually.",
+        "ru": "Подготовьте опознавательные знаки, фотографии, ветеринарные документы, сведения об аллергии и контакты. Держите их под рукой в непромокаемом конверте. Предусмотрите опознавательный знак для каждого животного."
+      },
+      "support": [
+        {
+          "source": "stock",
+          "passage": "Preparing for livestock"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Arrange trailers, experienced helpers, alternate transport and a safe destination. Plan to leave as soon as there is a threat. Practise loading. Use experienced cattle handlers. Prepare ramps and pig boards for pigs.",
+        "ru": "Подготовьте прицепы, опытных помощников, запасной транспорт и безопасное место. Планируйте выезд уже при появлении угрозы. Отработайте погрузку. Для крупного рогатого скота нужны опытные помощники, для свиней — трапы и щиты."
+      },
+      "support": [
+        {
+          "source": "stock",
+          "passage": "Trailers and evacuation centres"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "Store drinking water for each species and feed and hay for at least {feed} hours. Agree on the daily water reserve per animal with a local veterinarian.",
+        "ru": "Запасите питьевую воду для каждого вида, а также корм и сено минимум на {feed} часа. Уточните у местного ветеринара суточный запас воды на каждое животное."
+      },
+      "support": [
+        {
+          "source": "stock",
+          "passage": "Water and feed storage"
+        }
+      ]
+    },
+    {
+      "text": {
+        "en": "If evacuation is impossible, plan for the specific hazard with local animal services. Check fences, trees, power lines and the risk of a barn collapse. A barn or an open field can each be unsafe. Avoid pastures with power lines. Leave care instructions for rescuers.",
+        "ru": "Если вывоз невозможен, обсудите конкретную угрозу с местной службой по работе с животными. Проверьте ограды, деревья, линии электропередачи и риск обрушения сарая. Опасность может быть и в сарае, и на пастбище. Не используйте пастбища с линиями электропередачи. Оставьте спасателям инструкции по уходу."
+      },
+      "support": [
+        {
+          "source": "stock",
+          "passage": "If you cannot evacuate"
+        }
+      ]
+    }
+  ]
+}

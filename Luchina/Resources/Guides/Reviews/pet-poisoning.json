@@ -1,0 +1,65 @@
+{
+  "content": "53694f23d2d6249a",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "30c398f8a943f006",
+      "findings": [
+        {
+          "text": "Step 1: Skin and eye exposure is within scope, but immediate decontamination is omitted. If the product label directs flushing with water, do so promptly when safe and contact a veterinarian immediately.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        },
+        {
+          "text": "Step 1: Russian limits collapse to loss of consciousness. Include sudden collapse even when the animal remains conscious.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        },
+        {
+          "text": "Step 1: The animal poison service appears only in the prohibition on treatment. Include it as an immediate contact option where available, distinguish it from human poison control and note that fees may apply.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8997ad63fa58c345",
+      "findings": [
+        {
+          "text": "Step 1: Calling first can delay label-directed decontamination. For exposed skin or eyes, start the specified water flush immediately if safe and contact a veterinarian without delay.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        },
+        {
+          "text": "Step 1: The English emergency transport criteria omit loss of consciousness, which the Russian text includes. Explicitly include unconsciousness and declining consciousness in both languages.",
+          "resolution": "Step 1 names a veterinarian and animal poison service and separates collapse and impaired consciousness from other transport triggers. See FDA and AVMA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "df4847b95e62444e",
+      "findings": [
+        {
+          "text": "Step 1 (EN): The instruction specifies water whenever the label calls for flushing, even if it specifies another fluid. Use water only when the label directs flushing with water, as in the Russian text.",
+          "resolution": "The AVMA label-directed water flush comes first if safe and only when water is specified. Call immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "53694f23d2d6249a",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

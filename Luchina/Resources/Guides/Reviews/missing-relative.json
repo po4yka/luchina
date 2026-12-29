@@ -1,5 +1,5 @@
 {
-  "content": "4cae0de926bb3723",
+  "content": "0f0265b1babbd6a2",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -521,6 +521,35 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4cae0de926bb3723",
+      "findings": [
+        {
+          "text": "Step 1: The guide's urgency is marked 'soon' despite requiring immediate action for missing children and people in possible danger. Mark it 'immediate' so the interface does not suggest that these cases can wait.",
+          "resolution": "Retained the general post-disaster search category. Step 1 already calls for immediate reporting for children or danger. Missing child and missing person with dementia have separate immediate entries."
+        },
+        {
+          "text": "Step 3: Both languages direct users to search homes and last-known locations after a disaster without repeating the safety condition on this screen. Specify that searches are only for safe, accessible locations and that rescuers must handle dangerous areas.",
+          "resolution": "Steps 3–4 limit searches to safe accessible places and follow CDC school collection guidance. An evacuated school is excluded."
+        },
+        {
+          "text": "Steps 3–4: Searching the last-known location could lead parents to an evacuated school during an ongoing emergency. Tell them to contact the school, follow its reunification instructions and wait until the emergency ends or school authorities confirm pickup is safe.",
+          "resolution": "Steps 3–4 limit searches to safe accessible places and follow CDC school collection guidance. An evacuated school is excluded."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0f0265b1babbd6a2",
+      "findings": []
     }
   ],
   "decision": null

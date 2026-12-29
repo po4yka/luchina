@@ -1,0 +1,119 @@
+{
+  "content": "c39195b7aa7b9915",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "20f2ee642174664f",
+      "findings": [
+        {
+          "text": "Steps 1–4: Emergency escalation appears only after three planning screens. Put the instruction to call immediately for sudden confusion, suspected heatstroke or hypothermia on the first screen.",
+          "resolution": "Step 1 puts emergency action and recognition of heatstroke, hypothermia and sudden confusion before planning. See NHS and CDC."
+        },
+        {
+          "text": "Step 2: The cited CDC older-adult heat passage is absent. The supplied passages do not verify the specific fluid-restriction and diuretic advice. Obtain supporting evidence before attributing it to CDC.",
+          "resolution": "Steps 3–4 follow CDC Heat and Older Adults for visits, prescribed fluid restrictions and diuretics."
+        },
+        {
+          "text": "Step 4: Both languages name heatstroke without sufficient recognition criteria. Include very high temperature, hot skin without sweating, rapid breathing, poor coordination, seizures or loss of consciousness.",
+          "resolution": "Step 1 puts emergency action and recognition of heatstroke, hypothermia and sudden confusion before planning. See NHS and CDC."
+        },
+        {
+          "text": "Step 4: Both languages omit the NHS emergency threshold for continued illness after 30 minutes of rest, active cooling and fluids. Include it without delaying calls for existing heatstroke signs.",
+          "resolution": "Step 2 uses the CDC recommendation to seek immediate care for heat symptoms from age 65 and starts cooling for suspected heatstroke. The general 30-minute threshold must not delay this action."
+        },
+        {
+          "text": "Step 4: Suspected heatstroke requires active cooling while waiting for help. Add cooling with a cool wet sheet, fanning or sponging with cold water.",
+          "resolution": "Step 2 uses the CDC recommendation to seek immediate care for heat symptoms from age 65 and starts cooling for suspected heatstroke. The general 30-minute threshold must not delay this action."
+        },
+        {
+          "text": "Step 4: The cited hypothermia passages are absent. Obtain evidence for emergency escalation and recognizable hypothermia signs so users can identify when to call.",
+          "resolution": "Steps 1 and 5 include recognition, urgent contact, removal of wet clothing, shelter and gentle core warming from CDC hypothermia advice."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "adeeb4365098bc92",
+      "findings": [
+        {
+          "text": "Steps 1–2: The general NHS 30-minute escalation rule can delay care for older adults. CDC guidance for people aged 65 and over calls for immediate medical care for heat-related symptoms such as cramps, headache, nausea or vomiting. State this before the 30-minute emergency threshold.",
+          "resolution": "Step 2 uses the CDC recommendation to seek immediate care for heat symptoms from age 65 and starts cooling for suspected heatstroke. The general 30-minute threshold must not delay this action."
+        },
+        {
+          "text": "Step 1: The heatstroke warning omits loss of consciousness, a very high temperature, a fast heartbeat and shortness of breath. Identify these as reasons to call immediately without waiting 30 minutes.",
+          "resolution": "Step 1 puts emergency action and recognition of heatstroke, hypothermia and sudden confusion before planning. See NHS and CDC."
+        },
+        {
+          "text": "Steps 1–2: Suspected hypothermia leads directly to a screen about cooling for heatstroke, with no instructions for cold exposure while help is delayed. Clearly separate the two conditions and advise moving to warm shelter, removing wet clothing and gently warming the body core for hypothermia.",
+          "resolution": "Steps 1 and 5 include recognition, urgent contact, removal of wet clothing, shelter and gentle core warming from CDC hypothermia advice."
+        },
+        {
+          "text": "Step 3: Regular calls and visits omit the CDC minimum for caregivers during hot weather. Specify in-person visits at least twice daily for older adults in their care.",
+          "resolution": "Steps 3–4 follow CDC Heat and Older Adults for visits, prescribed fluid restrictions and diuretics."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8bb388f4539e7f83",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "fe4eb739e4854c79",
+      "findings": [
+        {
+          "text": "Step 4: Both languages provide drinking water but omit the CDC instruction to drink more than usual without waiting for thirst. Include that advice for older adults while retaining the exception for fluid restrictions and diuretics.",
+          "resolution": "Step 4 adds drinking more before thirst, with the clinician restriction and diuretic guidance from CDC."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "38f616d42ac4c471",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU): The final instruction to drink more unless fluids are restricted also covers people taking diuretics without an explicit fluid restriction. Exclude both groups from the general instruction and have them follow their doctor's advice on fluid intake.",
+          "resolution": "Step 4 limits the general hydration advice to people without either restriction. People who take diuretics must ask their doctor."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "6996602e77bb037d",
+      "findings": [
+        {
+          "text": "Steps 1–5: Suspected hypothermia triggers an emergency call, but warming instructions and the named hypothermia guide appear only after three intervening screens. Direct the user to the hypothermia guide or immediate warming instructions from step 1.",
+          "resolution": "Step 1 now gives immediate warming actions and names the hypothermia guide."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c39195b7aa7b9915",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

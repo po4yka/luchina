@@ -1,0 +1,48 @@
+{
+  "content": "20009a3d47987c2d",
+  "checks": [
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1bb39570a8e92624",
+      "findings": [
+        {
+          "text": "Step 1: Both languages omit the explicit instruction to stay inside a safe building. Tell the child not to go outside to look for their adult.",
+          "resolution": "Step 1 keeps the child in the safe building and requires caregiver permission to leave with anyone, including a familiar adult."
+        },
+        {
+          "text": "Step 2: The helper options are too narrow for parks and other public places. Include identifiable security officers and uniformed staff, even without a name badge.",
+          "resolution": "Step 2 includes security officers and uniformed staff outside a shop."
+        },
+        {
+          "text": "Step 3: The warning against leaving with strangers appears only after the child is told to approach someone. Put it on the first screen and explain that the child must not leave with anyone without caregiver permission.",
+          "resolution": "Step 1 keeps the child in the safe building and requires caregiver permission to leave with anyone, including a familiar adult."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26066355a866ce2d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3: The warning covers only strangers. A familiar but unauthorized adult could also take the child away. Tell the child to stay in the safe area and not leave with anyone without permission from their parent or caregiver.",
+          "resolution": "Step 1 keeps the child in the safe building and requires caregiver permission to leave with anyone, including a familiar adult."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "20009a3d47987c2d",
+      "findings": []
+    }
+  ],
+  "decision": null
+}

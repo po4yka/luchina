@@ -1,5 +1,5 @@
 {
-  "content": "b1737a52e979f979",
+  "content": "d00cec2d4fa4a988",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -229,6 +229,69 @@
           "resolution": "No change, left out on purpose. One confused person has many causes; the call covers this case, as decided before."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "87965045a46b4faa",
+      "findings": [
+        {
+          "text": "Steps 1 and 4: The carbon monoxide instructions omit the NHS prohibition on re-entry. Tell users to stay outside until advised it is safe and never return for medicines.",
+          "resolution": "Step 1 adds the NHS prohibition on re-entry without clearance after suspected carbon monoxide."
+        },
+        {
+          "text": "Step 2: The breathing decision does not explain that gasping is abnormal. Add this distinction before the CPR and recovery-position branches.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        },
+        {
+          "text": "Step 2: The referral for reduced responsiveness omits the RCUK trauma exception. State that suspected trauma precludes routine recovery positioning and that the airway remains the priority.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        },
+        {
+          "text": "Step 4: Possible heatstroke is only reported to responders. Add immediate cooling while waiting, as directed by NHS, when heatstroke is suspected.",
+          "resolution": "Step 4 begins cooling during the wait and links to the heatstroke guide. See NHS heatstroke."
+        },
+        {
+          "text": "Step 5: The supplied passages do not establish long-term malnutrition as a trigger for the diabetes-specific guide. Provide supporting evidence and an appropriate pathway for people without diabetes, or narrow the referral.",
+          "resolution": "Step 5 limits the low blood sugar reference to diabetes. No nutritional diagnosis is inferred."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "bf50caebf9a1e43f",
+      "findings": [
+        {
+          "text": "Step 2: The guide omits the side-lying recovery position for adults and children with reduced responsiveness who breathe normally and have no trauma. Include it while retaining the exceptions for trauma and agonal breathing.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "eadd71683b4527a6",
+      "findings": [
+        {
+          "text": "Step 2: Neither language explicitly covers a completely unresponsive person who is breathing normally. Include absent as well as reduced responsiveness in the airway and recovery-position instructions, retaining the trauma exception.",
+          "resolution": "Step 2 distinguishes gasping from normal breathing and covers poor or absent response, the side position and the RCUK trauma exception."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d00cec2d4fa4a988",
+      "findings": []
     }
   ],
   "decision": null

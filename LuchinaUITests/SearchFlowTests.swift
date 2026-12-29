@@ -42,19 +42,22 @@ final class SearchFlowTests: XCTestCase {
 
     func testTopicLabelsInAllInterfaceLanguages() {
         let languages = [
-            ("en-GE", "Health and first aid"), ("ru-KZ", "Здоровье и первая помощь"),
-            ("de-DE", "Gesundheit und Erste Hilfe"), ("fr-FR", "Santé et premiers secours"),
-            ("es-ES", "Salud y primeros auxilios"), ("it-IT", "Salute e primo soccorso"),
-            ("pl-PL", "Zdrowie i pierwsza pomoc"), ("uk-UA", "Здоров’я та перша допомога"),
-            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება"),
+            ("en-GE", "Health and first aid", "Children, older adults and pets"), ("ru-KZ", "Здоровье и первая помощь", "Дети, пожилые и домашние животные"),
+            ("de-DE", "Gesundheit und Erste Hilfe", "Kinder, ältere Menschen und Haustiere"), ("fr-FR", "Santé et premiers secours", "Enfants, personnes âgées et animaux de compagnie"),
+            ("es-ES", "Salud y primeros auxilios", "Niños, personas mayores y mascotas"), ("it-IT", "Salute e primo soccorso", "Bambini, anziani e animali domestici"),
+            ("pl-PL", "Zdrowie i pierwsza pomoc", "Dzieci, osoby starsze i zwierzęta domowe"), ("uk-UA", "Здоров’я та перша допомога", "Діти, літні люди та домашні тварини"),
+            ("ka-GE", "ჯანმრთელობა და პირველადი დახმარება", "ბავშვები, ხანდაზმულები და შინაური ცხოველები"),
         ]
-        for (locale, title) in languages {
+        for (locale, title, familyTitle) in languages {
             launch(locale, ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
             app.openTab(4)
             tap(any("guides.browse"))
             let health = any("browse.group.health")
             XCTAssertTrue(health.appears() && health.isHittable, locale)
             XCTAssertTrue(health.label.contains(title), "\(locale) \(health.label)")
+            let family = any("browse.group.family")
+            XCTAssertTrue(app.reach(family), locale)
+            XCTAssertTrue(family.label.contains(familyTitle), "\(locale) \(family.label)")
             capture("Topics \(locale)")
             app.terminate()
         }
