@@ -1,5 +1,5 @@
 {
-  "content": "2fb4d07702266cf3",
+  "content": "cb572c6ad4f69b13",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,6 +17,27 @@
           "resolution": "Added the CDC building, electrical and suspected gas restrictions after clearance."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2fb4d07702266cf3",
+      "findings": [
+        {
+          "text": "Step 4 (stormend): Explicitly prohibit entering buildings still surrounded by floodwater, even after general permission to return. Both languages omit this independent restriction.",
+          "resolution": "Added the restriction for buildings surrounded by floodwater after clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cb572c6ad4f69b13",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "39485f3aff232fae",
+  "content": "e875662c8b577024",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,6 +21,27 @@
           "resolution": "The step now covers flooded bridges and all travel over fast water."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "39485f3aff232fae",
+      "findings": [
+        {
+          "text": "Scope and step 1 (floodout): Do not limit the trigger to rapidly rising water. In both languages, tell people near streams or channels to seek high ground at even a slight rise.",
+          "resolution": "Removed the rapid rise restriction from the scope and included slight rises at streams and channels."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e875662c8b577024",
+      "findings": []
     }
   ],
   "decision": null

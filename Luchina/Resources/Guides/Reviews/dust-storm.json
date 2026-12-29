@@ -1,5 +1,5 @@
 {
-  "content": "39d228e74bc2b332",
+  "content": "cba36581b7c7c51d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,6 +17,27 @@
           "resolution": "The moving instruction now turns lights on explicitly. The stopped instruction remains separate."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "39d228e74bc2b332",
+      "findings": [
+        {
+          "text": "Step 3 (nwswindduring): Add the instruction to turn off air-conditioning units when sheltering indoors during a dust storm in both languages.",
+          "resolution": "Added the NWS air conditioning instruction for shelter indoors."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "cba36581b7c7c51d",
+      "findings": []
     }
   ],
   "decision": null

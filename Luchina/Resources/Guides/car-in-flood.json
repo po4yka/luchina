@@ -97,8 +97,8 @@
   "steps": [
     {
       "text": {
-        "en": "Sinking in deep water? Undo your belt, free children and open a side window now. Escape through it, children first. If jammed, use an escape tool on tempered side glass. On the road turn back before floodwater. Never drive around barriers.",
-        "ru": "Тонете на глубине? Отстегните свой ремень, освободите детей и сразу откройте боковое окно. Выбирайтесь через него, дети первыми. Если заклинило, используйте аварийный стеклобой на закалённом боковом стекле. На дороге развернитесь перед водой. Не объезжайте ограждения."
+        "en": "Plunged into deep water or sinking? Undo your belt and open a side window immediately. Free passengers and get out through it, children first. If jammed, use an escape tool on tempered side glass. On the road turn back before floodwater. Never drive around barriers.",
+        "ru": "Машина упала в глубокую воду или тонет? Отстегнитесь и немедленно откройте боковое окно. Освободите пассажиров и выберитесь через окно, дети первыми. Если заклинило, используйте стеклобой на закалённом боковом стекле. На дороге развернитесь перед водой. Не объезжайте ограждения."
       },
       "support": [
         {
@@ -159,20 +159,31 @@
     },
     {
       "text": {
-        "en": "If the car stops in water, unfasten all the seat belts.",
-        "ru": "Если машина остановилась в воде, отстегните все ремни безопасности."
+        "en": "Plunged into deep water or sinking? Undo your belt and open a side window immediately. Free passengers and get out through it, children first. If stopped in floodwater and not sinking, undo all belts.",
+        "ru": "Машина упала в глубокую воду или тонет? Отстегнитесь и немедленно откройте боковое окно. Освободите пассажиров и выберитесь через окно, дети первыми. Если машина остановилась в воде и не тонет, отстегните все ремни."
       },
       "support": [
         {
           "source": "lfbflood",
           "passage": "If your vehicle gets caught in flood waters"
+        },
+        {
+          "source": "driver",
+          "passage": "Vehicle in water"
+        },
+        {
+          "source": "glass",
+          "passage": "Open a window"
         }
+      ],
+      "links": [
+        "sinking-car"
       ]
     },
     {
       "text": {
-        "en": "If the car is not sinking and you can step out safely onto dry ground, help everyone out. Do not walk or swim across floodwater.",
-        "ru": "Если машина не тонет и можно безопасно выйти на сухое место, помогите всем выбраться. Не переходите и не переплывайте затопленный участок."
+        "en": "If the car is sinking, escape through a side window now. If it is not sinking, stay inside when trapped in fast water. If water rises inside that car, get onto the roof and call for help. In still water, if not sinking, leave only if you can step safely onto dry ground. Never cross floodwater.",
+        "ru": "Если машина тонет, сразу выбирайтесь через боковое окно. Если она застряла в быстром потоке и не тонет, оставайтесь внутри. Если вода поднимается в салоне, выберитесь на крышу и вызовите помощь. Если машина не тонет и вода стоячая, выходите, только если можно безопасно ступить на сушу. Не переходите воду."
       },
       "support": [
         {
@@ -186,13 +197,21 @@
         {
           "source": "floodnow",
           "passage": "Do not walk through flood waters"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "Trapped vehicle"
+        },
+        {
+          "source": "driver",
+          "passage": "Vehicle in water"
         }
       ]
     },
     {
       "text": {
-        "en": "Trapped in fast water in a stopped car? Undo belts and stay inside. If water rises inside, get onto the roof and call for help. If sinking in deep water, escape through a side window now.",
-        "ru": "Стоящую машину окружило быстрое течение? Отстегните ремни и оставайтесь внутри. Если вода поднимается в салоне, выберитесь на крышу и вызовите помощь. Если машина тонет на глубине, сразу выбирайтесь через боковое окно."
+        "en": "Plunged into deep water or sinking? Undo your belt and open a side window now. Free passengers and escape through it, children first. Trapped in fast water and not sinking? Undo belts and stay inside. If water rises inside that non-sinking car, climb onto the roof and call for help.",
+        "ru": "Машина упала в глубокую воду или тонет? Отстегнитесь и сразу откройте боковое окно. Освободите пассажиров и выбирайтесь через окно, дети первыми. Застряли в быстром потоке и не тонете? Отстегните ремни и оставайтесь внутри. Если машина не тонет, но в салоне поднимается вода, выберитесь на крышу и вызовите помощь."
       },
       "support": [
         {
@@ -210,6 +229,10 @@
         {
           "source": "nwsroof",
           "passage": "If your vehicle is trapped in rapidly moving water"
+        },
+        {
+          "source": "glass",
+          "passage": "Open a window"
         }
       ],
       "links": [
@@ -218,8 +241,8 @@
     },
     {
       "text": {
-        "en": "If trapped in a stopped car, undo the belts and call emergency services now. Give your location. Turn on hazard lights and headlights. Shout and sound the horn.",
-        "ru": "Если из остановившейся машины не выбраться, отстегните ремни, сразу вызовите экстренную службу и назовите место. Включите аварийную сигнализацию и фары. Кричите и подавайте звуковой сигнал."
+        "en": "If sinking, escape through a side window now. Use the roof only if trapped in a car that is not sinking and water rises inside. If you cannot escape, call emergency services and give your location. Signal with lights and the horn.",
+        "ru": "Если машина тонет, сразу выбирайтесь через боковое окно. На крышу выбирайтесь, только если машина застряла и не тонет, а в салоне поднимается вода. Если не выбраться, вызовите экстренную службу и назовите место. Подайте световой и звуковой сигналы."
       },
       "support": [
         {
@@ -229,6 +252,14 @@
         {
           "source": "floodnow",
           "passage": "Trapped by moving water"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "Trapped vehicle"
+        },
+        {
+          "source": "glass",
+          "passage": "Escape through the window"
         }
       ]
     },

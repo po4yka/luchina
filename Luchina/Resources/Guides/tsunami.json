@@ -95,8 +95,8 @@
   "steps": [
     {
       "text": {
-        "en": "Shaking? Drop, cover and hold on. Once safe to move, leave beaches and waterfronts after any shaking. On low coasts and in tsunami zones, go uphill or inland after strong or long shaking, a sea roar, a sudden sea-level change or a tsunami warning. Do not wait.",
-        "ru": "Трясёт? Пригнитесь, укройтесь и держитесь. Как только безопасно двигаться, уходите с пляжа и от воды после любых толчков. На низком берегу и в зоне цунами при сильных или долгих толчках, рёве моря, резкой смене уровня воды или предупреждении о цунами сразу уходите выше или вглубь суши."
+        "en": "Shaking? Drop, cover and hold on. Once safe, go uphill or inland immediately from the waterfront after any shaking. On low coasts and in tsunami zones do so after strong or long shaking, an ocean roar, a sudden change in sea level or a tsunami warning.",
+        "ru": "Трясёт? Пригнитесь, укройтесь и держитесь. У воды после любых толчков, как только можно двигаться, сразу уходите выше или вглубь суши. На низком берегу и в зоне цунами делайте это при сильных или долгих толчках, гуле моря, резкой смене уровня воды или предупреждении о цунами."
       },
       "support": [
         {
@@ -156,8 +156,8 @@
     },
     {
       "text": {
-        "en": "While the ground shakes, drop to hands and knees if able, cover your head and neck and hold on. Repeat during aftershocks. Once shaking stops, follow evacuation orders immediately. Outside the danger zone stay there unless directed otherwise.",
-        "ru": "Во время толчков, если можете, опуститесь на четвереньки, прикройте голову и шею и держитесь. При повторных толчках защититесь снова. После толчков сразу выполняйте распоряжения об эвакуации. Если уже вне зоны опасности, оставайтесь там, пока не получите других указаний."
+        "en": "Drop to hands and knees if able. Cover your head and neck and hold on. Repeat during aftershocks. When safe to move, go uphill or inland after any shaking at the waterfront or natural warning signs on low coasts or in tsunami zones. Do not wait for an order.",
+        "ru": "Если можете, опуститесь на четвереньки. Прикройте голову и шею и держитесь. При новых толчках защититесь снова. Как только безопасно двигаться, уходите выше или вглубь суши от воды после любых толчков, с низкого берега или из зоны цунами при природных признаках угрозы. Не ждите приказа."
       },
       "support": [
         {
@@ -171,13 +171,17 @@
         {
           "source": "nwstsu",
           "passage": "If you are on the beach or near the water and feel an earthquake—no matter how big or how long it lasts—move quickly off the beach to high ground or inland"
+        },
+        {
+          "source": "nwstsu",
+          "passage": "Natural warnings"
         }
       ]
     },
     {
       "text": {
-        "en": "Follow marked routes on foot if possible to a safe place outside the zone. If time is too short, use a designated vertical evacuation structure where available. Outside the danger zone stay there unless officials direct otherwise.",
-        "ru": "Идите по знакам эвакуации по возможности пешком за пределы опасной зоны. Если времени мало и рядом есть специально обозначенное убежище для вертикальной эвакуации, поднимитесь в него. Вне опасной зоны оставайтесь на месте, если власти не велят иначе."
+        "en": "Follow evacuation signs on foot if possible. If time is short, use a designated vertical evacuation structure where available. Stay put only if already safe outside the zone, away from beaches, waterfronts and low coastal areas, unless officials direct otherwise.",
+        "ru": "Если возможно, идите пешком по указателям эвакуации. Если времени мало, используйте обозначенное укрытие для вертикальной эвакуации, если оно есть. Оставайтесь на месте только в безопасности вне зоны угрозы, вдали от пляжей, воды и низкого берега, если власти не дали других указаний."
       },
       "support": [
         {
@@ -192,8 +196,8 @@
     },
     {
       "text": {
-        "en": "Even for a tsunami advisory, get out of the water and stay away from beaches and waterways. Where there is earthquake damage, keep clear of all buildings, bridges, piers and fallen wires.",
-        "ru": "Даже при сообщении об опасных волнах и течениях выйдите из воды, уходите с пляжей и от водотоков. В районе разрушений обходите все здания, мосты, причалы и упавшие провода."
+        "en": "Even for a tsunami advisory, leave the water, beaches and waterways. Avoid fallen wires and damaged bridges, piers and buildings. If you cannot get uphill or inland in time, use a designated vertical refuge. Only as a last resort, go up in a strong, tall, undamaged building.",
+        "ru": "Даже если объявлена лишь угроза опасных течений из-за цунами (Tsunami Advisory), выйдите из воды и уйдите от пляжей и водотоков. Избегайте оборванных проводов, повреждённых мостов, причалов и зданий. Если не успеваете уйти выше или вглубь суши, используйте обозначенное укрытие для вертикальной эвакуации. Только в крайнем случае поднимитесь на верхние этажи прочного высокого здания без повреждений."
       },
       "support": [
         {
@@ -211,6 +215,10 @@
         {
           "source": "nwstsu",
           "passage": "Observe other tsunami alerts"
+        },
+        {
+          "source": "nwstsub",
+          "passage": "Vertical evacuation"
         }
       ]
     },
@@ -244,8 +252,8 @@
       "regional": {
         "US": {
           "text": {
-            "en": "Near shore, get ashore and go uphill if safe. Do not leave port by boat. Already offshore, follow maritime authorities. US minimum safe depth is {offshore} feet. Local requirements may be deeper. Wait for clearance before returning.",
-            "ru": "У берега по возможности сойдите на сушу и поднимитесь выше. Не выходите из порта на лодке. В открытом море следуйте указаниям морских служб. В США минимальная безопасная глубина — {offshore} футов. Местные требования могут быть строже. Возвращайтесь после разрешения."
+            "en": "Near shore, get ashore and go uphill if safe. Do not leave port by boat. Already offshore, stay at sea and move to safe deep water as directed. US minimum safe depth is {offshore} feet. Local requirements may be deeper. Wait for clearance to return.",
+            "ru": "У берега по возможности сойдите на сушу и поднимитесь выше. Не выходите из порта на лодке. Если вы уже в открытом море, оставайтесь там и идите на безопасную глубину по указанию служб. В США минимум — {offshore} футов. Местные требования могут быть строже. Ждите разрешения на возвращение."
           },
           "support": [
             {

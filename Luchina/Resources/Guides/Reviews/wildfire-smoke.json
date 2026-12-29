@@ -1,5 +1,5 @@
 {
-  "content": "a1e9afec4d461bae",
+  "content": "9f533c70c88490e5",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -338,6 +338,31 @@
           "resolution": "EPA advises airing the home during temporary improvements. Re-entry also requires official clearance."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a1e9afec4d461bae",
+      "findings": [
+        {
+          "text": "Step 10, including speech (niosh, smoke): Clarify that ordinary cloth or surgical masks provide limited or no protection against fine smoke particles. The fallback currently implies that a good fit alone is sufficient.",
+          "resolution": "The text and speech now warn about poor filtration by cloth and medical masks."
+        },
+        {
+          "text": "Step 10, including speech (niosh): Add instructions to move to cleaner air, remove the respirator and seek medical attention if breathing becomes difficult, dizziness develops or other troubling symptoms occur.",
+          "resolution": "Added moving to cleaner air, removal and medical help for symptoms while using a respirator."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f533c70c88490e5",
+      "findings": []
     }
   ],
   "decision": null

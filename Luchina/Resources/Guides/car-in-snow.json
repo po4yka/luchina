@@ -68,8 +68,8 @@
   "steps": [
     {
       "text": {
-        "en": "Stay in the car. You can quickly lose your way in a snowstorm. Call emergency services and give your location if you can.",
-        "ru": "Оставайтесь в машине. В метель легко заблудиться. Если есть связь, вызовите экстренную службу и назовите место."
+        "en": "Stay in the car. You can quickly lose your way in a snowstorm. Call emergency services and give your location if you can. Keep seat belts fastened.",
+        "ru": "Оставайтесь в машине. В метель легко заблудиться. Если есть связь, вызовите экстренную службу и назовите место. Оставайтесь пристёгнутыми."
       },
       "support": [
         {
@@ -123,8 +123,8 @@
     },
     {
       "text": {
-        "en": "With a fuel-burning engine, clear snow from the exhaust before each start. If the exhaust is blocked, do not run the engine. Carbon monoxide can enter the cabin.",
-        "ru": "У машины с двигателем внутреннего сгорания перед каждым запуском очищайте выхлопную трубу от снега. При забитой трубе не заводите двигатель. В салон может попасть угарный газ."
+        "en": "Before each start clear snow from the exhaust. Only run a fuel-burning engine if its exhaust system is working properly and unobstructed. Otherwise carbon monoxide can enter the cabin.",
+        "ru": "Перед каждым запуском очищайте выхлопную трубу от снега. Запускайте топливный двигатель только при исправной и свободной выхлопной системе. Иначе в салон может попасть угарный газ."
       },
       "support": [
         {
@@ -134,13 +134,17 @@
         {
           "source": "cdcstranded",
           "passage": "If you get stranded:"
+        },
+        {
+          "source": "wisdot",
+          "passage": "Working exhaust system"
         }
       ]
     },
     {
       "text": {
-        "en": "For a working fuel-burning engine with clear exhaust, run the engine and heater for about {run} minutes each hour with a window slightly open. This schedule does not apply to electric cars. Without heat, wrap up in extra clothes and blankets.",
-        "ru": "Исправный двигатель внутреннего сгорания при свободном выхлопе и печку включайте примерно на {run} минут в час, слегка приоткрыв окно. Этот режим не относится к электромобилям. Без обогрева укутайтесь в дополнительную одежду и одеяла."
+        "en": "Only with a working and unobstructed exhaust, run the fuel-burning engine and heater for about {run} minutes each hour with a window slightly open. This schedule does not apply to electric cars.",
+        "ru": "Только при исправной и свободной выхлопной системе включайте топливный двигатель и отопитель примерно на {run} минут каждый час, слегка приоткрыв окно. Этот режим не относится к электромобилям."
       },
       "support": [
         {
@@ -154,13 +158,17 @@
         {
           "source": "nwssurvival",
           "passage": "In vehicles, staying warm"
+        },
+        {
+          "source": "wisdot",
+          "passage": "Working exhaust system"
         }
       ]
     },
     {
       "text": {
-        "en": "Headache, dizziness or nausea? Turn off the engine. Get fresh air and emergency medical help immediately. Carbon monoxide poisoning needs hospital assessment. See the card “Carbon monoxide”.",
-        "ru": "Болит или кружится голова, тошнит? Заглушите двигатель. Обеспечьте приток свежего воздуха и срочно вызовите медицинскую помощь. При отравлении угарным газом нужен осмотр в больнице. См. карточку «Угарный газ»."
+        "en": "Headache, dizziness or nausea? Stop the engine. Get into fresh air immediately and call emergency services. Carbon monoxide poisoning needs hospital assessment. See the card “Carbon monoxide”.",
+        "ru": "Болит или кружится голова, тошнит? Заглушите двигатель. Немедленно выйдите на свежий воздух и вызовите экстренную службу. При отравлении угарным газом нужен осмотр в больнице. См. карточку «Угарный газ»."
       },
       "support": [
         {

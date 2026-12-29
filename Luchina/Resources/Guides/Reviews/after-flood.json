@@ -1,5 +1,5 @@
 {
-  "content": "0b0c329b1e121fe7",
+  "content": "3da267f3b7d9221f",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1068,6 +1068,48 @@
           "resolution": "Extended the wound warning using the full CDC floodwater page."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0b0c329b1e121fe7",
+      "findings": [
+        {
+          "text": "Steps 7 and 11 (cdcreenter): Explicitly prohibit fuel-powered equipment in partially enclosed spaces, including porches and carports. Repeat the 20-foot clearance from doors, windows and vents in step 11.",
+          "resolution": "The equipment instruction now excludes porches and carports. The later generator instruction repeats the clearance."
+        },
+        {
+          "text": "Steps 7 and 12 (cdcfloodwater): In both languages, instruct users to wash exposed skin and wounds with soap and clean water immediately after floodwater contact, rather than waiting until cleanup ends.",
+          "resolution": "Added immediate washing of exposed skin and wounds before cleanup ends."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "76bfc9bd0cb8924a",
+      "findings": [
+        {
+          "text": "Steps 1–7 (EN/RU, cdcreenter, cdccleansafe): Move the mould respirator, goggles and gloves instructions before the first entry to open windows. The card already tells readers to assume mould is present.",
+          "resolution": "Moved protective equipment before the first entry."
+        },
+        {
+          "text": "Step 6 (RU, afterwater): Require confirmation that utilities are safe before switching them back on. «Вызовите ... для проверки» only requires calling a specialist, not waiting for clearance.",
+          "resolution": "Both languages now require safety confirmation before reconnection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3da267f3b7d9221f",
+      "findings": []
     }
   ],
   "decision": null

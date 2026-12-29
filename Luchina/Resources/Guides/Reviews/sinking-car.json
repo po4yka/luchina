@@ -1,5 +1,5 @@
 {
-  "content": "13a794afdf2b2015",
+  "content": "1f84377d7ac9170f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -21,6 +21,27 @@
           "resolution": "The instruction now helps children toward the surface."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "13a794afdf2b2015",
+      "findings": [
+        {
+          "text": "Step 1 (glass, driver): Both languages put releasing all passengers before opening a window. Open the window immediately on hitting water to preserve the escape route before external pressure prevents opening.",
+          "resolution": "The prompt now opens the window immediately with release of the driver belt, before helping passengers."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1f84377d7ac9170f",
+      "findings": []
     }
   ],
   "decision": null

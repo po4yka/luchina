@@ -1,5 +1,5 @@
 {
-  "content": "540de41f14593d64",
+  "content": "e238d72e77217465",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -871,6 +871,44 @@
           "resolution": "Warm drinks now explicitly exclude caffeine and alcohol."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "540de41f14593d64",
+      "findings": [
+        {
+          "text": "Step 2 (cdcstranded, winterready): Include memory loss among hypothermia warning signs and explicitly tell users to act immediately. Both languages currently direct them to another card without conveying urgency.",
+          "resolution": "Added memory loss and the need for immediate action."
+        },
+        {
+          "text": "Step 6 (winterready): Add working carbon monoxide detectors on every level of the home to the indoor heating safety instructions.",
+          "resolution": "Added the detector requirement on each level."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "19ab0c1f49287c48",
+      "findings": [
+        {
+          "text": "Steps 2 and 8 (EN/RU, cdcstranded): Remove the requirement for persistent shivering before going indoors. Shivering is already a hypothermia warning sign requiring immediate action.",
+          "resolution": "Any shivering prompts going indoors immediately."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e238d72e77217465",
+      "findings": []
     }
   ],
   "decision": null

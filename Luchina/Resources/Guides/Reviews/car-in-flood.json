@@ -1,5 +1,5 @@
 {
-  "content": "26bbd7bf649a0cf0",
+  "content": "666caedf347efd70",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -251,6 +251,109 @@
         {
           "text": "Steps 5–6 (EN/RU, lfbflood): The light, horn, shouting and emergency-call sequence lacks a substantive excerpt. Verify the instructions and whether signaling should precede calling.",
           "resolution": "The trapped step now calls first. London Fire Brigade supports signalling with lights and the horn."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "26bbd7bf649a0cf0",
+      "findings": [
+        {
+          "text": "Step 1 (glass, driver): Open the side window immediately upon entering deep water, before spending time freeing children. Water pressure can prevent opening it later. Then release passengers and send children out first.",
+          "resolution": "Houston Police specify opening the window as soon as possible. The opening now pairs window opening with releasing the driver belt before helping passengers."
+        },
+        {
+          "text": "Steps 3–4 (nwsroof): Put the fast-current exception before the general exit instruction in both languages. If trapped in rapidly moving water, stay inside unless water rises inside, then climb onto the roof and call emergency services.",
+          "resolution": "The fast-current instruction precedes the dry-ground exit, which applies only in still water."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7f9788e4631ce18a",
+      "findings": [
+        {
+          "text": "Step 4 (EN/RU, driver, glass, nwsroof): Put the sinking-car exception before the instruction to stay inside. Readers using the fast-current shortcut could delay opening a window until water pressure prevents escape.",
+          "resolution": "The shortcut starts with the sinking exception."
+        },
+        {
+          "text": "Step 5 (EN/RU, driver, glass, nwsroof): Qualify the «Trapped» shortcut so that immediate window escape for a sinking car or roof escape for rising cabin water takes priority over calling, operating lights and sounding the horn.",
+          "resolution": "The trapped route prioritises escape before calling or signalling."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f388eaab3d71dac5",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 (driver, glass): Do not wait for visible sinking after plunging into deep water. Open a side window immediately on entering deep water, before water pressure prevents it from opening.",
+          "resolution": "The window action now starts on a plunge into deep water without waiting for visible sinking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c1f4eea310518256",
+      "findings": [
+        {
+          "text": "Steps 4–5 (driver, glass, nwsroof): Both languages give conflicting priorities if a trapped car is sinking with water rising inside. Make immediate window escape the explicit priority for a sinking car and reserve the roof instruction for a trapped, non-sinking car.",
+          "resolution": "Both shortcuts now give a sinking vehicle priority. The roof branch explicitly requires a trapped vehicle that is not sinking."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9ebc75cce0810c8c",
+      "findings": [
+        {
+          "text": "Steps 2–3 (driver, glass, nwsroof): Both languages can direct occupants of a stopped, sinking car to the roof or to wait for dry ground. Put immediate side-window escape first and explicitly restrict the other instructions to non-sinking cars.",
+          "resolution": "Give immediate window escape priority at the stopped-car shortcut. Limit the roof and dry-ground instructions to cars that are not sinking (driver, nwsroof)."
+        },
+        {
+          "text": "Step 4 (driver, glass): The fast-current shortcut skips the instruction to undo seat belts before escaping a sinking car. Include belt release, immediate window opening and children-first escape in this step in both languages.",
+          "resolution": "Repeat belt release, immediate window opening and children-first exit at the fast-current shortcut (driver, glass)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2dfd82e2a30630ad",
+      "findings": [
+        {
+          "text": "Step 2 (driver, glass): In both languages, opening the window comes after unbuckling everyone. For a sinking car, open the side window immediately after releasing your own belt, before freeing passengers, as steps 1 and 4 instruct.",
+          "resolution": "Open the window immediately after releasing the driver’s belt and before freeing passengers at the stopped-car shortcut (driver)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "666caedf347efd70",
+      "findings": [
+        {
+          "text": "Steps 3–5 (EN/RU, nwsroof, driver): Distinguish a vehicle plunging into deep water from one trapped in fast floodwater. The repeated instruction to escape through a window if sinking could send occupants into the current when water rises inside a trapped vehicle. Direct them onto the roof in that situation.",
+          "resolution": "Checked the final English and Russian text against nwsroof and driver. Steps 3, 4 and 5 already direct people onto the roof when water rises in a trapped car that is not sinking. Step 4 names a plunge into deep water separately. Keep the window exit for a sinking vehicle."
         }
       ]
     }

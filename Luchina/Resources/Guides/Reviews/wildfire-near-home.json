@@ -1,5 +1,5 @@
 {
-  "content": "9f87a1d49ba44bf4",
+  "content": "2c86504cd16f70aa",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -580,6 +580,44 @@
           "resolution": "Added CDC ash protection. The return restriction remains in the previous step."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9f87a1d49ba44bf4",
+      "findings": [
+        {
+          "text": "Step 1 (ut, ucanr): Advise leaving early while a safe route remains if the location or escape route may become compromised. Waiting for nearby flames or an evacuation order can leave people trapped.",
+          "resolution": "The trigger now includes an escape route that could be blocked."
+        },
+        {
+          "text": "Step 2 (sa): Specify a shelter room with two exits, including one directly outdoors, whenever possible. A single blocked exit can trap occupants if the building catches fire.",
+          "resolution": "Added two exits where possible with a direct outdoor route per South Australian guidance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "54ad26a5e66bf3a3",
+      "findings": [
+        {
+          "text": "Step 11 (cleanup): Add protective goggles and specify a properly fitted NIOSH-approved N95 respirator in both languages to prevent eye and respiratory exposure during ash cleanup.",
+          "resolution": "Added goggles, proper fit and the respirator type to text and speech."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2c86504cd16f70aa",
+      "findings": []
     }
   ],
   "decision": null

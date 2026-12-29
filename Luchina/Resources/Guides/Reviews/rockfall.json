@@ -1,5 +1,5 @@
 {
-  "content": "56960b6ef202932b",
+  "content": "18cedbf5254dd17f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,6 +17,27 @@
           "resolution": "The final step now reports all rockfalls from safety."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "56960b6ef202932b",
+      "findings": [
+        {
+          "text": "Steps 1–2 (rock): Add the separate instruction for witnesses on the valley floor to move away from the cliff immediately. Waiting for rocks to stop applies to people sheltering near the cliff base or talus slope.",
+          "resolution": "Added immediate movement away for witnesses on the valley floor as a separate case."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "18cedbf5254dd17f",
+      "findings": []
     }
   ],
   "decision": null

@@ -1,5 +1,5 @@
 {
-  "content": "0eaaa4654adbb640",
+  "content": "5c7e8b647e8f663f",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -184,6 +184,100 @@
           "resolution": "The initial check includes severe bleeding and assigns control to a helper while CPR starts."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0eaaa4654adbb640",
+      "findings": [
+        {
+          "text": "Step 5 (bls): In both languages, explicitly require unresponsiveness AND absent or abnormal breathing before starting CPR. The separate breathing instruction could prompt CPR on a responsive person.",
+          "resolution": "The CPR trigger now requires both unresponsiveness and abnormal breathing."
+        },
+        {
+          "text": "Step 3 (avsig): Add signal-search spacing in both languages. Keep zigzag passes or parallel searchers about 40 metres apart and about 20 metres from debris edges to avoid missing a signal.",
+          "resolution": "Added the approximate strip and edge spacing from Avalanche.org as separate source values."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4d2a7b75f206e714",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU, avsig, comprescue): Specify that the 40 m and 20 m spacing applies only to transceiver signal acquisition. Follow the signal to locate the victim before probing. Do not imply that these distances apply to probe-only searches.",
+          "resolution": "Limited the spacing to signal searches and restored following the signal before probing."
+        },
+        {
+          "text": "Step 5 (EN/RU, avpat, rcuk): Tell a lone rescuer to control life-threatening bleeding immediately when the casualty is breathing normally. The current instruction assigns bleeding control only to a helper.",
+          "resolution": "Added immediate control for a lone helper with a normally breathing casualty."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f89220a1c2507216",
+      "findings": [
+        {
+          "text": "Step 3 (avsig): Explicitly switch every rescuer’s transceiver from transmit to search before the signal search, including the person calling for help. A transmitting rescuer can misdirect the search.",
+          "resolution": "Specified switching every rescuer from transmit to search before the signal search."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7982d8f57bcbf8cc",
+      "findings": [
+        {
+          "text": "Step 5 (rcuk, avpat): Both languages limit immediate bleeding control by a lone rescuer to normal breathing. Include responsive casualties with abnormal breathing so severe bleeding is not left untreated.",
+          "resolution": "The lone helper now controls life-threatening bleeding immediately whenever CPR is not indicated."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "57ac07cf4bb2a992",
+      "findings": [
+        {
+          "text": "Step 3 (avsig): In both languages, specify a maximum of 40 metres between the widest parts of a solo zigzag. Approximate spacing can leave gaps in signal coverage.",
+          "resolution": "Distinguish the maximum solo zigzag spacing from the approximate spacing between rescuers (avsig)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "931a69c71c5bf45d",
+      "findings": [
+        {
+          "text": "Step 3 (avsig): Warn that electronic devices, including phones used to call for rescue, can interfere with transceiver searches. Keep potential interference away from searching transceivers.",
+          "resolution": "Add a warning about interference from phones and other electronics during the signal search (avsig)."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "5c7e8b647e8f663f",
+      "findings": []
     }
   ],
   "decision": null

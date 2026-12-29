@@ -1,5 +1,5 @@
 {
-  "content": "8d0b9ef4bff48b8f",
+  "content": "222e5692f8671f25",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -208,6 +208,27 @@
           "resolution": "Approaching debris triggers immediate sturdy cover and the evacuation route must be safe."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8d0b9ef4bff48b8f",
+      "findings": [
+        {
+          "text": "Steps 1–2 (slides, cdcls): Both languages give conflicting instructions when debris is approaching. Distinguish immediate sturdy cover for incoming rocks from evacuation to high ground when a safe escape route remains.",
+          "resolution": "The text now distinguishes a building already hit, incoming rocks and a safe route before impact."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "222e5692f8671f25",
+      "findings": []
     }
   ],
   "decision": null

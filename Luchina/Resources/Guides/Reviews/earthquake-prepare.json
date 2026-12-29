@@ -1,5 +1,5 @@
 {
-  "content": "0cb91bd5eb723ea7",
+  "content": "34ecae0537a3e3b7",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -424,6 +424,40 @@
           "resolution": "Added a seated option as in CDC guidance and a separate local rehearsal in Kyrgyzstan."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "0cb91bd5eb723ea7",
+      "findings": [
+        {
+          "text": "Step 3 (cdceq, cdceqduring): Specify that the drill includes getting under nearby sturdy cover and holding on until shaking stops. Both languages omit the duration and leave getting underneath implicit.",
+          "resolution": "Added the position under nearby cover and duration of the hold to the drill."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f5efbe64de01c0b0",
+      "findings": [
+        {
+          "text": "Step 3 (RU, cdceq, cdceqduring): Replace «пригнитесь» with «опуститесь на четвереньки» where able. Practising a standing crouch does not provide the prescribed protection against being knocked down.",
+          "resolution": "Specified hands and knees where able."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "34ecae0537a3e3b7",
+      "findings": []
     }
   ],
   "decision": null

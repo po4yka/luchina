@@ -1,5 +1,5 @@
 {
-  "content": "1507395d91773d4e",
+  "content": "29caeb1478bca4a8",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -29,6 +29,27 @@
           "resolution": "Added low beams, generous washer fluid and the dry wiper warning. Removed the slippery road assertion."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "1507395d91773d4e",
+      "findings": [
+        {
+          "text": "Step 1 (ashhealth): Both languages omit switching off heating, air conditioning and fans and closing fireplace and woodstove dampers to prevent ash and gases entering the shelter.",
+          "resolution": "Added shutdown of heating, cooling and fans. Limited damper closure to unused, cold fireplaces and stoves."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "29caeb1478bca4a8",
+      "findings": []
     }
   ],
   "decision": null

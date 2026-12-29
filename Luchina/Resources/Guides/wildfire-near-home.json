@@ -129,6 +129,12 @@
       "unit": "metre",
       "source": "bc",
       "quote": "Store fire wood 10 metres or more from the house"
+    },
+    "exits": {
+      "amount": 2,
+      "unit": "count",
+      "source": "sa",
+      "quote": "has two exits"
     }
   },
   "title": {
@@ -146,8 +152,8 @@
   "steps": [
     {
       "text": {
-        "en": "Evacuate immediately if ordered or if fire is close and you have a safe route. Do not delay for belongings. If cut off, call emergency services, give your exact location and take shelter immediately.",
-        "ru": "При приказе об эвакуации или близком огне сразу уходите, пока путь безопасен. Не задерживайтесь ради вещей. Если выход отрезан, звоните в экстренную службу, точно укажите место и немедленно укройтесь."
+        "en": "Leave early while your route is safe if fire could threaten you or block your exit. Evacuate immediately when ordered. Do not delay for belongings. If cut off, call emergency services, give your location and take shelter now.",
+        "ru": "Если огонь угрожает вам или может отрезать путь, уходите заранее, пока безопасно. По приказу об эвакуации уходите сразу. Не задерживайтесь ради вещей. Если путь отрезан, вызовите помощь, укажите место и немедленно укройтесь."
       },
       "support": [
         {
@@ -220,8 +226,8 @@
     },
     {
       "text": {
-        "en": "If cut off, shelter in the strongest building available. Call for help, give your location and turn lights on. Shut doors and windows. If possible, seal edges with wet towels. Stay low on the side away from the fire.",
-        "ru": "Если путь отрезан, укройтесь в самом прочном доступном здании. Вызовите помощь, назовите место и включите свет. Закройте двери и окна. Если можете, проложите щели мокрыми полотенцами. Держитесь ближе к полу на дальней от огня стороне."
+        "en": "If cut off, shelter in the strongest building available. Call for help, give your location and turn lights on. Shut doors and windows. If possible, seal edges with wet towels. Stay low on the side away from the fire. If possible, choose a room with {exits} exits, one directly outdoors.",
+        "ru": "Если путь отрезан, укройтесь в самом прочном доступном здании. Вызовите помощь, назовите место и включите свет. Закройте двери и окна. Если можете, проложите щели мокрыми полотенцами. Держитесь ближе к полу на дальней от огня стороне. Если возможно, выберите комнату, где есть {exits} выхода, один прямо на улицу."
       },
       "support": [
         {
@@ -251,6 +257,10 @@
         {
           "source": "sl",
           "passage": "If trapped"
+        },
+        {
+          "source": "sa",
+          "passage": "Sheltering during a bushfire"
         }
       ]
     },
@@ -399,8 +409,8 @@
     },
     {
       "text": {
-        "en": "To clean up, wear long sleeves and trousers, work gloves, shoes with thick soles and a respirator. Wet the rubble so that there is less dust.",
-        "ru": "Для уборки наденьте одежду с длинными рукавами, длинные брюки, рабочие перчатки, обувь на толстой подошве и респиратор. Смочите обломки, чтобы было меньше пыли."
+        "en": "For ash cleanup wear goggles, long sleeves, trousers, work gloves, thick-soled shoes and a snug NIOSH-approved N{mask} respirator. Dampen debris to limit dust.",
+        "ru": "Для уборки золы наденьте защитные очки, одежду с длинными рукавами, брюки, рабочие перчатки, обувь на толстой подошве и плотно прилегающий респиратор N{mask} с одобрением NIOSH. Смочите обломки, чтобы уменьшить пыль."
       },
       "support": [
         {
@@ -410,8 +420,16 @@
         {
           "source": "cleanup",
           "passage": "Protect yourself from ash"
+        },
+        {
+          "source": "niosh",
+          "passage": "Respirators for wildfire smoke"
         }
-      ]
+      ],
+      "speech": {
+        "en": "For ash cleanup wear goggles, long sleeves, trousers, work gloves, thick-soled shoes and a snug NIOSH-approved N {mask} respirator. Dampen debris to limit dust.",
+        "ru": "Для уборки золы наденьте защитные очки, одежду с длинными рукавами, брюки, рабочие перчатки, обувь на толстой подошве и плотно прилегающий респиратор эн {mask} с одобрением NIOSH. Смочите обломки, чтобы уменьшить пыль."
+      }
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "content": "37ba77ffce323b2b",
+  "content": "00dfc7eaafb2e7f1",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -552,6 +552,40 @@
           "resolution": "Removed the lowering instruction. The walker and wheelchair step now follows the lock, cover and hold sequence."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "37ba77ffce323b2b",
+      "findings": [
+        {
+          "text": "Step 10 (nwstsnow): Add the official tsunami warning as an independent evacuation trigger in hazard zones and low coastal areas. In both languages, tell users to stay out until officials confirm safety.",
+          "resolution": "Added the official warning trigger and the restriction until clearance."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d12115e6744991b6",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 (KG, EN/RU, kgquake): Resolve the conflict between leaving a private house or ground floor and the unconditional instruction to stay in bed. Give locally consistent instructions for occupants who can leave.",
+          "resolution": "Added a Kyrgyz variant for the bed step. The floor instruction applies if the person can leave."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "00dfc7eaafb2e7f1",
+      "findings": []
     }
   ],
   "decision": null

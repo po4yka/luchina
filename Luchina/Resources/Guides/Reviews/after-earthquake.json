@@ -1,5 +1,5 @@
 {
-  "content": "03fb672e7d65b652",
+  "content": "f474bbbd2418efc0",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -516,6 +516,48 @@
           "resolution": "Georgia now has a separate water instruction for both sources."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "03fb672e7d65b652",
+      "findings": [
+        {
+          "text": "Step 1 (nwstsnow, cdceqafter): In both languages, direct anyone at the waterfront to high ground or inland after any shaking, and require immediate evacuation on an official tsunami warning. The Georgia variant also omits natural warning signs.",
+          "resolution": "The first step now specifies high ground or inland after any shaking at the waterfront. The Georgian text includes natural and official warnings."
+        },
+        {
+          "text": "Step 4 (cdceqduring): Both languages tell people outdoors only to stay outside. Direct them away from buildings, trees and wires into open space, then down low until shaking stops.",
+          "resolution": "Added the route to open ground and protection until shaking stops."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "d512b3dba9290600",
+      "findings": [
+        {
+          "text": "Steps 1 and 4 (RU, cdceqduring): Replace «пригнитесь» with «опуститесь на четвереньки» where able. Merely bending forward leaves the reader at risk of being knocked down.",
+          "resolution": "Added the hands and knees position where able."
+        },
+        {
+          "text": "Step 4 (EN/RU, cdceqduring): Explicitly instruct wheelchair users to protect their head and neck after locking the wheels. Locking alone leaves them exposed to falling objects.",
+          "resolution": "Wheelchair users now have explicit head and neck protection."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f474bbbd2418efc0",
+      "findings": []
     }
   ],
   "decision": null

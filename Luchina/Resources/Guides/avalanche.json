@@ -93,6 +93,18 @@
       "unit": "count",
       "source": "readyav",
       "quote": "slopes steeper than 30 degrees"
+    },
+    "strip": {
+      "amount": 40,
+      "unit": "metre",
+      "source": "avsig",
+      "quote": "approximately 40 meters between transects"
+    },
+    "edge": {
+      "amount": 20,
+      "unit": "metre",
+      "source": "avsig",
+      "quote": "20 meters from the flanks of the debris"
     }
   },
   "title": {
@@ -191,8 +203,8 @@
     },
     {
       "text": {
-        "en": "Search below the last sighting. Look for visible clues. Switch all transceivers to search. Alone, zigzag across the debris. In a group, search in parallel strips. Use a probe to locate the person and measure depth. Without a transceiver, search with the probe.",
-        "ru": "Ищите ниже места исчезновения. Осмотрите поверхность снега. Переключите все датчики на поиск. В одиночку идите зигзагом поперёк выноса, группой обследуйте параллельные полосы. Щупом определите место и глубину. Без датчика ищите щупом."
+        "en": "Search below the last sighting. Check the surface. Switch all rescuers’ transceivers to search, including the caller’s. Keep phones and other electronics away from searching transceivers to prevent interference. For signal search, zigzag alone with gaps of at most {strip} metres at the widest points. In a team, search parallel strips about {strip} metres apart. Keep about {edge} metres from the edges. Follow the signal, then probe for position and depth. Without a transceiver, search with a probe.",
+        "ru": "Ищите ниже места исчезновения. Осмотрите снег. Переключите на поиск датчики всех спасателей, включая того, кто звонит. Держите телефоны и другую электронику подальше от датчиков, чтобы избежать помех. Для поиска сигнала в одиночку идите зигзагом с промежутками не более {strip} метров в самых широких местах. В группе идите параллельно примерно через {strip} метров. Отступайте от краёв примерно на {edge} метров. Следуйте сигналу, затем уточните место и глубину щупом. Без датчика ищите щупом."
       },
       "support": [
         {
@@ -214,6 +226,10 @@
         {
           "source": "avsig",
           "passage": "Single searcher and multiple searchers"
+        },
+        {
+          "source": "avsig",
+          "passage": "Electronic interference from electronic devices"
         }
       ]
     },
@@ -231,8 +247,8 @@
     },
     {
       "text": {
-        "en": "Clear the mouth and nose. Check response, breathing and severe bleeding immediately. Have a helper control severe bleeding. If unresponsive, ensure help is on the way. If breathing is abnormal or absent, start CPR now. Gasps are not normal breathing. Follow the dispatcher.",
-        "ru": "Очистите рот и нос. Сразу проверьте реакцию, дыхание и сильное кровотечение. Поручите помощнику остановить сильное кровотечение. Если человек не реагирует, убедитесь, что помощь вызвана. При отсутствии нормального дыхания сразу начинайте СЛР. Судорожные вздохи не считаются нормальным дыханием. Следуйте указаниям диспетчера."
+        "en": "Clear the mouth and nose. Check response, breathing and severe bleeding. Ensure rescue was called. If unresponsive and not breathing normally, start CPR now. Gasps are abnormal. Ask a helper to stop severe bleeding immediately. If alone and CPR is not needed, stop severe bleeding now.",
+        "ru": "Очистите рот и нос. Проверьте реакцию, дыхание и сильное кровотечение. Убедитесь, что помощь вызвана. Нет реакции и нормального дыхания — сразу начинайте СЛР. Судорожные вздохи не норма. Поручите помощнику сразу остановить сильное кровотечение. Если вы одни и СЛР не нужна, немедленно остановите сильное кровотечение."
       },
       "support": [
         {

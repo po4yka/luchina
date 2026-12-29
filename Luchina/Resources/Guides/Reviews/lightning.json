@@ -1,5 +1,5 @@
 {
-  "content": "58421957ba57c2c0",
+  "content": "107a99dff9225e94",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -246,6 +246,31 @@
           "resolution": "Added the injury check for normal breathing."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "58421957ba57c2c0",
+      "findings": [
+        {
+          "text": "Step 2 (ltgmyth, hit): Both languages prohibit moving anyone with bleeding or a possible fracture even under continued lightning threat. Direct rescuers to move themselves and the victim to safety when possible.",
+          "resolution": "The instruction limits movement to escaping danger and directs the reader to the detailed strike guide."
+        },
+        {
+          "text": "Step 2 (hit, bls): Russian «вызовите помощь» does not explicitly require an emergency call. Specify calling emergency services immediately.",
+          "resolution": "Both versions specify an immediate emergency call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "107a99dff9225e94",
+      "findings": []
     }
   ],
   "decision": null

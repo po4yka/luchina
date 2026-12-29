@@ -1,5 +1,5 @@
 {
-  "content": "3aa5d35f1d90eef1",
+  "content": "752600c48fd819c3",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -455,6 +455,27 @@
           "resolution": "The driving step specifies leaving the roadway safely before stopping."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3aa5d35f1d90eef1",
+      "findings": [
+        {
+          "text": "Steps 1 and 6 (nwsroof): Both languages defer moving upward until flooding traps occupants. Tell people in flood-prone areas to move to higher ground immediately when flooding threatens.",
+          "resolution": "Moved the high-ground instruction to the start for a flood threat."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "752600c48fd819c3",
+      "findings": []
     }
   ],
   "decision": null

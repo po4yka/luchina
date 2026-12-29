@@ -1,5 +1,5 @@
 {
-  "content": "e78374f28f496eaf",
+  "content": "4a0f9bfcf5a2dcae",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -33,6 +33,27 @@
           "resolution": "Removed the ambiguous debris wording in both versions."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "e78374f28f496eaf",
+      "findings": [
+        {
+          "text": "Steps 1–3 (park, ucanr): Separate the shelter choices before directing trapped people to open ground. Use an accessible solid building when available and reserve lying face down outdoors for people without shelter.",
+          "resolution": "Put a sturdy building before open ground. The outdoor position applies only without shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4a0f9bfcf5a2dcae",
+      "findings": []
     }
   ],
   "decision": null

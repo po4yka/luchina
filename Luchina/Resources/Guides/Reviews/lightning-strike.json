@@ -1,5 +1,5 @@
 {
-  "content": "3151c63336f52a88",
+  "content": "a00b90d47c890877",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -25,6 +25,31 @@
           "resolution": "Normal breathing now prompts an injury check regardless of responsiveness."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "3151c63336f52a88",
+      "findings": [
+        {
+          "text": "Step 2 (bls): Explicitly instruct rescuers untrained in rescue breaths to perform continuous chest compressions for adults. Both languages leave their CPR action unspecified.",
+          "resolution": "Added continuous compressions for untrained helpers treating an adult. The action remains conditional on response and breathing."
+        },
+        {
+          "text": "Step 3 (hit, rcuk): The blanket prohibition on moving anyone with bleeding or a suspected fracture could prevent escape from ongoing danger. Distinguish unnecessary movement from emergency relocation when the scene remains unsafe.",
+          "resolution": "Retained CDC precautions on movement with injury. The exception is limited to escape from immediate danger, with dispatcher involvement."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "a00b90d47c890877",
+      "findings": []
     }
   ],
   "decision": null

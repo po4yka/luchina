@@ -1,5 +1,5 @@
 {
-  "content": "2cfea8406269db54",
+  "content": "7db092cbd80a754e",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -13,6 +13,40 @@
           "resolution": "Repeated air pocket creation after burial, including the roles of both arms."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2cfea8406269db54",
+      "findings": [
+        {
+          "text": "Step 3 (caught, comprescue): Make calling emergency services or sending SOS as soon as possible explicit, including for people who escape burial. The current wording ties the call to being buried.",
+          "resolution": "Added a call or SOS after escape as well as after burial."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "dbcceb9ee1db94e6",
+      "findings": [
+        {
+          "text": "Step 3 (EN/RU, comprescue): If companions are missing, explicitly direct survivors to begin a safe search immediately without delaying it for the emergency call. The current instruction ends with reporting missing people.",
+          "resolution": "The last step now starts the safe companion search without delaying it for the call."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "7db092cbd80a754e",
+      "findings": []
     }
   ],
   "decision": null

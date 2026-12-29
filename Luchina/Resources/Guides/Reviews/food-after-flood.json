@@ -1,5 +1,5 @@
 {
-  "content": "8cec70a93468999b",
+  "content": "c7e66c5abfe72f5d",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -386,6 +386,31 @@
       "version": 1,
       "date": "2026-12-29",
       "content": "ac5f9673c586c7a4",
+      "findings": []
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "8cec70a93468999b",
+      "findings": [
+        {
+          "text": "Step 1 (foodafter, foodpower): Replace the vague loss-of-refrigeration condition with explicit discard limits for perishables: 4 hours in a refrigerator without power or another cold source, or 2 hours at room temperature, reduced to 1 hour above 90°F (32°C).",
+          "resolution": "Kept the separate linked cold-chain guide for outage limits. Flood exposure overrides storage time. A safe refrigeration interval does not make food exposed to floodwater safe."
+        },
+        {
+          "text": "Step 3 (foods, water): Explicitly exclude bottled water exposed to floodwater and require flooded wells to be tested and disinfected after waters recede. Both languages leave these water-source hazards unclear.",
+          "resolution": "Added the bottled-water exclusion and well testing and disinfection from FDA."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c7e66c5abfe72f5d",
       "findings": []
     }
   ],

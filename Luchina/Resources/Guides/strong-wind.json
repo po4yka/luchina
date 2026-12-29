@@ -79,8 +79,8 @@
   "steps": [
     {
       "text": {
-        "en": "If told to evacuate, leave now. Otherwise use a sturdy building. Choose a small interior room on the lowest safe floor, away from glass. Avoid basements if flooding is possible. For a tornado, use the tornado guide.",
-        "ru": "При распоряжении об эвакуации сразу уходите. Иначе укройтесь в прочном здании в небольшой внутренней комнате на самом низком безопасном этаже, подальше от стекла. Если возможно затопление, избегайте подвала. При смерче откройте карточку о смерче."
+        "en": "If flooding threatens, move to high ground now. If told to evacuate, leave now. Otherwise use a sturdy building. Choose a small interior room on the lowest safe floor, away from glass. Avoid basements if flooding is possible. For a tornado, use the tornado guide.",
+        "ru": "При угрозе затопления сразу уходите на возвышенность. При распоряжении об эвакуации сразу уходите. Иначе укройтесь в прочном здании в небольшой внутренней комнате на самом низком безопасном этаже, подальше от стекла. Если возможно затопление, избегайте подвала. При смерче откройте карточку о смерче."
       },
       "support": [
         {
@@ -102,6 +102,10 @@
         {
           "source": "tornado",
           "passage": "During a tornado"
+        },
+        {
+          "source": "nwsroof",
+          "passage": "Higher ground"
         }
       ],
       "links": [

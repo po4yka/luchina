@@ -1,5 +1,5 @@
 {
-  "content": "f9954764bc4c8a1d",
+  "content": "da87bfdd5e5ad273",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -340,6 +340,44 @@
           "resolution": "NWS names pushing a car and shovelling heavy snow as examples of overexertion."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "f9954764bc4c8a1d",
+      "findings": [
+        {
+          "text": "Steps 1 and 3–4 (wisdot, cdcstranded): Require a functioning, unobstructed exhaust system before running the engine for heat. A working engine and a snow-free tailpipe alone do not establish exhaust safety.",
+          "resolution": "Both engine steps now require a functioning and unobstructed exhaust system."
+        },
+        {
+          "text": "Step 1 (wisdot): Tell occupants to remain buckled while sheltering in the stranded vehicle. Both languages omit this protection.",
+          "resolution": "Added the Wisconsin seat belt instruction."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ff934fd0016528e",
+      "findings": [
+        {
+          "text": "Step 5 (RU, co, nwssurvival): Replace «Обеспечьте приток свежего воздуха» with an explicit instruction to get into fresh air immediately. The current wording could lead someone with suspected carbon monoxide poisoning to remain in the contaminated cabin.",
+          "resolution": "Both languages now specify immediate fresh air and emergency help."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "da87bfdd5e5ad273",
+      "findings": []
     }
   ],
   "decision": null

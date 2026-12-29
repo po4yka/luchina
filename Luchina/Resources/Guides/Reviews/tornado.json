@@ -1,5 +1,5 @@
 {
-  "content": "2d4b080973cb69de",
+  "content": "4ce12b2654deda8c",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -17,6 +17,27 @@
           "resolution": "Included the low-ground option with traffic and flood exclusions. The NWS gives it as an alternative."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "2d4b080973cb69de",
+      "findings": [
+        {
+          "text": "Step 3 (tornado): Russian «идите туда» suggests leaving the vehicle and walking. Specify driving to the nearest safe shelter when reachable, as recommended by the source.",
+          "resolution": "Russian and English now specify driving to reachable safe shelter."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "4ce12b2654deda8c",
+      "findings": []
     }
   ],
   "decision": null

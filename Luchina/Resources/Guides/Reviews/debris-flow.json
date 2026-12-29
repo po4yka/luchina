@@ -1,5 +1,5 @@
 {
-  "content": "c9730cca7bd29f1a",
+  "content": "9c2c47948bea4746",
   "checks": [
     {
       "vendor": "OpenAI",
@@ -41,6 +41,31 @@
           "resolution": "The Russian text covers the whole area and subsequent surges."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "c9730cca7bd29f1a",
+      "findings": [
+        {
+          "text": "Step 1 (cdcls): In both languages, direct people to the nearest shelter as soon as rocks or debris approach, with cover under sturdy furniture if possible. Waiting until rocks are very close can cost escape time.",
+          "resolution": "Changed the trigger to approaching rocks. Named the nearest shelter and sturdy cover."
+        },
+        {
+          "text": "Step 4 (cdcls, slides): Explicitly instruct users to check for trapped or injured people from safety without entering the flow path. The Russian text also omits reporting trapped people specifically.",
+          "resolution": "Added the check from safety and explicit reporting of trapped and injured people."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-29",
+      "content": "9c2c47948bea4746",
+      "findings": []
     }
   ],
   "decision": null
