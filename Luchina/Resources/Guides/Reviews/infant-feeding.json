@@ -1,5 +1,5 @@
 {
-  "content": "0f4c54c28fcd7e71",
+  "content": "8da823d447e2e34a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -1003,6 +1003,88 @@
         {
           "text": "Steps 9–11 (EN/RU): The high-risk screen directs caregivers to mix and cool formula before they see the water-first measurement instructions. Put the exact label measurements and water-first sequence before the first mixing instruction to prevent incorrect concentration.",
           "resolution": "Step 9 puts the label amounts and water before powder in both display and speech before mixing. Step 11 retains the general rule."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "0f4c54c28fcd7e71",
+      "findings": [
+        {
+          "text": "Steps 1 and 8: The water advisory restrictions appear after cleaning and preparation instructions. Move them before step 2. Under a do-not-use advisory, avoid all tap-water contact, including washing. Follow local instructions for each advisory.",
+          "resolution": "Step 1 puts local restrictions before washing and distinguishes the two prohibitions."
+        },
+        {
+          "text": "Step 3: Unconditional advice to continue breastfeeding overlooks radiation emergencies in which officials advise temporary suspension. Follow radiation-specific instructions and use previously stored safe milk or ready-to-feed formula when advised.",
+          "resolution": "Step 3 now covers radiation warnings and safe alternatives. See CDC Infant Feeding for radiation emergencies."
+        },
+        {
+          "text": "Step 5: Cleaning instructions omit the need to clean reusable feeding equipment between uses and to use a clean measuring scoop and mixing container. Specify these precautions to prevent contamination.",
+          "resolution": "Step 5 specifies cleaning after use and a clean vessel and dry scoop. The CDC does not recommend washing a clean scoop."
+        },
+        {
+          "text": "Steps 7–8: Measuring concentrate water before boiling can change the dilution through evaporation. Boil and cool the water first, then measure the exact amount required by the label.",
+          "resolution": "Step 7 measures concentrate and water only after boiling and cooling the water."
+        },
+        {
+          "text": "Steps 7–10: The guide omits Health Canada's preference for sterile liquid formula for low-birth-weight infants who are not breastfed. Include this group when selecting formula, even if they do not meet the CDC age or prematurity criteria.",
+          "resolution": "Step 7 includes low birth weight in the preference for sterile liquids."
+        },
+        {
+          "text": "Step 9: The hot-water instruction covers all powdered products, including heat-sensitive medical formulas that cannot be prepared at 70°C. Exclude these products from the generic procedure and follow their specific preparation instructions.",
+          "resolution": "Step 9 excludes heat-sensitive products. Steps 10 and 11 also cover standard powders only."
+        },
+        {
+          "text": "Steps 9–11: Step 9 already directs caregivers to mix formula, but step 11 repeats the mixing instructions without excluding those who have completed them. Direct caregivers who mixed in step 9 straight to step 12 to prevent accidental double preparation or incorrect concentration.",
+          "resolution": "Step 9 skips both subsequent mixing steps. Step 11 excludes prepared feeds."
+        },
+        {
+          "text": "Step 10: The fallback water-treatment instruction can be read as permitting treated tap water during a do-not-drink or do-not-use advisory. Explicitly restrict this fallback to microbial contamination when local authorities permit the treatment.",
+          "resolution": "Step 10 restricts treatment to germs with local permission and retains both prohibitions."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "date": "2026-12-29",
+      "version": 1,
+      "content": "fd136fbd924213de",
+      "findings": [
+        {
+          "text": "Step 1: Both languages prohibit washing with potentially radioactive water. CDC radiation guidance permits tap or well water for washing people and feeding equipment unless officials prohibit it. Distinguish washing from formula preparation.",
+          "resolution": "Step 1 distinguishes official advice on washing from permission to use tap water in formula after a radiation release."
+        },
+        {
+          "text": "Step 3: The general expression and storage instructions also appear to apply during radiation exposure. Do not store or freeze milk expressed in the affected area during a radiation emergency. If officials advise stopping breastfeeding temporarily, express and discard the milk as directed.",
+          "resolution": "Step 3 covers expression and disposal and excludes storage after possible exposure."
+        },
+        {
+          "text": "Step 3: The radiation branch omits cleaning potentially contaminated formula packaging and feeding supplies before use. Wipe their exteriors with a damp cloth or clean towel before opening or using them.",
+          "resolution": "Step 3 specifies a damp cloth for containers and feeding supplies. See CDC clinical care."
+        },
+        {
+          "text": "Step 5: Washing in soapy water followed directly by sanitizing omits rinsing and drying. Disassemble reusable feeding items, wash them in a dedicated clean basin, rinse with fresh safe water, sanitize as required and air-dry completely.",
+          "resolution": "Step 5 covers all stages of cleaning in a separate basin."
+        },
+        {
+          "text": "Steps 5, 9 and 11: A clean, dry scoop is not necessarily the correct measure for the product. Specify the scoop supplied with that formula to prevent incorrect concentration.",
+          "resolution": "Step 5 requires the scoop for the product."
+        },
+        {
+          "text": "Steps 7–10: Low birth weight is identified as a risk in step 7 but omitted from the hot-water decision in step 9. This can direct a full-term, low-birth-weight infant aged two months or older to room-temperature mixing despite the cited Canadian risk guidance. Keep the applicable high-risk population consistent or distinguish the regional protocols.",
+          "resolution": "Step 9 distinguishes the US CDC criteria from the Canadian preference for sterile liquid and directs families to confirm powder use for low birth weight."
+        },
+        {
+          "text": "Steps 8–10: The unconditional boiling instruction does not clearly exempt safe bottled water for standard powder in lower-risk infants. This can leave caregivers without heat believing they cannot prepare formula despite having bottled water. Explicitly allow safe bottled water without boiling for this group under CDC guidance.",
+          "resolution": "Step 8 specifies when safe bottled water needs no boiling."
+        },
+        {
+          "text": "Step 9: The high-risk question has no explicit negative branch on the timer screen. Direct caregivers who answer no to step 10 before presenting the hot-water instructions and timer, and identify the remaining instructions as applying only to those who answer yes.",
+          "resolution": "Step 9 now routes a negative answer to the next step before the timer."
         }
       ]
     }
