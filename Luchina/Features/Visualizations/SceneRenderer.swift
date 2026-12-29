@@ -650,7 +650,7 @@ extension VisualScene {
                 shapes.weightSet[set].weights[index] = switch name {
                 case "ChestPress": figure.person.press
                 case "ChestRise": figure.person.breath
-                case "EyesClosed": max(figure.person.eyesClosed, 1.0 * down)
+                case "EyesClosed": max(figure.person.eyesClosed, 1.3 * down)
                 default: figure.person.expression[name] ?? BodyRig.adult.shapes[name].map { $0.weight(local[$0.joint].rotation) } ?? 0
                 }
             }
