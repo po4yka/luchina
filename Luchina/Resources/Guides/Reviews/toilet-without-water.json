@@ -99,6 +99,151 @@
           "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "76d6f9c5bf38daf9",
+      "findings": [
+        {
+          "text": "Scope, both, low: The scope limits the advice to a failure caused by lack of water or a sewerage failure. The source also covers a toilet that will not flush for other reasons.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, ru, low: The title «Туалет без воды» suggests a complete lack of water, while the English title specifies a lack of running water. The distinction matters because step 2 uses an alternative water supply.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, en, low: The phrase “at a neighbour, a friend” is grammatically incomplete and may confuse readers. The intended meaning is at a neighbour’s or friend’s home.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, high: The instruction permits any water that is unsafe to drink, although the UK passage specifically supports collected rainwater. It omits the CDC warning against using water contaminated by fuel or toxic chemicals.",
+          "resolution": "No change. The water is only for flushing, so people do not drink or wash with it, and the example is rainwater. The guide \"No running water\" says not to use water with fuel or chemicals for anything."
+        },
+        {
+          "text": "Step 2, both, low: The card omits the instruction to reserve alternative drinking water supplies such as bottled water for drinking, handwashing and food preparation during a mains outage.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The instruction to remove tank water before flushing and leave enough for one flush is an added procedure. Neither source specifies this sequence or the amount to reserve, and readers may not know how much water to leave.",
+          "resolution": "No change. The step keeps one flush so that the bowl can be emptied after the valve is closed. A wrong amount gives a weaker last flush and no harm."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the source’s indication that the toilet should not refill after the valve is closed and the bowl is flushed. Readers have no stated check that the water supply is off before they install the bags.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, high: The card presents toilet tank water as a drinking option without the CDC condition that bottled, boiled or treated water is unavailable.",
+          "resolution": "No change. Step 3 limits this to clear tank water without cleaner and without a tap water warning. The guide \"No running water\" also gives the toilet tank as a water source."
+        },
+        {
+          "text": "Step 3, both, high: The CDC explicitly excludes water from the toilet bowl. The card names the tank but omits this explicit warning, even though the preceding sentence also refers to water in the bowl.",
+          "resolution": "No change. Step 3 permits only the water from the tank. It then flushes the bowl water away, so no sentence offers bowl water to drink."
+        },
+        {
+          "text": "Step 3, both, high: The drinking conditions omit the CDC warning about known or suspected contamination with fuel or toxic chemicals. Clear water, no toilet cleaner and no tap-water warning do not cover this exclusion.",
+          "resolution": "No change. Tank water comes from the tap supply, and step 3 bars it when there is a tap water warning. Officials give such a warning for fuel or chemicals in the supply."
+        },
+        {
+          "text": "Step 3, both, medium: The card substitutes the absence of a tap-water warning for the instruction to listen to local officials about water precautions. The source does not establish that the absence of a warning is evidence of safety.",
+          "resolution": "No change. Step 3 also requires clear water and no cleaner. A tank filled before an unreported fault holds ordinary tap water, and a known problem gives a warning."
+        },
+        {
+          "text": "Step 3, both, low: The cleaner condition concerns whether cleaner was ever in the tank, while the CDC condition concerns whether the water has been chemically treated with toilet cleaners. The card could exclude water solely because cleaner was used in the past.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 3, ru, low: «В бачок не клали чистящее средство» can be read as excluding only cleaners someone placed in the tank. The English wording covers any toilet cleaner present in the tank, and the source focuses on chemical treatment of the water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: Neither version explicitly requires two heavy-duty plastic bags. The wording specifies strength only for the first bag and does not specify plastic for either bag.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, medium: The bucket option omits the specified five-gallon capacity and gives no alternative requirement that the container be appropriately sized.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, en, low: “You can also line a bucket” does not explicitly say to use the same two bags. The Russian version makes that requirement clearer.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The card says peat, while the source specifically names peat moss. It also omits the instruction to place the absorbent at the bottom of the bags.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, medium: The card never explicitly tells readers to use the inner bag as the toilet and collect waste without flushing. This is an important transition from the flushing instructions in steps 2 and 3.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, medium: Keeping the toilet away from food is less specific than keeping it away from food preparation and eating areas. Readers could place it in one of these areas when no food is present.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The location instruction comes after the toilet has been lined and filled with absorbent. The source presents location as a consideration when setting up the toilet.",
+          "resolution": "No change. The order puts the most urgent action first."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits closing doors and fails to specify that covers should be closed when the toilet is not in use. It also omits the reasons for closing them, including keeping insects and animals out and preventing injury.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: Staying with children or not leaving them alone can mean mere physical presence. The source calls for active supervision whenever small children use the toilet.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, ru, low: The pronoun «в нём» is ambiguous because «туалет» can mean the room or the toilet itself. The English instruction more clearly ties supervision to use of the toilet.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, medium: The card gives fullness and the end of the day as replacement triggers but omits replacing the bag earlier whenever it appears necessary.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The instruction to insert a new inner bag omits adding fresh absorbent and odor reducer before the next use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits securely tying and moving the used bags to a protected location until safe disposal is available. Keeping them out of reach of children and animals covers only part of the storage instructions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits setting up a handwashing place next to the emergency toilet with soap, running water and paper towels.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The fallback to wipes and sanitizer is limited to having no water. Washington State allows it when there is no running water, and the UK passage also describes how to wash with soap and a clean bowl of stored water.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, medium: The handwashing instruction does not distinguish water suitable for personal hygiene from the unsafe drinking water mentioned for flushing. The CDC recommends bottled, boiled or treated water for personal hygiene when tap water is unavailable or unsafe.",
+          "resolution": "No change. Step 2 permits undrinkable water only for flushing. A reader without safe water can use the wipes and sanitizer of step 8, and the hygiene guide gives more detail."
+        },
+        {
+          "text": "Step 8, ru, low: «Возьмите влажные салфетки и антисептик» tells readers to take the supplies, while the English version explicitly tells them to use both.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, high: The card permits disposal with ordinary rubbish whenever officials allow it. The source requires both a declared emergency and a public announcement authorizing this disposal method.",
+          "resolution": "No change. Officials give the permission in an emergency by an announcement, so \"only if officials allow it\" keeps both conditions of the source."
+        },
+        {
+          "text": "Step 9, ru, low: «Только если это разрешили» leaves the authorizing party implicit. The English version explicitly requires permission from officials.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, low: The card directs readers to ask officials but omits the disposal options the source identifies, including a properly functioning public sewer or septic system and burial on the resident’s own property. These options come from local guidance and may need qualification for an international audience.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card omits the conditional fallback for people who cannot use any of the three preferred options and lack toilet access for a day or two. The source describes single-use holes with specific siting, digging, covering and hygiene precautions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

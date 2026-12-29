@@ -130,6 +130,211 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "80cab1168fb1cc60",
+      "findings": [
+        {
+          "text": "Scope, both, low: The scope explicitly includes a broken pipe. The EPA passage describes sewage backing up from plumbing fixtures or an onsite system and does not specifically address a broken pipe.",
+          "resolution": "No change. A broken waste pipe puts the same sewage into the home, so the same actions apply."
+        },
+        {
+          "text": "Scope, ru, low: The title «Канализация затопила дом» suggests that the home has flooded. The English title also covers a small sewage spill.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The instruction to keep children and pets away ends when cleaning is complete. Readers could let them back in before the full 24-hour dry period required in step 9.",
+          "resolution": "No change. Step 9 tells everybody not to use the rooms until they are dry for at least 24 hours, and this includes children."
+        },
+        {
+          "text": "Step 1, en, low: “Keep children and pets out” does not specify whether they must stay out of the affected area or the entire home. The Russian version specifies contaminated rooms.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the explanation that sewage may contain harmful pathogens. This explains why contact must be avoided.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The condition for switching off the power is too narrow. The CDC also requires this when there is standing water in the home or when electrical circuits or other electrical equipment have become wet or are in or near water, even if sockets and appliances appear unaffected.",
+          "resolution": "No change. Water is dangerous here when it reaches sockets or appliances, and step 2 names both, also when water is only near them. A small spill that is away from them does not make this electric path."
+        },
+        {
+          "text": "Step 2, both, high: The card does not explicitly say to call an electrician to switch off the power if reaching the main switch requires entering standing water. A reader could cross the water to reach a dry spot beside the switch.",
+          "resolution": "No change. The step permits the main switch only from a dry place and names an electrician when the reader stands in water. A reader who must cross water cannot do the action from a dry place."
+        },
+        {
+          "text": "Step 2, both, high: The warning about standing in water omits the prohibition on using electrical tools or appliances.",
+          "resolution": "No change. No step tells the reader to use an electric tool or appliance, and step 2 turns off the power where water is near sockets or appliances."
+        },
+        {
+          "text": "Step 2, ru, medium: «Отключите электричество на щитке» does not identify the main breaker or fuse. The English version specifies the main switch.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, high: Both versions say to ask an electrician to check before restoring power. They do not clearly require the electrician to complete the check and determine that restoring power is safe first.",
+          "resolution": "No change. The step puts the electrician's check before the power goes on. A reader asks for this check to learn if it is safe, and will not turn on power that fails it."
+        },
+        {
+          "text": "Step 2, en, medium: The object of “check it” is unclear. The CDC specifies the house's electrical system.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, medium: «Проверить проводку» limits the inspection to wiring. The CDC specifies the entire electrical system.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the requirement that electrical equipment and appliances be completely dry before reuse and that a certified electrician inspect them if there is any doubt.",
+          "resolution": "No change. Step 2 keeps the power off until an electrician checks, so no wet appliance gets power before that. The card gives no step that uses an appliance."
+        },
+        {
+          "text": "Step 2, both, high: For a damaged or flooded home, the card omits the warning to stay out until a building inspector or other competent authority confirms that entry is safe. It also omits the instruction to leave if the building makes shifting or unusual noises.",
+          "resolution": "No change. The card is for sewage from a toilet, a drain or a pipe, which does not make the building unsafe to enter. The after-flood guide says not to go into a damaged building before an inspection."
+        },
+        {
+          "text": "Step 2, both, high: The card gives electrical switching instructions without the CDC warning for a suspected gas leak. In that situation, readers must avoid sparks, leave immediately, notify emergency authorities and wait for clearance before returning.",
+          "resolution": "No change. A sewage spill from a toilet, a drain or a pipe does not cause a gas leak. The after-flood and gas smell guides say not to touch switches and to leave."
+        },
+        {
+          "text": "Step 3, both, low: The EPA also permits contacting the regulatory agency for guidance. This alternative is missing if the local health service is unavailable.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: «Санитарно-эпидемиологическая служба» names a more specific type of authority than the English “local health service.” Readers in some countries may have difficulty identifying the intended local contact.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, both, low: The listed equipment matches the CDC sewage-specific instructions, but the card omits the EPA recommendation for protective clothing, including long rubber gloves and face splash shields.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: If a flooded home has been closed for several days, the CDC says to enter briefly, open doors and windows, and air it out for at least 30 minutes before staying inside. The card gives no waiting period.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the instruction to assume mold is present if a flooded home has been closed for several days. It also omits the additional respiratory protection specified for mold cleanup.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, low: The source says to discard anything that cannot be cleaned or dried quickly. The card's “and” wording could be misunderstood as requiring both tasks to be impossible before an item is discarded.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, low: The list after the colon could be read as exhaustive or as an unconditional instruction to discard every listed item. The CDC presents examples and also names carpet padding, rugs, upholstered furniture, cosmetics, baby toys, foam-rubber items and wall coverings.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the separate instruction to remove and discard drywall and insulation contaminated with sewage. The general rule about items that cannot be cleaned or dried quickly does not convey this unconditional requirement.",
+          "resolution": "No change. This is repair work for a later time, not an urgent action. Step 3 sends the reader to the local health service, which can tell what must be removed."
+        },
+        {
+          "text": "Step 5, both, medium: The card instructs readers to discard bulky items such as mattresses and carpets without the CDC lifting precautions. At least two people should move heavy or bulky objects, and each person should avoid lifting more than 50 pounds.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the specific instructions for disinfecting washable toys and letting them air dry. It also omits the warning that germs may be difficult to remove from baby toys.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits other reasons to discard food that can apply after flooding or loss of power, including inadequate refrigeration and unusual odor, color or texture. It also omits the warning that unsafe food can look, smell and taste normal.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, low: The supplied food-disposal passage explicitly refers to possible contact with floodwater or storm water. Applying the same rule specifically to a sewage spill is an inference from the contamination warnings.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 7, both, high: The instruction only names floors, furniture and sinks. The sources require thorough washing of all affected wet items and surfaces, including countertops, other plumbing fixtures and affected appliances.",
+          "resolution": "No change. Floors, furniture and sinks are the main surfaces that sewage reaches, and step 8 disinfects after the wash. A longer list of surfaces adds no new action."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits thorough washing of all equipment and tools used during cleanup after the work is complete.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card says to use detergent without specifying laundry or dish detergent as the CDC does.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, high: The EPA specifies a mixture of 90 percent water and 10 percent household bleach for sewage-exposed items and areas. The card substitutes an unspecified disinfectant without evidence in the passages that any label-directed disinfectant is an equivalent treatment for sewage contamination.",
+          "resolution": "No change. A disinfectant used as its label says is a safe method for an untrained person. The sources give different bleach mixtures, so one fixed ratio is not used here."
+        },
+        {
+          "text": "Step 8, en, medium: The English instruction does not specify what to disinfect. Readers may disinfect only the three types of surfaces listed in step 7, although the EPA requires disinfection of all exposed items and areas.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, ru, low: «Обработайте всё» is broader than the source's instruction to disinfect all exposed items and areas. It does not distinguish contaminated objects from unaffected ones.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 8, both, high: Step 7 instructs readers to use detergent immediately before disinfection. The card does not explain how to avoid mixing residual cleaner with bleach when following these consecutive instructions.",
+          "resolution": "No change. Step 8 says never to mix bleach with ammonia or any other cleaner, and this includes the detergent from step 7."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction to avoid breathing product fumes and the explicit prohibition on using bleach in an enclosed space. Opening windows and doors in step 4 does not explain that ventilation must continue during use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, low: «Нашатырный спирт» identifies an ammonia solution, while the English warning refers to ammonia generally. «Другими средствами» also lacks the English qualification that these are other cleaning products.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the CDC target to complete cleanup and drying within 24 to 48 hours after a flood ends, if possible. This target is separate from the EPA requirement to wait at least 24 hours after the area is completely dry.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the instruction to fix plumbing leaks as soon as possible. This is particularly relevant because the scope includes a broken pipe.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not explain how to remove standing water or excess moisture. The CDC describes equipment for water removal once electrical safety is confirmed, and recommends dehumidifiers and fans directed outdoors to avoid spreading mold.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: For a flooded home, the card omits the warning to have the heating, ventilation and air-conditioning system checked and cleaned by a qualified professional before switching it on. A contaminated system can spread mold throughout the home.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, ru, low: «Пока они не простоят полностью сухими» is awkward wording for rooms and makes the start of the waiting period harder to identify. The source requires 24 hours to pass after the area becomes completely dry.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, medium: Placing personal washing after the 24-hour room restriction could suggest that readers should wait before washing. The CDC says to wash as soon as cleanup is finished.",
+          "resolution": "No change. A person washes the hands when the dirty work ends. The step does not say to wait for the rooms to dry."
+        },
+        {
+          "text": "Step 10, both, medium: The card limits personal washing to the hands and does not explicitly mention water. The CDC says to wash up with soap and water after cleanup.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, high: The card omits the instructions for open cuts or sores exposed to contaminated floodwater. The CDC says to wash them with soap and water and apply antibiotic ointment to prevent infection.",
+          "resolution": "No change. Step 4 covers hands, feet and eyes, and step 11 tells the reader to get medical help if they get hurt or become ill."
+        },
+        {
+          "text": "Step 10, both, high: The card gives washing instructions without warning against using water known or suspected to be contaminated. It omits the need to follow local water guidance, use safe water for personal hygiene and follow any boil-water advisory.",
+          "resolution": "No change. A spill from a toilet, a drain or a pipe in one home does not usually contaminate tap water. The after-flood guide says not to wash with tap water until officials say it is safe."
+        },
+        {
+          "text": "Step 10, both, medium: If flooding affects a private drinking water well, the card omits the instruction to have the water tested before use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The laundry instructions omit detergent and do not explicitly require separation from uncontaminated linens as well as clothing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, en, low: “Work clothes” could mean dedicated workwear. The source and the Russian version cover all clothing worn during cleanup.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, ru, medium: «Поранились» can be understood as suffering a wound or cut. The English text and the CDC instruction cover any injury requiring immediate medical attention.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
     }
   ],
   "decision": null

@@ -37,6 +37,139 @@
           "resolution": "No change. The wording is clear in its context and leads to the same action."
         }
       ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "2002e793fcb63c24",
+      "findings": [
+        {
+          "text": "Step 1, both, medium: The UK source recommends 3 litres of drinking water per person per day, while both US sources specify at least one gallon for drinking and other uses combined. The card gives no minimum total, so the additional water in step 2 may leave the supply below the US minimum.",
+          "resolution": "No change. The British source gives 3 litres of drinking water. The US gallon also includes water for other uses, which step 2 adds."
+        },
+        {
+          "text": "Step 1, both, low: The card omits the CDC target of a two-week supply if possible. It also makes extra storage conditional only on available space.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, low: The card does not explicitly include water for brushing teeth. Readers may overlook this use when calculating their supply.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, medium: The broad term “washing” could suggest using bottled drinking water for laundry or bathing during an outage. The UK source restricts alternative water supplies during an outage to drinking, handwashing and food preparation.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 2, ru, low: “Для животных” includes animals generally, while the English card and the passages specifically refer to pets.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card omits the warning that water needs can double in very hot temperatures. Simply advising readers to store more gives no indication of the possible increase.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, low: The card turns advice to consider extra water for certain people into an unconditional instruction. The sources say these groups may need more water, and individual needs vary.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 3, both, low: The card omits older adults as a group particularly vulnerable to water outages. It also does not explicitly identify people with long-term health conditions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, ru, low: “Если в семье есть” limits the advice to family members. The English version does not exclude other people for whom the household stores water.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, medium: The card mentions medical devices but omits the instruction to make an outage plan with the care team if someone depends on a device that requires water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, medium: The unqualified statement that baby formula needs water overlooks ready-to-feed formula, which the UK source identifies as the safest option during an emergency.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: Mentioning formula immediately before recommending bottled water could lead readers to use bottled water directly for powdered formula. The UK source warns that powdered formula is not sterile, requires freshly boiled water and should not usually be prepared with bottled water.",
+          "resolution": "No change. This guide is about storage and does not tell how to make a feed. The guide “Feed an infant without safe water” gives the rules for powder, water and boiling."
+        },
+        {
+          "text": "Step 3, both, high: The card omits the conditions for exceptional use of bottled water for formula when drinking water is unavailable or contaminated. The UK source specifies still water with no more than 200 mg/L sodium and 250 mg/L sulphate, boiled and allowed to cool for no more than 30 minutes.",
+          "resolution": "No change. These limits apply when a feed is made, not when water is stored. The guide “Feed an infant without safe water” gives the rules for a feed."
+        },
+        {
+          "text": "Step 4, both, medium: “Closed bottles from a shop” and “закрытые бутылки из магазина” could include bottles that someone opened and closed again. The sources specify unopened commercially bottled water stored in its sealed original container.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 4, ru, low: “Надёжнее всего” means most reliable, while the English card says safest. The CDC supports both claims, but the Russian wording loses the explicit safety assurance.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, high: The card does not specify that the tap water itself must be safe to drink. Preparing the container alone does not address water of uncertain quality, which Ready.gov says must be treated before use.",
+          "resolution": "No change. This guide is for storage before an emergency, when tap water is normally safe to drink. The guide “Warning about tap water” covers the time when officials say that it is not."
+        },
+        {
+          "text": "Step 5, both, high: The card does not warn against reusing containers that held toxic chemicals, including bleach or pesticides. The referenced cleaning card is unavailable for review, so its coverage of this warning cannot be verified.",
+          "resolution": "No change. Step 5 names the guide “Clean a water container”. Its step 2 forbids containers that held bleach, pesticides or other toxic chemicals."
+        },
+        {
+          "text": "Step 5, both, medium: The card omits the preference for food-grade water containers and the CDC criteria for alternatives, including durable, unbreakable material, a tight closure and preferably a narrow opening. The referenced card may cover these requirements, but its contents are not supplied.",
+          "resolution": "No change. The guide “Clean a water container” asks for a food or drinking water container that closes tightly and is not glass, preferably with a narrow neck."
+        },
+        {
+          "text": "Step 5, both, medium: The card does not explicitly tell readers to sanitize the container, let it air-dry, fill it with clean water and close it tightly. It relies on a separate card whose instructions and coverage of the final filling and sealing steps cannot be verified.",
+          "resolution": "No change. The guide “Clean a water container” gives these steps, up to the filled and closed container."
+        },
+        {
+          "text": "Step 5, ru, low: The Russian cross-reference means “How to prepare a water container,” while the English title specifically says “Clean a water container.” The supplied material does not establish whether both titles identify the same offline card.",
+          "resolution": "No change. The Russian and English titles in step 5 are the titles of the same guide, “Clean a water container”."
+        },
+        {
+          "text": "Step 6, both, low: “The date” and “дату” do not specify the date the water was stored. Readers could confuse it with the expiry date mentioned in step 4 or the next replacement date.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The instruction to label every container appears to include commercially bottled water. The CDC gives this instruction specifically for water stored from home.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 6, both, medium: The six-month replacement rule is limited to tap water. The sources apply it to all water stored in containers filled by the user or otherwise not commercially bottled.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the CDC storage temperature range of 50–70°F. “Cool” and “прохладном” leave the temperature open to interpretation.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, ru, medium: “Не экономьте питьевую воду” can mean that readers should make no effort to conserve their drinking-water supply. The English card and Ready.gov specifically prohibit limiting how much people drink, while the UK source recommends minimizing water use to prolong supplies.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the instruction to try to find more water for tomorrow. Ready.gov pairs this action with drinking as much as needed today.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card gives advice on drinking during an emergency but omits the instruction to use water known to be uncontaminated first and to treat water of uncertain quality before use.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits precautions against contaminating stored water when taking it out. The CDC says to use a clean scoop each time and avoid touching the water or the inside of the container with hands.",
+          "resolution": "No change. Step 10 of the guide “Clean a water container” gives this precaution."
+        },
+        {
+          "text": "Scope, both, low: The scope describes preparation before an emergency, although step 8 gives instructions for use during an emergency. Readers looking for immediate drinking advice may overlook the card.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Scope, both, low: The card omits the CDC recommendation to store unscented liquid household chlorine bleach containing 5%–9% sodium hypochlorite for possible water disinfection, cleaning and sanitizing.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: The card gives no preparation option for households without space for bottled water. The UK source suggests planning for boiling or using purification tablets, following the product instructions and filtering most alternative sources before tablet treatment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
     }
   ],
   "decision": null

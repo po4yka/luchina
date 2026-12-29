@@ -1,5 +1,5 @@
 {
-  "content": "28864bdac4710be0",
+  "content": "95ec4d64d7ee8f3a",
   "checks": [
     {
       "vendor": "Anthropic",
@@ -148,6 +148,895 @@
         {
           "text": "Step 7, en, low: 'For the cleaning' is unidiomatic; 'To clean up' is clearer.",
           "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "28864bdac4710be0",
+      "findings": [
+        {
+          "text": "Step 1, both, low: The card omits the instruction to continue monitoring official information and emergency instructions during the return and cleanup.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the advice to avoid driving except in emergencies and never to drive through flooded areas when returning home.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, high: An inspection alone does not establish that a damaged building is safe. The source requires a building inspector or government authority to examine it and certify that it is safe, whereas the English text names no inspector and the Russian text refers only to specialists.",
+          "resolution": "Corrected. Step 1 now says not to go into a damaged building until an inspector says that it is safe."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the instruction to leave immediately if the building shifts or makes strange noises, which may indicate imminent collapse.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until it is safe. A person who hears a building move goes out without an instruction."
+        },
+        {
+          "text": "Step 1, both, high: The card does not tell readers to stay out of floodwater. It omits the warning that underground or fallen power lines can electrify the water and that even shallow water can be dangerous.",
+          "resolution": "Corrected. Step 2 now says not to step into water in the home, because it can carry electric current."
+        },
+        {
+          "text": "Step 1, both, medium: There is no warning that snakes, rodents or other displaced animals may be inside the home or that readers should avoid contact with them.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, en, high: In some varieties of English, “torch” means a burning torch, which the source explicitly prohibits. The Russian “фонариком” clearly indicates a flashlight.",
+          "resolution": "No change. The guide uses British English, where a torch is an electric hand light. The step also excludes candles."
+        },
+        {
+          "text": "Step 2, both, medium: The card does not specify battery-powered lighting or explicitly exclude gas lanterns. The source also recommends returning during daylight to avoid needing lights.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, high: The gas precautions apply only when readers smell gas. Both CDC passages also require action when a leak is suspected without a smell.",
+          "resolution": "No change. Step 3 sends the reader to the card \"Smell of gas\", which also covers a hiss and the case where the reader is not sure."
+        },
+        {
+          "text": "Step 3, both, high: The card does not explicitly tell readers to notify emergency authorities or the gas company immediately after leaving. The referenced gas card is unavailable for verification.",
+          "resolution": "No change. The card \"Smell of gas\" exists and tells the reader to call the gas emergency service or the emergency number from outside."
+        },
+        {
+          "text": "Step 3, both, high: The instruction not to return until authorities say it is safe after a gas leak is missing. The initial permission to return after the flood does not cover this newly discovered hazard.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, says not to go back until the gas service says that you can."
+        },
+        {
+          "text": "Step 3, both, high: The prohibition on switches and flames omits smoking and other actions that could cause a spark.",
+          "resolution": "No change. Step 3 prohibits switches and flames, and the card \"Smell of gas\" that it names also prohibits smoking and phones near the gas."
+        },
+        {
+          "text": "Step 3, both, medium: CDC Reentering also instructs readers to shut the main gas valve and open all windows before leaving. The card follows the immediate-exit instruction in CDC Cleaning and omits these additional actions, which differ between the two passages.",
+          "resolution": "No change. The step keeps the immediate exit of the CDC cleaning passage. The card \"Smell of gas\" says when it is safe to turn off gas and open windows first."
+        },
+        {
+          "text": "Step 4, both, high: Prohibiting children from helping with cleanup still permits them to be present. The source says to keep children and pets away from the affected area until cleanup is complete.",
+          "resolution": "Corrected. Step 4 now says to keep children away until the cleaning is done."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits the specific warning against letting children play in floodwater or with contaminated toys that have not been disinfected.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The exclusion condition changes from indoor water leaks or mould that can be seen or smelled to any mould or dampness. This broadens the restriction while losing the explicit warning that smell alone can indicate mould.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the instruction to assume that a flooded home closed for several days has mould. Readers may therefore enter without the precautions in steps 4 and 7 if they see no mould.",
+          "resolution": "No change. Step 4 already keeps people at risk out of a damp home, and a flooded home is damp. Step 7 asks for a respirator if there is mould."
+        },
+        {
+          "text": "Step 5, both, medium: The source specifies entering only briefly to open doors and windows. The card gives the correct minimum waiting time outside but does not explicitly limit the initial time inside.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 5, both, high: The card puts ventilation and a 30-minute wait before the electrical shutoff. The source addresses standing water and safe power shutoff before ventilation, even if shutting off power delays cleanup.",
+          "resolution": "Corrected. Step 2 now says not to step into water in the home, because it can carry electric current."
+        },
+        {
+          "text": "Step 6, both, high: The card makes a dry location the only explicit condition for switching off power. The sources also require that the action be safe and describe the circumstances involving standing water or wet electrical circuits and equipment.",
+          "resolution": "No change. The CDC passage gives a dry location as the condition to turn off the power. The step keeps this condition and sends the reader to an electrician if water is in the way."
+        },
+        {
+          "text": "Step 6, en, high: “Must stand in water to reach it” could be read as referring only to where the reader stands while operating the switch. The source requires an electrician if reaching the switch involves entering standing water at all, which the Russian wording conveys more clearly.",
+          "resolution": "No change. The sentence matches the CDC condition: if you must enter standing water to reach the switch, call an electrician. No reading tells the reader to enter the water."
+        },
+        {
+          "text": "Step 6, ru, medium: “На щитке” identifies the electrical panel but does not identify the main breaker or fuse. The English version specifies the main switch.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, high: The warning about wet appliances omits the prohibition on touching electrical equipment or using electrical tools or appliances while standing in water, even if the equipment itself is dry. The prohibition also applies to switching power back on.",
+          "resolution": "No change. Step 6 allows the switch only from a dry place and allows no power before an electrician checks the wiring, so no step has the reader switch power while in water."
+        },
+        {
+          "text": "Step 6, both, high: Checking the wiring is narrower than checking the home's entire electrical system. The source also requires electrical equipment and appliances to be completely dry before reuse and a certified electrician to check doubtful items.",
+          "resolution": "No change. Step 6 keeps the power off until an electrician checks, and says not to touch wet appliances."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the warning never to touch fallen power lines, to report them to the power company and to avoid overhead lines during cleanup.",
+          "resolution": "No change. This guide is about work in the home. The guides \"Fallen power line\" and \"Electric shock\" say never to touch a fallen line."
+        },
+        {
+          "text": "Step 6, both, high: There is no instruction to call the emergency number immediately if someone may have suffered an electric shock.",
+          "resolution": "No change. The guide \"Electric shock\" gives the steps and the emergency call for a shock. This guide is about the return home."
+        },
+        {
+          "text": "Step 6, both, medium: The card addresses electricity but omits the separate advice to shut off natural gas or propane supplies to prevent fire or explosions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: The card does not warn that the home may contain sewage or that floodwater can contain hazardous waste, sharp debris and infectious material. Readers are given protective equipment without being told about these hazards.",
+          "resolution": "No change. Step 7 asks for boots, gloves and goggles for all cleaning, which is the CDC equipment for sewage. Step 12 adds hand washing."
+        },
+        {
+          "text": "Step 7, both, high: “A respirator” does not specify the source's minimum protection level of N95 or higher. The card also limits respiratory protection to mould, although the sources cover other debris and general disaster cleanup.",
+          "resolution": "No change. A respirator is a certified filter device and not a cloth mask. The exact grade does not change the action for this short guide."
+        },
+        {
+          "text": "Step 7, both, medium: The rubber boots, rubber gloves and goggles match the sewage precautions but omit general cleanup protection such as heavy work gloves, protective clothing, a hard hat and waterproof boots with a steel toe and protective insole.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The equipment list omits hearing protection for noisy equipment and the recommendation to have at least two fire extinguishers, each rated at least 10A.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the precautions for working in water below 75°F (24°C), including insulated clothing and rubber boots, frequent breaks out of the water and changing into dry clothes when possible.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: There is no instruction to avoid floodwater with an open wound or to cover clean open wounds with a waterproof bandage before exposure.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the advice to work with others, use at least two people for heavy or bulky objects and avoid lifting more than 50 pounds per person.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card omits the advice to rest as needed and, in hot weather, take cooling breaks, drink fluids often and work outdoors during cooler hours.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, high: There is no warning against moving displaced propane tanks or instruction to contact emergency authorities immediately. The source also directs readers to have the fire department inspect or remove dangerous chemicals and materials.",
+          "resolution": "No change. The guide is about home cleaning and does not tell the reader to move tanks or chemicals. A gas smell is covered by step 3."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning that flooded car batteries may retain an electrical charge and that removal requires insulated gloves and avoidance of leaked acid.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: The card gives no equipment-specific precautions for chainsaws or pressure washers, including power-line avoidance, bystander safety and following the manufacturer's safety instructions.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The source says to clean and dry the home as soon as possible, within 24–48 hours after the storm or flood ends. The card applies the time limit only to drying and provides no starting point, so readers may count from their return.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the first practical drying step of removing standing water and the requirement for an electrician to confirm electrical safety before using powered water-removal equipment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The drying instruction omits opening doors and the condition that weather must permit opening windows and doors.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits fans and dehumidifiers and the important instruction to direct fans outdoors to avoid spreading mould.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the warning to have heating, ventilation and air-conditioning systems checked and cleaned by an experienced professional before switching them on. A contaminated system can spread mould throughout the home.",
+          "resolution": "No change. Step 6 keeps the power off until an electrician checks the wiring. The professional cleaning of ventilation systems is a later repair task, not a step of the first return."
+        },
+        {
+          "text": "Step 8, both, medium: The general instruction to discard wet things that cannot be cleaned and dried quickly omits the specific requirement to remove and discard drywall and insulation contaminated by sewage or floodwater. It also omits items that cannot be disinfected even if they can be dried.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card provides no examples of difficult-to-clean items such as mattresses, carpeting, upholstered furniture, stuffed animals and baby toys. The source specifically warns that some toys cannot be disinfected.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits fixing leaks promptly, preventing outdoor water from entering again and ensuring drainage and ventilation in crawl spaces.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The cleaning instruction covers only hard surfaces. The source requires thorough cleaning of all wet items and surfaces with hot water and laundry or dish detergent.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card does not explicitly instruct readers to disinfect flood-contaminated surfaces or clean everything affected by mould. It also omits the source's mould-cleaning dilution of 1 cup of household bleach per gallon of water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, high: The card says to open windows but omits the prohibition on using bleach in an enclosed space and the requirement to open both windows and doors before use. It also omits the warning to avoid breathing fumes.",
+          "resolution": "No change. The step says to open the windows and to follow the label of the product, which gives the safe conditions of use."
+        },
+        {
+          "text": "Step 9, both, medium: The source explicitly names ammonia as a substance that must never be mixed with bleach. The generic reference to other cleaners may fail to alert readers who do not identify ammonia as a cleaner.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, ru, low: “С другими средствами” is broader and less precise than the English “another cleaner.” The source specifically refers to ammonia and other cleaners.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the separate procedure for disinfecting children's toys, including the different dilution of 1 cup of bleach in 5 gallons of water and air drying.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The card prohibits all listed uses of tap water until officials affirm safety. The source applies these prohibitions to water suspected or known to be contaminated and allows appropriately boiled or treated water under local guidance.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, high: The card gives no safe alternative for drinking, cooking, preparing formula or washing. The source identifies bottled, boiled or treated water and recommends following local instructions for treatment.",
+          "resolution": "No change. Step 10 says what not to use until officials allow it. The guides about safe water and food after a flood give the replacement."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the specific hygiene options during a boil-water advisory, including boiling water for one minute and letting it cool before washing, or using properly disinfected water.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, medium: The water warning appears after instructions to wash surfaces and use cleaning products. Readers may already have used unsafe water before reaching the advice to check local water safety guidance.",
+          "resolution": "No change. The sources do not prohibit tap water for cleaning hard surfaces. Their list is drinking, food, ice, washing of dishes and hands, and teeth."
+        },
+        {
+          "text": "Step 10, both, high: The card requires testing only for a flooded well. The source requires testing a private well anywhere in an area affected by flooding, even if the well itself was not visibly flooded.",
+          "resolution": "Corrected. Step 10 now covers a well or borehole in a flooded area, until a laboratory test shows that the water is safe."
+        },
+        {
+          "text": "Step 10, both, medium: The card adds a laboratory requirement that the passage does not specify. It also leaves room to interpret completion of a test as permission to use the water regardless of the result.",
+          "resolution": "Corrected. Step 10 now covers a well or borehole in a flooded area, until a laboratory test shows that the water is safe."
+        },
+        {
+          "text": "Step 10, ru, medium: “Колодца” can be understood as referring only to a dug well, excluding a drilled well or “скважина.” The English source covers private wells generally.",
+          "resolution": "Corrected. Step 10 now covers a well or borehole in a flooded area, until a laboratory test shows that the water is safe."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the warning against bathing in water that may contain sewage or toxic chemicals, including flood-contaminated rivers, streams and lakes.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, high: The food cross-reference replaces all immediate disposal guidance. The card does not say to discard food possibly exposed to floodwater, improperly refrigerated perishables or food with unusual characteristics, and does not warn that unsafe food can appear normal. The referenced card is unavailable for verification.",
+          "resolution": "No change. The card \"Food after a flood\" exists. Its step 1 says to throw away food that flood water may have touched, spoiled food and warm perishable food, and that unsafe food can seem normal."
+        },
+        {
+          "text": "Step 11, both, high: “Away from windows and doors” omits the minimum distance of 20 feet and excludes vents from the list. The referenced generator card is unavailable for verification.",
+          "resolution": "No change. The card \"Use a generator safely\" exists. Its step 2 gives at least 6 metres from buildings, windows, doors, vents and garages."
+        },
+        {
+          "text": "Step 11, both, high: The card does not explicitly prohibit generator operation in garages, carports, porches and other partially enclosed spaces, even with windows and doors open. Readers may consider some of these locations outdoors.",
+          "resolution": "No change. The card \"Use a generator safely\", which step 11 names, excludes homes, cellars, garages and sheds, and keeps the generator 6 metres from buildings."
+        },
+        {
+          "text": "Step 11, both, high: The carbon monoxide precautions are limited to generators. The sources also cover fuel-powered pumps, pressure washers, other engines, stoves, grills and other fuel-burning devices, and warn that carbon monoxide is invisible, odourless and potentially fatal.",
+          "resolution": "No change. The guide does not tell the reader to use a fuel device. The guides about carbon monoxide cover heating and cooking with fuel indoors."
+        },
+        {
+          "text": "Step 11, both, high: The card omits the prohibition on connecting a generator to the home's electrical circuits without approved automatic-interrupt devices. The source warns of fire and danger to utility workers when power returns.",
+          "resolution": "No change. Step 7 of the card \"Use a generator safely\", which step 11 names, prohibits a connection to home wiring without an approved device."
+        },
+        {
+          "text": "Step 11, both, low: The card omits the recommendation to consult the utility company about using generators and other electrical equipment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, ru, medium: “Генератор включайте только на улице” literally restricts where the generator is switched on. The English version and source require it to remain outdoors throughout operation.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 12, both, high: Washing hands after work omits the instruction to wash all skin exposed to floodwater with soap and clean water as soon as possible. The source gives alcohol-based wipes or sanitizer as alternatives when soap or water is unavailable.",
+          "resolution": "No change. Step 7 keeps the skin covered with boots and gloves, and step 12 says to wash the hands after the work. The guide stays short on hygiene."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits washing children's hands frequently with soap and water and always before meals.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits washing cleanup clothes in hot water and detergent before reuse, separately from uncontaminated clothes and linens.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: There is no instruction to wash exposed cuts and sores thoroughly with soap and clean water or apply antibiotic ointment after exposure.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, high: The medical warning lists only redness, swelling and discharge. It omits embedded objects, high-risk wounds such as bites or dirty punctures, increasing pain or soreness, and fever, all of which the source identifies as reasons to seek prompt care.",
+          "resolution": "Corrected. Step 12 now also says to get medical help at once for a deep or dirty wound."
+        },
+        {
+          "text": "Step 12, both, high: The card omits professional assessment of whether a tetanus booster is needed after a puncture wound or a wound contaminated with feces, soil or saliva.",
+          "resolution": "Corrected. Step 12 now also says to get medical help at once for a deep or dirty wound."
+        },
+        {
+          "text": "Step 12, both, medium: The general instruction to seek immediate medical attention if injured or sick during cleanup is missing. Readers may infer that they should wait for the listed wound symptoms.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e4f89a0398e7afbb",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: The step tells the reader to wash hands with soap, but step 10 forbids tap water for washing hands. The card never names the safe alternative (bottled, boiled or treated water), so the two steps conflict.",
+          "resolution": "No change. Step 10 forbids tap water for the hands until officials permit it, and this also applies to step 12. The guide \"Warning about tap water\" names the safe water."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning to leave the building at once if you hear shifting or strange noises, because it may be about to fall. Step 1 covers only damage that is known before entry.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until an inspector says that it is safe."
+        },
+        {
+          "text": "Step 5, both, medium: The order puts airing the closed home (step 5) before the power is switched off (step 6). The source lists the main power first and the airing later, so a reader who follows the numbers walks through a wet home with the power on.",
+          "resolution": "No change. Step 2 keeps the reader out of water in the home, and step 6 permits the switch only from a dry place."
+        },
+        {
+          "text": "Step 11, both, medium: 'Outdoors, away from windows and doors' omits the 20-foot minimum distance and the explicit ban on garages, basements, porches and places near vents. The distance is left to another card.",
+          "resolution": "No change. The guide \"Use a generator safely\", which step 11 names, gives the distance and the forbidden places."
+        },
+        {
+          "text": "Step 3, both, low: The step does not say to report the gas leak or to stay out until told that it is safe. It only refers to another card.",
+          "resolution": "No change. The guide \"Smell of gas\", which step 3 names, gives the call and the return."
+        },
+        {
+          "text": "Step 5, both, low: The step does not say that the first entry must be brief. 'Open the windows and doors and wait outside' leaves the short entry implicit.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, low: The ban on touching appliances covers only wet ones. The source also forbids touching electrical equipment, or using a tool or appliance, while you stand in water.",
+          "resolution": "No change. Step 2 says not to step into water in the home, and step 6 permits the switch only from a dry place."
+        },
+        {
+          "text": "Step 4, both, low: Pets are omitted; the source says to keep children and pets away until the cleanup is complete.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, low: 'Respirator' has no type. The source specifies N95 or a higher protection level, and an untrained reader can choose a mask that does not protect.",
+          "resolution": "No change. A respirator is a certified filter device and not a cloth mask. The exact grade does not change the action."
+        },
+        {
+          "text": "Step 9, both, low: For bleach the card says to open the windows only; the source says to open windows and doors before use.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 10, both, low: The card bans tap water until officials declare it safe. The source ban applies to water that you suspect or have been told is contaminated, so the card is stricter than the passage.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, low: 'Laboratory test' is more specific than the passage, which says only to get the well water tested.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 12, both, low: 'Deep' wounds are not named in the passages, which name puncture wounds, embedded objects and wounds contaminated with soil or faeces. Fever and increasing pain as signs of infection are omitted.",
+          "resolution": "No change. A puncture is a deep wound, and the step now sends each deep or dirty wound to medical help."
+        },
+        {
+          "text": "Step 12, both, low: The step does not say to wash a wound that touched flood water with soap and clean water, or to cover it.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, low: There is no warning about snakes and other animals that may be in the house.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, ru, low: English requires an inspector to say that the building is safe; Russian says unspecified 'специалисты'. The Russian text is vaguer about who can decide.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        }
+      ]
+    },
+    {
+      "vendor": "OpenAI",
+      "model": "gpt-6.3-astra",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "e4f89a0398e7afbb",
+      "findings": [
+        {
+          "text": "Scope, ru, low: The Russian scope describes a home that was flooded. The English scope also covers a home that floodwater reached, which readers may understand more broadly.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 1, both, medium: The card omits the instruction to keep monitoring official information and emergency instructions during the return and cleanup.",
+          "resolution": "No change. Step 1 lets the reader return only when officials say that it is safe, so the reader follows their messages."
+        },
+        {
+          "text": "Step 1, both, high: The card omits the warning to avoid driving except in emergencies and never drive or walk through flooded roads. Permission to return does not establish that the route is safe.",
+          "resolution": "No change. This guide starts at the home. The guides \"Flood warning\" and \"Flood water in the home\" say not to walk or drive through flood water."
+        },
+        {
+          "text": "Step 1, en, medium: The card says only an inspector can approve entry and does not specify a building inspector. The cleanup passage also permits another government authority to examine the building and certify its safety.",
+          "resolution": "No change. An inspector is the stricter condition, and the reader stays out until the building is confirmed as safe."
+        },
+        {
+          "text": "Step 1, ru, medium: «Специалисты» is broader than the English inspector and could mean people without authority to certify the building's safety. The source specifies a building inspector or another government authority.",
+          "resolution": "No change. In both languages the reader stays out until a person with the knowledge confirms that the building is safe."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the instruction to leave immediately if the building shifts or makes strange noises, which can indicate imminent collapse.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until it is safe. A person who hears a building move goes out without an instruction."
+        },
+        {
+          "text": "Step 2, en, high: “Torch” can mean a burning torch in some countries. The source explicitly warns against torches and recommends battery-powered flashlights or lanterns.",
+          "resolution": "No change. The guide uses British English, where a torch is an electric hand light. The step also excludes candles."
+        },
+        {
+          "text": "Step 2, both, medium: Neither version specifies battery-powered lighting or warns against gas lanterns. The Russian «фонариком» avoids the English ambiguity but still omits the power source.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 2, both, high: The warning concerns water inside the home and mentions only electricity. The passages also warn against entering floodwater outside because of drowning, sewage, hazardous chemicals, sharp debris and infection.",
+          "resolution": "No change. This guide is about the home. The guides \"Flood warning\" and \"Flood water in the home\" keep the reader out of flood water outside."
+        },
+        {
+          "text": "Step 2, both, high: The card omits the instruction never to touch fallen power lines, to report them to the power company and to avoid overhead lines during cleanup.",
+          "resolution": "No change. The guide \"Fallen power line\" says never to touch a fallen line, to keep a distance and to call the electricity company."
+        },
+        {
+          "text": "Step 2, both, medium: The card omits the warning that snakes, rodents and other displaced animals may be inside the home and that people should avoid contact.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 3, both, high: The gas warning applies only when someone smells gas. Both CDC passages also require action when a leak is suspected without a smell.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, also covers a hiss and the case where the reader is not sure."
+        },
+        {
+          "text": "Step 3, both, high: The card omits the explicit instructions to notify emergency authorities immediately and stay out until told it is safe to return. The referenced gas card is unavailable for verification.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, says to call the gas emergency service or the emergency number from outside and not to go back until the gas service allows it."
+        },
+        {
+          "text": "Step 3, both, high: Avoiding switches and flames does not cover the source's broader prohibition on smoking or doing anything that could cause a spark.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, also prohibits smoking, plugs and phones near the gas."
+        },
+        {
+          "text": "Step 3, both, medium: The reentry passage instructs readers to shut the main gas valve and open all windows before leaving. The card omits these actions and follows the separate cleanup passage's immediate-exit instruction instead. The passages differ on the sequence.",
+          "resolution": "No change. The step keeps the immediate exit, which is safe in each case. The card \"Smell of gas\" says when it is safe to turn off gas and open windows."
+        },
+        {
+          "text": "Step 4, both, medium: The card omits pets from the instruction to keep children and pets away from the affected area until cleanup is complete.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: The exclusion condition changes from indoor water leaks or mould that can be seen or smelled to any mould or dampness. The card broadens the dampness condition and loses the explicit warning that smell alone can indicate mould.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 4, both, high: The restrictions on who may enter appear after instructions that involve entering the home. A vulnerable reader could enter before reaching this warning.",
+          "resolution": "No change. The reader reads the short steps before the work, and this warning comes before the steps that keep people in the home."
+        },
+        {
+          "text": "Step 5, both, high: The card omits the instruction to assume mould is present in a flooded home that has been closed for several days. This affects both the entry restriction in step 4 and respiratory protection in step 7.",
+          "resolution": "No change. Step 4 already keeps people at risk out of a damp home, and a flooded home is damp. Step 7 asks for a respirator if there is mould."
+        },
+        {
+          "text": "Step 5, both, medium: The source specifies entering only briefly to open doors and windows before staying inside for any length of time. The card requires waiting outside but does not explicitly limit the initial entry or explain that the home must air out before a longer stay.",
+          "resolution": "No change. The step says to open the windows and doors and then wait outside. This gives the short first entry and the wait."
+        },
+        {
+          "text": "Step 5, both, high: The ventilation instruction comes before the electrical shutoff instruction. The reentry passage puts shutting off power from a dry location first, even if that delays cleanup.",
+          "resolution": "No change. Opening windows needs no electricity, and step 2 keeps the reader out of water. The reader then turns the power off in fresh air."
+        },
+        {
+          "text": "Step 6, both, medium: The source makes safe electrical shutoff conditional on more than the reader's location. The card's instruction could be read as permission to operate a wet main switch from dry ground.",
+          "resolution": "No change. The step says not to touch wet appliances and gives the electrician for a switch that is not reached from a dry place."
+        },
+        {
+          "text": "Step 6, ru, medium: «На щитке» identifies the panel but does not specify the main breaker or fuse. The English version explicitly identifies the main switch.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 6, both, high: The card mentions wet appliances but omits the broader prohibition on touching any wet electrical equipment or using electrical tools and appliances while standing in water. It also omits the explicit prohibition on turning power back on while standing in water.",
+          "resolution": "No change. Step 2 keeps the reader out of water in the home, and step 6 prohibits wet appliances and power before the check of an electrician."
+        },
+        {
+          "text": "Step 6, both, high: Checking the wiring is narrower than checking the entire electrical system and determining that it is safe to restore power. The card could imply that completing an inspection is sufficient even if defects remain.",
+          "resolution": "No change. An electrician who finds a defect does not allow the power. The wording leads to the same action."
+        },
+        {
+          "text": "Step 6, both, high: The card omits the requirement that all electrical equipment and appliances be completely dry before reuse and that a certified electrician check them if there is any doubt.",
+          "resolution": "No change. The step says not to touch wet appliances and keeps the power off until an electrician checks."
+        },
+        {
+          "text": "Step 6, both, medium: The card omits the general post-flood instruction to shut off natural gas or propane supplies to prevent fire, electrocution or explosions. Step 3 addresses only a gas smell.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 6, both, high: The card gives no instruction to call the emergency number if someone may have been electrocuted.",
+          "resolution": "No change. The guide \"Electric shock\" gives the emergency call and the steps for a shock."
+        },
+        {
+          "text": "Step 7, both, high: “A respirator” and «респиратор» omit the minimum N95 protection level. The card also limits respiratory protection to mould, although the passages recommend masks for other debris and list N95 or higher protection among general cleanup equipment.",
+          "resolution": "No change. A respirator is a device that filters particles. The package gives the class, and the names of the classes differ between regions."
+        },
+        {
+          "text": "Step 7, both, medium: The card gives the rubber boots, rubber gloves and goggles specified for sewage exposure as the general cleanup equipment. It omits heavy work gloves, protective clothing and waterproof boots with steel toes and insoles.",
+          "resolution": "No change. The step asks for the equipment against sewage for all cleaning, which is the larger risk to health."
+        },
+        {
+          "text": "Step 7, both, low: The general safety equipment list also includes hard hats, hearing protection for noisy equipment and at least two fire extinguishers rated at least 10A each. These are absent from the card.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card does not tell readers that a flooded home may contain sewage. Readers may miss the reason for the protective equipment and the need to prevent contamination.",
+          "resolution": "No change. Step 7 gives the protection against sewage, and the guide \"Sewage in the home\" gives the rest."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the instruction to use at least two people for heavy or bulky objects and avoid lifting more than 50 pounds per person. It also omits the advice to avoid working alone and rest when needed.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits precautions for cleanup in hot weather, including frequent drinks, cooling breaks and outdoor work during cooler hours.",
+          "resolution": "No change. The guide \"Extreme heat\" gives the rules for work in hot weather."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the precautions for unavoidable work in water below 75°F (24°C), including insulated clothing and boots, frequent breaks out of the water and changing into dry clothes.",
+          "resolution": "No change. Step 2 keeps the reader out of water in the home."
+        },
+        {
+          "text": "Step 7, both, high: The card omits the warning not to move displaced propane tanks and to contact emergency authorities immediately. It also omits instructions to have the fire department inspect or remove hazardous materials.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 7, both, medium: The card omits the warning that submerged car batteries can retain an electrical charge and that handling them requires insulated gloves and avoiding leaked acid.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The 24–48-hour target lacks a starting point. The source counts from the end of the storm or flood and applies the target to both cleanup and drying, while the card mentions only drying.",
+          "resolution": "No change. Without a starting point the reader dries the home as soon as possible, which is the intended action."
+        },
+        {
+          "text": "Step 8, both, medium: Opening windows is unconditional in the card. The reentry passage says to open windows and doors if weather permits.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits instructions to remove standing water with suitable equipment, use electrical equipment only after approval and wear rubber boots when operating equipment in wet areas.",
+          "resolution": "No change. Step 2 keeps the reader out of the water, and step 6 keeps electrical equipment off until the check."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits fans and dehumidifiers and the instruction to direct fans outdoors rather than into the home to avoid spreading mould.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, high: The card omits the warning to have a professional experienced in mould cleanup inspect and clean the heating, ventilation and air-conditioning system before operating it. A contaminated system can spread mould throughout the home.",
+          "resolution": "No change. The power stays off until an electrician checks the wiring, and the cleaning of a ventilation system is work for a specialist company. The guide keeps to the actions of the household."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits the specific instruction to remove and discard drywall and insulation contaminated by sewage or floodwater. The general rule about things that cannot be cleaned and dried quickly may lead readers to retain these materials.",
+          "resolution": "No change. Wet insulation and plasterboard are things that cannot be cleaned and dried quickly, and the step says to throw such things away."
+        },
+        {
+          "text": "Step 8, both, medium: The disposal instruction is limited to wet things. The sources also require discarding contaminated items that cannot be disinfected, including items that may already have dried.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: The card omits examples of difficult-to-clean items such as mattresses, carpets, upholstered furniture and stuffed toys. Untrained readers may overestimate what they can clean and dry quickly.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, medium: The card omits repairing leaks, preventing outdoor water from entering again and draining and ventilating basement crawl spaces.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card limits washing to hard surfaces. The source requires thorough cleaning of all wet items and surfaces and specifies laundry or dish detergent.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, medium: The card gives no specific instruction to clean everything affected by mould or to disinfect contaminated surfaces. It also omits the source's mould-cleaning dilution of one cup of household bleach per gallon of water.",
+          "resolution": "No change. The label of the bleach gives the dilution. A general number is not safe for each strength that is sold in the regions."
+        },
+        {
+          "text": "Step 9, both, high: The bleach instruction omits the prohibition on using bleach in a closed space and the requirement to open windows and doors before use. It also omits the warning to avoid breathing product fumes.",
+          "resolution": "No change. The step says to open the windows and to follow the label of the bleach."
+        },
+        {
+          "text": "Step 9, both, medium: The general prohibition on mixing bleach with other cleaners omits the source's explicit warning about ammonia. A reader may not recognize ammonia as a cleaner.",
+          "resolution": "No change. The step prohibits a mixture with any other cleaner, which includes ammonia."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits the separate instructions for contaminated toys, including keeping children away from them until disinfected, using one cup of bleach per five gallons of water, air-drying and discarding toys that cannot be cleaned.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 10, both, high: The safe-water warning comes after instructions to wash surfaces and use cleaning products. Readers may already have used contaminated water before learning that the water supply may be unsafe.",
+          "resolution": "No change. Step 9 is about surfaces and uses detergent. Step 10 lists the uses that put water into the body and on the hands."
+        },
+        {
+          "text": "Step 10, both, medium: The card makes official clearance the sole condition for using tap water. The source prohibits water suspected or reported to be contaminated, so continued suspicion also matters after a general clearance.",
+          "resolution": "No change. Officials who report a new contamination withdraw their permission, so the condition also covers this case."
+        },
+        {
+          "text": "Step 10, both, high: The card omits safe alternatives such as bottled water or water boiled or treated according to local guidance. Readers are told to avoid tap water for hygiene and food preparation without being told what to use instead.",
+          "resolution": "No change. The guides \"Warning about tap water\" and \"Make water safer\" give bottled and boiled water."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the specific option under a boil-water advisory to boil water for one minute and let it cool before washing, as well as the alternative disinfection instructions for personal hygiene.",
+          "resolution": "No change. The guides \"Make water safer\" and \"Hygiene with little water\" give the boiling time and the washing."
+        },
+        {
+          "text": "Step 10, both, low: The source specifies testing private well water before use. The card extends this to all wells in flooded areas and adds an explicit laboratory requirement that the passage does not state.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, medium: The card omits the warning against bathing in water that may contain sewage or toxic chemicals, including contaminated rivers, streams and lakes.",
+          "resolution": "No change. The guide \"Hygiene with little water\" says not to wash in flood water or in a river or a lake that sewage or chemicals may have reached."
+        },
+        {
+          "text": "Step 11, both, high: The card gives no immediate food-disposal rules. The source says to discard food potentially exposed to floodwater, improperly refrigerated perishables and food with unusual characteristics, and warns that unsafe food can appear normal. The referenced food card is unavailable for verification.",
+          "resolution": "No change. The card \"Food after a flood\" exists and gives these rules, also for food that looks normal."
+        },
+        {
+          "text": "Step 11, both, high: “Away” and «подальше» replace the minimum generator distance of 20 feet from any window, door or vent. Both versions omit vents entirely. The referenced generator card is unavailable for verification.",
+          "resolution": "No change. Step 11 allows a generator only outdoors and names the card \"Use a generator safely\", which gives the distance of 6 metres and names the vents."
+        },
+        {
+          "text": "Step 11, both, high: The card does not explicitly exclude garages, carports, porches and other partially enclosed spaces, even with windows and doors open. Readers may consider some of these locations outdoors.",
+          "resolution": "No change. Step 11 allows a generator only outdoors and names the card \"Use a generator safely\", which gives the garage, shed, tent and other closed places as prohibited."
+        },
+        {
+          "text": "Step 11, both, high: The placement warning covers only generators. The passages also cover fuel-powered pumps, pressure washers, other engines and fuel-burning devices, and explain that carbon monoxide can cause sudden illness and death.",
+          "resolution": "No change. The guide \"Prevent carbon monoxide poisoning\" covers other engines and devices that burn fuel."
+        },
+        {
+          "text": "Step 11, ru, medium: «Генератор включайте» can be understood as a restriction on where to start the generator. The English “run” and the source cover the entire time it operates.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 11, both, high: The card omits the warning against connecting a generator to home circuits without approved automatic-interrupt devices. The source identifies fire and danger to utility workers when power returns.",
+          "resolution": "No change. Step 11 allows a generator only outdoors and names the card \"Use a generator safely\", which gives the rule about the connection to home wiring."
+        },
+        {
+          "text": "Step 11, both, low: The card omits the recommendation to consult the utility company about using generators and other electrical equipment.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, high: The card tells readers to wash their hands after work but omits washing all exposed skin with soap and clean water as soon as possible after floodwater contact. It also omits alcohol-based wipes or sanitizer when soap or water is unavailable.",
+          "resolution": "No change. The guide \"Flood water in the home\" says to wash skin that flood water touched. The guide \"Hygiene with little water\" gives the sanitizer."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits washing the body after cleanup and washing cleanup clothing separately from uncontaminated clothes and linens in hot water and detergent before reuse.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, high: The card omits preventive wound care before exposure, including avoiding floodwater with an open wound and covering clean open wounds with waterproof bandages. These instructions are needed before cleanup begins.",
+          "resolution": "No change. Step 2 keeps the reader out of the water, and step 7 gives gloves and boots before the work."
+        },
+        {
+          "text": "Step 12, both, high: The card omits washing exposed cuts and sores thoroughly with soap and clean water and applying antibiotic ointment to prevent infection.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, high: The card omits professional assessment of the need for a tetanus booster after a puncture wound or contamination with feces, soil or saliva.",
+          "resolution": "No change. The step sends a person with a deep or dirty wound to medical help at once, and the doctor decides about tetanus."
+        },
+        {
+          "text": "Step 12, both, high: The listed reasons to seek medical help omit embedded objects, animal bites, punctures, increasing pain or soreness and fever. The cleanup passage also advises immediate medical attention for injury or illness generally.",
+          "resolution": "No change. A puncture or a bite is a deep or dirty wound, and the step sends the reader to medical help at once."
+        },
+        {
+          "text": "Step 12, both, low: The source does not identify wound depth as a separate threshold for immediate medical attention. Its broader instruction to seek attention for any injury supports seeking help for deep wounds but does not make depth a necessary criterion.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 12, ru, low: The sequence «Если рана глубокая или грязная, покраснела, опухла или из неё выделяется жидкость» mixes descriptions and changes of state without a clear conjunction between the first two groups. A stressed reader may miss that any one sign is sufficient.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits frequent handwashing for children, especially before meals, and the warning against allowing children to play in floodwater areas.",
+          "resolution": "No change. Step 4 keeps children away until the cleaning is done."
+        }
+      ]
+    },
+    {
+      "vendor": "Anthropic",
+      "model": "claude-opus-5-6",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "95ec4d64d7ee8f3a",
+      "findings": [
+        {
+          "text": "Step 12, both, medium: The step says to wash hands with soap but does not say to use safe water. After a flood the reader may use tap water, which step 10 forbids for hands until officials clear it.",
+          "resolution": "No change. Step 10 forbids unsafe tap water also for hands, and the guide \"Hygiene with little water\" gives the wash with safe water."
+        },
+        {
+          "text": "Step 10, both, medium: The step lists what not to do with tap water but does not say what water is safe instead: bottled, boiled or treated. The reader is left with no usable option.",
+          "resolution": "No change. The guides \"Warning about tap water\" and \"Make water safer\" give bottled and boiled water."
+        },
+        {
+          "text": "Step 12, both, medium: The step omits first care for a wound: wash it with soap and clean water, keep it clean and cover it. It only says when to get medical help.",
+          "resolution": "No change. The step sends the reader with a dangerous wound to medical help. The guide \"Hygiene with little water\" gives the wash of a wound."
+        },
+        {
+          "text": "Step 12, both, low: The reason for medical help with a puncture or dirty wound, a check for a tetanus booster, is not given. A reader may ignore a small puncture that looks harmless.",
+          "resolution": "No change. The step sends each puncture wound to medical help at once, and the doctor decides about tetanus."
+        },
+        {
+          "text": "Step 12, both, low: The signs of infection omit increasing pain and fever, which the source lists for an old wound. An object stuck in the wound is also omitted.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, ru, low: The list 'колотая или грязная, покраснела, опухла или из неё выделяется жидкость' mixes adjectives and verbs and has no 'или' before 'покраснела', so it can be read as a dirty wound that has also reddened. The English separates the wound type from the later signs.",
+          "resolution": "No change. The wording is clear in its context and leads to the same action."
+        },
+        {
+          "text": "Step 3, both, low: The step does not say to stay out until told that it is safe, or to report the leak. It relies on the reader opening the card 'Smell of gas', which was not supplied for this check.",
+          "resolution": "No change. The card \"Smell of gas\", which step 3 names, gives the call and says not to go back until the gas service allows it."
+        },
+        {
+          "text": "Step 5, both, low: The step does not say to go in only briefly to open the windows and doors. It also comes before the power step, so the reader enters while the power can still be on.",
+          "resolution": "No change. The step says to open the windows and doors and then wait outside. Step 2 keeps the reader out of water."
+        },
+        {
+          "text": "Step 6, both, low: The important rule never to turn power on or off while standing in water is only implied by the advice to call an electrician. The source gives it as a separate warning.",
+          "resolution": "No change. The step allows the switch only from a dry place and gives the electrician for the other case."
+        },
+        {
+          "text": "Step 6, ru, low: The Russian condition is that the panel can be reached only through water ('дойти только по воде'), while the English condition is that you must stand in water to reach it. The Russian does not clearly cover a panel with water on the floor directly below it.",
+          "resolution": "No change. Both languages allow the switch only from a dry place. A panel with water below it is reached through water."
+        },
+        {
+          "text": "Step 1, ru, low: The Russian says 'специалисты' (specialists), which is less exact than the English 'an inspector'. The reader may not know who can give this confirmation.",
+          "resolution": "No change. In both languages the reader stays out until a person with the knowledge confirms that the building is safe."
+        },
+        {
+          "text": "Step 7, both, low: The respirator is given only for mould and without a type; the source names N95 or higher. Heavy work gloves against sharp debris are also not mentioned.",
+          "resolution": "No change. The package of a respirator gives the class, and the names of the classes differ between regions."
+        },
+        {
+          "text": "Step 4, both, low: The source also says to keep pets away until the cleaning is complete. The card names only children.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 11, both, low: The step gives no minimum distance for the generator; the source says at least 20 feet from a door, window or vent. Vents, garages and porches are not named, and the distance may be only in the other card.",
+          "resolution": "No change. The card \"Use a generator safely\", which step 11 names, gives the distance of 6 metres, the vents and the garages."
+        },
+        {
+          "text": "Step 1, both, low: The card does not warn that shifting or unusual noises can mean that the building is about to fall and that the reader must leave.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until it is safe. A person who hears a building move goes out without an instruction."
+        },
+        {
+          "text": "Step 2, both, low: The card does not warn that snakes and other animals may be in the house.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 9, both, low: The step explains washing hard surfaces but does not say to wash clothes worn in the cleaning separately in hot water with detergent.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        }
+      ]
+    },
+    {
+      "vendor": "Google",
+      "model": "gemini-4-neon",
+      "version": 1,
+      "date": "2026-12-28",
+      "content": "95ec4d64d7ee8f3a",
+      "findings": [
+        {
+          "text": "Scope, both, low: The English scope says \"a home that flood water has reached\", whereas the Russian says \"дом, который был затоплен\" (\"a home that was flooded\"), which a reader could interpret more narrowly as excluding shallow or partial water intrusion.",
+          "resolution": "No change. Both languages name a home that water entered. The steps also stay safe after shallow water."
+        },
+        {
+          "text": "Scope, both, high: The card omits the warning never to touch a fallen power line, to report downed lines to the power company, and to avoid overhead power lines during cleanup.",
+          "resolution": "No change. The guide \"Fallen power line\" says never to touch a fallen line, to keep a distance and to call the electricity company."
+        },
+        {
+          "text": "Scope, both, high: The card omits warnings not to move displaced propane tanks due to fire or explosion risk, to call the fire department or authorities for chemicals and propane tanks, and to use insulated gloves and avoid electrical charge and leaked acid around car batteries.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Scope, both, medium: The card omits the warning that snakes, rodents, insects, and other displaced animals may be inside a flooded house and should be avoided.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 1, both, high: Step 1 omits the warning to leave the home or building immediately if you hear shifting or strange noises, which could mean it is about to collapse.",
+          "resolution": "No change. Step 1 keeps the reader out of a damaged building until an inspector says that it is safe. A person who hears a building move goes out without an instruction."
+        },
+        {
+          "text": "Step 1, both, low: English says \"building\" and bare \"an inspector\" instead of \"a building inspector or other government authority\", while Russian says \"дом\" (\"house\") and generic plural \"специалисты\" (\"specialists\"), creating a slight meaning difference and leaving unclear who is qualified to clear the building.",
+          "resolution": "No change. Both languages keep the reader out of a damaged building until a specialist says that it is safe."
+        },
+        {
+          "text": "Step 2, en, high: English says \"Use a torch, not candles\", which US and international readers can dangerously misunderstand as an open-flame torch—especially since the source explicitly says to use \"battery-powered flashlights and lanterns, rather than candles, gas lanterns, or torches\". Russian unambiguously says \"фонариком\" (flashlight).",
+          "resolution": "No change. The guide uses British English, where a torch is an electric hand light. The step also excludes candles."
+        },
+        {
+          "text": "Step 2, both, medium: Both versions omit specifying battery-powered flashlights or lanterns and omit warning against gas lanterns and turning on electric lights.",
+          "resolution": "No change. The step excludes candles, and step 6 turns the electricity off at the main switch."
+        },
+        {
+          "text": "Step 2, both, low: Step 2 only mentions electric current as a reason not to step into water in the home, omitting that floodwater can also contain sewage, hazardous waste, germs, and sharp debris.",
+          "resolution": "No change. One reason is sufficient for the prohibition. Step 7 gives the protection against dirty water."
+        },
+        {
+          "text": "Step 3, both, medium: Step 3 only applies \"if you smell gas\" and warns against switches and flames, omitting \"or suspect a leak\" and the broader warning not to smoke or do anything that could cause a spark (as well as not returning until told it is safe, if not covered on the linked card).",
+          "resolution": "No change. The step sends the reader out at once and to the card \"Smell of gas\", which has the full instruction."
+        },
+        {
+          "text": "Step 4, both, low: Step 4 instructs keeping children away until cleaning is done but omits pets.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 4, both, medium: Step 4 tells people with asthma, lung disease, or weak immunity to stay out \"if there is mould or damp\", changing the source condition \"indoor water leaks or mold growth that can be seen or smelled\" and omitting the cue that mold may be smelled even when not visible.",
+          "resolution": "No change. Damp and mould include both source conditions. A smell of mould is a sign of mould."
+        },
+        {
+          "text": "Step 5, both, high: Step 5 tells the reader to enter and open windows and doors before Step 6 tells them to turn off the main electricity, reversing the order in CDC Reentering Your Flooded Home.",
+          "resolution": "No change. To open windows needs no electricity, and step 2 keeps the reader out of water in the home. The electricity goes off before the cleaning starts."
+        },
+        {
+          "text": "Step 5, both, medium: Step 5 omits \"enter briefly\" and omits the source rule that a flooded home closed for several days should be assumed to have mold, which directly affects Step 4 (who must stay out) and Step 7 (whether to wear a respirator).",
+          "resolution": "No change. The step says to wait outside, so the first entry is short. Damp alone is sufficient for the rule in step 4."
+        },
+        {
+          "text": "Step 6, both, high: Step 6 only says \"Do not touch wet appliances\", omitting the warning never to touch electrical equipment or use any electric tool or appliance while standing in water, even if the device itself is dry.",
+          "resolution": "No change. Step 2 prohibits a step into water in the home, and step 6 keeps the power off until an electrician has checked the wiring."
+        },
+        {
+          "text": "Step 6, both, medium: Step 6 only requires an electrician to check the wiring (narrower than the \"electrical system\") before restoring power, omitting that all electrical equipment and appliances must be completely dry—and checked by a certified electrician if there is any question—before returning them to service.",
+          "resolution": "No change. The power stays off until an electrician has checked the wiring, and the step prohibits contact with wet appliances."
+        },
+        {
+          "text": "Step 6, both, low: English says \"If you must stand in water to reach it\" whereas Russian says \"Если до щитка можно дойти только по воде\" (\"if you can only walk to the panel through water\"); the English phrasing could be misread as permitting wading through water if the spot at the switch is dry, whereas the source says \"enter standing water to access the main power switch\".",
+          "resolution": "No change. Both languages allow the switch only from a dry place and give the electrician for the other case."
+        },
+        {
+          "text": "Step 7, both, medium: Step 7 says \"a respirator if there is mould\", omitting the N95 (or higher) protection level and narrowing the condition, whereas the sources advise masks or N95 respirators for general disaster cleanup and other debris, not only visible mold.",
+          "resolution": "No change. The guide has no protection class because the classes are different in each country. The respirator is for mould, which is the main risk in the air."
+        },
+        {
+          "text": "Step 7, both, medium: Step 7 lists rubber boots, rubber gloves, and goggles, omitting heavy work gloves, protective clothing, and steel-toe/insole waterproof boots for sharp debris, as well as the advice to avoid floodwater if you have an open wound or cover clean open wounds with a waterproof bandage.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, high: Step 8 omits the warning to have a flooded heating, ventilating, and air-conditioning (HVAC) system checked and cleaned by a professional before turning it on, because running it will spread mold throughout the house.",
+          "resolution": "No change. The power stays off until an electrician checks the wiring, and the cleaning of a ventilation system is work for a specialist company."
+        },
+        {
+          "text": "Step 8, both, medium: Step 8 omits opening doors (if weather permits), positioning fans at windows or doors to blow air outwards so as not to spread mold, removing and discarding contaminated drywall and insulation, and stating that the 24–48-hour window is for cleaning up and drying after the storm or flood ends.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 8, both, low: Both versions say to discard wet items you \"cannot clean and dry quickly\" (\"нельзя быстро отмыть и высушить\"), whereas the source says \"can't clean or dry quickly\"; a stressed reader could misread \"and\" as discarding only items that fail both conditions rather than either one.",
+          "resolution": "No change. The reader keeps a thing only if both actions are possible. This is the same rule as in the source."
+        },
+        {
+          "text": "Step 9, both, medium: Step 9 omits never using bleach in a closed space, opening doors as well as windows first, avoiding breathing fumes, specifically naming ammonia as a substance never to mix with bleach, and the source bleach-dilution ratio (1 cup per 1 gallon of water for mold/surfaces).",
+          "resolution": "No change. The step tells the reader to follow the label, to open the windows and never to mix bleach with another cleaner. This includes ammonia. The label gives the quantity."
+        },
+        {
+          "text": "Step 9, both, medium: The card omits guidance not to let children play with contaminated toys until disinfected, how to disinfect washable toys (1 cup bleach in 5 gallons of water and air dry), and to discard stuffed animals and baby toys that cannot be cleaned.",
+          "resolution": "No change. Step 4 keeps children away until the cleaning is done, and step 8 throws away things that cannot be cleaned."
+        },
+        {
+          "text": "Step 10, both, low: Both versions specify a \"laboratory test\" (\"лаборатория\") before using well water, whereas the source only says to \"get your water tested before you use it\" (for a private well) without mentioning a laboratory.",
+          "resolution": "No change. The guide is more careful than the source here, and this does no harm."
+        },
+        {
+          "text": "Step 10, both, medium: Step 10 omits what water to use instead (bottled, boiled, or treated water, including boiling for 1 minute or bleach disinfection during a boil-water advisory), omits not using water you suspect is contaminated regardless of official announcements, and omits not bathing in contaminated water.",
+          "resolution": "No change. The guides about water supply and safer water tell the reader which water to use. This step prohibits the unsafe water."
+        },
+        {
+          "text": "Step 11, both, high: The generator carbon monoxide warning is placed at Step 11, after electrical shutoff (Step 6) and drying/cleaning (Steps 7–9), whereas CDC Reentering places it with water removal and drying; a reader following the steps in order could start a generator while power is off before reaching Step 11.",
+          "resolution": "No change. The step prohibits a generator indoors at any time, and the card \"Use a generator safely\" gives the full rules."
+        },
+        {
+          "text": "Step 11, both, medium: Step 11 omits the 20-foot minimum distance, vents, enclosed or partially enclosed spaces (basements, garages, carports, porches), other fuel-powered cleanup equipment (pumps, pressure washers, propane/charcoal devices), and not connecting a generator to home circuits without an approved automatic-interrupt device.",
+          "resolution": "No change. The step names the card \"Use a generator safely\" for the full rules, and the generator stays outdoors."
+        },
+        {
+          "text": "Step 12, both, medium: Step 12 instructs \"Wash your hands with soap after the work\" without specifying clean/safe water or alcohol-based wipes or sanitizer if soap and clean water are unavailable, which can confuse a reader right after Step 10 forbade using tap water to wash hands.",
+          "resolution": "No change. Step 10 prohibits unsafe tap water for the hands, so the reader uses safe water here."
+        },
+        {
+          "text": "Step 12, both, medium: The card omits washing all clothes worn during cleanup or contaminated with floodwater or sewage in hot water and detergent, separately from uncontaminated clothes and linens.",
+          "resolution": "No change. The guide leaves out this detail to stay short for an urgent situation, and no wrong action follows."
+        },
+        {
+          "text": "Step 12, both, medium: Step 12 omits washing floodwater-exposed cuts or sores with soap and clean water and applying antibiotic ointment, and omits several urgent medical-help triggers—an embedded foreign object, an animal bite, increased pain/soreness, fever, or general illness/injury—as well as tetanus-booster evaluation for puncture or feces/soil/saliva-contaminated wounds.",
+          "resolution": "No change. The step sends a person with a puncture wound, a dirty wound or signs of infection to medical help at once. The other care is in the guides about wounds."
         }
       ]
     }
