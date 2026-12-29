@@ -34,13 +34,12 @@ final class PhrasebookFlowTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Phrasebook"].waitForExistence(timeout: 8))
     }
 
-    func testLockedPhrasebookShowsApprovedUrgentPhrases() {
+    func testLockedPhrasebookShowsUrgentPhrases() {
         openPhrasebook("en-GE")
         select("Georgian")
         // The list must also close if the language is already selected, for example the suggested one.
         select("Georgian")
         XCTAssertTrue(text("phrases.unchecked").waitForExistence(timeout: 8))
-        XCTAssertFalse(text("phrases.hidden").exists)
         capture("list")
         tap(app.buttons["phrase.ambulance"])
         XCTAssertEqual(text("phrase.text").label, "გთხოვთ, გამოიძახეთ სასწრაფო დახმარება.")

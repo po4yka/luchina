@@ -1,11 +1,10 @@
 import Foundation
 
-/// Stable IDs for local examples. An internal preview is never a guide instruction.
+/// Stable IDs for local examples. An example is never a guide instruction.
 enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case height, flashlight, compass
     case meeting, checkInTime, planCopies, localStatus, messageDraft, awaitReply
     case backpack, apartment, filter, hand, body, pair
-    #if DEBUG
     case alarmPress, pipeTap, canOpener, sealPouch
     case seatedCover, pillowCover, cabinBreath, floorReach
     case exitRehearsal, quietCorner, petExit, waterOffer
@@ -127,7 +126,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
     case lateSymptoms
     case listeningPause, offerChoices, supportRemains
     case imageFingerprint, otherDevice
-    #endif
 
     var id: String { rawValue }
 
@@ -162,7 +160,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         return examples + allCases.filter(active.contains)
     }
 
-    #if DEBUG
     private struct StudySource: Decodable {
         let guide: String
         let step: Int
@@ -181,9 +178,7 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
               let sources = try? JSONDecoder().decode([String: StudySource].self, from: data) else { return [:] }
         return sources
     }()
-    #endif
 
-    #if DEBUG
     static let bodyGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("Taking cover", [
             .quakeDrop, .tableGrip, .aftershockHold, .householdDrill,
@@ -213,17 +208,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .underArms, .dressedHand, .feetAtRest,
         ]),
     ]
-    #endif
 
     var bodyStudy: Bool {
-        #if DEBUG
         Self.bodyGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
-    #if DEBUG
     static let protectionGroups: [(title: String.LocalizationValue, scenes: [Self])] = [
         ("Nosebleed", [
             .noseTransport, .noseContact, .noseInterval, .noseReview,
@@ -438,50 +427,28 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
             .floodSkin, .cleanupHands, .separateBedding, .workClothes,
         ]),
     ]
-    #endif
 
     var protectionStudy: Bool {
-        #if DEBUG
         Self.protectionGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
     var outdoorStudy: Bool {
-        #if DEBUG
         Self.outdoorGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
     var homeStudy: Bool {
-        #if DEBUG
         Self.homeGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
     var hazardStudy: Bool {
-        #if DEBUG
         Self.hazardGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
     var handStudy: Bool {
-        #if DEBUG
         Self.handGroups.contains { $0.scenes.contains(self) }
-        #else
-        false
-        #endif
     }
 
     var interactionStudy: Bool {
-        #if DEBUG
         switch self {
         case .coughExchange, .backSupport, .abdominalGrip, .chestGrip,
              .breathingSeal, .alignedRoll, .clearHazards,
@@ -494,15 +461,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .routePartner, .watchPan, .petCarer: true
         default: false
         }
-        #else
-        false
-        #endif
     }
 
     var comparison: String.LocalizationValue? {
         switch self {
         case .awaitReply: "Example with a reply"
-        #if DEBUG
         case .responseWatch: "No response or chest movement"
         case .conversationCheck: "No response, chest still moving"
         case .rinseAndCall: "No helper present"
@@ -675,13 +638,11 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .listeningPause: "No reply"
         case .offerChoices: "Offer company"
         case .supportRemains: "Person returns"
-        #endif
         default: nil
         }
     }
 
     var firstAidStudy: Bool {
-        #if DEBUG
         switch self {
         case .adultResponse, .adultHeel, .adultRecoil,
              .recoveryArm, .recoveryCheek, .recoveryRoll,
@@ -722,36 +683,15 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
              .outsideKit, .leaveGlass, .callBeside, .escortedReturn, .vesselCover, .lateSymptoms: true
         default: false
         }
-        #else
-        false
-        #endif
     }
 
     // Kept separate from guideScene and available. A study can illustrate only part of a step.
     static func studies(in library: GuideLibrary) -> [Self] {
-        #if DEBUG
         allCases.filter { scene in
             guard let source = studySources[scene.id] else { return false }
             return library.guides.contains(where: source.matches)
         }
-        #else
-        []
-        #endif
     }
-
-    #if DEBUG
-    // Review only. A package has no bundled digest. Recheck the snapshot and the live guide.
-    static func outdoorReviewScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
-        guard !guide.discreet, guide.steps.indices.contains(step), !guide.steps[step].isRegional,
-              let content = guide.bundledContent, let document = library.guides.first(where: { $0.id == guide.id }),
-              document.discreet != true, document.version == guide.version, document.bundledContent == content else { return nil }
-        return allCases.first { scene in
-            guard let source = studySources[scene.id], source.step == step + 1, source.matches(document) else { return false }
-            return scene.outdoorStudy || GuideTopics.membership[guide.id]?.contains(.outdoors) == true
-                || [.probeLine, .ripEscape, .snowBed, .waveSeries].contains(scene)
-        }
-    }
-    #endif
 
     // Check the open snapshot and the current library. A signed update can replace the guide during playback.
     static func guideScene(for guide: Guide, step: Int, in library: GuideLibrary) -> Self? {
@@ -779,7 +719,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: "hand.raised"
         case .body: "figure.stand"
         case .pair: "person.2"
-        #if DEBUG
         case .alarmPress: "hand.point.up.left.fill"
         case .pipeTap: "waveform"
         case .canOpener: "gearshape"
@@ -1199,7 +1138,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: "person.2"
         case .imageFingerprint: "doc.on.doc"
         case .otherDevice: "iphone"
-        #endif
         }
     }
 
@@ -1220,7 +1158,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: app.text("Hand", table: "Visualizations")
         case .body: app.text("Body movement", table: "Visualizations")
         case .pair: app.text("Passing a case", table: "Visualizations")
-        #if DEBUG
         case .alarmPress: app.text("Alarm button", table: "Visualizations")
         case .pipeTap: app.text("Tap on a pipe", table: "Visualizations")
         case .canOpener: app.text("Manual can opener", table: "Visualizations")
@@ -1662,7 +1599,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Staying in touch", table: "Visualizations")
         case .imageFingerprint: app.text("Digital fingerprint", table: "Visualizations")
         case .otherDevice: app.text("Another phone", table: "Visualizations")
-        #endif
         }
     }
 
@@ -1695,7 +1631,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: app.text("The fingers curl and the thumb moves across them.", table: "Visualizations")
         case .body: app.text("The knees bend and the arms move forward.", table: "Visualizations")
         case .pair: app.text("Two people pass a case from one to the other.", table: "Visualizations")
-        #if DEBUG
         case .alarmPress: app.text("A finger presses the button and lifts off. There is no reply yet.", table: "Visualizations")
         case .pipeTap: app.text("The signal spreads from the point where the knuckles touch the pipe.", table: "Visualizations")
         case .canOpener: app.text("The hand turns the crank. The opener then goes next to the cans.", table: "Visualizations")
@@ -2143,7 +2078,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: app.text("Support remains possible whether the person stays or returns.", table: "Visualizations")
         case .imageFingerprint: app.text("For adults, StopNCII shares only a fingerprint with participating services. The image stays on the device.", table: "Visualizations")
         case .otherDevice: app.text("If someone can check the first phone, the help prompt appears only on the other phone.", table: "Visualizations")
-        #endif
         }
     }
 
@@ -2168,7 +2102,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .hand: drawing.hand(t)
         case .body: drawing.body(t)
         case .pair: drawing.pair(t)
-        #if DEBUG
         case .alarmPress: drawing.alarmPress(t)
         case .pipeTap: drawing.pipeTap(t)
         case .canOpener: drawing.canOpener(t)
@@ -2610,7 +2543,6 @@ enum VisualScene: String, CaseIterable, Identifiable, Decodable {
         case .supportRemains: drawing.supportRemains(t, alternate: alternate)
         case .imageFingerprint: drawing.imageFingerprint(t)
         case .otherDevice: drawing.otherDevice(t)
-        #endif
         }
         return drawing
     }

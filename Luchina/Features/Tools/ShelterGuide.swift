@@ -71,7 +71,7 @@ struct ShelterGuide {
     }
 
     /// Identifies the card, its sources, the period limits and the interface text in each language.
-    /// An approval applies only to this content.
+    /// A review applies only to this content.
     static let digest: String = {
         let guides = ShelterPeriod.allCases.map(period) + steps
         let text = guides.flatMap { [$0.english, $0.russian] + $0.sources.map(\.name) } +
@@ -182,40 +182,13 @@ struct ShelterGuide {
     ]
 }
 
-/// The review record of the card. To approve the card, the owner sets `open` to null and `ownerApproved` to the date in ShelterReview.json.
+/// The review record of the card. A test compares `content` with the card and rejects an open finding.
 struct ShelterReview: Decodable {
-    struct Entry: Decodable {
-        /// The closed list of the guide library. An unknown spelling makes the record invalid and hides the card.
-        let vendor: GuideReview.Vendor
-        let model: String
-        let date: String
-        let findings: String
-        /// The digest of the reviewed content. A review of an earlier draft does not count.
-        let content: String?
-    }
-
     let content: String
     let checked: String
-    let reviews: [Entry]
-    /// An open finding or a missing review withholds the card.
     let open: String?
-    let ownerApproved: String?
 
     static let bundled: Self? = Bundle.main.url(forResource: "ShelterReview", withExtension: "json")
         .flatMap { try? Data(contentsOf: $0) }
         .flatMap { try? JSONDecoder().decode(Self.self, from: $0) }
-
-    /// The specification requires models from two vendors and the decision of the owner for the current text.
-    var isApproved: Bool {
-        let vendors = Set(reviews.filter { $0.content == ShelterGuide.digest }.map(\.vendor))
-        return ownerApproved?.wholeMatch(of: /\d{4}-\d{2}-\d{2}/) != nil && open == nil && vendors.count >= 2 &&
-            content == ShelterGuide.digest
-    }
-
-    static var isVisible: Bool {
-        #if DEBUG && targetEnvironment(simulator)
-        if ProcessInfo.processInfo.arguments.contains("-showUnapprovedShelter") { return true }
-        #endif
-        return bundled?.isApproved == true
-    }
 }

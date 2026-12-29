@@ -3,11 +3,10 @@ import XCTest
 @MainActor final class VisualizationFlowTests: XCTestCase {
     private let app = XCUIApplication()
 
-    private func launch(_ locale: String, large: Bool = false, review: Bool = false) {
+    private func launch(_ locale: String, large: Bool = false) {
         continueAfterFailure = false
         app.launchArguments = ["-appLocale", locale, "-AppleLanguages", "(en)", "-isolatedInventoryTests", "-simulateSensors", "on"]
         if large { app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"] }
-        if review { app.launchArguments.append("-showHiddenGuides") }
         app.launch()
     }
 
@@ -101,7 +100,7 @@ import XCTest
     }
 
     func testHandGripKeepsTheSelectedPose() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.handStudies")
@@ -121,7 +120,7 @@ import XCTest
     }
 
     func testQuickCloseLeavesTheDiscreetReviewAndItsList() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.protectionStudies")
@@ -153,34 +152,6 @@ import XCTest
         XCTAssertTrue(source.label.contains("3/5"))
     }
 
-    func testOutdoorReviewReturnsToTheSameGuideStep() {
-        launch("en-GE", review: true)
-        app.openTab(4)
-        let field = app.searchFields.firstMatch
-        XCTAssertTrue(app.reach(field))
-        field.tap()
-        field.typeText("What to pack for a hike\n")
-        tap("guide.hiking-kit")
-        let instruction = app.staticTexts["guide.instruction"].firstMatch
-        XCTAssertTrue(instruction.appears())
-        let first = instruction.label
-        tap("scene.outdoorReview")
-        let play = app.buttons["scene.play"].firstMatch
-        XCTAssertTrue(app.reach(play))
-        XCTAssertEqual(play.label, "Play")
-        let slider = app.sliders["scene.progress"].firstMatch
-        XCTAssertTrue(app.reach(slider))
-        slider.adjust(toNormalizedSliderPosition: 0.68)
-        capture("hiking-kit-review")
-        checkSource("1/5")
-        tap("scene.returnToStep")
-        XCTAssertTrue(play.disappears())
-        XCTAssertTrue(app.reach(instruction))
-        XCTAssertEqual(instruction.label, first)
-        tap("guide.next")
-        XCTAssertTrue(app.buttons["scene.outdoorReview"].disappears())
-    }
-
     func testOutdoorGalleryKeepsTheSelectedPoseAndShowsTheSource() {
         checkSideView(group: "outdoorStudies", scene: "shelterLayers", image: "shelter-layers")
         let slider = app.sliders["scene.progress"]
@@ -204,7 +175,7 @@ import XCTest
     }
 
     func testWildfireOrderKeepsThePoseAndShowsTheCurrentSmokeGuide() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.homeStudies")
@@ -237,7 +208,7 @@ import XCTest
     }
 
     private func checkSideView(group: String, scene: String, image: String) {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.\(group)")
@@ -256,7 +227,7 @@ import XCTest
     }
 
     func testInteractionComparisonKeepsTheCurrentPose() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.interactions")
@@ -277,7 +248,7 @@ import XCTest
     }
 
     func testFirstAidReviewKeepsTheWarningAndAllowsSeeking() {
-        launch("ru-GE", review: true)
+        launch("ru-GE")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.adultHeel")
@@ -294,7 +265,7 @@ import XCTest
     }
 
     func testMovementStudyOpensPausedAndCanBeReplayed() {
-        launch("en-001", review: true)
+        launch("en-001")
         tap("now.tools")
         tap("tool.visualizations")
         tap("scene.seatedCover")

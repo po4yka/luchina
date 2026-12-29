@@ -16,7 +16,7 @@ The user selects one of five modes on Now. The app never changes the mode. The m
 
 - With a locked plan, one line gives the names of the hidden subjects and unlocks the plan. It shows no value from the plan.
 - The line for package updates shows only if the build can download packages.
-- The app shows a guide only if the guide library has it. A guide without a complete review stays hidden, so a mode can have no guide lines.
+- The app shows a guide only if the guide library has it. A withdrawn guide has no line, so a mode can have no guide lines.
 - The route needs a meeting point with coordinates and a saved map. The line opens the route on the Map tab. If the map has no data for routes, the screen gives the reason.
 - The battery line is the [battery budget](CONNECTIVITY.md). It shows one time in each mode and works with a locked plan.
 
@@ -65,7 +65,7 @@ Each line shows its evidence or "Unknown". The check reads only the iPhone and d
 | Backup | The time when this iPhone saved the last file | Older than the review interval, or the agreed plan changed later |
 | Exchange | The last contact with a trusted iPhone | A trusted iPhone without a contact, or a contact older than the review interval |
 | Offline rehearsal | The time of the last rehearsal | Older than the review interval. No rehearsal is only information |
-| Not available now | Tools, SMS, downloads and guides that are withdrawn or have no complete review | Never |
+| Not available now | Tools, SMS, downloads and withdrawn guides | Never |
 
 The review interval is the one that the user selected for the supplies. A date in the future shows as unknown, because the clock was wrong.
 

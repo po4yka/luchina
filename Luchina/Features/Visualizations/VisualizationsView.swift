@@ -11,11 +11,7 @@ extension Tool {
 
 extension VisualScene {
     static var previews: [Self] {
-        #if DEBUG
         [.backpack, .apartment, .filter, .hand, .body, .pair]
-        #else
-        []
-        #endif
     }
 
     @MainActor var availableNow: Bool {
@@ -39,7 +35,6 @@ private struct VisualizationsView: View {
             }
             let aid = other.filter(\.firstAidStudy)
             let movement = other.filter { !$0.firstAidStudy }
-            #if DEBUG
             studyGroups(VisualScene.protectionGroups, in: studies, title: "Care, search and personal safety",
                         symbol: "person.2", id: "scene.protectionStudies", shortTitle: "Care and safety")
             studyGroups(VisualScene.outdoorGroups, in: studies, title: "Snow, water and natural hazards",
@@ -52,7 +47,6 @@ private struct VisualizationsView: View {
                         symbol: "hand.point.up.left", id: "scene.handStudies")
             studyGroups(VisualScene.bodyGroups, in: studies, title: "Body movements",
                         symbol: "figure.stand", id: "scene.bodyStudies")
-            #endif
             if !interactions.isEmpty {
                 Section {
                     NavigationLink {
@@ -90,7 +84,7 @@ private struct VisualizationsView: View {
                 Section {
                     links(VisualScene.previews, preview: true)
                 } header: {
-                    Text(app.text("Internal previews", table: "Visualizations"))
+                    Text(app.text("Objects and people", table: "Visualizations"))
                 } footer: {
                     PreviewNotice()
                 }
@@ -101,7 +95,6 @@ private struct VisualizationsView: View {
         .toolbar { ToolbarItem(placement: .topBarTrailing) { UrgentButton() } }
     }
 
-    #if DEBUG
     @ViewBuilder private func studyGroups(
         _ groups: [(title: String.LocalizationValue, scenes: [VisualScene])],
         in studies: [VisualScene], title: String.LocalizationValue, symbol: String, id: String,
@@ -138,7 +131,6 @@ private struct VisualizationsView: View {
             }
         }
     }
-    #endif
 
     private func links(_ scenes: [VisualScene], preview: Bool = false) -> some View {
         ForEach(scenes) { scene in
@@ -162,15 +154,12 @@ private struct VisualExample: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if preview { PreviewNotice(firstAid: scene.firstAidStudy) }
-                #if DEBUG
                 if scene.isDiscreetStudy(in: .bundled) {
                     Text(app.text("Not reviewed by a specialist in support for victims of violence.", table: "DiscreetGuides"))
                         .font(.subheadline.bold())
                 }
-                #endif
                 if scene.availableNow {
                     VisualizationPlayer(scene: scene, gallery: true)
-                    #if DEBUG
                     if let source = scene.reviewSource(in: .bundled, language: app.guides.language) {
                         Divider()
                         Text(verbatim: source)
@@ -178,7 +167,6 @@ private struct VisualExample: View {
                             .fixedSize(horizontal: false, vertical: true)
                             .accessibilityIdentifier("scene.reviewSource")
                     }
-                    #endif
                 } else {
                     ContentUnavailableView(app.text("Model unavailable", table: "Visualizations"), systemImage: "cube")
                 }
@@ -186,43 +174,11 @@ private struct VisualExample: View {
             .padding()
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        #if DEBUG
         .safeAreaInset(edge: .bottom) {
             if scene.isDiscreetStudy(in: .bundled) { ReviewQuickClose() }
         }
-        #endif
         .navigationTitle(scene.title(app))
         .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-#if DEBUG
-/// A review sheet keeps the guide session at the source step while the model is open.
-struct OutdoorReviewLink: View {
-    let scene: VisualScene
-    @Environment(\.appLocale) private var app
-    @State private var showing = false
-
-    var body: some View {
-        Button {
-            showing = true
-        } label: {
-            Label(app.text("Internal previews", table: "Visualizations") + " · " + scene.title(app), systemImage: "cube")
-                .frame(minHeight: 44, alignment: .leading)
-        }
-        .accessibilityIdentifier("scene.outdoorReview")
-        .sheet(isPresented: $showing) {
-            NavigationStack {
-                VisualExample(scene: scene, preview: true)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(app.text("Done")) { showing = false }
-                                .accessibilityIdentifier("scene.returnToStep")
-                        }
-                        ToolbarItem(placement: .topBarTrailing) { CallItem() }
-                    }
-            }
-        }
     }
 }
 
@@ -252,7 +208,6 @@ private struct ReviewQuickClose: View {
         withTransaction(transaction) { NotificationCenter.default.post(name: .quickClose, object: nil) }
     }
 }
-#endif
 
 private struct PreviewNotice: View {
     @Environment(\.appLocale) private var app
@@ -266,7 +221,7 @@ private struct PreviewNotice: View {
                 Text(app.text("Motion study only. Playback does not show actual timing or force.", table: "Visualizations"))
                     .foregroundStyle(.secondary)
             } else {
-                Text(app.text("For design review only. These examples give no safety instructions.", table: "Visualizations"))
+                Text(app.text("These examples show objects and movements. They give no safety instructions.", table: "Visualizations"))
                     .foregroundStyle(.secondary)
             }
         }

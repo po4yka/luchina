@@ -218,7 +218,7 @@ struct KnowledgeView: View {
         let packages = store.installed.values.filter { [.map, .book].contains($0.manifest.type) }.sorted { $0.id < $1.id }
         List {
             EmergencyCall().id(Self.start)
-            if AnswerRelease.hasLink(app.language, isUrgent: session?.urgent) {
+            if session?.urgent == false {
                 Section {
                     NavigationLink(value: SearchTarget.question(words)) {
                         DetailLabel(title: app.text("Ask a question", table: "Answers"), detail: app.text("Passages from guides and books", table: "Answers"), symbol: "questionmark.bubble")
@@ -614,11 +614,6 @@ struct GuideView: View {
                 if !guide.steps[step].links.isEmpty {
                     RelatedGuides(links: guide.steps[step].links)
                 }
-                #if DEBUG
-                if let scene = VisualScene.outdoorReviewScene(for: guide, step: step, in: .bundled) {
-                    OutdoorReviewLink(scene: scene)
-                }
-                #endif
                 if guide.id == "water-supply", step == 0, let session, !session.urgent,
                    !session.hidden, session.household != nil {
                     NavigationLink {

@@ -380,8 +380,7 @@ private let part = "tiles/a.bin"
     }
 
     private func library(_ test: Fixture) -> GuideLibrary {
-        GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
-                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
+        GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, packages: test.folder)
     }
 
     private func guides(_ test: Fixture) -> [String: Int] {
@@ -425,7 +424,7 @@ private let part = "tiles/a.bin"
         #expect(test.store.installed["guides"]?.manifest.version == 3)
     }
 
-    @Test func `a corrected guide replaces the withdrawn version and still needs an approval`() async throws {
+    @Test func `a corrected guide replaces the withdrawn version`() async throws {
         let test = try Fixture()
         func update(_ id: String) throws -> Data {
             let file = try #require(GuideLibrary.bundledFiles[id])
@@ -434,18 +433,10 @@ private let part = "tiles/a.bin"
             return try JSONSerialization.data(withJSONObject: guide)
         }
         let corrected = try update("meeting-point")
-        let code = GuideReview.content(corrected)
-        let review = try JSONSerialization.data(withJSONObject: [
-            "content": code, "checks": ["Anthropic", "OpenAI"].map { ["vendor": $0, "content": code, "findings": []] as [String: Any] },
-            "decision": ["result": "approved", "by": "owner", "content": code],
-        ] as [String: Any])
         try await test.install(TestPackage(id: "guides", type: "guides", files: [
-            "withdrawals.json": list("meeting-point", [2]), "Guides/meeting-point.json": corrected, "Reviews/meeting-point.json": review,
-            "Guides/burns.json": update("burns"), "Reviews/burns.json": review,
+            "withdrawals.json": list("meeting-point", [2]), "Guides/meeting-point.json": corrected,
         ]))
         #expect(guides(test)["meeting-point"] == 3)
-        // The bundled record does not cover the new text, and the record in the package is for another text.
-        #expect(guides(test)["burns"] != 3)
         // The app checks the hash of a guide file each time.
         try Data("{}".utf8).write(to: #require(test.store.installed["guides"]?.url("Guides/meeting-point.json")))
         #expect(guides(test)["meeting-point"] == nil)
@@ -520,11 +511,10 @@ private let part = "tiles/a.bin"
     private func withdrawals(_ id: String) -> Data { Data(#"{"format":1,"withdrawn":[{"id":"\#(id)","versions":[2]}]}"#.utf8) }
 
     private func library(_ test: Fixture?) -> GuideLibrary {
-        GuideLibrary(files: GuideLibrary.bundledFiles, reviews: GuideLibrary.bundledReviews,
-                     withdrawals: GuideLibrary.bundledWithdrawals, packages: test?.folder)
+        GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals, packages: test?.folder)
     }
 
-    /// The packages of these tests withdraw only `meeting-point`. The owner can approve more guides in the app.
+    /// The packages of these tests withdraw only `meeting-point`.
     private func remaining() -> Set<String> {
         Set(library(nil).guides.map(\.id)).subtracting(["meeting-point"])
     }
@@ -580,16 +570,6 @@ private let part = "tiles/a.bin"
             }
             try good.write(to: url)
         }
-    }
-
-    @Test func `a package cannot show an app guide without an approval`() async throws {
-        let test = try Fixture()
-        let bundled = try #require(GuideLibrary.bundledFiles["meeting-point"])
-        var guide = try #require(JSONSerialization.jsonObject(with: bundled) as? [String: Any])
-        guide["version"] = 3
-        let file = try JSONSerialization.data(withJSONObject: guide)
-        try await test.install(TestPackage(id: "guides", type: "guides", files: ["Guides/meeting-point.json": file]))
-        #expect(library(test).guides.first { $0.id == "meeting-point" }?.version == 2)
     }
 
     @Test func `a download continues after an interrupted cancel removed the folders`() async throws {

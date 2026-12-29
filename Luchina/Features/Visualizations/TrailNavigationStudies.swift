@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -217,4 +216,3 @@ extension SceneDrawing {
         trailCompass([0, 0.077, 0], yaw: yaw, declination: alternate ? 0.29 : -0.29)
     }
 }
-#endif

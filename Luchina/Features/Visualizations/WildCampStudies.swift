@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -165,4 +164,3 @@ extension SceneDrawing {
         waterBottle(p + [0, 0.029 + 0.756 * (1 - phase(t, 0.012, 0.866)), 0])
     }
 }
-#endif

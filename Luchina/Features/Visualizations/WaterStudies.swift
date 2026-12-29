@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 
 extension SceneDrawing {
@@ -117,4 +116,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -648,8 +647,7 @@ extension SceneDrawing {
             let top = p + V3(side * 0.328, 0.202, -0.071)
             let wrist = top + V3(side * 0.075, 0.086, -0.172) * (1 - grip)
             let shoulder = model.shoulder(side)
-            let elbow = recoveryElbow(shoulder, wrist, [side * 0.657, 0.833, -0.273])
-            recoveryArmLinks(shoulder, elbow, wrist, model.shirt)
+            recoveryArm(shoulder, wrist, pole: [side * 0.657, 0.833, -0.273], model.shirt)
             ball(wrist + [0, -0.001, 0.048], [0.134, 0.064, 0.136], .skin)
             // Roll the fingertips onto the bark. Each chord stays outside the cylinder.
             for lane in -1 ... 2 {
@@ -737,4 +735,3 @@ extension SceneDrawing {
         }
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import simd
 @testable import Luchina
 import Testing
@@ -163,4 +162,3 @@ import Testing
         #expect(jackets(.descentTiming, 1, true) == jackets(.descentTiming, 1))
     }
 }
-#endif

@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 import simd
 
@@ -814,4 +813,3 @@ extension SceneDrawing {
         campEscape(t, ember: alternate, wet: true)
     }
 }
-#endif

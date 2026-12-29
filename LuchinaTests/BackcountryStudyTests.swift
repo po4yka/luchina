@@ -1,4 +1,3 @@
-#if DEBUG
 import Foundation
 @testable import Luchina
 import simd
@@ -32,45 +31,18 @@ import Testing
             ("find-water", 0, .waterChoice),
             ("camp-hygiene", 0, .campWash),
         ]
-        let review = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals,
-                                  showHidden: true)
+        let review = GuideLibrary(files: GuideLibrary.bundledFiles, withdrawals: GuideLibrary.bundledWithdrawals)
         #expect(Set(links.map { $0.2 }).count == 24)
         for (id, selected, scene) in links {
             let document = try #require(review.guides.first { $0.id == id })
             let guide = Guide(document, .georgian)
             #expect(OutdoorTopic.allIDs.contains(id))
             #expect(guide.steps.indices.contains(selected))
+            #expect(scene.reviewSource(in: review, language: .english) != nil)
             for step in guide.steps.indices {
-                let result = VisualScene.outdoorReviewScene(for: guide, step: step, in: review)
-                #expect(result == (step == selected ? scene : nil))
                 #expect(VisualScene.guideScene(for: guide, step: step, in: review) == nil)
             }
         }
-    }
-
-    @Test func replacementAndWithdrawalDisableReviewEvenForAnOpenSnapshot() throws {
-        let id = "map-compass"
-        let data = try #require(GuideLibrary.bundledFiles[id])
-        func library(_ bytes: Data, withdrawals: Data = GuideLibrary.bundledWithdrawals) -> GuideLibrary {
-            GuideLibrary(files: [id: bytes], withdrawals: withdrawals, showHidden: true)
-        }
-        let original = library(data)
-        let snapshot = Guide(try #require(original.guides.first), .english)
-        #expect(VisualScene.outdoorReviewScene(for: snapshot, step: 1, in: original) == .orientMap)
-        for step in [-1, snapshot.steps.count] {
-            #expect(VisualScene.outdoorReviewScene(for: snapshot, step: step, in: original) == nil)
-        }
-        let replacement = library(data + Data([32]))
-        let updated = Guide(try #require(replacement.guides.first), .english)
-        #expect(VisualScene.outdoorReviewScene(for: snapshot, step: 1, in: replacement) == nil)
-        #expect(VisualScene.outdoorReviewScene(for: updated, step: 1, in: replacement) == nil)
-        var package = snapshot
-        package.bundledContent = nil
-        #expect(VisualScene.outdoorReviewScene(for: package, step: 1, in: original) == nil)
-        let list = Data(#"{"format":1,"withdrawn":[{"id":"map-compass","versions":[1],"date":"2026-12-29","reason":"Test"}]}"#.utf8)
-        let withdrawn = library(data, withdrawals: list)
-        #expect(withdrawn.withdrawals.contains(id, 1))
-        #expect(VisualScene.outdoorReviewScene(for: snapshot, step: 1, in: withdrawn) == nil)
     }
 
     @Test(arguments: [false, true])
@@ -126,4 +98,3 @@ import Testing
         #expect(crosses(true).count == 4 && crosses(true).filter { $0.x < 0 } == crosses(false))
     }
 }
-#endif

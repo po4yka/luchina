@@ -101,25 +101,17 @@ def check_review(review, guide, code):
         date.fromisoformat(check["date"])
         for finding in check["findings"]:
             require(set(finding) == {"text", "resolution"} and finding["text"].strip(), f"{name} has an incomplete finding")
-    decision = review["decision"]
-    if decision is None:
-        return False
-    require(set(decision) == {"result", "by", "date", "version", "content"} and decision["by"] == "owner"
-            and decision["result"] in {"approved", "rejected"}, f"{name} has an invalid decision")
-    date.fromisoformat(decision["date"])
-    if decision["result"] == "rejected":
-        return False
-    require(decision["version"] == guide["version"] and decision["content"] == code, f"{name} changed after the decision")
-    require(len({check["vendor"] for check in review["checks"] if check["content"] == code}) >= 2,
-            f"{name} needs checks of this content by models from two vendors")
     require(all((finding["resolution"] or "").strip() for check in review["checks"] for finding in check["findings"]),
-            f"{name} has an open finding")
-    return True
+            f"{name} has an open finding. The app shows every guide, so resolve it before the merge")
+    decision = review["decision"]
+    if decision is not None:
+        require(set(decision) == {"result", "by", "date", "version", "content"} and decision["by"] == "owner"
+                and decision["result"] == "approved", f"{name} has an invalid decision. Withdraw a rejected version")
+        date.fromisoformat(decision["date"])
 
-
-def check_references(guides, approved, withdrawn=frozenset()):
-    """A card can send the reader to another card. That card must exist, and it must be approved first."""
-    visible = (approved | APP_GUIDES) - withdrawn
+def check_references(guides, withdrawn=frozenset()):
+    """A card can send the reader to another card. That card must exist, and its version must not be withdrawn."""
+    visible = set(guides) - withdrawn
     for name, guide in guides.items():
         for index, step in enumerate(guide["steps"]):
             links = step.get("links", []) + [c["guide"] for c in step.get("choices", []) if "guide" in c]
@@ -146,7 +138,7 @@ def check_references(guides, approved, withdrawn=frozenset()):
             texts.extend(item["label"] for field in ("choices", "shortcuts", "entries") for item in step.get(field, []))
             if index == 0:
                 texts.extend([guide["scope"] or {}, guide.get("callWarning", {})])
-            # Format 2 buttons disappear if a target is hidden. Prose still needs an approved target.
+            # Format 2 buttons disappear if a target is withdrawn. Prose still needs a visible target.
             required = targets.copy() if guide.get("format", 1) == 1 else set()
             for language, prefix, quote in (("en", r"\bcards?\s+", r"“([^”]+)”"), ("ru", r"\bкарточ\w+\s+", r"«([^»]+)»")):
                 titles = {other["title"][language]: key for key, other in guides.items()}
@@ -161,7 +153,7 @@ def check_references(guides, approved, withdrawn=frozenset()):
             for target in required:
                 require(target != name, f"{name} links to an unknown card or itself: {target}")
                 require(name not in visible or target in visible,
-                        f"{name} is approved, but it sends the reader to the hidden card {target}")
+                        f"{name} sends the reader to the withdrawn card {target}")
 
 
 def check_guide(guide, stem, resources=RESOURCES):
@@ -319,7 +311,7 @@ def main():
     withdrawals = load(RESOURCES / "GuideWithdrawals.json")
     check_withdrawals(withdrawals)
     folder = RESOURCES / "Guides"
-    guides, approved = {}, set()
+    guides = {}
     require({path.name for path in folder.iterdir() if path.suffix != ".json"} == {"Reviews"}, "Unexpected file in Guides")
     for path in sorted(folder.glob("*.json")):
         guide = load(path)
@@ -329,15 +321,12 @@ def main():
     reviews = {path.stem for path in (folder / "Reviews").iterdir()}
     require(reviews == set(guides) - APP_GUIDES, f"Guides and review records differ: {reviews ^ (set(guides) - APP_GUIDES)}")
     for name, guide in guides.items():
-        state = "about the app"
         code = content((folder / f"{name}.json").read_bytes())
         if name in reviews:
-            if check_review(load(folder / "Reviews" / f"{name}.json"), guide, code):
-                approved.add(name)
-            state = "approved" if name in approved else "hidden, no approval by the owner"
-        print(f"{name} version {guide['version']}, content {code}: {state}")
+            check_review(load(folder / "Reviews" / f"{name}.json"), guide, code)
+        print(f"{name} version {guide['version']}, content {code}")
     withdrawn = {entry["id"] for entry in withdrawals["withdrawn"] if guides.get(entry["id"], {}).get("version") in entry["versions"]}
-    check_references(guides, approved, withdrawn)
+    check_references(guides, withdrawn)
 
 
 if __name__ == "__main__":
